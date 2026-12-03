@@ -2063,7 +2063,7 @@ class _AccountBalanceChip extends ConsumerWidget {
                 Text(
                   amountLabel,
                   style: TextStyle(
-                    fontFamily: 'Roboto Slab',
+                    fontFamily: AppTypography.figureFont,
                     fontWeight: FontWeight.w700,
                     color: shownBalance != null && shownBalance < 0
                         ? colors.danger

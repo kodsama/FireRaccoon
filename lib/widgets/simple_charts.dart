@@ -110,7 +110,7 @@ class GroupedBarChart extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontFamily: 'Comfortaa',
+                        fontFamily: AppTypography.headingFont,
                         fontSize: 10,
                         color: context.colors.text3.withValues(
                           alpha: isHighlighted ? 1 : 0.45,

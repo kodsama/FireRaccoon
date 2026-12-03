@@ -615,15 +615,15 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
                               '…',
                               style: TextStyle(
                                 color: colors.text3,
-                                fontFamily: 'Roboto Slab',
+                                fontFamily: AppTypography.figureFont,
                                 fontSize: 20,
                                 fontWeight: FontWeight.w700,
                               ),
                             )
                           : Text(
                               format.formatMoney(spent, currencySymbol),
-                              style: const TextStyle(
-                                fontFamily: 'Roboto Slab',
+                              style: TextStyle(
+                                fontFamily: AppTypography.figureFont,
                                 fontSize: 20,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -892,7 +892,7 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
                         '…',
                         style: TextStyle(
                           color: colors.text3,
-                          fontFamily: 'Roboto Slab',
+                          fontFamily: AppTypography.figureFont,
                           fontWeight: FontWeight.w600,
                         ),
                       )
@@ -901,8 +901,8 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
                           format.formatMoney(spent, currencySymbol),
                           format.formatMoney(periodLimit, currencySymbol),
                         ),
-                        style: const TextStyle(
-                          fontFamily: 'Roboto Slab',
+                        style: TextStyle(
+                          fontFamily: AppTypography.figureFont,
                           fontWeight: FontWeight.w600,
                         ),
                       ),

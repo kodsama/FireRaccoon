@@ -131,7 +131,7 @@ class TransactionMonthHeader extends StatelessWidget {
             style: dense
                 ? TextStyle(color: colors.text3, fontSize: 12)
                 : TextStyle(
-                    fontFamily: 'Roboto Slab',
+                    fontFamily: AppTypography.figureFont,
                     fontWeight: FontWeight.w600,
                     color: trailingColor ?? colors.text,
                   ),

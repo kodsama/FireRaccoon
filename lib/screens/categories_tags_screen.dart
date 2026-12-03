@@ -253,7 +253,7 @@ class _CategoryCard extends ConsumerWidget {
                     child: Text(
                       category.name,
                       style: TextStyle(
-                        fontFamily: 'Comfortaa',
+                        fontFamily: AppTypography.headingFont,
                         fontWeight: FontWeight.w700,
                         fontSize: 16,
                         color: colors.text,
@@ -343,7 +343,7 @@ class _CategoryRow extends ConsumerWidget {
                 child: Text(
                   category.name,
                   style: TextStyle(
-                    fontFamily: 'Comfortaa',
+                    fontFamily: AppTypography.headingFont,
                     fontWeight: FontWeight.w600,
                     fontSize: 14,
                     color: colors.text,
@@ -438,7 +438,7 @@ class _TagCard extends ConsumerWidget {
                     child: Text(
                       '#${tag.name}',
                       style: TextStyle(
-                        fontFamily: 'Comfortaa',
+                        fontFamily: AppTypography.headingFont,
                         fontWeight: FontWeight.w700,
                         fontSize: 16,
                         color: colors.text,
@@ -524,7 +524,7 @@ class _TagRow extends ConsumerWidget {
                 child: Text(
                   '#${tag.name}',
                   style: TextStyle(
-                    fontFamily: 'Comfortaa',
+                    fontFamily: AppTypography.headingFont,
                     fontWeight: FontWeight.w600,
                     fontSize: 14,
                     color: colors.text,

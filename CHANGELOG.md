@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- A warmer, easier to read look: a cream background, Atkinson Hyperlegible
+  Next for text and amounts (a typeface drawn for low vision, with figures
+  that line up in columns), Comfortaa kept for headings, and muted text dark
+  enough to read at 4.5:1. Money in, out and put aside keep the same blue,
+  orange and green whatever accent is picked, and switches, checkboxes and
+  segmented buttons now follow the accent instead of a stock purple. Roboto
+  Slab is no longer bundled.
+
 ## [0.16.2] - 2026-12-03
 
 ### Changed

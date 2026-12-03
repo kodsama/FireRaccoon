@@ -348,7 +348,7 @@ class _Sidebar extends ConsumerWidget {
                     child: Text(
                       title,
                       style: TextStyle(
-                        fontFamily: 'Comfortaa',
+                        fontFamily: AppTypography.headingFont,
                         fontWeight: isActive
                             ? FontWeight.w600
                             : FontWeight.w500,
@@ -424,7 +424,7 @@ class _Sidebar extends ConsumerWidget {
                       child: Text(
                         title,
                         style: TextStyle(
-                          fontFamily: 'Comfortaa',
+                          fontFamily: AppTypography.headingFont,
                           fontWeight: FontWeight.w700,
                           fontSize: 14,
                           color: hasActiveChild
@@ -511,7 +511,7 @@ class _Sidebar extends ConsumerWidget {
                       child: Text(
                         group.title.toUpperCase(),
                         style: TextStyle(
-                          fontFamily: 'Comfortaa',
+                          fontFamily: AppTypography.headingFont,
                           fontWeight: FontWeight.w700,
                           fontSize: 11,
                           letterSpacing: 0.8,
@@ -555,8 +555,8 @@ class _Sidebar extends ConsumerWidget {
                       RichText(
                         textAlign: TextAlign.center,
                         text: TextSpan(
-                          style: const TextStyle(
-                            fontFamily: 'Comfortaa',
+                          style: TextStyle(
+                            fontFamily: AppTypography.headingFont,
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                             color: Colors.white,
@@ -569,7 +569,7 @@ class _Sidebar extends ConsumerWidget {
                         l10n.appTagline,
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontFamily: 'Comfortaa',
+                          fontFamily: AppTypography.headingFont,
                           fontSize: 10,
                           color: colors.sidebarMuted,
                           height: 1.2,
@@ -613,7 +613,7 @@ class _Sidebar extends ConsumerWidget {
                           Text(
                             fun.netWorth,
                             style: TextStyle(
-                              fontFamily: 'Comfortaa',
+                              fontFamily: AppTypography.headingFont,
                               fontSize: 12,
                               color: colors.sidebarMuted,
                             ),
@@ -621,8 +621,8 @@ class _Sidebar extends ConsumerWidget {
                           const SizedBox(height: 4),
                           Text(
                             format.formatMoney(netWorth.netWorth, currency),
-                            style: const TextStyle(
-                              fontFamily: 'Roboto Slab',
+                            style: TextStyle(
+                              fontFamily: AppTypography.figureFont,
                               fontSize: 16,
                               color: Colors.white,
                               fontWeight: FontWeight.w700,
@@ -681,8 +681,8 @@ class _Sidebar extends ConsumerWidget {
                           userAsync.value?.displayName.isNotEmpty == true
                               ? userAsync.value!.displayName[0].toUpperCase()
                               : 'F',
-                          style: const TextStyle(
-                            fontFamily: 'Comfortaa',
+                          style: TextStyle(
+                            fontFamily: AppTypography.headingFont,
                             fontWeight: FontWeight.w700,
                             color: Colors.white,
                           ),
@@ -699,7 +699,7 @@ class _Sidebar extends ConsumerWidget {
                               loading: () => Text(
                                 l10n.loading,
                                 style: TextStyle(
-                                  fontFamily: 'Comfortaa',
+                                  fontFamily: AppTypography.headingFont,
                                   fontWeight: FontWeight.w600,
                                   fontSize: 13,
                                   color: Colors.white,
@@ -708,7 +708,7 @@ class _Sidebar extends ConsumerWidget {
                               error: (e, st) => Text(
                                 l10n.fireflyUser,
                                 style: TextStyle(
-                                  fontFamily: 'Comfortaa',
+                                  fontFamily: AppTypography.headingFont,
                                   fontWeight: FontWeight.w600,
                                   fontSize: 13,
                                   color: Colors.white,
@@ -716,8 +716,8 @@ class _Sidebar extends ConsumerWidget {
                               ),
                               data: (user) => Text(
                                 user.displayName,
-                                style: const TextStyle(
-                                  fontFamily: 'Comfortaa',
+                                style: TextStyle(
+                                  fontFamily: AppTypography.headingFont,
                                   fontWeight: FontWeight.w600,
                                   fontSize: 13,
                                   color: Colors.white,
@@ -736,7 +736,7 @@ class _Sidebar extends ConsumerWidget {
                                     connectionLabel,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
-                                      fontFamily: 'Comfortaa',
+                                      fontFamily: AppTypography.headingFont,
                                       fontSize: 11,
                                       color: connectionColor,
                                     ),
@@ -800,7 +800,7 @@ class _SidebarNetWorthLine extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-              fontFamily: 'Comfortaa',
+              fontFamily: AppTypography.headingFont,
               fontSize: 10,
               color: colors.sidebarMuted,
             ),
@@ -809,7 +809,7 @@ class _SidebarNetWorthLine extends StatelessWidget {
         Text(
           value,
           style: TextStyle(
-            fontFamily: 'Roboto Slab',
+            fontFamily: AppTypography.figureFont,
             fontSize: 11,
             color: Colors.white.withValues(alpha: 0.9),
             fontWeight: FontWeight.w600,

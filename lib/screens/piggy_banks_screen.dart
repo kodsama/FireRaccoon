@@ -223,8 +223,8 @@ class _PiggyBankCard extends ConsumerWidget {
                       piggyBank.currencySymbol,
                     ),
                   ),
-                  style: const TextStyle(
-                    fontFamily: 'Roboto Slab',
+                  style: TextStyle(
+                    fontFamily: AppTypography.figureFont,
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
                   ),

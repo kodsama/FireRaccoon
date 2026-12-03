@@ -313,7 +313,7 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
                         Text(
                           'Link ${widget.sourceType.label}: "${widget.sourceName}"',
                           style: TextStyle(
-                            fontFamily: 'Comfortaa',
+                            fontFamily: AppTypography.headingFont,
                             fontWeight: FontWeight.w700,
                             fontSize: 18,
                             color: colors.text,

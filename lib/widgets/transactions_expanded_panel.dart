@@ -137,7 +137,7 @@ class _TransactionsExpandedPanelState
           Text(
             format.formatMoney(planned.amount, planned.currencySymbol),
             style: TextStyle(
-              fontFamily: 'Roboto Slab',
+              fontFamily: AppTypography.figureFont,
               color: colors.text3,
               fontWeight: FontWeight.w600,
             ),

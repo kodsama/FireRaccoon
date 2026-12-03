@@ -936,7 +936,7 @@ class _AccountPrognosisCompactRow extends StatelessWidget {
                 Text(
                   format.formatMoney(prognosis.currentBalance, currency),
                   style: TextStyle(
-                    fontFamily: 'Roboto Slab',
+                    fontFamily: AppTypography.figureFont,
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
                     color: prognosis.currentBalance < 0
@@ -993,7 +993,7 @@ class _BalanceRow extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              fontFamily: 'Roboto Slab',
+              fontFamily: AppTypography.figureFont,
               fontWeight: emphasized ? FontWeight.w800 : FontWeight.w700,
               fontSize: emphasized ? 18 : 14,
               color: color ?? (warning ? colors.danger : colors.text),

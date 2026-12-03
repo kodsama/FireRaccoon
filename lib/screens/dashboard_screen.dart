@@ -493,8 +493,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                   decimalDigits: 0,
                                 ),
                               ),
-                              style: const TextStyle(
-                                fontFamily: 'Roboto Slab',
+                              style: TextStyle(
+                                fontFamily: AppTypography.figureFont,
                                 fontSize: 24,
                                 fontWeight: FontWeight.w700,
                                 color: Colors.white,
@@ -677,8 +677,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                             const SizedBox(height: 8),
                             Text(
                               format.formatMoney(netWorth.netWorth, currency),
-                              style: const TextStyle(
-                                fontFamily: 'Roboto Slab',
+                              style: TextStyle(
+                                fontFamily: AppTypography.figureFont,
                                 fontSize: 32,
                                 fontWeight: FontWeight.w700,
                                 color: Colors.white,
@@ -919,8 +919,8 @@ class _NetWorthCard extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 format.formatMoney(netWorth.netWorth, kpis.currency),
-                style: const TextStyle(
-                  fontFamily: 'Roboto Slab',
+                style: TextStyle(
+                  fontFamily: AppTypography.figureFont,
                   fontSize: 42,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
@@ -1096,7 +1096,7 @@ class _UpcomingCard extends StatelessWidget {
                           decimalDigits: 0,
                         ),
                         style: TextStyle(
-                          fontFamily: 'Roboto Slab',
+                          fontFamily: AppTypography.figureFont,
                           fontWeight: FontWeight.w700,
                           color: movement.isIncome
                               ? colors.success
@@ -1149,7 +1149,7 @@ class _OutlookCard extends StatelessWidget {
             Text(
               format.formatMoney(outlook.atEnd, currency, decimalDigits: 0),
               style: TextStyle(
-                fontFamily: 'Roboto Slab',
+                fontFamily: AppTypography.figureFont,
                 fontSize: 30,
                 fontWeight: FontWeight.w700,
                 color: outlook.atEnd < 0 ? colors.danger : colors.text,
@@ -1256,8 +1256,8 @@ class _BudgetHealthCard extends StatelessWidget {
                           decimalDigits: 0,
                         ),
                       ),
-                      style: const TextStyle(
-                        fontFamily: 'Roboto Slab',
+                      style: TextStyle(
+                        fontFamily: AppTypography.figureFont,
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
                       ),
@@ -1592,8 +1592,8 @@ class _AccountsOutlookTable extends StatelessWidget {
                     child: Text(
                       format.formatMoney(totalNow, currency),
                       textAlign: TextAlign.right,
-                      style: const TextStyle(
-                        fontFamily: 'Roboto Slab',
+                      style: TextStyle(
+                        fontFamily: AppTypography.figureFont,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -1605,7 +1605,7 @@ class _AccountsOutlookTable extends StatelessWidget {
                       format.formatMoney(totalEnd, currency),
                       textAlign: TextAlign.right,
                       style: TextStyle(
-                        fontFamily: 'Roboto Slab',
+                        fontFamily: AppTypography.figureFont,
                         fontWeight: FontWeight.w700,
                         color: totalEnd < totalNow
                             ? colors.warning
@@ -1691,8 +1691,8 @@ class _AccountOutlookRow extends StatelessWidget {
               child: Text(
                 format.formatMoney(account.currentBalance, symbol),
                 textAlign: TextAlign.right,
-                style: const TextStyle(
-                  fontFamily: 'Roboto Slab',
+                style: TextStyle(
+                  fontFamily: AppTypography.figureFont,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -1708,7 +1708,7 @@ class _AccountOutlookRow extends StatelessWidget {
                         ? '—'
                         : format.formatMoney(endOfMonth.expected, symbol),
                     style: TextStyle(
-                      fontFamily: 'Roboto Slab',
+                      fontFamily: AppTypography.figureFont,
                       fontWeight: FontWeight.w700,
                       color: item?.showWarning ?? false
                           ? colors.warning
@@ -1822,8 +1822,8 @@ class _InsetStat extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             value,
-            style: const TextStyle(
-              fontFamily: 'Roboto Slab',
+            style: TextStyle(
+              fontFamily: AppTypography.figureFont,
               fontSize: 20,
               fontWeight: FontWeight.w700,
               color: Colors.white,
@@ -1896,7 +1896,7 @@ class _LayoutPill extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-              fontFamily: 'Comfortaa',
+              fontFamily: AppTypography.headingFont,
               fontSize: 13,
               fontWeight: isActive ? FontWeight.w600 : FontWeight.w500,
               color: isActive ? Colors.white : colors.text2,
@@ -2050,7 +2050,7 @@ class _KPICard extends StatelessWidget {
                             child: Text(
                               title,
                               style: TextStyle(
-                                fontFamily: 'Comfortaa',
+                                fontFamily: AppTypography.headingFont,
                                 fontSize: 13,
                                 color: colors.text3,
                               ),
@@ -2062,7 +2062,7 @@ class _KPICard extends StatelessWidget {
                       Text(
                         value,
                         style: context.textTheme.headlineSmall?.copyWith(
-                          fontFamily: 'Roboto Slab',
+                          fontFamily: AppTypography.figureFont,
                           fontWeight: FontWeight.w700,
                           color: colors.text,
                         ),
@@ -2080,7 +2080,7 @@ class _KPICard extends StatelessWidget {
                               child: Text(
                                 row.$1,
                                 style: TextStyle(
-                                  fontFamily: 'Comfortaa',
+                                  fontFamily: AppTypography.headingFont,
                                   fontSize: 11,
                                   color: colors.text3,
                                   fontWeight: FontWeight.w500,
@@ -2090,7 +2090,7 @@ class _KPICard extends StatelessWidget {
                             Text(
                               row.$2,
                               style: TextStyle(
-                                fontFamily: 'Roboto Slab',
+                                fontFamily: AppTypography.figureFont,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: colors.text2,
@@ -2105,7 +2105,7 @@ class _KPICard extends StatelessWidget {
                     Text(
                       delta,
                       style: TextStyle(
-                        fontFamily: 'Comfortaa',
+                        fontFamily: AppTypography.headingFont,
                         fontSize: 12,
                         color: isPositive ? colors.success : colors.danger,
                         fontWeight: FontWeight.w600,
@@ -2170,7 +2170,7 @@ class _ActivityRow extends StatelessWidget {
           Text(
             amount,
             style: TextStyle(
-              fontFamily: 'Roboto Slab',
+              fontFamily: AppTypography.figureFont,
               fontWeight: FontWeight.w700,
               color: isIncome ? colors.success : colors.text,
             ),
@@ -2396,7 +2396,7 @@ class _CategoryDonutCardState extends State<_CategoryDonutCard> {
                             decimalDigits: 0,
                           ),
                           style: TextStyle(
-                            fontFamily: 'Roboto Slab',
+                            fontFamily: AppTypography.figureFont,
                             fontWeight: isHovered
                                 ? FontWeight.w800
                                 : FontWeight.w700,

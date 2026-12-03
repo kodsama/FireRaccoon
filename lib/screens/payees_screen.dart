@@ -170,7 +170,7 @@ class _PayeeCard extends ConsumerWidget {
                         Text(
                           payee.name,
                           style: TextStyle(
-                            fontFamily: 'Comfortaa',
+                            fontFamily: AppTypography.headingFont,
                             fontWeight: FontWeight.w700,
                             fontSize: 16,
                             color: colors.text,
@@ -273,7 +273,7 @@ class _PayeeRow extends ConsumerWidget {
                     Text(
                       payee.name,
                       style: TextStyle(
-                        fontFamily: 'Comfortaa',
+                        fontFamily: AppTypography.headingFont,
                         fontWeight: FontWeight.w600,
                         fontSize: 14,
                         color: colors.text,
