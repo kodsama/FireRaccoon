@@ -47,7 +47,11 @@ class FunModeRegistry {
     mode: FunMode.christmas,
     paletteOverride: ThemePaletteType.classic,
     logoAsset: 'assets/fireraccoon_logo.png',
-    logoOverlay: FunStickerId.santaHat,
+    logoOverlay: FunLogoOverlay(
+      sticker: FunStickerId.santaHat,
+      rect: Rect.fromLTWH(0.42, -0.10, 0.40, 0.36),
+      tilt: 0.18,
+    ),
     stickers: [
       FunStickerId.santaHat,
       FunStickerId.snowflake,
@@ -68,7 +72,11 @@ class FunModeRegistry {
     mode: FunMode.birthday,
     paletteOverride: ThemePaletteType.spectrum,
     logoAsset: 'assets/fireraccoon_logo.png',
-    logoOverlay: FunStickerId.partyHat,
+    logoOverlay: FunLogoOverlay(
+      sticker: FunStickerId.partyHat,
+      rect: Rect.fromLTWH(0.50, -0.11, 0.24, 0.30),
+      tilt: 0.25,
+    ),
     stickers: [
       FunStickerId.balloon,
       FunStickerId.cupcake,

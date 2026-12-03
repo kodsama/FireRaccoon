@@ -240,20 +240,25 @@ class FunLogo extends ConsumerWidget {
       ),
     );
 
-    final overlayId = definition.logoOverlay;
-    if (overlayId != null) {
-      final overlayPainter = FunModeRegistry.painterFor(overlayId);
+    final overlay = definition.logoOverlay;
+    if (overlay != null) {
+      final overlayPainter = FunModeRegistry.painterFor(overlay.sticker);
       if (overlayPainter != null) {
+        final r = overlay.rect;
         logo = Stack(
           clipBehavior: Clip.none,
           children: [
             logo,
             Positioned(
-              top: -logoHeight * 0.18,
-              left: logoWidth * 0.08,
-              right: logoWidth * 0.08,
-              height: logoHeight * 0.55,
-              child: CustomPaint(painter: overlayPainter),
+              left: logoWidth * r.left,
+              top: logoHeight * r.top,
+              width: logoWidth * r.width,
+              height: logoHeight * r.height,
+              child: Transform.rotate(
+                angle: overlay.tilt,
+                alignment: Alignment.bottomCenter,
+                child: CustomPaint(painter: overlayPainter),
+              ),
             ),
           ],
         );

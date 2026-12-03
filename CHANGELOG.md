@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   balance row no longer fail with a 422: the type is sent as
   `opening-balance`, the spelling Firefly III accepts on a write (#254).
 
+- The Christmas and birthday hats sit on the raccoon's head instead of
+  covering the whole logo (#259).
+
 ## [0.16.1] - 2026-11-19
 
 ### Fixed
