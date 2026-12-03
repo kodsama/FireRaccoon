@@ -25,7 +25,7 @@ class FunModeDefinition {
   final ThemePaletteType? paletteOverride;
   final AccentColorType? accentOverride;
   final String logoAsset;
-  final FunStickerId? logoOverlay;
+  final FunLogoOverlay? logoOverlay;
   final List<FunStickerId> stickers;
   final List<Color> confettiColors;
   final bool celebrateOnEnable;
@@ -34,4 +34,22 @@ class FunModeDefinition {
   final double wiggleAmplitude;
 
   bool get isActive => mode != FunMode.none;
+}
+
+/// A sticker worn by the logo, placed on the raccoon's head.
+class FunLogoOverlay {
+  const FunLogoOverlay({
+    required this.sticker,
+    required this.rect,
+    this.tilt = 0,
+  });
+
+  final FunStickerId sticker;
+
+  /// Fractions of the logo box. The head is on the right of the artwork, so
+  /// the rect is too; spanning the whole width hides the logo (#259).
+  final Rect rect;
+
+  /// Radians, around the bottom centre, so the hat leans with the head.
+  final double tilt;
 }
