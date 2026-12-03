@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 import '../theme/app_theme.dart';

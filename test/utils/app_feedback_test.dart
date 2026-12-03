@@ -1,6 +1,6 @@
 import 'package:fireraccoon/utils/app_feedback.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Pumps a scaffold with a button that raises feedback, optionally from inside a

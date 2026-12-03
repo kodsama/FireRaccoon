@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shared expand/collapse state for grouped transaction lists.
 mixin TransactionListCollapseMixin<T extends StatefulWidget> on State<T> {

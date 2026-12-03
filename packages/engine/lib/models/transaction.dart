@@ -370,7 +370,9 @@ class Transaction {
   Map<String, dynamic> toSplitJson({bool isUpdate = false}) {
     final omitFinancials = isUpdate && reconciled;
     final split = <String, dynamic>{
-      'type': type,
+      // Firefly reads "opening balance" back but only accepts the hyphenated
+      // spelling on a write.
+      'type': type.replaceAll(' ', '-'),
       'date': formatApiDateTime(date),
       'description': description,
     };
