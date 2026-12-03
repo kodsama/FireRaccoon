@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 final _log = AppLogger.scoped('ui');
 

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:fireraccoon/router/stats_route.dart';
@@ -457,7 +457,11 @@ void main() {
     expect(find.textContaining('1,155'), findsWidgets);
 
     final now = DateTime.now();
-    await tester.tap(find.text(DateFormat.yMMMM('en').format(now)));
+    // The current month is the year's last row, below the fold in December.
+    final thisMonth = find.text(DateFormat.yMMMM('en').format(now));
+    await tester.ensureVisible(thisMonth);
+    await tester.pumpAndSettle();
+    await tester.tap(thisMonth);
     await tester.pumpAndSettle();
     expect(uri().path, '/transactions');
     expect(

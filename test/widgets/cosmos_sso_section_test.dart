@@ -4,7 +4,7 @@ import 'package:fireraccoon/store/cosmos_login.dart';
 import 'package:fireraccoon/store/cosmos_session.dart';
 import 'package:fireraccoon/store/cosmos_session_store.dart';
 import 'package:fireraccoon/widgets/cosmos_sso_section.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

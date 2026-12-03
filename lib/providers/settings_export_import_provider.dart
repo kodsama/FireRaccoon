@@ -1,5 +1,5 @@
 import 'package:fireraccoon_engine/utils/dashboard_period.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../deployment/deployment_providers.dart';

@@ -8,7 +8,7 @@ import 'package:fireraccoon/providers/server_session_provider.dart';
 import 'package:fireraccoon/providers/theme_provider.dart';
 import 'package:fireraccoon/router/app_router.dart';
 import 'package:fireraccoon/store/remote_server_client.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_secure_storage/test/test_flutter_secure_storage_platform.dart';

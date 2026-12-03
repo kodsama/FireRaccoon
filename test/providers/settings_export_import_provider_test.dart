@@ -25,7 +25,7 @@ import 'package:fireraccoon/store/remote_server_client.dart';
 import 'package:fireraccoon/theme/app_colors.dart';
 import 'package:fireraccoon/theme/theme_palette.dart';
 import 'package:fireraccoon_engine/utils/dashboard_period.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';

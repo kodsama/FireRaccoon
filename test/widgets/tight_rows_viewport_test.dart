@@ -1,7 +1,7 @@
 import 'package:fireraccoon/widgets/tight_rows_table_shell.dart';
 import 'package:fireraccoon/widgets/transaction_edit_panel.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/screen_test_app.dart';

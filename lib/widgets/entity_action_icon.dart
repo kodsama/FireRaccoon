@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Tappable icon used in entity card and row headers (edit, delete, etc.).
 class EntityActionIcon extends StatelessWidget {

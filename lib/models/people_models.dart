@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:fireraccoon_engine/models/account.dart';
 
 /// Roles for local People accounts. Firefly III stays single-tenant; these
