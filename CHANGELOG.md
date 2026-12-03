@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `set_transaction_reconciled` and every other edit of an account's opening
+  balance row no longer fail with a 422: the type is sent as
+  `opening-balance`, the spelling Firefly III accepts on a write (#254).
+
 ## [0.16.1] - 2026-11-19
 
 ### Fixed
