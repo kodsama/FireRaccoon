@@ -65,6 +65,29 @@ void main() {
       expect(transaction.toSplitJson()['date'], '2026-07-11T00:00:00.000');
     });
 
+    test('an opening balance is sent under the type Firefly validates', () {
+      // Firefly reads the type back as "opening balance" but its update rule
+      // only admits "opening-balance", so echoing what was read refused every
+      // edit of an account's first row with a 422.
+      final transaction = Transaction(
+        id: '1',
+        type: 'opening balance',
+        date: DateTime(2026, 1, 1),
+        amount: 100,
+        description: 'Initial balance',
+        sourceName: 'Initial balance account of Card',
+        destinationName: 'Card',
+        categoryName: '',
+        currencySymbol: '\u20ac',
+        currencyCode: 'EUR',
+      ).withReconciled(true);
+
+      expect(
+        transaction.toSplitJson(isUpdate: true)['type'],
+        'opening-balance',
+      );
+    });
+
     test('toSplitJson serializes budget_name and category_name', () {
       final transaction = Transaction(
         id: '1',
