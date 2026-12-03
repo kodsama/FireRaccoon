@@ -3,7 +3,7 @@ import 'package:fireraccoon/widgets/piggy_bank_form_dialog.dart';
 import 'package:fireraccoon/widgets/recurring_transaction_form_dialog.dart';
 import 'package:fireraccoon/widgets/subscription_form_dialog.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -8,7 +8,7 @@
 # 3.13, so nothing resolved. Cloning one tag pins the toolchain exactly and
 # keeps this in step with FLUTTER_VERSION in the workflows.
 FROM --platform=$BUILDPLATFORM debian:bookworm-slim AS web-build
-ARG FLUTTER_VERSION=3.47.2
+ARG FLUTTER_VERSION=3.50.1
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates curl git unzip xz-utils zip libglu1-mesa \
     && rm -rf /var/lib/apt/lists/*

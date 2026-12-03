@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Horizontal padding applied by tight-row headers and data rows.
 const double tightRowsHorizontalPadding = 16.0;

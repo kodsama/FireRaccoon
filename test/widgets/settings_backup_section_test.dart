@@ -10,7 +10,7 @@ import 'package:fireraccoon/providers/people_providers.dart';
 import 'package:fireraccoon/providers/settings_export_import_provider.dart';
 import 'package:fireraccoon/utils/app_feedback.dart';
 import 'package:fireraccoon/widgets/settings_backup_section.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

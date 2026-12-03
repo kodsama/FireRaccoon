@@ -4,7 +4,7 @@ import 'package:fireraccoon/providers/firefly_data_refresh.dart';
 import 'package:fireraccoon/providers/paginated_transactions_provider.dart';
 import 'package:fireraccoon/providers/theme_provider.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

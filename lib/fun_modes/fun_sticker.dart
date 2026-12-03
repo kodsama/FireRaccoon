@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Identifies a corner sticker; painters live in mode-specific files.
 enum FunStickerId {

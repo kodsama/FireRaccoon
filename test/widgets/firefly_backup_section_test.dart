@@ -4,7 +4,7 @@ import 'package:fireraccoon/providers/backup_providers.dart';
 import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/widgets/firefly_backup_section.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
