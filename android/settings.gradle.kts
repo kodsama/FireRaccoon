@@ -25,8 +25,8 @@ plugins {
     // 6.2 line of that plugin fixes it and breaks the macOS build instead, in
     // every prerelease so far. Raise this back the moment 6.2.0 ships stable
     // with a macOS implementation that compiles.
-    id("com.android.application") version "8.13.0" apply false
-    id("org.jetbrains.kotlin.android") version "2.3.20" apply false
+    id("com.android.application") version "9.3.1" apply false
+    id("org.jetbrains.kotlin.android") version "2.4.20" apply false
 }
 
 include(":app")
