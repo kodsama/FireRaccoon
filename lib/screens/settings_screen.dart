@@ -735,6 +735,35 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     onTap: () => showThemeStylePicker(context, ref),
                   ),
                 ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.format_size),
+                  title: Text(l10n.textSize),
+                  subtitle: Text(l10n.textSizeSubtitle),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  child: SegmentedButton<AppTextSize>(
+                    showSelectedIcon: false,
+                    segments: [
+                      ButtonSegment(
+                        value: AppTextSize.standard,
+                        label: Text(l10n.textSizeStandard),
+                      ),
+                      ButtonSegment(
+                        value: AppTextSize.large,
+                        label: Text(l10n.textSizeLarge),
+                      ),
+                      ButtonSegment(
+                        value: AppTextSize.larger,
+                        label: Text(l10n.textSizeLarger),
+                      ),
+                    ],
+                    selected: {themeSettings.textSize},
+                    onSelectionChanged: (sizes) =>
+                        themeNotifier.setTextSize(sizes.first),
+                  ),
+                ),
               ],
             ),
           ),

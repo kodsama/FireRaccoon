@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_secure_storage/test/test_flutter_secure_storage_platform.dart';
 import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage_platform_interface.dart';
 import 'package:fireraccoon/providers/auth_provider.dart';
+import 'package:fireraccoon/providers/theme_provider.dart';
 import 'package:fireraccoon/screens/settings_screen.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -52,6 +53,25 @@ void main() {
 
     switchWidget = tester.widget(switchFinder);
     expect(switchWidget.value, true);
+  });
+
+  testWidgets('SettingsScreen enlarges text across the app', (tester) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(child: const SettingsScreen()),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Larger'));
+    await tester.tap(find.text('Larger'));
+    await tester.pumpAndSettle();
+
+    final selector = tester.widget<SegmentedButton<AppTextSize>>(
+      find.byType(SegmentedButton<AppTextSize>),
+    );
+    expect(selector.selected, {AppTextSize.larger});
   });
 
   testWidgets('SettingsScreen opens theme style picker', (tester) async {

@@ -157,6 +157,22 @@ class AppLocalizationsPt extends AppLocalizations {
   String get themeStyle => 'Estilo do tema';
 
   @override
+  String get textSize => 'Tamanho do texto';
+
+  @override
+  String get textSizeSubtitle =>
+      'Texto maior em todo o lado. O layout ajusta-se.';
+
+  @override
+  String get textSizeStandard => 'Padrão';
+
+  @override
+  String get textSizeLarge => 'Grande';
+
+  @override
+  String get textSizeLarger => 'Maior';
+
+  @override
   String get themeStyleSubtitle =>
       'Escolha uma paleta, cor de destaque e brilho. As alterações aplicam-se de imediato.';
 

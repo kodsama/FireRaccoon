@@ -237,6 +237,7 @@ void main() {
         'paletteType': 'classic',
         'accentType': 'blue',
         'funMode': 'none',
+        'textSize': 'large',
         'defaultDashboardPeriod': 'thisMonth',
         'transactionPageSize': 25,
         'recurrenceWriteAheadDays': 7,
@@ -293,6 +294,7 @@ void main() {
     expect(container.read(numberLocaleProvider), isNull);
     expect(container.read(dateLocaleProvider), isNull);
     expect(container.read(themeProvider).themeMode, ThemeMode.dark);
+    expect(container.read(themeProvider).textSize, AppTextSize.large);
     expect(container.read(transactionPageSizeProvider), isA<int>());
     expect(container.read(writeAheadDaysProvider), isA<int>());
     expect(container.read(undoHistoryProvider).limit, isA<int>());

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A text size setting (Standard, Large, Larger) in Settings, Appearance. It
+  multiplies whatever size the system already uses.
+
 ### Changed
 
 - A warmer, easier to read look: a cream background, Atkinson Hyperlegible

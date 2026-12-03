@@ -157,6 +157,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get themeStyle => 'Style du thème';
 
   @override
+  String get textSize => 'Taille du texte';
+
+  @override
+  String get textSizeSubtitle =>
+      'Texte plus grand partout. La mise en page s’adapte.';
+
+  @override
+  String get textSizeStandard => 'Standard';
+
+  @override
+  String get textSizeLarge => 'Grand';
+
+  @override
+  String get textSizeLarger => 'Très grand';
+
+  @override
   String get themeStyleSubtitle =>
       'Choisissez une palette, une couleur d\'accent et la luminosité. Les changements s\'appliquent immédiatement.';
 

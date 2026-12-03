@@ -157,6 +157,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeStyle => 'Theme Style';
 
   @override
+  String get textSize => 'Text size';
+
+  @override
+  String get textSizeSubtitle =>
+      'Bigger text everywhere. Layouts reflow to fit.';
+
+  @override
+  String get textSizeStandard => 'Standard';
+
+  @override
+  String get textSizeLarge => 'Large';
+
+  @override
+  String get textSizeLarger => 'Larger';
+
+  @override
   String get themeStyleSubtitle =>
       'Pick a palette, accent colour, and brightness. Changes apply instantly.';
 

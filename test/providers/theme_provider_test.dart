@@ -123,6 +123,27 @@ void main() {
     expect(settings.accentType, AccentColorType.sky);
   });
 
+  test('text size defaults to standard and persists a choice', () async {
+    final prefs = await SharedPreferences.getInstance();
+    final container = createContainer(prefs);
+    expect(container.read(themeProvider).textSize, AppTextSize.standard);
+
+    container.read(themeProvider.notifier).setTextSize(AppTextSize.larger);
+
+    expect(container.read(themeProvider).textSize, AppTextSize.larger);
+    expect(prefs.getString('textSize'), 'larger');
+  });
+
+  test('a saved text size is loaded, an unknown one falls back', () async {
+    SharedPreferences.setMockInitialValues({'textSize': 'large'});
+    var container = createContainer(await SharedPreferences.getInstance());
+    expect(container.read(themeProvider).textSize, AppTextSize.large);
+
+    SharedPreferences.setMockInitialValues({'textSize': 'huge'});
+    container = createContainer(await SharedPreferences.getInstance());
+    expect(container.read(themeProvider).textSize, AppTextSize.standard);
+  });
+
   test('setFunMode persists selection', () async {
     final prefs = await SharedPreferences.getInstance();
     final container = createContainer(prefs);

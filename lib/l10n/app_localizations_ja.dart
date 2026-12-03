@@ -157,6 +157,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get themeStyle => 'テーマスタイル';
 
   @override
+  String get textSize => '文字サイズ';
+
+  @override
+  String get textSizeSubtitle => 'すべての文字を大きくします。レイアウトは自動で調整されます。';
+
+  @override
+  String get textSizeStandard => '標準';
+
+  @override
+  String get textSizeLarge => '大';
+
+  @override
+  String get textSizeLarger => '特大';
+
+  @override
   String get themeStyleSubtitle => 'パレット、アクセントカラー、明るさを選択します。変更はすぐに反映されます。';
 
   @override

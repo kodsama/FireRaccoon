@@ -157,6 +157,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get themeStyle => '主题样式';
 
   @override
+  String get textSize => '文字大小';
+
+  @override
+  String get textSizeSubtitle => '所有文字变大，布局会自动调整。';
+
+  @override
+  String get textSizeStandard => '标准';
+
+  @override
+  String get textSizeLarge => '大';
+
+  @override
+  String get textSizeLarger => '更大';
+
+  @override
   String get themeStyleSubtitle => '选择调色板、强调色和亮度。更改立即生效。';
 
   @override

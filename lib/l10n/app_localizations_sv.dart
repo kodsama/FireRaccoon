@@ -157,6 +157,21 @@ class AppLocalizationsSv extends AppLocalizations {
   String get themeStyle => 'Temastil';
 
   @override
+  String get textSize => 'Textstorlek';
+
+  @override
+  String get textSizeSubtitle => 'Större text överallt. Layouten anpassar sig.';
+
+  @override
+  String get textSizeStandard => 'Standard';
+
+  @override
+  String get textSizeLarge => 'Stor';
+
+  @override
+  String get textSizeLarger => 'Större';
+
+  @override
   String get themeStyleSubtitle =>
       'Välj palett, accentfärg och ljusstyrka. Ändringar tillämpas direkt.';
 
