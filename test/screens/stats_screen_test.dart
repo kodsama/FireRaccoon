@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:fireraccoon/router/stats_route.dart';
 import 'package:fireraccoon/screens/stats_screen.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
@@ -43,7 +42,7 @@ class _HangingTransactionsService extends FakeFireflyService {
 }
 
 void main() {
-  testWidgets('StatsScreen keeps period filter visible while analytics load', (
+  testWidgets('StatsScreen shows its loader while analytics load', (
     tester,
   ) async {
     configureLargeScreen(tester);
@@ -59,13 +58,10 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
 
-    expect(find.text('This Year'), findsOneWidget);
     expect(find.byType(RaccoonLoader), findsOneWidget);
   });
 
-  testWidgets('StatsScreen keeps period filter visible when analytics fail', (
-    tester,
-  ) async {
+  testWidgets('StatsScreen stays up when analytics fail', (tester) async {
     configureLargeScreen(tester);
     addTearDown(tester.view.resetPhysicalSize);
 
@@ -85,10 +81,12 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('This Year'), findsOneWidget);
+    expect(find.byType(StatsScreen), findsOneWidget);
   });
 
-  testWidgets('StatsScreen period selection updates the route', (tester) async {
+  testWidgets('StatsScreen remembers where it was left for the side menu', (
+    tester,
+  ) async {
     configureLargeScreen(tester);
     addTearDown(tester.view.resetPhysicalSize);
 
@@ -100,23 +98,17 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('This Year'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('This Month'));
+    final context = tester.element(find.byType(StatsScreen));
+    GoRouter.of(context).go('/stats?types=income&view=time');
     await tester.pumpAndSettle();
 
-    final context = tester.element(find.byType(StatsScreen));
     expect(
       GoRouterState.of(context).uri.toString(),
-      '/stats?types=income&period=month',
+      '/stats?types=income&view=time',
     );
-    expect(find.text('This Month'), findsWidgets);
     // Where the side menu opens Stats next time.
     final prefs = await SharedPreferences.getInstance();
-    expect(
-      prefs.getString('statsLastChoice'),
-      '/stats?types=income&period=month',
-    );
+    expect(prefs.getString('statsLastChoice'), '/stats?types=income&view=time');
   });
 
   testWidgets('StatsScreen remembers a change, not the link it opened on', (
@@ -129,28 +121,25 @@ void main() {
     await tester.pumpWidget(
       await buildScreenTestApp(
         child: const StatsScreen(),
-        initialLocation: '/stats?types=expense&period=month',
+        initialLocation: '/stats?types=expense',
       ),
     );
     await tester.pumpAndSettle();
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('statsLastChoice'), isNull);
 
-    await tester.tap(find.text('This Month'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('This Year'));
-    await tester.pumpAndSettle();
-    expect(prefs.getString('statsLastChoice'), '/stats?types=expense');
-
-    // Back to where the link opened is a choice too.
-    await tester.tap(find.text('This Year'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('This Month'));
+    final context = tester.element(find.byType(StatsScreen));
+    GoRouter.of(context).go('/stats?types=expense&category=Food');
     await tester.pumpAndSettle();
     expect(
       prefs.getString('statsLastChoice'),
-      '/stats?types=expense&period=month',
+      '/stats?types=expense&category=Food',
     );
+
+    // Back to where the link opened is a choice too.
+    GoRouter.of(context).go('/stats?types=expense');
+    await tester.pumpAndSettle();
+    expect(prefs.getString('statsLastChoice'), '/stats?types=expense');
   });
 
   testWidgets('StatsScreen shows expenses and income by category by default', (
@@ -414,11 +403,12 @@ void main() {
     await tester.pumpWidget(
       await buildScreenTestApp(
         child: const StatsScreen(),
-        initialLocation: '/stats?period=year',
+        initialLocation: '/stats',
         prefsValues: const {
           'isRaccoonMode': false,
           'statsMerged': true,
           'statsLevel': 'types',
+          'defaultDashboardPeriod': 'thisYear',
         },
       ),
     );
@@ -464,13 +454,14 @@ void main() {
     await tester.tap(thisMonth);
     await tester.pumpAndSettle();
     expect(uri().path, '/transactions');
+    expect(uri().queryParameters['from'], isNull);
     expect(
-      uri().queryParameters['from'],
-      StatsRouteFilters.formatDate(DateTime(now.year, now.month)),
+      (await SharedPreferences.getInstance()).getString('periodFrom'),
+      _iso(DateTime(now.year, now.month)),
     );
     expect(
-      uri().queryParameters['to'],
-      StatsRouteFilters.formatDate(DateTime(now.year, now.month + 1, 0)),
+      (await SharedPreferences.getInstance()).getString('periodTo'),
+      _iso(DateTime(now.year, now.month + 1, 0)),
     );
   });
 
@@ -493,7 +484,7 @@ void main() {
     await tester.pumpWidget(
       await buildScreenTestApp(
         child: const StatsScreen(),
-        initialLocation: '/stats?types=expense&view=tag&period=month',
+        initialLocation: '/stats?types=expense&view=tag',
         fireflyService: service,
       ),
     );
@@ -519,8 +510,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(uri().path, '/transactions');
     expect(
-      uri().queryParameters['from'],
-      StatsRouteFilters.formatDate(DateTime(now.year, now.month)),
+      (await SharedPreferences.getInstance()).getString('periodFrom'),
+      _iso(DateTime(now.year, now.month)),
     );
   });
 
@@ -535,13 +526,13 @@ void main() {
     await tester.pumpWidget(
       await buildScreenTestApp(
         child: const StatsScreen(),
-        initialLocation:
-            '/stats?chart=bars&from=${StatsRouteFilters.formatDate(from)}'
-            '&to=${StatsRouteFilters.formatDate(DateTime(now.year, now.month + 1, 0))}',
-        prefsValues: const {
+        initialLocation: '/stats?chart=bars',
+        prefsValues: {
           'isRaccoonMode': false,
           'statsMerged': true,
           'statsLevel': 'types',
+          'periodFrom': _iso(from),
+          'periodTo': _iso(DateTime(now.year, now.month + 1, 0)),
         },
       ),
     );
@@ -569,7 +560,7 @@ void main() {
     await tester.pumpWidget(
       await buildScreenTestApp(
         child: const StatsScreen(),
-        initialLocation: '/stats?view=time&period=year',
+        initialLocation: '/stats?view=time',
       ),
     );
     await tester.pumpAndSettle();
@@ -734,3 +725,7 @@ void main() {
     expect(find.text('Income · Food'), findsNothing);
   });
 }
+
+/// The day as the period preferences store it.
+String _iso(DateTime day) =>
+    '${day.year}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';

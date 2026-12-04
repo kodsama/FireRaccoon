@@ -81,14 +81,8 @@ Future<ProviderContainer> _container({
   return container;
 }
 
-DashboardPeriodKey get _currentMonthPeriodKey {
-  final now = DateTime.now();
-  return (
-    period: DashboardPeriod.thisMonth,
-    from: DateTime(now.year, now.month, 1),
-    to: DateTime(now.year, now.month + 1, 1),
-  );
-}
+PeriodSelection get _currentMonthPeriodKey =>
+    PeriodSelection.preset(DashboardPeriod.thisMonth);
 
 void main() {
   group('the dashboard forecast', () {
@@ -200,12 +194,7 @@ void main() {
       final period = _currentMonthPeriodKey;
       final breakdown = container.read(netWorthBreakdownProvider);
       final kpis = container.read(
-        dashboardKpisProvider((
-          period: period.period,
-          from: period.from,
-          to: period.to,
-          periodLabel: 'This month',
-        )),
+        dashboardKpisProvider((period: period, periodLabel: 'This month')),
       );
 
       expect(kpis.totalBalance, breakdown.netWorth);
@@ -222,12 +211,7 @@ void main() {
       );
 
       final period = _currentMonthPeriodKey;
-      final key = (
-        period: period.period,
-        from: period.from,
-        to: period.to,
-        languageCode: 'en',
-      );
+      final key = (period: period, languageCode: 'en');
       final buckets = container.read(cashFlowBucketsProvider(key));
       final sparkline = container.read(netWorthSparklineProvider(key));
 
@@ -253,9 +237,7 @@ void main() {
       final rangedKey = (start: DateTime(2000, 1, 1), end: null);
       await container.read(rangedTransactionsProvider(rangedKey).future);
       final key = (
-        period: DashboardPeriod.all,
-        from: null,
-        to: null,
+        period: PeriodSelection.preset(DashboardPeriod.all),
         languageCode: 'en',
       );
 
@@ -271,9 +253,7 @@ void main() {
         api: FakeFireflyService(transactions: sampleTransactions),
       );
       final key = (
-        period: DashboardPeriod.last2Years,
-        from: null,
-        to: null,
+        period: PeriodSelection.preset(DashboardPeriod.last2Years),
         languageCode: 'en',
       );
 

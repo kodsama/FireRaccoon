@@ -4,10 +4,8 @@ import 'package:test/test.dart';
 void main() {
   group('aggregateBudgetLimit', () {
     test('scales weekly budget across a month', () {
-      final range = resolveExpenseDateRange(
-        period: ExpensePeriod.month,
-        reference: DateTime(2026, 7, 15),
-      );
+      final range = PeriodSelection.preset(DashboardPeriod.thisMonth)
+          .range(reference: DateTime(2026, 7, 15));
 
       final limit = aggregateBudgetLimit(
         perPeriodAmount: 1000,
@@ -19,10 +17,8 @@ void main() {
     });
 
     test('keeps amount when budget cadence is missing', () {
-      final range = resolveExpenseDateRange(
-        period: ExpensePeriod.month,
-        reference: DateTime(2026, 7, 15),
-      );
+      final range = PeriodSelection.preset(DashboardPeriod.thisMonth)
+          .range(reference: DateTime(2026, 7, 15));
 
       final limit = aggregateBudgetLimit(
         perPeriodAmount: 1000,

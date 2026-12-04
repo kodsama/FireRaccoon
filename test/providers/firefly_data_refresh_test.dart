@@ -54,7 +54,10 @@ void main() {
   testWidgets('refreshFireflyData re-fetches accounts and transactions', (
     tester,
   ) async {
-    SharedPreferences.setMockInitialValues({'transactionPageSize': 50});
+    SharedPreferences.setMockInitialValues({
+      'transactionPageSize': 50,
+      'defaultDashboardPeriod': 'all',
+    });
     final prefs = await SharedPreferences.getInstance();
     final liveAccounts = List<Account>.from(sampleAccounts);
     final liveTransactions = List<Transaction>.from(sampleTransactions);
@@ -128,7 +131,10 @@ void main() {
   testWidgets('refreshFireflyData awaits the focused account list', (
     tester,
   ) async {
-    SharedPreferences.setMockInitialValues({'transactionPageSize': 50});
+    SharedPreferences.setMockInitialValues({
+      'transactionPageSize': 50,
+      'defaultDashboardPeriod': 'all',
+    });
     final prefs = await SharedPreferences.getInstance();
     final checking = sampleAccounts.first;
     final fake = FakeFireflyService(

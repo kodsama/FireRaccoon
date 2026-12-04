@@ -3,25 +3,19 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n_extensions.dart';
-import '../providers/data_providers.dart';
 import '../utils/locale_formatting.dart';
-import '../utils/period_defaults.dart';
+import '../providers/data_providers.dart';
 import 'route_query.dart';
-import 'stats_route.dart';
 
 class TransactionsRouteFilters {
   /// Each keeps groups with a leg matching any one of its names.
   final Set<String> categories;
   final Set<String> tags;
   final Set<String> budgets;
-  final ExpensePeriod period;
   final TransactionTypeFilter type;
   final String? account;
   final List<String> accounts;
-  final DateTime? from;
-  final DateTime? to;
   final TransactionGroupType group;
-  final DashboardPeriod defaultDashboardPeriod;
   final bool reconcile;
   final ReconciledFilter reconciledFilter;
 
@@ -32,34 +26,20 @@ class TransactionsRouteFilters {
     this.categories = const {},
     this.tags = const {},
     this.budgets = const {},
-    this.period = ExpensePeriod.month,
     this.type = TransactionTypeFilter.all,
     this.account,
     this.accounts = const [],
-    this.from,
-    this.to,
     this.group = TransactionGroupType.date,
-    this.defaultDashboardPeriod = kDefaultDashboardPeriod,
     this.reconcile = false,
     this.reconciledFilter = ReconciledFilter.all,
     this.missingFields = const {},
   });
 
-  bool get hasCustomDateRange => from != null || to != null;
-
-  ExpensePeriodParams get _defaultPeriodParams =>
-      expenseParamsFromDashboardPeriod(defaultDashboardPeriod);
-
-  bool get hasScopedFilters {
-    if (categories.isNotEmpty ||
-        tags.isNotEmpty ||
-        budgets.isNotEmpty ||
-        type != TransactionTypeFilter.all) {
-      return true;
-    }
-    if (period == ExpensePeriod.all && !hasCustomDateRange) return false;
-    return !expenseFiltersMatchParams(period, from, to, _defaultPeriodParams);
-  }
+  bool get hasScopedFilters =>
+      categories.isNotEmpty ||
+      tags.isNotEmpty ||
+      budgets.isNotEmpty ||
+      type != TransactionTypeFilter.all;
 
   String localizedSummary(
     AppLocalizations l10n,
@@ -70,20 +50,6 @@ class TransactionsRouteFilters {
       ...categories,
       ...tags,
       ...budgets,
-      if (hasCustomDateRange)
-        format.formatDateRange(
-          from,
-          to,
-          ellipsis: l10n.dateEllipsis,
-          separator: l10n.dateRangeSeparator,
-        )
-      else if (!expenseFiltersMatchParams(
-        period,
-        null,
-        null,
-        _defaultPeriodParams,
-      ))
-        period.localizedLabel(l10n),
       if (type != TransactionTypeFilter.all)
         type.localizedLabel(l10n, isRaccoon: isRaccoon),
       ?account,
@@ -103,42 +69,11 @@ class TransactionsRoute {
     Iterable<String> categories = const [],
     Iterable<String> tags = const [],
     Iterable<String> budgets = const [],
-    ExpensePeriod? period,
     TransactionTypeFilter type = TransactionTypeFilter.all,
-    String? from,
-    String? to,
     bool reconcile = false,
     ReconciledFilter reconciledFilter = ReconciledFilter.all,
     Set<TransactionField> missingFields = const {},
-    DashboardPeriod defaultDashboardPeriod = kDefaultDashboardPeriod,
   }) {
-    final defaultParams = expenseParamsFromDashboardPeriod(
-      defaultDashboardPeriod,
-    );
-    final hasSpecificEntityFilter =
-        account != null ||
-        (accounts != null && accounts.isNotEmpty) ||
-        categories.isNotEmpty ||
-        tags.isNotEmpty ||
-        budgets.isNotEmpty;
-    final resolvedPeriod =
-        period ??
-        (hasSpecificEntityFilter ? ExpensePeriod.all : defaultParams.period);
-    final isAllPeriod = resolvedPeriod == ExpensePeriod.all;
-    final resolvedFrom =
-        from ??
-        (period == null && isAllPeriod
-            ? null
-            : (period == null && defaultParams.from != null
-                  ? StatsRouteFilters.formatDate(defaultParams.from!)
-                  : null));
-    final resolvedTo =
-        to ??
-        (period == null && isAllPeriod
-            ? null
-            : (period == null && defaultParams.to != null
-                  ? StatsRouteFilters.formatDate(defaultParams.to!)
-                  : null));
     final normalizedAccounts = (accounts ?? const <String>[])
         .map((name) => name.trim())
         .where((name) => name.isNotEmpty)
@@ -153,16 +88,7 @@ class TransactionsRoute {
       'category': categories,
       'tag': tags,
       'budget': budgets,
-      'period': encodeExpensePeriodParam(
-        resolvedPeriod: resolvedPeriod,
-        defaultParams: defaultParams,
-        from: resolvedFrom,
-        to: resolvedTo,
-        periodWasExplicit: period != null || hasSpecificEntityFilter,
-      ),
       'type': type != TransactionTypeFilter.all ? type.name : null,
-      'from': resolvedFrom,
-      'to': resolvedTo,
       'reconcile': reconcile ? '1' : null,
       'reconciled_filter': reconciledFilter != ReconciledFilter.all
           ? reconciledFilter.name
@@ -178,68 +104,14 @@ class TransactionsRoute {
     });
   }
 
-  static TransactionsRouteFilters filtersFrom(
-    GoRouterState state, {
-    DashboardPeriod defaultDashboardPeriod = kDefaultDashboardPeriod,
-  }) =>
-      filtersFromUri(state.uri, defaultDashboardPeriod: defaultDashboardPeriod);
+  static TransactionsRouteFilters filtersFrom(GoRouterState state) =>
+      filtersFromUri(state.uri);
 
-  static TransactionsRouteFilters filtersFromUri(
-    Uri uri, {
-    DashboardPeriod defaultDashboardPeriod = kDefaultDashboardPeriod,
-  }) {
-    final defaultParams = expenseParamsFromDashboardPeriod(
-      defaultDashboardPeriod,
-    );
-    final from = _parseDate(RouteQuery.param(uri, 'from'));
-    final to = _parseDate(RouteQuery.param(uri, 'to'));
-    final hasPeriodParam = uri.queryParameters.containsKey('period');
-    final hasCustomDates =
-        uri.queryParameters.containsKey('from') ||
-        uri.queryParameters.containsKey('to');
-
-    final reconciledFilter = RouteQuery.enumFrom(
-      uri,
-      'reconciled_filter',
-      ReconciledFilter.values,
-      ReconciledFilter.all,
-    );
-    final missingFields = missingFieldsFromUri(uri);
-
-    if (!hasPeriodParam && !hasCustomDates) {
-      return TransactionsRouteFilters(
-        categories: RouteQuery.values(uri, 'category'),
-        tags: RouteQuery.values(uri, 'tag'),
-        budgets: RouteQuery.values(uri, 'budget'),
-        period: defaultParams.period,
-        type: RouteQuery.enumFrom(
-          uri,
-          'type',
-          TransactionTypeFilter.values,
-          TransactionTypeFilter.all,
-        ),
-        account: RouteQuery.param(uri, 'account'),
-        accounts: accountsFromUri(uri),
-        from: defaultParams.from,
-        to: defaultParams.to,
-        group: groupFromUri(uri),
-        defaultDashboardPeriod: defaultDashboardPeriod,
-        reconcile: RouteQuery.param(uri, 'reconcile') == '1',
-        reconciledFilter: reconciledFilter,
-        missingFields: missingFields,
-      );
-    }
-
+  static TransactionsRouteFilters filtersFromUri(Uri uri) {
     return TransactionsRouteFilters(
       categories: RouteQuery.values(uri, 'category'),
       tags: RouteQuery.values(uri, 'tag'),
       budgets: RouteQuery.values(uri, 'budget'),
-      period: RouteQuery.enumFrom(
-        uri,
-        'period',
-        ExpensePeriod.values,
-        defaultParams.period,
-      ),
       type: RouteQuery.enumFrom(
         uri,
         'type',
@@ -248,13 +120,15 @@ class TransactionsRoute {
       ),
       account: RouteQuery.param(uri, 'account'),
       accounts: accountsFromUri(uri),
-      from: from,
-      to: to,
       group: groupFromUri(uri),
-      defaultDashboardPeriod: defaultDashboardPeriod,
       reconcile: RouteQuery.param(uri, 'reconcile') == '1',
-      reconciledFilter: reconciledFilter,
-      missingFields: missingFields,
+      reconciledFilter: RouteQuery.enumFrom(
+        uri,
+        'reconciled_filter',
+        ReconciledFilter.values,
+        ReconciledFilter.all,
+      ),
+      missingFields: missingFieldsFromUri(uri),
     );
   }
 
@@ -302,17 +176,6 @@ class TransactionsRoute {
     );
   }
 
-  static DateTime? _parseDate(String? value) {
-    if (value == null || value.isEmpty) return null;
-    final parts = value.split('-');
-    if (parts.length != 3) return null;
-    final year = int.tryParse(parts[0]);
-    final month = int.tryParse(parts[1]);
-    final day = int.tryParse(parts[2]);
-    if (year == null || month == null || day == null) return null;
-    return DateTime(year, month, day);
-  }
-
   static String locationPreservingScope(
     TransactionsRouteFilters base, {
     String? account,
@@ -326,10 +189,7 @@ class TransactionsRoute {
       categories: base.categories,
       tags: base.tags,
       budgets: base.budgets,
-      period: base.period,
       type: base.type,
-      from: base.from != null ? StatsRouteFilters.formatDate(base.from!) : null,
-      to: base.to != null ? StatsRouteFilters.formatDate(base.to!) : null,
     );
   }
 
@@ -348,14 +208,10 @@ class TransactionsRoute {
       categories: categories ?? base.categories,
       tags: tags ?? base.tags,
       budgets: budgets ?? base.budgets,
-      period: base.period,
       type: base.type,
-      from: base.from != null ? StatsRouteFilters.formatDate(base.from!) : null,
-      to: base.to != null ? StatsRouteFilters.formatDate(base.to!) : null,
       reconcile: base.reconcile,
       reconciledFilter: base.reconciledFilter,
       missingFields: base.missingFields,
-      defaultDashboardPeriod: base.defaultDashboardPeriod,
     );
   }
 }

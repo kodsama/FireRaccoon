@@ -20,7 +20,7 @@ void main() {
         localizedDashboardComparisonLabel(
           l10n,
           format,
-          period: DashboardPeriod.thisYear,
+          PeriodSelection.preset(DashboardPeriod.thisYear),
         ),
         'previous year',
       );
@@ -31,7 +31,7 @@ void main() {
         localizedDashboardComparisonLabel(
           l10n,
           format,
-          period: DashboardPeriod.thisMonth,
+          PeriodSelection.preset(DashboardPeriod.thisMonth),
         ),
         'previous month',
       );
@@ -42,9 +42,10 @@ void main() {
         localizedDashboardComparisonLabel(
           l10n,
           format,
-          period: DashboardPeriod.thisYear,
-          customFrom: DateTime(2026, 3, 10),
-          customTo: DateTime(2026, 3, 20),
+          PeriodSelection.custom(
+            from: DateTime(2026, 3, 10),
+            to: DateTime(2026, 3, 20),
+          ),
         ),
         '2026-02-27 – 2026-03-09',
       );

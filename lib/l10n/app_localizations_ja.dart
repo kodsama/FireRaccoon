@@ -1790,9 +1790,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get budgetCadenceYearly => '年';
 
   @override
-  String get viewPeriod => '表示期間';
-
-  @override
   String get budgetAmount => '予算額';
 
   @override
@@ -1904,27 +1901,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get transfers => '振替';
 
   @override
-  String get expensePeriodWeek => '今週';
-
-  @override
-  String get expensePeriodMonth => '今月';
-
-  @override
-  String get expensePeriodQuarter => '今四半期';
-
-  @override
-  String get expensePeriodSemester => '今半期';
-
-  @override
-  String get expensePeriodYear => '今年';
-
-  @override
-  String get expensePeriodLastYear => '昨年';
-
-  @override
-  String get expensePeriodLast3Years => '過去3年';
-
-  @override
   String get expensePeriodAll => '全期間';
 
   @override
@@ -1962,6 +1938,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dashboardPeriodAll => 'すべて';
+
+  @override
+  String get periodPrevious => '前の期間';
+
+  @override
+  String get periodNext => '次の期間';
+
+  @override
+  String get periodChoose => '期間を選ぶ';
 
   @override
   String get deltaComparisonPreviousWeek => '前週';
@@ -2268,12 +2253,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String transactionPageSizeValue(int count) {
     return '1 ページ $count 件';
   }
-
-  @override
-  String get defaultPeriod => 'デフォルト期間';
-
-  @override
-  String get defaultPeriodDescription => 'ダッシュボード、支出、収入、振替、取引を開いたときに適用されます。';
 
   @override
   String get customDateRange => 'カスタム範囲';
@@ -4217,12 +4196,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String statsQuarterLabel(int quarter, int year) {
-    final intl.NumberFormat yearNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String yearString = yearNumberFormat.format(year);
-
-    return '$yearString年 第$quarter四半期';
+    return '$year年 第$quarter四半期';
   }
 
   @override

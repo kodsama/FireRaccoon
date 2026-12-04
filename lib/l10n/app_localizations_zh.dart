@@ -1789,9 +1789,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get budgetCadenceYearly => '年';
 
   @override
-  String get viewPeriod => '查看周期';
-
-  @override
   String get budgetAmount => '预算金额';
 
   @override
@@ -1903,27 +1900,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get transfers => '转账';
 
   @override
-  String get expensePeriodWeek => '本周';
-
-  @override
-  String get expensePeriodMonth => '本月';
-
-  @override
-  String get expensePeriodQuarter => '本季度';
-
-  @override
-  String get expensePeriodSemester => '本学期';
-
-  @override
-  String get expensePeriodYear => '今年';
-
-  @override
-  String get expensePeriodLastYear => '去年';
-
-  @override
-  String get expensePeriodLast3Years => '近三年';
-
-  @override
   String get expensePeriodAll => '全部';
 
   @override
@@ -1961,6 +1937,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dashboardPeriodAll => '全部';
+
+  @override
+  String get periodPrevious => '上一时段';
+
+  @override
+  String get periodNext => '下一时段';
+
+  @override
+  String get periodChoose => '选择时段';
 
   @override
   String get deltaComparisonPreviousWeek => '上周';
@@ -2267,12 +2252,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String transactionPageSizeValue(int count) {
     return '每页 $count 笔';
   }
-
-  @override
-  String get defaultPeriod => '默认期间';
-
-  @override
-  String get defaultPeriodDescription => '打开仪表盘、支出、收入、转账和交易页面时应用。';
 
   @override
   String get customDateRange => '自定义范围';
@@ -4207,12 +4186,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String statsQuarterLabel(int quarter, int year) {
-    final intl.NumberFormat yearNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String yearString = yearNumberFormat.format(year);
-
-    return '$yearString 年第 $quarter 季度';
+    return '$year 年第 $quarter 季度';
   }
 
   @override

@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:clock/clock.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../models/account.dart';
-import '../models/budget.dart';
 import '../providers/theme_provider.dart';
 import '../providers/data_providers.dart';
 import '../router/accounts_route.dart';
@@ -17,9 +17,6 @@ import '../router/route_query.dart';
 import '../router/transactions_route.dart';
 import '../utils/search_filter.dart';
 import '../theme/app_theme.dart';
-import '../utils/dashboard_navigation.dart';
-import '../utils/dashboard_period.dart';
-import '../utils/dashboard_stats.dart';
 import '../utils/display_labels.dart';
 import '../widgets/loading_body.dart';
 import '../widgets/not_connected_view.dart';
@@ -31,11 +28,10 @@ import '../l10n/app_localizations.dart';
 import '../l10n/fun_l10n.dart';
 import '../l10n/l10n_extensions.dart';
 import '../utils/locale_formatting.dart';
-import '../providers/default_period_provider.dart';
+import '../providers/selected_period_provider.dart';
+import '../widgets/period_selector.dart';
 import '../providers/locale_provider.dart';
 import '../providers/dashboard_stats_providers.dart';
-import '../models/account_prognosis.dart';
-import '../utils/transaction_filters.dart';
 
 class DashboardScreen extends ConsumerStatefulWidget {
   const DashboardScreen({super.key});
@@ -46,17 +42,7 @@ class DashboardScreen extends ConsumerStatefulWidget {
 
 class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   void _navigate(DashboardRouteFilters filters) {
-    context.goPreservingSearch(
-      DashboardRoute.location(
-        tab: filters.tab,
-        period: filters.period,
-        omitPeriodWhen: filters.defaultPeriod,
-        from: filters.from != null
-            ? DashboardRoute.formatDate(filters.from!)
-            : null,
-        to: filters.to != null ? DashboardRoute.formatDate(filters.to!) : null,
-      ),
-    );
+    context.goPreservingSearch(DashboardRoute.location(tab: filters.tab));
   }
 
   void _openPrognosis() {
@@ -64,33 +50,18 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   }
 
   void _openTransactions() {
-    final defaultPeriod = ref.read(defaultDashboardPeriodProvider);
-    context.goPreservingSearch(
-      TransactionsRoute.location(defaultDashboardPeriod: defaultPeriod),
-    );
+    context.goPreservingSearch(TransactionsRoute.location());
   }
 
   void _openIncome(DashboardRouteFilters filters) {
-    final params = analyticsRouteParamsFromDashboard(filters);
     context.goPreservingSearch(
-      StatsRoute.location(
-        types: const {TransactionTypeFilter.income},
-        period: params.period,
-        from: params.from,
-        to: params.to,
-      ),
+      StatsRoute.location(types: const {TransactionTypeFilter.income}),
     );
   }
 
   void _openExpenses(DashboardRouteFilters filters) {
-    final params = analyticsRouteParamsFromDashboard(filters);
     context.goPreservingSearch(
-      StatsRoute.location(
-        types: const {TransactionTypeFilter.expense},
-        period: params.period,
-        from: params.from,
-        to: params.to,
-      ),
+      StatsRoute.location(types: const {TransactionTypeFilter.expense}),
     );
   }
 
@@ -113,30 +84,17 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     String? comparisonPeriodLabel,
   })
   _periodContext(
-    DashboardRouteFilters filters,
+    PeriodSelection selection,
     AppLocalizations l10n,
     LocaleFormatting format,
   ) {
-    final range = resolveDashboardDateRange(
-      period: filters.period,
-      customFrom: filters.from,
-      customTo: filters.to,
-    );
-    final comparison = previousDashboardPeriodRange(
-      period: filters.period,
-      customFrom: filters.from,
-      customTo: filters.to,
-    );
-    final periodLabel = filters.localizedPeriodLabel(l10n, format);
+    final now = clock.now();
+    final range = selection.range(reference: now);
+    final comparison = selection.previous(reference: now);
+    final periodLabel = periodSelectionLabel(selection, l10n, format);
     final comparisonPeriodLabel = comparison == null
         ? null
-        : localizedDashboardComparisonLabel(
-            l10n,
-            format,
-            period: filters.period,
-            customFrom: filters.from,
-            customTo: filters.to,
-          );
+        : localizedDashboardComparisonLabel(l10n, format, selection);
     return (
       range: range,
       comparison: comparison,
@@ -149,11 +107,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final fun = context.funL10n(ref.watch(themeProvider).isRaccoonMode);
-    final defaultPeriod = ref.watch(defaultDashboardPeriodProvider);
-    final filters = DashboardRoute.filtersFrom(
-      GoRouterState.of(context),
-      defaultPeriod: defaultPeriod,
-    );
+    final filters = DashboardRoute.filtersFrom(GoRouterState.of(context));
     final searchQuery = RouteQuery.searchFrom(GoRouterState.of(context).uri);
     final tab = filters.tab;
 
@@ -175,41 +129,18 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   _LayoutPill(fun.tabInsights, DashboardTab.insights, tab, (t) {
-                    _navigate(
-                      DashboardRouteFilters(
-                        tab: t,
-                        period: filters.period,
-                        from: filters.from,
-                        to: filters.to,
-                      ),
-                    );
+                    _navigate(DashboardRouteFilters(tab: t));
                   }),
                   _LayoutPill(fun.tabAccounts, DashboardTab.accounts, tab, (t) {
-                    _navigate(
-                      DashboardRouteFilters(
-                        tab: t,
-                        period: filters.period,
-                        from: filters.from,
-                        to: filters.to,
-                      ),
-                    );
+                    _navigate(DashboardRouteFilters(tab: t));
                   }),
                   _LayoutPill(fun.tabFocus, DashboardTab.focus, tab, (t) {
-                    _navigate(
-                      DashboardRouteFilters(
-                        tab: t,
-                        period: filters.period,
-                        from: filters.from,
-                        to: filters.to,
-                      ),
-                    );
+                    _navigate(DashboardRouteFilters(tab: t));
                   }),
                 ],
               ),
             ),
           ),
-          const SizedBox(height: 16),
-          _DashboardPeriodBar(filters: filters, onNavigate: _navigate),
           const SizedBox(height: 24),
           if (tab == DashboardTab.insights)
             _buildInsightsLayout(context, filters, searchQuery),
@@ -249,22 +180,22 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
               message: l10n.errorLoadingData(error.toString()),
             ),
       data: (transactions) {
-        final period = _periodContext(filters, l10n, format);
-        final periodKey = filters.periodKey;
+        final period = _periodContext(
+          ref.watch(selectedPeriodProvider),
+          l10n,
+          format,
+        );
+        final selection = ref.watch(selectedPeriodProvider);
         final netWorth = ref.watch(netWorthBreakdownProvider);
         final kpis = ref.watch(
           dashboardKpisProvider((
-            period: periodKey.period,
-            from: periodKey.from,
-            to: periodKey.to,
+            period: selection,
             periodLabel: period.periodLabel,
           )),
         );
         final cashFlow = ref.watch(
           cashFlowBucketsProvider((
-            period: periodKey.period,
-            from: periodKey.from,
-            to: periodKey.to,
+            period: selection,
             languageCode: languageCode,
           )),
         );
@@ -364,7 +295,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             ),
             const SizedBox(height: 16),
             MoneyFlowCard(
-              flow: ref.watch(moneyFlowProvider(periodKey)),
+              flow: ref.watch(moneyFlowProvider(selection)),
               currency: kpis.currency,
               format: format,
               onOpenIncome: () => _openIncome(filters),
@@ -607,12 +538,10 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           currencyAsync.value?.symbol,
           transactions,
         );
-        final periodKey = filters.periodKey;
+        final selection = ref.watch(selectedPeriodProvider);
         final sparkline = ref.watch(
           netWorthSparklineProvider((
-            period: periodKey.period,
-            from: periodKey.from,
-            to: periodKey.to,
+            period: selection,
             languageCode: languageCode,
           )),
         );
@@ -761,21 +690,21 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
               message: l10n.errorGeneric(error.toString()),
             ),
       data: (accounts) {
-        final periodKey = filters.periodKey;
-        final periodLabels = _periodContext(filters, l10n, format);
+        final selection = ref.watch(selectedPeriodProvider);
+        final periodLabels = _periodContext(
+          ref.watch(selectedPeriodProvider),
+          l10n,
+          format,
+        );
         final kpis = ref.watch(
           dashboardKpisProvider((
-            period: periodKey.period,
-            from: periodKey.from,
-            to: periodKey.to,
+            period: selection,
             periodLabel: periodLabels.periodLabel,
           )),
         );
         final sparkline = ref.watch(
           netWorthSparklineProvider((
-            period: periodKey.period,
-            from: periodKey.from,
-            to: periodKey.to,
+            period: selection,
             languageCode: languageCode,
           )),
         );
@@ -1303,147 +1232,6 @@ class _BudgetHealthCard extends StatelessWidget {
             ],
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _DashboardPeriodBar extends StatelessWidget {
-  final DashboardRouteFilters filters;
-  final ValueChanged<DashboardRouteFilters> onNavigate;
-
-  const _DashboardPeriodBar({required this.filters, required this.onNavigate});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final format = context.format;
-    final colors = context.colors;
-
-    return Wrap(
-      spacing: 12,
-      runSpacing: 12,
-      alignment: WrapAlignment.center,
-      children: [
-        PopupMenuButton<DashboardPeriod>(
-          onSelected: (period) {
-            onNavigate(DashboardRouteFilters(tab: filters.tab, period: period));
-          },
-          itemBuilder: (context) => DashboardPeriod.values
-              .map(
-                (period) => PopupMenuItem(
-                  value: period,
-                  child: Text(period.localizedLabel(l10n)),
-                ),
-              )
-              .toList(),
-          child: Tooltip(
-            message: l10n.expensePeriodMonth,
-            child: _DashboardFilterChip(
-              icon: LucideIcons.calendar,
-              label: filters.localizedPeriodLabel(l10n, format),
-            ),
-          ),
-        ),
-        Tooltip(
-          message: l10n.pickDates,
-          child: Material(
-            color: colors.surface2,
-            borderRadius: BorderRadius.circular(12),
-            child: InkWell(
-              onTap: () async {
-                final now = DateTime.now();
-                final initialRange = filters.from != null && filters.to != null
-                    ? DateTimeRange(start: filters.from!, end: filters.to!)
-                    : DateTimeRange(
-                        start: DateTime(now.year, now.month, 1),
-                        end: now,
-                      );
-
-                final range = await showDateRangePicker(
-                  context: context,
-                  firstDate: DateTime(2000),
-                  lastDate: now,
-                  initialDateRange: initialRange,
-                );
-
-                if (!context.mounted || range == null) return;
-
-                onNavigate(
-                  DashboardRouteFilters(
-                    tab: filters.tab,
-                    from: range.start,
-                    to: range.end,
-                  ),
-                );
-              },
-              borderRadius: BorderRadius.circular(12),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: colors.border),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      LucideIcons.calendarRange,
-                      size: 16,
-                      color: colors.text,
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      filters.hasCustomDateRange
-                          ? l10n.customDateRange
-                          : l10n.pickDates,
-                      style: TextStyle(
-                        color: colors.text,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _DashboardFilterChip extends StatelessWidget {
-  final IconData icon;
-  final String label;
-
-  const _DashboardFilterChip({required this.icon, required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: colors.surface2,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: colors.border),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 16, color: colors.text),
-          const SizedBox(width: 8),
-          Text(
-            label,
-            style: TextStyle(color: colors.text, fontWeight: FontWeight.w500),
-          ),
-          const SizedBox(width: 4),
-          Icon(LucideIcons.chevronDown, size: 14, color: colors.text3),
-        ],
       ),
     );
   }

@@ -1821,9 +1821,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get budgetCadenceYearly => 'år';
 
   @override
-  String get viewPeriod => 'Visningsperiod';
-
-  @override
   String get budgetAmount => 'Budgetbelopp';
 
   @override
@@ -1939,27 +1936,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get transfers => 'Överföringar';
 
   @override
-  String get expensePeriodWeek => 'Denna vecka';
-
-  @override
-  String get expensePeriodMonth => 'Denna månad';
-
-  @override
-  String get expensePeriodQuarter => 'Detta kvartal';
-
-  @override
-  String get expensePeriodSemester => 'Detta halvår';
-
-  @override
-  String get expensePeriodYear => 'Detta år';
-
-  @override
-  String get expensePeriodLastYear => 'Förra året';
-
-  @override
-  String get expensePeriodLast3Years => 'Senaste 3 åren';
-
-  @override
   String get expensePeriodAll => 'All tid';
 
   @override
@@ -1997,6 +1973,15 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get dashboardPeriodAll => 'Allt';
+
+  @override
+  String get periodPrevious => 'Föregående period';
+
+  @override
+  String get periodNext => 'Nästa period';
+
+  @override
+  String get periodChoose => 'Välj period';
 
   @override
   String get deltaComparisonPreviousWeek => 'föregående vecka';
@@ -2312,13 +2297,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String transactionPageSizeValue(int count) {
     return '$count per sida';
   }
-
-  @override
-  String get defaultPeriod => 'Default period';
-
-  @override
-  String get defaultPeriodDescription =>
-      'Applied when opening the dashboard, expenses, income, transfers, and transactions.';
 
   @override
   String get customDateRange => 'Anpassat intervall';
@@ -4336,12 +4314,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String statsQuarterLabel(int quarter, int year) {
-    final intl.NumberFormat yearNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String yearString = yearNumberFormat.format(year);
-
-    return 'K$quarter $yearString';
+    return 'K$quarter $year';
   }
 
   @override

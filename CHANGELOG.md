@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- One period now applies to the whole app. Pick it once in the header, step
+  back or forward with the arrows, or choose a month, quarter, year, a range of
+  dates or a preset. The dashboard, budgets, stats and transactions all follow
+  it, and it is remembered between sessions.
 - The dashboard shows where the period's money came from and where it went:
   income by category flows through to spending by category and to what was
   kept, with the same amounts listed beside it. When more went out than came

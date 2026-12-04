@@ -3304,12 +3304,6 @@ abstract class AppLocalizations {
   /// **'year'**
   String get budgetCadenceYearly;
 
-  /// No description provided for @viewPeriod.
-  ///
-  /// In en, this message translates to:
-  /// **'View period'**
-  String get viewPeriod;
-
   /// No description provided for @budgetAmount.
   ///
   /// In en, this message translates to:
@@ -3532,48 +3526,6 @@ abstract class AppLocalizations {
   /// **'Transfers'**
   String get transfers;
 
-  /// No description provided for @expensePeriodWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'This Week'**
-  String get expensePeriodWeek;
-
-  /// No description provided for @expensePeriodMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'This Month'**
-  String get expensePeriodMonth;
-
-  /// No description provided for @expensePeriodQuarter.
-  ///
-  /// In en, this message translates to:
-  /// **'This Quarter'**
-  String get expensePeriodQuarter;
-
-  /// No description provided for @expensePeriodSemester.
-  ///
-  /// In en, this message translates to:
-  /// **'This Semester'**
-  String get expensePeriodSemester;
-
-  /// No description provided for @expensePeriodYear.
-  ///
-  /// In en, this message translates to:
-  /// **'This Year'**
-  String get expensePeriodYear;
-
-  /// No description provided for @expensePeriodLastYear.
-  ///
-  /// In en, this message translates to:
-  /// **'Last Year'**
-  String get expensePeriodLastYear;
-
-  /// No description provided for @expensePeriodLast3Years.
-  ///
-  /// In en, this message translates to:
-  /// **'Last 3 Years'**
-  String get expensePeriodLast3Years;
-
   /// No description provided for @expensePeriodAll.
   ///
   /// In en, this message translates to:
@@ -3651,6 +3603,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All'**
   String get dashboardPeriodAll;
+
+  /// No description provided for @periodPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous period'**
+  String get periodPrevious;
+
+  /// No description provided for @periodNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next period'**
+  String get periodNext;
+
+  /// No description provided for @periodChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose period'**
+  String get periodChoose;
 
   /// No description provided for @deltaComparisonPreviousWeek.
   ///
@@ -4203,18 +4173,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} per page'**
   String transactionPageSizeValue(int count);
-
-  /// No description provided for @defaultPeriod.
-  ///
-  /// In en, this message translates to:
-  /// **'Default period'**
-  String get defaultPeriod;
-
-  /// No description provided for @defaultPeriodDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Applied when opening the dashboard, expenses, income, transfers, and transactions.'**
-  String get defaultPeriodDescription;
 
   /// No description provided for @customDateRange.
   ///

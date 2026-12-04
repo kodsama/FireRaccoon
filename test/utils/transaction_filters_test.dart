@@ -70,56 +70,6 @@ void main() {
     });
   });
 
-  group('resolveExpenseDateRange', () {
-    final reference = DateTime(2026, 7, 6); // Monday
-
-    test('month range starts on first day of month', () {
-      final range = resolveExpenseDateRange(
-        period: ExpensePeriod.month,
-        reference: reference,
-      );
-      expect(range.start, DateTime(2026, 7, 1));
-      expect(range.end, DateTime(2026, 8, 1));
-    });
-
-    test('last month range covers previous calendar month', () {
-      final range = resolveExpenseDateRange(
-        period: ExpensePeriod.lastMonth,
-        reference: reference,
-      );
-      expect(range.start, DateTime(2026, 6, 1));
-      expect(range.end, DateTime(2026, 7, 1));
-    });
-
-    test('last month rolls back across year boundary', () {
-      final range = resolveExpenseDateRange(
-        period: ExpensePeriod.lastMonth,
-        reference: DateTime(2026, 1, 15),
-      );
-      expect(range.start, DateTime(2025, 12, 1));
-      expect(range.end, DateTime(2026, 1, 1));
-    });
-
-    test('week range starts on Monday', () {
-      final range = resolveExpenseDateRange(
-        period: ExpensePeriod.week,
-        reference: reference,
-      );
-      expect(range.start, DateTime(2026, 7, 6));
-      expect(range.end, DateTime(2026, 7, 7));
-    });
-
-    test('custom range uses from and to dates', () {
-      final range = resolveExpenseDateRange(
-        period: ExpensePeriod.month,
-        customFrom: DateTime(2026, 1, 1),
-        customTo: DateTime(2026, 1, 31),
-      );
-      expect(range.start, DateTime(2026, 1, 1));
-      expect(range.end, DateTime(2026, 2, 1));
-    });
-  });
-
   group('filterTransactions', () {
     final transactions = [
       _tx(type: 'withdrawal', date: DateTime(2026, 7, 1), category: 'Food'),

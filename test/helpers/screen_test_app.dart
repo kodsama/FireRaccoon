@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
@@ -11,7 +12,6 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fireraccoon/l10n/app_localizations.dart';
 import 'package:fireraccoon/providers/auth_provider.dart';
-import 'package:fireraccoon/providers/budget_period_providers.dart';
 import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/locale_provider.dart';
 import 'package:fireraccoon/providers/theme_provider.dart';
@@ -25,6 +25,8 @@ import '../helpers/fixed_accounts_notifier.dart';
 import '../helpers/fixed_transactions_notifier.dart';
 import '../helpers/mock_firefly_service.dart';
 import '../helpers/test_data.dart';
+
+import 'package:fireraccoon/providers/budget_period_providers.dart';
 
 Future<Widget> buildScreenTestApp({
   required Widget child,
@@ -107,7 +109,7 @@ Future<Widget> buildScreenTestApp({
       budgetPeriodMetricsProvider.overrideWith((ref, key) async {
         final budgets = await ref.watch(budgetsProvider.future);
         final service = ref.watch(apiServiceProvider);
-        final range = budgetFiltersFromKey(key).dateRange;
+        final range = key.range(reference: clock.now());
         final results = <String, BudgetPeriodMetrics>{};
         for (final budget in budgets) {
           final transactions = service == null

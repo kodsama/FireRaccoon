@@ -8,17 +8,6 @@ import '../helpers/mock_firefly_service.dart';
 import '../helpers/test_data.dart';
 
 void main() {
-  test('budgetFiltersFromKey maps every tuple field', () {
-    final from = DateTime(2026, 7, 1);
-    final to = DateTime(2026, 7, 31);
-
-    final filters = budgetFiltersFromKey((ExpensePeriod.month, from, to));
-
-    expect(filters.period, ExpensePeriod.month);
-    expect(filters.from, from);
-    expect(filters.to, to);
-  });
-
   test(
     'metrics use cached budgets when no explicit range is selected',
     () async {
@@ -32,7 +21,8 @@ void main() {
       addTearDown(container.dispose);
 
       final metrics = await container.read(
-        budgetPeriodMetricsProvider((ExpensePeriod.all, null, null)).future,
+        budgetPeriodMetricsProvider(PeriodSelection.preset(DashboardPeriod.all))
+            .future,
       );
 
       expect(metrics['1']?.spent, 120);
@@ -48,11 +38,12 @@ void main() {
     addTearDown(container.dispose);
 
     final metrics = await container.read(
-      budgetPeriodMetricsProvider((
-        ExpensePeriod.month,
-        DateTime(2026, 7, 1),
-        DateTime(2026, 7, 31),
-      )).future,
+      budgetPeriodMetricsProvider(
+        PeriodSelection.custom(
+          from: DateTime(2026, 7, 1),
+          to: DateTime(2026, 7, 31),
+        ),
+      ).future,
     );
 
     expect(metrics['1']?.spent, 120);
@@ -80,11 +71,12 @@ void main() {
     addTearDown(container.dispose);
 
     final metrics = await container.read(
-      budgetPeriodMetricsProvider((
-        ExpensePeriod.month,
-        DateTime(2026, 9, 1),
-        DateTime(2026, 10, 1),
-      )).future,
+      budgetPeriodMetricsProvider(
+        PeriodSelection.custom(
+          from: DateTime(2026, 9, 1),
+          to: DateTime(2026, 10, 1),
+        ),
+      ).future,
     );
 
     expect(metrics['h']?.spent, 180000);
@@ -116,11 +108,12 @@ void main() {
     addTearDown(container.dispose);
 
     final metrics = await container.read(
-      budgetPeriodMetricsProvider((
-        ExpensePeriod.month,
-        DateTime(2026, 9, 1),
-        DateTime(2026, 10, 1),
-      )).future,
+      budgetPeriodMetricsProvider(
+        PeriodSelection.custom(
+          from: DateTime(2026, 9, 1),
+          to: DateTime(2026, 10, 1),
+        ),
+      ).future,
     );
 
     expect(metrics['f']?.spent, 199);

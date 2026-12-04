@@ -56,6 +56,9 @@ class FakeFireflyService implements FireflyService {
   /// Firefly returns nothing for a range with only one bound, which a fake that
   /// treats a missing bound as unbounded will happily hide.
   final List<({DateTime? start, DateTime? end})> accountPageWindows = [];
+
+  /// Windows [getTransactionsPage] was asked for, in call order.
+  final List<({DateTime? start, DateTime? end})> pageWindows = [];
   final List<String> searchQueries = [];
   int getTransactionsCalls = 0;
   final List<Transaction> updatedTransactions = [];
@@ -181,6 +184,7 @@ class FakeFireflyService implements FireflyService {
   }) async {
     _maybeThrow();
     await _maybeDelay();
+    pageWindows.add((start: start, end: end));
     return transactionPages[page] ??
         TransactionPageResult(
           transactions: transactions,

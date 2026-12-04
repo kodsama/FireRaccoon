@@ -11,7 +11,7 @@ import '../utils/locale_formatting.dart';
 import '../theme/app_theme.dart';
 import '../providers/data_providers.dart';
 import '../providers/people_providers.dart';
-import '../providers/default_period_provider.dart';
+import '../providers/selected_period_provider.dart';
 import '../providers/paginated_transactions_provider.dart';
 import '../providers/transaction_analytics_providers.dart';
 import '../providers/transaction_search_provider.dart';
@@ -19,7 +19,6 @@ import '../providers/theme_provider.dart';
 import '../providers/undo_history_provider.dart';
 import '../router/route_navigation.dart';
 import '../router/route_query.dart';
-import '../router/stats_route.dart';
 import '../router/transactions_route.dart';
 import '../utils/balance_check_selection.dart';
 import '../utils/display_labels.dart';
@@ -554,11 +553,8 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
     final fun = context.funL10n(ref.watch(themeProvider).isRaccoonMode);
     final format = ref.watch(localeFormattingProvider);
     final routeState = GoRouterState.of(context);
-    final defaultPeriod = ref.watch(defaultDashboardPeriodProvider);
-    final routeFilters = TransactionsRoute.filtersFrom(
-      routeState,
-      defaultDashboardPeriod: defaultPeriod,
-    );
+    final selection = ref.watch(selectedPeriodProvider);
+    final routeFilters = TransactionsRoute.filtersFrom(routeState);
     final filterAccounts = routeFilters.accounts;
     final filterAccount = filterAccounts.isEmpty ? routeFilters.account : null;
     _scrollFilterAccount = filterAccount;
@@ -570,9 +566,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
     if (routeFilters.hasScopedFilters) {
       final listKey = TransactionListFilterKey(
         scope: (
-          period: routeFilters.period,
-          from: routeFilters.from,
-          to: routeFilters.to,
+          period: selection,
           type: routeFilters.type,
           account: routeFilters.account,
         ),
@@ -922,7 +916,6 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
         routeFilters.budgets.isNotEmpty ||
         searchQuery.isNotEmpty ||
         routeFilters.type != TransactionTypeFilter.all ||
-        routeFilters.hasCustomDateRange ||
         routeFilters.reconciledFilter != ReconciledFilter.all ||
         routeFilters.missingFields.isNotEmpty;
 
@@ -956,11 +949,6 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
           },
         ),
       ],
-      _PeriodFilterButton(
-        routeFilters: routeFilters,
-        l10n: l10n,
-        format: format,
-      ),
       _AccountFilterButton(
         routeFilters: routeFilters,
         currentFilter: filterAccount,
@@ -1027,14 +1015,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
               accounts: routeFilters.accounts,
               group: routeFilters.group,
               categories: routeFilters.categories,
-              period: routeFilters.period,
               type: routeFilters.type,
-              from: routeFilters.from != null
-                  ? StatsRouteFilters.formatDate(routeFilters.from!)
-                  : null,
-              to: routeFilters.to != null
-                  ? StatsRouteFilters.formatDate(routeFilters.to!)
-                  : null,
               reconcile: routeFilters.reconcile,
               reconciledFilter: routeFilters.reconciledFilter,
               missingFields: fields,
@@ -1054,14 +1035,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
               accounts: routeFilters.accounts,
               group: routeFilters.group,
               categories: routeFilters.categories,
-              period: routeFilters.period,
               type: routeFilters.type,
-              from: routeFilters.from != null
-                  ? StatsRouteFilters.formatDate(routeFilters.from!)
-                  : null,
-              to: routeFilters.to != null
-                  ? StatsRouteFilters.formatDate(routeFilters.to!)
-                  : null,
               reconcile: routeFilters.reconcile,
               reconciledFilter: value,
               missingFields: routeFilters.missingFields,
@@ -1092,14 +1066,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
       accounts: routeFilters.accounts,
       group: groupType,
       categories: routeFilters.categories,
-      period: routeFilters.period,
       type: type,
-      from: routeFilters.from != null
-          ? StatsRouteFilters.formatDate(routeFilters.from!)
-          : null,
-      to: routeFilters.to != null
-          ? StatsRouteFilters.formatDate(routeFilters.to!)
-          : null,
       reconcile: routeFilters.reconcile,
       reconciledFilter: reconciled,
       missingFields: missing,
@@ -1315,16 +1282,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
                             budgets: routeFilters.budgets,
                             group: groupType,
                             categories: routeFilters.categories,
-                            period: routeFilters.period,
                             type: routeFilters.type,
-                            from: routeFilters.from != null
-                                ? StatsRouteFilters.formatDate(
-                                    routeFilters.from!,
-                                  )
-                                : null,
-                            to: routeFilters.to != null
-                                ? StatsRouteFilters.formatDate(routeFilters.to!)
-                                : null,
                             reconcile: routeFilters.reconcile,
                           ),
                         ),
@@ -1386,37 +1344,8 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
                             accounts: filterAccounts,
                             group: groupType,
                             categories: routeFilters.categories,
-                            period: routeFilters.period,
                             type: TransactionTypeFilter.all,
-                            from: routeFilters.from != null
-                                ? StatsRouteFilters.formatDate(
-                                    routeFilters.from!,
-                                  )
-                                : null,
-                            to: routeFilters.to != null
-                                ? StatsRouteFilters.formatDate(routeFilters.to!)
-                                : null,
                             reconcile: routeFilters.reconcile,
-                          ),
-                        ),
-                      ),
-                    if (routeFilters.hasCustomDateRange)
-                      _ActiveFilterBubble(
-                        icon: LucideIcons.calendar,
-                        label:
-                            'Date: ${format.formatDateRange(routeFilters.from, routeFilters.to, ellipsis: l10n.dateEllipsis, separator: l10n.dateRangeSeparator)}',
-                        onRemove: () => context.goPreservingSearch(
-                          TransactionsRoute.location(
-                            tags: routeFilters.tags,
-                            budgets: routeFilters.budgets,
-                            account: filterAccount,
-                            accounts: filterAccounts,
-                            group: groupType,
-                            categories: routeFilters.categories,
-                            period: ExpensePeriod.all,
-                            type: routeFilters.type,
-                            reconcile: routeFilters.reconcile,
-                            reconciledFilter: routeFilters.reconciledFilter,
                           ),
                         ),
                       ),
@@ -1433,16 +1362,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
                             accounts: filterAccounts,
                             group: groupType,
                             categories: routeFilters.categories,
-                            period: routeFilters.period,
                             type: routeFilters.type,
-                            from: routeFilters.from != null
-                                ? StatsRouteFilters.formatDate(
-                                    routeFilters.from!,
-                                  )
-                                : null,
-                            to: routeFilters.to != null
-                                ? StatsRouteFilters.formatDate(routeFilters.to!)
-                                : null,
                             reconcile: routeFilters.reconcile,
                             reconciledFilter: ReconciledFilter.all,
                           ),
@@ -2037,95 +1957,6 @@ class _EntityFilterButton extends StatelessWidget {
         tooltip: selected.isEmpty ? idleLabel : selected.join(', '),
         active: selected.isNotEmpty,
         onClear: () => context.goPreservingSearch(onPicked(const {})),
-      ),
-    );
-  }
-}
-
-class _PeriodFilterButton extends StatelessWidget {
-  final TransactionsRouteFilters routeFilters;
-  final AppLocalizations l10n;
-  final LocaleFormatting format;
-
-  const _PeriodFilterButton({
-    required this.routeFilters,
-    required this.l10n,
-    required this.format,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final periodLabel = routeFilters.hasCustomDateRange
-        ? format.formatDateRange(
-            routeFilters.from,
-            routeFilters.to,
-            ellipsis: l10n.dateEllipsis,
-            separator: l10n.dateRangeSeparator,
-          )
-        : routeFilters.period.localizedLabel(l10n);
-
-    final isExplicit =
-        routeFilters.period != ExpensePeriod.all ||
-        routeFilters.hasCustomDateRange;
-
-    return PopupMenuButton<ExpensePeriod>(
-      tooltip: l10n.viewPeriod,
-      onSelected: (period) {
-        context.goPreservingSearch(
-          TransactionsRoute.location(
-            tags: routeFilters.tags,
-            budgets: routeFilters.budgets,
-            account: routeFilters.account,
-            accounts: routeFilters.accounts,
-            group: routeFilters.group,
-            categories: routeFilters.categories,
-            period: period,
-            type: routeFilters.type,
-            reconcile: routeFilters.reconcile,
-            defaultDashboardPeriod: routeFilters.defaultDashboardPeriod,
-          ),
-        );
-      },
-      itemBuilder: (context) => ExpensePeriod.values
-          .map(
-            (period) => PopupMenuItem(
-              value: period,
-              child: Text(period.localizedLabel(l10n)),
-            ),
-          )
-          .toList(),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        decoration: BoxDecoration(
-          color: isExplicit
-              ? colors.accent.acc.withValues(alpha: 0.1)
-              : colors.surface,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: isExplicit
-                ? colors.accent.acc.withValues(alpha: 0.4)
-                : colors.border,
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              LucideIcons.calendar,
-              size: 16,
-              color: isExplicit ? colors.accent.acc : colors.text,
-            ),
-            const SizedBox(width: 8),
-            Text(
-              periodLabel,
-              style: TextStyle(
-                color: isExplicit ? colors.accent.acc : colors.text,
-                fontWeight: isExplicit ? FontWeight.w600 : FontWeight.w500,
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
