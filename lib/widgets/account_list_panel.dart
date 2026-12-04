@@ -24,6 +24,8 @@ import '../widgets/tight_rows_table_shell.dart';
 import '../widgets/transactions_expanded_panel.dart';
 import '../router/transactions_route.dart';
 import 'account_edit_dialog.dart';
+import 'accounts_detail_panel.dart';
+import '../providers/account_classification_provider.dart';
 
 Widget _inactiveAccountBadge(BuildContext context) {
   final colors = context.colors;
@@ -450,7 +452,12 @@ class _AccountEntityCardState extends ConsumerState<AccountEntityCard>
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Icon(
-                    LucideIcons.landmark,
+                    accountCategoryIcon(
+                      getCategoryForAccount(
+                        acc,
+                        ref.watch(accountClassificationProvider),
+                      ),
+                    ),
                     size: 22,
                     color: colors.iconFg,
                   ),
