@@ -42,6 +42,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The sidebar is light, with the open page marked by a soft accent wash, and
   the default menu is three open sections: Your money, Where it lives and
   Keep it tidy. A menu arranged in Settings stays as it was.
+- The rest of the app follows the same look. Settings is grouped into named
+  sections. Sign in, server setup and unlock sit on one centred card. Ahead
+  opens with today, the lowest point and where the balance ends. Stats,
+  Accounts, Piggy banks, Subscriptions, Payees, Categories and History use
+  the shared cards and rows. On a phone, Transactions fits the screen and
+  totals money in and out without counting transfers, while keeping its
+  collapsible months, separate incoming and inline edit.
 
 ## [0.16.2] - 2026-12-03
 
