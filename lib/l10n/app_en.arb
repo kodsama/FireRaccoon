@@ -465,6 +465,9 @@
     }
   },
   "prognosisCurrentBalance": "Current balance",
+  "aheadTitle": "Ahead",
+  "prognosisLowestPoint": "Lowest point",
+  "prognosisWhereItEnds": "Where it ends",
   "prognosisPredictedBalances": "Predicted balances",
   "noChangeVsLastMonth": "No change vs last month",
   "newActivityThisMonth": "New activity this month",
@@ -528,6 +531,11 @@
   },
   "name": "Name",
   "transactionsTitle": "Transactions",
+  "activityTitle": "Activity",
+  "comingUpCount": "Coming up: {count}",
+  "@comingUpCount": {"placeholders": {"count": {"type": "int"}}},
+  "needsCategoryChip": "Needs a category",
+  "filtersTooltip": "Filters",
   "filteredBy": "Filtered by: {account}",
   "@filteredBy": {
     "placeholders": {
@@ -780,6 +788,7 @@
   "minimumAmount": "Minimum amount",
   "maximumAmount": "Maximum amount",
   "startDate": "Start date",
+  "nextPayment": "Next payment",
   "repeats": "Repeats",
   "skip": "Skip",
   "skipHelp": "Use skip to create bi-monthly (skip = 1) or other custom intervals.",

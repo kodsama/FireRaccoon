@@ -930,6 +930,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get prognosisCurrentBalance => '現在残高';
 
   @override
+  String get aheadTitle => '今後の見通し';
+
+  @override
+  String get prognosisLowestPoint => '最低残高';
+
+  @override
+  String get prognosisWhereItEnds => '期末の残高';
+
+  @override
   String get prognosisPredictedBalances => '予測残高';
 
   @override
@@ -1013,6 +1022,20 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get transactionsTitle => '取引';
+
+  @override
+  String get activityTitle => 'アクティビティ';
+
+  @override
+  String comingUpCount(int count) {
+    return '今後: $count';
+  }
+
+  @override
+  String get needsCategoryChip => 'カテゴリーが未設定';
+
+  @override
+  String get filtersTooltip => 'フィルター';
 
   @override
   String filteredBy(String account) {
@@ -1386,6 +1409,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get startDate => '開始日';
+
+  @override
+  String get nextPayment => '次の支払い';
 
   @override
   String get repeats => '繰り返し';

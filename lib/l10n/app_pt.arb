@@ -450,6 +450,9 @@
     }
   },
   "prognosisCurrentBalance": "Current balance",
+  "aheadTitle": "Adiante",
+  "prognosisLowestPoint": "Ponto mais baixo",
+  "prognosisWhereItEnds": "Saldo final",
   "prognosisPredictedBalances": "Predicted balances",
   "noChangeVsLastMonth": "Sem alteração face ao mês passado",
   "newActivityThisMonth": "Nova atividade este mês",
@@ -513,6 +516,10 @@
   },
   "name": "Nome",
   "transactionsTitle": "Transações",
+  "activityTitle": "Atividade",
+  "comingUpCount": "Próximas: {count}",
+  "needsCategoryChip": "Precisa de categoria",
+  "filtersTooltip": "Filtros",
   "filteredBy": "Filtrado por: {account}",
   "@filteredBy": {
     "placeholders": {
@@ -758,6 +765,7 @@
   "minimumAmount": "Minimum amount",
   "maximumAmount": "Maximum amount",
   "startDate": "Start date",
+  "nextPayment": "Próximo pagamento",
   "repeats": "Repeats",
   "skip": "Skip",
   "skipHelp": "Use skip to create bi-monthly (skip = 1) or other custom intervals.",

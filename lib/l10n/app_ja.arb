@@ -450,6 +450,9 @@
     }
   },
   "prognosisCurrentBalance": "現在残高",
+  "aheadTitle": "今後の見通し",
+  "prognosisLowestPoint": "最低残高",
+  "prognosisWhereItEnds": "期末の残高",
   "prognosisPredictedBalances": "予測残高",
   "noChangeVsLastMonth": "先月と変化なし",
   "newActivityThisMonth": "今月の新しいアクティビティ",
@@ -513,6 +516,10 @@
   },
   "name": "名前",
   "transactionsTitle": "取引",
+  "activityTitle": "アクティビティ",
+  "comingUpCount": "今後: {count}",
+  "needsCategoryChip": "カテゴリーが未設定",
+  "filtersTooltip": "フィルター",
   "filteredBy": "絞り込み: {account}",
   "@filteredBy": {
     "placeholders": {
@@ -758,6 +765,7 @@
   "minimumAmount": "最小金額",
   "maximumAmount": "最大金額",
   "startDate": "開始日",
+  "nextPayment": "次の支払い",
   "repeats": "繰り返し",
   "skip": "スキップ",
   "skipHelp": "スキップを使って隔月（スキップ = 1）などの間隔を設定できます。",

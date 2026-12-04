@@ -940,6 +940,15 @@ class AppLocalizationsSv extends AppLocalizations {
   String get prognosisCurrentBalance => 'Current balance';
 
   @override
+  String get aheadTitle => 'Framöver';
+
+  @override
+  String get prognosisLowestPoint => 'Lägsta punkt';
+
+  @override
+  String get prognosisWhereItEnds => 'Slutsaldo';
+
+  @override
   String get prognosisPredictedBalances => 'Predicted balances';
 
   @override
@@ -1024,6 +1033,20 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get transactionsTitle => 'Transaktioner';
+
+  @override
+  String get activityTitle => 'Aktivitet';
+
+  @override
+  String comingUpCount(int count) {
+    return 'Kommande: $count';
+  }
+
+  @override
+  String get needsCategoryChip => 'Behöver kategori';
+
+  @override
+  String get filtersTooltip => 'Filter';
 
   @override
   String filteredBy(String account) {
@@ -1406,6 +1429,9 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get startDate => 'Start date';
+
+  @override
+  String get nextPayment => 'Nästa betalning';
 
   @override
   String get repeats => 'Repeats';
