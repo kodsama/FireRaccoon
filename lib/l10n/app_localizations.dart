@@ -796,18 +796,6 @@ abstract class AppLocalizations {
   /// **'Saved · {month}'**
   String savedMonth(String month);
 
-  /// No description provided for @snatchedFunds.
-  ///
-  /// In en, this message translates to:
-  /// **'Snatched Funds'**
-  String get snatchedFunds;
-
-  /// No description provided for @burntCash.
-  ///
-  /// In en, this message translates to:
-  /// **'Burnt Cash'**
-  String get burntCash;
-
   /// No description provided for @stash.
   ///
   /// In en, this message translates to:
@@ -1257,6 +1245,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Where it came from, where it went'**
   String get moneyFlowTitle;
+
+  /// No description provided for @pulseSafeToSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe to spend'**
+  String get pulseSafeToSpend;
+
+  /// No description provided for @pulsePerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a day'**
+  String pulsePerDay(String amount);
+
+  /// No description provided for @pulseUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'until {date}, {days, plural, =1{1 day away} other{{days} days away}}'**
+  String pulseUntil(String date, int days);
+
+  /// No description provided for @pulseNextDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{for the next day} other{for the next {days} days}}'**
+  String pulseNextDays(int days);
+
+  /// No description provided for @pulseBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets this month'**
+  String get pulseBudgets;
+
+  /// No description provided for @pulseBudgetsOnTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'{within} of {total} on track'**
+  String pulseBudgetsOnTrack(int within, int total);
+
+  /// No description provided for @pulseBudgetsOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 past its limit} other{{count} past their limit}}'**
+  String pulseBudgetsOver(int count);
+
+  /// No description provided for @pulseBudgetsAllWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'all within their limits'**
+  String get pulseBudgetsAllWithin;
+
+  /// No description provided for @pulseLowestPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest point ahead'**
+  String get pulseLowestPoint;
+
+  /// No description provided for @pulseLowestOn.
+  ///
+  /// In en, this message translates to:
+  /// **'on {date}'**
+  String pulseLowestOn(String date);
+
+  /// No description provided for @pulseBelowZeroOn.
+  ///
+  /// In en, this message translates to:
+  /// **'below zero from {date}'**
+  String pulseBelowZeroOn(String date);
 
   /// No description provided for @moneyFlowCameIn.
   ///

@@ -378,12 +378,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get snatchedFunds => 'Fonds chapardés';
-
-  @override
-  String get burntCash => 'Cash cramé';
-
-  @override
   String get stash => 'Planque';
 
   @override
@@ -615,6 +609,71 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get moneyFlowTitle => 'D’où il vient, où il va';
+
+  @override
+  String get pulseSafeToSpend => 'Dépensable';
+
+  @override
+  String pulsePerDay(String amount) {
+    return '$amount par jour';
+  }
+
+  @override
+  String pulseUntil(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'dans $days jours',
+      one: 'dans 1 jour',
+    );
+    return 'jusqu’au $date, $_temp0';
+  }
+
+  @override
+  String pulseNextDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'pour les $days prochains jours',
+      one: 'pour le prochain jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgets => 'Budgets ce mois-ci';
+
+  @override
+  String pulseBudgetsOnTrack(int within, int total) {
+    return '$within sur $total dans les temps';
+  }
+
+  @override
+  String pulseBudgetsOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ont dépassé leur limite',
+      one: '1 a dépassé sa limite',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgetsAllWithin => 'tous dans leurs limites';
+
+  @override
+  String get pulseLowestPoint => 'Point le plus bas à venir';
+
+  @override
+  String pulseLowestOn(String date) {
+    return 'le $date';
+  }
+
+  @override
+  String pulseBelowZeroOn(String date) {
+    return 'sous zéro à partir du $date';
+  }
 
   @override
   String get moneyFlowCameIn => 'Entrées';

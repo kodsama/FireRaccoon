@@ -94,10 +94,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     );
   }
 
-  void _openPiggyBanks() {
-    context.goPreservingSearch('/piggy-banks');
-  }
-
   void _openProjection() {
     context.goPreservingSearch(ProjectionRoute.location());
   }
@@ -254,7 +250,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             ),
       data: (transactions) {
         final period = _periodContext(filters, l10n, format);
-        final comparisonPeriodLabel = period.comparisonPeriodLabel;
         final periodKey = filters.periodKey;
         final netWorth = ref.watch(netWorthBreakdownProvider);
         final kpis = ref.watch(
@@ -279,6 +274,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         ).where((t) => t.matchesSearch(searchQuery)).toList();
         final outlook = ref.watch(endOfMonthOutlookProvider);
 
+        final safe = ref.watch(safeToSpendProvider);
+        final health = ref.watch(budgetHealthProvider);
+        final lookahead = ref.watch(ninetyDayOutlookProvider);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -303,47 +301,64 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     ),
                   ],
                 ),
+                // The rest of the row answers how things stand now, not how
+                // the period went: the money flow card below covers that.
                 _KPICard(
-                  fun.kpiIncome(kpis.periodLabel),
-                  format.formatMoney(kpis.periodIncome, kpis.currency),
-                  formatDeltaLabel(
-                    l10n,
-                    format,
-                    kpis.incomeDelta,
-                    comparisonPeriodLabel: comparisonPeriodLabel,
+                  l10n.pulseSafeToSpend,
+                  l10n.pulsePerDay(
+                    format.formatMoney(
+                      safe.perDay,
+                      kpis.currency,
+                      decimalDigits: 0,
+                    ),
                   ),
-                  kpis.incomeDelta.isPositive,
-                  LucideIcons.trendingUp,
-                  onTap: () => _openIncome(filters),
-                  tooltip: fun.kpiIncome(kpis.periodLabel),
+                  safe.until == null
+                      ? l10n.pulseNextDays(safe.days)
+                      : l10n.pulseUntil(
+                          format.formatDayMonth(safe.until!),
+                          safe.days,
+                        ),
+                  true,
+                  LucideIcons.handCoins,
+                  onTap: _openProjection,
+                  tooltip: l10n.pulseSafeToSpend,
+                  deltaColor: colors.text2,
                 ),
                 _KPICard(
-                  fun.kpiSpending(kpis.periodLabel),
-                  format.formatMoney(kpis.periodSpending, kpis.currency),
-                  formatDeltaLabel(
-                    l10n,
-                    format,
-                    kpis.spendingDelta,
-                    comparisonPeriodLabel: comparisonPeriodLabel,
+                  l10n.pulseBudgets,
+                  l10n.pulseBudgetsOnTrack(
+                    health.within,
+                    health.within + health.over,
                   ),
-                  kpis.spendingDelta.isPositive,
-                  LucideIcons.shoppingBag,
-                  onTap: () => _openExpenses(filters),
-                  tooltip: fun.kpiSpending(kpis.periodLabel),
+                  health.over > 0
+                      ? l10n.pulseBudgetsOver(health.over)
+                      : l10n.pulseBudgetsAllWithin,
+                  health.over == 0,
+                  LucideIcons.target,
+                  onTap: () => context.goPreservingSearch('/budgets'),
+                  tooltip: l10n.pulseBudgets,
                 ),
                 _KPICard(
-                  fun.kpiSaved(kpis.periodLabel),
-                  format.formatMoney(kpis.periodSaved, kpis.currency),
-                  formatDeltaLabel(
-                    l10n,
-                    format,
-                    kpis.savedDelta,
-                    comparisonPeriodLabel: comparisonPeriodLabel,
+                  l10n.pulseLowestPoint,
+                  format.formatMoney(
+                    lookahead.low,
+                    kpis.currency,
+                    decimalDigits: 0,
                   ),
-                  kpis.savedDelta.isPositive,
-                  LucideIcons.piggyBank,
-                  onTap: _openPiggyBanks,
-                  tooltip: fun.kpiSaved(kpis.periodLabel),
+                  lookahead.firstNegativeDate != null
+                      ? l10n.pulseBelowZeroOn(
+                          format.formatDayMonth(lookahead.firstNegativeDate!),
+                        )
+                      : l10n.pulseLowestOn(
+                          format.formatDayMonth(lookahead.lowDate),
+                        ),
+                  lookahead.firstNegativeDate == null,
+                  LucideIcons.trendingDown,
+                  onTap: _openProjection,
+                  tooltip: l10n.pulseLowestPoint,
+                  deltaColor: lookahead.firstNegativeDate == null
+                      ? colors.text2
+                      : null,
                 ),
               ],
             ),
@@ -1972,6 +1987,9 @@ class _KPICard extends StatelessWidget {
   final String tooltip;
   final List<(String, String)> breakdownRows;
 
+  /// Overrides the good/bad colour of [delta] for a note that is neither.
+  final Color? deltaColor;
+
   const _KPICard(
     this.title,
     this.value,
@@ -1981,6 +1999,7 @@ class _KPICard extends StatelessWidget {
     required this.onTap,
     required this.tooltip,
     this.breakdownRows = const [],
+    this.deltaColor,
   });
 
   @override
@@ -2075,7 +2094,9 @@ class _KPICard extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: AppTypography.headingFont,
                         fontSize: 12,
-                        color: isPositive ? colors.success : colors.danger,
+                        color:
+                            deltaColor ??
+                            (isPositive ? colors.success : colors.danger),
                         fontWeight: FontWeight.w600,
                       ),
                     ),

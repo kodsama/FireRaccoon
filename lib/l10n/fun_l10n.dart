@@ -56,13 +56,6 @@ class FunL10n {
   String get netWorth => _pick(l10n.netWorth, l10n.netWorthRaccoon);
   String get search => _pick(l10n.search, l10n.searchRaccoon);
 
-  String kpiIncome(String month) =>
-      isRaccoon ? l10n.snatchedFunds : l10n.incomeMonth(month);
-  String kpiSpending(String month) =>
-      isRaccoon ? l10n.burntCash : l10n.spendingMonth(month);
-  String kpiSaved(String month) =>
-      isRaccoon ? l10n.stash : l10n.savedMonth(month);
-
   String incomeMonth(String month) =>
       isRaccoon ? l10n.incomeMonthRaccoon(month) : l10n.incomeMonth(month);
   String spendingMonth(String month) =>

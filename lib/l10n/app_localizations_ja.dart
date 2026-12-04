@@ -374,12 +374,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get snatchedFunds => 'ゲットした資金';
-
-  @override
-  String get burntCash => '使い切った現金';
-
-  @override
   String get stash => '隠し場所';
 
   @override
@@ -611,6 +605,68 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get moneyFlowTitle => 'お金の出どころと行き先';
+
+  @override
+  String get pulseSafeToSpend => '使える金額';
+
+  @override
+  String pulsePerDay(String amount) {
+    return '1日 $amount';
+  }
+
+  @override
+  String pulseUntil(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'あと $days 日',
+    );
+    return '$date まで、$_temp0';
+  }
+
+  @override
+  String pulseNextDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '今後 $days 日間',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgets => '今月の予算';
+
+  @override
+  String pulseBudgetsOnTrack(int within, int total) {
+    return '$total 件中 $within 件が順調';
+  }
+
+  @override
+  String pulseBudgetsOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件が上限超え',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgetsAllWithin => 'すべて上限内';
+
+  @override
+  String get pulseLowestPoint => '今後の最低残高';
+
+  @override
+  String pulseLowestOn(String date) {
+    return '$date';
+  }
+
+  @override
+  String pulseBelowZeroOn(String date) {
+    return '$date からマイナス';
+  }
 
   @override
   String get moneyFlowCameIn => '入ったお金';

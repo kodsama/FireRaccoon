@@ -15,6 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   in, the difference is shown as drawn from savings. It replaces the
   spending-only donut, and the cash-flow chart now uses the same blue for
   money in and orange for money out.
+- Beside the balance, the dashboard's top row now says how things stand
+  today rather than repeating the period: what is safe to spend each day
+  until money next comes in, once dated bills are set aside; how many
+  budgets are on track; and the lowest the balance gets over the next
+  ninety days, or the day it would go below zero.
 - Each budget's bar carries a mark for where today falls in the period, and
   once a fifth of it has passed, a line saying where spending lands at this
   rate. Earlier on it shows what is left to spend each day instead. A budget

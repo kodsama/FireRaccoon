@@ -374,12 +374,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get snatchedFunds => '截获资金';
-
-  @override
-  String get burntCash => '燃烧现金';
-
-  @override
   String get stash => '藏匿';
 
   @override
@@ -611,6 +605,68 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get moneyFlowTitle => '钱从哪里来，到哪里去';
+
+  @override
+  String get pulseSafeToSpend => '可放心花';
+
+  @override
+  String pulsePerDay(String amount) {
+    return '每天 $amount';
+  }
+
+  @override
+  String pulseUntil(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '还有 $days 天',
+    );
+    return '到 $date，$_temp0';
+  }
+
+  @override
+  String pulseNextDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '未来 $days 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgets => '本月预算';
+
+  @override
+  String pulseBudgetsOnTrack(int within, int total) {
+    return '$total 个中 $within 个正常';
+  }
+
+  @override
+  String pulseBudgetsOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个超出限额',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgetsAllWithin => '全部在限额内';
+
+  @override
+  String get pulseLowestPoint => '未来最低点';
+
+  @override
+  String pulseLowestOn(String date) {
+    return '$date';
+  }
+
+  @override
+  String pulseBelowZeroOn(String date) {
+    return '从 $date 起低于零';
+  }
 
   @override
   String get moneyFlowCameIn => '收入';

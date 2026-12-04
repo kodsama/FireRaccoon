@@ -227,6 +227,23 @@ final upcomingMovementsProvider = Provider<List<UpcomingMovement>>((ref) {
   );
 });
 
+/// What can go on day-to-day spending each day until money next comes in.
+final safeToSpendProvider = Provider<SafeToSpend>((ref) {
+  final outlook = ref.watch(ninetyDayOutlookProvider);
+  final now = DateTime.now();
+  return computeSafeToSpend(
+    balance: outlook.series.isEmpty ? 0 : outlook.series.first,
+    // Every dated movement counts here, not just the few the card lists.
+    movements: upcomingMovements(
+      ref.watch(dashboardForecastProvider),
+      reference: now,
+      days: 31,
+      limit: 1 << 20,
+    ),
+    reference: now,
+  );
+});
+
 /// How the budgets are holding against the month so far.
 final budgetHealthProvider = Provider<BudgetHealth>((ref) {
   final budgets = ref.watch(budgetsProvider).asData?.value ?? const [];
