@@ -91,4 +91,36 @@ void main() {
 
     expect(find.text('Amex Credit Card'), findsWidgets);
   });
+
+  testWidgets('LiabilitiesScreen shows a payoff planner on a loan card', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final loan = Account(
+      id: '4',
+      name: 'Student loan',
+      type: 'liability',
+      role: 'defaultAsset',
+      liabilityType: 'loan',
+      currentBalance: -98400,
+      currencySymbol: 'kr',
+      currencyCode: 'SEK',
+      openingBalance: -160000,
+      interest: 1.5,
+      interestPeriod: 'yearly',
+    );
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const LiabilitiesScreen(),
+        fireflyService: FakeFireflyService(accounts: [loan]),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pay a little extra each month'), findsOneWidget);
+    expect(find.text('You owe'), findsOneWidget);
+  });
 }

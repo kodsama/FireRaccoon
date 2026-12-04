@@ -2639,6 +2639,58 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noLiabilitiesFound => '未找到负债。';
 
   @override
+  String get liabilityOwe => '待还金额';
+
+  @override
+  String get liabilityPaidBack => '已还';
+
+  @override
+  String liabilityPaidBackOf(String percent, String total) {
+    return '$total中已还$percent%';
+  }
+
+  @override
+  String liabilityInterestAbout(String rate) {
+    return '利息约$rate';
+  }
+
+  @override
+  String get liabilityExtraTitle => '每月多还一点';
+
+  @override
+  String liabilityBaselineNote(String amount) {
+    return '按十年每月$amount估算';
+  }
+
+  @override
+  String get liabilityPaidOff => '还清时间';
+
+  @override
+  String get liabilityInterestLeft => '还需支付的利息';
+
+  @override
+  String get liabilitySoonerBy => '提前';
+
+  @override
+  String get liabilityNeverPaidOff => '按此金额无法还清';
+
+  @override
+  String liabilityYears(int count) {
+    return '$count年';
+  }
+
+  @override
+  String liabilityMonths(int count) {
+    return '$count个月';
+  }
+
+  @override
+  String get liabilityYearByYear => '每年剩余金额';
+
+  @override
+  String get liabilityNoRate => '添加利率即可查看还款计划。';
+
+  @override
   String get liabilityType => '负债类型';
 
   @override

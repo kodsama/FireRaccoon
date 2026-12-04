@@ -2699,6 +2699,71 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noLiabilitiesFound => 'No liabilities found.';
 
   @override
+  String get liabilityOwe => 'Vous devez';
+
+  @override
+  String get liabilityPaidBack => 'Déjà remboursé';
+
+  @override
+  String liabilityPaidBackOf(String percent, String total) {
+    return '$percent % de $total remboursés';
+  }
+
+  @override
+  String liabilityInterestAbout(String rate) {
+    return 'Environ $rate d\'intérêts';
+  }
+
+  @override
+  String get liabilityExtraTitle => 'Payer un peu plus chaque mois';
+
+  @override
+  String liabilityBaselineNote(String amount) {
+    return 'Calculé à $amount par mois sur dix ans';
+  }
+
+  @override
+  String get liabilityPaidOff => 'Remboursé en';
+
+  @override
+  String get liabilityInterestLeft => 'Intérêts restant à payer';
+
+  @override
+  String get liabilitySoonerBy => 'Plus tôt de';
+
+  @override
+  String get liabilityNeverPaidOff => 'Pas à ce rythme';
+
+  @override
+  String liabilityYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ans',
+      one: '1 an',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String liabilityMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mois',
+      one: '1 mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get liabilityYearByYear => 'Ce qui reste, année par année';
+
+  @override
+  String get liabilityNoRate =>
+      'Ajoutez un taux d\'intérêt pour voir un plan de remboursement.';
+
+  @override
   String get liabilityType => 'Liability type';
 
   @override

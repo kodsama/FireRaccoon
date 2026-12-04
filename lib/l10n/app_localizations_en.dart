@@ -2693,6 +2693,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noLiabilitiesFound => 'No liabilities found.';
 
   @override
+  String get liabilityOwe => 'You owe';
+
+  @override
+  String get liabilityPaidBack => 'Paid back';
+
+  @override
+  String liabilityPaidBackOf(String percent, String total) {
+    return '$percent% of $total paid back';
+  }
+
+  @override
+  String liabilityInterestAbout(String rate) {
+    return 'About $rate interest';
+  }
+
+  @override
+  String get liabilityExtraTitle => 'Pay a little extra each month';
+
+  @override
+  String liabilityBaselineNote(String amount) {
+    return 'Worked out as $amount a month over ten years';
+  }
+
+  @override
+  String get liabilityPaidOff => 'Paid off';
+
+  @override
+  String get liabilityInterestLeft => 'Interest still to pay';
+
+  @override
+  String get liabilitySoonerBy => 'Sooner by';
+
+  @override
+  String get liabilityNeverPaidOff => 'Not at this payment';
+
+  @override
+  String liabilityYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '1 year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String liabilityMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get liabilityYearByYear => 'What is left, year by year';
+
+  @override
+  String get liabilityNoRate => 'Add an interest rate to see a payoff plan.';
+
+  @override
   String get liabilityType => 'Liability type';
 
   @override

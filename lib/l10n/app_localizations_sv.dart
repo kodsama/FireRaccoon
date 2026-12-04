@@ -2690,6 +2690,71 @@ class AppLocalizationsSv extends AppLocalizations {
   String get noLiabilitiesFound => 'No liabilities found.';
 
   @override
+  String get liabilityOwe => 'Du är skyldig';
+
+  @override
+  String get liabilityPaidBack => 'Betalt tillbaka';
+
+  @override
+  String liabilityPaidBackOf(String percent, String total) {
+    return '$percent % av $total betalt';
+  }
+
+  @override
+  String liabilityInterestAbout(String rate) {
+    return 'Cirka $rate ränta';
+  }
+
+  @override
+  String get liabilityExtraTitle => 'Betala lite extra varje månad';
+
+  @override
+  String liabilityBaselineNote(String amount) {
+    return 'Räknat som $amount i månaden under tio år';
+  }
+
+  @override
+  String get liabilityPaidOff => 'Skuldfri';
+
+  @override
+  String get liabilityInterestLeft => 'Ränta kvar att betala';
+
+  @override
+  String get liabilitySoonerBy => 'Snabbare med';
+
+  @override
+  String get liabilityNeverPaidOff => 'Går inte med den här summan';
+
+  @override
+  String liabilityYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count år',
+      one: '1 år',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String liabilityMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count månader',
+      one: '1 månad',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get liabilityYearByYear => 'Vad som är kvar, år för år';
+
+  @override
+  String get liabilityNoRate =>
+      'Lägg till en ränta för att se en avbetalningsplan.';
+
+  @override
   String get liabilityType => 'Liability type';
 
   @override

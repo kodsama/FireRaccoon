@@ -4834,6 +4834,90 @@ abstract class AppLocalizations {
   /// **'No liabilities found.'**
   String get noLiabilitiesFound;
 
+  /// No description provided for @liabilityOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe'**
+  String get liabilityOwe;
+
+  /// No description provided for @liabilityPaidBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid back'**
+  String get liabilityPaidBack;
+
+  /// No description provided for @liabilityPaidBackOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of {total} paid back'**
+  String liabilityPaidBackOf(String percent, String total);
+
+  /// No description provided for @liabilityInterestAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About {rate} interest'**
+  String liabilityInterestAbout(String rate);
+
+  /// No description provided for @liabilityExtraTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay a little extra each month'**
+  String get liabilityExtraTitle;
+
+  /// No description provided for @liabilityBaselineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked out as {amount} a month over ten years'**
+  String liabilityBaselineNote(String amount);
+
+  /// No description provided for @liabilityPaidOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid off'**
+  String get liabilityPaidOff;
+
+  /// No description provided for @liabilityInterestLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest still to pay'**
+  String get liabilityInterestLeft;
+
+  /// No description provided for @liabilitySoonerBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sooner by'**
+  String get liabilitySoonerBy;
+
+  /// No description provided for @liabilityNeverPaidOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Not at this payment'**
+  String get liabilityNeverPaidOff;
+
+  /// No description provided for @liabilityYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year} other{{count} years}}'**
+  String liabilityYears(int count);
+
+  /// No description provided for @liabilityMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 month} other{{count} months}}'**
+  String liabilityMonths(int count);
+
+  /// No description provided for @liabilityYearByYear.
+  ///
+  /// In en, this message translates to:
+  /// **'What is left, year by year'**
+  String get liabilityYearByYear;
+
+  /// No description provided for @liabilityNoRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an interest rate to see a payoff plan.'**
+  String get liabilityNoRate;
+
   /// No description provided for @liabilityType.
   ///
   /// In en, this message translates to:

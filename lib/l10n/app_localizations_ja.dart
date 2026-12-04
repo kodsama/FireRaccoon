@@ -2641,6 +2641,58 @@ class AppLocalizationsJa extends AppLocalizations {
   String get noLiabilitiesFound => '負債が見つかりません。';
 
   @override
+  String get liabilityOwe => '残りの返済額';
+
+  @override
+  String get liabilityPaidBack => '返済済み';
+
+  @override
+  String liabilityPaidBackOf(String percent, String total) {
+    return '$totalのうち$percent%を返済済み';
+  }
+
+  @override
+  String liabilityInterestAbout(String rate) {
+    return '利息は約$rate';
+  }
+
+  @override
+  String get liabilityExtraTitle => '毎月少し多めに払う';
+
+  @override
+  String liabilityBaselineNote(String amount) {
+    return '10年で月$amountとして計算';
+  }
+
+  @override
+  String get liabilityPaidOff => '完済';
+
+  @override
+  String get liabilityInterestLeft => 'これから払う利息';
+
+  @override
+  String get liabilitySoonerBy => '短縮';
+
+  @override
+  String get liabilityNeverPaidOff => 'この額では完済しません';
+
+  @override
+  String liabilityYears(int count) {
+    return '$count年';
+  }
+
+  @override
+  String liabilityMonths(int count) {
+    return '$countか月';
+  }
+
+  @override
+  String get liabilityYearByYear => '年ごとの残高';
+
+  @override
+  String get liabilityNoRate => '利率を入力すると返済計画が表示されます。';
+
+  @override
   String get liabilityType => '負債の種類';
 
   @override

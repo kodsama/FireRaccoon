@@ -2699,6 +2699,71 @@ class AppLocalizationsPt extends AppLocalizations {
   String get noLiabilitiesFound => 'No liabilities found.';
 
   @override
+  String get liabilityOwe => 'Você deve';
+
+  @override
+  String get liabilityPaidBack => 'Já pago';
+
+  @override
+  String liabilityPaidBackOf(String percent, String total) {
+    return '$percent% de $total pago';
+  }
+
+  @override
+  String liabilityInterestAbout(String rate) {
+    return 'Cerca de $rate de juros';
+  }
+
+  @override
+  String get liabilityExtraTitle => 'Pague um pouco a mais por mês';
+
+  @override
+  String liabilityBaselineNote(String amount) {
+    return 'Calculado como $amount por mês em dez anos';
+  }
+
+  @override
+  String get liabilityPaidOff => 'Quitado em';
+
+  @override
+  String get liabilityInterestLeft => 'Juros ainda a pagar';
+
+  @override
+  String get liabilitySoonerBy => 'Mais cedo em';
+
+  @override
+  String get liabilityNeverPaidOff => 'Não quita com esse valor';
+
+  @override
+  String liabilityYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count anos',
+      one: '1 ano',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String liabilityMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meses',
+      one: '1 mês',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get liabilityYearByYear => 'O que resta, ano a ano';
+
+  @override
+  String get liabilityNoRate =>
+      'Informe uma taxa de juros para ver o plano de quitação.';
+
+  @override
   String get liabilityType => 'Liability type';
 
   @override
