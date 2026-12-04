@@ -790,8 +790,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
             const SizedBox(height: 32),
             SettingsSectionTitle(l10n.dataAndLoading),
-            const SizedBox(height: 32),
-            SettingsSectionTitle(l10n.dataAndLoading),
             Card(
               child: Column(
                 children: [
@@ -900,8 +898,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
             const SizedBox(height: 32),
             SettingsSectionTitle(l10n.historySection),
-            const SizedBox(height: 32),
-            SettingsSectionTitle(l10n.advanced),
             Card(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
