@@ -501,7 +501,7 @@ class _StatsBodyState extends State<_StatsBody> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Card(
+        _StatsCard(
           child: Padding(
             padding: const EdgeInsets.all(24),
             child: Column(
@@ -555,7 +555,7 @@ class _StatsBodyState extends State<_StatsBody> {
           ),
         ),
         const SizedBox(height: 24),
-        Card(
+        _StatsCard(
           child: Padding(
             padding: const EdgeInsets.all(24),
             child: Column(
@@ -1295,6 +1295,26 @@ class _DateRangeFilterButton extends StatelessWidget {
           filters.location(period: filters.period),
         ),
       ),
+    );
+  }
+}
+
+/// White card with the rounded border the Stats panels share.
+class _StatsCard extends StatelessWidget {
+  final Widget child;
+
+  const _StatsCard({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Container(
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: colors.border, width: 1.5),
+      ),
+      child: child,
     );
   }
 }

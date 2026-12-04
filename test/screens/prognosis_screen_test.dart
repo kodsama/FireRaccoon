@@ -226,6 +226,7 @@ void main() {
     );
     await pumpScreen(tester);
 
+    await tester.ensureVisible(find.widgetWithText(ActionChip, 'Tag'));
     await tester.tap(find.widgetWithText(ActionChip, 'Tag'));
     await tester.pumpAndSettle();
     expect(find.text('All tags'), findsNothing);
@@ -237,6 +238,7 @@ void main() {
     final chip = find.widgetWithText(InputChip, 'Holiday');
     expect(chip, findsOneWidget);
 
+    await tester.ensureVisible(find.widgetWithText(ActionChip, 'Words'));
     await tester.tap(find.widgetWithText(ActionChip, 'Words'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).last, 'samarkand');
@@ -244,10 +246,44 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.widgetWithText(InputChip, '"samarkand"'), findsOneWidget);
 
-    await tester.tap(
-      find.descendant(of: chip, matching: find.byIcon(Icons.clear)),
-    );
+    final clear = find.descendant(of: chip, matching: find.byIcon(Icons.clear));
+    await tester.ensureVisible(clear);
+    await tester.tap(clear);
     await tester.pumpAndSettle();
     expect(find.widgetWithText(InputChip, 'Holiday'), findsNothing);
+  });
+
+  testWidgets('the ahead page leads with its headline numbers', (tester) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final accounts = [_account(id: '1', name: 'Everyday')];
+    final transactions = [_tx('Everyday')];
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const PrognosisScreen(),
+        fireflyService: FakeFireflyService(
+          accounts: accounts,
+          transactions: transactions,
+          transactionPages: {
+            1: TransactionPageResult(
+              transactions: transactions,
+              currentPage: 1,
+              totalPages: 1,
+              total: transactions.length,
+            ),
+          },
+        ),
+        viewMode: ViewMode.compact,
+      ),
+    );
+    await pumpScreen(tester);
+
+    expect(find.text('Ahead'), findsOneWidget);
+    expect(find.text('Today'), findsOneWidget);
+    expect(find.text('Lowest point'), findsOneWidget);
+    expect(find.text('Where it ends'), findsOneWidget);
+    expect(find.text('Upcoming'), findsOneWidget);
   });
 }

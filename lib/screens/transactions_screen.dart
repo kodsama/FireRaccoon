@@ -22,6 +22,7 @@ import '../router/route_query.dart';
 import '../router/stats_route.dart';
 import '../router/transactions_route.dart';
 import '../utils/balance_check_selection.dart';
+import '../utils/display_labels.dart';
 import '../utils/transaction_list_grouping.dart';
 import '../widgets/account_balance_check_panel.dart';
 import '../widgets/filter_pill.dart';
@@ -34,6 +35,11 @@ import '../widgets/transaction_edit_panel.dart';
 import '../widgets/transaction_entity_card.dart';
 import '../widgets/transaction_list_collapse.dart';
 import '../widgets/transaction_month_header.dart';
+import '../widgets/transaction_phone_list.dart';
+
+/// Below this width the list uses the phone layout: a title row, quick
+/// filters and day cards, in place of the desktop header and month groups.
+const double _phoneLayoutMaxWidth = 600;
 
 class TransactionsScreen extends ConsumerStatefulWidget {
   const TransactionsScreen({super.key});
@@ -54,6 +60,8 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
   String? _paybackPaymentAccountId;
   DateTime _paybackDate = DateTime.now();
   bool _reconcileRouteApplied = false;
+  bool _phoneSearchOpen = false;
+  bool _phoneFiltersOpen = false;
 
   /// Day the balance chip is reading, or null for today.
   DateTime? _balanceAsOfDate;
@@ -918,176 +926,371 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
         routeFilters.reconciledFilter != ReconciledFilter.all ||
         routeFilters.missingFields.isNotEmpty;
 
+    final filterControls = <Widget>[
+      if (hasAnyActiveFilter)
+        TextButton(
+          onPressed: () =>
+              context.go(TransactionsRoute.location(group: routeFilters.group)),
+          child: Text(l10n.clearFilters),
+        ),
+      _AccountBalanceChip(
+        accountId: filteredAccount?.id,
+        todayBalance: balance,
+        currencySymbol: currencySymbol,
+        format: format,
+        asOf: _balanceAsOfDate,
+        onPickDate: filteredAccount == null
+            ? null
+            : () => _pickBalanceDate(context),
+        onClearDate: () => setState(() => _balanceAsOfDate = null),
+      ),
+      if (filterAccount != null && balance != null) ...[
+        AccountBalanceCheckToggle(
+          enabled: _balanceCheckMode,
+          onToggle: () {
+            if (_balanceCheckMode) {
+              _setBalanceCheckMode(false, filteredTxs);
+            } else {
+              _setBalanceCheckMode(true, filteredTxs);
+            }
+          },
+        ),
+      ],
+      _PeriodFilterButton(
+        routeFilters: routeFilters,
+        l10n: l10n,
+        format: format,
+      ),
+      _AccountFilterButton(
+        routeFilters: routeFilters,
+        currentFilter: filterAccount,
+        currentGroupType: groupType,
+        l10n: l10n,
+      ),
+      _EntityFilterButton(
+        icon: LucideIcons.folder,
+        idleLabel: l10n.category,
+        emptyLabel: l10n.noCategoriesFound,
+        names: [
+          for (final category
+              in ref.watch(categoriesProvider).value ?? const <Category>[])
+            category.name,
+        ],
+        selected: routeFilters.categories,
+        onPicked: (names) => TransactionsRoute.locationWithEntities(
+          routeFilters,
+          categories: names,
+        ),
+      ),
+      _EntityFilterButton(
+        icon: LucideIcons.tag,
+        idleLabel: l10n.filterTag,
+        emptyLabel: l10n.noTagsFound,
+        names: [
+          for (final tag in ref.watch(tagsProvider).value ?? const <Tag>[])
+            tag.name,
+        ],
+        selected: routeFilters.tags,
+        onPicked: (names) =>
+            TransactionsRoute.locationWithEntities(routeFilters, tags: names),
+      ),
+      _EntityFilterButton(
+        icon: LucideIcons.target,
+        idleLabel: l10n.filterBudget,
+        emptyLabel: l10n.noBudgetsFound,
+        names: [
+          for (final budget
+              in ref.watch(budgetsProvider).value ?? const <Budget>[])
+            budget.name,
+        ],
+        selected: routeFilters.budgets,
+        onPicked: (names) => TransactionsRoute.locationWithEntities(
+          routeFilters,
+          budgets: names,
+        ),
+      ),
+      _GroupingButton(
+        routeFilters: routeFilters,
+        currentGroupType: groupType,
+        currentFilter: filterAccount,
+        l10n: l10n,
+      ),
+      _MissingFieldsFilterButton(
+        selected: routeFilters.missingFields,
+        l10n: l10n,
+        onChanged: (fields) {
+          context.goPreservingSearch(
+            TransactionsRoute.location(
+              tags: routeFilters.tags,
+              budgets: routeFilters.budgets,
+              account: routeFilters.account,
+              accounts: routeFilters.accounts,
+              group: routeFilters.group,
+              categories: routeFilters.categories,
+              period: routeFilters.period,
+              type: routeFilters.type,
+              from: routeFilters.from != null
+                  ? StatsRouteFilters.formatDate(routeFilters.from!)
+                  : null,
+              to: routeFilters.to != null
+                  ? StatsRouteFilters.formatDate(routeFilters.to!)
+                  : null,
+              reconcile: routeFilters.reconcile,
+              reconciledFilter: routeFilters.reconciledFilter,
+              missingFields: fields,
+            ),
+          );
+        },
+      ),
+      _ReconciledFilterButton(
+        currentFilter: routeFilters.reconciledFilter,
+        l10n: l10n,
+        onSelected: (value) {
+          context.goPreservingSearch(
+            TransactionsRoute.location(
+              tags: routeFilters.tags,
+              budgets: routeFilters.budgets,
+              account: routeFilters.account,
+              accounts: routeFilters.accounts,
+              group: routeFilters.group,
+              categories: routeFilters.categories,
+              period: routeFilters.period,
+              type: routeFilters.type,
+              from: routeFilters.from != null
+                  ? StatsRouteFilters.formatDate(routeFilters.from!)
+                  : null,
+              to: routeFilters.to != null
+                  ? StatsRouteFilters.formatDate(routeFilters.to!)
+                  : null,
+              reconcile: routeFilters.reconcile,
+              reconciledFilter: value,
+              missingFields: routeFilters.missingFields,
+            ),
+          );
+        },
+      ),
+    ];
+
+    final isPhone = MediaQuery.sizeOf(context).width < _phoneLayoutMaxWidth;
+    final pagePad = isPhone ? 16.0 : 30.0;
+    Widget boxSliver(Widget child, {double top = 16}) => SliverPadding(
+      padding: EdgeInsets.fromLTRB(pagePad, top, pagePad, 0),
+      sliver: SliverToBoxAdapter(child: child),
+    );
+
+    final tally = tallyMoneyInOut(filteredTxs, accountName: filterAccount);
+    final tallyCurrency = currencySymbol;
+
+    String filterLocation({
+      required ReconciledFilter reconciled,
+      required Set<TransactionField> missing,
+      required TransactionTypeFilter type,
+    }) => TransactionsRoute.location(
+      tags: routeFilters.tags,
+      budgets: routeFilters.budgets,
+      account: routeFilters.account,
+      accounts: routeFilters.accounts,
+      group: groupType,
+      categories: routeFilters.categories,
+      period: routeFilters.period,
+      type: type,
+      from: routeFilters.from != null
+          ? StatsRouteFilters.formatDate(routeFilters.from!)
+          : null,
+      to: routeFilters.to != null
+          ? StatsRouteFilters.formatDate(routeFilters.to!)
+          : null,
+      reconcile: routeFilters.reconcile,
+      reconciledFilter: reconciled,
+      missingFields: missing,
+    );
+
+    final unreconciledOnly =
+        routeFilters.reconciledFilter == ReconciledFilter.unreconciled;
+    final needsCategory = routeFilters.missingFields.contains(
+      TransactionField.category,
+    );
+    final moneyInOnly = routeFilters.type == TransactionTypeFilter.income;
+    final quickFilters = <TransactionFilterOption>[
+      TransactionFilterOption(
+        label: l10n.filterAllShort,
+        selected: !unreconciledOnly && !needsCategory && !moneyInOnly,
+        onTap: () => context.goPreservingSearch(
+          filterLocation(
+            reconciled: ReconciledFilter.all,
+            missing: const {},
+            type: moneyInOnly ? TransactionTypeFilter.all : routeFilters.type,
+          ),
+        ),
+      ),
+      TransactionFilterOption(
+        label: l10n.reconciliationUnreconciled,
+        selected: unreconciledOnly,
+        onTap: () => context.goPreservingSearch(
+          filterLocation(
+            reconciled: unreconciledOnly
+                ? ReconciledFilter.all
+                : ReconciledFilter.unreconciled,
+            missing: routeFilters.missingFields,
+            type: routeFilters.type,
+          ),
+        ),
+      ),
+      TransactionFilterOption(
+        label: l10n.needsCategoryChip,
+        selected: needsCategory,
+        onTap: () => context.goPreservingSearch(
+          filterLocation(
+            reconciled: routeFilters.reconciledFilter,
+            missing: needsCategory ? const {} : {TransactionField.category},
+            type: routeFilters.type,
+          ),
+        ),
+      ),
+      TransactionFilterOption(
+        label: l10n.income,
+        selected: moneyInOnly,
+        onTap: () => context.goPreservingSearch(
+          filterLocation(
+            reconciled: routeFilters.reconciledFilter,
+            missing: routeFilters.missingFields,
+            type: moneyInOnly
+                ? TransactionTypeFilter.all
+                : TransactionTypeFilter.income,
+          ),
+        ),
+      ),
+    ];
+
+    final nextFuture = futureTxs.isEmpty
+        ? null
+        : futureTxs.reduce((a, b) => a.date.isBefore(b.date) ? a : b);
+    final comingUpNextLabel = nextFuture == null
+        ? ''
+        : '${nextFuture.displayTitle()} · ${format.formatDayMonth(nextFuture.date)}';
+    final phoneHeader = <Widget>[];
+    if (isPhone) {
+      final routeState = GoRouterState.of(context);
+      phoneHeader.add(
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
+          sliver: SliverToBoxAdapter(
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.activityTitle,
+                    style: AppTypography.heading.copyWith(
+                      fontSize: 26,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.5,
+                    ),
+                  ),
+                ),
+                PhoneRoundButton(
+                  icon: LucideIcons.search,
+                  tooltip: l10n.search,
+                  selected: _phoneSearchOpen,
+                  onTap: () {
+                    if (_phoneSearchOpen && searchQuery.isNotEmpty) {
+                      context.go(RouteQuery.withSearch(routeState.uri, null));
+                    }
+                    setState(() => _phoneSearchOpen = !_phoneSearchOpen);
+                  },
+                ),
+                const SizedBox(width: 8),
+                PhoneRoundButton(
+                  icon: LucideIcons.slidersHorizontal,
+                  tooltip: l10n.filtersTooltip,
+                  selected: _phoneFiltersOpen,
+                  onTap: () =>
+                      setState(() => _phoneFiltersOpen = !_phoneFiltersOpen),
+                ),
+                const SizedBox(width: 8),
+                PhoneRoundButton(
+                  icon: LucideIcons.plus,
+                  tooltip: fun.newTransaction,
+                  onTap: () => _openNewTransaction(filterAccount),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      if (_phoneSearchOpen) {
+        phoneHeader.add(
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            sliver: SliverToBoxAdapter(
+              child: PhoneSearchField(
+                key: const ValueKey('phone-search'),
+                initialQuery: searchQuery,
+                hint: l10n.search,
+                onChanged: (value) {
+                  final next = RouteQuery.withSearch(routeState.uri, value);
+                  if (next != routeState.uri.toString()) context.go(next);
+                },
+              ),
+            ),
+          ),
+        );
+      }
+      if (_phoneFiltersOpen) {
+        phoneHeader.add(
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            sliver: SliverToBoxAdapter(
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: filterControls,
+              ),
+            ),
+          ),
+        );
+      }
+      phoneHeader.add(
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+          sliver: SliverToBoxAdapter(
+            child: TransactionFilterChips(options: quickFilters),
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       backgroundColor: colors.pageBg,
       body: CustomScrollView(
         controller: _scrollController,
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(30, 30, 30, 0),
-            sliver: SliverToBoxAdapter(
-              child: EntityScreenHeader(
-                title: fun.transactionsTitle,
-                subtitle: subtitleParts.join(' · '),
-                createLabel: fun.newTransaction,
-                onCreate: () => _openNewTransaction(filterAccount),
-                trailing: [
-                  if (hasAnyActiveFilter)
-                    TextButton(
-                      onPressed: () => context.go(
-                        TransactionsRoute.location(group: routeFilters.group),
-                      ),
-                      child: Text(l10n.clearFilters),
-                    ),
-                  _AccountBalanceChip(
-                    accountId: filteredAccount?.id,
-                    todayBalance: balance,
-                    currencySymbol: currencySymbol,
-                    format: format,
-                    asOf: _balanceAsOfDate,
-                    onPickDate: filteredAccount == null
-                        ? null
-                        : () => _pickBalanceDate(context),
-                    onClearDate: () => setState(() => _balanceAsOfDate = null),
-                  ),
-                  if (filterAccount != null && balance != null) ...[
-                    AccountBalanceCheckToggle(
-                      enabled: _balanceCheckMode,
-                      onToggle: () {
-                        if (_balanceCheckMode) {
-                          _setBalanceCheckMode(false, filteredTxs);
-                        } else {
-                          _setBalanceCheckMode(true, filteredTxs);
-                        }
-                      },
-                    ),
-                  ],
-                  _PeriodFilterButton(
-                    routeFilters: routeFilters,
-                    l10n: l10n,
-                    format: format,
-                  ),
-                  _AccountFilterButton(
-                    routeFilters: routeFilters,
-                    currentFilter: filterAccount,
-                    currentGroupType: groupType,
-                    l10n: l10n,
-                  ),
-                  _EntityFilterButton(
-                    icon: LucideIcons.folder,
-                    idleLabel: l10n.category,
-                    emptyLabel: l10n.noCategoriesFound,
-                    names: [
-                      for (final category
-                          in ref.watch(categoriesProvider).value ??
-                              const <Category>[])
-                        category.name,
-                    ],
-                    selected: routeFilters.categories,
-                    onPicked: (names) => TransactionsRoute.locationWithEntities(
-                      routeFilters,
-                      categories: names,
-                    ),
-                  ),
-                  _EntityFilterButton(
-                    icon: LucideIcons.tag,
-                    idleLabel: l10n.filterTag,
-                    emptyLabel: l10n.noTagsFound,
-                    names: [
-                      for (final tag
-                          in ref.watch(tagsProvider).value ?? const <Tag>[])
-                        tag.name,
-                    ],
-                    selected: routeFilters.tags,
-                    onPicked: (names) => TransactionsRoute.locationWithEntities(
-                      routeFilters,
-                      tags: names,
-                    ),
-                  ),
-                  _EntityFilterButton(
-                    icon: LucideIcons.target,
-                    idleLabel: l10n.filterBudget,
-                    emptyLabel: l10n.noBudgetsFound,
-                    names: [
-                      for (final budget
-                          in ref.watch(budgetsProvider).value ??
-                              const <Budget>[])
-                        budget.name,
-                    ],
-                    selected: routeFilters.budgets,
-                    onPicked: (names) => TransactionsRoute.locationWithEntities(
-                      routeFilters,
-                      budgets: names,
-                    ),
-                  ),
-                  _GroupingButton(
-                    routeFilters: routeFilters,
-                    currentGroupType: groupType,
-                    currentFilter: filterAccount,
-                    l10n: l10n,
-                  ),
-                  _MissingFieldsFilterButton(
-                    selected: routeFilters.missingFields,
-                    l10n: l10n,
-                    onChanged: (fields) {
-                      context.goPreservingSearch(
-                        TransactionsRoute.location(
-                          tags: routeFilters.tags,
-                          budgets: routeFilters.budgets,
-                          account: routeFilters.account,
-                          accounts: routeFilters.accounts,
-                          group: routeFilters.group,
-                          categories: routeFilters.categories,
-                          period: routeFilters.period,
-                          type: routeFilters.type,
-                          from: routeFilters.from != null
-                              ? StatsRouteFilters.formatDate(routeFilters.from!)
-                              : null,
-                          to: routeFilters.to != null
-                              ? StatsRouteFilters.formatDate(routeFilters.to!)
-                              : null,
-                          reconcile: routeFilters.reconcile,
-                          reconciledFilter: routeFilters.reconciledFilter,
-                          missingFields: fields,
-                        ),
-                      );
-                    },
-                  ),
-                  _ReconciledFilterButton(
-                    currentFilter: routeFilters.reconciledFilter,
-                    l10n: l10n,
-                    onSelected: (value) {
-                      context.goPreservingSearch(
-                        TransactionsRoute.location(
-                          tags: routeFilters.tags,
-                          budgets: routeFilters.budgets,
-                          account: routeFilters.account,
-                          accounts: routeFilters.accounts,
-                          group: routeFilters.group,
-                          categories: routeFilters.categories,
-                          period: routeFilters.period,
-                          type: routeFilters.type,
-                          from: routeFilters.from != null
-                              ? StatsRouteFilters.formatDate(routeFilters.from!)
-                              : null,
-                          to: routeFilters.to != null
-                              ? StatsRouteFilters.formatDate(routeFilters.to!)
-                              : null,
-                          reconcile: routeFilters.reconcile,
-                          reconciledFilter: value,
-                          missingFields: routeFilters.missingFields,
-                        ),
-                      );
-                    },
-                  ),
-                ],
+          ...phoneHeader,
+          if (!isPhone)
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(30, 30, 30, 0),
+              sliver: SliverToBoxAdapter(
+                child: EntityScreenHeader(
+                  title: fun.transactionsTitle,
+                  subtitle: subtitleParts.join(' · '),
+                  createLabel: fun.newTransaction,
+                  onCreate: () => _openNewTransaction(filterAccount),
+                  trailing: filterControls,
+                ),
               ),
+            ),
+          boxSliver(
+            TransactionTallyRow(
+              inLabel: l10n.income,
+              inValue: format.formatMoney(tally.moneyIn, tallyCurrency),
+              outLabel: l10n.expenseLabel,
+              outValue: format.formatMoney(tally.moneyOut, tallyCurrency),
             ),
           ),
           if (hasAnyActiveFilter)
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(30, 16, 30, 0),
+              padding: EdgeInsets.fromLTRB(pagePad, 16, pagePad, 0),
               sliver: SliverToBoxAdapter(
                 child: Wrap(
                   spacing: 8,
@@ -1251,7 +1454,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
             ),
           if (showBalanceCheck)
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(30, 16, 30, 0),
+              padding: EdgeInsets.fromLTRB(pagePad, 16, pagePad, 0),
               sliver: SliverToBoxAdapter(
                 child: AccountBalanceCheckPanel(
                   expectedBalance: selectedBalance ?? balance,
@@ -1322,33 +1525,40 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
                     accountName: filterAccount,
                   );
                   return SliverPadding(
-                    padding: const EdgeInsets.symmetric(horizontal: 30),
+                    padding: EdgeInsets.symmetric(horizontal: pagePad),
                     sliver: SliverMainAxisGroup(
                       slivers: [
                         SliverToBoxAdapter(
-                          child: Tooltip(
-                            message: futureShown
-                                ? l10n.tooltipCollapseDetails
-                                : l10n.tooltipExpandDetails,
-                            child: InkWell(
-                              onTap: toggleFutureCollapse,
-                              child: TransactionMonthHeader(
-                                label: l10n.futureTransactions,
-                                subtitle: l10n.transactionsCount(
-                                  futureTxs.length,
+                          child: isPhone
+                              ? ComingUpLink(
+                                  label: l10n.comingUpCount(futureTxs.length),
+                                  nextLabel: comingUpNextLabel,
+                                  expanded: futureShown,
+                                  onTap: toggleFutureCollapse,
+                                )
+                              : Tooltip(
+                                  message: futureShown
+                                      ? l10n.tooltipCollapseDetails
+                                      : l10n.tooltipExpandDetails,
+                                  child: InkWell(
+                                    onTap: toggleFutureCollapse,
+                                    child: TransactionMonthHeader(
+                                      label: l10n.futureTransactions,
+                                      subtitle: l10n.transactionsCount(
+                                        futureTxs.length,
+                                      ),
+                                      trailingLabel: format.formatSignedMoney(
+                                        futureSum,
+                                        futureTxs.first.currencySymbol,
+                                      ),
+                                      trailingColor: futureSum >= 0
+                                          ? colors.success
+                                          : colors.text,
+                                      expanded: futureShown,
+                                      interactive: false,
+                                    ),
+                                  ),
                                 ),
-                                trailingLabel: format.formatSignedMoney(
-                                  futureSum,
-                                  futureTxs.first.currencySymbol,
-                                ),
-                                trailingColor: futureSum >= 0
-                                    ? colors.success
-                                    : colors.text,
-                                expanded: futureShown,
-                                interactive: false,
-                              ),
-                            ),
-                          ),
                         ),
                         if (futureShown)
                           for (final group in listGroups.futureGroups)
@@ -1380,6 +1590,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
                                   toggleGroupCollapse('future:${group.key}'),
                               format: format,
                               balanceCheckSelection: balanceCheckSelection,
+                              phoneLayout: isPhone,
                             ),
                       ],
                     ),
@@ -1387,7 +1598,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
                 },
               ),
             SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 30),
+              padding: EdgeInsets.symmetric(horizontal: pagePad),
               sliver: SliverMainAxisGroup(
                 slivers: [
                   for (final group in listGroups.groups)
@@ -1433,6 +1644,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
                               ? SelectionCheckColors.selection(colors)
                               : null,
                           balanceCheckSelection: balanceCheckSelection,
+                          phoneLayout: isPhone,
                         );
                       },
                     ),

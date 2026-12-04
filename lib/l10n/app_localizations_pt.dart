@@ -79,6 +79,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsTitle => 'Definições';
 
   @override
+  String get settingsSubtitle =>
+      'Deixe do seu jeito e mantenha tudo funcionando';
+
+  @override
+  String get makeItYours => 'Deixe do seu jeito';
+
+  @override
+  String get languageAndFormats => 'Idioma e formatos';
+
+  @override
+  String get historySection => 'Histórico';
+
+  @override
   String appVersion(String version) {
     return 'Versão $version';
   }
@@ -929,6 +942,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get prognosisCurrentBalance => 'Current balance';
 
   @override
+  String get aheadTitle => 'Adiante';
+
+  @override
+  String get prognosisLowestPoint => 'Ponto mais baixo';
+
+  @override
+  String get prognosisWhereItEnds => 'Saldo final';
+
+  @override
   String get prognosisPredictedBalances => 'Predicted balances';
 
   @override
@@ -1012,6 +1034,20 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get transactionsTitle => 'Transações';
+
+  @override
+  String get activityTitle => 'Atividade';
+
+  @override
+  String comingUpCount(int count) {
+    return 'Próximas: $count';
+  }
+
+  @override
+  String get needsCategoryChip => 'Precisa de categoria';
+
+  @override
+  String get filtersTooltip => 'Filtros';
 
   @override
   String filteredBy(String account) {
@@ -1402,6 +1438,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get startDate => 'Start date';
+
+  @override
+  String get nextPayment => 'Próximo pagamento';
 
   @override
   String get repeats => 'Repeats';

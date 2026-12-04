@@ -222,8 +222,8 @@ class _CategoryCard extends ConsumerWidget {
       elevation: 0,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: colors.border),
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(color: colors.border, width: 1.5),
       ),
       child: InkWell(
         onTap: () =>
@@ -237,10 +237,12 @@ class _CategoryCard extends ConsumerWidget {
               Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(10),
+                    width: 44,
+                    height: 44,
+                    alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: colors.accent.acc.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                     child: Icon(
                       LucideIcons.folder,
@@ -408,8 +410,8 @@ class _TagCard extends ConsumerWidget {
       elevation: 0,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: colors.border),
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(color: colors.border, width: 1.5),
       ),
       child: InkWell(
         onTap: () => context.go(TransactionsRoute.location(tags: [tag.name])),
@@ -422,10 +424,12 @@ class _TagCard extends ConsumerWidget {
               Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(10),
+                    width: 44,
+                    height: 44,
+                    alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: colors.accent.hi.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                     child: Icon(
                       LucideIcons.tag,

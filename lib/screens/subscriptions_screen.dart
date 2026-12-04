@@ -430,7 +430,7 @@ class _SubscriptionCardState extends ConsumerState<_SubscriptionCard>
       onToggleExpand: _toggleExpand,
       expandedChild: _transactionsPanel(context),
       header: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -501,14 +501,25 @@ class _SubscriptionCardState extends ConsumerState<_SubscriptionCard>
               ),
               style: TextStyle(
                 fontFamily: AppTypography.figureFont,
-                fontSize: 18,
+                fontSize: 22,
                 fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(height: 8),
+            if (bill.active && plannedOccurrences().isNotEmpty) ...[
+              Text(
+                '${l10n.nextPayment}: ${format.formatMediumDate(plannedOccurrences().first.date)}',
+                style: TextStyle(
+                  color: colors.text2,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 4),
+            ],
             Text(
               '${l10n.startDate}: ${format.formatMediumDate(bill.date)}',
-              style: TextStyle(color: colors.text3, fontSize: 12),
+              style: TextStyle(color: colors.text3, fontSize: 13),
             ),
             if (bill.objectGroupTitle != null &&
                 bill.objectGroupTitle!.isNotEmpty) ...[
@@ -784,7 +795,7 @@ class _RecurringTransactionCardState
       onToggleExpand: _toggleExpand,
       expandedChild: _transactionsPanel(context),
       header: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

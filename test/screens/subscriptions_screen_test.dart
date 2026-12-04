@@ -85,6 +85,42 @@ void main() {
     expect(find.byTooltip('Duplicate'), findsWidgets);
   });
 
+  testWidgets('subscription card shows when its next payment is due', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final today = DateTime.now();
+    final nextDue = DateTime(
+      today.year,
+      today.month,
+      today.day,
+    ).add(const Duration(days: 3));
+    final streaming = Bill(
+      id: '2',
+      name: 'Streaming',
+      amountMin: 99,
+      amountMax: 99,
+      amountAvg: 99,
+      currencyCode: 'EUR',
+      currencySymbol: '€',
+      date: nextDue,
+      repeatFrequency: BillRepeatFrequency.monthly,
+      active: true,
+    );
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const SubscriptionsScreen(),
+        fireflyService: FakeFireflyService(bills: [streaming]),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Next payment'), findsOneWidget);
+  });
+
   testWidgets('SubscriptionsScreen opens create subscription dialog', (
     tester,
   ) async {

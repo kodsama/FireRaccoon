@@ -8,7 +8,7 @@ import '../models/people_models.dart';
 import '../providers/people_providers.dart';
 import '../providers/server_session_provider.dart';
 import '../theme/app_theme.dart';
-import '../widgets/fun_decorated_surface.dart';
+import '../widgets/auth_card.dart';
 import '../widgets/person_avatar.dart';
 
 /// Shown before the app shell whenever people exist and there is no active
@@ -159,88 +159,67 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final l10n = context.l10n;
     final colors = context.colors;
 
-    return Scaffold(
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 380),
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const FunLogo(width: 72, height: 72),
-                const SizedBox(height: 16),
-                Text(
-                  l10n.appTitle,
-                  style: Theme.of(context).textTheme.headlineSmall,
+    return AuthCard(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AuthHeader(title: l10n.appTitle, subtitle: l10n.loginSubtitle),
+          const SizedBox(height: 28),
+          TextField(
+            controller: _nameController,
+            autofillHints: const [AutofillHints.username],
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(labelText: l10n.username),
+            enabled: !_isSubmitting,
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _passwordController,
+            obscureText: _obscurePassword,
+            autofillHints: const [AutofillHints.password],
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _submit(),
+            decoration: InputDecoration(
+              labelText: l10n.password,
+              suffixIcon: IconButton(
+                icon: Icon(
+                  _obscurePassword ? LucideIcons.eye : LucideIcons.eyeOff,
+                  size: 18,
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  l10n.loginSubtitle,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: colors.text2, fontSize: 13),
-                ),
-                const SizedBox(height: 32),
-                TextField(
-                  controller: _nameController,
-                  autofillHints: const [AutofillHints.username],
-                  textInputAction: TextInputAction.next,
-                  decoration: InputDecoration(labelText: l10n.username),
-                  enabled: !_isSubmitting,
-                ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: _passwordController,
-                  obscureText: _obscurePassword,
-                  autofillHints: const [AutofillHints.password],
-                  textInputAction: TextInputAction.done,
-                  onSubmitted: (_) => _submit(),
-                  decoration: InputDecoration(
-                    labelText: l10n.password,
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscurePassword ? LucideIcons.eye : LucideIcons.eyeOff,
-                        size: 18,
-                      ),
-                      onPressed: () =>
-                          setState(() => _obscurePassword = !_obscurePassword),
-                    ),
-                  ),
-                  enabled: !_isSubmitting,
-                ),
-                if (_error != null) ...[
-                  const SizedBox(height: 12),
-                  Text(
-                    _error!,
-                    style: TextStyle(color: colors.danger, fontSize: 13),
-                  ),
-                ],
-                const SizedBox(height: 24),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: _isSubmitting ? null : _submit,
-                    child: _isSubmitting
-                        ? const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : Text(l10n.login),
-                  ),
-                ),
-                if (canBiometric) ...[
-                  const SizedBox(height: 12),
-                  TextButton.icon(
-                    onPressed: _isSubmitting ? null : _unlockWithBiometrics,
-                    icon: const Icon(LucideIcons.fingerprint, size: 18),
-                    label: Text(l10n.unlockWithBiometrics),
-                  ),
-                ],
-              ],
+                onPressed: () =>
+                    setState(() => _obscurePassword = !_obscurePassword),
+              ),
+            ),
+            enabled: !_isSubmitting,
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: 12),
+            Text(_error!, style: TextStyle(color: colors.danger, fontSize: 13)),
+          ],
+          const SizedBox(height: 24),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: _isSubmitting ? null : _submit,
+              child: _isSubmitting
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text(l10n.login),
             ),
           ),
-        ),
+          if (canBiometric) ...[
+            const SizedBox(height: 12),
+            TextButton.icon(
+              onPressed: _isSubmitting ? null : _unlockWithBiometrics,
+              icon: const Icon(LucideIcons.fingerprint, size: 18),
+              label: Text(l10n.unlockWithBiometrics),
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -250,63 +229,45 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final colors = context.colors;
     final lastId = ref.watch(peopleProvider).lastSessionPersonId;
 
-    return Scaffold(
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 420),
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const FunLogo(width: 72, height: 72),
-                const SizedBox(height: 16),
-                Text(
-                  l10n.appTitle,
-                  style: Theme.of(context).textTheme.headlineSmall,
+    return AuthCard(
+      maxWidth: 460,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AuthHeader(title: l10n.appTitle, subtitle: l10n.selectUserSubtitle),
+          const SizedBox(height: 24),
+          if (_error != null) ...[
+            Text(_error!, style: TextStyle(color: colors.danger, fontSize: 13)),
+            const SizedBox(height: 12),
+          ],
+          ...people.map((person) {
+            final isLast = person.id == lastId;
+            return Card(
+              margin: const EdgeInsets.only(bottom: 10),
+              child: ListTile(
+                minTileHeight: 68,
+                leading: PersonAvatar(person: person, radius: 22),
+                title: Text(person.name),
+                subtitle: Text(
+                  person.role == PersonRole.admin
+                      ? l10n.roleAdmin
+                      : person.role == PersonRole.user
+                      ? l10n.roleUser
+                      : l10n.roleViewer,
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  l10n.selectUserSubtitle,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: colors.text2, fontSize: 13),
-                ),
-                const SizedBox(height: 24),
-                if (_error != null) ...[
-                  Text(
-                    _error!,
-                    style: TextStyle(color: colors.danger, fontSize: 13),
-                  ),
-                  const SizedBox(height: 12),
-                ],
-                ...people.map((person) {
-                  final isLast = person.id == lastId;
-                  return Card(
-                    child: ListTile(
-                      leading: PersonAvatar(person: person, radius: 22),
-                      title: Text(person.name),
-                      subtitle: Text(
-                        person.role == PersonRole.admin
-                            ? l10n.roleAdmin
-                            : person.role == PersonRole.user
-                            ? l10n.roleUser
-                            : l10n.roleViewer,
-                      ),
-                      trailing: isLast
-                          ? Icon(
-                              LucideIcons.check,
-                              size: 18,
-                              color: colors.accent.acc,
-                            )
-                          : null,
-                      onTap: _isSubmitting ? null : () => _selectPerson(person),
-                    ),
-                  );
-                }),
-              ],
-            ),
-          ),
-        ),
+                trailing: isLast
+                    ? Icon(
+                        LucideIcons.check,
+                        size: 18,
+                        color: colors.accent.acc,
+                      )
+                    : null,
+                onTap: _isSubmitting ? null : () => _selectPerson(person),
+              ),
+            );
+          }),
+        ],
       ),
     );
   }

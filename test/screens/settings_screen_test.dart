@@ -55,6 +55,19 @@ void main() {
     expect(switchWidget.value, true);
   });
 
+  testWidgets('SettingsScreen names each section once', (tester) async {
+    addTearDown(tester.view.resetPhysicalSize);
+    tester.view.devicePixelRatio = 1.0;
+    tester.view.physicalSize = const Size(700, 6000);
+    await tester.pumpWidget(
+      await buildScreenTestApp(child: const SettingsScreen()),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Data & loading'), findsOneWidget);
+    expect(find.text('Advanced'), findsNothing);
+  });
+
   testWidgets('SettingsScreen enlarges text across the app', (tester) async {
     configureLargeScreen(tester);
     addTearDown(tester.view.resetPhysicalSize);

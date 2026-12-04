@@ -79,6 +79,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsTitle => '设置';
 
   @override
+  String get settingsSubtitle => '按你的喜好设置，并让它一直运转';
+
+  @override
+  String get makeItYours => '个性化设置';
+
+  @override
+  String get languageAndFormats => '语言和格式';
+
+  @override
+  String get historySection => '历史记录';
+
+  @override
   String appVersion(String version) {
     return '版本 $version';
   }
@@ -918,6 +930,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get prognosisCurrentBalance => '当前余额';
 
   @override
+  String get aheadTitle => '未来展望';
+
+  @override
+  String get prognosisLowestPoint => '最低点';
+
+  @override
+  String get prognosisWhereItEnds => '期末余额';
+
+  @override
   String get prognosisPredictedBalances => '预测余额';
 
   @override
@@ -1001,6 +1022,20 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get transactionsTitle => '交易';
+
+  @override
+  String get activityTitle => '动态';
+
+  @override
+  String comingUpCount(int count) {
+    return '即将到来：$count';
+  }
+
+  @override
+  String get needsCategoryChip => '需要分类';
+
+  @override
+  String get filtersTooltip => '筛选';
 
   @override
   String filteredBy(String account) {
@@ -1373,6 +1408,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get startDate => '开始日期';
+
+  @override
+  String get nextPayment => '下次付款';
 
   @override
   String get repeats => '重复';

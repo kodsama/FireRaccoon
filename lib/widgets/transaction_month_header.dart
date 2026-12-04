@@ -171,6 +171,7 @@ class SliverCollapsibleTransactionGroup extends ConsumerWidget {
     this.onSelectionToggle,
     this.checkColors,
     this.balanceCheckSelection,
+    this.phoneLayout = false,
   });
 
   final String label;
@@ -188,6 +189,10 @@ class SliverCollapsibleTransactionGroup extends ConsumerWidget {
   final SelectionCheckColors? checkColors;
   final BalanceCheckSelection? balanceCheckSelection;
 
+  /// Phone rows are always the compact card rows, since the table and grid
+  /// layouts need more width than a phone has.
+  final bool phoneLayout;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (transactions.isEmpty) {
@@ -195,7 +200,9 @@ class SliverCollapsibleTransactionGroup extends ConsumerWidget {
     }
     final colors = context.colors;
     final l10n = context.l10n;
-    final viewMode = ref.watch(viewModeProvider);
+    final viewMode = phoneLayout
+        ? ViewMode.compact
+        : ref.watch(viewModeProvider);
 
     return SliverMainAxisGroup(
       slivers: [
@@ -298,6 +305,7 @@ class SliverCollapsibleTransactionGroup extends ConsumerWidget {
             transaction: transaction,
             filterAccount: filterAccount,
             balanceCheckSelection: balanceCheckSelection,
+            phoneLayout: phoneLayout,
           );
         },
         separatorBuilder: (context, index) =>

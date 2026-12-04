@@ -612,6 +612,11 @@ class TransactionEntityCompactRow extends ConsumerStatefulWidget {
   final void Function(Transaction updated)? onTransactionPatched;
   final BalanceCheckSelection? balanceCheckSelection;
 
+  /// The phone list's row: an icon tile, the payee over its category, and the
+  /// amount on the right. Edit, duplicate and delete move under the row, where
+  /// a narrow screen has room for them.
+  final bool phoneLayout;
+
   const TransactionEntityCompactRow({
     super.key,
     required this.transaction,
@@ -619,6 +624,7 @@ class TransactionEntityCompactRow extends ConsumerStatefulWidget {
     this.onTransactionMutated,
     this.onTransactionPatched,
     this.balanceCheckSelection,
+    this.phoneLayout = false,
   });
 
   @override
@@ -678,6 +684,102 @@ class _TransactionEntityCompactRowState
     );
   }
 
+  /// The phone row header. The amount sits beside the payee so both stay on
+  /// one line at 390 logical pixels, and the category line takes what is left.
+  Widget _phoneHeader(
+    BuildContext context,
+    Transaction t,
+    double signedAmount,
+  ) {
+    final colors = context.colors;
+    final l10n = context.l10n;
+    final format = context.format;
+    final isIncome = signedAmount >= 0;
+    final displayAmount = signedAmount.abs();
+    final checked = t.isReconciled;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: isIncome ? colors.moneyInSoft : colors.iconBg,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(
+              isIncome ? LucideIcons.arrowDownLeft : LucideIcons.arrowUpRight,
+              size: 20,
+              color: isIncome ? colors.moneyInText : colors.iconFg,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  t.displayTitle(),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 15,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  t.displayCategorySummary(l10n),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 14, color: colors.text2),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                format.formatSignedMoney(
+                  isIncome ? displayAmount : -displayAmount,
+                  t.currencySymbol,
+                ),
+                style: TextStyle(
+                  fontFamily: AppTypography.figureFont,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 15,
+                  color: isIncome ? colors.moneyInText : colors.moneyOutText,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+              Text(
+                checked
+                    ? l10n.transactionReconciled
+                    : l10n.reconciliationUnreconciled,
+                style: TextStyle(fontSize: 12, color: colors.text3),
+              ),
+            ],
+          ),
+          _TransactionReconciledToggle(
+            transaction: t,
+            filterAccount: widget.filterAccount,
+            onPatched: widget.onTransactionPatched,
+            balanceCheckSelection: widget.balanceCheckSelection,
+          ),
+          ExpandChevron(
+            expanded: t.isSplitGroup ? _splitsExpanded : _expanded,
+            size: 16,
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -698,6 +800,19 @@ class _TransactionEntityCompactRowState
         expandedChild: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (widget.phoneLayout)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: EntityHeaderActions(
+                    iconSize: 18,
+                    onEdit: _openEdit,
+                    onDuplicate: _duplicate,
+                    onDelete: _delete,
+                  ),
+                ),
+              ),
             if (t.isSplitGroup && _splitsExpanded)
               SplitTransactionChildList(transaction: t, compact: true),
             if (_expanded)
@@ -720,116 +835,131 @@ class _TransactionEntityCompactRowState
               ),
           ],
         ),
-        header: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              // The row's fixed children need close to 390 logical pixels, and
-              // an expanded account card in the grid gives the panel about 270,
-              // where it overflowed by more than a hundred. Below the threshold
-              // the amount moves to the second line, which has slack. Hiding
-              // the edit cluster instead took the duplicate action away from
-              // the subscriptions view, which is narrower than it looks.
-              final amountFitsInline = constraints.maxWidth >= 390;
-              return Column(
-                children: [
-                  Row(
-                    children: [
-                      _TransactionTypeIcon(
-                        isIncome: isIncome,
-                        size: 24,
-                        iconSize: 12,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          t.displayTitle(),
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 13,
-                          ),
-                          overflow: TextOverflow.ellipsis,
+        header: widget.phoneLayout
+            ? _phoneHeader(context, t, signedAmount)
+            : Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 12,
+                ),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    // The row's fixed children need close to 390 logical pixels, and
+                    // an expanded account card in the grid gives the panel about 270,
+                    // where it overflowed by more than a hundred. Below the threshold
+                    // the amount moves to the second line, which has slack. Hiding
+                    // the edit cluster instead took the duplicate action away from
+                    // the subscriptions view, which is narrower than it looks.
+                    final amountFitsInline = constraints.maxWidth >= 390;
+                    return Column(
+                      children: [
+                        Row(
+                          children: [
+                            _TransactionTypeIcon(
+                              isIncome: isIncome,
+                              size: 24,
+                              iconSize: 12,
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                t.displayTitle(),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 13,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            if (t.isSplitGroup) ...[
+                              const SizedBox(width: 6),
+                              SplitCountBadge(count: t.splits.length),
+                            ],
+                            if (amountFitsInline) ...[
+                              const SizedBox(width: 6),
+                              Text(
+                                format.formatSignedMoney(
+                                  isIncome ? displayAmount : -displayAmount,
+                                  t.currencySymbol,
+                                ),
+                                style: TextStyle(
+                                  fontFamily: AppTypography.figureFont,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14,
+                                  color: isIncome
+                                      ? colors.success
+                                      : colors.text,
+                                ),
+                              ),
+                            ],
+                            const SizedBox(width: 4),
+                            EntityHeaderActions(
+                              iconSize: 16,
+                              onEdit: _openEdit,
+                              onDuplicate: _duplicate,
+                              onDelete: _delete,
+                            ),
+                            const SizedBox(width: 4),
+                            // Selection only via this control — row tap keeps expand/collapse
+                            // so browsing does not accidentally exclude reconciled journals.
+                            _TransactionReconciledToggle(
+                              transaction: t,
+                              filterAccount: widget.filterAccount,
+                              onPatched: widget.onTransactionPatched,
+                              balanceCheckSelection:
+                                  widget.balanceCheckSelection,
+                            ),
+                            const SizedBox(width: 4),
+                            ExpandChevron(
+                              expanded: t.isSplitGroup
+                                  ? _splitsExpanded
+                                  : _expanded,
+                              size: 16,
+                            ),
+                          ],
                         ),
-                      ),
-                      if (t.isSplitGroup) ...[
-                        const SizedBox(width: 6),
-                        SplitCountBadge(count: t.splits.length),
+                        const SizedBox(height: 6),
+                        Row(
+                          children: [
+                            const SizedBox(width: 36),
+                            Expanded(
+                              child: Text(
+                                l10n.transactionDateCategory(
+                                  t.displayCategorySummary(l10n),
+                                  format.formatMediumDate(t.date),
+                                ),
+                                style: TextStyle(
+                                  color: colors.text3,
+                                  fontSize: 11,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            // The amount steps down here when the first line has no
+                            // room for it. Truncating money would be worse than
+                            // moving it.
+                            if (!amountFitsInline)
+                              Text(
+                                format.formatSignedMoney(
+                                  isIncome ? displayAmount : -displayAmount,
+                                  t.currencySymbol,
+                                ),
+                                style: TextStyle(
+                                  fontFamily: AppTypography.figureFont,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 13,
+                                  color: isIncome
+                                      ? colors.success
+                                      : colors.text,
+                                ),
+                              ),
+                          ],
+                        ),
                       ],
-                      if (amountFitsInline) ...[
-                        const SizedBox(width: 6),
-                        Text(
-                          format.formatSignedMoney(
-                            isIncome ? displayAmount : -displayAmount,
-                            t.currencySymbol,
-                          ),
-                          style: TextStyle(
-                            fontFamily: AppTypography.figureFont,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 14,
-                            color: isIncome ? colors.success : colors.text,
-                          ),
-                        ),
-                      ],
-                      const SizedBox(width: 4),
-                      EntityHeaderActions(
-                        iconSize: 16,
-                        onEdit: _openEdit,
-                        onDuplicate: _duplicate,
-                        onDelete: _delete,
-                      ),
-                      const SizedBox(width: 4),
-                      // Selection only via this control — row tap keeps expand/collapse
-                      // so browsing does not accidentally exclude reconciled journals.
-                      _TransactionReconciledToggle(
-                        transaction: t,
-                        filterAccount: widget.filterAccount,
-                        onPatched: widget.onTransactionPatched,
-                        balanceCheckSelection: widget.balanceCheckSelection,
-                      ),
-                      const SizedBox(width: 4),
-                      ExpandChevron(
-                        expanded: t.isSplitGroup ? _splitsExpanded : _expanded,
-                        size: 16,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Row(
-                    children: [
-                      const SizedBox(width: 36),
-                      Expanded(
-                        child: Text(
-                          l10n.transactionDateCategory(
-                            t.displayCategorySummary(l10n),
-                            format.formatMediumDate(t.date),
-                          ),
-                          style: TextStyle(color: colors.text3, fontSize: 11),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      // The amount steps down here when the first line has no
-                      // room for it. Truncating money would be worse than
-                      // moving it.
-                      if (!amountFitsInline)
-                        Text(
-                          format.formatSignedMoney(
-                            isIncome ? displayAmount : -displayAmount,
-                            t.currencySymbol,
-                          ),
-                          style: TextStyle(
-                            fontFamily: AppTypography.figureFont,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 13,
-                            color: isIncome ? colors.success : colors.text,
-                          ),
-                        ),
-                    ],
-                  ),
-                ],
-              );
-            },
-          ),
-        ),
+                    );
+                  },
+                ),
+              ),
       ),
     );
   }

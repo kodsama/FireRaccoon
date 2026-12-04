@@ -244,6 +244,30 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settingsTitle;
 
+  /// No description provided for @settingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours, and keep it running'**
+  String get settingsSubtitle;
+
+  /// No description provided for @makeItYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get makeItYours;
+
+  /// No description provided for @languageAndFormats.
+  ///
+  /// In en, this message translates to:
+  /// **'Language and formats'**
+  String get languageAndFormats;
+
+  /// No description provided for @historySection.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get historySection;
+
   /// No description provided for @appVersion.
   ///
   /// In en, this message translates to:
@@ -1762,6 +1786,24 @@ abstract class AppLocalizations {
   /// **'Current balance'**
   String get prognosisCurrentBalance;
 
+  /// No description provided for @aheadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahead'**
+  String get aheadTitle;
+
+  /// No description provided for @prognosisLowestPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest point'**
+  String get prognosisLowestPoint;
+
+  /// No description provided for @prognosisWhereItEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it ends'**
+  String get prognosisWhereItEnds;
+
   /// No description provided for @prognosisPredictedBalances.
   ///
   /// In en, this message translates to:
@@ -1911,6 +1953,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transactions'**
   String get transactionsTitle;
+
+  /// No description provided for @activityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get activityTitle;
+
+  /// No description provided for @comingUpCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up: {count}'**
+  String comingUpCount(int count);
+
+  /// No description provided for @needsCategoryChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a category'**
+  String get needsCategoryChip;
+
+  /// No description provided for @filtersTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filtersTooltip;
 
   /// No description provided for @filteredBy.
   ///
@@ -2571,6 +2637,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start date'**
   String get startDate;
+
+  /// No description provided for @nextPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Next payment'**
+  String get nextPayment;
 
   /// No description provided for @repeats.
   ///
