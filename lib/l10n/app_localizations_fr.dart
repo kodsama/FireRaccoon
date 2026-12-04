@@ -79,6 +79,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsTitle => 'Paramètres';
 
   @override
+  String get settingsSubtitle => 'Personnalisez-le et gardez-le en marche';
+
+  @override
+  String get makeItYours => 'Personnalisez-le';
+
+  @override
+  String get languageAndFormats => 'Langue et formats';
+
+  @override
+  String get historySection => 'Historique';
+
+  @override
   String appVersion(String version) {
     return 'Version $version';
   }

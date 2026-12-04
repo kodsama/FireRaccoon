@@ -23,6 +23,10 @@
   "fireflyDisconnected": "Firefly III · disconnected",
   "fireflyConnectionChecking": "Firefly III · checking…",
   "settingsTitle": "Settings",
+  "settingsSubtitle": "Make it yours, and keep it running",
+  "makeItYours": "Make it yours",
+  "languageAndFormats": "Language and formats",
+  "historySection": "History",
   "appVersion": "Version {version}",
   "@appVersion": {
     "placeholders": {

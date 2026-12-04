@@ -244,6 +244,30 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settingsTitle;
 
+  /// No description provided for @settingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours, and keep it running'**
+  String get settingsSubtitle;
+
+  /// No description provided for @makeItYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get makeItYours;
+
+  /// No description provided for @languageAndFormats.
+  ///
+  /// In en, this message translates to:
+  /// **'Language and formats'**
+  String get languageAndFormats;
+
+  /// No description provided for @historySection.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get historySection;
+
   /// No description provided for @appVersion.
   ///
   /// In en, this message translates to:

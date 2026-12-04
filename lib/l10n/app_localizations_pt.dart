@@ -79,6 +79,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsTitle => 'Definições';
 
   @override
+  String get settingsSubtitle =>
+      'Deixe do seu jeito e mantenha tudo funcionando';
+
+  @override
+  String get makeItYours => 'Deixe do seu jeito';
+
+  @override
+  String get languageAndFormats => 'Idioma e formatos';
+
+  @override
+  String get historySection => 'Histórico';
+
+  @override
   String appVersion(String version) {
     return 'Versão $version';
   }

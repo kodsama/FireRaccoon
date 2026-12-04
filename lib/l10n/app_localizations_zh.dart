@@ -79,6 +79,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsTitle => '设置';
 
   @override
+  String get settingsSubtitle => '按你的喜好设置，并让它一直运转';
+
+  @override
+  String get makeItYours => '个性化设置';
+
+  @override
+  String get languageAndFormats => '语言和格式';
+
+  @override
+  String get historySection => '历史记录';
+
+  @override
   String appVersion(String version) {
     return '版本 $version';
   }

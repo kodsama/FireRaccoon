@@ -79,6 +79,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTitle => 'Settings';
 
   @override
+  String get settingsSubtitle => 'Make it yours, and keep it running';
+
+  @override
+  String get makeItYours => 'Make it yours';
+
+  @override
+  String get languageAndFormats => 'Language and formats';
+
+  @override
+  String get historySection => 'History';
+
+  @override
   String appVersion(String version) {
     return 'Version $version';
   }

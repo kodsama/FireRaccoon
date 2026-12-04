@@ -79,6 +79,18 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settingsTitle => 'Inställningar';
 
   @override
+  String get settingsSubtitle => 'Gör den till din egen och håll igång';
+
+  @override
+  String get makeItYours => 'Gör den till din egen';
+
+  @override
+  String get languageAndFormats => 'Språk och format';
+
+  @override
+  String get historySection => 'Historik';
+
+  @override
   String appVersion(String version) {
     return 'Version $version';
   }

@@ -79,6 +79,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsTitle => '設定';
 
   @override
+  String get settingsSubtitle => '自分好みに整えて、快適に使い続けましょう';
+
+  @override
+  String get makeItYours => '自分好みにする';
+
+  @override
+  String get languageAndFormats => '言語と表示形式';
+
+  @override
+  String get historySection => '履歴';
+
+  @override
   String appVersion(String version) {
     return 'バージョン $version';
   }
