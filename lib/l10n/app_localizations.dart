@@ -1972,6 +1972,36 @@ abstract class AppLocalizations {
   /// **'Needs a category'**
   String get needsCategoryChip;
 
+  /// No description provided for @categoriesNeedCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction needs a category.} other{{count} transactions need a category.}}'**
+  String categoriesNeedCategory(int count);
+
+  /// No description provided for @categoriesSortIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort it'**
+  String get categoriesSortIt;
+
+  /// No description provided for @categoriesMoneyOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Money out'**
+  String get categoriesMoneyOut;
+
+  /// No description provided for @categoriesMoneyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Money in'**
+  String get categoriesMoneyIn;
+
+  /// No description provided for @categoriesUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'usual {amount}'**
+  String categoriesUsual(String amount);
+
   /// No description provided for @filtersTooltip.
   ///
   /// In en, this message translates to:

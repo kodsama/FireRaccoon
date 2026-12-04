@@ -1035,6 +1035,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get needsCategoryChip => '需要分类';
 
   @override
+  String categoriesNeedCategory(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '有 $count 笔交易需要分类。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoriesSortIt => '去整理';
+
+  @override
+  String get categoriesMoneyOut => '支出';
+
+  @override
+  String get categoriesMoneyIn => '收入';
+
+  @override
+  String categoriesUsual(String amount) {
+    return '通常 $amount';
+  }
+
+  @override
   String get filtersTooltip => '筛选';
 
   @override

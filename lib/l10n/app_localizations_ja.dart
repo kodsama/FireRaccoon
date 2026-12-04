@@ -1035,6 +1035,30 @@ class AppLocalizationsJa extends AppLocalizations {
   String get needsCategoryChip => 'カテゴリーが未設定';
 
   @override
+  String categoriesNeedCategory(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'カテゴリーが必要な取引が$count件あります。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoriesSortIt => '整理する';
+
+  @override
+  String get categoriesMoneyOut => '出ていくお金';
+
+  @override
+  String get categoriesMoneyIn => '入ってくるお金';
+
+  @override
+  String categoriesUsual(String amount) {
+    return 'いつもは$amount';
+  }
+
+  @override
   String get filtersTooltip => 'フィルター';
 
   @override

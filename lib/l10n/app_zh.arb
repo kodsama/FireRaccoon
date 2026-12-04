@@ -519,6 +519,11 @@
   "activityTitle": "动态",
   "comingUpCount": "即将到来：{count}",
   "needsCategoryChip": "需要分类",
+  "categoriesNeedCategory": "{count, plural, other{有 {count} 笔交易需要分类。}}",
+  "categoriesSortIt": "去整理",
+  "categoriesMoneyOut": "支出",
+  "categoriesMoneyIn": "收入",
+  "categoriesUsual": "通常 {amount}",
   "filtersTooltip": "筛选",
   "filteredBy": "筛选条件：{account}",
   "@filteredBy": {

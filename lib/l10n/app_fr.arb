@@ -519,6 +519,11 @@
   "activityTitle": "Activité",
   "comingUpCount": "À venir : {count}",
   "needsCategoryChip": "Catégorie manquante",
+  "categoriesNeedCategory": "{count, plural, =1{1 transaction a besoin d'une catégorie.} other{{count} transactions ont besoin d'une catégorie.}}",
+  "categoriesSortIt": "Les trier",
+  "categoriesMoneyOut": "Argent sorti",
+  "categoriesMoneyIn": "Argent entré",
+  "categoriesUsual": "habituel {amount}",
   "filtersTooltip": "Filtres",
   "filteredBy": "Filtré par : {account}",
   "@filteredBy": {

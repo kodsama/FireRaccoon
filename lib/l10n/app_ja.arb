@@ -519,6 +519,11 @@
   "activityTitle": "アクティビティ",
   "comingUpCount": "今後: {count}",
   "needsCategoryChip": "カテゴリーが未設定",
+  "categoriesNeedCategory": "{count, plural, other{カテゴリーが必要な取引が{count}件あります。}}",
+  "categoriesSortIt": "整理する",
+  "categoriesMoneyOut": "出ていくお金",
+  "categoriesMoneyIn": "入ってくるお金",
+  "categoriesUsual": "いつもは{amount}",
   "filtersTooltip": "フィルター",
   "filteredBy": "絞り込み: {account}",
   "@filteredBy": {

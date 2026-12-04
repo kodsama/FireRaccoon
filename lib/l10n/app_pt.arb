@@ -519,6 +519,11 @@
   "activityTitle": "Atividade",
   "comingUpCount": "Próximas: {count}",
   "needsCategoryChip": "Precisa de categoria",
+  "categoriesNeedCategory": "{count, plural, =1{1 transação precisa de categoria.} other{{count} transações precisam de categoria.}}",
+  "categoriesSortIt": "Resolver",
+  "categoriesMoneyOut": "Dinheiro que saiu",
+  "categoriesMoneyIn": "Dinheiro que entrou",
+  "categoriesUsual": "habitual {amount}",
   "filtersTooltip": "Filtros",
   "filteredBy": "Filtrado por: {account}",
   "@filteredBy": {

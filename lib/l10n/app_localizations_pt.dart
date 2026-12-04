@@ -1047,6 +1047,31 @@ class AppLocalizationsPt extends AppLocalizations {
   String get needsCategoryChip => 'Precisa de categoria';
 
   @override
+  String categoriesNeedCategory(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transações precisam de categoria.',
+      one: '1 transação precisa de categoria.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoriesSortIt => 'Resolver';
+
+  @override
+  String get categoriesMoneyOut => 'Dinheiro que saiu';
+
+  @override
+  String get categoriesMoneyIn => 'Dinheiro que entrou';
+
+  @override
+  String categoriesUsual(String amount) {
+    return 'habitual $amount';
+  }
+
+  @override
   String get filtersTooltip => 'Filtros';
 
   @override

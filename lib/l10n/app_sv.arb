@@ -519,6 +519,11 @@
   "activityTitle": "Aktivitet",
   "comingUpCount": "Kommande: {count}",
   "needsCategoryChip": "Behöver kategori",
+  "categoriesNeedCategory": "{count, plural, =1{1 transaktion behöver en kategori.} other{{count} transaktioner behöver en kategori.}}",
+  "categoriesSortIt": "Sortera",
+  "categoriesMoneyOut": "Pengar ut",
+  "categoriesMoneyIn": "Pengar in",
+  "categoriesUsual": "vanligt {amount}",
   "filtersTooltip": "Filter",
   "filteredBy": "Filtrerat på: {account}",
   "@filteredBy": {
