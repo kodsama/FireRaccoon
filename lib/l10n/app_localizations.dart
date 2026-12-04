@@ -2644,6 +2644,36 @@ abstract class AppLocalizations {
   /// **'Next payment'**
   String get nextPayment;
 
+  /// No description provided for @subscriptionsEveryMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get subscriptionsEveryMonth;
+
+  /// No description provided for @subscriptionsEveryYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Every year'**
+  String get subscriptionsEveryYear;
+
+  /// No description provided for @subscriptionsActiveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 subscription} other{{count} subscriptions}}'**
+  String subscriptionsActiveCount(int count);
+
+  /// No description provided for @subscriptionsCalendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}, day by day'**
+  String subscriptionsCalendarTitle(String month);
+
+  /// No description provided for @subscriptionsCalendarLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Money out'**
+  String get subscriptionsCalendarLegend;
+
   /// No description provided for @repeats.
   ///
   /// In en, this message translates to:

@@ -49,7 +49,7 @@ void main() {
       // Linked transactions are hidden until the card is expanded.
       expect(find.text('July rent payment'), findsNothing);
 
-      await tester.tap(find.text('Monthly Rent').first);
+      await tester.tap(find.text('Monthly Rent').last);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
 
@@ -76,7 +76,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Monthly Rent').first);
+    await tester.tap(find.text('Monthly Rent').last);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
@@ -118,7 +118,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Next payment'), findsOneWidget);
+    expect(find.textContaining('Next payment:'), findsOneWidget);
   });
 
   testWidgets('SubscriptionsScreen opens create subscription dialog', (

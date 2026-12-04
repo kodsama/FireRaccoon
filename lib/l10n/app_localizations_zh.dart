@@ -1413,6 +1413,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nextPayment => '下次付款';
 
   @override
+  String get subscriptionsEveryMonth => '每月';
+
+  @override
+  String get subscriptionsEveryYear => '每年';
+
+  @override
+  String subscriptionsActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个订阅',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subscriptionsCalendarTitle(String month) {
+    return '$month，逐日查看';
+  }
+
+  @override
+  String get subscriptionsCalendarLegend => '支出';
+
+  @override
   String get repeats => '重复';
 
   @override

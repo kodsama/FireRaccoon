@@ -1434,6 +1434,31 @@ class AppLocalizationsSv extends AppLocalizations {
   String get nextPayment => 'Nästa betalning';
 
   @override
+  String get subscriptionsEveryMonth => 'Varje månad';
+
+  @override
+  String get subscriptionsEveryYear => 'Varje år';
+
+  @override
+  String subscriptionsActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prenumerationer',
+      one: '1 prenumeration',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subscriptionsCalendarTitle(String month) {
+    return '$month, dag för dag';
+  }
+
+  @override
+  String get subscriptionsCalendarLegend => 'Pengar ut';
+
+  @override
   String get repeats => 'Repeats';
 
   @override

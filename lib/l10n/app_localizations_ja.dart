@@ -1414,6 +1414,30 @@ class AppLocalizationsJa extends AppLocalizations {
   String get nextPayment => '次の支払い';
 
   @override
+  String get subscriptionsEveryMonth => '毎月';
+
+  @override
+  String get subscriptionsEveryYear => '毎年';
+
+  @override
+  String subscriptionsActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件のサブスクリプション',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subscriptionsCalendarTitle(String month) {
+    return '$month、日ごと';
+  }
+
+  @override
+  String get subscriptionsCalendarLegend => '支出';
+
+  @override
   String get repeats => '繰り返し';
 
   @override

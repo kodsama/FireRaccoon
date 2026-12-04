@@ -1443,6 +1443,31 @@ class AppLocalizationsPt extends AppLocalizations {
   String get nextPayment => 'Próximo pagamento';
 
   @override
+  String get subscriptionsEveryMonth => 'Todos os meses';
+
+  @override
+  String get subscriptionsEveryYear => 'Todos os anos';
+
+  @override
+  String subscriptionsActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count assinaturas',
+      one: '1 assinatura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subscriptionsCalendarTitle(String month) {
+    return '$month, dia a dia';
+  }
+
+  @override
+  String get subscriptionsCalendarLegend => 'Dinheiro que sai';
+
+  @override
   String get repeats => 'Repeats';
 
   @override

@@ -22,6 +22,7 @@ import '../widgets/expandable_entity_shell.dart';
 import '../widgets/transactions_expanded_panel.dart';
 import '../widgets/recurring_transaction_form_dialog.dart';
 import '../widgets/subscription_form_dialog.dart';
+import '../widgets/subscription_summary.dart';
 
 enum _RecurringEntryKind { subscription, recurringTransaction }
 
@@ -120,7 +121,7 @@ class SubscriptionsScreen extends ConsumerWidget {
   }
 }
 
-class _CombinedList extends StatelessWidget {
+class _CombinedList extends ConsumerWidget {
   final AsyncValue<List<Bill>> billsAsync;
   final AsyncValue<List<Recurrence>> recurrencesAsync;
   final String searchQuery;
@@ -132,7 +133,7 @@ class _CombinedList extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final colors = context.colors;
 
@@ -169,31 +170,42 @@ class _CombinedList extends StatelessWidget {
 
     return SingleChildScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
-      child: EntityListLayout(
-        gridItems: entries
-            .map(
-              (entry) => switch (entry.kind) {
-                _RecurringEntryKind.subscription => _SubscriptionCard(
-                  bill: entry.bill!,
-                ),
-                _RecurringEntryKind.recurringTransaction =>
-                  _RecurringTransactionCard(recurrence: entry.recurrence!),
-              },
-            )
-            .toList(),
-        compactItems: entries
-            .map(
-              (entry) => switch (entry.kind) {
-                _RecurringEntryKind.subscription => _SubscriptionCompactRow(
-                  bill: entry.bill!,
-                ),
-                _RecurringEntryKind.recurringTransaction =>
-                  _RecurringTransactionCompactRow(
-                    recurrence: entry.recurrence!,
-                  ),
-              },
-            )
-            .toList(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SubscriptionSummary(
+            bills: bills,
+            format: ref.watch(localeFormattingProvider),
+            now: DateTime.now(),
+          ),
+          if (bills.any((b) => b.active)) const SizedBox(height: 24),
+          EntityListLayout(
+            gridItems: entries
+                .map(
+                  (entry) => switch (entry.kind) {
+                    _RecurringEntryKind.subscription => _SubscriptionCard(
+                      bill: entry.bill!,
+                    ),
+                    _RecurringEntryKind.recurringTransaction =>
+                      _RecurringTransactionCard(recurrence: entry.recurrence!),
+                  },
+                )
+                .toList(),
+            compactItems: entries
+                .map(
+                  (entry) => switch (entry.kind) {
+                    _RecurringEntryKind.subscription => _SubscriptionCompactRow(
+                      bill: entry.bill!,
+                    ),
+                    _RecurringEntryKind.recurringTransaction =>
+                      _RecurringTransactionCompactRow(
+                        recurrence: entry.recurrence!,
+                      ),
+                  },
+                )
+                .toList(),
+          ),
+        ],
       ),
     );
   }
