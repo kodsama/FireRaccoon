@@ -1680,6 +1680,22 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get budgetPaceAhead => 'Före takten';
+
+  @override
+  String budgetLandsNear(String amount) {
+    return 'Landar runt $amount';
+  }
+
+  @override
+  String budgetPerDayLeft(String amount) {
+    return '$amount per dag kvar';
+  }
+
+  @override
+  String get budgetTodayMark => 'Var dagens datum hamnar i perioden';
+
+  @override
   String budgetPerPeriod(String amount, String period) {
     return '$amount per $period';
   }

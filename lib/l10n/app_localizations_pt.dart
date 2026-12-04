@@ -1688,6 +1688,22 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get budgetPaceAhead => 'Acima do ritmo';
+
+  @override
+  String budgetLandsNear(String amount) {
+    return 'Deve ficar perto de $amount';
+  }
+
+  @override
+  String budgetPerDayLeft(String amount) {
+    return '$amount por dia restantes';
+  }
+
+  @override
+  String get budgetTodayMark => 'Onde fica hoje no período';
+
+  @override
   String budgetPerPeriod(String amount, String period) {
     return '$amount por $period';
   }

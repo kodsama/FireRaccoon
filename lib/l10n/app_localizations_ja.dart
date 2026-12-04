@@ -1652,6 +1652,22 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get budgetPaceAhead => 'ペースが速い';
+
+  @override
+  String budgetLandsNear(String amount) {
+    return '$amount 前後になりそう';
+  }
+
+  @override
+  String budgetPerDayLeft(String amount) {
+    return '1日あたり残り $amount';
+  }
+
+  @override
+  String get budgetTodayMark => '期間の中での今日の位置';
+
+  @override
   String budgetPerPeriod(String amount, String period) {
     return '$period あたり $amount';
   }

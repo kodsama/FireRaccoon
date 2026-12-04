@@ -3106,6 +3106,30 @@ abstract class AppLocalizations {
   /// **'{amount} left'**
   String leftInBudget(String amount);
 
+  /// No description provided for @budgetPaceAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahead of pace'**
+  String get budgetPaceAhead;
+
+  /// No description provided for @budgetLandsNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Lands near {amount}'**
+  String budgetLandsNear(String amount);
+
+  /// No description provided for @budgetPerDayLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a day left'**
+  String budgetPerDayLeft(String amount);
+
+  /// No description provided for @budgetTodayMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Where today falls in the period'**
+  String get budgetTodayMark;
+
   /// No description provided for @budgetPerPeriod.
   ///
   /// In en, this message translates to:

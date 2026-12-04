@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -17,6 +18,7 @@ import '../utils/app_feedback.dart';
 import '../utils/search_filter.dart';
 import '../utils/create_flows.dart';
 import '../widgets/budget_form_dialog.dart';
+import '../widgets/budget_pace.dart';
 import '../widgets/confirmation_dialog.dart';
 import '../widgets/entity_header_actions.dart';
 import '../widgets/entity_list_layout.dart';
@@ -517,6 +519,12 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
     final progress = periodLimit > 0 ? spent / periodLimit : 0.0;
     final isOver = periodLimit > 0 && spent > periodLimit;
     final remaining = periodLimit - spent;
+    final pace = budgetPace(
+      spent: spent,
+      limit: periodLimit,
+      range: widget.filters.dateRange,
+      now: clock.now(),
+    );
     final budgetInfo = _budgetInfoLine(
       budget: b,
       filters: widget.filters,
@@ -644,16 +652,10 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
               ],
             ),
             const SizedBox(height: 16),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: LinearProgressIndicator(
-                value: progress.clamp(0.0, 1.0),
-                minHeight: 8,
-                backgroundColor: colors.surface2,
-                valueColor: AlwaysStoppedAnimation<Color>(
-                  isOver ? colors.danger : colors.accent.acc,
-                ),
-              ),
+            BudgetPaceBar(
+              progress: progress,
+              pace: pace,
+              todayLabel: l10n.budgetTodayMark,
             ),
             const SizedBox(height: 16),
             Row(
@@ -670,6 +672,15 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
                   style: TextStyle(
                     color: isOver ? colors.danger : colors.text2,
                     fontSize: 13,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: BudgetPaceNote(
+                    pace: pace,
+                    isOver: isOver,
+                    remaining: remaining,
+                    format: (v) => format.formatMoney(v, currencySymbol),
                   ),
                 ),
                 ExpandChevron(expanded: _expanded),

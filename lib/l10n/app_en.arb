@@ -990,6 +990,12 @@
     }
   },
   "leftInBudget": "{amount} left",
+  "budgetPaceAhead": "Ahead of pace",
+  "budgetLandsNear": "Lands near {amount}",
+  "@budgetLandsNear": {"placeholders": {"amount": {"type": "String"}}},
+  "budgetPerDayLeft": "{amount} a day left",
+  "@budgetPerDayLeft": {"placeholders": {"amount": {"type": "String"}}},
+  "budgetTodayMark": "Where today falls in the period",
   "@leftInBudget": {
     "placeholders": {
       "amount": {

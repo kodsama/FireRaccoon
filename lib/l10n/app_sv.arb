@@ -975,6 +975,10 @@
     }
   },
   "leftInBudget": "{amount} kvar",
+  "budgetPaceAhead": "Före takten",
+  "budgetLandsNear": "Landar runt {amount}",
+  "budgetPerDayLeft": "{amount} per dag kvar",
+  "budgetTodayMark": "Var dagens datum hamnar i perioden",
   "@leftInBudget": {
     "placeholders": {
       "amount": {

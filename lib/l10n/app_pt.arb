@@ -975,6 +975,10 @@
     }
   },
   "leftInBudget": "{amount} restantes",
+  "budgetPaceAhead": "Acima do ritmo",
+  "budgetLandsNear": "Deve ficar perto de {amount}",
+  "budgetPerDayLeft": "{amount} por dia restantes",
+  "budgetTodayMark": "Onde fica hoje no período",
   "@leftInBudget": {
     "placeholders": {
       "amount": {

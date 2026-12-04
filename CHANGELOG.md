@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   in, the difference is shown as drawn from savings. It replaces the
   spending-only donut, and the cash-flow chart now uses the same blue for
   money in and orange for money out.
+- Each budget's bar carries a mark for where today falls in the period, and
+  once a fifth of it has passed, a line saying where spending lands at this
+  rate. Earlier on it shows what is left to spend each day instead. A budget
+  running ahead of the calendar turns amber and says so before it goes over.
 - On a phone, a bottom bar puts Home, Activity, Budgets and More under the
   thumb, with a button in the middle to add a transaction. The header keeps
   search on a row of its own instead of squeezing it beside the controls.

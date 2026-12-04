@@ -1651,6 +1651,22 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get budgetPaceAhead => '超出进度';
+
+  @override
+  String budgetLandsNear(String amount) {
+    return '预计约 $amount';
+  }
+
+  @override
+  String budgetPerDayLeft(String amount) {
+    return '每天还剩 $amount';
+  }
+
+  @override
+  String get budgetTodayMark => '今天在这段时间中的位置';
+
+  @override
   String budgetPerPeriod(String amount, String period) {
     return '每$period $amount';
   }

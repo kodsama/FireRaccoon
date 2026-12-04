@@ -975,6 +975,10 @@
     }
   },
   "leftInBudget": "剩余 {amount}",
+  "budgetPaceAhead": "超出进度",
+  "budgetLandsNear": "预计约 {amount}",
+  "budgetPerDayLeft": "每天还剩 {amount}",
+  "budgetTodayMark": "今天在这段时间中的位置",
   "@leftInBudget": {
     "placeholders": {
       "amount": {

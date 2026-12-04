@@ -975,6 +975,10 @@
     }
   },
   "leftInBudget": "残り {amount}",
+  "budgetPaceAhead": "ペースが速い",
+  "budgetLandsNear": "{amount} 前後になりそう",
+  "budgetPerDayLeft": "1日あたり残り {amount}",
+  "budgetTodayMark": "期間の中での今日の位置",
   "@leftInBudget": {
     "placeholders": {
       "amount": {
