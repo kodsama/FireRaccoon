@@ -49,7 +49,9 @@ at a time, or expect that failure and rerun.
 The pre-commit hook is the whole CI gate: format, analyze, the engine, mcp and
 app_backend suites, the full Flutter suite with coverage, then the coverage
 buckets. It takes minutes and saturates the machine. Several agents committing
-at once do not deadlock, they simply queue behind each other's CPU.
+at once do not deadlock, they simply queue behind each other's CPU. When the
+machine is busy enough that test files fail while loading, commit with
+`PRECOMMIT_JOBS=2 git commit ...` to cap the test workers.
 
 `dev` and `main` are refused as worktree branches. Both only ever move through
 merges.
