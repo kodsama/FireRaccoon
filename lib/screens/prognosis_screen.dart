@@ -10,11 +10,14 @@ import '../models/tag.dart';
 import '../providers/data_providers.dart';
 import '../providers/prognosis_settings_provider.dart';
 import '../providers/dashboard_stats_providers.dart';
+import '../providers/theme_provider.dart';
 import '../providers/undo_history_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n_extensions.dart';
+import '../widgets/ahead_cushion.dart';
+import '../widgets/ahead_what_if.dart';
 import '../widgets/entity_list_layout.dart';
 import '../widgets/loading_body.dart';
 import '../widgets/name_filter_dialog.dart';
@@ -41,7 +44,23 @@ class PrognosisView extends ConsumerStatefulWidget {
 }
 
 class _PrognosisViewState extends ConsumerState<PrognosisView> {
+  static const _cushionKey = 'aheadCushion';
+
   String? _selectedAccountId;
+  late double? _cushion = ref
+      .read(sharedPreferencesProvider)
+      .getDouble(_cushionKey);
+  AheadWhatIf? _whatIf;
+
+  void _setCushion(double? value) {
+    setState(() => _cushion = value);
+    final prefs = ref.read(sharedPreferencesProvider);
+    if (value == null) {
+      prefs.remove(_cushionKey);
+    } else {
+      prefs.setDouble(_cushionKey, value);
+    }
+  }
 
   /// Accounts worth forecasting: open, and with a forecast to show.
   ///
@@ -116,6 +135,7 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                   prognosis: selected,
                   account: selectedAccount,
                   format: format,
+                  cushion: _cushion,
                 ),
                 const SizedBox(height: 16),
               ],
@@ -127,6 +147,8 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                 visibleAccounts: visibleAccounts,
                 selectedAccountId: selectedId,
                 format: format,
+                cushion: _cushion,
+                whatIf: _whatIf,
                 marginPercent: settings.marginPercent,
                 horizon: settings.horizon,
                 customHorizonDate: settings.customHorizonDate,
@@ -193,6 +215,44 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                 },
               ),
               if (selected != null && selectedAccount != null) ...[
+                const SizedBox(height: 16),
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final cushionCard = AheadCushionCard(
+                      key: ValueKey('cushion-$selectedId'),
+                      cushion: _cushion,
+                      currency: selectedAccount.currencySymbol,
+                      timeline: selected.timeline,
+                      onChanged: _setCushion,
+                    );
+                    final whatIfCard = AheadWhatIfCard(
+                      key: ValueKey('whatif-$selectedId'),
+                      timeline: selected.timeline,
+                      currency: selectedAccount.currencySymbol,
+                      format: format,
+                      onChanged: (value) => setState(() => _whatIf = value),
+                    );
+                    if (constraints.maxWidth < 720) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          cushionCard,
+                          const SizedBox(height: 12),
+                          whatIfCard,
+                        ],
+                      );
+                    }
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: cushionCard),
+                        const SizedBox(width: 12),
+                        Expanded(child: whatIfCard),
+                      ],
+                    );
+                  },
+                ),
+                const SizedBox(height: 20),
                 _UpcomingPanel(
                   events: selected.events,
                   horizonEnd: prognosis.horizonEnd,
@@ -274,6 +334,8 @@ class _ChartPanel extends StatelessWidget {
   final List<Account> visibleAccounts;
   final String? selectedAccountId;
   final LocaleFormatting format;
+  final double? cushion;
+  final AheadWhatIf? whatIf;
   final double marginPercent;
   final PrognosisHorizon horizon;
   final DateTime? customHorizonDate;
@@ -289,6 +351,8 @@ class _ChartPanel extends StatelessWidget {
     required this.visibleAccounts,
     required this.selectedAccountId,
     required this.format,
+    required this.cushion,
+    required this.whatIf,
     required this.marginPercent,
     required this.horizon,
     required this.customHorizonDate,
@@ -394,6 +458,19 @@ class _ChartPanel extends StatelessWidget {
                 markerEndOfMonth: prognosis.endOfThisMonth,
                 markerEndOfNextMonth: prognosis.endOfNextMonth,
                 horizonEnd: prognosis.horizonEnd,
+                cushion: cushion,
+                cushionLabel: cushion == null
+                    ? null
+                    : l10n.aheadCushionLine(
+                        format.formatMoney(
+                          cushion!,
+                          selectedAccount!.currencySymbol,
+                          decimalDigits: 0,
+                        ),
+                      ),
+                whatIf: whatIf == null
+                    ? null
+                    : applyWhatIf(selected!.timeline, whatIf!),
                 formatValue: (value) => format.formatMoney(
                   value,
                   selectedAccount!.currencySymbol,
@@ -1269,11 +1346,13 @@ class _KeyMoments extends StatelessWidget {
   final AccountPrognosis prognosis;
   final Account account;
   final LocaleFormatting format;
+  final double? cushion;
 
   const _KeyMoments({
     required this.prognosis,
     required this.account,
     required this.format,
+    required this.cushion,
   });
 
   @override
@@ -1305,11 +1384,18 @@ class _KeyMoments extends StatelessWidget {
           lowest?.expected ?? prognosis.currentBalance,
           currency,
         ),
-        note: lowest == null ? null : dateFormat.format(lowest.date),
+        note: lowest == null
+            ? null
+            : cushion != null && lowest.expected < cushion!
+            ? '${dateFormat.format(lowest.date)}. ${l10n.aheadCushionBelow}'
+            : dateFormat.format(lowest.date),
         background: colors.surface,
         border: colors.border,
         labelColor: colors.danger,
-        valueColor: lowest != null && lowest.expected < 0
+        valueColor:
+            lowest != null &&
+                (lowest.expected < 0 ||
+                    (cushion != null && lowest.expected < cushion!))
             ? colors.danger
             : colors.text,
         noteColor: colors.text2,

@@ -945,6 +945,53 @@ class AppLocalizationsPt extends AppLocalizations {
   String get aheadTitle => 'Adiante';
 
   @override
+  String get aheadCushionTitle => 'A sua almofada';
+
+  @override
+  String get aheadCushionHint => 'O saldo abaixo do qual nunca quer ficar.';
+
+  @override
+  String get aheadCushionBelow => 'Fica abaixo da sua almofada';
+
+  @override
+  String get aheadCushionAbove => 'Fica acima da sua almofada';
+
+  @override
+  String aheadCushionLine(String amount) {
+    return 'A sua almofada, $amount';
+  }
+
+  @override
+  String get aheadWhatIfTitle => 'E se?';
+
+  @override
+  String get aheadWhatIfHint =>
+      'Junte um valor para ver como a linha muda. Nada é guardado.';
+
+  @override
+  String get aheadWhatIfAmount => 'Valor';
+
+  @override
+  String get aheadWhatIfSignHint => 'Use um menos para dinheiro que sai.';
+
+  @override
+  String get aheadWhatIfOnce => 'Uma vez';
+
+  @override
+  String get aheadWhatIfMonthly => 'Todos os meses';
+
+  @override
+  String aheadWhatIfResult(String low, String base, String end) {
+    return 'O ponto mais baixo seria $low, em vez de $base. Terminaria em $end.';
+  }
+
+  @override
+  String get aheadWhatIfClear => 'Limpar';
+
+  @override
+  String get aheadCushionField => 'Almofada';
+
+  @override
   String get prognosisLowestPoint => 'Ponto mais baixo';
 
   @override

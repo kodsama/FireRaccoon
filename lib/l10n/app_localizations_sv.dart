@@ -943,6 +943,53 @@ class AppLocalizationsSv extends AppLocalizations {
   String get aheadTitle => 'Framöver';
 
   @override
+  String get aheadCushionTitle => 'Din buffert';
+
+  @override
+  String get aheadCushionHint => 'Saldot du aldrig vill hamna under.';
+
+  @override
+  String get aheadCushionBelow => 'Går under din buffert';
+
+  @override
+  String get aheadCushionAbove => 'Håller sig över din buffert';
+
+  @override
+  String aheadCushionLine(String amount) {
+    return 'Din buffert, $amount';
+  }
+
+  @override
+  String get aheadWhatIfTitle => 'Tänk om?';
+
+  @override
+  String get aheadWhatIfHint =>
+      'Lägg till ett belopp för att se hur linjen ändras. Inget sparas.';
+
+  @override
+  String get aheadWhatIfAmount => 'Belopp';
+
+  @override
+  String get aheadWhatIfSignHint => 'Använd minus för pengar som går ut.';
+
+  @override
+  String get aheadWhatIfOnce => 'En gång';
+
+  @override
+  String get aheadWhatIfMonthly => 'Varje månad';
+
+  @override
+  String aheadWhatIfResult(String low, String base, String end) {
+    return 'Lägsta punkten blir $low i stället för $base. Du slutar på $end.';
+  }
+
+  @override
+  String get aheadWhatIfClear => 'Rensa';
+
+  @override
+  String get aheadCushionField => 'Buffert';
+
+  @override
   String get prognosisLowestPoint => 'Lägsta punkt';
 
   @override

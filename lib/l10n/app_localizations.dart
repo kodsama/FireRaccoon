@@ -1792,6 +1792,90 @@ abstract class AppLocalizations {
   /// **'Ahead'**
   String get aheadTitle;
 
+  /// No description provided for @aheadCushionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cushion'**
+  String get aheadCushionTitle;
+
+  /// No description provided for @aheadCushionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The balance you never want to dip under.'**
+  String get aheadCushionHint;
+
+  /// No description provided for @aheadCushionBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Dips below your cushion'**
+  String get aheadCushionBelow;
+
+  /// No description provided for @aheadCushionAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays above your cushion'**
+  String get aheadCushionAbove;
+
+  /// No description provided for @aheadCushionLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cushion, {amount}'**
+  String aheadCushionLine(String amount);
+
+  /// No description provided for @aheadWhatIfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What if?'**
+  String get aheadWhatIfTitle;
+
+  /// No description provided for @aheadWhatIfHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an amount to see how the line changes. Nothing is saved.'**
+  String get aheadWhatIfHint;
+
+  /// No description provided for @aheadWhatIfAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get aheadWhatIfAmount;
+
+  /// No description provided for @aheadWhatIfSignHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a minus for money going out.'**
+  String get aheadWhatIfSignHint;
+
+  /// No description provided for @aheadWhatIfOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'One-off'**
+  String get aheadWhatIfOnce;
+
+  /// No description provided for @aheadWhatIfMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get aheadWhatIfMonthly;
+
+  /// No description provided for @aheadWhatIfResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest point would be {low}, not {base}. You would end at {end}.'**
+  String aheadWhatIfResult(String low, String base, String end);
+
+  /// No description provided for @aheadWhatIfClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get aheadWhatIfClear;
+
+  /// No description provided for @aheadCushionField.
+  ///
+  /// In en, this message translates to:
+  /// **'Cushion'**
+  String get aheadCushionField;
+
   /// No description provided for @prognosisLowestPoint.
   ///
   /// In en, this message translates to:

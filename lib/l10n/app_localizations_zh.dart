@@ -933,6 +933,52 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aheadTitle => '未来展望';
 
   @override
+  String get aheadCushionTitle => '你的缓冲金';
+
+  @override
+  String get aheadCushionHint => '你不希望余额低于的底线。';
+
+  @override
+  String get aheadCushionBelow => '会跌破你的缓冲金';
+
+  @override
+  String get aheadCushionAbove => '保持在缓冲金之上';
+
+  @override
+  String aheadCushionLine(String amount) {
+    return '你的缓冲金,$amount';
+  }
+
+  @override
+  String get aheadWhatIfTitle => '如果呢?';
+
+  @override
+  String get aheadWhatIfHint => '输入一个金额,看看曲线怎么变。不会保存。';
+
+  @override
+  String get aheadWhatIfAmount => '金额';
+
+  @override
+  String get aheadWhatIfSignHint => '支出请用负数。';
+
+  @override
+  String get aheadWhatIfOnce => '一次性';
+
+  @override
+  String get aheadWhatIfMonthly => '每月';
+
+  @override
+  String aheadWhatIfResult(String low, String base, String end) {
+    return '最低点将是 $low,而不是 $base。最终余额为 $end。';
+  }
+
+  @override
+  String get aheadWhatIfClear => '清除';
+
+  @override
+  String get aheadCushionField => '缓冲金';
+
+  @override
   String get prognosisLowestPoint => '最低点';
 
   @override

@@ -943,6 +943,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aheadTitle => 'Ahead';
 
   @override
+  String get aheadCushionTitle => 'Your cushion';
+
+  @override
+  String get aheadCushionHint => 'The balance you never want to dip under.';
+
+  @override
+  String get aheadCushionBelow => 'Dips below your cushion';
+
+  @override
+  String get aheadCushionAbove => 'Stays above your cushion';
+
+  @override
+  String aheadCushionLine(String amount) {
+    return 'Your cushion, $amount';
+  }
+
+  @override
+  String get aheadWhatIfTitle => 'What if?';
+
+  @override
+  String get aheadWhatIfHint =>
+      'Add an amount to see how the line changes. Nothing is saved.';
+
+  @override
+  String get aheadWhatIfAmount => 'Amount';
+
+  @override
+  String get aheadWhatIfSignHint => 'Use a minus for money going out.';
+
+  @override
+  String get aheadWhatIfOnce => 'One-off';
+
+  @override
+  String get aheadWhatIfMonthly => 'Every month';
+
+  @override
+  String aheadWhatIfResult(String low, String base, String end) {
+    return 'Lowest point would be $low, not $base. You would end at $end.';
+  }
+
+  @override
+  String get aheadWhatIfClear => 'Clear';
+
+  @override
+  String get aheadCushionField => 'Cushion';
+
+  @override
   String get prognosisLowestPoint => 'Lowest point';
 
   @override

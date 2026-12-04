@@ -933,6 +933,52 @@ class AppLocalizationsJa extends AppLocalizations {
   String get aheadTitle => '今後の見通し';
 
   @override
+  String get aheadCushionTitle => 'クッション';
+
+  @override
+  String get aheadCushionHint => 'これ以下にしたくない残高です。';
+
+  @override
+  String get aheadCushionBelow => 'クッションを下回ります';
+
+  @override
+  String get aheadCushionAbove => 'クッションを上回ったままです';
+
+  @override
+  String aheadCushionLine(String amount) {
+    return 'クッション、$amount';
+  }
+
+  @override
+  String get aheadWhatIfTitle => 'もしも?';
+
+  @override
+  String get aheadWhatIfHint => '金額を入れると線がどう変わるか見られます。保存はされません。';
+
+  @override
+  String get aheadWhatIfAmount => '金額';
+
+  @override
+  String get aheadWhatIfSignHint => '出ていくお金はマイナスで入力します。';
+
+  @override
+  String get aheadWhatIfOnce => '1回だけ';
+
+  @override
+  String get aheadWhatIfMonthly => '毎月';
+
+  @override
+  String aheadWhatIfResult(String low, String base, String end) {
+    return '最低点は$baseではなく$lowになります。最終残高は$endです。';
+  }
+
+  @override
+  String get aheadWhatIfClear => 'クリア';
+
+  @override
+  String get aheadCushionField => 'クッション';
+
+  @override
   String get prognosisLowestPoint => '最低残高';
 
   @override

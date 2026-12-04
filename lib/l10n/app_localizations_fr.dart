@@ -945,6 +945,55 @@ class AppLocalizationsFr extends AppLocalizations {
   String get aheadTitle => 'À venir';
 
   @override
+  String get aheadCushionTitle => 'Votre coussin';
+
+  @override
+  String get aheadCushionHint =>
+      'Le solde sous lequel vous ne voulez jamais descendre.';
+
+  @override
+  String get aheadCushionBelow => 'Passe sous votre coussin';
+
+  @override
+  String get aheadCushionAbove => 'Reste au-dessus de votre coussin';
+
+  @override
+  String aheadCushionLine(String amount) {
+    return 'Votre coussin, $amount';
+  }
+
+  @override
+  String get aheadWhatIfTitle => 'Et si ?';
+
+  @override
+  String get aheadWhatIfHint =>
+      'Ajoutez un montant pour voir la courbe changer. Rien n\'est enregistré.';
+
+  @override
+  String get aheadWhatIfAmount => 'Montant';
+
+  @override
+  String get aheadWhatIfSignHint =>
+      'Mettez un moins pour une sortie d\'argent.';
+
+  @override
+  String get aheadWhatIfOnce => 'Une fois';
+
+  @override
+  String get aheadWhatIfMonthly => 'Chaque mois';
+
+  @override
+  String aheadWhatIfResult(String low, String base, String end) {
+    return 'Le point le plus bas serait $low, au lieu de $base. Vous finiriez à $end.';
+  }
+
+  @override
+  String get aheadWhatIfClear => 'Effacer';
+
+  @override
+  String get aheadCushionField => 'Coussin';
+
+  @override
   String get prognosisLowestPoint => 'Point le plus bas';
 
   @override
