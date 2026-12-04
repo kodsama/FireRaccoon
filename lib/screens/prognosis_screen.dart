@@ -95,43 +95,30 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
+                l10n.aheadTitle,
+                style: context.textTheme.titleLarge?.copyWith(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
                 l10n.prognosisSummaryHint,
                 style: TextStyle(
-                  fontSize: 12,
-                  color: context.colors.text3,
+                  fontSize: 14,
+                  color: context.colors.text2,
                   height: 1.35,
                 ),
               ),
-              const SizedBox(height: 14),
-              _InclusionPanel(
-                inclusion: settings.inclusion,
-                categories: [
-                  for (final category
-                      in ref.watch(categoriesProvider).value ??
-                          const <Category>[])
-                    category.name,
-                ],
-                tags: [
-                  for (final tag
-                      in ref.watch(tagsProvider).value ?? const <Tag>[])
-                    tag.name,
-                ],
-                onChanged: (inclusion) {
-                  final previous = settings.inclusion;
-                  ref
-                      .read(prognosisSettingsProvider.notifier)
-                      .setInclusion(inclusion);
-                  ref
-                      .read(undoHistoryProvider.notifier)
-                      .record(
-                        title: 'Projection inclusion changed',
-                        details: 'Projection inclusion options updated',
-                        type: UndoActionType.prognosisInclusion,
-                        undoPayload: previous.toJson(),
-                        redoPayload: inclusion.toJson(),
-                      );
-                },
-              ),
+              const SizedBox(height: 20),
+              if (selected != null && selectedAccount != null) ...[
+                _KeyMoments(
+                  prognosis: selected,
+                  account: selectedAccount,
+                  format: format,
+                ),
+                const SizedBox(height: 16),
+              ],
               const SizedBox(height: 14),
               _ChartPanel(
                 prognosis: prognosis,
@@ -205,7 +192,15 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                       );
                 },
               ),
-              const SizedBox(height: 20),
+              if (selected != null && selectedAccount != null) ...[
+                _UpcomingPanel(
+                  events: selected.events,
+                  horizonEnd: prognosis.horizonEnd,
+                  account: selectedAccount,
+                  format: format,
+                ),
+                const SizedBox(height: 20),
+              ],
               Text(l10n.yourAccounts, style: context.textTheme.titleLarge),
               const SizedBox(height: 16),
               EntityListLayout(
@@ -233,6 +228,36 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                       ),
                     )
                     .toList(),
+              ),
+              const SizedBox(height: 20),
+              _InclusionPanel(
+                inclusion: settings.inclusion,
+                categories: [
+                  for (final category
+                      in ref.watch(categoriesProvider).value ??
+                          const <Category>[])
+                    category.name,
+                ],
+                tags: [
+                  for (final tag
+                      in ref.watch(tagsProvider).value ?? const <Tag>[])
+                    tag.name,
+                ],
+                onChanged: (inclusion) {
+                  final previous = settings.inclusion;
+                  ref
+                      .read(prognosisSettingsProvider.notifier)
+                      .setInclusion(inclusion);
+                  ref
+                      .read(undoHistoryProvider.notifier)
+                      .record(
+                        title: 'Projection inclusion changed',
+                        details: 'Projection inclusion options updated',
+                        type: UndoActionType.prognosisInclusion,
+                        undoPayload: previous.toJson(),
+                        redoPayload: inclusion.toJson(),
+                      );
+                },
               ),
             ],
           ),
@@ -278,7 +303,7 @@ class _ChartPanel extends StatelessWidget {
     final colors = context.colors;
     final l10n = context.l10n;
 
-    return Card(
+    return _Panel(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
         child: Column(
@@ -286,31 +311,45 @@ class _ChartPanel extends StatelessWidget {
           children: [
             Text(
               l10n.prognosisPredictedBalances,
-              style: context.textTheme.titleSmall,
+              style: context.textTheme.titleMedium,
             ),
             const SizedBox(height: 12),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: _AccountPicker(
-                    accounts: visibleAccounts,
-                    selectedAccountId: selectedAccountId,
-                    label: l10n.prognosisSelectAccount,
-                    onAccountChanged: onAccountChanged,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _HorizonPicker(
-                    horizon: horizon,
-                    customDate: customHorizonDate,
-                    format: format,
-                    onHorizonChanged: onHorizonChanged,
-                    onCustomDateChanged: onCustomDateChanged,
-                  ),
-                ),
-              ],
+            LayoutBuilder(
+              builder: (context, constraints) {
+                // On a phone the two pickers each get half a row, too narrow for
+                // an account name, so they stack.
+                final account = _AccountPicker(
+                  accounts: visibleAccounts,
+                  selectedAccountId: selectedAccountId,
+                  label: l10n.prognosisSelectAccount,
+                  onAccountChanged: onAccountChanged,
+                );
+                final horizonPicker = _HorizonPicker(
+                  horizon: horizon,
+                  customDate: customHorizonDate,
+                  format: format,
+                  onHorizonChanged: onHorizonChanged,
+                  onCustomDateChanged: onCustomDateChanged,
+                );
+                if (constraints.maxWidth < 520) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      account,
+                      const SizedBox(height: 12),
+                      horizonPicker,
+                    ],
+                  );
+                }
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: account),
+                    const SizedBox(width: 12),
+                    Expanded(child: horizonPicker),
+                  ],
+                );
+              },
             ),
             const SizedBox(height: 10),
             Row(
@@ -556,7 +595,7 @@ class _InclusionPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
-    return Card(
+    return _Panel(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
         child: Column(
@@ -1200,6 +1239,332 @@ class _AccountPickerState extends State<_AccountPicker> {
       onSelected: (id) {
         if (id != null) widget.onAccountChanged(id);
       },
+    );
+  }
+}
+
+/// White card with the rounded border the Ahead cards share.
+class _Panel extends StatelessWidget {
+  final Widget child;
+
+  const _Panel({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Container(
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: colors.border, width: 1.5),
+      ),
+      child: child,
+    );
+  }
+}
+
+/// The three numbers read before the chart: where the account stands now,
+/// how low it dips, and where it lands at the end of the horizon.
+class _KeyMoments extends StatelessWidget {
+  final AccountPrognosis prognosis;
+  final Account account;
+  final LocaleFormatting format;
+
+  const _KeyMoments({
+    required this.prognosis,
+    required this.account,
+    required this.format,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final l10n = context.l10n;
+    final currency = account.currencySymbol;
+    final dateFormat = DateFormat.yMMMd();
+    final timeline = prognosis.timeline;
+    final lowest = timeline.isEmpty
+        ? null
+        : timeline.reduce((a, b) => b.expected < a.expected ? b : a);
+    final end = timeline.lastOrNull;
+
+    final tiles = [
+      _MomentTile(
+        label: l10n.historySectionToday,
+        value: format.formatMoney(prognosis.currentBalance, currency),
+        note: l10n.prognosisCurrentBalance,
+        background: colors.accent.deep,
+        labelColor: colors.accent.hi,
+        valueColor: colors.accent.onAcc,
+        noteColor: colors.accent.hi,
+      ),
+      _MomentTile(
+        label: l10n.prognosisLowestPoint,
+        icon: LucideIcons.arrowDown,
+        value: format.formatMoney(
+          lowest?.expected ?? prognosis.currentBalance,
+          currency,
+        ),
+        note: lowest == null ? null : dateFormat.format(lowest.date),
+        background: colors.surface,
+        border: colors.border,
+        labelColor: colors.danger,
+        valueColor: lowest != null && lowest.expected < 0
+            ? colors.danger
+            : colors.text,
+        noteColor: colors.text2,
+      ),
+      _MomentTile(
+        label: l10n.prognosisWhereItEnds,
+        icon: LucideIcons.arrowUp,
+        value: format.formatMoney(
+          end?.expected ?? prognosis.currentBalance,
+          currency,
+        ),
+        note: end == null ? null : dateFormat.format(end.date),
+        background: colors.surface,
+        border: colors.border,
+        labelColor: colors.accent.acc,
+        valueColor: colors.text,
+        noteColor: colors.text2,
+      ),
+    ];
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final wide = constraints.maxWidth >= 640;
+        return Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          children: [
+            for (final tile in tiles)
+              SizedBox(
+                width: wide
+                    ? (constraints.maxWidth - 24) / 3
+                    : constraints.maxWidth,
+                child: tile,
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _MomentTile extends StatelessWidget {
+  final String label;
+  final IconData? icon;
+  final String value;
+  final String? note;
+  final Color background;
+  final Color? border;
+  final Color labelColor;
+  final Color valueColor;
+  final Color noteColor;
+
+  const _MomentTile({
+    required this.label,
+    this.icon,
+    required this.value,
+    this.note,
+    required this.background,
+    this.border,
+    required this.labelColor,
+    required this.valueColor,
+    required this.noteColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(24),
+        border: border == null ? null : Border.all(color: border!, width: 1.5),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              if (icon != null) ...[
+                Icon(icon, size: 18, color: labelColor),
+                const SizedBox(width: 6),
+              ],
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                  color: labelColor,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            value,
+            style: TextStyle(
+              fontFamily: AppTypography.figureFont,
+              fontSize: 28,
+              fontWeight: FontWeight.w700,
+              color: valueColor,
+            ),
+          ),
+          if (note != null) ...[
+            const SizedBox(height: 4),
+            Text(note!, style: TextStyle(fontSize: 14, color: noteColor)),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Money due in or out on the selected account, up to the horizon's end.
+///
+/// Capped at [_upcomingLimit] rows: the list sits beside a chart that already
+/// shows the whole span, so a long run of rows would bury the rest of the page.
+class _UpcomingPanel extends StatelessWidget {
+  static const _upcomingLimit = 8;
+
+  final List<PrognosisEvent> events;
+  final DateTime? horizonEnd;
+  final Account account;
+  final LocaleFormatting format;
+
+  const _UpcomingPanel({
+    required this.events,
+    required this.horizonEnd,
+    required this.account,
+    required this.format,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final l10n = context.l10n;
+    final today = DateTime.now();
+    final start = DateTime(today.year, today.month, today.day);
+    final end = horizonEnd;
+    final upcoming =
+        events
+            .where(
+              (event) =>
+                  !event.date.isBefore(start) &&
+                  (end == null || !event.date.isAfter(end)),
+            )
+            .toList()
+          ..sort((a, b) => a.date.compareTo(b.date));
+    final shown = upcoming.take(_upcomingLimit).toList();
+    final dateFormat = DateFormat.MMMd();
+
+    return _Panel(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l10n.upcoming, style: context.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            if (shown.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Text(
+                  l10n.nothingScheduledAhead,
+                  style: TextStyle(color: colors.text3),
+                ),
+              )
+            else
+              for (final (index, event) in shown.indexed)
+                _UpcomingRow(
+                  date: dateFormat.format(event.date),
+                  description: event.description,
+                  amount: format.formatMoney(
+                    event.expectedDelta,
+                    account.currencySymbol,
+                  ),
+                  incoming: event.expectedDelta > 0,
+                  showDivider: index < shown.length - 1,
+                ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _UpcomingRow extends StatelessWidget {
+  final String date;
+  final String description;
+  final String amount;
+  final bool incoming;
+  final bool showDivider;
+
+  const _UpcomingRow({
+    required this.date,
+    required this.description,
+    required this.amount,
+    required this.incoming,
+    required this.showDivider,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Container(
+      constraints: const BoxConstraints(minHeight: 56),
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      decoration: BoxDecoration(
+        border: showDivider
+            ? Border(bottom: BorderSide(color: colors.divider))
+            : null,
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: incoming ? colors.successSoft : colors.iconBg,
+              borderRadius: BorderRadius.circular(15),
+            ),
+            child: Icon(
+              incoming ? LucideIcons.arrowDownLeft : LucideIcons.arrowUpRight,
+              size: 20,
+              color: incoming ? colors.success : colors.iconFg,
+            ),
+          ),
+          const SizedBox(width: 14),
+          SizedBox(
+            width: 64,
+            child: Text(
+              date,
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                color: colors.text2,
+              ),
+            ),
+          ),
+          Expanded(
+            child: Text(
+              description,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Text(
+            amount,
+            style: TextStyle(
+              fontFamily: AppTypography.figureFont,
+              fontWeight: FontWeight.w700,
+              color: incoming ? colors.success : colors.text,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
