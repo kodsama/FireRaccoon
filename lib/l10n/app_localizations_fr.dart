@@ -1832,9 +1832,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get budgetCadenceYearly => 'an';
 
   @override
-  String get viewPeriod => 'Période affichée';
-
-  @override
   String get budgetAmount => 'Montant du budget';
 
   @override
@@ -1948,27 +1945,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get transfers => 'Virements';
 
   @override
-  String get expensePeriodWeek => 'Cette semaine';
-
-  @override
-  String get expensePeriodMonth => 'Ce mois-ci';
-
-  @override
-  String get expensePeriodQuarter => 'Ce trimestre';
-
-  @override
-  String get expensePeriodSemester => 'Ce semestre';
-
-  @override
-  String get expensePeriodYear => 'Cette année';
-
-  @override
-  String get expensePeriodLastYear => 'Année dernière';
-
-  @override
-  String get expensePeriodLast3Years => '3 dernières années';
-
-  @override
   String get expensePeriodAll => 'Tout';
 
   @override
@@ -2006,6 +1982,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get dashboardPeriodAll => 'Tout';
+
+  @override
+  String get periodPrevious => 'Période précédente';
+
+  @override
+  String get periodNext => 'Période suivante';
+
+  @override
+  String get periodChoose => 'Choisir la période';
 
   @override
   String get deltaComparisonPreviousWeek => 'semaine précédente';
@@ -2321,13 +2306,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String transactionPageSizeValue(int count) {
     return '$count par page';
   }
-
-  @override
-  String get defaultPeriod => 'Default period';
-
-  @override
-  String get defaultPeriodDescription =>
-      'Applied when opening the dashboard, expenses, income, transfers, and transactions.';
 
   @override
   String get customDateRange => 'Plage personnalisée';
@@ -4367,12 +4345,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String statsQuarterLabel(int quarter, int year) {
-    final intl.NumberFormat yearNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String yearString = yearNumberFormat.format(year);
-
-    return 'T$quarter $yearString';
+    return 'T$quarter $year';
   }
 
   @override

@@ -1,10 +1,12 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 import 'auth_provider.dart';
 import 'data_providers.dart';
+import 'selected_period_provider.dart';
 import 'transaction_page_size_provider.dart';
 
 /// How far from the scroll edge (px) before the next page is requested.
@@ -91,6 +93,13 @@ class PaginatedTransactionsNotifier
       }
     });
     ref.listen(authProvider, (_, _) => _scheduleLoad(), fireImmediately: true);
+    // The list is the shared period's pages: a new period starts again from
+    // page 1 of its own range, rather than paging on past the old one.
+    ref.listen(selectedPeriodProvider, (previous, next) {
+      if (previous != null && previous != next) {
+        Future.microtask(refresh);
+      }
+    });
     return PaginatedTransactionsState(accountName: _accountName);
   }
 
@@ -316,6 +325,9 @@ class PaginatedTransactionsNotifier
         throw const FireflyNotConnectedException();
       }
 
+      final window = ref
+          .read(selectedPeriodProvider)
+          .range(reference: clock.now());
       final TransactionPageResult result;
       if (accountName != null) {
         final accountId = await _resolveAccountId(accountName);
@@ -324,11 +336,15 @@ class PaginatedTransactionsNotifier
           accountId,
           page: page,
           limit: _pageSize,
+          start: window.start,
+          end: window.end,
         );
       } else {
         result = await service.getTransactionsPage(
           page: page,
           limit: _pageSize,
+          start: window.start,
+          end: window.end,
         );
       }
 

@@ -6,8 +6,6 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart'
 import 'app_localizations.dart';
 import 'fun_l10n.dart';
 import '../providers/undo_history_provider.dart';
-import '../router/dashboard_route.dart';
-import '../router/stats_route.dart';
 import '../router/projection_route.dart';
 import '../utils/locale_formatting.dart';
 import '../utils/password_policy.dart';
@@ -41,49 +39,42 @@ String localizedAccountRole(AppLocalizations l10n, String role) {
 
 String _deltaArrow(double percent) => percent >= 0 ? '↑ ' : '↓ ';
 
+/// The comparison for [period] as a label: the earlier period's name for a
+/// preset, or its dates for a custom range.
 String localizedDashboardComparisonLabel(
   AppLocalizations l10n,
-  LocaleFormatting format, {
-  required DashboardPeriod period,
-  DateTime? customFrom,
-  DateTime? customTo,
-  DateTime? reference,
-}) {
-  if (customFrom != null || customTo != null) {
-    final comparison = previousDashboardPeriodRange(
-      period: period,
-      customFrom: customFrom,
-      customTo: customTo,
-      reference: reference,
-    );
-    if (comparison?.start == null) {
-      return l10n.deltaComparisonCustomPeriod;
-    }
-    final inclusiveEnd = comparison!.end != null
-        ? comparison.end!.subtract(const Duration(days: 1))
-        : null;
-    return format.formatDateRange(
-      comparison.start,
-      inclusiveEnd,
-      ellipsis: l10n.dateEllipsis,
-      separator: l10n.dateRangeSeparator,
-    );
+  LocaleFormatting format,
+  PeriodSelection period,
+) {
+  if (period case PresetPeriod(:final period)) {
+    return switch (period) {
+      DashboardPeriod.thisWeek ||
+      DashboardPeriod.lastWeek => l10n.deltaComparisonPreviousWeek,
+      DashboardPeriod.thisMonth ||
+      DashboardPeriod.lastMonth => l10n.deltaComparisonPreviousMonth,
+      DashboardPeriod.thisQuarter ||
+      DashboardPeriod.lastQuarter => l10n.deltaComparisonPreviousQuarter,
+      DashboardPeriod.thisYear ||
+      DashboardPeriod.lastYear => l10n.deltaComparisonPreviousYear,
+      DashboardPeriod.last2Years => l10n.deltaComparisonPrevious2Years,
+      DashboardPeriod.last5Years => l10n.deltaComparisonPrevious5Years,
+      DashboardPeriod.last10Years => l10n.deltaComparisonPrevious10Years,
+      DashboardPeriod.all => l10n.deltaComparisonCustomPeriod,
+    };
   }
 
-  return switch (period) {
-    DashboardPeriod.thisWeek ||
-    DashboardPeriod.lastWeek => l10n.deltaComparisonPreviousWeek,
-    DashboardPeriod.thisMonth ||
-    DashboardPeriod.lastMonth => l10n.deltaComparisonPreviousMonth,
-    DashboardPeriod.thisQuarter ||
-    DashboardPeriod.lastQuarter => l10n.deltaComparisonPreviousQuarter,
-    DashboardPeriod.thisYear ||
-    DashboardPeriod.lastYear => l10n.deltaComparisonPreviousYear,
-    DashboardPeriod.last2Years => l10n.deltaComparisonPrevious2Years,
-    DashboardPeriod.last5Years => l10n.deltaComparisonPrevious5Years,
-    DashboardPeriod.last10Years => l10n.deltaComparisonPrevious10Years,
-    DashboardPeriod.all => l10n.deltaComparisonCustomPeriod,
-  };
+  final comparison = period.previous();
+  final start = comparison?.start;
+  if (comparison == null || start == null) {
+    return l10n.deltaComparisonCustomPeriod;
+  }
+  final end = comparison.end;
+  return format.formatDateRange(
+    start,
+    end?.subtract(const Duration(days: 1)),
+    ellipsis: l10n.dateEllipsis,
+    separator: l10n.dateRangeSeparator,
+  );
 }
 
 String formatDeltaLabel(
@@ -132,34 +123,6 @@ extension DashboardPeriodL10n on DashboardPeriod {
     DashboardPeriod.last5Years => l10n.dashboardPeriodLast5Years,
     DashboardPeriod.last10Years => l10n.dashboardPeriodLast10Years,
     DashboardPeriod.all => l10n.dashboardPeriodAll,
-  };
-}
-
-extension DashboardRouteFiltersL10n on DashboardRouteFilters {
-  String localizedPeriodLabel(AppLocalizations l10n, LocaleFormatting format) {
-    if (hasCustomDateRange) {
-      return format.formatDateRange(
-        from,
-        to,
-        ellipsis: l10n.dateEllipsis,
-        separator: l10n.dateRangeSeparator,
-      );
-    }
-    return period.localizedLabel(l10n);
-  }
-}
-
-extension ExpensePeriodL10n on ExpensePeriod {
-  String localizedLabel(AppLocalizations l10n) => switch (this) {
-    ExpensePeriod.week => l10n.expensePeriodWeek,
-    ExpensePeriod.month => l10n.expensePeriodMonth,
-    ExpensePeriod.lastMonth => l10n.dashboardPeriodLastMonth,
-    ExpensePeriod.quarter => l10n.expensePeriodQuarter,
-    ExpensePeriod.semester => l10n.expensePeriodSemester,
-    ExpensePeriod.year => l10n.expensePeriodYear,
-    ExpensePeriod.lastYear => l10n.expensePeriodLastYear,
-    ExpensePeriod.last3Years => l10n.expensePeriodLast3Years,
-    ExpensePeriod.all => l10n.expensePeriodAll,
   };
 }
 
@@ -245,20 +208,6 @@ extension ProjectionChartStyleL10n on ProjectionChartStyle {
     ProjectionChartStyle.lines => l10n.chartStyleLines,
     ProjectionChartStyle.scenarios => l10n.chartStyleScenarios,
   };
-}
-
-extension StatsRouteFiltersL10n on StatsRouteFilters {
-  String localizedPeriodLabel(AppLocalizations l10n, LocaleFormatting format) {
-    if (hasCustomDateRange) {
-      return format.formatDateRange(
-        from,
-        to,
-        ellipsis: l10n.dateEllipsis,
-        separator: l10n.dateRangeSeparator,
-      );
-    }
-    return period.localizedLabel(l10n);
-  }
 }
 
 String localizedTransactionType(

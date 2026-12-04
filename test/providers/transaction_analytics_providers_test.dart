@@ -2,7 +2,6 @@ import 'package:fireraccoon/models/people_models.dart';
 import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/people_providers.dart';
 import 'package:fireraccoon/providers/transaction_analytics_providers.dart';
-import 'package:fireraccoon/router/stats_route.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,22 +11,25 @@ import '../helpers/test_data.dart';
 
 void main() {
   test('the scope compares types as a set and ignores narrowing filters', () {
-    const a = StatsRouteFilters(
+    final period = PeriodSelection.preset(DashboardPeriod.thisYear);
+    final a = StatsScope(
+      period: period,
       types: {TransactionTypeFilter.income, TransactionTypeFilter.expense},
-      tags: {'Holiday'},
-      accounts: {'Checking'},
     );
-    const b = StatsRouteFilters(
+    final b = StatsScope(
+      period: period,
       types: {TransactionTypeFilter.expense, TransactionTypeFilter.income},
-      budgets: {'Fun'},
     );
-    const other = StatsRouteFilters(types: {TransactionTypeFilter.expense});
+    final other = StatsScope(
+      period: period,
+      types: {TransactionTypeFilter.expense},
+    );
 
-    expect(a.scope, b.scope);
-    expect(a.scope.hashCode, b.scope.hashCode);
-    expect(a.scope, isNot(other.scope));
+    expect(a, b);
+    expect(a.hashCode, b.hashCode);
+    expect(a, isNot(other));
     expect(
-      a.scope.keyFor(TransactionTypeFilter.income).type,
+      a.keyFor(TransactionTypeFilter.income).type,
       TransactionTypeFilter.income,
     );
   });
@@ -67,9 +69,10 @@ void main() {
     final rows = await container.read(
       statsTransactionsProvider(
         StatsScope(
-          period: ExpensePeriod.month,
-          from: DateTime(2026, 7, 1),
-          to: DateTime(2026, 7, 31),
+          period: PeriodSelection.custom(
+            from: DateTime(2026, 7, 1),
+            to: DateTime(2026, 7, 31),
+          ),
           types: {TransactionTypeFilter.expense, TransactionTypeFilter.income},
         ),
       ).future,
@@ -91,9 +94,7 @@ void main() {
       filteredTransactionListProvider(
         TransactionListFilterKey(
           scope: (
-            period: ExpensePeriod.all,
-            from: null,
-            to: null,
+            period: PeriodSelection.preset(DashboardPeriod.all),
             type: TransactionTypeFilter.all,
             account: null,
           ),
@@ -104,9 +105,7 @@ void main() {
       filteredTransactionListProvider(
         TransactionListFilterKey(
           scope: (
-            period: ExpensePeriod.all,
-            from: null,
-            to: null,
+            period: PeriodSelection.preset(DashboardPeriod.all),
             type: TransactionTypeFilter.all,
             account: null,
           ),
@@ -144,9 +143,7 @@ void main() {
           filteredTransactionListProvider(
             TransactionListFilterKey(
               scope: (
-                period: ExpensePeriod.all,
-                from: null,
-                to: null,
+                period: PeriodSelection.preset(DashboardPeriod.all),
                 type: TransactionTypeFilter.all,
                 account: null,
               ),
@@ -162,9 +159,7 @@ void main() {
     expect(
       TransactionListFilterKey(
         scope: (
-          period: ExpensePeriod.all,
-          from: null,
-          to: null,
+          period: PeriodSelection.preset(DashboardPeriod.all),
           type: TransactionTypeFilter.all,
           account: null,
         ),
@@ -172,9 +167,7 @@ void main() {
       ),
       TransactionListFilterKey(
         scope: (
-          period: ExpensePeriod.all,
-          from: null,
-          to: null,
+          period: PeriodSelection.preset(DashboardPeriod.all),
           type: TransactionTypeFilter.all,
           account: null,
         ),
@@ -235,9 +228,10 @@ void main() {
     );
     addTearDown(container.dispose);
     final scope = StatsScope(
-      period: ExpensePeriod.month,
-      from: DateTime(2026, 7, 1),
-      to: DateTime(2026, 7, 31),
+      period: PeriodSelection.custom(
+        from: DateTime(2026, 7, 1),
+        to: DateTime(2026, 7, 31),
+      ),
       types: const {TransactionTypeFilter.expense},
     );
     final sub = container.listen(statsTransactionsProvider(scope), (_, _) {});

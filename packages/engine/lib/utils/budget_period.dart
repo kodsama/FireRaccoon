@@ -317,11 +317,19 @@ BudgetPace budgetPace({
     );
   }
   final today = DateTime(now.year, now.month, now.day);
+  // A pace only means something while the period is under way. A past or
+  // future period has no days to project from, so it shows its figures alone.
+  final underway = !today.isBefore(start) && today.isBefore(end);
   final totalDays = end.difference(start).inDays;
   final gone = today.difference(start).inDays.clamp(0, totalDays);
-  final elapsed = totalDays == 0 ? 1.0 : gone / totalDays;
-  final daysLeft = (totalDays - gone).clamp(0, totalDays);
-  final projected = elapsed >= kBudgetPaceMinElapsed && elapsed < 1
+  final elapsed = !underway
+      ? null
+      : totalDays == 0
+      ? 1.0
+      : gone / totalDays;
+  final daysLeft = underway ? (totalDays - gone).clamp(0, totalDays) : 0;
+  final projected =
+      elapsed != null && elapsed >= kBudgetPaceMinElapsed && elapsed < 1
       ? spent / elapsed
       : null;
   final status = limit > 0 && spent > limit

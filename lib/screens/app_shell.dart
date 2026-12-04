@@ -30,7 +30,11 @@ import '../widgets/autocomplete_text_field.dart';
 import '../models/side_menu_config.dart';
 import '../providers/side_menu_config_provider.dart';
 import '../providers/stats_layout_provider.dart';
+import '../router/budgets_route.dart';
+import '../router/dashboard_route.dart';
 import '../router/stats_route.dart';
+import '../router/transactions_route.dart';
+import '../widgets/period_selector.dart';
 import '../router/route_query.dart';
 
 /// Below this width the sidebar is hidden behind a drawer and content uses
@@ -918,6 +922,14 @@ class _Header extends ConsumerStatefulWidget {
   ConsumerState<_Header> createState() => _HeaderState();
 }
 
+/// The routes whose views depend on the period, so the selector shows there.
+const _periodRoutes = {
+  DashboardRoute.path,
+  TransactionsRoute.path,
+  BudgetsRoute.path,
+  StatsRoute.path,
+};
+
 class _SidebarNetWorthLine extends StatelessWidget {
   final String label;
   final String value;
@@ -992,6 +1004,8 @@ class _HeaderState extends ConsumerState<_Header> {
     final fun = context.funL10n(ref.watch(themeProvider).isRaccoonMode);
     final uri = GoRouterState.of(context).uri;
     final String location = uri.toString();
+    final showPeriod = _periodRoutes.contains(uri.path);
+    final wideHeader = MediaQuery.sizeOf(context).width >= 1100;
     final query = RouteQuery.searchFrom(uri) ?? '';
     final searchSuggestions = ref.watch(
       contextualSearchTermsProvider(location),
@@ -1188,59 +1202,96 @@ class _HeaderState extends ConsumerState<_Header> {
                       .uri
                       .queryParameters['account'],
                 ),
-                ViewModeSwitcher(showLabel: !isMobile),
+                ViewModeSwitcher(showLabel: wideHeader),
               ],
             ),
             const SizedBox(height: 8),
+            if (showPeriod) ...[
+              const Center(child: PeriodSelector()),
+              const SizedBox(height: 8),
+            ],
             search,
           ],
         ),
       );
     }
 
-    return Container(
-      height: 80,
-      padding: const EdgeInsets.symmetric(horizontal: 30),
-      color: colors.headerBg,
-      child: Row(
-        children: [
-          Text(title, style: context.textTheme.titleLarge),
-          const SizedBox(width: 24),
-          Expanded(child: search),
-          const SizedBox(width: 16),
-          const PersonSelectorWidget(),
-          const SizedBox(width: 12),
-          Tooltip(
-            message: l10n.tooltipUndo,
-            child: IconButton(
-              onPressed: ref.watch(undoHistoryProvider).canUndo
-                  ? () => ref.read(undoHistoryProvider.notifier).undo()
-                  : null,
-              icon: Icon(LucideIcons.undo2, size: 20, color: colors.text2),
-              splashRadius: 20,
+    // The header is laid out against its own width, not the window's: the
+    // sidebar takes part of the window. Too narrow for the selector beside the
+    // search and controls, it gets a row of its own under them, as on a phone.
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final selectorInRow = width >= 1100;
+        final headerRow = Container(
+          height: 80,
+          padding: const EdgeInsets.symmetric(horizontal: 30),
+          color: colors.headerBg,
+          child: Row(
+            children: [
+              Flexible(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.textTheme.titleLarge,
+                ),
+              ),
+              const SizedBox(width: 24),
+              Expanded(child: search),
+              const SizedBox(width: 16),
+              if (showPeriod && selectorInRow) ...[
+                const PeriodSelector(),
+                const SizedBox(width: 12),
+              ],
+              const PersonSelectorWidget(),
+              const SizedBox(width: 12),
+              Tooltip(
+                message: l10n.tooltipUndo,
+                child: IconButton(
+                  onPressed: ref.watch(undoHistoryProvider).canUndo
+                      ? () => ref.read(undoHistoryProvider.notifier).undo()
+                      : null,
+                  icon: Icon(LucideIcons.undo2, size: 20, color: colors.text2),
+                  splashRadius: 20,
+                ),
+              ),
+              Tooltip(
+                message: l10n.tooltipRedo,
+                child: IconButton(
+                  onPressed: ref.watch(undoHistoryProvider).canRedo
+                      ? () => ref.read(undoHistoryProvider.notifier).redo()
+                      : null,
+                  icon: Icon(LucideIcons.redo2, size: 20, color: colors.text2),
+                  splashRadius: 20,
+                ),
+              ),
+              // The same account _RefreshableBody pulls off the route, so the
+              // header button and pull-to-refresh reach the same paginated
+              // instance on a view filtered to one account.
+              FireflyRefreshButton(
+                focusAccount: GoRouterState.of(context)
+                    .uri
+                    .queryParameters['account'],
+              ),
+              ViewModeSwitcher(showLabel: width >= 1300),
+            ],
+          ),
+        );
+        if (!showPeriod || selectorInRow) return headerRow;
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            headerRow,
+            Container(
+              padding: const EdgeInsets.fromLTRB(30, 0, 30, 12),
+              color: colors.headerBg,
+              child: const Center(child: PeriodSelector()),
             ),
-          ),
-          Tooltip(
-            message: l10n.tooltipRedo,
-            child: IconButton(
-              onPressed: ref.watch(undoHistoryProvider).canRedo
-                  ? () => ref.read(undoHistoryProvider.notifier).redo()
-                  : null,
-              icon: Icon(LucideIcons.redo2, size: 20, color: colors.text2),
-              splashRadius: 20,
-            ),
-          ),
-          // The same account _RefreshableBody pulls off the route, so the
-          // header button and pull-to-refresh reach the same paginated
-          // instance on a view filtered to one account.
-          FireflyRefreshButton(
-            focusAccount: GoRouterState.of(context)
-                .uri
-                .queryParameters['account'],
-          ),
-          ViewModeSwitcher(showLabel: !isMobile),
-        ],
-      ),
+          ],
+        );
+      },
     );
   }
 }

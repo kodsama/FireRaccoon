@@ -8,7 +8,8 @@ import '../l10n/app_localizations.dart';
 import '../l10n/fun_l10n.dart';
 import '../l10n/l10n_extensions.dart';
 import '../providers/data_providers.dart';
-import '../providers/default_period_provider.dart';
+import '../providers/selected_period_provider.dart';
+import '../widgets/period_selector.dart';
 import '../providers/people_providers.dart';
 import '../providers/stats_layout_provider.dart';
 import '../providers/theme_provider.dart';
@@ -30,6 +31,8 @@ import '../widgets/name_filter_dialog.dart';
 import '../widgets/stats_donut.dart';
 import '../widgets/stats_over_time.dart';
 import '../widgets/words_filter_dialog.dart';
+
+import 'package:clock/clock.dart';
 
 /// Expenses, income and transfers on one page, any mix of them, narrowed by
 /// category, tag, budget, account, period and words.
@@ -53,24 +56,16 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
     final l10n = context.l10n;
     final fun = context.funL10n(ref.watch(themeProvider).isRaccoonMode);
     final format = ref.watch(localeFormattingProvider);
-    final defaultPeriod = ref.watch(defaultDashboardPeriodProvider);
+    final selection = ref.watch(selectedPeriodProvider);
     final uri = GoRouterState.of(context).uri;
     _opened ??= uri;
     _changed = _changed || uri != _opened;
     if (_changed) ref.read(statsLastLocationProvider).remember(uri);
-    final filters = StatsRoute.filtersFrom(
-      GoRouterState.of(context),
-      defaultDashboardPeriod: defaultPeriod,
-    );
+    final filters = StatsRoute.filtersFrom(GoRouterState.of(context));
+    final scope = StatsScope(period: selection, types: filters.types);
     final words = RouteQuery.searchFrom(uri);
-    final transactionsAsync = ref.watch(
-      statsTransactionsProvider(filters.scope),
-    );
-    final range = resolveExpenseDateRange(
-      period: filters.period,
-      customFrom: filters.from,
-      customTo: filters.to,
-    );
+    final transactionsAsync = ref.watch(statsTransactionsProvider(scope));
+    final range = selection.range(reference: clock.now());
     final overTime = filters.overTime;
     final layout = ref.watch(statsLayoutProvider);
     final interval = filters.interval ?? autoStatsInterval(range);
@@ -146,7 +141,6 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
               spacing: 12,
               runSpacing: 12,
               children: [
-                _PeriodFilterButton(filters: filters),
                 _NamesFilterButton(
                   icon: LucideIcons.folder,
                   idleLabel: l10n.category,
@@ -184,7 +178,6 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                   selected: filters.accounts,
                   onPicked: (names) => filters.location(accounts: names),
                 ),
-                _DateRangeFilterButton(filters: filters),
               ],
             ),
             const SizedBox(height: 24),
@@ -209,7 +202,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                       fun: fun,
                     )
                   : _StatsBody(
-                      key: ValueKey('${filters.scope.hashCode}|$uri'),
+                      key: ValueKey('${scope.hashCode}|$uri'),
                       breakdown: breakdown,
                       filters: filters,
                       layout: layout,
@@ -236,7 +229,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
     FunL10n fun,
   ) {
     final parts = <String>[
-      filters.localizedPeriodLabel(l10n, format),
+      periodSelectionLabel(ref.read(selectedPeriodProvider), l10n, format),
       filters.orderedTypes
           .map((type) => type.localizedLabel(l10n, isRaccoon: fun.isRaccoon))
           .join(' + '),
@@ -252,8 +245,8 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
 }
 
 /// The transaction list holding what Stats counted, narrowed further to a
-/// category, tag, budget or account, a [type], or the days from [from] to
-/// [to] when given.
+/// category, tag, budget or account, or a [type]. The period is the shared
+/// one, so the list follows it without a link carrying it.
 String _transactionsFor(
   StatsRouteFilters filters, {
   String? category,
@@ -261,22 +254,13 @@ String _transactionsFor(
   String? budget,
   String? account,
   TransactionTypeFilter? type,
-  DateTime? from,
-  DateTime? to,
 }) {
-  String? date(DateTime? value) =>
-      value == null ? null : StatsRouteFilters.formatDate(value);
-  final dated = from != null || to != null;
   return TransactionsRoute.location(
     categories: category != null ? [category] : filters.categories,
     tags: tag != null ? [tag] : filters.tags,
     budgets: budget != null ? [budget] : filters.budgets,
-    period: filters.period,
     type: type ?? filters.singleType ?? TransactionTypeFilter.all,
     accounts: account != null ? [account] : filters.accounts.toList(),
-    from: date(dated ? from : filters.from),
-    to: date(dated ? to : filters.to),
-    defaultDashboardPeriod: filters.defaultDashboardPeriod,
   );
 }
 
@@ -1007,17 +991,21 @@ class _StatsOverTimeBody extends StatelessWidget {
         merged &&
         filters.types.contains(TransactionTypeFilter.expense) &&
         filters.types.contains(TransactionTypeFilter.income);
-    void openBucket(StatsBucket bucket) => context.goPreservingSearch(
-      _transactionsFor(
-        filters,
-        from: bucket.start,
-        to: DateTime(
-          bucket.bounds.end!.year,
-          bucket.bounds.end!.month,
-          bucket.bounds.end!.day - 1,
-        ),
-      ),
-    );
+    // Zooming into a bar makes its days the shared period, so the list and
+    // every other page then show the same days.
+    void openBucket(StatsBucket bucket) {
+      final end = bucket.bounds.end!;
+      ProviderScope.containerOf(context)
+          .read(selectedPeriodProvider.notifier)
+          .select(
+            PeriodSelection.custom(
+              from: bucket.start,
+              to: DateTime(end.year, end.month, end.day - 1),
+            ),
+          );
+      context.goPreservingSearch(_transactionsFor(filters));
+    }
+
     StatsSeriesChart chartFor(List<TransactionTypeFilter> shown) =>
         StatsSeriesChart(
           series: breakdown.series,
@@ -1146,36 +1134,6 @@ class _TypeToggles extends StatelessWidget {
   }
 }
 
-class _PeriodFilterButton extends StatelessWidget {
-  final StatsRouteFilters filters;
-
-  const _PeriodFilterButton({required this.filters});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return PopupMenuButton<ExpensePeriod>(
-      onSelected: (period) =>
-          context.goPreservingSearch(filters.location(period: period)),
-      itemBuilder: (context) => ExpensePeriod.values
-          .map(
-            (period) => PopupMenuItem(
-              value: period,
-              child: Text(period.localizedLabel(l10n)),
-            ),
-          )
-          .toList(),
-      child: FilterPill(
-        icon: LucideIcons.calendar,
-        label: filters.localizedPeriodLabel(l10n, context.format),
-        tooltip: l10n.expensePeriodMonth,
-      ),
-    );
-  }
-}
-
-/// A picker over several names, such as categories or tags. [onPicked]
-/// gets the names ticked, empty to clear the filter.
 class _NamesFilterButton extends StatelessWidget {
   final IconData icon;
   final String idleLabel;
@@ -1251,48 +1209,6 @@ class _WordsFilterButton extends StatelessWidget {
         active: words != null,
         onClear: () => context.go(
           RouteQuery.withSearch(GoRouterState.of(context).uri, null),
-        ),
-      ),
-    );
-  }
-}
-
-class _DateRangeFilterButton extends StatelessWidget {
-  final StatsRouteFilters filters;
-
-  const _DateRangeFilterButton({required this.filters});
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(12),
-      onTap: () async {
-        final now = DateTime.now();
-        final initialRange = filters.from != null && filters.to != null
-            ? DateTimeRange(start: filters.from!, end: filters.to!)
-            : DateTimeRange(start: DateTime(now.year, now.month, 1), end: now);
-
-        final range = await showDateRangePicker(
-          context: context,
-          firstDate: DateTime(2000),
-          lastDate: now,
-          initialDateRange: initialRange,
-        );
-
-        if (!context.mounted || range == null) return;
-        context.goPreservingSearch(
-          filters.location(from: range.start, to: range.end),
-        );
-      },
-      child: FilterPill(
-        icon: LucideIcons.calendarRange,
-        label: filters.hasCustomDateRange
-            ? filters.localizedPeriodLabel(context.l10n, context.format)
-            : context.l10n.pickDates,
-        tooltip: context.l10n.pickDates,
-        active: filters.hasCustomDateRange,
-        onClear: () => context.goPreservingSearch(
-          filters.location(period: filters.period),
         ),
       ),
     );

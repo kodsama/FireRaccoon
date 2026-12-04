@@ -13,7 +13,6 @@ import '../providers/data_providers.dart';
 import '../providers/locale_provider.dart';
 import '../providers/people_providers.dart';
 import '../providers/theme_provider.dart';
-import '../providers/default_period_provider.dart';
 import '../providers/transaction_page_size_provider.dart';
 import '../providers/write_ahead_provider.dart';
 import '../providers/undo_history_provider.dart';
@@ -401,40 +400,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     );
   }
 
-  void _showDefaultPeriodPicker(BuildContext context) {
-    final l10n = context.l10n;
-    final current = ref.read(defaultDashboardPeriodProvider);
-
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => SimpleDialog(
-        title: Text(l10n.defaultPeriod),
-        children: DashboardPeriod.values
-            .map(
-              (period) => SimpleDialogOption(
-                onPressed: () {
-                  ref
-                      .read(defaultDashboardPeriodProvider.notifier)
-                      .setPeriod(period);
-                  Navigator.pop(ctx);
-                },
-                child: Row(
-                  children: [
-                    if (period == current)
-                      const Icon(Icons.check, size: 18)
-                    else
-                      const SizedBox(width: 18),
-                    const SizedBox(width: 12),
-                    Text(period.localizedLabel(l10n)),
-                  ],
-                ),
-              ),
-            )
-            .toList(),
-      ),
-    );
-  }
-
   void _showCurrencyPicker(BuildContext context, FireflyCurrency current) {
     final l10n = context.l10n;
 
@@ -589,7 +554,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final currencyAsync = ref.watch(primaryCurrencyProvider);
     final pageSize = ref.watch(transactionPageSizeProvider);
     final pageSizeNotifier = ref.read(transactionPageSizeProvider.notifier);
-    final defaultPeriod = ref.watch(defaultDashboardPeriodProvider);
     final undoState = ref.watch(undoHistoryProvider);
     final undoNotifier = ref.read(undoHistoryProvider.notifier);
     final showDeviceAppearance = !ref.watch(peopleProvider).isEnabled;
@@ -793,20 +757,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             Card(
               child: Column(
                 children: [
-                  Tooltip(
-                    message: l10n.defaultPeriodDescription,
-                    child: ListTile(
-                      leading: const Icon(Icons.date_range),
-                      title: Text(l10n.defaultPeriod),
-                      subtitle: Text(l10n.defaultPeriodDescription),
-                      trailing: Text(
-                        defaultPeriod.localizedLabel(l10n),
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                      onTap: () => _showDefaultPeriodPicker(context),
-                    ),
-                  ),
-                  const Divider(height: 1),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
                     child: Column(
