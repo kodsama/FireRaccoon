@@ -51,13 +51,19 @@ rm -rf packages/engine/coverage packages/mcp/coverage \
 # Password handling derives a key per call, 600k PBKDF2 rounds. A test doing
 # several, instrumented for coverage and competing with the other isolates,
 # crosses the 30s default and fails on load rather than on what it asserts.
-( cd packages/engine && dart test --coverage=coverage --timeout 3x ) \
+#
+# On a machine busy with other work, the default one worker per core starves
+# the runners until they drop their own isolates mid-load ("Connection closed
+# before full header was received", "Cannot close sink while adding stream").
+# PRECOMMIT_JOBS caps the workers for such a run; unset keeps the default.
+jobs=${PRECOMMIT_JOBS:+--concurrency=$PRECOMMIT_JOBS}
+( cd packages/engine && dart test --coverage=coverage --timeout 3x $jobs ) \
   || fail "engine tests failed"
-( cd packages/mcp && dart test --coverage=coverage --timeout 3x ) \
+( cd packages/mcp && dart test --coverage=coverage --timeout 3x $jobs ) \
   || fail "mcp tests failed"
-( cd packages/app_backend && dart test --coverage=coverage --timeout 3x ) \
+( cd packages/app_backend && dart test --coverage=coverage --timeout 3x $jobs ) \
   || fail "app_backend tests failed"
-flutter test --coverage --timeout 3x || fail "flutter tests failed"
+flutter test --coverage --timeout 3x $jobs || fail "flutter tests failed"
 
 section "5/5  coverage gate"
 chmod +x tool/check_coverage.sh
