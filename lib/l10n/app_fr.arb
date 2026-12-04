@@ -940,6 +940,12 @@
   "accountGroupLiabilities": "Liabilities",
   "selectAtLeastOneAccount": "Select at least one account.",
   "piggyBankProgress": "{current} / {target}",
+  "jarsSummary": "{saved} mis de côté sur {target}, dans {count, plural, =1{1 tirelire} other{{count} tirelires}}",
+  "jarFull": "Pleine",
+  "jarAddMoney": "Ajouter de l'argent",
+  "jarTakeOut": "En retirer",
+  "jarUpdated": "Tirelire mise à jour.",
+  "jarUpdateFailed": "Impossible de mettre la tirelire à jour : {error}",
   "@piggyBankProgress": {
     "placeholders": {
       "current": {

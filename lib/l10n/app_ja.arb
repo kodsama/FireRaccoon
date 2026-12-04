@@ -940,6 +940,12 @@
   "accountGroupLiabilities": "負債",
   "selectAtLeastOneAccount": "少なくとも 1 つの口座を選択してください。",
   "piggyBankProgress": "{current} / {target}",
+  "jarsSummary": "{target}のうち{saved}を貯金中、{count}個の貯金箱",
+  "jarFull": "満タン",
+  "jarAddMoney": "お金を入れる",
+  "jarTakeOut": "お金を出す",
+  "jarUpdated": "貯金箱を更新しました。",
+  "jarUpdateFailed": "貯金箱を更新できませんでした: {error}",
   "@piggyBankProgress": {
     "placeholders": {
       "current": {

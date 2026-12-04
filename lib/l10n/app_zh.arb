@@ -940,6 +940,12 @@
   "accountGroupLiabilities": "负债",
   "selectAtLeastOneAccount": "请至少选择一个账户。",
   "piggyBankProgress": "{current} / {target}",
+  "jarsSummary": "已存 {saved},目标 {target},共 {count} 个存钱罐",
+  "jarFull": "已满",
+  "jarAddMoney": "存入",
+  "jarTakeOut": "取出一些",
+  "jarUpdated": "存钱罐已更新。",
+  "jarUpdateFailed": "无法更新存钱罐:{error}",
   "@piggyBankProgress": {
     "placeholders": {
       "current": {

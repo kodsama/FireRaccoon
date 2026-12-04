@@ -3166,6 +3166,42 @@ abstract class AppLocalizations {
   /// **'{current} / {target}'**
   String piggyBankProgress(String current, String target);
 
+  /// No description provided for @jarsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} put aside of {target}, in {count, plural, =1{1 jar} other{{count} jars}}'**
+  String jarsSummary(String saved, String target, int count);
+
+  /// No description provided for @jarFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get jarFull;
+
+  /// No description provided for @jarAddMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Add money'**
+  String get jarAddMoney;
+
+  /// No description provided for @jarTakeOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Take some out'**
+  String get jarTakeOut;
+
+  /// No description provided for @jarUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Jar updated.'**
+  String get jarUpdated;
+
+  /// No description provided for @jarUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the jar: {error}'**
+  String jarUpdateFailed(String error);
+
   /// No description provided for @piggyBanksTitleRaccoon.
   ///
   /// In en, this message translates to:

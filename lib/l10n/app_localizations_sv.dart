@@ -1732,6 +1732,34 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String jarsSummary(String saved, String target, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count burkar',
+      one: '1 burk',
+    );
+    return '$saved undan av $target, i $_temp0';
+  }
+
+  @override
+  String get jarFull => 'Full';
+
+  @override
+  String get jarAddMoney => 'Lägg till pengar';
+
+  @override
+  String get jarTakeOut => 'Ta ut lite';
+
+  @override
+  String get jarUpdated => 'Burken uppdaterad.';
+
+  @override
+  String jarUpdateFailed(String error) {
+    return 'Kunde inte uppdatera burken: $error';
+  }
+
+  @override
   String get piggyBanksTitleRaccoon => 'Mini Stashes';
 
   @override

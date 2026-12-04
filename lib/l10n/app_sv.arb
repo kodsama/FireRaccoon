@@ -940,6 +940,12 @@
   "accountGroupLiabilities": "Liabilities",
   "selectAtLeastOneAccount": "Select at least one account.",
   "piggyBankProgress": "{current} / {target}",
+  "jarsSummary": "{saved} undan av {target}, i {count, plural, =1{1 burk} other{{count} burkar}}",
+  "jarFull": "Full",
+  "jarAddMoney": "Lägg till pengar",
+  "jarTakeOut": "Ta ut lite",
+  "jarUpdated": "Burken uppdaterad.",
+  "jarUpdateFailed": "Kunde inte uppdatera burken: {error}",
   "@piggyBankProgress": {
     "placeholders": {
       "current": {

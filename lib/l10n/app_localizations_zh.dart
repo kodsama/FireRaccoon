@@ -1700,6 +1700,28 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String jarsSummary(String saved, String target, int count) {
+    return '已存 $saved,目标 $target,共 $count 个存钱罐';
+  }
+
+  @override
+  String get jarFull => '已满';
+
+  @override
+  String get jarAddMoney => '存入';
+
+  @override
+  String get jarTakeOut => '取出一些';
+
+  @override
+  String get jarUpdated => '存钱罐已更新。';
+
+  @override
+  String jarUpdateFailed(String error) {
+    return '无法更新存钱罐:$error';
+  }
+
+  @override
   String get piggyBanksTitleRaccoon => '迷你藏匿处';
 
   @override

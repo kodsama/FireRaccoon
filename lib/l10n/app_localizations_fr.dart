@@ -1743,6 +1743,34 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String jarsSummary(String saved, String target, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tirelires',
+      one: '1 tirelire',
+    );
+    return '$saved mis de côté sur $target, dans $_temp0';
+  }
+
+  @override
+  String get jarFull => 'Pleine';
+
+  @override
+  String get jarAddMoney => 'Ajouter de l\'argent';
+
+  @override
+  String get jarTakeOut => 'En retirer';
+
+  @override
+  String get jarUpdated => 'Tirelire mise à jour.';
+
+  @override
+  String jarUpdateFailed(String error) {
+    return 'Impossible de mettre la tirelire à jour : $error';
+  }
+
+  @override
   String get piggyBanksTitleRaccoon => 'Mini Stashes';
 
   @override

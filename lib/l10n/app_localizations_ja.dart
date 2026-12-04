@@ -1701,6 +1701,28 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String jarsSummary(String saved, String target, int count) {
+    return '$targetのうち$savedを貯金中、$count個の貯金箱';
+  }
+
+  @override
+  String get jarFull => '満タン';
+
+  @override
+  String get jarAddMoney => 'お金を入れる';
+
+  @override
+  String get jarTakeOut => 'お金を出す';
+
+  @override
+  String get jarUpdated => '貯金箱を更新しました。';
+
+  @override
+  String jarUpdateFailed(String error) {
+    return '貯金箱を更新できませんでした: $error';
+  }
+
+  @override
   String get piggyBanksTitleRaccoon => 'ミニ隠し場所';
 
   @override

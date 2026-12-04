@@ -963,6 +963,14 @@
   "accountGroupLiabilities": "Liabilities",
   "selectAtLeastOneAccount": "Select at least one account.",
   "piggyBankProgress": "{current} / {target}",
+  "jarsSummary": "{saved} put aside of {target}, in {count, plural, =1{1 jar} other{{count} jars}}",
+  "@jarsSummary": {"placeholders": {"saved": {"type": "String"}, "target": {"type": "String"}, "count": {"type": "int"}}},
+  "jarFull": "Full",
+  "jarAddMoney": "Add money",
+  "jarTakeOut": "Take some out",
+  "jarUpdated": "Jar updated.",
+  "jarUpdateFailed": "Could not update the jar: {error}",
+  "@jarUpdateFailed": {"placeholders": {"error": {"type": "String"}}},
   "@piggyBankProgress": {
     "placeholders": {
       "current": {

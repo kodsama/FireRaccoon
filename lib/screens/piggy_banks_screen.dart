@@ -18,6 +18,8 @@ import '../widgets/confirmation_dialog.dart';
 import '../widgets/entity_header_actions.dart';
 import '../widgets/entity_list_layout.dart';
 import '../widgets/entity_screen_header.dart';
+import '../widgets/jar_amount_dialog.dart';
+import '../widgets/jar_card.dart';
 import '../widgets/piggy_bank_form_dialog.dart';
 
 class PiggyBanksScreen extends ConsumerWidget {
@@ -68,6 +70,10 @@ class PiggyBanksScreen extends ConsumerWidget {
                     ),
                   ],
                 ),
+                if (piggyBanks.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  _JarsSummary(piggyBanks: piggyBanks),
+                ],
                 const SizedBox(height: 24),
                 if (filtered.isEmpty)
                   Center(
@@ -83,11 +89,18 @@ class PiggyBanksScreen extends ConsumerWidget {
                   )
                 else
                   EntityListLayout(
-                    gridItems: filtered
-                        .map((p) => _PiggyBankCard(piggyBank: p))
-                        .toList(),
+                    gridItems: [
+                      JarGrid(
+                        children: [
+                          for (final (i, p) in filtered.indexed)
+                            _PiggyBankCard(piggyBank: p, index: i),
+                        ],
+                      ),
+                    ],
                     compactItems: filtered
-                        .map((p) => _PiggyBankCompactRow(piggyBank: p))
+                        .map(
+                          (p) => _PiggyBankCompactRow(piggyBank: p, index: 0),
+                        )
                         .toList(),
                   ),
               ],
@@ -99,10 +112,93 @@ class PiggyBanksScreen extends ConsumerWidget {
   }
 }
 
+class _JarsSummary extends ConsumerWidget {
+  final List<PiggyBank> piggyBanks;
+
+  const _JarsSummary({required this.piggyBanks});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final format = ref.watch(localeFormattingProvider);
+    final l10n = context.l10n;
+    final lines = [
+      for (final t in jarTotals(piggyBanks).values)
+        l10n.jarsSummary(
+          format.formatMoney(t.saved, t.symbol),
+          format.formatMoney(t.target, t.symbol),
+          piggyBanks.length,
+        ),
+    ];
+    return Text(
+      lines.join('\n'),
+      style: TextStyle(color: context.colors.text2, fontSize: 15),
+    );
+  }
+}
+
 class _PiggyBankCard extends ConsumerWidget {
   final PiggyBank piggyBank;
+  final int index;
 
-  const _PiggyBankCard({required this.piggyBank});
+  const _PiggyBankCard({required this.piggyBank, required this.index});
+
+  Future<void> _move(
+    BuildContext context,
+    WidgetRef ref, {
+    required bool adding,
+  }) async {
+    final l10n = context.l10n;
+    final amount = await showJarAmountDialog(
+      context,
+      title: adding ? l10n.jarAddMoney : l10n.jarTakeOut,
+      max: adding ? null : piggyBank.currentAmount,
+    );
+    if (amount == null) return;
+    try {
+      final after = jarAmountsAfter(piggyBank, adding ? amount : -amount);
+      final input = PiggyBankInput(
+        name: piggyBank.name,
+        targetAmount: piggyBank.targetAmount,
+        currencyCode: piggyBank.currencyCode,
+        accountIds: piggyBank.accounts.map((a) => a.accountId).toList(),
+        startDate: piggyBank.startDate,
+        targetDate: piggyBank.targetDate,
+        notes: piggyBank.notes,
+        objectGroupTitle: piggyBank.objectGroupTitle,
+        currentAmounts: after,
+      );
+      await ref.read(apiServiceProvider)?.updatePiggyBank(piggyBank.id, input);
+      final payload = {
+        'piggyBankId': piggyBank.id,
+        'name': piggyBank.name,
+        'targetAmount': piggyBank.targetAmount,
+        'currencyCode': piggyBank.currencyCode,
+        'accountIds': input.accountIds,
+        'startDate': piggyBank.startDate.toIso8601String(),
+        'targetDate': piggyBank.targetDate?.toIso8601String(),
+        'notes': piggyBank.notes,
+        'objectGroupTitle': piggyBank.objectGroupTitle,
+      };
+      ref
+          .read(undoHistoryProvider.notifier)
+          .record(
+            title: 'Piggy bank updated',
+            details: 'Updated piggy bank "${piggyBank.name}"',
+            type: UndoActionType.piggyBankUpdate,
+            undoPayload: {
+              ...payload,
+              'currentAmounts': jarAmountsAfter(piggyBank, 0),
+            },
+            redoPayload: {...payload, 'currentAmounts': after},
+          );
+      ref.invalidate(piggyBanksProvider);
+      if (context.mounted) showInfoToast(context, l10n.jarUpdated);
+    } catch (e) {
+      if (context.mounted) {
+        reportError(context, l10n.jarUpdateFailed(readableError(e)), error: e);
+      }
+    }
+  }
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
@@ -165,120 +261,20 @@ class _PiggyBankCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = context.colors;
-    final l10n = context.l10n;
-    final format = ref.watch(localeFormattingProvider);
-    final progress = piggyBank.targetAmount > 0
-        ? piggyBank.currentAmount / piggyBank.targetAmount
-        : 0.0;
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(24),
-        onTap: () => _openTransactions(context),
-        child: Container(
-          decoration: BoxDecoration(
-            color: colors.surface,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: colors.border, width: 1.5),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 44,
-                      height: 44,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: colors.moneyKeptSoft,
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Icon(
-                        LucideIcons.piggyBank,
-                        size: 22,
-                        color: colors.moneyKeptText,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        piggyBank.name,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 17,
-                        ),
-                      ),
-                    ),
-                    EntityHeaderActions(
-                      onEdit: () => _edit(context, ref),
-                      onDelete: () => _delete(context, ref),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 18),
-                Text(
-                  l10n.piggyBankProgress(
-                    format.formatMoney(
-                      piggyBank.currentAmount,
-                      piggyBank.currencySymbol,
-                    ),
-                    format.formatMoney(
-                      piggyBank.targetAmount,
-                      piggyBank.currencySymbol,
-                    ),
-                  ),
-                  style: TextStyle(
-                    fontFamily: AppTypography.figureFont,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(999),
-                  child: LinearProgressIndicator(
-                    value: progress.clamp(0.0, 1.0),
-                    minHeight: 12,
-                    backgroundColor: colors.track,
-                    valueColor: AlwaysStoppedAnimation<Color>(colors.moneyKept),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                if (piggyBank.percentage != null)
-                  Text(
-                    '${piggyBank.percentage}%',
-                    style: TextStyle(color: colors.text2, fontSize: 14),
-                  ),
-                if (piggyBank.accounts.isNotEmpty) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    piggyBank.accounts.map((a) => a.name).join(', '),
-                    style: TextStyle(color: colors.text3, fontSize: 12),
-                  ),
-                ],
-                if (piggyBank.targetDate != null) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    '${l10n.targetDate}: ${format.formatMediumDate(piggyBank.targetDate!)}',
-                    style: TextStyle(color: colors.text3, fontSize: 12),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ),
+    return JarCard(
+      piggyBank: piggyBank,
+      index: index,
+      onAddMoney: () => _move(context, ref, adding: true),
+      onTakeOut: () => _move(context, ref, adding: false),
+      onTap: () => _openTransactions(context),
+      onEdit: () => _edit(context, ref),
+      onDelete: () => _delete(context, ref),
     );
   }
 }
 
 class _PiggyBankCompactRow extends _PiggyBankCard {
-  const _PiggyBankCompactRow({required super.piggyBank});
+  const _PiggyBankCompactRow({required super.piggyBank, required super.index});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

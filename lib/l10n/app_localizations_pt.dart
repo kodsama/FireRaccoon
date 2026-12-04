@@ -1741,6 +1741,34 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String jarsSummary(String saved, String target, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mealheiros',
+      one: '1 mealheiro',
+    );
+    return '$saved guardados de $target, em $_temp0';
+  }
+
+  @override
+  String get jarFull => 'Cheio';
+
+  @override
+  String get jarAddMoney => 'Adicionar dinheiro';
+
+  @override
+  String get jarTakeOut => 'Tirar um pouco';
+
+  @override
+  String get jarUpdated => 'Mealheiro atualizado.';
+
+  @override
+  String jarUpdateFailed(String error) {
+    return 'Não foi possível atualizar o mealheiro: $error';
+  }
+
+  @override
   String get piggyBanksTitleRaccoon => 'Mini Stashes';
 
   @override

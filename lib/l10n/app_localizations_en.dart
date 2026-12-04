@@ -1735,6 +1735,34 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String jarsSummary(String saved, String target, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jars',
+      one: '1 jar',
+    );
+    return '$saved put aside of $target, in $_temp0';
+  }
+
+  @override
+  String get jarFull => 'Full';
+
+  @override
+  String get jarAddMoney => 'Add money';
+
+  @override
+  String get jarTakeOut => 'Take some out';
+
+  @override
+  String get jarUpdated => 'Jar updated.';
+
+  @override
+  String jarUpdateFailed(String error) {
+    return 'Could not update the jar: $error';
+  }
+
+  @override
   String get piggyBanksTitleRaccoon => 'Mini Stashes';
 
   @override
