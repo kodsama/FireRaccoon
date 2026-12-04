@@ -39,6 +39,7 @@ export 'services/recurrence_scheduler.dart';
 export 'services/recurrence_write_ahead.dart';
 export 'utils/budget_period.dart';
 export 'utils/dashboard_period.dart';
+export 'utils/period_selection.dart';
 export 'utils/dashboard_stats.dart';
 export 'utils/money_flow.dart';
 export 'utils/safe_to_spend.dart';
