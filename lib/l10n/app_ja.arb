@@ -1773,6 +1773,9 @@
   "historySectionToday": "今日",
   "historySectionYesterday": "昨日",
   "historySectionOlder": "それ以前",
+  "historyStateUndone": "取り消し済み",
+  "historyStateLatest": "最新",
+  "historyYouAreHere": "現在の位置",
   "historyEntriesCount": "{count} / {limit}",
   "@historyEntriesCount": {
     "placeholders": {

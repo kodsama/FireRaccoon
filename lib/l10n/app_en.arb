@@ -1889,6 +1889,9 @@
   "historySectionToday": "Today",
   "historySectionYesterday": "Yesterday",
   "historySectionOlder": "Older",
+  "historyStateUndone": "Undone",
+  "historyStateLatest": "Latest",
+  "historyYouAreHere": "You are here",
   "historyEntriesCount": "{count} / {limit}",
   "@historyEntriesCount": {
     "placeholders": {

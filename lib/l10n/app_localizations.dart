@@ -5854,6 +5854,24 @@ abstract class AppLocalizations {
   /// **'Older'**
   String get historySectionOlder;
 
+  /// No description provided for @historyStateUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone'**
+  String get historyStateUndone;
+
+  /// No description provided for @historyStateLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get historyStateLatest;
+
+  /// No description provided for @historyYouAreHere.
+  ///
+  /// In en, this message translates to:
+  /// **'You are here'**
+  String get historyYouAreHere;
+
   /// No description provided for @historyEntriesCount.
   ///
   /// In en, this message translates to:

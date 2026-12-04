@@ -3185,6 +3185,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get historySectionOlder => 'それ以前';
 
   @override
+  String get historyStateUndone => '取り消し済み';
+
+  @override
+  String get historyStateLatest => '最新';
+
+  @override
+  String get historyYouAreHere => '現在の位置';
+
+  @override
   String historyEntriesCount(int count, int limit) {
     return '$count / $limit';
   }

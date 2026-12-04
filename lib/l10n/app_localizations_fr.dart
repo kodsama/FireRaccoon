@@ -3296,6 +3296,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get historySectionOlder => 'Plus ancien';
 
   @override
+  String get historyStateUndone => 'Annulé';
+
+  @override
+  String get historyStateLatest => 'Dernier';
+
+  @override
+  String get historyYouAreHere => 'Vous êtes ici';
+
+  @override
   String historyEntriesCount(int count, int limit) {
     return '$count / $limit';
   }

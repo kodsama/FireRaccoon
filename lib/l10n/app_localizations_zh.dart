@@ -3180,6 +3180,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get historySectionOlder => '更早';
 
   @override
+  String get historyStateUndone => '已撤销';
+
+  @override
+  String get historyStateLatest => '最新';
+
+  @override
+  String get historyYouAreHere => '当前位置';
+
+  @override
   String historyEntriesCount(int count, int limit) {
     return '$count / $limit';
   }

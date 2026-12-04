@@ -3269,6 +3269,15 @@ class AppLocalizationsSv extends AppLocalizations {
   String get historySectionOlder => 'Äldre';
 
   @override
+  String get historyStateUndone => 'Ångrad';
+
+  @override
+  String get historyStateLatest => 'Senaste';
+
+  @override
+  String get historyYouAreHere => 'Du är här';
+
+  @override
   String historyEntriesCount(int count, int limit) {
     return '$count / $limit';
   }
