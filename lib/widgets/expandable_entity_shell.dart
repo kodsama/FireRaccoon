@@ -109,11 +109,12 @@ class ExpandableEntityCard extends StatelessWidget {
       width: width,
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(22),
         border: Border.all(
           color: expanded
               ? colors.accent.acc.withValues(alpha: 0.5)
               : colors.border,
+          width: 1.5,
         ),
       ),
       child: Column(
@@ -128,10 +129,10 @@ class ExpandableEntityCard extends StatelessWidget {
             child: InkWell(
               onTap: tap,
               borderRadius: BorderRadius.only(
-                topLeft: const Radius.circular(16),
-                topRight: const Radius.circular(16),
-                bottomLeft: Radius.circular(expanded ? 0 : 16),
-                bottomRight: Radius.circular(expanded ? 0 : 16),
+                topLeft: const Radius.circular(22),
+                topRight: const Radius.circular(22),
+                bottomLeft: Radius.circular(expanded ? 0 : 22),
+                bottomRight: Radius.circular(expanded ? 0 : 22),
               ),
               child: header,
             ),

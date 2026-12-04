@@ -435,21 +435,27 @@ class _AccountEntityCardState extends ConsumerState<AccountEntityCard>
             : null,
       ),
       header: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(10),
+                  width: 44,
+                  height: 44,
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: colors.iconBg,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(14),
                   ),
-                  child: Icon(LucideIcons.landmark, color: colors.iconFg),
+                  child: Icon(
+                    LucideIcons.landmark,
+                    size: 22,
+                    color: colors.iconFg,
+                  ),
                 ),
-                const SizedBox(width: 16),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -457,13 +463,13 @@ class _AccountEntityCardState extends ConsumerState<AccountEntityCard>
                       Text(
                         acc.name,
                         style: const TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 17,
                         ),
                       ),
                       Text(
                         localizedAccountRole(l10n, acc.role),
-                        style: TextStyle(color: colors.text3, fontSize: 12),
+                        style: TextStyle(color: colors.text2, fontSize: 14),
                       ),
                       () {
                         final peopleConfig = ref.watch(peopleSettingsProvider);
@@ -541,13 +547,13 @@ class _AccountEntityCardState extends ConsumerState<AccountEntityCard>
                 ),
               ],
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 20),
             _accountBalanceAmount(
               tooltip: l10n.tooltipAccountCurrentBalance,
               text: currentBalanceText,
               style: TextStyle(
                 fontFamily: AppTypography.figureFont,
-                fontSize: 24,
+                fontSize: 26,
                 fontWeight: FontWeight.w700,
                 color: isPositive ? colors.text : colors.danger,
               ),

@@ -175,33 +175,42 @@ class _PiggyBankCard extends ConsumerWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(24),
         onTap: () => _openTransactions(context),
         child: Container(
           decoration: BoxDecoration(
             color: colors.surface,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: colors.border),
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: colors.border, width: 1.5),
           ),
           child: Padding(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
-                    Icon(
-                      LucideIcons.piggyBank,
-                      size: 18,
-                      color: colors.accent.acc,
+                    Container(
+                      width: 44,
+                      height: 44,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: colors.moneyKeptSoft,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Icon(
+                        LucideIcons.piggyBank,
+                        size: 22,
+                        color: colors.moneyKeptText,
+                      ),
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Text(
                         piggyBank.name,
                         style: const TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 17,
                         ),
                       ),
                     ),
@@ -211,7 +220,7 @@ class _PiggyBankCard extends ConsumerWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 18),
                 Text(
                   l10n.piggyBankProgress(
                     format.formatMoney(
@@ -225,27 +234,25 @@ class _PiggyBankCard extends ConsumerWidget {
                   ),
                   style: TextStyle(
                     fontFamily: AppTypography.figureFont,
-                    fontSize: 18,
+                    fontSize: 22,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 12),
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: BorderRadius.circular(999),
                   child: LinearProgressIndicator(
                     value: progress.clamp(0.0, 1.0),
-                    minHeight: 8,
-                    backgroundColor: colors.surface2,
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      colors.accent.acc,
-                    ),
+                    minHeight: 12,
+                    backgroundColor: colors.track,
+                    valueColor: AlwaysStoppedAnimation<Color>(colors.moneyKept),
                   ),
                 ),
                 const SizedBox(height: 12),
                 if (piggyBank.percentage != null)
                   Text(
                     '${piggyBank.percentage}%',
-                    style: TextStyle(color: colors.text2, fontSize: 12),
+                    style: TextStyle(color: colors.text2, fontSize: 14),
                   ),
                 if (piggyBank.accounts.isNotEmpty) ...[
                   const SizedBox(height: 8),

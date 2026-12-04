@@ -18,6 +18,7 @@ import '../utils/search_filter.dart';
 import '../utils/create_flows.dart';
 import '../widgets/account_list_panel.dart';
 import '../widgets/entity_screen_header.dart';
+import '../widgets/entity_section_title.dart';
 import '../widgets/show_inactive_accounts_toggle.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n_extensions.dart';
@@ -169,7 +170,7 @@ class AccountsScreen extends ConsumerWidget {
                 ],
                 if (showAssets) ...[
                   const SizedBox(height: 24),
-                  Text(fun.assetAccounts, style: context.textTheme.titleMedium),
+                  EntitySectionTitle(title: fun.assetAccounts),
                   const SizedBox(height: 16),
                   if (assetAccounts.isEmpty)
                     Text(l10n.noAccountsFound)
@@ -194,10 +195,7 @@ class AccountsScreen extends ConsumerWidget {
                 ],
                 if (showSavings) ...[
                   const SizedBox(height: 32),
-                  Text(
-                    fun.savingsAccounts,
-                    style: context.textTheme.titleMedium,
-                  ),
+                  EntitySectionTitle(title: fun.savingsAccounts),
                   const SizedBox(height: 16),
                   if (savingsAccounts.isEmpty)
                     Text(l10n.noAccountsFound)
@@ -222,10 +220,7 @@ class AccountsScreen extends ConsumerWidget {
                 ],
                 if (showCreditCards) ...[
                   const SizedBox(height: 32),
-                  Text(
-                    fun.creditCardAccounts,
-                    style: context.textTheme.titleMedium,
-                  ),
+                  EntitySectionTitle(title: fun.creditCardAccounts),
                   const SizedBox(height: 16),
                   if (creditCards.isEmpty)
                     Text(l10n.noAccountsFound)
@@ -250,10 +245,7 @@ class AccountsScreen extends ConsumerWidget {
                 ],
                 if (showInvestment) ...[
                   const SizedBox(height: 32),
-                  Text(
-                    'Investment Accounts',
-                    style: context.textTheme.titleMedium,
-                  ),
+                  EntitySectionTitle(title: 'Investment Accounts'),
                   const SizedBox(height: 16),
                   if (investmentAccounts.isEmpty)
                     Text(l10n.noAccountsFound)
@@ -278,10 +270,7 @@ class AccountsScreen extends ConsumerWidget {
                 ],
                 if (showLiabilities) ...[
                   const SizedBox(height: 32),
-                  Text(
-                    l10n.liabilityAccounts,
-                    style: context.textTheme.titleMedium,
-                  ),
+                  EntitySectionTitle(title: l10n.liabilityAccounts),
                   const SizedBox(height: 16),
                   if (liabilities.isEmpty)
                     Text(l10n.noAccountsFound)

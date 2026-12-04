@@ -160,12 +160,14 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 8,
               children: [
                 Icon(LucideIcons.history, color: colors.accent.acc),
                 const SizedBox(width: 10),
                 Text(fun.navHistory, style: context.textTheme.headlineMedium),
-                const Spacer(),
                 Text(
                   l10n.historyEntriesCount(
                     history.entries.length,
@@ -173,19 +175,16 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   ),
                   style: TextStyle(color: colors.text3),
                 ),
-                const SizedBox(width: 12),
                 ElevatedButton.icon(
                   onPressed: history.canUndo ? () => notifier.undo() : null,
                   icon: const Icon(LucideIcons.undo2, size: 16),
                   label: Text(l10n.undo),
                 ),
-                const SizedBox(width: 8),
                 ElevatedButton.icon(
                   onPressed: history.canRedo ? () => notifier.redo() : null,
                   icon: const Icon(LucideIcons.redo2, size: 16),
                   label: Text(l10n.redo),
                 ),
-                const SizedBox(width: 8),
                 TextButton.icon(
                   onPressed: history.entries.isEmpty
                       ? null
@@ -193,7 +192,6 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   icon: const Icon(LucideIcons.trash2, size: 16),
                   label: Text(l10n.clear),
                 ),
-                const SizedBox(width: 8),
                 TextButton.icon(
                   onPressed: history.entries.isEmpty
                       ? null
@@ -201,7 +199,6 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   icon: const Icon(LucideIcons.fileDown, size: 16),
                   label: Text(l10n.exportJson),
                 ),
-                const SizedBox(width: 8),
                 TextButton.icon(
                   onPressed: history.entries.isEmpty
                       ? null
@@ -209,7 +206,6 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   icon: const Icon(LucideIcons.share2, size: 16),
                   label: Text(l10n.exportAndShare),
                 ),
-                const SizedBox(width: 8),
                 TextButton.icon(
                   onPressed: entries.isEmpty
                       ? null
@@ -295,8 +291,8 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                             child: Text(
                               row.header!,
                               style: TextStyle(
-                                color: colors.text3,
-                                fontSize: 12,
+                                color: colors.text2,
+                                fontSize: 15,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: 0.3,
                               ),
@@ -363,18 +359,19 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                             context: context,
                             entry: entry,
                           ),
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(20),
                           child: Container(
-                            padding: const EdgeInsets.all(14),
+                            padding: const EdgeInsets.all(16),
                             decoration: BoxDecoration(
                               color: isCurrent
                                   ? colors.surface2
                                   : colors.surface,
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(20),
                               border: Border.all(
                                 color: isCurrent
                                     ? colors.accent.acc
                                     : colors.border,
+                                width: 1.5,
                               ),
                             ),
                             child: Column(
