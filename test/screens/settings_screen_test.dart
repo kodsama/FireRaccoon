@@ -55,6 +55,32 @@ void main() {
     expect(switchWidget.value, true);
   });
 
+  testWidgets('SettingsScreen puts cards in two columns when wide only', (
+    tester,
+  ) async {
+    addTearDown(tester.view.resetPhysicalSize);
+    tester.view.devicePixelRatio = 1.0;
+
+    Future<List<double>> lefts() async {
+      await tester.pumpWidget(
+        await buildScreenTestApp(child: const SettingsScreen()),
+      );
+      await tester.pumpAndSettle();
+      return [
+        tester.getTopLeft(find.text('Make it yours')).dx,
+        tester.getTopLeft(find.text('Language and formats')).dx,
+      ];
+    }
+
+    tester.view.physicalSize = const Size(1500, 1800);
+    final wide = await lefts();
+    expect(wide[1], greaterThan(wide[0] + 300));
+
+    tester.view.physicalSize = const Size(700, 1800);
+    final narrow = await lefts();
+    expect(narrow[1], narrow[0]);
+  });
+
   testWidgets('SettingsScreen names each section once', (tester) async {
     addTearDown(tester.view.resetPhysicalSize);
     tester.view.devicePixelRatio = 1.0;
