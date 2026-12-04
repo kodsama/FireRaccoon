@@ -50,9 +50,22 @@ void main() {
       range: _december,
       now: DateTime(2027, 2, 1),
     );
-    expect(pace.elapsed, 1);
+    expect(pace.elapsed, isNull);
     expect(pace.projected, isNull);
     expect(pace.daysLeft, 0);
+  });
+
+  test('a period still to come has no pace, only its figures', () {
+    final pace = budgetPace(
+      spent: 0,
+      limit: 2500,
+      range: _december,
+      now: DateTime(2026, 11, 20),
+    );
+    expect(pace.elapsed, isNull);
+    expect(pace.projected, isNull);
+    expect(pace.daysLeft, 0);
+    expect(pace.status, BudgetPaceStatus.onTrack);
   });
 
   test('an open-ended range has no pace, only over or not', () {
