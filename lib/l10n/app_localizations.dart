@@ -382,6 +382,78 @@ abstract class AppLocalizations {
   /// **'Theme Style'**
   String get themeStyle;
 
+  /// No description provided for @navGroupMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Your money'**
+  String get navGroupMoney;
+
+  /// No description provided for @navGroupPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it lives'**
+  String get navGroupPlaces;
+
+  /// No description provided for @navGroupTidy.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it tidy'**
+  String get navGroupTidy;
+
+  /// No description provided for @navTabHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navTabHome;
+
+  /// No description provided for @navTabActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get navTabActivity;
+
+  /// No description provided for @navTabMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get navTabMore;
+
+  /// No description provided for @navTabAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a transaction'**
+  String get navTabAdd;
+
+  /// No description provided for @textSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get textSize;
+
+  /// No description provided for @textSizeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bigger text everywhere. Layouts reflow to fit.'**
+  String get textSizeSubtitle;
+
+  /// No description provided for @textSizeStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get textSizeStandard;
+
+  /// No description provided for @textSizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get textSizeLarge;
+
+  /// No description provided for @textSizeLarger.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger'**
+  String get textSizeLarger;
+
   /// No description provided for @themeStyleSubtitle.
   ///
   /// In en, this message translates to:
@@ -723,18 +795,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved · {month}'**
   String savedMonth(String month);
-
-  /// No description provided for @snatchedFunds.
-  ///
-  /// In en, this message translates to:
-  /// **'Snatched Funds'**
-  String get snatchedFunds;
-
-  /// No description provided for @burntCash.
-  ///
-  /// In en, this message translates to:
-  /// **'Burnt Cash'**
-  String get burntCash;
 
   /// No description provided for @stash.
   ///
@@ -1179,6 +1239,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Where money goes'**
   String get whereMoneyGoes;
+
+  /// No description provided for @moneyFlowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it came from, where it went'**
+  String get moneyFlowTitle;
+
+  /// No description provided for @pulseSafeToSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe to spend'**
+  String get pulseSafeToSpend;
+
+  /// No description provided for @pulsePerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a day'**
+  String pulsePerDay(String amount);
+
+  /// No description provided for @pulseUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'until {date}, {days, plural, =1{1 day away} other{{days} days away}}'**
+  String pulseUntil(String date, int days);
+
+  /// No description provided for @pulseNextDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{for the next day} other{for the next {days} days}}'**
+  String pulseNextDays(int days);
+
+  /// No description provided for @pulseBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets this month'**
+  String get pulseBudgets;
+
+  /// No description provided for @pulseBudgetsOnTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'{within} of {total} on track'**
+  String pulseBudgetsOnTrack(int within, int total);
+
+  /// No description provided for @pulseBudgetsOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 past its limit} other{{count} past their limit}}'**
+  String pulseBudgetsOver(int count);
+
+  /// No description provided for @pulseBudgetsAllWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'all within their limits'**
+  String get pulseBudgetsAllWithin;
+
+  /// No description provided for @pulseLowestPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest point ahead'**
+  String get pulseLowestPoint;
+
+  /// No description provided for @pulseLowestOn.
+  ///
+  /// In en, this message translates to:
+  /// **'on {date}'**
+  String pulseLowestOn(String date);
+
+  /// No description provided for @pulseBelowZeroOn.
+  ///
+  /// In en, this message translates to:
+  /// **'below zero from {date}'**
+  String pulseBelowZeroOn(String date);
+
+  /// No description provided for @moneyFlowCameIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Came in'**
+  String get moneyFlowCameIn;
+
+  /// No description provided for @moneyFlowWentOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Went out'**
+  String get moneyFlowWentOut;
+
+  /// No description provided for @moneyFlowKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept'**
+  String get moneyFlowKept;
+
+  /// No description provided for @moneyFlowFromReserves.
+  ///
+  /// In en, this message translates to:
+  /// **'From savings'**
+  String get moneyFlowFromReserves;
+
+  /// No description provided for @moneyFlowEverythingElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything else'**
+  String get moneyFlowEverythingElse;
+
+  /// No description provided for @moneyFlowCameInFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Came in from'**
+  String get moneyFlowCameInFrom;
+
+  /// No description provided for @moneyFlowWentOutTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Went out to'**
+  String get moneyFlowWentOutTo;
+
+  /// No description provided for @moneyFlowEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing came in or went out in this period.'**
+  String get moneyFlowEmpty;
+
+  /// No description provided for @moneyFlowSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{cameIn} came in and {wentOut} went out.'**
+  String moneyFlowSummary(String cameIn, String wentOut);
 
   /// No description provided for @noSpendingThisMonth.
   ///
@@ -2973,6 +3159,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{amount} left'**
   String leftInBudget(String amount);
+
+  /// No description provided for @budgetPaceAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahead of pace'**
+  String get budgetPaceAhead;
+
+  /// No description provided for @budgetLandsNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Lands near {amount}'**
+  String budgetLandsNear(String amount);
+
+  /// No description provided for @budgetPerDayLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a day left'**
+  String budgetPerDayLeft(String amount);
+
+  /// No description provided for @budgetTodayMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Where today falls in the period'**
+  String get budgetTodayMark;
 
   /// No description provided for @budgetPerPeriod.
   ///

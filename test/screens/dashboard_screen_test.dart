@@ -194,13 +194,16 @@ void main() {
     await tester.pumpWidget(await buildTestApp());
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Income ·'), findsOneWidget);
-    expect(find.textContaining('Spending ·'), findsOneWidget);
-    expect(find.textContaining('Saved ·'), findsOneWidget);
+    // How things stand now, beside the balance.
+    expect(find.text('Safe to spend'), findsOneWidget);
+    expect(find.text('Budgets this month'), findsOneWidget);
+    expect(find.text('Lowest point ahead'), findsOneWidget);
     expect(find.textContaining('€2,500.00'), findsWidgets);
-    expect(find.textContaining('€1,200.00'), findsWidgets);
-    expect(find.textContaining('€45.00'), findsWidgets);
-    expect(find.text('Salary'), findsOneWidget);
+    // How the period went, in the money flow card.
+    expect(find.text('Where it came from, where it went'), findsOneWidget);
+    expect(find.text('€1,200'), findsWidgets);
+    expect(find.text('€45'), findsWidgets);
+    expect(find.text('Salary'), findsWidgets);
   });
 
   testWidgets('DashboardScreen renders KPIs correctly in Raccoon mode', (
@@ -213,9 +216,7 @@ void main() {
     await tester.pumpWidget(await buildTestApp(raccoonMode: true));
     await tester.pumpAndSettle();
 
-    expect(find.text('Snatched Funds'), findsOneWidget);
-    expect(find.text('Burnt Cash'), findsOneWidget);
-    expect(find.text('Stash'), findsOneWidget);
+    expect(find.text('Full Stash'), findsOneWidget);
   });
 
   testWidgets('Dashboard toggles layouts', (tester) async {
@@ -306,22 +307,27 @@ void main() {
     await tester.pumpWidget(await buildTestApp());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.textContaining('Income ·'));
+    await tester.tap(find.text('Came in'));
     await tester.pumpAndSettle();
     expect(find.text('Stats of income'), findsOneWidget);
 
     await tester.pumpWidget(await buildTestApp());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.textContaining('Spending ·'));
+    await tester.tap(find.text('Went out'));
     await tester.pumpAndSettle();
     expect(find.text('Stats of expense'), findsOneWidget);
 
-    await tester.pumpWidget(await buildTestApp());
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.textContaining('Saved ·'));
-    await tester.pumpAndSettle();
-    expect(find.text('Piggy banks'), findsOneWidget);
+    for (final (tile, page) in [
+      ('Budgets this month', 'Budgets'),
+      ('Safe to spend', 'Projection'),
+      ('Lowest point ahead', 'Projection'),
+    ]) {
+      await tester.pumpWidget(await buildTestApp());
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(tile));
+      await tester.pumpAndSettle();
+      expect(find.text(page), findsOneWidget, reason: tile);
+    }
   });
 }

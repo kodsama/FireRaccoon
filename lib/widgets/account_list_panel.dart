@@ -546,7 +546,7 @@ class _AccountEntityCardState extends ConsumerState<AccountEntityCard>
               tooltip: l10n.tooltipAccountCurrentBalance,
               text: currentBalanceText,
               style: TextStyle(
-                fontFamily: 'Roboto Slab',
+                fontFamily: AppTypography.figureFont,
                 fontSize: 24,
                 fontWeight: FontWeight.w700,
                 color: isPositive ? colors.text : colors.danger,
@@ -754,7 +754,7 @@ class _AccountEntityCompactRowState
                           tooltip: l10n.tooltipAccountCurrentBalance,
                           text: currentBalanceText,
                           style: TextStyle(
-                            fontFamily: 'Roboto Slab',
+                            fontFamily: AppTypography.figureFont,
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                             color: isPositive ? colors.text : colors.danger,
@@ -766,7 +766,7 @@ class _AccountEntityCompactRowState
                             tooltip: atDate.tooltip,
                             text: atDate.forecast,
                             style: TextStyle(
-                              fontFamily: 'Roboto Slab',
+                              fontFamily: AppTypography.figureFont,
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
                               color: widget.prognosis!.showWarning
@@ -780,7 +780,7 @@ class _AccountEntityCompactRowState
                               tooltip: l10n.tooltipRecordedBalance,
                               text: atDate.recorded!,
                               style: TextStyle(
-                                fontFamily: 'Roboto Slab',
+                                fontFamily: AppTypography.figureFont,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                                 color: colors.text3,
@@ -1114,7 +1114,7 @@ class _AccountEntityTightRowState extends ConsumerState<AccountEntityTightRow>
                     tooltip: l10n.tooltipAccountCurrentBalance,
                     text: currentBalanceText,
                     style: TextStyle(
-                      fontFamily: 'Roboto Slab',
+                      fontFamily: AppTypography.figureFont,
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
                       color: isPositive ? colors.text : colors.danger,
@@ -1129,7 +1129,7 @@ class _AccountEntityTightRowState extends ConsumerState<AccountEntityTightRow>
                           tooltip: atDate.tooltip,
                           text: atDate.forecast,
                           style: TextStyle(
-                            fontFamily: 'Roboto Slab',
+                            fontFamily: AppTypography.figureFont,
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
                             color: widget.prognosis!.showWarning

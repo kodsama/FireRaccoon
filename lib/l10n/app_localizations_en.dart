@@ -157,6 +157,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeStyle => 'Theme Style';
 
   @override
+  String get navGroupMoney => 'Your money';
+
+  @override
+  String get navGroupPlaces => 'Where it lives';
+
+  @override
+  String get navGroupTidy => 'Keep it tidy';
+
+  @override
+  String get navTabHome => 'Home';
+
+  @override
+  String get navTabActivity => 'Activity';
+
+  @override
+  String get navTabMore => 'More';
+
+  @override
+  String get navTabAdd => 'Add a transaction';
+
+  @override
+  String get textSize => 'Text size';
+
+  @override
+  String get textSizeSubtitle =>
+      'Bigger text everywhere. Layouts reflow to fit.';
+
+  @override
+  String get textSizeStandard => 'Standard';
+
+  @override
+  String get textSizeLarge => 'Large';
+
+  @override
+  String get textSizeLarger => 'Larger';
+
+  @override
   String get themeStyleSubtitle =>
       'Pick a palette, accent colour, and brightness. Changes apply instantly.';
 
@@ -339,12 +376,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String savedMonth(String month) {
     return 'Saved · $month';
   }
-
-  @override
-  String get snatchedFunds => 'Snatched Funds';
-
-  @override
-  String get burntCash => 'Burnt Cash';
 
   @override
   String get stash => 'Stash';
@@ -575,6 +606,103 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whereMoneyGoes => 'Where money goes';
+
+  @override
+  String get moneyFlowTitle => 'Where it came from, where it went';
+
+  @override
+  String get pulseSafeToSpend => 'Safe to spend';
+
+  @override
+  String pulsePerDay(String amount) {
+    return '$amount a day';
+  }
+
+  @override
+  String pulseUntil(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days away',
+      one: '1 day away',
+    );
+    return 'until $date, $_temp0';
+  }
+
+  @override
+  String pulseNextDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'for the next $days days',
+      one: 'for the next day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgets => 'Budgets this month';
+
+  @override
+  String pulseBudgetsOnTrack(int within, int total) {
+    return '$within of $total on track';
+  }
+
+  @override
+  String pulseBudgetsOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count past their limit',
+      one: '1 past its limit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgetsAllWithin => 'all within their limits';
+
+  @override
+  String get pulseLowestPoint => 'Lowest point ahead';
+
+  @override
+  String pulseLowestOn(String date) {
+    return 'on $date';
+  }
+
+  @override
+  String pulseBelowZeroOn(String date) {
+    return 'below zero from $date';
+  }
+
+  @override
+  String get moneyFlowCameIn => 'Came in';
+
+  @override
+  String get moneyFlowWentOut => 'Went out';
+
+  @override
+  String get moneyFlowKept => 'Kept';
+
+  @override
+  String get moneyFlowFromReserves => 'From savings';
+
+  @override
+  String get moneyFlowEverythingElse => 'Everything else';
+
+  @override
+  String get moneyFlowCameInFrom => 'Came in from';
+
+  @override
+  String get moneyFlowWentOutTo => 'Went out to';
+
+  @override
+  String get moneyFlowEmpty => 'Nothing came in or went out in this period.';
+
+  @override
+  String moneyFlowSummary(String cameIn, String wentOut) {
+    return '$cameIn came in and $wentOut went out.';
+  }
 
   @override
   String get noSpendingThisMonth => 'No spending this month yet';
@@ -1612,6 +1740,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String leftInBudget(String amount) {
     return '$amount left';
   }
+
+  @override
+  String get budgetPaceAhead => 'Ahead of pace';
+
+  @override
+  String budgetLandsNear(String amount) {
+    return 'Lands near $amount';
+  }
+
+  @override
+  String budgetPerDayLeft(String amount) {
+    return '$amount a day left';
+  }
+
+  @override
+  String get budgetTodayMark => 'Where today falls in the period';
 
   @override
   String budgetPerPeriod(String amount, String period) {

@@ -40,6 +40,8 @@ export 'services/recurrence_write_ahead.dart';
 export 'utils/budget_period.dart';
 export 'utils/dashboard_period.dart';
 export 'utils/dashboard_stats.dart';
+export 'utils/money_flow.dart';
+export 'utils/safe_to_spend.dart';
 export 'utils/date_range.dart';
 export 'utils/fiat_currency.dart';
 export 'utils/transaction_completeness.dart';

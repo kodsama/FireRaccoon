@@ -157,6 +157,42 @@ class AppLocalizationsZh extends AppLocalizations {
   String get themeStyle => '主题样式';
 
   @override
+  String get navGroupMoney => '你的钱';
+
+  @override
+  String get navGroupPlaces => '钱在哪里';
+
+  @override
+  String get navGroupTidy => '保持整洁';
+
+  @override
+  String get navTabHome => '首页';
+
+  @override
+  String get navTabActivity => '动态';
+
+  @override
+  String get navTabMore => '更多';
+
+  @override
+  String get navTabAdd => '添加交易';
+
+  @override
+  String get textSize => '文字大小';
+
+  @override
+  String get textSizeSubtitle => '所有文字变大，布局会自动调整。';
+
+  @override
+  String get textSizeStandard => '标准';
+
+  @override
+  String get textSizeLarge => '大';
+
+  @override
+  String get textSizeLarger => '更大';
+
+  @override
   String get themeStyleSubtitle => '选择调色板、强调色和亮度。更改立即生效。';
 
   @override
@@ -336,12 +372,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String savedMonth(String month) {
     return '储蓄 · $month';
   }
-
-  @override
-  String get snatchedFunds => '截获资金';
-
-  @override
-  String get burntCash => '燃烧现金';
 
   @override
   String get stash => '藏匿';
@@ -572,6 +602,100 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get whereMoneyGoes => '资金流向';
+
+  @override
+  String get moneyFlowTitle => '钱从哪里来，到哪里去';
+
+  @override
+  String get pulseSafeToSpend => '可放心花';
+
+  @override
+  String pulsePerDay(String amount) {
+    return '每天 $amount';
+  }
+
+  @override
+  String pulseUntil(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '还有 $days 天',
+    );
+    return '到 $date，$_temp0';
+  }
+
+  @override
+  String pulseNextDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '未来 $days 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgets => '本月预算';
+
+  @override
+  String pulseBudgetsOnTrack(int within, int total) {
+    return '$total 个中 $within 个正常';
+  }
+
+  @override
+  String pulseBudgetsOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个超出限额',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgetsAllWithin => '全部在限额内';
+
+  @override
+  String get pulseLowestPoint => '未来最低点';
+
+  @override
+  String pulseLowestOn(String date) {
+    return '$date';
+  }
+
+  @override
+  String pulseBelowZeroOn(String date) {
+    return '从 $date 起低于零';
+  }
+
+  @override
+  String get moneyFlowCameIn => '收入';
+
+  @override
+  String get moneyFlowWentOut => '支出';
+
+  @override
+  String get moneyFlowKept => '存下';
+
+  @override
+  String get moneyFlowFromReserves => '动用存款';
+
+  @override
+  String get moneyFlowEverythingElse => '其他';
+
+  @override
+  String get moneyFlowCameInFrom => '收入来源';
+
+  @override
+  String get moneyFlowWentOutTo => '支出去向';
+
+  @override
+  String get moneyFlowEmpty => '这段时间没有收入或支出。';
+
+  @override
+  String moneyFlowSummary(String cameIn, String wentOut) {
+    return '收入 $cameIn，支出 $wentOut。';
+  }
 
   @override
   String get noSpendingThisMonth => '本月尚无支出';
@@ -1581,6 +1705,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String leftInBudget(String amount) {
     return '剩余 $amount';
   }
+
+  @override
+  String get budgetPaceAhead => '超出进度';
+
+  @override
+  String budgetLandsNear(String amount) {
+    return '预计约 $amount';
+  }
+
+  @override
+  String budgetPerDayLeft(String amount) {
+    return '每天还剩 $amount';
+  }
+
+  @override
+  String get budgetTodayMark => '今天在这段时间中的位置';
 
   @override
   String budgetPerPeriod(String amount, String period) {

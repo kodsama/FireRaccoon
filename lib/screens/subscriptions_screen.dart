@@ -499,8 +499,8 @@ class _SubscriptionCardState extends ConsumerState<_SubscriptionCard>
                 format.formatMoney(bill.amountMin, bill.currencySymbol),
                 format.formatMoney(bill.amountMax, bill.currencySymbol),
               ),
-              style: const TextStyle(
-                fontFamily: 'Roboto Slab',
+              style: TextStyle(
+                fontFamily: AppTypography.figureFont,
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
               ),
@@ -858,8 +858,8 @@ class _RecurringTransactionCardState
                     tx.currencySymbol ?? tx.currencyCode,
                   ),
                 ),
-                style: const TextStyle(
-                  fontFamily: 'Roboto Slab',
+                style: TextStyle(
+                  fontFamily: AppTypography.figureFont,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                 ),

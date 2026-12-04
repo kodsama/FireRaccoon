@@ -543,8 +543,8 @@ class _StatsBodyState extends State<_StatsBody> {
                   Text(
                     '${l10n.netFlow}: ${_money(net)}',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontFamily: 'Roboto Slab',
+                    style: TextStyle(
+                      fontFamily: AppTypography.figureFont,
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
                     ),
@@ -586,8 +586,8 @@ class _StatsBodyState extends State<_StatsBody> {
                           ),
                           Text(
                             _money(totals.total),
-                            style: const TextStyle(
-                              fontFamily: 'Roboto Slab',
+                            style: TextStyle(
+                              fontFamily: AppTypography.figureFont,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -637,7 +637,7 @@ class _StatsBodyState extends State<_StatsBody> {
           _money(_shownTotal(totals)),
           textAlign: TextAlign.center,
           style: TextStyle(
-            fontFamily: 'Roboto Slab',
+            fontFamily: AppTypography.figureFont,
             fontSize: 26,
             fontWeight: FontWeight.w700,
             color: statsTypeColor(colors, totals.type),
@@ -745,8 +745,8 @@ class _StatsBodyState extends State<_StatsBody> {
                         const SizedBox(width: 16),
                         Text(
                           _money(entry.value),
-                          style: const TextStyle(
-                            fontFamily: 'Roboto Slab',
+                          style: TextStyle(
+                            fontFamily: AppTypography.figureFont,
                             fontWeight: FontWeight.w600,
                           ),
                         ),

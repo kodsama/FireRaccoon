@@ -642,7 +642,7 @@ class _ConfirmationDialogState extends State<_ConfirmationDialog>
                 RichText(
                   text: TextSpan(
                     style: TextStyle(
-                      fontFamily: 'Comfortaa',
+                      fontFamily: AppTypography.headingFont,
                       color: colors.text2,
                       fontSize: 13,
                       height: 1.5,
@@ -673,7 +673,7 @@ class _ConfirmationDialogState extends State<_ConfirmationDialog>
                     hideOnEmpty: true,
                     suggestions: [widget.challengeWord],
                     style: TextStyle(
-                      fontFamily: 'Comfortaa',
+                      fontFamily: AppTypography.headingFont,
                       color: colors.text,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,

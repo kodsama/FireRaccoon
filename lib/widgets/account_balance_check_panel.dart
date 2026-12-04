@@ -419,7 +419,7 @@ class _AccountBalanceCheckPanelState extends State<AccountBalanceCheckPanel> {
             Text(
               widget.format.formatMoney(entered, widget.currencySymbol),
               style: TextStyle(
-                fontFamily: 'Roboto Slab',
+                fontFamily: AppTypography.figureFont,
                 color: colors.success,
                 fontWeight: FontWeight.w700,
                 fontSize: 12,
@@ -489,7 +489,7 @@ class _BalanceRow extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.end,
             style: TextStyle(
-              fontFamily: 'Roboto Slab',
+              fontFamily: AppTypography.figureFont,
               fontWeight: FontWeight.w700,
               fontSize: compact ? 14 : 16,
               color: colors.text,

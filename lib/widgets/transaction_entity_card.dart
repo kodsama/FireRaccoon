@@ -541,7 +541,7 @@ class _TransactionEntityCardState extends ConsumerState<TransactionEntityCard> {
                             t.currencySymbol,
                           ),
                           style: TextStyle(
-                            fontFamily: 'Roboto Slab',
+                            fontFamily: AppTypography.figureFont,
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
                             color: isIncome ? colors.success : colors.text,
@@ -763,7 +763,7 @@ class _TransactionEntityCompactRowState
                             t.currencySymbol,
                           ),
                           style: TextStyle(
-                            fontFamily: 'Roboto Slab',
+                            fontFamily: AppTypography.figureFont,
                             fontWeight: FontWeight.w600,
                             fontSize: 14,
                             color: isIncome ? colors.success : colors.text,
@@ -817,7 +817,7 @@ class _TransactionEntityCompactRowState
                             t.currencySymbol,
                           ),
                           style: TextStyle(
-                            fontFamily: 'Roboto Slab',
+                            fontFamily: AppTypography.figureFont,
                             fontWeight: FontWeight.w600,
                             fontSize: 13,
                             color: isIncome ? colors.success : colors.text,
@@ -1636,7 +1636,7 @@ class _TransactionEntityTightRowState
                 format.formatSignedMoney(signedAmount, t.currencySymbol),
                 textAlign: TextAlign.right,
                 style: TextStyle(
-                  fontFamily: 'Roboto Slab',
+                  fontFamily: AppTypography.figureFont,
                   fontWeight: FontWeight.w600,
                   fontSize: 12,
                   color: isIncoming ? colors.success : colors.text,
@@ -1666,7 +1666,7 @@ class _TransactionEntityTightRowState
                 bal != null ? format.formatMoney(bal, t.currencySymbol) : '-',
                 textAlign: TextAlign.right,
                 style: TextStyle(
-                  fontFamily: 'Roboto Slab',
+                  fontFamily: AppTypography.figureFont,
                   fontSize: 12,
                   color: bal != null && bal < 0 ? colors.danger : colors.text2,
                 ),

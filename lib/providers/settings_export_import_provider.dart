@@ -98,6 +98,7 @@ class SettingsExportImport {
         'paletteType': theme.paletteType.name,
         'accentType': theme.accentType.name,
         'funMode': theme.funMode.name,
+        'textSize': theme.textSize.name,
         'locale': locale.languageCode,
         // Absent means "follows the language", which is what a bundle written
         // by a version that had no such setting also means.
@@ -203,6 +204,11 @@ class SettingsExportImport {
           orElse: () => FunMode.none,
         ),
       );
+    }
+
+    final textSizeName = device['textSize'] as String?;
+    if (textSizeName != null) {
+      themeNotifier.setTextSize(AppTextSize.fromName(textSizeName));
     }
 
     final localeCode = device['locale'] as String?;

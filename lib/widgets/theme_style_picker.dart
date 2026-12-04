@@ -774,7 +774,7 @@ class _PreviewKpi extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              fontFamily: 'Roboto Slab',
+              fontFamily: AppTypography.figureFont,
               fontSize: 12,
               fontWeight: FontWeight.w700,
               color: colors.text,

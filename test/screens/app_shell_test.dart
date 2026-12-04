@@ -58,6 +58,14 @@ void main() {
               path: '/stats',
               builder: (context, state) => const Text('Stats Content'),
             ),
+            GoRoute(
+              path: '/transactions',
+              builder: (context, state) => const Text('Transactions Content'),
+            ),
+            GoRoute(
+              path: '/budgets',
+              builder: (context, state) => const Text('Budgets Content'),
+            ),
           ],
         ),
       ],
@@ -333,7 +341,7 @@ void main() {
     await tester.pumpWidget(await buildTestApp());
     await tester.pumpAndSettle();
 
-    // Hamburger is shown and the destinations are not visible inline.
+    // More, in the bottom bar, is the way in; destinations are not inline.
     expect(find.byIcon(LucideIcons.menu), findsOneWidget);
     expect(find.text('Accounts'), findsNothing);
 
@@ -347,6 +355,61 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Accounts Content'), findsOneWidget);
     expect(find.text('Accounts'), findsNothing);
+  });
+
+  testWidgets('the sidebar groups pages into three named sections', (
+    tester,
+  ) async {
+    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpAndSettle();
+
+    final money = tester.getTopLeft(find.text('Your money'));
+    final places = tester.getTopLeft(find.text('Where it lives'));
+    final tidy = tester.getTopLeft(find.text('Keep it tidy'));
+    expect(money.dy, lessThan(places.dy));
+    expect(places.dy, lessThan(tidy.dy));
+    // Sections stay open: their pages show without a tap.
+    expect(find.text('Payees'), findsOneWidget);
+  });
+
+  testWidgets('a phone gets a bottom bar under the thumb', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpAndSettle();
+
+    for (final label in ['Home', 'Activity', 'Budgets', 'More']) {
+      expect(find.text(label), findsOneWidget);
+    }
+    expect(find.byTooltip('Add a transaction'), findsOneWidget);
+
+    await tester.tap(find.text('Activity'));
+    await tester.pumpAndSettle();
+    expect(find.text('Transactions Content'), findsOneWidget);
+
+    await tester.tap(find.text('Budgets'));
+    await tester.pumpAndSettle();
+    expect(find.text('Budgets Content'), findsOneWidget);
+
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    expect(find.text('Dashboard Content'), findsOneWidget);
+  });
+
+  testWidgets('wide screens keep the sidebar and no bottom bar', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpAndSettle();
+
+    expect(find.byTooltip('Add a transaction'), findsNothing);
+    expect(find.text('Your money'), findsOneWidget);
   });
 
   testWidgets('the header clears the status bar', (tester) async {

@@ -7,6 +7,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The dashboard shows where the period's money came from and where it went:
+  income by category flows through to spending by category and to what was
+  kept, with the same amounts listed beside it. When more went out than came
+  in, the difference is shown as drawn from savings. It replaces the
+  spending-only donut, and the cash-flow chart now uses the same blue for
+  money in and orange for money out.
+- Beside the balance, the dashboard's top row now says how things stand
+  today rather than repeating the period: what is safe to spend each day
+  until money next comes in, once dated bills are set aside; how many
+  budgets are on track; and the lowest the balance gets over the next
+  ninety days, or the day it would go below zero.
+- Each budget's bar carries a mark for where today falls in the period, and
+  once a fifth of it has passed, a line saying where spending lands at this
+  rate. Earlier on it shows what is left to spend each day instead. A budget
+  running ahead of the calendar turns amber and says so before it goes over.
+- On a phone, a bottom bar puts Home, Activity, Budgets and More under the
+  thumb, with a button in the middle to add a transaction. The header keeps
+  search on a row of its own instead of squeezing it beside the controls.
+- A text size setting (Standard, Large, Larger) in Settings, Appearance. It
+  multiplies whatever size the system already uses.
+
+### Changed
+
+- A warmer, easier to read look: a cream background, Atkinson Hyperlegible
+  Next for text and amounts (a typeface drawn for low vision, with figures
+  that line up in columns), Comfortaa kept for headings, and muted text dark
+  enough to read at 4.5:1. Money in, out and put aside keep the same blue,
+  orange and green whatever accent is picked, and switches, checkboxes and
+  segmented buttons now follow the accent instead of a stock purple. Roboto
+  Slab is no longer bundled.
+- The sidebar is light, with the open page marked by a soft accent wash, and
+  the default menu is three open sections: Your money, Where it lives and
+  Keep it tidy. A menu arranged in Settings stays as it was.
+
 ## [0.16.2] - 2026-12-03
 
 ### Changed

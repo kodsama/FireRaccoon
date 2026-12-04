@@ -148,13 +148,10 @@ final cashFlowBucketsProvider = Provider.autoDispose
     });
 
 /// Cached category breakdown for the selected period.
-final categoryBreakdownProvider = Provider.autoDispose
-    .family<List<CategoryBreakdown>, DashboardPeriodKey>((ref, key) {
+final moneyFlowProvider = Provider.autoDispose
+    .family<MoneyFlow, DashboardPeriodKey>((ref, key) {
       final period = ref.watch(dashboardPeriodContextProvider(key));
-      return computeCategoryBreakdown(
-        _transactionsForPeriod(ref, key),
-        period.range,
-      );
+      return computeMoneyFlow(_transactionsForPeriod(ref, key), period.range);
     });
 
 /// Cached net-worth sparkline composed from shared breakdown + cash-flow buckets.
@@ -227,6 +224,23 @@ final upcomingMovementsProvider = Provider<List<UpcomingMovement>>((ref) {
   return upcomingMovements(
     ref.watch(dashboardForecastProvider),
     reference: DateTime.now(),
+  );
+});
+
+/// What can go on day-to-day spending each day until money next comes in.
+final safeToSpendProvider = Provider<SafeToSpend>((ref) {
+  final outlook = ref.watch(ninetyDayOutlookProvider);
+  final now = DateTime.now();
+  return computeSafeToSpend(
+    balance: outlook.series.isEmpty ? 0 : outlook.series.first,
+    // Every dated movement counts here, not just the few the card lists.
+    movements: upcomingMovements(
+      ref.watch(dashboardForecastProvider),
+      reference: now,
+      days: 31,
+      limit: 1 << 20,
+    ),
+    reference: now,
   );
 });
 

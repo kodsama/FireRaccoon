@@ -157,6 +157,42 @@ class AppLocalizationsSv extends AppLocalizations {
   String get themeStyle => 'Temastil';
 
   @override
+  String get navGroupMoney => 'Dina pengar';
+
+  @override
+  String get navGroupPlaces => 'Var de finns';
+
+  @override
+  String get navGroupTidy => 'Håll ordning';
+
+  @override
+  String get navTabHome => 'Hem';
+
+  @override
+  String get navTabActivity => 'Aktivitet';
+
+  @override
+  String get navTabMore => 'Mer';
+
+  @override
+  String get navTabAdd => 'Lägg till en transaktion';
+
+  @override
+  String get textSize => 'Textstorlek';
+
+  @override
+  String get textSizeSubtitle => 'Större text överallt. Layouten anpassar sig.';
+
+  @override
+  String get textSizeStandard => 'Standard';
+
+  @override
+  String get textSizeLarge => 'Stor';
+
+  @override
+  String get textSizeLarger => 'Större';
+
+  @override
   String get themeStyleSubtitle =>
       'Välj palett, accentfärg och ljusstyrka. Ändringar tillämpas direkt.';
 
@@ -339,12 +375,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String savedMonth(String month) {
     return 'Sparat · $month';
   }
-
-  @override
-  String get snatchedFunds => 'Snodda medel';
-
-  @override
-  String get burntCash => 'Brändt kontant';
 
   @override
   String get stash => 'Gömma';
@@ -575,6 +605,103 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get whereMoneyGoes => 'Vart pengarna går';
+
+  @override
+  String get moneyFlowTitle => 'Varifrån pengarna kom, vart de tog vägen';
+
+  @override
+  String get pulseSafeToSpend => 'Kvar att spendera';
+
+  @override
+  String pulsePerDay(String amount) {
+    return '$amount per dag';
+  }
+
+  @override
+  String pulseUntil(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'om $days dagar',
+      one: 'om 1 dag',
+    );
+    return 'till $date, $_temp0';
+  }
+
+  @override
+  String pulseNextDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'de kommande $days dagarna',
+      one: 'nästa dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgets => 'Budgetar denna månad';
+
+  @override
+  String pulseBudgetsOnTrack(int within, int total) {
+    return '$within av $total i fas';
+  }
+
+  @override
+  String pulseBudgetsOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count över sin gräns',
+      one: '1 över sin gräns',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgetsAllWithin => 'alla inom sina gränser';
+
+  @override
+  String get pulseLowestPoint => 'Lägsta punkt framåt';
+
+  @override
+  String pulseLowestOn(String date) {
+    return 'den $date';
+  }
+
+  @override
+  String pulseBelowZeroOn(String date) {
+    return 'under noll från $date';
+  }
+
+  @override
+  String get moneyFlowCameIn => 'In';
+
+  @override
+  String get moneyFlowWentOut => 'Ut';
+
+  @override
+  String get moneyFlowKept => 'Sparat';
+
+  @override
+  String get moneyFlowFromReserves => 'Från sparpengar';
+
+  @override
+  String get moneyFlowEverythingElse => 'Allt annat';
+
+  @override
+  String get moneyFlowCameInFrom => 'Kom in från';
+
+  @override
+  String get moneyFlowWentOutTo => 'Gick till';
+
+  @override
+  String get moneyFlowEmpty => 'Inget kom in eller gick ut under perioden.';
+
+  @override
+  String moneyFlowSummary(String cameIn, String wentOut) {
+    return '$cameIn kom in och $wentOut gick ut.';
+  }
 
   @override
   String get noSpendingThisMonth => 'Inga utgifter denna månad än';
@@ -1610,6 +1737,22 @@ class AppLocalizationsSv extends AppLocalizations {
   String leftInBudget(String amount) {
     return '$amount kvar';
   }
+
+  @override
+  String get budgetPaceAhead => 'Före takten';
+
+  @override
+  String budgetLandsNear(String amount) {
+    return 'Landar runt $amount';
+  }
+
+  @override
+  String budgetPerDayLeft(String amount) {
+    return '$amount per dag kvar';
+  }
+
+  @override
+  String get budgetTodayMark => 'Var dagens datum hamnar i perioden';
 
   @override
   String budgetPerPeriod(String amount, String period) {

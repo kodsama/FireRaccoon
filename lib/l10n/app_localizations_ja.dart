@@ -157,6 +157,42 @@ class AppLocalizationsJa extends AppLocalizations {
   String get themeStyle => 'テーマスタイル';
 
   @override
+  String get navGroupMoney => 'あなたのお金';
+
+  @override
+  String get navGroupPlaces => 'お金の置き場所';
+
+  @override
+  String get navGroupTidy => '整理整頓';
+
+  @override
+  String get navTabHome => 'ホーム';
+
+  @override
+  String get navTabActivity => 'アクティビティ';
+
+  @override
+  String get navTabMore => 'その他';
+
+  @override
+  String get navTabAdd => '取引を追加';
+
+  @override
+  String get textSize => '文字サイズ';
+
+  @override
+  String get textSizeSubtitle => 'すべての文字を大きくします。レイアウトは自動で調整されます。';
+
+  @override
+  String get textSizeStandard => '標準';
+
+  @override
+  String get textSizeLarge => '大';
+
+  @override
+  String get textSizeLarger => '特大';
+
+  @override
   String get themeStyleSubtitle => 'パレット、アクセントカラー、明るさを選択します。変更はすぐに反映されます。';
 
   @override
@@ -336,12 +372,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String savedMonth(String month) {
     return '貯蓄 · $month';
   }
-
-  @override
-  String get snatchedFunds => 'ゲットした資金';
-
-  @override
-  String get burntCash => '使い切った現金';
 
   @override
   String get stash => '隠し場所';
@@ -572,6 +602,100 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get whereMoneyGoes => 'お金の行き先';
+
+  @override
+  String get moneyFlowTitle => 'お金の出どころと行き先';
+
+  @override
+  String get pulseSafeToSpend => '使える金額';
+
+  @override
+  String pulsePerDay(String amount) {
+    return '1日 $amount';
+  }
+
+  @override
+  String pulseUntil(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'あと $days 日',
+    );
+    return '$date まで、$_temp0';
+  }
+
+  @override
+  String pulseNextDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '今後 $days 日間',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgets => '今月の予算';
+
+  @override
+  String pulseBudgetsOnTrack(int within, int total) {
+    return '$total 件中 $within 件が順調';
+  }
+
+  @override
+  String pulseBudgetsOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件が上限超え',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgetsAllWithin => 'すべて上限内';
+
+  @override
+  String get pulseLowestPoint => '今後の最低残高';
+
+  @override
+  String pulseLowestOn(String date) {
+    return '$date';
+  }
+
+  @override
+  String pulseBelowZeroOn(String date) {
+    return '$date からマイナス';
+  }
+
+  @override
+  String get moneyFlowCameIn => '入ったお金';
+
+  @override
+  String get moneyFlowWentOut => '出たお金';
+
+  @override
+  String get moneyFlowKept => '残したお金';
+
+  @override
+  String get moneyFlowFromReserves => '貯金から';
+
+  @override
+  String get moneyFlowEverythingElse => 'その他';
+
+  @override
+  String get moneyFlowCameInFrom => '入ってきた先';
+
+  @override
+  String get moneyFlowWentOutTo => '出ていった先';
+
+  @override
+  String get moneyFlowEmpty => 'この期間の入出金はありません。';
+
+  @override
+  String moneyFlowSummary(String cameIn, String wentOut) {
+    return '$cameIn が入り、$wentOut が出ました。';
+  }
 
   @override
   String get noSpendingThisMonth => '今月はまだ支出がありません';
@@ -1582,6 +1706,22 @@ class AppLocalizationsJa extends AppLocalizations {
   String leftInBudget(String amount) {
     return '残り $amount';
   }
+
+  @override
+  String get budgetPaceAhead => 'ペースが速い';
+
+  @override
+  String budgetLandsNear(String amount) {
+    return '$amount 前後になりそう';
+  }
+
+  @override
+  String budgetPerDayLeft(String amount) {
+    return '1日あたり残り $amount';
+  }
+
+  @override
+  String get budgetTodayMark => '期間の中での今日の位置';
 
   @override
   String budgetPerPeriod(String amount, String period) {

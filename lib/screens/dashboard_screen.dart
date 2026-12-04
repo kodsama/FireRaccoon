@@ -25,6 +25,7 @@ import '../widgets/loading_body.dart';
 import '../widgets/not_connected_view.dart';
 import '../widgets/simple_charts.dart';
 import '../widgets/fun_decorated_surface.dart';
+import '../widgets/money_flow_card.dart';
 
 import '../l10n/app_localizations.dart';
 import '../l10n/fun_l10n.dart';
@@ -91,10 +92,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         to: params.to,
       ),
     );
-  }
-
-  void _openPiggyBanks() {
-    context.goPreservingSearch('/piggy-banks');
   }
 
   void _openProjection() {
@@ -253,7 +250,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             ),
       data: (transactions) {
         final period = _periodContext(filters, l10n, format);
-        final comparisonPeriodLabel = period.comparisonPeriodLabel;
         final periodKey = filters.periodKey;
         final netWorth = ref.watch(netWorthBreakdownProvider);
         final kpis = ref.watch(
@@ -272,27 +268,15 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             languageCode: languageCode,
           )),
         );
-        final categories = ref
-            .watch(categoryBreakdownProvider(periodKey))
-            .where((c) => matchesSearchQuery(searchQuery, [c.name]))
-            .toList();
         final recent = recentTransactions(
           transactions,
           period.range,
         ).where((t) => t.matchesSearch(searchQuery)).toList();
         final outlook = ref.watch(endOfMonthOutlookProvider);
 
-        final donutValues = categories.isEmpty
-            ? <double>[]
-            : categories.map((category) => category.amount).toList();
-        final donutColors = <Color>[
-          colors.accent.acc,
-          colors.success,
-          colors.danger,
-          colors.warning,
-          colors.accent.deep,
-        ];
-
+        final safe = ref.watch(safeToSpendProvider);
+        final health = ref.watch(budgetHealthProvider);
+        final lookahead = ref.watch(ninetyDayOutlookProvider);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -317,86 +301,85 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     ),
                   ],
                 ),
+                // The rest of the row answers how things stand now, not how
+                // the period went: the money flow card below covers that.
                 _KPICard(
-                  fun.kpiIncome(kpis.periodLabel),
-                  format.formatMoney(kpis.periodIncome, kpis.currency),
-                  formatDeltaLabel(
-                    l10n,
-                    format,
-                    kpis.incomeDelta,
-                    comparisonPeriodLabel: comparisonPeriodLabel,
+                  l10n.pulseSafeToSpend,
+                  l10n.pulsePerDay(
+                    format.formatMoney(
+                      safe.perDay,
+                      kpis.currency,
+                      decimalDigits: 0,
+                    ),
                   ),
-                  kpis.incomeDelta.isPositive,
-                  LucideIcons.trendingUp,
-                  onTap: () => _openIncome(filters),
-                  tooltip: fun.kpiIncome(kpis.periodLabel),
+                  safe.until == null
+                      ? l10n.pulseNextDays(safe.days)
+                      : l10n.pulseUntil(
+                          format.formatDayMonth(safe.until!),
+                          safe.days,
+                        ),
+                  true,
+                  LucideIcons.handCoins,
+                  onTap: _openProjection,
+                  tooltip: l10n.pulseSafeToSpend,
+                  deltaColor: colors.text2,
                 ),
                 _KPICard(
-                  fun.kpiSpending(kpis.periodLabel),
-                  format.formatMoney(kpis.periodSpending, kpis.currency),
-                  formatDeltaLabel(
-                    l10n,
-                    format,
-                    kpis.spendingDelta,
-                    comparisonPeriodLabel: comparisonPeriodLabel,
+                  l10n.pulseBudgets,
+                  l10n.pulseBudgetsOnTrack(
+                    health.within,
+                    health.within + health.over,
                   ),
-                  kpis.spendingDelta.isPositive,
-                  LucideIcons.shoppingBag,
-                  onTap: () => _openExpenses(filters),
-                  tooltip: fun.kpiSpending(kpis.periodLabel),
+                  health.over > 0
+                      ? l10n.pulseBudgetsOver(health.over)
+                      : l10n.pulseBudgetsAllWithin,
+                  health.over == 0,
+                  LucideIcons.target,
+                  onTap: () => context.goPreservingSearch('/budgets'),
+                  tooltip: l10n.pulseBudgets,
                 ),
                 _KPICard(
-                  fun.kpiSaved(kpis.periodLabel),
-                  format.formatMoney(kpis.periodSaved, kpis.currency),
-                  formatDeltaLabel(
-                    l10n,
-                    format,
-                    kpis.savedDelta,
-                    comparisonPeriodLabel: comparisonPeriodLabel,
+                  l10n.pulseLowestPoint,
+                  format.formatMoney(
+                    lookahead.low,
+                    kpis.currency,
+                    decimalDigits: 0,
                   ),
-                  kpis.savedDelta.isPositive,
-                  LucideIcons.piggyBank,
-                  onTap: _openPiggyBanks,
-                  tooltip: fun.kpiSaved(kpis.periodLabel),
+                  lookahead.firstNegativeDate != null
+                      ? l10n.pulseBelowZeroOn(
+                          format.formatDayMonth(lookahead.firstNegativeDate!),
+                        )
+                      : l10n.pulseLowestOn(
+                          format.formatDayMonth(lookahead.lowDate),
+                        ),
+                  lookahead.firstNegativeDate == null,
+                  LucideIcons.trendingDown,
+                  onTap: _openProjection,
+                  tooltip: l10n.pulseLowestPoint,
+                  deltaColor: lookahead.firstNegativeDate == null
+                      ? colors.text2
+                      : null,
                 ),
               ],
             ),
             const SizedBox(height: 16),
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    flex: 7,
-                    child: _CashFlowCard(
-                      title: fun.cashFlow,
-                      tooltip: fun.cashFlow,
-                      incomeLabel: fun.income,
-                      spendingLabel: fun.spending,
-                      cashFlow: cashFlow,
-                      currency: kpis.currency,
-                      format: format,
-                      onTap: _openTransactions,
-                    ),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    flex: 5,
-                    child: _CategoryDonutCard(
-                      title: fun.whereMoneyGoes,
-                      tooltip: fun.whereMoneyGoes,
-                      emptyLabel: l10n.noSpendingThisMonth,
-                      categories: categories,
-                      donutValues: donutValues,
-                      donutColors: donutColors,
-                      currency: kpis.currency,
-                      format: format,
-                      l10n: l10n,
-                      onTap: () => _openExpenses(filters),
-                    ),
-                  ),
-                ],
-              ),
+            MoneyFlowCard(
+              flow: ref.watch(moneyFlowProvider(periodKey)),
+              currency: kpis.currency,
+              format: format,
+              onOpenIncome: () => _openIncome(filters),
+              onOpenSpending: () => _openExpenses(filters),
+            ),
+            const SizedBox(height: 16),
+            _CashFlowCard(
+              title: fun.cashFlow,
+              tooltip: fun.cashFlow,
+              incomeLabel: fun.income,
+              spendingLabel: fun.spending,
+              cashFlow: cashFlow,
+              currency: kpis.currency,
+              format: format,
+              onTap: _openTransactions,
             ),
             const SizedBox(height: 16),
             _DashboardTappableCard(
@@ -493,8 +476,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                   decimalDigits: 0,
                                 ),
                               ),
-                              style: const TextStyle(
-                                fontFamily: 'Roboto Slab',
+                              style: TextStyle(
+                                fontFamily: AppTypography.figureFont,
                                 fontSize: 24,
                                 fontWeight: FontWeight.w700,
                                 color: Colors.white,
@@ -677,8 +660,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                             const SizedBox(height: 8),
                             Text(
                               format.formatMoney(netWorth.netWorth, currency),
-                              style: const TextStyle(
-                                fontFamily: 'Roboto Slab',
+                              style: TextStyle(
+                                fontFamily: AppTypography.figureFont,
                                 fontSize: 32,
                                 fontWeight: FontWeight.w700,
                                 color: Colors.white,
@@ -919,8 +902,8 @@ class _NetWorthCard extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 format.formatMoney(netWorth.netWorth, kpis.currency),
-                style: const TextStyle(
-                  fontFamily: 'Roboto Slab',
+                style: TextStyle(
+                  fontFamily: AppTypography.figureFont,
                   fontSize: 42,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
@@ -1096,7 +1079,7 @@ class _UpcomingCard extends StatelessWidget {
                           decimalDigits: 0,
                         ),
                         style: TextStyle(
-                          fontFamily: 'Roboto Slab',
+                          fontFamily: AppTypography.figureFont,
                           fontWeight: FontWeight.w700,
                           color: movement.isIncome
                               ? colors.success
@@ -1149,7 +1132,7 @@ class _OutlookCard extends StatelessWidget {
             Text(
               format.formatMoney(outlook.atEnd, currency, decimalDigits: 0),
               style: TextStyle(
-                fontFamily: 'Roboto Slab',
+                fontFamily: AppTypography.figureFont,
                 fontSize: 30,
                 fontWeight: FontWeight.w700,
                 color: outlook.atEnd < 0 ? colors.danger : colors.text,
@@ -1256,8 +1239,8 @@ class _BudgetHealthCard extends StatelessWidget {
                           decimalDigits: 0,
                         ),
                       ),
-                      style: const TextStyle(
-                        fontFamily: 'Roboto Slab',
+                      style: TextStyle(
+                        fontFamily: AppTypography.figureFont,
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
                       ),
@@ -1592,8 +1575,8 @@ class _AccountsOutlookTable extends StatelessWidget {
                     child: Text(
                       format.formatMoney(totalNow, currency),
                       textAlign: TextAlign.right,
-                      style: const TextStyle(
-                        fontFamily: 'Roboto Slab',
+                      style: TextStyle(
+                        fontFamily: AppTypography.figureFont,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -1605,7 +1588,7 @@ class _AccountsOutlookTable extends StatelessWidget {
                       format.formatMoney(totalEnd, currency),
                       textAlign: TextAlign.right,
                       style: TextStyle(
-                        fontFamily: 'Roboto Slab',
+                        fontFamily: AppTypography.figureFont,
                         fontWeight: FontWeight.w700,
                         color: totalEnd < totalNow
                             ? colors.warning
@@ -1691,8 +1674,8 @@ class _AccountOutlookRow extends StatelessWidget {
               child: Text(
                 format.formatMoney(account.currentBalance, symbol),
                 textAlign: TextAlign.right,
-                style: const TextStyle(
-                  fontFamily: 'Roboto Slab',
+                style: TextStyle(
+                  fontFamily: AppTypography.figureFont,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -1708,7 +1691,7 @@ class _AccountOutlookRow extends StatelessWidget {
                         ? '—'
                         : format.formatMoney(endOfMonth.expected, symbol),
                     style: TextStyle(
-                      fontFamily: 'Roboto Slab',
+                      fontFamily: AppTypography.figureFont,
                       fontWeight: FontWeight.w700,
                       color: item?.showWarning ?? false
                           ? colors.warning
@@ -1822,8 +1805,8 @@ class _InsetStat extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             value,
-            style: const TextStyle(
-              fontFamily: 'Roboto Slab',
+            style: TextStyle(
+              fontFamily: AppTypography.figureFont,
               fontSize: 20,
               fontWeight: FontWeight.w700,
               color: Colors.white,
@@ -1896,7 +1879,7 @@ class _LayoutPill extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-              fontFamily: 'Comfortaa',
+              fontFamily: AppTypography.headingFont,
               fontSize: 13,
               fontWeight: isActive ? FontWeight.w600 : FontWeight.w500,
               color: isActive ? Colors.white : colors.text2,
@@ -2004,6 +1987,9 @@ class _KPICard extends StatelessWidget {
   final String tooltip;
   final List<(String, String)> breakdownRows;
 
+  /// Overrides the good/bad colour of [delta] for a note that is neither.
+  final Color? deltaColor;
+
   const _KPICard(
     this.title,
     this.value,
@@ -2013,6 +1999,7 @@ class _KPICard extends StatelessWidget {
     required this.onTap,
     required this.tooltip,
     this.breakdownRows = const [],
+    this.deltaColor,
   });
 
   @override
@@ -2050,7 +2037,7 @@ class _KPICard extends StatelessWidget {
                             child: Text(
                               title,
                               style: TextStyle(
-                                fontFamily: 'Comfortaa',
+                                fontFamily: AppTypography.headingFont,
                                 fontSize: 13,
                                 color: colors.text3,
                               ),
@@ -2062,7 +2049,7 @@ class _KPICard extends StatelessWidget {
                       Text(
                         value,
                         style: context.textTheme.headlineSmall?.copyWith(
-                          fontFamily: 'Roboto Slab',
+                          fontFamily: AppTypography.figureFont,
                           fontWeight: FontWeight.w700,
                           color: colors.text,
                         ),
@@ -2080,7 +2067,7 @@ class _KPICard extends StatelessWidget {
                               child: Text(
                                 row.$1,
                                 style: TextStyle(
-                                  fontFamily: 'Comfortaa',
+                                  fontFamily: AppTypography.headingFont,
                                   fontSize: 11,
                                   color: colors.text3,
                                   fontWeight: FontWeight.w500,
@@ -2090,7 +2077,7 @@ class _KPICard extends StatelessWidget {
                             Text(
                               row.$2,
                               style: TextStyle(
-                                fontFamily: 'Roboto Slab',
+                                fontFamily: AppTypography.figureFont,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: colors.text2,
@@ -2105,9 +2092,11 @@ class _KPICard extends StatelessWidget {
                     Text(
                       delta,
                       style: TextStyle(
-                        fontFamily: 'Comfortaa',
+                        fontFamily: AppTypography.headingFont,
                         fontSize: 12,
-                        color: isPositive ? colors.success : colors.danger,
+                        color:
+                            deltaColor ??
+                            (isPositive ? colors.success : colors.danger),
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -2170,7 +2159,7 @@ class _ActivityRow extends StatelessWidget {
           Text(
             amount,
             style: TextStyle(
-              fontFamily: 'Roboto Slab',
+              fontFamily: AppTypography.figureFont,
               fontWeight: FontWeight.w700,
               color: isIncome ? colors.success : colors.text,
             ),
@@ -2232,13 +2221,13 @@ class _CashFlowCardState extends State<_CashFlowCard> {
             Row(
               children: [
                 _LegendDot(
-                  color: colors.accent.acc,
+                  color: colors.moneyIn,
                   label: widget.incomeLabel,
                   highlighted: hovered != null,
                 ),
                 const SizedBox(width: 16),
                 _LegendDot(
-                  color: colors.text3,
+                  color: colors.moneyOut,
                   label: widget.spendingLabel,
                   highlighted: hovered != null,
                 ),
@@ -2249,8 +2238,8 @@ class _CashFlowCardState extends State<_CashFlowCard> {
               labels: [for (final bucket in cashFlow) bucket.label],
               incomeValues: [for (final bucket in cashFlow) bucket.income],
               spendingValues: [for (final bucket in cashFlow) bucket.spending],
-              incomeColor: colors.accent.acc,
-              spendingColor: colors.text3.withValues(alpha: 0.45),
+              incomeColor: colors.moneyIn,
+              spendingColor: colors.moneyOut,
               height: 190,
               highlightedGroupIndex: hovered,
               onGroupHover: (index) {
@@ -2269,144 +2258,6 @@ class _CashFlowCardState extends State<_CashFlowCard> {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Category donut card owning its own hover state so pointer movement only
-/// rebuilds this card instead of the whole dashboard.
-class _CategoryDonutCard extends StatefulWidget {
-  final String title;
-  final String tooltip;
-  final String emptyLabel;
-  final List<CategoryBreakdown> categories;
-  final List<double> donutValues;
-  final List<Color> donutColors;
-  final String currency;
-  final LocaleFormatting format;
-  final AppLocalizations l10n;
-  final VoidCallback onTap;
-
-  const _CategoryDonutCard({
-    required this.title,
-    required this.tooltip,
-    required this.emptyLabel,
-    required this.categories,
-    required this.donutValues,
-    required this.donutColors,
-    required this.currency,
-    required this.format,
-    required this.l10n,
-    required this.onTap,
-  });
-
-  @override
-  State<_CategoryDonutCard> createState() => _CategoryDonutCardState();
-}
-
-class _CategoryDonutCardState extends State<_CategoryDonutCard> {
-  int? _hoveredIndex;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final categories = widget.categories;
-    final donutValues = widget.donutValues;
-    final hovered = _hoveredIndex != null && _hoveredIndex! < categories.length
-        ? _hoveredIndex
-        : null;
-
-    return _DashboardTappableCard(
-      tooltip: widget.tooltip,
-      onTap: widget.onTap,
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(widget.title, style: context.textTheme.titleMedium),
-            const SizedBox(height: 24),
-            if (donutValues.isEmpty)
-              Center(
-                child: Text(
-                  widget.emptyLabel,
-                  style: TextStyle(color: colors.text3),
-                ),
-              )
-            else ...[
-              Center(
-                child: SimpleDonutChart(
-                  values: donutValues,
-                  sliceColors: widget.donutColors,
-                  size: 140,
-                  highlightedIndex: hovered,
-                  onSliceHover: (index) {
-                    if (_hoveredIndex == index) return;
-                    setState(() => _hoveredIndex = index);
-                  },
-                ),
-              ),
-              const SizedBox(height: 20),
-              ...categories.asMap().entries.map((entry) {
-                final index = entry.key;
-                final category = entry.value;
-                final categoryLabel = category.displayName(widget.l10n);
-                final isHovered = index == hovered;
-                final total = donutValues.fold<double>(
-                  0,
-                  (sum, value) => sum + value,
-                );
-                final percent = total == 0
-                    ? 0
-                    : ((category.amount / total) * 100).round();
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 130),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: isHovered ? colors.surface2 : Colors.transparent,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            isHovered
-                                ? '$categoryLabel ($percent%)'
-                                : categoryLabel,
-                            style: TextStyle(
-                              fontWeight: isHovered
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        Text(
-                          widget.format.formatMoney(
-                            category.amount,
-                            widget.currency,
-                            decimalDigits: 0,
-                          ),
-                          style: TextStyle(
-                            fontFamily: 'Roboto Slab',
-                            fontWeight: isHovered
-                                ? FontWeight.w800
-                                : FontWeight.w700,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              }),
             ],
           ],
         ),

@@ -6,7 +6,6 @@ import '../models/budget.dart';
 import '../models/transaction.dart';
 import '../services/recurrence_scheduler.dart';
 import 'date_range.dart';
-import 'transaction_filters.dart';
 import 'transaction_splits.dart';
 
 class DashboardKpis {
@@ -45,18 +44,6 @@ class CashFlowBucket {
   });
 
   bool get hasActivity => income > 0 || spending > 0;
-}
-
-class CategoryBreakdown {
-  final String name;
-  final double amount;
-  final double share;
-
-  const CategoryBreakdown({
-    required this.name,
-    required this.amount,
-    required this.share,
-  });
 }
 
 enum DeltaKind { noChange, newActivity, percent }
@@ -499,29 +486,6 @@ List<CashFlowBucket> _bucketByYear(
       ),
   ];
   return _accumulateBuckets(transactions, bounds);
-}
-
-List<CategoryBreakdown> computeCategoryBreakdown(
-  List<Transaction> transactions,
-  DateRangeBounds range, {
-  int limit = 4,
-}) {
-  final periodTxs = _transactionsInRange(transactions, range);
-  final expenses = periodTxs.where(
-    (transaction) => transaction.type == 'withdrawal',
-  );
-  final totals = computeCategorySums(expenses);
-  final sorted = sortedCategorySumEntries(totals);
-  final grandTotal = sorted.fold(0.0, (sum, entry) => sum + entry.value);
-  if (grandTotal == 0) return const [];
-
-  return sorted.take(limit).map((entry) {
-    return CategoryBreakdown(
-      name: entry.key,
-      amount: entry.value,
-      share: entry.value / grandTotal,
-    );
-  }).toList();
 }
 
 List<Transaction> recentTransactions(
