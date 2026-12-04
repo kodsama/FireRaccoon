@@ -25,6 +25,7 @@ import '../widgets/loading_body.dart';
 import '../widgets/not_connected_view.dart';
 import '../widgets/simple_charts.dart';
 import '../widgets/fun_decorated_surface.dart';
+import '../widgets/money_flow_card.dart';
 
 import '../l10n/app_localizations.dart';
 import '../l10n/fun_l10n.dart';
@@ -272,26 +273,11 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             languageCode: languageCode,
           )),
         );
-        final categories = ref
-            .watch(categoryBreakdownProvider(periodKey))
-            .where((c) => matchesSearchQuery(searchQuery, [c.name]))
-            .toList();
         final recent = recentTransactions(
           transactions,
           period.range,
         ).where((t) => t.matchesSearch(searchQuery)).toList();
         final outlook = ref.watch(endOfMonthOutlookProvider);
-
-        final donutValues = categories.isEmpty
-            ? <double>[]
-            : categories.map((category) => category.amount).toList();
-        final donutColors = <Color>[
-          colors.accent.acc,
-          colors.success,
-          colors.danger,
-          colors.warning,
-          colors.accent.deep,
-        ];
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -362,41 +348,23 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
               ],
             ),
             const SizedBox(height: 16),
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    flex: 7,
-                    child: _CashFlowCard(
-                      title: fun.cashFlow,
-                      tooltip: fun.cashFlow,
-                      incomeLabel: fun.income,
-                      spendingLabel: fun.spending,
-                      cashFlow: cashFlow,
-                      currency: kpis.currency,
-                      format: format,
-                      onTap: _openTransactions,
-                    ),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    flex: 5,
-                    child: _CategoryDonutCard(
-                      title: fun.whereMoneyGoes,
-                      tooltip: fun.whereMoneyGoes,
-                      emptyLabel: l10n.noSpendingThisMonth,
-                      categories: categories,
-                      donutValues: donutValues,
-                      donutColors: donutColors,
-                      currency: kpis.currency,
-                      format: format,
-                      l10n: l10n,
-                      onTap: () => _openExpenses(filters),
-                    ),
-                  ),
-                ],
-              ),
+            MoneyFlowCard(
+              flow: ref.watch(moneyFlowProvider(periodKey)),
+              currency: kpis.currency,
+              format: format,
+              onOpenIncome: () => _openIncome(filters),
+              onOpenSpending: () => _openExpenses(filters),
+            ),
+            const SizedBox(height: 16),
+            _CashFlowCard(
+              title: fun.cashFlow,
+              tooltip: fun.cashFlow,
+              incomeLabel: fun.income,
+              spendingLabel: fun.spending,
+              cashFlow: cashFlow,
+              currency: kpis.currency,
+              format: format,
+              onTap: _openTransactions,
             ),
             const SizedBox(height: 16),
             _DashboardTappableCard(
@@ -2232,13 +2200,13 @@ class _CashFlowCardState extends State<_CashFlowCard> {
             Row(
               children: [
                 _LegendDot(
-                  color: colors.accent.acc,
+                  color: colors.moneyIn,
                   label: widget.incomeLabel,
                   highlighted: hovered != null,
                 ),
                 const SizedBox(width: 16),
                 _LegendDot(
-                  color: colors.text3,
+                  color: colors.moneyOut,
                   label: widget.spendingLabel,
                   highlighted: hovered != null,
                 ),
@@ -2249,8 +2217,8 @@ class _CashFlowCardState extends State<_CashFlowCard> {
               labels: [for (final bucket in cashFlow) bucket.label],
               incomeValues: [for (final bucket in cashFlow) bucket.income],
               spendingValues: [for (final bucket in cashFlow) bucket.spending],
-              incomeColor: colors.accent.acc,
-              spendingColor: colors.text3.withValues(alpha: 0.45),
+              incomeColor: colors.moneyIn,
+              spendingColor: colors.moneyOut,
               height: 190,
               highlightedGroupIndex: hovered,
               onGroupHover: (index) {
@@ -2269,144 +2237,6 @@ class _CashFlowCardState extends State<_CashFlowCard> {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Category donut card owning its own hover state so pointer movement only
-/// rebuilds this card instead of the whole dashboard.
-class _CategoryDonutCard extends StatefulWidget {
-  final String title;
-  final String tooltip;
-  final String emptyLabel;
-  final List<CategoryBreakdown> categories;
-  final List<double> donutValues;
-  final List<Color> donutColors;
-  final String currency;
-  final LocaleFormatting format;
-  final AppLocalizations l10n;
-  final VoidCallback onTap;
-
-  const _CategoryDonutCard({
-    required this.title,
-    required this.tooltip,
-    required this.emptyLabel,
-    required this.categories,
-    required this.donutValues,
-    required this.donutColors,
-    required this.currency,
-    required this.format,
-    required this.l10n,
-    required this.onTap,
-  });
-
-  @override
-  State<_CategoryDonutCard> createState() => _CategoryDonutCardState();
-}
-
-class _CategoryDonutCardState extends State<_CategoryDonutCard> {
-  int? _hoveredIndex;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final categories = widget.categories;
-    final donutValues = widget.donutValues;
-    final hovered = _hoveredIndex != null && _hoveredIndex! < categories.length
-        ? _hoveredIndex
-        : null;
-
-    return _DashboardTappableCard(
-      tooltip: widget.tooltip,
-      onTap: widget.onTap,
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(widget.title, style: context.textTheme.titleMedium),
-            const SizedBox(height: 24),
-            if (donutValues.isEmpty)
-              Center(
-                child: Text(
-                  widget.emptyLabel,
-                  style: TextStyle(color: colors.text3),
-                ),
-              )
-            else ...[
-              Center(
-                child: SimpleDonutChart(
-                  values: donutValues,
-                  sliceColors: widget.donutColors,
-                  size: 140,
-                  highlightedIndex: hovered,
-                  onSliceHover: (index) {
-                    if (_hoveredIndex == index) return;
-                    setState(() => _hoveredIndex = index);
-                  },
-                ),
-              ),
-              const SizedBox(height: 20),
-              ...categories.asMap().entries.map((entry) {
-                final index = entry.key;
-                final category = entry.value;
-                final categoryLabel = category.displayName(widget.l10n);
-                final isHovered = index == hovered;
-                final total = donutValues.fold<double>(
-                  0,
-                  (sum, value) => sum + value,
-                );
-                final percent = total == 0
-                    ? 0
-                    : ((category.amount / total) * 100).round();
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 130),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: isHovered ? colors.surface2 : Colors.transparent,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            isHovered
-                                ? '$categoryLabel ($percent%)'
-                                : categoryLabel,
-                            style: TextStyle(
-                              fontWeight: isHovered
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        Text(
-                          widget.format.formatMoney(
-                            category.amount,
-                            widget.currency,
-                            decimalDigits: 0,
-                          ),
-                          style: TextStyle(
-                            fontFamily: AppTypography.figureFont,
-                            fontWeight: isHovered
-                                ? FontWeight.w800
-                                : FontWeight.w700,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              }),
             ],
           ],
         ),

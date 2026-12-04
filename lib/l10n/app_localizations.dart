@@ -1252,6 +1252,66 @@ abstract class AppLocalizations {
   /// **'Where money goes'**
   String get whereMoneyGoes;
 
+  /// No description provided for @moneyFlowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it came from, where it went'**
+  String get moneyFlowTitle;
+
+  /// No description provided for @moneyFlowCameIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Came in'**
+  String get moneyFlowCameIn;
+
+  /// No description provided for @moneyFlowWentOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Went out'**
+  String get moneyFlowWentOut;
+
+  /// No description provided for @moneyFlowKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept'**
+  String get moneyFlowKept;
+
+  /// No description provided for @moneyFlowFromReserves.
+  ///
+  /// In en, this message translates to:
+  /// **'From savings'**
+  String get moneyFlowFromReserves;
+
+  /// No description provided for @moneyFlowEverythingElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything else'**
+  String get moneyFlowEverythingElse;
+
+  /// No description provided for @moneyFlowCameInFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Came in from'**
+  String get moneyFlowCameInFrom;
+
+  /// No description provided for @moneyFlowWentOutTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Went out to'**
+  String get moneyFlowWentOutTo;
+
+  /// No description provided for @moneyFlowEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing came in or went out in this period.'**
+  String get moneyFlowEmpty;
+
+  /// No description provided for @moneyFlowSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{cameIn} came in and {wentOut} went out.'**
+  String moneyFlowSummary(String cameIn, String wentOut);
+
   /// No description provided for @noSpendingThisMonth.
   ///
   /// In en, this message translates to:

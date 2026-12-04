@@ -610,6 +610,38 @@ class AppLocalizationsJa extends AppLocalizations {
   String get whereMoneyGoes => 'お金の行き先';
 
   @override
+  String get moneyFlowTitle => 'お金の出どころと行き先';
+
+  @override
+  String get moneyFlowCameIn => '入ったお金';
+
+  @override
+  String get moneyFlowWentOut => '出たお金';
+
+  @override
+  String get moneyFlowKept => '残したお金';
+
+  @override
+  String get moneyFlowFromReserves => '貯金から';
+
+  @override
+  String get moneyFlowEverythingElse => 'その他';
+
+  @override
+  String get moneyFlowCameInFrom => '入ってきた先';
+
+  @override
+  String get moneyFlowWentOutTo => '出ていった先';
+
+  @override
+  String get moneyFlowEmpty => 'この期間の入出金はありません。';
+
+  @override
+  String moneyFlowSummary(String cameIn, String wentOut) {
+    return '$cameIn が入り、$wentOut が出ました。';
+  }
+
+  @override
   String get noSpendingThisMonth => '今月はまだ支出がありません';
 
   @override

@@ -148,13 +148,10 @@ final cashFlowBucketsProvider = Provider.autoDispose
     });
 
 /// Cached category breakdown for the selected period.
-final categoryBreakdownProvider = Provider.autoDispose
-    .family<List<CategoryBreakdown>, DashboardPeriodKey>((ref, key) {
+final moneyFlowProvider = Provider.autoDispose
+    .family<MoneyFlow, DashboardPeriodKey>((ref, key) {
       final period = ref.watch(dashboardPeriodContextProvider(key));
-      return computeCategoryBreakdown(
-        _transactionsForPeriod(ref, key),
-        period.range,
-      );
+      return computeMoneyFlow(_transactionsForPeriod(ref, key), period.range);
     });
 
 /// Cached net-worth sparkline composed from shared breakdown + cash-flow buckets.

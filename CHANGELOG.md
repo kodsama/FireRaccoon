@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The dashboard shows where the period's money came from and where it went:
+  income by category flows through to spending by category and to what was
+  kept, with the same amounts listed beside it. When more went out than came
+  in, the difference is shown as drawn from savings. It replaces the
+  spending-only donut, and the cash-flow chart now uses the same blue for
+  money in and orange for money out.
 - On a phone, a bottom bar puts Home, Activity, Budgets and More under the
   thumb, with a button in the middle to add a transaction. The header keeps
   search on a row of its own instead of squeezing it beside the controls.

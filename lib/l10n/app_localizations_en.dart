@@ -614,6 +614,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whereMoneyGoes => 'Where money goes';
 
   @override
+  String get moneyFlowTitle => 'Where it came from, where it went';
+
+  @override
+  String get moneyFlowCameIn => 'Came in';
+
+  @override
+  String get moneyFlowWentOut => 'Went out';
+
+  @override
+  String get moneyFlowKept => 'Kept';
+
+  @override
+  String get moneyFlowFromReserves => 'From savings';
+
+  @override
+  String get moneyFlowEverythingElse => 'Everything else';
+
+  @override
+  String get moneyFlowCameInFrom => 'Came in from';
+
+  @override
+  String get moneyFlowWentOutTo => 'Went out to';
+
+  @override
+  String get moneyFlowEmpty => 'Nothing came in or went out in this period.';
+
+  @override
+  String moneyFlowSummary(String cameIn, String wentOut) {
+    return '$cameIn came in and $wentOut went out.';
+  }
+
+  @override
   String get noSpendingThisMonth => 'No spending this month yet';
 
   @override

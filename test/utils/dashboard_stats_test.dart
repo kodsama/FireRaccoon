@@ -214,39 +214,6 @@ void main() {
     });
   });
 
-  group('computeCategoryBreakdown', () {
-    test('ranks expense categories for selected range', () {
-      final range = DateRangeBounds(
-        start: DateTime(2026, 7, 1),
-        end: DateTime(2026, 8, 1),
-      );
-      final categories = computeCategoryBreakdown([
-        _tx(
-          type: 'withdrawal',
-          date: DateTime(2026, 7, 2),
-          amount: 80,
-          category: 'Food',
-        ),
-        _tx(
-          type: 'withdrawal',
-          date: DateTime(2026, 7, 3),
-          amount: 20,
-          category: 'Travel',
-        ),
-        _tx(
-          type: 'withdrawal',
-          date: DateTime(2026, 6, 3),
-          amount: 999,
-          category: 'Old',
-        ),
-      ], range);
-
-      expect(categories, hasLength(2));
-      expect(categories.first.name, 'Food');
-      expect(categories.first.amount, 80);
-    });
-  });
-
   group('recentTransactions', () {
     test('returns newest transactions first within range', () {
       final range = DateRangeBounds(

@@ -614,6 +614,38 @@ class AppLocalizationsFr extends AppLocalizations {
   String get whereMoneyGoes => 'Où va l\'argent';
 
   @override
+  String get moneyFlowTitle => 'D’où il vient, où il va';
+
+  @override
+  String get moneyFlowCameIn => 'Entrées';
+
+  @override
+  String get moneyFlowWentOut => 'Sorties';
+
+  @override
+  String get moneyFlowKept => 'Gardé';
+
+  @override
+  String get moneyFlowFromReserves => 'Pris sur l’épargne';
+
+  @override
+  String get moneyFlowEverythingElse => 'Tout le reste';
+
+  @override
+  String get moneyFlowCameInFrom => 'Provenance';
+
+  @override
+  String get moneyFlowWentOutTo => 'Destination';
+
+  @override
+  String get moneyFlowEmpty => 'Rien n’est entré ni sorti sur cette période.';
+
+  @override
+  String moneyFlowSummary(String cameIn, String wentOut) {
+    return '$cameIn sont entrés et $wentOut sont sortis.';
+  }
+
+  @override
   String get noSpendingThisMonth => 'Aucune dépense ce mois-ci';
 
   @override

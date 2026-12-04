@@ -610,6 +610,38 @@ class AppLocalizationsZh extends AppLocalizations {
   String get whereMoneyGoes => '资金流向';
 
   @override
+  String get moneyFlowTitle => '钱从哪里来，到哪里去';
+
+  @override
+  String get moneyFlowCameIn => '收入';
+
+  @override
+  String get moneyFlowWentOut => '支出';
+
+  @override
+  String get moneyFlowKept => '存下';
+
+  @override
+  String get moneyFlowFromReserves => '动用存款';
+
+  @override
+  String get moneyFlowEverythingElse => '其他';
+
+  @override
+  String get moneyFlowCameInFrom => '收入来源';
+
+  @override
+  String get moneyFlowWentOutTo => '支出去向';
+
+  @override
+  String get moneyFlowEmpty => '这段时间没有收入或支出。';
+
+  @override
+  String moneyFlowSummary(String cameIn, String wentOut) {
+    return '收入 $cameIn，支出 $wentOut。';
+  }
+
+  @override
   String get noSpendingThisMonth => '本月尚无支出';
 
   @override

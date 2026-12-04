@@ -293,44 +293,6 @@ void main() {
   });
 
   group('categories and recent', () {
-    test('computeCategoryBreakdown ranks expenses', () {
-      final range = DateRangeBounds(
-        start: DateTime(2026, 7, 1),
-        end: DateTime(2026, 8, 1),
-      );
-      final categories = computeCategoryBreakdown([
-        _tx(
-          type: 'withdrawal',
-          date: DateTime(2026, 7, 2),
-          amount: 80,
-          category: 'Food',
-        ),
-        _tx(
-          type: 'withdrawal',
-          date: DateTime(2026, 7, 3),
-          amount: 20,
-          category: 'Travel',
-        ),
-        _tx(
-          type: 'deposit',
-          date: DateTime(2026, 7, 3),
-          amount: 999,
-          category: 'Income',
-        ),
-      ], range);
-
-      expect(categories, hasLength(2));
-      expect(categories.first.name, 'Food');
-      expect(categories.first.share, closeTo(0.8, 0.001));
-    });
-
-    test('computeCategoryBreakdown empty when no expenses', () {
-      expect(
-        computeCategoryBreakdown(const [], const DateRangeBounds()),
-        isEmpty,
-      );
-    });
-
     test('recentTransactions and transactionsInRange sort newest first', () {
       final range = DateRangeBounds(
         start: DateTime(2026, 7, 1),

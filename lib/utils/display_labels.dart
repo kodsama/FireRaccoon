@@ -34,8 +34,3 @@ extension TransactionDisplayLabels on Transaction {
     return l10n.splitCategoriesCount(categories.length);
   }
 }
-
-extension CategoryBreakdownDisplay on CategoryBreakdown {
-  String displayName(AppLocalizations l10n) =>
-      displayLabelOrUnknown(name, l10n);
-}

@@ -613,6 +613,38 @@ class AppLocalizationsSv extends AppLocalizations {
   String get whereMoneyGoes => 'Vart pengarna går';
 
   @override
+  String get moneyFlowTitle => 'Varifrån pengarna kom, vart de tog vägen';
+
+  @override
+  String get moneyFlowCameIn => 'In';
+
+  @override
+  String get moneyFlowWentOut => 'Ut';
+
+  @override
+  String get moneyFlowKept => 'Sparat';
+
+  @override
+  String get moneyFlowFromReserves => 'Från sparpengar';
+
+  @override
+  String get moneyFlowEverythingElse => 'Allt annat';
+
+  @override
+  String get moneyFlowCameInFrom => 'Kom in från';
+
+  @override
+  String get moneyFlowWentOutTo => 'Gick till';
+
+  @override
+  String get moneyFlowEmpty => 'Inget kom in eller gick ut under perioden.';
+
+  @override
+  String moneyFlowSummary(String cameIn, String wentOut) {
+    return '$cameIn kom in och $wentOut gick ut.';
+  }
+
+  @override
   String get noSpendingThisMonth => 'Inga utgifter denna månad än';
 
   @override
