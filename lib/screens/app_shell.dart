@@ -25,6 +25,7 @@ import '../widgets/insecure_connection_notice.dart';
 import '../widgets/view_mode_switch.dart';
 import '../widgets/person_selector_widget.dart';
 import '../widgets/fun_decorated_surface.dart';
+import '../utils/create_flows.dart';
 import '../widgets/autocomplete_text_field.dart';
 import '../models/side_menu_config.dart';
 import '../providers/side_menu_config_provider.dart';
@@ -173,6 +174,11 @@ class _AppShellState extends ConsumerState<AppShell> {
           drawer: isMobile
               ? Drawer(width: 246, child: _Sidebar(inDrawer: true))
               : null,
+          bottomNavigationBar: isMobile
+              ? _PhoneTabBar(
+                  onMore: () => _scaffoldKey.currentState?.openDrawer(),
+                )
+              : null,
           // The shell draws its own header instead of an AppBar, and a Scaffold
           // body fills the window: on a phone that put the menu, the search and
           // the people selector underneath the status bar, where the system
@@ -182,10 +188,7 @@ class _AppShellState extends ConsumerState<AppShell> {
             child: isMobile
                 ? Column(
                     children: [
-                      _Header(
-                        onOpenMenu: () =>
-                            _scaffoldKey.currentState?.openDrawer(),
-                      ),
+                      const _Header(isMobile: true),
                       Expanded(child: _RefreshableBody(child: widget.child)),
                     ],
                   )
@@ -229,6 +232,141 @@ class _AppShellState extends ConsumerState<AppShell> {
   }
 }
 
+/// On a phone the four places used most sit under the thumb, with adding a
+/// transaction in the middle; More opens the full menu.
+class _PhoneTabBar extends ConsumerWidget {
+  const _PhoneTabBar({required this.onMore});
+
+  final VoidCallback onMore;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = context.colors;
+    final l10n = context.l10n;
+    final path = GoRouterState.of(context).uri.path;
+    final primary = Theme.of(context).colorScheme.primary;
+
+    Widget tab(String label, IconData icon, VoidCallback onTap, bool active) {
+      final fg = active
+          ? (colors.isDark ? colors.text : colors.accent.deep)
+          : colors.text2;
+      return Expanded(
+        child: Semantics(
+          selected: active,
+          button: true,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(16),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 56),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: active ? colors.iconBg : Colors.transparent,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Icon(icon, size: 22, color: fg),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: AppTypography.bodyFont,
+                      fontSize: 12,
+                      fontWeight: active ? FontWeight.w700 : FontWeight.w600,
+                      color: fg,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    bool on(String route) =>
+        route == '/' ? path == '/' : path.startsWith(route);
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.surface,
+        border: Border(top: BorderSide(color: colors.border, width: 1.5)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              tab(
+                l10n.navTabHome,
+                LucideIcons.house,
+                () => context.go('/'),
+                on('/'),
+              ),
+              tab(
+                l10n.navTabActivity,
+                LucideIcons.list,
+                () => context.go('/transactions'),
+                on('/transactions'),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                child: Tooltip(
+                  message: l10n.navTabAdd,
+                  child: Material(
+                    color: primary,
+                    shape: const CircleBorder(),
+                    elevation: 2,
+                    child: InkWell(
+                      customBorder: const CircleBorder(),
+                      onTap: () => openNewTransactionFlow(
+                        context,
+                        ref,
+                        type: 'withdrawal',
+                        lockType: false,
+                        invalidateTransactions: true,
+                      ),
+                      child: const SizedBox(
+                        width: 56,
+                        height: 56,
+                        child: Icon(
+                          LucideIcons.plus,
+                          color: Colors.white,
+                          size: 26,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              tab(
+                l10n.navBudgets,
+                LucideIcons.target,
+                () => context.go('/budgets'),
+                on('/budgets'),
+              ),
+              tab(l10n.navTabMore, LucideIcons.menu, onMore, false),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _Sidebar extends ConsumerWidget {
   const _Sidebar({this.inDrawer = false});
 
@@ -240,6 +378,9 @@ class _Sidebar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.colors;
     final l10n = context.l10n;
+    // A light sidebar: the current page is marked by an accent wash and dark
+    // accent text, which reads at every accent instead of white on a mid tone.
+    final activeFg = colors.isDark ? colors.text : colors.accent.deep;
     final fun = context.funL10n(ref.watch(themeProvider).isRaccoonMode);
     final format = ref.watch(localeFormattingProvider);
     final String path = GoRouterState.of(context).uri.path;
@@ -252,7 +393,7 @@ class _Sidebar extends ConsumerWidget {
     };
     final serverUrl = ref.watch(authProvider).serverUrl;
     final connectionColor = switch (connectionStatus) {
-      FireflyConnectionStatus.connected => colors.sidebarMuted,
+      FireflyConnectionStatus.connected => colors.text3,
       FireflyConnectionStatus.checking => colors.text3,
       _ => colors.danger,
     };
@@ -294,6 +435,15 @@ class _Sidebar extends ConsumerWidget {
       }
     }
 
+    // The default sections are named in the reader's language; a title the
+    // user typed in Settings is shown as typed.
+    String groupTitle(SideMenuGroup group) => switch ((group.id, group.title)) {
+      ('group_money', 'Your money') => l10n.navGroupMoney,
+      ('group_places', 'Where it lives') => l10n.navGroupPlaces,
+      ('group_tidy', 'Keep it tidy') => l10n.navGroupTidy,
+      _ => group.title,
+    };
+
     Widget navItem(
       String title,
       IconData icon,
@@ -332,7 +482,7 @@ class _Sidebar extends ConsumerWidget {
               bottom: 10,
             ),
             decoration: BoxDecoration(
-              color: isActive ? colors.accent.acc : Colors.transparent,
+              color: isActive ? colors.iconBg : Colors.transparent,
               borderRadius: BorderRadius.circular(11),
             ),
             child: Row(
@@ -340,7 +490,7 @@ class _Sidebar extends ConsumerWidget {
                 Icon(
                   icon,
                   size: isChild ? 18 : 20,
-                  color: isActive ? Colors.white : colors.sidebarMuted,
+                  color: isActive ? activeFg : colors.text2,
                 ),
                 if (isExpanded) ...[
                   const SizedBox(width: 12),
@@ -353,7 +503,7 @@ class _Sidebar extends ConsumerWidget {
                             ? FontWeight.w600
                             : FontWeight.w500,
                         fontSize: isChild ? 13 : 14,
-                        color: isActive ? Colors.white : colors.sidebarMuted,
+                        color: isActive ? activeFg : colors.text2,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -406,7 +556,7 @@ class _Sidebar extends ConsumerWidget {
                 ),
                 decoration: BoxDecoration(
                   color: !isGroupExpanded && hasActiveChild
-                      ? colors.accent.acc.withValues(alpha: 0.25)
+                      ? colors.iconBg
                       : Colors.transparent,
                   borderRadius: BorderRadius.circular(11),
                 ),
@@ -415,9 +565,7 @@ class _Sidebar extends ConsumerWidget {
                     Icon(
                       icon,
                       size: 20,
-                      color: hasActiveChild
-                          ? Colors.white
-                          : colors.sidebarMuted,
+                      color: hasActiveChild ? activeFg : colors.text2,
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -427,9 +575,7 @@ class _Sidebar extends ConsumerWidget {
                           fontFamily: AppTypography.headingFont,
                           fontWeight: FontWeight.w700,
                           fontSize: 14,
-                          color: hasActiveChild
-                              ? Colors.white
-                              : colors.sidebarMuted,
+                          color: hasActiveChild ? activeFg : colors.text2,
                         ),
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -439,7 +585,7 @@ class _Sidebar extends ConsumerWidget {
                           ? LucideIcons.chevronDown
                           : LucideIcons.chevronRight,
                       size: 16,
-                      color: colors.sidebarMuted,
+                      color: colors.text2,
                     ),
                   ],
                 ),
@@ -481,7 +627,7 @@ class _Sidebar extends ConsumerWidget {
         if (group.isCollapsible) {
           return navGroup(
             groupId: group.id,
-            title: group.title,
+            title: groupTitle(group),
             icon: getLucideIcon(group.iconName),
             childRoutes: childRoutes,
             children: childrenWidgets,
@@ -495,32 +641,16 @@ class _Sidebar extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 26,
-                  vertical: 6,
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      getLucideIcon(group.iconName),
-                      size: 14,
-                      color: colors.sidebarMuted.withValues(alpha: 0.8),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        group.title.toUpperCase(),
-                        style: TextStyle(
-                          fontFamily: AppTypography.headingFont,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 11,
-                          letterSpacing: 0.8,
-                          color: colors.sidebarMuted.withValues(alpha: 0.8),
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
+                padding: const EdgeInsets.fromLTRB(26, 14, 26, 4),
+                child: Text(
+                  groupTitle(group),
+                  style: TextStyle(
+                    fontFamily: AppTypography.bodyFont,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                    color: colors.text3,
+                  ),
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
               ...childrenWidgets,
@@ -530,8 +660,11 @@ class _Sidebar extends ConsumerWidget {
       }
     }
 
-    return Container(
-      color: colors.accent.deep,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.surface,
+        border: Border(right: BorderSide(color: colors.border, width: 1.5)),
+      ),
       child: Column(
         children: [
           const SizedBox(height: 26),
@@ -559,7 +692,7 @@ class _Sidebar extends ConsumerWidget {
                             fontFamily: AppTypography.headingFont,
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
-                            color: Colors.white,
+                            color: colors.text,
                           ),
                           text: l10n.appTitle,
                         ),
@@ -571,7 +704,7 @@ class _Sidebar extends ConsumerWidget {
                         style: TextStyle(
                           fontFamily: AppTypography.headingFont,
                           fontSize: 10,
-                          color: colors.sidebarMuted,
+                          color: colors.text2,
                           height: 1.2,
                         ),
                         maxLines: 2,
@@ -604,7 +737,7 @@ class _Sidebar extends ConsumerWidget {
                     child: Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: colors.panel2,
+                        color: colors.surface2,
                         borderRadius: BorderRadius.circular(14),
                       ),
                       child: Column(
@@ -615,7 +748,7 @@ class _Sidebar extends ConsumerWidget {
                             style: TextStyle(
                               fontFamily: AppTypography.headingFont,
                               fontSize: 12,
-                              color: colors.sidebarMuted,
+                              color: colors.text2,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -624,7 +757,7 @@ class _Sidebar extends ConsumerWidget {
                             style: TextStyle(
                               fontFamily: AppTypography.figureFont,
                               fontSize: 16,
-                              color: Colors.white,
+                              color: colors.text,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -673,7 +806,7 @@ class _Sidebar extends ConsumerWidget {
                       width: 32,
                       height: 32,
                       decoration: BoxDecoration(
-                        color: colors.accent.acc,
+                        color: Theme.of(context).colorScheme.primary,
                         shape: BoxShape.circle,
                       ),
                       child: Center(
@@ -702,7 +835,7 @@ class _Sidebar extends ConsumerWidget {
                                   fontFamily: AppTypography.headingFont,
                                   fontWeight: FontWeight.w600,
                                   fontSize: 13,
-                                  color: Colors.white,
+                                  color: colors.text,
                                 ),
                               ),
                               error: (e, st) => Text(
@@ -711,7 +844,7 @@ class _Sidebar extends ConsumerWidget {
                                   fontFamily: AppTypography.headingFont,
                                   fontWeight: FontWeight.w600,
                                   fontSize: 13,
-                                  color: Colors.white,
+                                  color: colors.text,
                                 ),
                               ),
                               data: (user) => Text(
@@ -720,7 +853,7 @@ class _Sidebar extends ConsumerWidget {
                                   fontFamily: AppTypography.headingFont,
                                   fontWeight: FontWeight.w600,
                                   fontSize: 13,
-                                  color: Colors.white,
+                                  color: colors.text,
                                 ),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -757,9 +890,7 @@ class _Sidebar extends ConsumerWidget {
                       Icon(
                         LucideIcons.settings,
                         size: 18,
-                        color: path == '/settings'
-                            ? colors.accent.hi
-                            : colors.sidebarMuted,
+                        color: path == '/settings' ? activeFg : colors.text2,
                       ),
                     ],
                   ],
@@ -775,11 +906,13 @@ class _Sidebar extends ConsumerWidget {
 }
 
 class _Header extends ConsumerStatefulWidget {
-  const _Header({this.onOpenMenu});
+  const _Header({this.isMobile = false});
 
   /// When set (mobile layout), a hamburger button is shown that opens the
   /// navigation drawer.
-  final VoidCallback? onOpenMenu;
+  /// On a phone the bottom bar holds navigation, so the header keeps only
+  /// the page's own controls.
+  final bool isMobile;
 
   @override
   ConsumerState<_Header> createState() => _HeaderState();
@@ -802,7 +935,7 @@ class _SidebarNetWorthLine extends StatelessWidget {
             style: TextStyle(
               fontFamily: AppTypography.headingFont,
               fontSize: 10,
-              color: colors.sidebarMuted,
+              color: colors.text2,
             ),
           ),
         ),
@@ -811,7 +944,7 @@ class _SidebarNetWorthLine extends StatelessWidget {
           style: TextStyle(
             fontFamily: AppTypography.figureFont,
             fontSize: 11,
-            color: Colors.white.withValues(alpha: 0.9),
+            color: colors.text,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -902,129 +1035,178 @@ class _HeaderState extends ConsumerState<_Header> {
     if (location.startsWith('/history')) title = fun.navHistory;
     if (location.startsWith('/settings')) title = fun.navSettings;
 
-    final isMobile = widget.onOpenMenu != null;
+    final isMobile = widget.isMobile;
 
-    return Container(
-      height: 80,
-      padding: EdgeInsets.symmetric(horizontal: isMobile ? 12 : 30),
-      color: colors.headerBg,
-      child: Row(
-        children: [
-          if (isMobile) ...[
-            IconButton(
-              icon: const Icon(LucideIcons.menu),
-              tooltip: l10n.tooltipToggleSidebar,
-              onPressed: widget.onOpenMenu,
-            ),
-            const SizedBox(width: 4),
-          ],
-          if (!isMobile) ...[
-            Text(title, style: context.textTheme.titleLarge),
-            const SizedBox(width: 24),
-          ],
-          Expanded(
-            child: Tooltip(
-              message: l10n.tooltipSearchTransactions,
-              child: Container(
-                height: 36,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
-                  color: colors.surface,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: colors.border),
-                ),
-                child: Row(
-                  children: [
-                    Icon(LucideIcons.search, size: 16, color: colors.text3),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: AutocompleteTextField(
-                        controller: _searchController,
-                        suggestions: searchSuggestions,
-                        onChanged: _onSearchChanged,
-                        onSubmitted: _applySearch,
-                        onSelected: _applySearch,
-                        style: TextStyle(color: colors.text, fontSize: 13),
-                        emptyBuilder: (context) {
-                          final currentQuery = _searchController.text.trim();
-                          if (currentQuery.isEmpty) {
-                            return Padding(
-                              padding: const EdgeInsets.all(12),
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Icon(
-                                        LucideIcons.sparkles,
-                                        size: 14,
-                                        color: colors.accent.acc,
-                                      ),
-                                      const SizedBox(width: 6),
-                                      Text(
-                                        l10n.searchHintTitle,
-                                        style: TextStyle(
-                                          color: colors.text,
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    contextualHintSubtitle,
-                                    style: TextStyle(
-                                      color: colors.text3,
-                                      fontSize: 12,
-                                      height: 1.35,
-                                    ),
-                                  ),
-                                ],
+    final Widget search = Tooltip(
+      message: l10n.tooltipSearchTransactions,
+      child: Container(
+        height: 36,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: colors.border),
+        ),
+        child: Row(
+          children: [
+            Icon(LucideIcons.search, size: 16, color: colors.text3),
+            const SizedBox(width: 8),
+            Expanded(
+              child: AutocompleteTextField(
+                controller: _searchController,
+                suggestions: searchSuggestions,
+                onChanged: _onSearchChanged,
+                onSubmitted: _applySearch,
+                onSelected: _applySearch,
+                style: TextStyle(color: colors.text, fontSize: 13),
+                emptyBuilder: (context) {
+                  final currentQuery = _searchController.text.trim();
+                  if (currentQuery.isEmpty) {
+                    return Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(
+                                LucideIcons.sparkles,
+                                size: 14,
+                                color: colors.accent.acc,
                               ),
-                            );
-                          }
-                          return Padding(
-                            padding: const EdgeInsets.all(12),
-                            child: Text(
-                              l10n.noSuggestions,
-                              style: TextStyle(
-                                color: colors.text3,
-                                fontSize: 13,
+                              const SizedBox(width: 6),
+                              Text(
+                                l10n.searchHintTitle,
+                                style: TextStyle(
+                                  color: colors.text,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
-                            ),
-                          );
-                        },
-                        decoration: InputDecoration(
-                          hintText: fun.search,
-                          hintStyle: TextStyle(
-                            color: colors.text3,
-                            fontSize: 13,
+                            ],
                           ),
-                          border: InputBorder.none,
-                          isDense: true,
-                          contentPadding: EdgeInsets.zero,
-                        ),
+                          const SizedBox(height: 4),
+                          Text(
+                            contextualHintSubtitle,
+                            style: TextStyle(
+                              color: colors.text3,
+                              fontSize: 12,
+                              height: 1.35,
+                            ),
+                          ),
+                        ],
                       ),
+                    );
+                  }
+                  return Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Text(
+                      l10n.noSuggestions,
+                      style: TextStyle(color: colors.text3, fontSize: 13),
                     ),
-                    if (query.isNotEmpty)
-                      GestureDetector(
-                        onTap: () {
-                          _searchController.clear();
-                          _applySearch('');
-                        },
-                        child: Icon(
-                          LucideIcons.x,
-                          size: 14,
-                          color: colors.text3,
-                        ),
-                      ),
-                  ],
+                  );
+                },
+                decoration: InputDecoration(
+                  hintText: fun.search,
+                  hintStyle: TextStyle(color: colors.text3, fontSize: 13),
+                  border: InputBorder.none,
+                  isDense: true,
+                  contentPadding: EdgeInsets.zero,
                 ),
               ),
             ),
-          ),
+            if (query.isNotEmpty)
+              GestureDetector(
+                onTap: () {
+                  _searchController.clear();
+                  _applySearch('');
+                },
+                child: Icon(LucideIcons.x, size: 14, color: colors.text3),
+              ),
+          ],
+        ),
+      ),
+    );
+
+    if (isMobile) {
+      // A phone has no room for search beside the controls, so it gets a
+      // full-width row of its own under them.
+      return Container(
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+        color: colors.headerBg,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                // The selector gives way first when large text or a long
+                // name leaves too little room for the controls beside it.
+                const Expanded(
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: PersonSelectorWidget(),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Tooltip(
+                  message: l10n.tooltipUndo,
+                  child: IconButton(
+                    onPressed: ref.watch(undoHistoryProvider).canUndo
+                        ? () => ref.read(undoHistoryProvider.notifier).undo()
+                        : null,
+                    icon: Icon(
+                      LucideIcons.undo2,
+                      size: 20,
+                      color: colors.text2,
+                    ),
+                    splashRadius: 20,
+                  ),
+                ),
+                Tooltip(
+                  message: l10n.tooltipRedo,
+                  child: IconButton(
+                    onPressed: ref.watch(undoHistoryProvider).canRedo
+                        ? () => ref.read(undoHistoryProvider.notifier).redo()
+                        : null,
+                    icon: Icon(
+                      LucideIcons.redo2,
+                      size: 20,
+                      color: colors.text2,
+                    ),
+                    splashRadius: 20,
+                  ),
+                ),
+                // The same account _RefreshableBody pulls off the route, so the
+                // header button and pull-to-refresh reach the same paginated
+                // instance on a view filtered to one account.
+                FireflyRefreshButton(
+                  focusAccount: GoRouterState.of(context)
+                      .uri
+                      .queryParameters['account'],
+                ),
+                ViewModeSwitcher(showLabel: !isMobile),
+              ],
+            ),
+            const SizedBox(height: 8),
+            search,
+          ],
+        ),
+      );
+    }
+
+    return Container(
+      height: 80,
+      padding: const EdgeInsets.symmetric(horizontal: 30),
+      color: colors.headerBg,
+      child: Row(
+        children: [
+          Text(title, style: context.textTheme.titleLarge),
+          const SizedBox(width: 24),
+          Expanded(child: search),
           const SizedBox(width: 16),
           const PersonSelectorWidget(),
           const SizedBox(width: 12),

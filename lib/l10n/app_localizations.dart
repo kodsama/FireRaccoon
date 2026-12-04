@@ -382,6 +382,48 @@ abstract class AppLocalizations {
   /// **'Theme Style'**
   String get themeStyle;
 
+  /// No description provided for @navGroupMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Your money'**
+  String get navGroupMoney;
+
+  /// No description provided for @navGroupPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it lives'**
+  String get navGroupPlaces;
+
+  /// No description provided for @navGroupTidy.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it tidy'**
+  String get navGroupTidy;
+
+  /// No description provided for @navTabHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navTabHome;
+
+  /// No description provided for @navTabActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get navTabActivity;
+
+  /// No description provided for @navTabMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get navTabMore;
+
+  /// No description provided for @navTabAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a transaction'**
+  String get navTabAdd;
+
   /// No description provided for @textSize.
   ///
   /// In en, this message translates to:

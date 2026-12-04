@@ -366,41 +366,53 @@ class SideMenuConfig {
     ),
   };
 
+  /// Three sections that answer three questions: how the money is doing,
+  /// where it is kept, and the upkeep. They stay open, so every page is one
+  /// tap away.
   static SideMenuConfig get defaultConfig => SideMenuConfig(
     nodes: [
-      SideMenuNode.item(defaultItems['dashboard']!),
       SideMenuNode.group(
         SideMenuGroup(
-          id: 'group_accounts',
-          title: 'Accounts',
+          id: 'group_money',
+          title: 'Your money',
           iconName: 'wallet',
-          isCollapsible: true,
-          items: [defaultItems['accounts']!, defaultItems['liabilities']!],
+          isCollapsible: false,
+          items: [
+            defaultItems['dashboard']!,
+            defaultItems['transactions']!,
+            defaultItems['budgets']!,
+            defaultItems['projection']!,
+            defaultItems['stats']!,
+          ],
         ),
       ),
-      SideMenuNode.item(defaultItems['transactions']!),
       SideMenuNode.group(
         SideMenuGroup(
-          id: 'group_budgets',
-          title: 'Budgets',
-          iconName: 'target',
-          isCollapsible: true,
-          items: [defaultItems['budgets']!, defaultItems['piggy_banks']!],
+          id: 'group_places',
+          title: 'Where it lives',
+          iconName: 'landmark',
+          isCollapsible: false,
+          items: [
+            defaultItems['accounts']!,
+            defaultItems['liabilities']!,
+            defaultItems['piggy_banks']!,
+            defaultItems['subscriptions']!,
+          ],
         ),
       ),
-      SideMenuNode.item(defaultItems['subscriptions']!),
-      SideMenuNode.item(defaultItems['stats']!),
       SideMenuNode.group(
         SideMenuGroup(
-          id: 'group_details',
-          title: 'Details',
+          id: 'group_tidy',
+          title: 'Keep it tidy',
           iconName: 'tags',
-          isCollapsible: true,
-          items: [defaultItems['payees']!, defaultItems['categories_tags']!],
+          isCollapsible: false,
+          items: [
+            defaultItems['payees']!,
+            defaultItems['categories_tags']!,
+            defaultItems['history']!,
+          ],
         ),
       ),
-      SideMenuNode.item(defaultItems['projection']!),
-      SideMenuNode.item(defaultItems['history']!),
     ],
   );
 }

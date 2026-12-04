@@ -157,6 +157,27 @@ class AppLocalizationsSv extends AppLocalizations {
   String get themeStyle => 'Temastil';
 
   @override
+  String get navGroupMoney => 'Dina pengar';
+
+  @override
+  String get navGroupPlaces => 'Var de finns';
+
+  @override
+  String get navGroupTidy => 'Håll ordning';
+
+  @override
+  String get navTabHome => 'Hem';
+
+  @override
+  String get navTabActivity => 'Aktivitet';
+
+  @override
+  String get navTabMore => 'Mer';
+
+  @override
+  String get navTabAdd => 'Lägg till en transaktion';
+
+  @override
   String get textSize => 'Textstorlek';
 
   @override

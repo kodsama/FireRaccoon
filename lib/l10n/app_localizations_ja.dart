@@ -157,6 +157,27 @@ class AppLocalizationsJa extends AppLocalizations {
   String get themeStyle => 'テーマスタイル';
 
   @override
+  String get navGroupMoney => 'あなたのお金';
+
+  @override
+  String get navGroupPlaces => 'お金の置き場所';
+
+  @override
+  String get navGroupTidy => '整理整頓';
+
+  @override
+  String get navTabHome => 'ホーム';
+
+  @override
+  String get navTabActivity => 'アクティビティ';
+
+  @override
+  String get navTabMore => 'その他';
+
+  @override
+  String get navTabAdd => '取引を追加';
+
+  @override
   String get textSize => '文字サイズ';
 
   @override

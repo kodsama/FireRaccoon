@@ -157,6 +157,27 @@ class AppLocalizationsFr extends AppLocalizations {
   String get themeStyle => 'Style du thème';
 
   @override
+  String get navGroupMoney => 'Votre argent';
+
+  @override
+  String get navGroupPlaces => 'Où il se trouve';
+
+  @override
+  String get navGroupTidy => 'Garder en ordre';
+
+  @override
+  String get navTabHome => 'Accueil';
+
+  @override
+  String get navTabActivity => 'Activité';
+
+  @override
+  String get navTabMore => 'Plus';
+
+  @override
+  String get navTabAdd => 'Ajouter une transaction';
+
+  @override
   String get textSize => 'Taille du texte';
 
   @override

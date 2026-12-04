@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- On a phone, a bottom bar puts Home, Activity, Budgets and More under the
+  thumb, with a button in the middle to add a transaction. The header keeps
+  search on a row of its own instead of squeezing it beside the controls.
 - A text size setting (Standard, Large, Larger) in Settings, Appearance. It
   multiplies whatever size the system already uses.
 
@@ -21,6 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   orange and green whatever accent is picked, and switches, checkboxes and
   segmented buttons now follow the accent instead of a stock purple. Roboto
   Slab is no longer bundled.
+- The sidebar is light, with the open page marked by a soft accent wash, and
+  the default menu is three open sections: Your money, Where it lives and
+  Keep it tidy. A menu arranged in Settings stays as it was.
 
 ## [0.16.2] - 2026-12-03
 

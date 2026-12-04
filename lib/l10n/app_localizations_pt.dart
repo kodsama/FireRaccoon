@@ -157,6 +157,27 @@ class AppLocalizationsPt extends AppLocalizations {
   String get themeStyle => 'Estilo do tema';
 
   @override
+  String get navGroupMoney => 'O seu dinheiro';
+
+  @override
+  String get navGroupPlaces => 'Onde está';
+
+  @override
+  String get navGroupTidy => 'Manter em ordem';
+
+  @override
+  String get navTabHome => 'Início';
+
+  @override
+  String get navTabActivity => 'Atividade';
+
+  @override
+  String get navTabMore => 'Mais';
+
+  @override
+  String get navTabAdd => 'Adicionar uma transação';
+
+  @override
   String get textSize => 'Tamanho do texto';
 
   @override

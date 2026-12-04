@@ -157,6 +157,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get themeStyle => '主题样式';
 
   @override
+  String get navGroupMoney => '你的钱';
+
+  @override
+  String get navGroupPlaces => '钱在哪里';
+
+  @override
+  String get navGroupTidy => '保持整洁';
+
+  @override
+  String get navTabHome => '首页';
+
+  @override
+  String get navTabActivity => '动态';
+
+  @override
+  String get navTabMore => '更多';
+
+  @override
+  String get navTabAdd => '添加交易';
+
+  @override
   String get textSize => '文字大小';
 
   @override
