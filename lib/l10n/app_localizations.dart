@@ -2644,6 +2644,84 @@ abstract class AppLocalizations {
   /// **'Next payment'**
   String get nextPayment;
 
+  /// No description provided for @payeeSortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get payeeSortLabel;
+
+  /// No description provided for @payeeSortSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Most spent'**
+  String get payeeSortSpent;
+
+  /// No description provided for @payeeSortRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get payeeSortRecent;
+
+  /// No description provided for @payeeSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'A to Z'**
+  String get payeeSortName;
+
+  /// No description provided for @payeePayments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment} other{{count} payments}}'**
+  String payeePayments(int count);
+
+  /// No description provided for @payeeLastPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Last paid {date}'**
+  String payeeLastPaid(String date);
+
+  /// No description provided for @payeeEachTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Each time'**
+  String get payeeEachTime;
+
+  /// No description provided for @payeeUsualCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually filed under'**
+  String get payeeUsualCategory;
+
+  /// No description provided for @payeeNeedsCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a category'**
+  String get payeeNeedsCategory;
+
+  /// No description provided for @payeeRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent payments'**
+  String get payeeRecent;
+
+  /// No description provided for @payeeNoPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments yet'**
+  String get payeeNoPayments;
+
+  /// No description provided for @payeeSeeTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'See transactions'**
+  String get payeeSeeTransactions;
+
+  /// No description provided for @payeeMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Month by month'**
+  String get payeeMonthly;
+
   /// No description provided for @subscriptionsEveryMonth.
   ///
   /// In en, this message translates to:

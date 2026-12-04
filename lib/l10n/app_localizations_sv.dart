@@ -1434,6 +1434,55 @@ class AppLocalizationsSv extends AppLocalizations {
   String get nextPayment => 'Nästa betalning';
 
   @override
+  String get payeeSortLabel => 'Sortera';
+
+  @override
+  String get payeeSortSpent => 'Mest spenderat';
+
+  @override
+  String get payeeSortRecent => 'Senaste';
+
+  @override
+  String get payeeSortName => 'A till Ö';
+
+  @override
+  String payeePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count betalningar',
+      one: '1 betalning',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payeeLastPaid(String date) {
+    return 'Senast betald $date';
+  }
+
+  @override
+  String get payeeEachTime => 'Varje gång';
+
+  @override
+  String get payeeUsualCategory => 'Brukar hamna under';
+
+  @override
+  String get payeeNeedsCategory => 'Behöver en kategori';
+
+  @override
+  String get payeeRecent => 'Senaste betalningar';
+
+  @override
+  String get payeeNoPayments => 'Inga betalningar ännu';
+
+  @override
+  String get payeeSeeTransactions => 'Visa transaktioner';
+
+  @override
+  String get payeeMonthly => 'Månad för månad';
+
+  @override
   String get subscriptionsEveryMonth => 'Varje månad';
 
   @override

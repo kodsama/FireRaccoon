@@ -1414,6 +1414,54 @@ class AppLocalizationsJa extends AppLocalizations {
   String get nextPayment => '次の支払い';
 
   @override
+  String get payeeSortLabel => '並べ替え';
+
+  @override
+  String get payeeSortSpent => '支出が多い順';
+
+  @override
+  String get payeeSortRecent => '新しい順';
+
+  @override
+  String get payeeSortName => '五十音順';
+
+  @override
+  String payeePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件の支払い',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payeeLastPaid(String date) {
+    return '最後の支払い $date';
+  }
+
+  @override
+  String get payeeEachTime => '1回あたり';
+
+  @override
+  String get payeeUsualCategory => 'よく使う分類';
+
+  @override
+  String get payeeNeedsCategory => '分類が必要です';
+
+  @override
+  String get payeeRecent => '最近の支払い';
+
+  @override
+  String get payeeNoPayments => 'まだ支払いはありません';
+
+  @override
+  String get payeeSeeTransactions => '取引を見る';
+
+  @override
+  String get payeeMonthly => '月ごとの支出';
+
+  @override
   String get subscriptionsEveryMonth => '毎月';
 
   @override

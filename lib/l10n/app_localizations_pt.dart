@@ -1443,6 +1443,55 @@ class AppLocalizationsPt extends AppLocalizations {
   String get nextPayment => 'Próximo pagamento';
 
   @override
+  String get payeeSortLabel => 'Ordenar';
+
+  @override
+  String get payeeSortSpent => 'Mais gasto';
+
+  @override
+  String get payeeSortRecent => 'Recente';
+
+  @override
+  String get payeeSortName => 'A a Z';
+
+  @override
+  String payeePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pagamentos',
+      one: '1 pagamento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payeeLastPaid(String date) {
+    return 'Último pagamento em $date';
+  }
+
+  @override
+  String get payeeEachTime => 'Cada vez';
+
+  @override
+  String get payeeUsualCategory => 'Normalmente em';
+
+  @override
+  String get payeeNeedsCategory => 'Precisa de categoria';
+
+  @override
+  String get payeeRecent => 'Pagamentos recentes';
+
+  @override
+  String get payeeNoPayments => 'Ainda sem pagamentos';
+
+  @override
+  String get payeeSeeTransactions => 'Ver transações';
+
+  @override
+  String get payeeMonthly => 'Mês a mês';
+
+  @override
   String get subscriptionsEveryMonth => 'Todos os meses';
 
   @override

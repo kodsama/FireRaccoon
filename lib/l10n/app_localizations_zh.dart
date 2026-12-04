@@ -1413,6 +1413,54 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nextPayment => '下次付款';
 
   @override
+  String get payeeSortLabel => '排序';
+
+  @override
+  String get payeeSortSpent => '花费最多';
+
+  @override
+  String get payeeSortRecent => '最近';
+
+  @override
+  String get payeeSortName => '按名称';
+
+  @override
+  String payeePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 笔付款',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payeeLastPaid(String date) {
+    return '最近一次付款 $date';
+  }
+
+  @override
+  String get payeeEachTime => '每次';
+
+  @override
+  String get payeeUsualCategory => '通常归入';
+
+  @override
+  String get payeeNeedsCategory => '需要分类';
+
+  @override
+  String get payeeRecent => '最近付款';
+
+  @override
+  String get payeeNoPayments => '还没有付款';
+
+  @override
+  String get payeeSeeTransactions => '查看交易';
+
+  @override
+  String get payeeMonthly => '按月统计';
+
+  @override
   String get subscriptionsEveryMonth => '每月';
 
   @override
