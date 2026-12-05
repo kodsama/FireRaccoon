@@ -2608,112 +2608,111 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mcpStatusStarting => '启动中…';
 
   @override
-  String get mcpStatusNoKeys => 'No agent keys yet, so the server is idle';
+  String get mcpStatusNoKeys => '还没有代理密钥，服务器处于空闲';
 
   @override
-  String get mcpAgentKeys => 'Agent keys';
+  String get mcpAgentKeys => '代理密钥';
 
   @override
   String get mcpAgentKeysHint =>
-      'Agents authenticate with a FireRaccoon key, not your Firefly III token. Each key acts as the person who created it.';
+      '代理使用 FireRaccoon 密钥进行身份验证，而不是您的 Firefly III 令牌。每个密钥都以创建者的身份行事。';
 
   @override
-  String get mcpNoAgentKeys => 'No agent keys yet';
+  String get mcpNoAgentKeys => '还没有代理密钥';
 
   @override
-  String get mcpCreateKey => 'Create key';
+  String get mcpCreateKey => '创建密钥';
 
   @override
-  String get mcpKeyLabel => 'Label';
+  String get mcpKeyLabel => '标签';
 
   @override
   String get mcpKeyLabelHint => 'Claude Desktop';
 
   @override
-  String get mcpKeyIssuedTitle => 'Copy your agent key';
+  String get mcpKeyIssuedTitle => '复制您的代理密钥';
 
   @override
-  String get mcpForgetKey => 'Forget this key';
+  String get mcpForgetKey => '忘记此密钥';
 
   @override
-  String get mcpPickKeyTitle => 'Which key should it use?';
+  String get mcpPickKeyTitle => '使用哪个密钥？';
 
   @override
-  String get mcpWithoutKey => 'Without a key';
+  String get mcpWithoutKey => '不使用密钥';
 
   @override
-  String get mcpShowKey => 'Show key';
+  String get mcpShowKey => '显示密钥';
 
   @override
-  String get mcpKeyNotRecoverable =>
-      'This key was created before keys could be read back. Revoke it and create a new one.';
+  String get mcpKeyNotRecoverable => '此密钥创建于支持回读密钥之前。请撤销它并创建新密钥。';
 
   @override
   String get mcpKeyIssuedBody =>
-      'Paste this into your MCP client as initialize.params.apiKey, or set FIRERACCOON_API_KEY. You can reopen it later from this list.';
+      '将其粘贴到 MCP 客户端的 initialize.params.apiKey，或设置 FIRERACCOON_API_KEY。您之后可以在此列表中再次打开。';
 
   @override
-  String get mcpCopyKey => 'Copy';
+  String get mcpCopyKey => '复制';
 
   @override
-  String get mcpKeyCopied => 'Agent key copied';
+  String get mcpKeyCopied => '代理密钥已复制';
 
   @override
-  String get mcpRevokeKey => 'Revoke';
+  String get mcpRevokeKey => '撤销';
 
   @override
-  String get mcpRevokeKeyTitle => 'Revoke agent key?';
+  String get mcpRevokeKeyTitle => '撤销代理密钥？';
 
   @override
   String mcpRevokeKeyBody(String label) {
-    return '$label stops working immediately and its open connections drop.';
+    return '$label 将立即失效，其已打开的连接会断开。';
   }
 
   @override
   String mcpKeyCreatedAt(String date) {
-    return 'Created $date';
+    return '创建于 $date';
   }
 
   @override
   String mcpKeyRevokedAt(String date) {
-    return 'Revoked $date';
+    return '撤销于 $date';
   }
 
   @override
-  String get mcpServerCredentials => 'MCP server credentials';
+  String get mcpServerCredentials => 'MCP 服务器凭据';
 
   @override
-  String get mcpAddress => 'Address';
+  String get mcpAddress => '地址';
 
   @override
-  String get mcpNotRunning => 'Not running';
+  String get mcpNotRunning => '未运行';
 
   @override
-  String get mcpAuthParameter => 'Auth parameter';
+  String get mcpAuthParameter => '认证参数';
 
   @override
-  String get mcpTransportLabel => 'Transport';
+  String get mcpTransportLabel => '传输方式';
 
   @override
-  String get mcpTransportTcp => 'TCP (localhost only)';
+  String get mcpTransportTcp => 'TCP（仅限本机）';
 
   @override
-  String get mcpCopyConnection => 'Copy connection details';
+  String get mcpCopyConnection => '复制连接详情';
 
   @override
-  String get mcpConnectionCopied => 'Connection details copied';
+  String get mcpConnectionCopied => '连接详情已复制';
 
   @override
   String mcpKeyLastUsedAt(String date) {
-    return 'Last used $date';
+    return '最后使用于 $date';
   }
 
   @override
-  String get mcpKeyNeverUsed => 'Never used';
+  String get mcpKeyNeverUsed => '从未使用';
 
   @override
   String mcpKeyOwner(String name, String role) {
-    return 'Acts as $name ($role)';
+    return '以 $name（$role）的身份行事';
   }
 
   @override
@@ -3634,47 +3633,46 @@ class AppLocalizationsZh extends AppLocalizations {
   String get missingAmount => '请输入金额。';
 
   @override
-  String get numberFormat => 'Number format';
+  String get numberFormat => '数字格式';
 
   @override
-  String get dateFormat => 'Date format';
+  String get dateFormat => '日期格式';
 
   @override
-  String get followsLanguage => 'Follows the language';
+  String get followsLanguage => '跟随语言';
 
   @override
-  String get formattingDescription =>
-      'How amounts and dates are written, which is a separate choice from the language the app is in.';
+  String get formattingDescription => '金额和日期的书写方式，与应用所用的语言分开设置。';
 
   @override
-  String get selectNumberFormat => 'Number format';
+  String get selectNumberFormat => '数字格式';
 
   @override
-  String get selectDateFormat => 'Date format';
+  String get selectDateFormat => '日期格式';
 
   @override
-  String get recentProblems => 'Recent problems';
+  String get recentProblems => '最近的问题';
 
   @override
   String get recentProblemsDescription =>
-      'What has failed since this app started, newest last. Nothing here leaves the device until you copy it.';
+      '自应用启动以来出现的失败，最新的在最后。在您复制之前，这里的内容不会离开设备。';
 
   @override
-  String get noRecentProblems => 'Nothing has failed since this app started.';
+  String get noRecentProblems => '自应用启动以来没有失败。';
 
   @override
-  String get copyProblems => 'Copy';
+  String get copyProblems => '复制';
 
   @override
-  String get clearProblems => 'Clear';
+  String get clearProblems => '清除';
 
   @override
   String problemsCopied(int count) {
-    return 'Copied $count lines.';
+    return '已复制 $count 行。';
   }
 
   @override
-  String get missingForeignAmount => 'Please enter the foreign amount.';
+  String get missingForeignAmount => '请输入外币金额。';
 
   @override
   String get missingAccounts => '请同时选择来源账户和目标账户。';
@@ -3754,14 +3752,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get changePassword => '修改密码';
 
   @override
-  String get setPassword => 'Set password';
+  String get setPassword => '设置密码';
 
   @override
-  String get clearPassword => 'Remove password';
+  String get clearPassword => '移除密码';
 
   @override
-  String get passwordOptionalHint =>
-      'Optional. Leave blank to skip. Required only if login with password is enabled.';
+  String get passwordOptionalHint => '可选。留空则跳过。仅在启用密码登录时必填。';
 
   @override
   String get currentPassword => '当前密码';
@@ -3847,7 +3844,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get passwordChanged => '密码已更新。';
 
   @override
-  String get passwordCleared => 'Password removed.';
+  String get passwordCleared => '密码已移除。';
 
   @override
   String get deleteUserConfirmTitle => '删除用户';
@@ -3881,173 +3878,168 @@ class AppLocalizationsZh extends AppLocalizations {
   String get biometricUnlockFailed => '生物识别解锁已取消或失败。';
 
   @override
-  String get peopleMissingPasswordsTitle => 'Passwords required';
+  String get peopleMissingPasswordsTitle => '需要密码';
 
   @override
   String peopleMissingPasswordsMessage(String names) {
-    return 'Set a password for these people before enabling login with password: $names.';
+    return '启用密码登录前，请为这些成员设置密码：$names。';
   }
 
   @override
-  String get hasPassword => 'Password set';
+  String get hasPassword => '已设置密码';
 
   @override
-  String get noPasswordSet => 'No password';
+  String get noPasswordSet => '无密码';
 
   @override
-  String get cropAvatarTitle => 'Adjust photo';
+  String get cropAvatarTitle => '调整照片';
 
   @override
-  String get saveAvatar => 'Save photo';
+  String get saveAvatar => '保存照片';
 
   @override
-  String get chooseAvatar => 'Profile picture';
+  String get chooseAvatar => '头像';
 
   @override
-  String get uploadAvatar => 'Upload photo';
+  String get uploadAvatar => '上传照片';
 
   @override
-  String get avatarPresets => 'Raccoon presets';
+  String get avatarPresets => '浣熊预设';
 
   @override
-  String get avatarTooSmall => 'Image is too small (minimum 10 KB).';
+  String get avatarTooSmall => '图片太小（最小 10 KB）。';
 
   @override
-  String get avatarTooLarge => 'Image is too large (maximum 5 MB).';
+  String get avatarTooLarge => '图片太大（最大 5 MB）。';
 
   @override
-  String get avatarInvalidFormat =>
-      'Could not read image. Use a JPG or PNG file.';
+  String get avatarInvalidFormat => '无法读取图片。请使用 JPG 或 PNG 文件。';
 
   @override
-  String get personAppearance => 'Appearance';
+  String get personAppearance => '外观';
 
   @override
-  String get personLanguage => 'Language';
+  String get personLanguage => '语言';
 
   @override
-  String get allPeople => 'All People';
+  String get allPeople => '所有成员';
 
   @override
-  String get filterByPersonTooltip => 'Filter by Person';
+  String get filterByPersonTooltip => '按成员筛选';
 
   @override
-  String get peopleAndOwnership => 'People';
+  String get peopleAndOwnership => '成员';
 
   @override
-  String get peopleAndOwnershipSubtitle =>
-      'Profiles, roles, passwords, and account ownership';
+  String get peopleAndOwnershipSubtitle => '资料、角色、密码和账户归属';
 
   @override
-  String get addPerson => 'Add Person';
+  String get addPerson => '添加成员';
 
   @override
-  String get editPerson => 'Edit Person';
+  String get editPerson => '编辑成员';
 
   @override
-  String get deletePerson => 'Delete Person';
+  String get deletePerson => '删除成员';
 
   @override
-  String get cannotDeleteOnlyAdmin =>
-      'Cannot delete the only admin. Promote someone else first.';
+  String get cannotDeleteOnlyAdmin => '无法删除唯一的管理员。请先提升其他人。';
 
   @override
-  String get cannotDemoteOnlyAdmin =>
-      'Cannot demote the only admin. Promote someone else first.';
+  String get cannotDemoteOnlyAdmin => '无法降级唯一的管理员。请先提升其他人。';
 
   @override
-  String get personName => 'Person Name';
+  String get personName => '成员姓名';
 
   @override
-  String get selectOwners => 'Assign Owners';
+  String get selectOwners => '分配所有者';
 
   @override
-  String get customSplit => 'Custom Percentage Split';
+  String get customSplit => '自定义比例分摊';
 
   @override
-  String get accountAssignments => 'Account Assignments & Split Ratios';
+  String get accountAssignments => '账户分配与分摊比例';
 
   @override
-  String get colorBadge => 'Color Badge';
+  String get colorBadge => '颜色标记';
 
   @override
-  String get settingsBackup => 'Backup & restore';
+  String get settingsBackup => '备份与恢复';
 
   @override
-  String get exportSettingsDisclosureTitle => 'What goes into the file?';
+  String get exportSettingsDisclosureTitle => '文件中包含什么？';
 
   @override
   String get exportSettingsDisclosure =>
-      'INCLUDED:\n• People, their roles, and account assignments\n• Account classifications, layout, and preferences\n• Prognosis settings and the Firefly URL\n\nNOT INCLUDED:\n• MCP agent keys. They never leave this device, so an agent needs a key issued where it will run.\n• Your Firefly data itself: accounts, transactions, budgets. That stays in Firefly III.\n• Custom profile photos and biometric unlock\n• The Firefly API token and password hashes, unless you set a backup passphrase on the next screen, which seals them into the file';
+      '包含：\n• 成员、其角色和账户分配\n• 账户分类、布局和偏好设置\n• 预测设置和 Firefly 网址\n\n不包含：\n• MCP 代理密钥。它们不会离开此设备，因此代理需要在其运行的地方签发密钥。\n• Firefly 数据本身：账户、交易、预算。这些保留在 Firefly III 中。\n• 自定义头像和生物识别解锁\n• Firefly API 令牌和密码哈希，除非您在下一屏设置备份口令，将它们加密封入文件';
 
   @override
-  String get exportSettingsContinue => 'Export';
+  String get exportSettingsContinue => '导出';
 
   @override
-  String get exportSettings => 'Export settings';
+  String get exportSettings => '导出设置';
 
   @override
   String get exportSettingsDescription =>
-      'Saves people and their roles, account assignments and classifications, layout, preferences, prognosis settings, and the Firefly URL to a JSON file.\n\nLeft out: MCP agent keys, which never leave this device; your Firefly data itself (accounts, transactions, budgets), which stays in Firefly III; custom profile photos; and biometric unlock. The Firefly API token and password hashes are only included if you set a backup passphrase, which encrypts them.';
+      '将成员及其角色、账户分配和分类、布局、偏好设置、预测设置和 Firefly 网址保存为 JSON 文件。\n\n不包含：MCP 代理密钥，它们不会离开此设备；Firefly 数据本身（账户、交易、预算），保留在 Firefly III 中；自定义头像；以及生物识别解锁。Firefly API 令牌和密码哈希仅在您设置备份口令（用于加密）时才会包含。';
 
   @override
-  String get importSettings => 'Import settings';
+  String get importSettings => '导入设置';
 
   @override
   String get importSettingsDescription =>
-      'Replaces what is on this device with a previously exported file: people and their roles, account assignments and classifications, layout, preferences, prognosis settings, and the Firefly connection if the file has one.\n\nDeletes MCP agent keys whose owner no longer exists afterwards. A key created before People were set up belongs to \"this device\", so importing people removes it and any agent using it stops working.\n\nDoes not restore custom profile photos or biometric unlock. Password login stays off unless the file carries portable password hashes and you enter its passphrase.';
+      '用之前导出的文件替换此设备上的内容：成员及其角色、账户分配和分类、布局、偏好设置、预测设置，以及文件中包含的 Firefly 连接。\n\n之后会删除所有者已不存在的 MCP 代理密钥。在设置成员之前创建的密钥属于“此设备”，因此导入成员会将其移除，使用它的代理将停止工作。\n\n不会恢复自定义头像和生物识别解锁。除非文件带有可移植的密码哈希且您输入其口令，否则密码登录保持关闭。';
 
   @override
-  String get importSettingsConfirmTitle => 'Overwrite settings?';
+  String get importSettingsConfirmTitle => '覆盖设置？';
 
   @override
   String get importSettingsConfirmMessage =>
-      'REPLACED on this device:\n• People, their roles, and account assignments\n• Account classifications\n• Layout: side menu, columns, view mode, row density\n• Theme, language, dashboard period, page size, write-ahead days, undo limit\n• Prognosis settings\n• The Firefly connection, if the file carries one\n\nDELETED:\n• MCP agent keys whose owner no longer exists afterwards. A key created before People were set up belongs to \"this device\" and will be removed, so any agent using it stops working and needs a new key.\n\nNOT RESTORED:\n• Custom profile photos and biometric unlock\n• Password login, unless the file carries portable password hashes and you enter its passphrase';
+      '此设备上将被替换：\n• 成员、其角色和账户分配\n• 账户分类\n• 布局：侧边菜单、列、视图模式、行密度\n• 主题、语言、仪表盘周期、页面大小、提前写入天数、撤销上限\n• 预测设置\n• Firefly 连接（如果文件中包含）\n\n将被删除：\n• 所有者已不存在的 MCP 代理密钥。在设置成员之前创建的密钥属于“此设备”，将被移除，使用它的代理将停止工作并需要新密钥。\n\n不会恢复：\n• 自定义头像和生物识别解锁\n• 密码登录，除非文件带有可移植的密码哈希且您输入其口令';
 
   @override
-  String get backupPassphraseExportTitle => 'Protect backup';
+  String get backupPassphraseExportTitle => '保护备份';
 
   @override
   String get backupPassphraseExportMessage =>
-      'Choose a passphrase to encrypt the Firefly API token and password hashes in this file. You will need the same passphrase to import.';
+      '选择一个口令，用于加密此文件中的 Firefly API 令牌和密码哈希。导入时需要相同的口令。';
 
   @override
-  String get backupPassphraseImportTitle => 'Unlock backup';
+  String get backupPassphraseImportTitle => '解锁备份';
 
   @override
-  String get backupPassphraseImportMessage =>
-      'Enter the passphrase used when this settings file was exported.';
+  String get backupPassphraseImportMessage => '输入导出此设置文件时使用的口令。';
 
   @override
-  String get backupPassphrase => 'Backup passphrase';
+  String get backupPassphrase => '备份口令';
 
   @override
-  String get backupPassphraseRequired => 'Enter the backup passphrase.';
+  String get backupPassphraseRequired => '请输入备份口令。';
 
   @override
-  String get backupPassphraseShow => 'Show passphrase';
+  String get backupPassphraseShow => '显示口令';
 
   @override
-  String get backupPassphraseHide => 'Hide passphrase';
+  String get backupPassphraseHide => '隐藏口令';
 
   @override
   String settingsExportedTo(String path) {
-    return 'Settings exported to $path';
+    return '设置已导出到 $path';
   }
 
   @override
-  String get settingsImported => 'Settings imported.';
+  String get settingsImported => '设置已导入。';
 
   @override
   String settingsImportFailed(String error) {
-    return 'Could not import settings: $error';
+    return '无法导入设置：$error';
   }
 
   @override
-  String get settingsExportSubject => 'FireRaccoon settings';
+  String get settingsExportSubject => 'FireRaccoon 设置';
 
   @override
-  String get settingsExportText => 'FireRaccoon settings backup';
+  String get settingsExportText => 'FireRaccoon 设置备份';
 
   @override
   String get recordedBalance => '已记账';

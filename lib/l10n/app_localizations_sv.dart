@@ -2668,112 +2668,112 @@ class AppLocalizationsSv extends AppLocalizations {
   String get mcpStatusStarting => 'Startar…';
 
   @override
-  String get mcpStatusNoKeys => 'No agent keys yet, so the server is idle';
+  String get mcpStatusNoKeys => 'Inga agentnycklar än, så servern är vilande';
 
   @override
-  String get mcpAgentKeys => 'Agent keys';
+  String get mcpAgentKeys => 'Agentnycklar';
 
   @override
   String get mcpAgentKeysHint =>
-      'Agents authenticate with a FireRaccoon key, not your Firefly III token. Each key acts as the person who created it.';
+      'Agenter autentiserar sig med en FireRaccoon-nyckel, inte med din Firefly III-token. Varje nyckel agerar som personen som skapade den.';
 
   @override
-  String get mcpNoAgentKeys => 'No agent keys yet';
+  String get mcpNoAgentKeys => 'Inga agentnycklar än';
 
   @override
-  String get mcpCreateKey => 'Create key';
+  String get mcpCreateKey => 'Skapa nyckel';
 
   @override
-  String get mcpKeyLabel => 'Label';
+  String get mcpKeyLabel => 'Etikett';
 
   @override
   String get mcpKeyLabelHint => 'Claude Desktop';
 
   @override
-  String get mcpKeyIssuedTitle => 'Copy your agent key';
+  String get mcpKeyIssuedTitle => 'Kopiera din agentnyckel';
 
   @override
-  String get mcpForgetKey => 'Forget this key';
+  String get mcpForgetKey => 'Glöm den här nyckeln';
 
   @override
-  String get mcpPickKeyTitle => 'Which key should it use?';
+  String get mcpPickKeyTitle => 'Vilken nyckel ska användas?';
 
   @override
-  String get mcpWithoutKey => 'Without a key';
+  String get mcpWithoutKey => 'Utan nyckel';
 
   @override
-  String get mcpShowKey => 'Show key';
+  String get mcpShowKey => 'Visa nyckel';
 
   @override
   String get mcpKeyNotRecoverable =>
-      'This key was created before keys could be read back. Revoke it and create a new one.';
+      'Den här nyckeln skapades innan nycklar kunde läsas upp igen. Återkalla den och skapa en ny.';
 
   @override
   String get mcpKeyIssuedBody =>
-      'Paste this into your MCP client as initialize.params.apiKey, or set FIRERACCOON_API_KEY. You can reopen it later from this list.';
+      'Klistra in detta i din MCP-klient som initialize.params.apiKey, eller ange FIRERACCOON_API_KEY. Du kan öppna den igen senare från den här listan.';
 
   @override
-  String get mcpCopyKey => 'Copy';
+  String get mcpCopyKey => 'Kopiera';
 
   @override
-  String get mcpKeyCopied => 'Agent key copied';
+  String get mcpKeyCopied => 'Agentnyckeln kopierad';
 
   @override
-  String get mcpRevokeKey => 'Revoke';
+  String get mcpRevokeKey => 'Återkalla';
 
   @override
-  String get mcpRevokeKeyTitle => 'Revoke agent key?';
+  String get mcpRevokeKeyTitle => 'Återkalla agentnyckeln?';
 
   @override
   String mcpRevokeKeyBody(String label) {
-    return '$label stops working immediately and its open connections drop.';
+    return '$label slutar fungera direkt och dess öppna anslutningar bryts.';
   }
 
   @override
   String mcpKeyCreatedAt(String date) {
-    return 'Created $date';
+    return 'Skapad $date';
   }
 
   @override
   String mcpKeyRevokedAt(String date) {
-    return 'Revoked $date';
+    return 'Återkallad $date';
   }
 
   @override
-  String get mcpServerCredentials => 'MCP server credentials';
+  String get mcpServerCredentials => 'Inloggningsuppgifter för MCP-servern';
 
   @override
-  String get mcpAddress => 'Address';
+  String get mcpAddress => 'Adress';
 
   @override
-  String get mcpNotRunning => 'Not running';
+  String get mcpNotRunning => 'Körs inte';
 
   @override
-  String get mcpAuthParameter => 'Auth parameter';
+  String get mcpAuthParameter => 'Autentiseringsparameter';
 
   @override
   String get mcpTransportLabel => 'Transport';
 
   @override
-  String get mcpTransportTcp => 'TCP (localhost only)';
+  String get mcpTransportTcp => 'TCP (endast localhost)';
 
   @override
-  String get mcpCopyConnection => 'Copy connection details';
+  String get mcpCopyConnection => 'Kopiera anslutningsuppgifter';
 
   @override
-  String get mcpConnectionCopied => 'Connection details copied';
+  String get mcpConnectionCopied => 'Anslutningsuppgifter kopierade';
 
   @override
   String mcpKeyLastUsedAt(String date) {
-    return 'Last used $date';
+    return 'Senast använd $date';
   }
 
   @override
-  String get mcpKeyNeverUsed => 'Never used';
+  String get mcpKeyNeverUsed => 'Aldrig använd';
 
   @override
   String mcpKeyOwner(String name, String role) {
-    return 'Acts as $name ($role)';
+    return 'Agerar som $name ($role)';
   }
 
   @override
@@ -3755,47 +3755,47 @@ class AppLocalizationsSv extends AppLocalizations {
   String get missingAmount => 'Ange ett belopp.';
 
   @override
-  String get numberFormat => 'Number format';
+  String get numberFormat => 'Talformat';
 
   @override
-  String get dateFormat => 'Date format';
+  String get dateFormat => 'Datumformat';
 
   @override
-  String get followsLanguage => 'Follows the language';
+  String get followsLanguage => 'Följer språket';
 
   @override
   String get formattingDescription =>
-      'How amounts and dates are written, which is a separate choice from the language the app is in.';
+      'Hur belopp och datum skrivs, vilket är ett separat val från språket appen visas på.';
 
   @override
-  String get selectNumberFormat => 'Number format';
+  String get selectNumberFormat => 'Talformat';
 
   @override
-  String get selectDateFormat => 'Date format';
+  String get selectDateFormat => 'Datumformat';
 
   @override
-  String get recentProblems => 'Recent problems';
+  String get recentProblems => 'Senaste problem';
 
   @override
   String get recentProblemsDescription =>
-      'What has failed since this app started, newest last. Nothing here leaves the device until you copy it.';
+      'Vad som har misslyckats sedan appen startade, det senaste sist. Inget lämnar enheten förrän du kopierar det.';
 
   @override
-  String get noRecentProblems => 'Nothing has failed since this app started.';
+  String get noRecentProblems => 'Inget har misslyckats sedan appen startade.';
 
   @override
-  String get copyProblems => 'Copy';
+  String get copyProblems => 'Kopiera';
 
   @override
-  String get clearProblems => 'Clear';
+  String get clearProblems => 'Rensa';
 
   @override
   String problemsCopied(int count) {
-    return 'Copied $count lines.';
+    return 'Kopierade $count rader.';
   }
 
   @override
-  String get missingForeignAmount => 'Please enter the foreign amount.';
+  String get missingForeignAmount => 'Ange beloppet i utländsk valuta.';
 
   @override
   String get missingAccounts => 'Välj både käll- och destinationskonto.';
@@ -3875,14 +3875,14 @@ class AppLocalizationsSv extends AppLocalizations {
   String get changePassword => 'Byt lösenord';
 
   @override
-  String get setPassword => 'Set password';
+  String get setPassword => 'Ange lösenord';
 
   @override
-  String get clearPassword => 'Remove password';
+  String get clearPassword => 'Ta bort lösenord';
 
   @override
   String get passwordOptionalHint =>
-      'Optional. Leave blank to skip. Required only if login with password is enabled.';
+      'Valfritt. Lämna tomt för att hoppa över. Krävs bara om inloggning med lösenord är aktiverad.';
 
   @override
   String get currentPassword => 'Nuvarande lösenord';
@@ -3968,7 +3968,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get passwordChanged => 'Lösenord uppdaterat.';
 
   @override
-  String get passwordCleared => 'Password removed.';
+  String get passwordCleared => 'Lösenordet har tagits bort.';
 
   @override
   String get deleteUserConfirmTitle => 'Ta bort användare';
@@ -4005,173 +4005,175 @@ class AppLocalizationsSv extends AppLocalizations {
       'Biometrisk upplåsning avbröts eller misslyckades.';
 
   @override
-  String get peopleMissingPasswordsTitle => 'Passwords required';
+  String get peopleMissingPasswordsTitle => 'Lösenord krävs';
 
   @override
   String peopleMissingPasswordsMessage(String names) {
-    return 'Set a password for these people before enabling login with password: $names.';
+    return 'Ange ett lösenord för dessa personer innan du aktiverar inloggning med lösenord: $names.';
   }
 
   @override
-  String get hasPassword => 'Password set';
+  String get hasPassword => 'Lösenord angivet';
 
   @override
-  String get noPasswordSet => 'No password';
+  String get noPasswordSet => 'Inget lösenord';
 
   @override
-  String get cropAvatarTitle => 'Adjust photo';
+  String get cropAvatarTitle => 'Justera foto';
 
   @override
-  String get saveAvatar => 'Save photo';
+  String get saveAvatar => 'Spara foto';
 
   @override
-  String get chooseAvatar => 'Profile picture';
+  String get chooseAvatar => 'Profilbild';
 
   @override
-  String get uploadAvatar => 'Upload photo';
+  String get uploadAvatar => 'Ladda upp foto';
 
   @override
-  String get avatarPresets => 'Raccoon presets';
+  String get avatarPresets => 'Tvättbjörnsförval';
 
   @override
-  String get avatarTooSmall => 'Image is too small (minimum 10 KB).';
+  String get avatarTooSmall => 'Bilden är för liten (minst 10 KB).';
 
   @override
-  String get avatarTooLarge => 'Image is too large (maximum 5 MB).';
+  String get avatarTooLarge => 'Bilden är för stor (högst 5 MB).';
 
   @override
   String get avatarInvalidFormat =>
-      'Could not read image. Use a JPG or PNG file.';
+      'Det gick inte att läsa bilden. Använd en JPG- eller PNG-fil.';
 
   @override
-  String get personAppearance => 'Appearance';
+  String get personAppearance => 'Utseende';
 
   @override
-  String get personLanguage => 'Language';
+  String get personLanguage => 'Språk';
 
   @override
-  String get allPeople => 'All People';
+  String get allPeople => 'Alla personer';
 
   @override
-  String get filterByPersonTooltip => 'Filter by Person';
+  String get filterByPersonTooltip => 'Filtrera efter person';
 
   @override
-  String get peopleAndOwnership => 'People';
+  String get peopleAndOwnership => 'Personer';
 
   @override
   String get peopleAndOwnershipSubtitle =>
-      'Profiles, roles, passwords, and account ownership';
+      'Profiler, roller, lösenord och kontoägande';
 
   @override
-  String get addPerson => 'Add Person';
+  String get addPerson => 'Lägg till person';
 
   @override
-  String get editPerson => 'Edit Person';
+  String get editPerson => 'Redigera person';
 
   @override
-  String get deletePerson => 'Delete Person';
+  String get deletePerson => 'Radera person';
 
   @override
   String get cannotDeleteOnlyAdmin =>
-      'Cannot delete the only admin. Promote someone else first.';
+      'Den enda administratören kan inte raderas. Befordra någon annan först.';
 
   @override
   String get cannotDemoteOnlyAdmin =>
-      'Cannot demote the only admin. Promote someone else first.';
+      'Den enda administratören kan inte degraderas. Befordra någon annan först.';
 
   @override
-  String get personName => 'Person Name';
+  String get personName => 'Personens namn';
 
   @override
-  String get selectOwners => 'Assign Owners';
+  String get selectOwners => 'Tilldela ägare';
 
   @override
-  String get customSplit => 'Custom Percentage Split';
+  String get customSplit => 'Anpassad procentuell fördelning';
 
   @override
-  String get accountAssignments => 'Account Assignments & Split Ratios';
+  String get accountAssignments => 'Kontotilldelningar och fördelningsandelar';
 
   @override
-  String get colorBadge => 'Color Badge';
+  String get colorBadge => 'Färgmärke';
 
   @override
-  String get settingsBackup => 'Backup & restore';
+  String get settingsBackup => 'Säkerhetskopiering och återställning';
 
   @override
-  String get exportSettingsDisclosureTitle => 'What goes into the file?';
+  String get exportSettingsDisclosureTitle => 'Vad ingår i filen?';
 
   @override
   String get exportSettingsDisclosure =>
-      'INCLUDED:\n• People, their roles, and account assignments\n• Account classifications, layout, and preferences\n• Prognosis settings and the Firefly URL\n\nNOT INCLUDED:\n• MCP agent keys. They never leave this device, so an agent needs a key issued where it will run.\n• Your Firefly data itself: accounts, transactions, budgets. That stays in Firefly III.\n• Custom profile photos and biometric unlock\n• The Firefly API token and password hashes, unless you set a backup passphrase on the next screen, which seals them into the file';
+      'INGÅR:\n• Personer, deras roller och kontotilldelningar\n• Kontoklassificeringar, layout och inställningar\n• Prognosinställningar och Firefly-adressen\n\nINGÅR INTE:\n• MCP-agentnycklar. De lämnar aldrig den här enheten, så en agent behöver en nyckel utfärdad där den körs.\n• Själva Firefly-datan: konton, transaktioner, budgetar. Den stannar i Firefly III.\n• Egna profilbilder och biometrisk upplåsning\n• Firefly API-token och lösenordshashar, om du inte anger en lösenfras för säkerhetskopian på nästa skärm, som förseglar dem i filen';
 
   @override
-  String get exportSettingsContinue => 'Export';
+  String get exportSettingsContinue => 'Exportera';
 
   @override
-  String get exportSettings => 'Export settings';
+  String get exportSettings => 'Exportera inställningar';
 
   @override
   String get exportSettingsDescription =>
-      'Saves people and their roles, account assignments and classifications, layout, preferences, prognosis settings, and the Firefly URL to a JSON file.\n\nLeft out: MCP agent keys, which never leave this device; your Firefly data itself (accounts, transactions, budgets), which stays in Firefly III; custom profile photos; and biometric unlock. The Firefly API token and password hashes are only included if you set a backup passphrase, which encrypts them.';
+      'Sparar personer och deras roller, kontotilldelningar och klassificeringar, layout, inställningar, prognosinställningar och Firefly-adressen till en JSON-fil.\n\nUtelämnas: MCP-agentnycklar, som aldrig lämnar den här enheten; själva Firefly-datan (konton, transaktioner, budgetar), som stannar i Firefly III; egna profilbilder; och biometrisk upplåsning. Firefly API-token och lösenordshashar ingår bara om du anger en lösenfras för säkerhetskopian, som krypterar dem.';
 
   @override
-  String get importSettings => 'Import settings';
+  String get importSettings => 'Importera inställningar';
 
   @override
   String get importSettingsDescription =>
-      'Replaces what is on this device with a previously exported file: people and their roles, account assignments and classifications, layout, preferences, prognosis settings, and the Firefly connection if the file has one.\n\nDeletes MCP agent keys whose owner no longer exists afterwards. A key created before People were set up belongs to \"this device\", so importing people removes it and any agent using it stops working.\n\nDoes not restore custom profile photos or biometric unlock. Password login stays off unless the file carries portable password hashes and you enter its passphrase.';
+      'Ersätter det som finns på den här enheten med en tidigare exporterad fil: personer och deras roller, kontotilldelningar och klassificeringar, layout, inställningar, prognosinställningar och Firefly-anslutningen om filen har någon.\n\nTar efteråt bort MCP-agentnycklar vars ägare inte längre finns. En nyckel som skapades innan Personer ställdes in tillhör \"den här enheten\", så import av personer tar bort den och alla agenter som använder den slutar fungera.\n\nÅterställer inte egna profilbilder eller biometrisk upplåsning. Inloggning med lösenord förblir avstängd om inte filen innehåller portabla lösenordshashar och du anger dess lösenfras.';
 
   @override
-  String get importSettingsConfirmTitle => 'Overwrite settings?';
+  String get importSettingsConfirmTitle => 'Skriva över inställningar?';
 
   @override
   String get importSettingsConfirmMessage =>
-      'REPLACED on this device:\n• People, their roles, and account assignments\n• Account classifications\n• Layout: side menu, columns, view mode, row density\n• Theme, language, dashboard period, page size, write-ahead days, undo limit\n• Prognosis settings\n• The Firefly connection, if the file carries one\n\nDELETED:\n• MCP agent keys whose owner no longer exists afterwards. A key created before People were set up belongs to \"this device\" and will be removed, so any agent using it stops working and needs a new key.\n\nNOT RESTORED:\n• Custom profile photos and biometric unlock\n• Password login, unless the file carries portable password hashes and you enter its passphrase';
+      'ERSÄTTS på den här enheten:\n• Personer, deras roller och kontotilldelningar\n• Kontoklassificeringar\n• Layout: sidomeny, kolumner, visningsläge, radtäthet\n• Tema, språk, instrumentpanelens period, sidstorlek, dagar framåt, ångragräns\n• Prognosinställningar\n• Firefly-anslutningen, om filen innehåller en\n\nRADERAS:\n• MCP-agentnycklar vars ägare inte längre finns efteråt. En nyckel som skapades innan Personer ställdes in tillhör \"den här enheten\" och tas bort, så alla agenter som använder den slutar fungera och behöver en ny nyckel.\n\nÅTERSTÄLLS INTE:\n• Egna profilbilder och biometrisk upplåsning\n• Inloggning med lösenord, om inte filen innehåller portabla lösenordshashar och du anger dess lösenfras';
 
   @override
-  String get backupPassphraseExportTitle => 'Protect backup';
+  String get backupPassphraseExportTitle => 'Skydda säkerhetskopian';
 
   @override
   String get backupPassphraseExportMessage =>
-      'Choose a passphrase to encrypt the Firefly API token and password hashes in this file. You will need the same passphrase to import.';
+      'Välj en lösenfras som krypterar Firefly API-token och lösenordshashar i den här filen. Du behöver samma lösenfras vid import.';
 
   @override
-  String get backupPassphraseImportTitle => 'Unlock backup';
+  String get backupPassphraseImportTitle => 'Lås upp säkerhetskopian';
 
   @override
   String get backupPassphraseImportMessage =>
-      'Enter the passphrase used when this settings file was exported.';
+      'Ange lösenfrasen som användes när inställningsfilen exporterades.';
 
   @override
-  String get backupPassphrase => 'Backup passphrase';
+  String get backupPassphrase => 'Lösenfras för säkerhetskopia';
 
   @override
-  String get backupPassphraseRequired => 'Enter the backup passphrase.';
+  String get backupPassphraseRequired =>
+      'Ange lösenfrasen för säkerhetskopian.';
 
   @override
-  String get backupPassphraseShow => 'Show passphrase';
+  String get backupPassphraseShow => 'Visa lösenfras';
 
   @override
-  String get backupPassphraseHide => 'Hide passphrase';
+  String get backupPassphraseHide => 'Dölj lösenfras';
 
   @override
   String settingsExportedTo(String path) {
-    return 'Settings exported to $path';
+    return 'Inställningar exporterade till $path';
   }
 
   @override
-  String get settingsImported => 'Settings imported.';
+  String get settingsImported => 'Inställningar importerade.';
 
   @override
   String settingsImportFailed(String error) {
-    return 'Could not import settings: $error';
+    return 'Det gick inte att importera inställningar: $error';
   }
 
   @override
-  String get settingsExportSubject => 'FireRaccoon settings';
+  String get settingsExportSubject => 'FireRaccoon-inställningar';
 
   @override
-  String get settingsExportText => 'FireRaccoon settings backup';
+  String get settingsExportText =>
+      'Säkerhetskopia av FireRaccoon-inställningar';
 
   @override
   String get recordedBalance => 'Bokfört';
