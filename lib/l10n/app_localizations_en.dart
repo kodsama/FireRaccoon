@@ -3789,6 +3789,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get historyUndoExplainer =>
+      'Changed your mind? Undo walks back one step at a time, even after a restart. Redo walks forward again.';
+
+  @override
+  String historyKeepLimitTitle(int count) {
+    return 'Keeping the last $count changes';
+  }
+
+  @override
+  String historyKeepLimitStored(int count) {
+    return '$count stored right now. Change the limit in Settings.';
+  }
+
+  @override
+  String get historyOpenSettings => 'Open Settings';
+
+  @override
   String get undoActionTypeThemeMode => 'Theme mode';
 
   @override

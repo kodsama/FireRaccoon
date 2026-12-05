@@ -275,6 +275,78 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     );
   }
 
+  Widget _sideCards(BuildContext context, undo.UndoHistoryState history) {
+    final colors = context.colors;
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Image.asset(
+              'assets/fireraccoon_logo.png',
+              width: 64,
+              height: 64,
+              fit: BoxFit.contain,
+              excludeFromSemantics: true,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(22),
+                    topRight: Radius.circular(22),
+                    bottomRight: Radius.circular(22),
+                    bottomLeft: Radius.circular(6),
+                  ),
+                  border: Border.all(color: colors.border, width: 1.5),
+                ),
+                child: Text(l10n.historyUndoExplainer),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: colors.surface,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: colors.border, width: 1.5),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                l10n.historyKeepLimitTitle(history.limit),
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                l10n.historyKeepLimitStored(history.entries.length),
+                style: TextStyle(color: colors.text2, fontSize: 14),
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton(
+                onPressed: () => context.go('/settings'),
+                child: Text(l10n.historyOpenSettings),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -333,6 +405,107 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
       if (older.isNotEmpty) (header: l10n.historySectionOlder, entry: null),
       ...older.map((entry) => (header: null, entry: entry)),
     ];
+
+    final listArea = entries.isEmpty
+        ? Center(
+            child: Text(
+              l10n.noHistoryEntriesMatchFilters,
+              style: TextStyle(color: colors.text3),
+            ),
+          )
+        : Container(
+            padding: tight
+                ? null
+                : const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+            decoration: tight
+                ? null
+                : BoxDecoration(
+                    color: colors.surface,
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: colors.border, width: 1.5),
+                  ),
+            child: ListView.separated(
+              controller: _listController,
+              itemCount: flat.length,
+              separatorBuilder: (_, _) => tight
+                  ? Divider(color: colors.border, height: 1)
+                  : const SizedBox.shrink(),
+              itemBuilder: (context, index) {
+                final row = flat[index];
+                if (row.header != null) {
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 12, bottom: 6),
+                    child: Text(
+                      row.header!,
+                      style: TextStyle(
+                        color: colors.text2,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  );
+                }
+                final entry = row.entry!;
+                final absoluteIndex = history.entries.indexWhere(
+                  (item) => item.id == entry.id,
+                );
+                final isCurrent = absoluteIndex == history.cursor;
+                if (tight) {
+                  return InkWell(
+                    onTap: () =>
+                        showHistoryEntryDetails(context: context, entry: entry),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
+                      color: isCurrent ? colors.surface2 : null,
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: 180,
+                            child: Text(
+                              entry.type.localizedLabel(l10n),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          Expanded(
+                            child: Text(
+                              entry.details,
+                              style: TextStyle(
+                                color: colors.text2,
+                                fontSize: 13,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Text(
+                            dateFormat.format(entry.timestampUtc.toLocal()),
+                            style: TextStyle(color: colors.text3, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }
+                return HistoryEntryRow(
+                  entry: entry,
+                  time: dateFormat.format(entry.timestampUtc.toLocal()),
+                  undone: absoluteIndex > history.cursor,
+                  latest: isCurrent,
+                  current:
+                      isCurrent && history.cursor < history.entries.length - 1,
+                  onTap: () =>
+                      showHistoryEntryDetails(context: context, entry: entry),
+                );
+              },
+            ),
+          );
 
     return Scaffold(
       backgroundColor: colors.pageBg,
@@ -424,126 +597,21 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
               ),
             const SizedBox(height: 16),
             Expanded(
-              child: entries.isEmpty
-                  ? Center(
-                      child: Text(
-                        l10n.noHistoryEntriesMatchFilters,
-                        style: TextStyle(color: colors.text3),
-                      ),
+              child: compact
+                  ? Column(
+                      children: [
+                        Expanded(child: listArea),
+                        const SizedBox(height: 16),
+                        _sideCards(context, history),
+                      ],
                     )
-                  : Container(
-                      padding: tight
-                          ? null
-                          : const EdgeInsets.symmetric(
-                              horizontal: 20,
-                              vertical: 8,
-                            ),
-                      decoration: tight
-                          ? null
-                          : BoxDecoration(
-                              color: colors.surface,
-                              borderRadius: BorderRadius.circular(24),
-                              border: Border.all(
-                                color: colors.border,
-                                width: 1.5,
-                              ),
-                            ),
-                      child: ListView.separated(
-                        controller: _listController,
-                        itemCount: flat.length,
-                        separatorBuilder: (_, _) => tight
-                            ? Divider(color: colors.border, height: 1)
-                            : const SizedBox.shrink(),
-                        itemBuilder: (context, index) {
-                          final row = flat[index];
-                          if (row.header != null) {
-                            return Padding(
-                              padding: const EdgeInsets.only(
-                                top: 12,
-                                bottom: 6,
-                              ),
-                              child: Text(
-                                row.header!,
-                                style: TextStyle(
-                                  color: colors.text2,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            );
-                          }
-                          final entry = row.entry!;
-                          final absoluteIndex = history.entries.indexWhere(
-                            (item) => item.id == entry.id,
-                          );
-                          final isCurrent = absoluteIndex == history.cursor;
-                          if (tight) {
-                            return InkWell(
-                              onTap: () => showHistoryEntryDetails(
-                                context: context,
-                                entry: entry,
-                              ),
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 8,
-                                ),
-                                color: isCurrent ? colors.surface2 : null,
-                                child: Row(
-                                  children: [
-                                    SizedBox(
-                                      width: 180,
-                                      child: Text(
-                                        entry.type.localizedLabel(l10n),
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 13,
-                                        ),
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ),
-                                    Expanded(
-                                      child: Text(
-                                        entry.details,
-                                        style: TextStyle(
-                                          color: colors.text2,
-                                          fontSize: 13,
-                                        ),
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 12),
-                                    Text(
-                                      dateFormat.format(
-                                        entry.timestampUtc.toLocal(),
-                                      ),
-                                      style: TextStyle(
-                                        color: colors.text3,
-                                        fontSize: 12,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            );
-                          }
-                          return HistoryEntryRow(
-                            entry: entry,
-                            time: dateFormat.format(
-                              entry.timestampUtc.toLocal(),
-                            ),
-                            undone: absoluteIndex > history.cursor,
-                            latest: isCurrent,
-                            current:
-                                isCurrent &&
-                                history.cursor < history.entries.length - 1,
-                            onTap: () => showHistoryEntryDetails(
-                              context: context,
-                              entry: entry,
-                            ),
-                          );
-                        },
-                      ),
+                  : Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(flex: 3, child: listArea),
+                        const SizedBox(width: 24),
+                        Expanded(child: _sideCards(context, history)),
+                      ],
                     ),
             ),
           ],

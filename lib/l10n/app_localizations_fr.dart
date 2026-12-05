@@ -3819,6 +3819,23 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get historyUndoExplainer =>
+      'Vous avez changé d\'avis ? Annuler revient en arrière pas à pas, même après un redémarrage. Rétablir avance à nouveau.';
+
+  @override
+  String historyKeepLimitTitle(int count) {
+    return 'Conservation des $count dernières modifications';
+  }
+
+  @override
+  String historyKeepLimitStored(int count) {
+    return '$count enregistrées pour l\'instant. Modifiez la limite dans Paramètres.';
+  }
+
+  @override
+  String get historyOpenSettings => 'Ouvrir les paramètres';
+
+  @override
   String get undoActionTypeThemeMode => 'Mode du thème';
 
   @override

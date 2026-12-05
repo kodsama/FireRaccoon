@@ -2332,6 +2332,24 @@
       }
     }
   },
+  "historyUndoExplainer": "Changed your mind? Undo walks back one step at a time, even after a restart. Redo walks forward again.",
+  "historyKeepLimitTitle": "Keeping the last {count} changes",
+  "@historyKeepLimitTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyKeepLimitStored": "{count} stored right now. Change the limit in Settings.",
+  "@historyKeepLimitStored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyOpenSettings": "Open Settings",
   "undoActionTypeThemeMode": "Theme mode",
   "undoActionTypeThemePalette": "Theme palette",
   "undoActionTypeThemeAccent": "Theme accent",

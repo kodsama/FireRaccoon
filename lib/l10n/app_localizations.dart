@@ -6646,6 +6646,30 @@ abstract class AppLocalizations {
   /// **'{count} / {limit}'**
   String historyEntriesCount(int count, int limit);
 
+  /// No description provided for @historyUndoExplainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed your mind? Undo walks back one step at a time, even after a restart. Redo walks forward again.'**
+  String get historyUndoExplainer;
+
+  /// No description provided for @historyKeepLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeping the last {count} changes'**
+  String historyKeepLimitTitle(int count);
+
+  /// No description provided for @historyKeepLimitStored.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} stored right now. Change the limit in Settings.'**
+  String historyKeepLimitStored(int count);
+
+  /// No description provided for @historyOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get historyOpenSettings;
+
   /// No description provided for @undoActionTypeThemeMode.
   ///
   /// In en, this message translates to:

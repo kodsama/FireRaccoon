@@ -3805,6 +3805,23 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get historyUndoExplainer =>
+      'Mudou de ideia? Desfazer volta um passo de cada vez, mesmo depois de reiniciar. Refazer avança de novo.';
+
+  @override
+  String historyKeepLimitTitle(int count) {
+    return 'Mantendo as últimas $count alterações';
+  }
+
+  @override
+  String historyKeepLimitStored(int count) {
+    return '$count guardadas agora. Altere o limite em Definições.';
+  }
+
+  @override
+  String get historyOpenSettings => 'Abrir Definições';
+
+  @override
   String get undoActionTypeThemeMode => 'Modo do tema';
 
   @override

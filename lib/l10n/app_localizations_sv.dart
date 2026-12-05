@@ -3787,6 +3787,23 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get historyUndoExplainer =>
+      'Ångrat dig? Ångra går tillbaka ett steg i taget, även efter en omstart. Gör om går framåt igen.';
+
+  @override
+  String historyKeepLimitTitle(int count) {
+    return 'Behåller de senaste $count ändringarna';
+  }
+
+  @override
+  String historyKeepLimitStored(int count) {
+    return '$count sparade just nu. Ändra gränsen under Inställningar.';
+  }
+
+  @override
+  String get historyOpenSettings => 'Öppna inställningar';
+
+  @override
   String get undoActionTypeThemeMode => 'Temaläge';
 
   @override

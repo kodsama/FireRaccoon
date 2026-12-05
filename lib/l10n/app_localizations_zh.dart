@@ -3669,6 +3669,22 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get historyUndoExplainer => '改变主意了？撤销会逐步回退，即使重启后也有效。重做则会再次前进。';
+
+  @override
+  String historyKeepLimitTitle(int count) {
+    return '保留最近 $count 项更改';
+  }
+
+  @override
+  String historyKeepLimitStored(int count) {
+    return '当前已存储 $count 项。可在设置中更改上限。';
+  }
+
+  @override
+  String get historyOpenSettings => '打开设置';
+
+  @override
   String get undoActionTypeThemeMode => '主题模式';
 
   @override

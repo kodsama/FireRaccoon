@@ -3677,6 +3677,23 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get historyUndoExplainer =>
+      '気が変わりましたか？元に戻すと一度に一つずつ戻り、アプリを再起動した後も有効です。やり直すと再び進みます。';
+
+  @override
+  String historyKeepLimitTitle(int count) {
+    return '直近 $count 件の変更を保持中';
+  }
+
+  @override
+  String historyKeepLimitStored(int count) {
+    return '現在 $count 件を保存しています。上限は設定で変更できます。';
+  }
+
+  @override
+  String get historyOpenSettings => '設定を開く';
+
+  @override
   String get undoActionTypeThemeMode => 'テーマモード';
 
   @override
