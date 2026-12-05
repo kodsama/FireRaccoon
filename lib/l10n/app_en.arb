@@ -704,6 +704,53 @@
     }
   },
   "categoriesSortIt": "Sort it",
+  "raccoonNoteAvatarLabel": "A note from the raccoon",
+  "raccoonNoteTagTidy": "Tidy up",
+  "raccoonNoteTagPace": "Watch the pace",
+  "raccoonNoteTagJar": "Almost there",
+  "raccoonNoteTidyBody": "Sorting them makes every figure here sharper.",
+  "raccoonNoteSortNow": "Sort them now",
+  "raccoonNoteJarTitle": "{percent}% of {name} saved",
+  "@raccoonNoteJarTitle": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "raccoonNoteJarBody": "{amount} left to reach the target.",
+  "@raccoonNoteJarBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "raccoonNoteJarCta": "Look inside the jar",
+  "raccoonNotePaceTitle": "Spending runs ahead of the month",
+  "raccoonNotePaceBody": "{amount} more is spent than the month has earned so far.",
+  "@raccoonNotePaceBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "raccoonNotePaceCta": "Open budgets",
+  "raccoonNoteCounter": "Next note, {index} of {total}",
+  "@raccoonNoteCounter": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "categoriesMoneyOut": "Money out",
   "categoriesMoneyIn": "Money in",
   "categoriesUsual": "usual {amount}",

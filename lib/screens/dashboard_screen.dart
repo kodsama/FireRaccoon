@@ -10,6 +10,7 @@ import '../providers/data_providers.dart';
 import '../router/accounts_route.dart';
 import '../router/budgets_route.dart';
 import '../router/dashboard_route.dart';
+import '../router/piggy_banks_route.dart';
 import '../router/stats_route.dart';
 import '../router/projection_route.dart';
 import '../router/route_navigation.dart';
@@ -25,6 +26,9 @@ import '../widgets/not_connected_view.dart';
 import '../widgets/simple_charts.dart';
 import '../widgets/fun_decorated_surface.dart';
 import '../widgets/money_flow_card.dart';
+import '../widgets/category_table.dart';
+import '../widgets/raccoon_notes_card.dart';
+import '../utils/raccoon_notes.dart';
 
 import '../l10n/app_localizations.dart';
 import '../l10n/fun_l10n.dart';
@@ -77,6 +81,21 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
 
   void _openBudgets() {
     context.goPreservingSearch(BudgetsRoute.location());
+  }
+
+  void _openRaccoonNote(RaccoonNote note) {
+    switch (note) {
+      case UncategorisedNote():
+        context.goPreservingSearch(
+          TransactionsRoute.location(
+            missingFields: const {TransactionField.category},
+          ),
+        );
+      case JarNearTargetNote():
+        context.goPreservingSearch(PiggyBanksRoute.location());
+      case BudgetPaceNote():
+        _openBudgets();
+    }
   }
 
   ({
@@ -236,9 +255,21 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         final safe = ref.watch(safeToSpendProvider);
         final health = ref.watch(budgetHealthProvider);
         final lookahead = ref.watch(ninetyDayOutlookProvider);
+        final raccoonNoteList = raccoonNotes(
+          uncategorisedCount: uncategorisedCount(transactions),
+          piggyBanks: ref.watch(piggyBanksProvider).asData?.value ?? const [],
+          budgets: health,
+        );
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            RaccoonNotesCard(
+              notes: raccoonNoteList,
+              currency: kpis.currency,
+              format: format,
+              onAction: _openRaccoonNote,
+            ),
+            if (raccoonNoteList.isNotEmpty) const SizedBox(height: 16),
             _ResponsiveKpiGrid(
               cards: [
                 _KPICard(

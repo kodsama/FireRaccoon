@@ -2302,6 +2302,84 @@ abstract class AppLocalizations {
   /// **'Sort it'**
   String get categoriesSortIt;
 
+  /// No description provided for @raccoonNoteAvatarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'A note from the raccoon'**
+  String get raccoonNoteAvatarLabel;
+
+  /// No description provided for @raccoonNoteTagTidy.
+  ///
+  /// In en, this message translates to:
+  /// **'Tidy up'**
+  String get raccoonNoteTagTidy;
+
+  /// No description provided for @raccoonNoteTagPace.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the pace'**
+  String get raccoonNoteTagPace;
+
+  /// No description provided for @raccoonNoteTagJar.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost there'**
+  String get raccoonNoteTagJar;
+
+  /// No description provided for @raccoonNoteTidyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorting them makes every figure here sharper.'**
+  String get raccoonNoteTidyBody;
+
+  /// No description provided for @raccoonNoteSortNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort them now'**
+  String get raccoonNoteSortNow;
+
+  /// No description provided for @raccoonNoteJarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of {name} saved'**
+  String raccoonNoteJarTitle(int percent, String name);
+
+  /// No description provided for @raccoonNoteJarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left to reach the target.'**
+  String raccoonNoteJarBody(String amount);
+
+  /// No description provided for @raccoonNoteJarCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Look inside the jar'**
+  String get raccoonNoteJarCta;
+
+  /// No description provided for @raccoonNotePaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending runs ahead of the month'**
+  String get raccoonNotePaceTitle;
+
+  /// No description provided for @raccoonNotePaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} more is spent than the month has earned so far.'**
+  String raccoonNotePaceBody(String amount);
+
+  /// No description provided for @raccoonNotePaceCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Open budgets'**
+  String get raccoonNotePaceCta;
+
+  /// No description provided for @raccoonNoteCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Next note, {index} of {total}'**
+  String raccoonNoteCounter(int index, int total);
+
   /// No description provided for @categoriesMoneyOut.
   ///
   /// In en, this message translates to:

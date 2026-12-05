@@ -1241,6 +1241,54 @@ class AppLocalizationsFr extends AppLocalizations {
   String get categoriesSortIt => 'Les trier';
 
   @override
+  String get raccoonNoteAvatarLabel => 'Un mot du raton laveur';
+
+  @override
+  String get raccoonNoteTagTidy => 'Petit rangement';
+
+  @override
+  String get raccoonNoteTagPace => 'Garder le rythme';
+
+  @override
+  String get raccoonNoteTagJar => 'Presque là';
+
+  @override
+  String get raccoonNoteTidyBody =>
+      'Les trier rend tous les chiffres d\'ici plus justes.';
+
+  @override
+  String get raccoonNoteSortNow => 'Les trier maintenant';
+
+  @override
+  String raccoonNoteJarTitle(int percent, String name) {
+    return '$percent % de $name épargnés';
+  }
+
+  @override
+  String raccoonNoteJarBody(String amount) {
+    return 'Il reste $amount pour atteindre l\'objectif.';
+  }
+
+  @override
+  String get raccoonNoteJarCta => 'Regarder dans la tirelire';
+
+  @override
+  String get raccoonNotePaceTitle => 'Les dépenses vont plus vite que le mois';
+
+  @override
+  String raccoonNotePaceBody(String amount) {
+    return '$amount de plus sont dépensés que ce que le mois a permis jusqu\'ici.';
+  }
+
+  @override
+  String get raccoonNotePaceCta => 'Ouvrir les budgets';
+
+  @override
+  String raccoonNoteCounter(int index, int total) {
+    return 'Note suivante, $index sur $total';
+  }
+
+  @override
   String get categoriesMoneyOut => 'Argent sorti';
 
   @override

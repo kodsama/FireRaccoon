@@ -1233,6 +1233,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoriesSortIt => 'Sort it';
 
   @override
+  String get raccoonNoteAvatarLabel => 'A note from the raccoon';
+
+  @override
+  String get raccoonNoteTagTidy => 'Tidy up';
+
+  @override
+  String get raccoonNoteTagPace => 'Watch the pace';
+
+  @override
+  String get raccoonNoteTagJar => 'Almost there';
+
+  @override
+  String get raccoonNoteTidyBody =>
+      'Sorting them makes every figure here sharper.';
+
+  @override
+  String get raccoonNoteSortNow => 'Sort them now';
+
+  @override
+  String raccoonNoteJarTitle(int percent, String name) {
+    return '$percent% of $name saved';
+  }
+
+  @override
+  String raccoonNoteJarBody(String amount) {
+    return '$amount left to reach the target.';
+  }
+
+  @override
+  String get raccoonNoteJarCta => 'Look inside the jar';
+
+  @override
+  String get raccoonNotePaceTitle => 'Spending runs ahead of the month';
+
+  @override
+  String raccoonNotePaceBody(String amount) {
+    return '$amount more is spent than the month has earned so far.';
+  }
+
+  @override
+  String get raccoonNotePaceCta => 'Open budgets';
+
+  @override
+  String raccoonNoteCounter(int index, int total) {
+    return 'Next note, $index of $total';
+  }
+
+  @override
   String get categoriesMoneyOut => 'Money out';
 
   @override

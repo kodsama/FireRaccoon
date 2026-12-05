@@ -1220,6 +1220,53 @@ class AppLocalizationsZh extends AppLocalizations {
   String get categoriesSortIt => '去整理';
 
   @override
+  String get raccoonNoteAvatarLabel => '浣熊留的便签';
+
+  @override
+  String get raccoonNoteTagTidy => '整理一下';
+
+  @override
+  String get raccoonNoteTagPace => '留意节奏';
+
+  @override
+  String get raccoonNoteTagJar => '快到了';
+
+  @override
+  String get raccoonNoteTidyBody => '整理之后，这里的每个数字都会更准确。';
+
+  @override
+  String get raccoonNoteSortNow => '现在整理';
+
+  @override
+  String raccoonNoteJarTitle(int percent, String name) {
+    return '$name已存到 $percent%';
+  }
+
+  @override
+  String raccoonNoteJarBody(String amount) {
+    return '距离目标还差 $amount。';
+  }
+
+  @override
+  String get raccoonNoteJarCta => '看看存钱罐';
+
+  @override
+  String get raccoonNotePaceTitle => '支出快过本月进度';
+
+  @override
+  String raccoonNotePaceBody(String amount) {
+    return '相比本月已过去的进度，多花了 $amount。';
+  }
+
+  @override
+  String get raccoonNotePaceCta => '打开预算';
+
+  @override
+  String raccoonNoteCounter(int index, int total) {
+    return '下一条便签，第 $index 条，共 $total 条';
+  }
+
+  @override
   String get categoriesMoneyOut => '支出';
 
   @override

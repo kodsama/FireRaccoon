@@ -1237,6 +1237,54 @@ class AppLocalizationsPt extends AppLocalizations {
   String get categoriesSortIt => 'Resolver';
 
   @override
+  String get raccoonNoteAvatarLabel => 'Um recado do guaxinim';
+
+  @override
+  String get raccoonNoteTagTidy => 'Arrumação';
+
+  @override
+  String get raccoonNoteTagPace => 'Atenção ao ritmo';
+
+  @override
+  String get raccoonNoteTagJar => 'Quase lá';
+
+  @override
+  String get raccoonNoteTidyBody =>
+      'Resolvê-las deixa todos os números daqui mais precisos.';
+
+  @override
+  String get raccoonNoteSortNow => 'Resolver agora';
+
+  @override
+  String raccoonNoteJarTitle(int percent, String name) {
+    return '$percent% de $name guardados';
+  }
+
+  @override
+  String raccoonNoteJarBody(String amount) {
+    return 'Faltam $amount para atingir a meta.';
+  }
+
+  @override
+  String get raccoonNoteJarCta => 'Ver dentro do pote';
+
+  @override
+  String get raccoonNotePaceTitle => 'Os gastos estão à frente do mês';
+
+  @override
+  String raccoonNotePaceBody(String amount) {
+    return 'Gastou-se $amount a mais do que o mês permitiu até agora.';
+  }
+
+  @override
+  String get raccoonNotePaceCta => 'Abrir orçamentos';
+
+  @override
+  String raccoonNoteCounter(int index, int total) {
+    return 'Próximo recado, $index de $total';
+  }
+
+  @override
   String get categoriesMoneyOut => 'Dinheiro que saiu';
 
   @override

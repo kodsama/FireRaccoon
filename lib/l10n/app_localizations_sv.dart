@@ -1236,6 +1236,54 @@ class AppLocalizationsSv extends AppLocalizations {
   String get categoriesSortIt => 'Sortera';
 
   @override
+  String get raccoonNoteAvatarLabel => 'En lapp från tvättbjörnen';
+
+  @override
+  String get raccoonNoteTagTidy => 'Städa upp';
+
+  @override
+  String get raccoonNoteTagPace => 'Håll takten';
+
+  @override
+  String get raccoonNoteTagJar => 'Nästan där';
+
+  @override
+  String get raccoonNoteTidyBody =>
+      'Sorterar du dem blir alla siffror här tydligare.';
+
+  @override
+  String get raccoonNoteSortNow => 'Sortera nu';
+
+  @override
+  String raccoonNoteJarTitle(int percent, String name) {
+    return '$percent % av $name sparat';
+  }
+
+  @override
+  String raccoonNoteJarBody(String amount) {
+    return '$amount kvar till målet.';
+  }
+
+  @override
+  String get raccoonNoteJarCta => 'Titta i burken';
+
+  @override
+  String get raccoonNotePaceTitle => 'Utgifterna går fortare än månaden';
+
+  @override
+  String raccoonNotePaceBody(String amount) {
+    return 'Du har spenderat $amount mer än månaden hittills motiverar.';
+  }
+
+  @override
+  String get raccoonNotePaceCta => 'Öppna budgetar';
+
+  @override
+  String raccoonNoteCounter(int index, int total) {
+    return 'Nästa lapp, $index av $total';
+  }
+
+  @override
   String get categoriesMoneyOut => 'Pengar ut';
 
   @override

@@ -1221,6 +1221,53 @@ class AppLocalizationsJa extends AppLocalizations {
   String get categoriesSortIt => '整理する';
 
   @override
+  String get raccoonNoteAvatarLabel => 'アライグマからのメモ';
+
+  @override
+  String get raccoonNoteTagTidy => '整理しよう';
+
+  @override
+  String get raccoonNoteTagPace => 'ペースに注意';
+
+  @override
+  String get raccoonNoteTagJar => 'もう少し';
+
+  @override
+  String get raccoonNoteTidyBody => '整理すると、ここのすべての数字がより正確になります。';
+
+  @override
+  String get raccoonNoteSortNow => '今すぐ整理';
+
+  @override
+  String raccoonNoteJarTitle(int percent, String name) {
+    return '$nameの$percent%が貯まりました';
+  }
+
+  @override
+  String raccoonNoteJarBody(String amount) {
+    return '目標まであと$amountです。';
+  }
+
+  @override
+  String get raccoonNoteJarCta => '貯金箱を見る';
+
+  @override
+  String get raccoonNotePaceTitle => '支出が月のペースを超えています';
+
+  @override
+  String raccoonNotePaceBody(String amount) {
+    return 'これまでの月の進み具合より$amount多く使っています。';
+  }
+
+  @override
+  String get raccoonNotePaceCta => '予算を開く';
+
+  @override
+  String raccoonNoteCounter(int index, int total) {
+    return '次のメモ、$index件目（全$total件）';
+  }
+
+  @override
   String get categoriesMoneyOut => '出ていくお金';
 
   @override

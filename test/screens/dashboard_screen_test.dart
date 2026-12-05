@@ -102,6 +102,7 @@ final _sampleBudgets = [
 Future<Widget> buildTestApp({
   bool raccoonMode = false,
   String initialLocation = '/',
+  List<Transaction>? transactions,
 }) async {
   SharedPreferences.setMockInitialValues({'isRaccoonMode': raccoonMode});
   final prefs = await SharedPreferences.getInstance();
@@ -146,7 +147,7 @@ Future<Widget> buildTestApp({
     overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
       transactionsProvider.overrideWith(
-        () => FixedTransactionsNotifier(_sampleTransactions),
+        () => FixedTransactionsNotifier(transactions ?? _sampleTransactions),
       ),
       accountsProvider.overrideWith(
         () => FixedAccountsNotifier(_sampleAccounts),
@@ -249,6 +250,45 @@ void main() {
     expect(find.text('€1,200'), findsWidgets);
     expect(find.text('€45'), findsWidgets);
     expect(find.text('Salary'), findsWidgets);
+  });
+
+  testWidgets('raccoon note sends an uncategorised transaction to the list', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1400, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      await buildTestApp(
+        transactions: [
+          Transaction(
+            id: 'uncat',
+            type: 'withdrawal',
+            date: _sampleDay(4, hour: 9),
+            amount: 80,
+            description: 'Unknown shop',
+            sourceName: 'Checking',
+            destinationName: 'Shop',
+            categoryName: '',
+            currencySymbol: '€',
+            currencyCode: 'EUR',
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // The sample budgets are running ahead of the month, so their note leads.
+    expect(find.text('Spending runs ahead of the month'), findsOneWidget);
+    await tester.tap(find.text('Next note, 1 of 2'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 transaction needs a category.'), findsOneWidget);
+    await tester.tap(find.text('Sort them now'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Transactions'), findsOneWidget);
   });
 
   testWidgets('DashboardScreen renders KPIs correctly in Raccoon mode', (
