@@ -2916,6 +2916,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get liabilityPaidBack => '已还';
 
   @override
+  String get liabilityLimit => '额度';
+
+  @override
+  String liabilityPaidInFullStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '连续$count个月全额还清',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String liabilityPaidBackOf(String percent, String total) {
     return '$total中已还$percent%';
   }

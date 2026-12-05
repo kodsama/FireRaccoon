@@ -2920,6 +2920,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get liabilityPaidBack => '返済済み';
 
   @override
+  String get liabilityLimit => '利用限度額';
+
+  @override
+  String liabilityPaidInFullStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countか月連続で全額返済',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String liabilityPaidBackOf(String percent, String total) {
     return '$totalのうち$percent%を返済済み';
   }

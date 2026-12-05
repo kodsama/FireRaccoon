@@ -40,6 +40,9 @@ class Account {
   final double? interest;
   final String? interestPeriod;
 
+  /// The day a credit card is paid off; only the day of the month is used.
+  final DateTime? monthlyPaymentDate;
+
   Account({
     required this.id,
     required this.name,
@@ -63,6 +66,7 @@ class Account {
     this.virtualBalance,
     this.interest,
     this.interestPeriod,
+    this.monthlyPaymentDate,
   });
 
   bool get isLiability => type == 'liability';
@@ -106,6 +110,7 @@ class Account {
       ),
       interest: double.tryParse(attrs['interest']?.toString() ?? ''),
       interestPeriod: attrs['interest_period'] as String?,
+      monthlyPaymentDate: parseFireflyDate(attrs['monthly_payment_date']),
     );
   }
 
@@ -132,6 +137,7 @@ class Account {
     double? virtualBalance,
     double? interest,
     String? interestPeriod,
+    DateTime? monthlyPaymentDate,
   }) {
     return Account(
       id: id ?? this.id,
@@ -157,6 +163,7 @@ class Account {
       virtualBalance: virtualBalance ?? this.virtualBalance,
       interest: interest ?? this.interest,
       interestPeriod: interestPeriod ?? this.interestPeriod,
+      monthlyPaymentDate: monthlyPaymentDate ?? this.monthlyPaymentDate,
     );
   }
 }

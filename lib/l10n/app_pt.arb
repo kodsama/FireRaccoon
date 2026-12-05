@@ -1621,6 +1621,15 @@
   "noLiabilitiesFound": "No liabilities found.",
   "liabilityOwe": "Você deve",
   "liabilityPaidBack": "Já pago",
+  "liabilityLimit": "Limite",
+  "liabilityPaidInFullStreak": "{count, plural, =1{Quitado integralmente 1 mês seguido} other{Quitado integralmente {count} meses seguidos}}",
+  "@liabilityPaidInFullStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "liabilityPaidBackOf": "{percent}% de {total} pago",
   "liabilityInterestAbout": "Cerca de {rate} de juros",
   "liabilityExtraTitle": "Pague um pouco a mais por mês",

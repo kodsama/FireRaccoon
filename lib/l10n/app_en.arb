@@ -1855,6 +1855,15 @@
   "noLiabilitiesFound": "No liabilities found.",
   "liabilityOwe": "You owe",
   "liabilityPaidBack": "Paid back",
+  "liabilityLimit": "Limit",
+  "liabilityPaidInFullStreak": "{count, plural, =1{Paid in full 1 month in a row} other{Paid in full {count} months in a row}}",
+  "@liabilityPaidInFullStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "liabilityPaidBackOf": "{percent}% of {total} paid back",
   "@liabilityPaidBackOf": {
     "placeholders": {

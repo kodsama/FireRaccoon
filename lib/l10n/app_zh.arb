@@ -1621,6 +1621,15 @@
   "noLiabilitiesFound": "未找到负债。",
   "liabilityOwe": "待还金额",
   "liabilityPaidBack": "已还",
+  "liabilityLimit": "额度",
+  "liabilityPaidInFullStreak": "{count, plural, other{连续{count}个月全额还清}}",
+  "@liabilityPaidInFullStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "liabilityPaidBackOf": "{total}中已还{percent}%",
   "liabilityInterestAbout": "利息约{rate}",
   "liabilityExtraTitle": "每月多还一点",

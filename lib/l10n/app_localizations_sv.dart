@@ -2981,6 +2981,20 @@ class AppLocalizationsSv extends AppLocalizations {
   String get liabilityPaidBack => 'Betalt tillbaka';
 
   @override
+  String get liabilityLimit => 'Kreditgräns';
+
+  @override
+  String liabilityPaidInFullStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Betald i sin helhet $count månader i rad',
+      one: 'Betald i sin helhet 1 månad i rad',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String liabilityPaidBackOf(String percent, String total) {
     return '$percent % av $total betalt';
   }

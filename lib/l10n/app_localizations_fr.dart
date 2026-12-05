@@ -2995,6 +2995,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get liabilityPaidBack => 'Déjà remboursé';
 
   @override
+  String get liabilityLimit => 'Plafond';
+
+  @override
+  String liabilityPaidInFullStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Intégralement payé $count mois de suite',
+      one: 'Intégralement payé 1 mois de suite',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String liabilityPaidBackOf(String percent, String total) {
     return '$percent % de $total remboursés';
   }

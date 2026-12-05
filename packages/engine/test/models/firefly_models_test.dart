@@ -3,6 +3,49 @@ import 'package:test/test.dart';
 
 void main() {
   group('Account.fromJson', () {
+    test('reads a credit card limit from virtual_balance', () {
+      final card = Account.fromJson({
+        'id': '7',
+        'attributes': {
+          'name': 'Visa',
+          'type': 'asset',
+          'account_role': 'ccAsset',
+          'current_balance': '-3120',
+          'virtual_balance': '25000',
+        },
+      });
+
+      expect(card.role, 'ccAsset');
+      expect(card.virtualBalance, 25000);
+    });
+
+    test('reads the card payment day from monthly_payment_date', () {
+      final card = Account.fromJson({
+        'id': '7',
+        'attributes': {
+          'name': 'Visa',
+          'type': 'asset',
+          'account_role': 'ccAsset',
+          'monthly_payment_date': '2026-11-28T00:00:00+01:00',
+        },
+      });
+
+      expect(card.monthlyPaymentDate?.day, 28);
+    });
+
+    test('leaves the payment day unset when the card has none', () {
+      final card = Account.fromJson({
+        'id': '7',
+        'attributes': {
+          'name': 'Visa',
+          'type': 'asset',
+          'account_role': 'ccAsset',
+        },
+      });
+
+      expect(card.monthlyPaymentDate, isNull);
+    });
+
     test('parses full account payload', () {
       final account = Account.fromJson({
         'id': '5',

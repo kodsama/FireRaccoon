@@ -1,3 +1,4 @@
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,8 +16,6 @@ import '../widgets/liability_card.dart';
 import '../widgets/entity_screen_header.dart';
 import '../widgets/show_inactive_accounts_toggle.dart';
 import '../l10n/l10n_extensions.dart';
-import '../models/account.dart';
-import '../models/transaction.dart';
 import '../providers/account_classification_provider.dart';
 import '../providers/data_providers.dart';
 import '../providers/undo_history_provider.dart';
@@ -66,6 +65,11 @@ class LiabilitiesScreen extends ConsumerWidget {
             liabilities,
             expandedAccount,
           );
+          final paidInFullMonths = {
+            for (final a in liabilities)
+              if (isCreditCardAccount(a))
+                a.id: ref.watch(cardPaidInFullStreakProvider(a.id)).value ?? 0,
+          };
 
           return SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -113,6 +117,8 @@ class LiabilitiesScreen extends ConsumerWidget {
                               child: LiabilityCard(
                                 account: account,
                                 format: format,
+                                paidInFullMonths:
+                                    paidInFullMonths[account.id] ?? 0,
                                 onEdit: () => showAccountEditDialog(
                                   context: context,
                                   ref: ref,

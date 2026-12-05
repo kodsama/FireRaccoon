@@ -1621,6 +1621,15 @@
   "noLiabilitiesFound": "No liabilities found.",
   "liabilityOwe": "Du är skyldig",
   "liabilityPaidBack": "Betalt tillbaka",
+  "liabilityLimit": "Kreditgräns",
+  "liabilityPaidInFullStreak": "{count, plural, =1{Betald i sin helhet 1 månad i rad} other{Betald i sin helhet {count} månader i rad}}",
+  "@liabilityPaidInFullStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "liabilityPaidBackOf": "{percent} % av {total} betalt",
   "liabilityInterestAbout": "Cirka {rate} ränta",
   "liabilityExtraTitle": "Betala lite extra varje månad",

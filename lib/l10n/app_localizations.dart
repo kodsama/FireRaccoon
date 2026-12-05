@@ -5308,6 +5308,18 @@ abstract class AppLocalizations {
   /// **'Paid back'**
   String get liabilityPaidBack;
 
+  /// No description provided for @liabilityLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit'**
+  String get liabilityLimit;
+
+  /// No description provided for @liabilityPaidInFullStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Paid in full 1 month in a row} other{Paid in full {count} months in a row}}'**
+  String liabilityPaidInFullStreak(int count);
+
   /// No description provided for @liabilityPaidBackOf.
   ///
   /// In en, this message translates to:

@@ -23,7 +23,11 @@ Account _loan({double? interest = 1.5, double? opening = -160000}) => Account(
 void main() {
   var edits = 0, deletes = 0, opens = 0;
 
-  Future<void> pump(WidgetTester tester, Account a) async {
+  Future<void> pump(
+    WidgetTester tester,
+    Account a, {
+    int paidInFullMonths = 0,
+  }) async {
     tester.view.physicalSize = const Size(600, 2000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -37,11 +41,65 @@ void main() {
             onEdit: () => edits++,
             onDelete: () => deletes++,
             onOpenTransactions: () => opens++,
+            paidInFullMonths: paidInFullMonths,
           ),
         ),
       ),
     );
   }
+
+  Account card({double? limit}) => Account(
+    id: '2',
+    name: 'Visa',
+    type: 'asset',
+    role: 'ccAsset',
+    currentBalance: -3120,
+    currencySymbol: 'kr',
+    currencyCode: 'SEK',
+    virtualBalance: limit,
+  );
+
+  testWidgets('credit card shows its limit beside what is owed', (
+    tester,
+  ) async {
+    await pump(tester, card(limit: 25000));
+    expect(find.text('Limit'), findsOneWidget);
+    expect(find.text('kr 25,000'), findsOneWidget);
+  });
+
+  testWidgets('a loan shows no limit even with a virtual balance', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      Account(
+        id: '1',
+        name: 'Student loan',
+        type: 'liability',
+        role: 'defaultAsset',
+        liabilityType: 'loan',
+        currentBalance: -98400,
+        currencySymbol: 'kr',
+        currencyCode: 'SEK',
+        virtualBalance: 25000,
+      ),
+    );
+    expect(find.text('Limit'), findsNothing);
+  });
+
+  testWidgets('a card paid in full for months shows the streak', (
+    tester,
+  ) async {
+    await pump(tester, card(limit: 25000), paidInFullMonths: 11);
+    expect(find.text('Paid in full 11 months in a row'), findsOneWidget);
+  });
+
+  testWidgets('no streak note when the card was never paid in full', (
+    tester,
+  ) async {
+    await pump(tester, card(limit: 25000));
+    expect(find.textContaining('in a row'), findsNothing);
+  });
 
   testWidgets('shows owed, paid back and progress', (tester) async {
     await pump(tester, _loan());
