@@ -1081,6 +1081,107 @@ class AppLocalizationsZh extends AppLocalizations {
   String get needsCategoryChip => '需要分类';
 
   @override
+  String get serverSetupTitle => '你好！我们来完成设置';
+
+  @override
+  String get serverSetupSubtitle => '三步之后 FireRaccoon 就可以使用了。';
+
+  @override
+  String get serverSetupStepFirefly => '1. Firefly III';
+
+  @override
+  String get serverSetupStepYou => '2. 你';
+
+  @override
+  String get serverSetupStepLock => '3. 加锁';
+
+  @override
+  String get serverSetupFireflyUrl => 'Firefly III 地址';
+
+  @override
+  String get serverSetupTokenLabel => 'Firefly 个人访问令牌';
+
+  @override
+  String get serverSetupTokenHint => '从 Firefly 的“选项”“个人资料”中粘贴';
+
+  @override
+  String get serverSetupAdminName => '管理员名称';
+
+  @override
+  String get serverSetupAdminPassword => '管理员密码';
+
+  @override
+  String get serverSetupAdminPasswordHint => '至少 10 个字符';
+
+  @override
+  String get serverSetupDataPassword => '数据密码';
+
+  @override
+  String get serverSetupDataPasswordHint => '用于加密此设备上的数据。请记下来，丢失后无法找回。';
+
+  @override
+  String get serverSetupSubmit => '创建管理员并连接';
+
+  @override
+  String get serverSetupInsecureTitle => '允许不安全的 HTTP';
+
+  @override
+  String get serverSetupInsecureHint => '仅适用于您自己网络中的服务器';
+
+  @override
+  String get serverShowPassword => '显示密码';
+
+  @override
+  String get serverHidePassword => '隐藏密码';
+
+  @override
+  String serverUnlockUnreachable(String error) {
+    return '无法连接服务器：$error';
+  }
+
+  @override
+  String get serverUnlockLockedTitle => '存储已锁定';
+
+  @override
+  String get serverUnlockLockedBody =>
+      '在此服务器上发现了加密数据。请在 Docker Compose（或 secrets）中将 DATA_PASSWORD 设为存储密码，然后重启容器。之后用户只需用自己的账户密码登录。';
+
+  @override
+  String get serverUnlockShowEmergency => '紧急解锁（运维人员）';
+
+  @override
+  String get serverUnlockHideEmergency => '隐藏紧急解锁';
+
+  @override
+  String get serverUnlockEmergencyHint =>
+      '仅解锁当前进程。建议使用 DATA_PASSWORD，这样下次重启时就不必再次操作。';
+
+  @override
+  String get serverUnlockStoragePassword => '存储密码';
+
+  @override
+  String get serverUnlockOnce => '仅解锁一次';
+
+  @override
+  String get serverUnlockCreateTitle => '创建加密存储';
+
+  @override
+  String get serverUnlockCreateBody =>
+      '未发现加密数据。请设置一个存储密码，并在 Compose 中将 DATA_PASSWORD 设为相同的值，这样重启时会自动解锁。之后用户只需输入自己的账户密码。';
+
+  @override
+  String get serverUnlockNewPassword => '新的存储密码';
+
+  @override
+  String get serverUnlockNewPasswordHint => '至少 10 个字符';
+
+  @override
+  String get serverUnlockConfirm => '确认密码';
+
+  @override
+  String get serverUnlockCreate => '创建存储';
+
+  @override
   String categoriesNeedCategory(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

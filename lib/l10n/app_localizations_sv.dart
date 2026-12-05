@@ -1093,6 +1093,110 @@ class AppLocalizationsSv extends AppLocalizations {
   String get needsCategoryChip => 'Behöver kategori';
 
   @override
+  String get serverSetupTitle => 'Hej! Låt oss sätta upp allt';
+
+  @override
+  String get serverSetupSubtitle => 'Tre steg så är FireRaccoon redo.';
+
+  @override
+  String get serverSetupStepFirefly => '1. Firefly III';
+
+  @override
+  String get serverSetupStepYou => '2. Du';
+
+  @override
+  String get serverSetupStepLock => '3. Lås';
+
+  @override
+  String get serverSetupFireflyUrl => 'Firefly III-adress';
+
+  @override
+  String get serverSetupTokenLabel => 'Firefly personlig åtkomsttoken';
+
+  @override
+  String get serverSetupTokenHint =>
+      'Klistra in den från Firefly, Alternativ, Profil';
+
+  @override
+  String get serverSetupAdminName => 'Administratörens namn';
+
+  @override
+  String get serverSetupAdminPassword => 'Administratörens lösenord';
+
+  @override
+  String get serverSetupAdminPasswordHint => 'Minst 10 tecken';
+
+  @override
+  String get serverSetupDataPassword => 'Datalösenord';
+
+  @override
+  String get serverSetupDataPasswordHint =>
+      'Skyddar dina data på den här enheten. Skriv ner det, det går inte att återställa.';
+
+  @override
+  String get serverSetupSubmit => 'Skapa administratör och anslut';
+
+  @override
+  String get serverSetupInsecureTitle => 'Tillåt osäker HTTP';
+
+  @override
+  String get serverSetupInsecureHint =>
+      'Endast för en server på ditt eget nätverk';
+
+  @override
+  String get serverShowPassword => 'Visa lösenord';
+
+  @override
+  String get serverHidePassword => 'Dölj lösenord';
+
+  @override
+  String serverUnlockUnreachable(String error) {
+    return 'Kunde inte nå servern: $error';
+  }
+
+  @override
+  String get serverUnlockLockedTitle => 'Lagringen är låst';
+
+  @override
+  String get serverUnlockLockedBody =>
+      'Krypterade data hittades på den här servern. Sätt DATA_PASSWORD i din Docker Compose (eller dina secrets) till lagringslösenordet och starta om containern. Därefter loggar användarna bara in med sitt eget kontolösenord.';
+
+  @override
+  String get serverUnlockShowEmergency => 'Nödupplåsning (operatör)';
+
+  @override
+  String get serverUnlockHideEmergency => 'Dölj nödupplåsning';
+
+  @override
+  String get serverUnlockEmergencyHint =>
+      'Låser bara upp den här processen. Använd hellre DATA_PASSWORD så behövs inte detta vid nästa omstart.';
+
+  @override
+  String get serverUnlockStoragePassword => 'Lagringslösenord';
+
+  @override
+  String get serverUnlockOnce => 'Lås upp en gång';
+
+  @override
+  String get serverUnlockCreateTitle => 'Skapa krypterad lagring';
+
+  @override
+  String get serverUnlockCreateBody =>
+      'Inga krypterade data hittades. Välj ett lagringslösenord och sätt samma värde som DATA_PASSWORD i Compose så att omstarter låser upp automatiskt. Därefter anger användarna bara sitt kontolösenord.';
+
+  @override
+  String get serverUnlockNewPassword => 'Nytt lagringslösenord';
+
+  @override
+  String get serverUnlockNewPasswordHint => 'Minst 10 tecken';
+
+  @override
+  String get serverUnlockConfirm => 'Bekräfta lösenord';
+
+  @override
+  String get serverUnlockCreate => 'Skapa lagring';
+
+  @override
   String categoriesNeedCategory(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

@@ -1094,6 +1094,110 @@ class AppLocalizationsPt extends AppLocalizations {
   String get needsCategoryChip => 'Precisa de categoria';
 
   @override
+  String get serverSetupTitle => 'Olá! Vamos configurar tudo';
+
+  @override
+  String get serverSetupSubtitle => 'Três passos e o FireRaccoon está pronto.';
+
+  @override
+  String get serverSetupStepFirefly => '1. Firefly III';
+
+  @override
+  String get serverSetupStepYou => '2. Você';
+
+  @override
+  String get serverSetupStepLock => '3. Proteger';
+
+  @override
+  String get serverSetupFireflyUrl => 'URL do Firefly III';
+
+  @override
+  String get serverSetupTokenLabel => 'Token de acesso pessoal do Firefly';
+
+  @override
+  String get serverSetupTokenHint => 'Cole a partir do Firefly, Opções, Perfil';
+
+  @override
+  String get serverSetupAdminName => 'Nome do administrador';
+
+  @override
+  String get serverSetupAdminPassword => 'Senha do administrador';
+
+  @override
+  String get serverSetupAdminPasswordHint => 'Mínimo de 10 caracteres';
+
+  @override
+  String get serverSetupDataPassword => 'Senha dos dados';
+
+  @override
+  String get serverSetupDataPasswordHint =>
+      'Protege seus dados neste dispositivo. Anote, ele não pode ser recuperado.';
+
+  @override
+  String get serverSetupSubmit => 'Criar administrador e conectar';
+
+  @override
+  String get serverSetupInsecureTitle => 'Permitir HTTP inseguro';
+
+  @override
+  String get serverSetupInsecureHint =>
+      'Apenas para um servidor na sua própria rede';
+
+  @override
+  String get serverShowPassword => 'Mostrar senha';
+
+  @override
+  String get serverHidePassword => 'Ocultar senha';
+
+  @override
+  String serverUnlockUnreachable(String error) {
+    return 'Não foi possível alcançar o servidor: $error';
+  }
+
+  @override
+  String get serverUnlockLockedTitle => 'Armazenamento bloqueado';
+
+  @override
+  String get serverUnlockLockedBody =>
+      'Foram encontrados dados criptografados neste servidor. Defina DATA_PASSWORD no seu Docker Compose (ou nos secrets) com a senha do armazenamento e reinicie o contêiner. Depois disso, os usuários entram apenas com a senha da própria conta.';
+
+  @override
+  String get serverUnlockShowEmergency =>
+      'Desbloqueio de emergência (operador)';
+
+  @override
+  String get serverUnlockHideEmergency => 'Ocultar desbloqueio de emergência';
+
+  @override
+  String get serverUnlockEmergencyHint =>
+      'Desbloqueia apenas este processo. Prefira DATA_PASSWORD para não precisar repetir na próxima reinicialização.';
+
+  @override
+  String get serverUnlockStoragePassword => 'Senha do armazenamento';
+
+  @override
+  String get serverUnlockOnce => 'Desbloquear uma vez';
+
+  @override
+  String get serverUnlockCreateTitle => 'Criar armazenamento criptografado';
+
+  @override
+  String get serverUnlockCreateBody =>
+      'Nenhum dado criptografado foi encontrado. Escolha uma senha de armazenamento e defina o mesmo valor em DATA_PASSWORD no Compose, para que as reinicializações desbloqueiem sozinhas. Depois disso, os usuários informam apenas a senha da própria conta.';
+
+  @override
+  String get serverUnlockNewPassword => 'Nova senha do armazenamento';
+
+  @override
+  String get serverUnlockNewPasswordHint => 'Pelo menos 10 caracteres';
+
+  @override
+  String get serverUnlockConfirm => 'Confirmar senha';
+
+  @override
+  String get serverUnlockCreate => 'Criar armazenamento';
+
+  @override
   String categoriesNeedCategory(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

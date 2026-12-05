@@ -1096,6 +1096,112 @@ class AppLocalizationsFr extends AppLocalizations {
   String get needsCategoryChip => 'Catégorie manquante';
 
   @override
+  String get serverSetupTitle => 'Bonjour ! Configurons tout ça';
+
+  @override
+  String get serverSetupSubtitle => 'Trois étapes et FireRaccoon est prêt.';
+
+  @override
+  String get serverSetupStepFirefly => '1. Firefly III';
+
+  @override
+  String get serverSetupStepYou => '2. Vous';
+
+  @override
+  String get serverSetupStepLock => '3. Verrouiller';
+
+  @override
+  String get serverSetupFireflyUrl => 'URL de Firefly III';
+
+  @override
+  String get serverSetupTokenLabel => 'Jeton d\'accès personnel Firefly';
+
+  @override
+  String get serverSetupTokenHint =>
+      'Collez-le depuis Firefly, Options, Profil';
+
+  @override
+  String get serverSetupAdminName => 'Nom de l\'administrateur';
+
+  @override
+  String get serverSetupAdminPassword => 'Mot de passe administrateur';
+
+  @override
+  String get serverSetupAdminPasswordHint => '10 caractères minimum';
+
+  @override
+  String get serverSetupDataPassword => 'Mot de passe des données';
+
+  @override
+  String get serverSetupDataPasswordHint =>
+      'Protège vos données sur cet appareil. Notez-le, il est impossible de le récupérer.';
+
+  @override
+  String get serverSetupSubmit => 'Créer l\'administrateur et se connecter';
+
+  @override
+  String get serverSetupInsecureTitle => 'Autoriser le HTTP non sécurisé';
+
+  @override
+  String get serverSetupInsecureHint =>
+      'Uniquement pour un serveur sur votre propre réseau';
+
+  @override
+  String get serverShowPassword => 'Afficher le mot de passe';
+
+  @override
+  String get serverHidePassword => 'Masquer le mot de passe';
+
+  @override
+  String serverUnlockUnreachable(String error) {
+    return 'Impossible de joindre le serveur : $error';
+  }
+
+  @override
+  String get serverUnlockLockedTitle => 'Stockage verrouillé';
+
+  @override
+  String get serverUnlockLockedBody =>
+      'Des données chiffrées ont été trouvées sur ce serveur. Définissez DATA_PASSWORD dans votre Docker Compose (ou vos secrets) avec le mot de passe de stockage, puis redémarrez le conteneur. Ensuite, chaque utilisateur se connecte uniquement avec le mot de passe de son compte.';
+
+  @override
+  String get serverUnlockShowEmergency =>
+      'Déverrouillage d\'urgence (opérateur)';
+
+  @override
+  String get serverUnlockHideEmergency =>
+      'Masquer le déverrouillage d\'urgence';
+
+  @override
+  String get serverUnlockEmergencyHint =>
+      'Ne déverrouille que ce processus. Préférez DATA_PASSWORD pour ne pas avoir à recommencer au prochain redémarrage.';
+
+  @override
+  String get serverUnlockStoragePassword => 'Mot de passe de stockage';
+
+  @override
+  String get serverUnlockOnce => 'Déverrouiller une fois';
+
+  @override
+  String get serverUnlockCreateTitle => 'Créer le stockage chiffré';
+
+  @override
+  String get serverUnlockCreateBody =>
+      'Aucune donnée chiffrée n\'a été trouvée. Choisissez un mot de passe de stockage, puis définissez la même valeur dans DATA_PASSWORD côté Compose pour que les redémarrages déverrouillent tout seuls. Ensuite, les utilisateurs saisiront uniquement le mot de passe de leur compte.';
+
+  @override
+  String get serverUnlockNewPassword => 'Nouveau mot de passe de stockage';
+
+  @override
+  String get serverUnlockNewPasswordHint => '10 caractères minimum';
+
+  @override
+  String get serverUnlockConfirm => 'Confirmer le mot de passe';
+
+  @override
+  String get serverUnlockCreate => 'Créer le stockage';
+
+  @override
   String categoriesNeedCategory(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

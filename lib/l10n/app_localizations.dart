@@ -2056,6 +2056,198 @@ abstract class AppLocalizations {
   /// **'Needs a category'**
   String get needsCategoryChip;
 
+  /// No description provided for @serverSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello! Let\'s set things up'**
+  String get serverSetupTitle;
+
+  /// No description provided for @serverSetupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Three things and FireRaccoon is ready.'**
+  String get serverSetupSubtitle;
+
+  /// No description provided for @serverSetupStepFirefly.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Firefly III'**
+  String get serverSetupStepFirefly;
+
+  /// No description provided for @serverSetupStepYou.
+  ///
+  /// In en, this message translates to:
+  /// **'2. You'**
+  String get serverSetupStepYou;
+
+  /// No description provided for @serverSetupStepLock.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Lock it'**
+  String get serverSetupStepLock;
+
+  /// No description provided for @serverSetupFireflyUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Firefly III URL'**
+  String get serverSetupFireflyUrl;
+
+  /// No description provided for @serverSetupTokenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Firefly personal access token'**
+  String get serverSetupTokenLabel;
+
+  /// No description provided for @serverSetupTokenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste it from Firefly, Options, Profile'**
+  String get serverSetupTokenHint;
+
+  /// No description provided for @serverSetupAdminName.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin name'**
+  String get serverSetupAdminName;
+
+  /// No description provided for @serverSetupAdminPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin password'**
+  String get serverSetupAdminPassword;
+
+  /// No description provided for @serverSetupAdminPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Min 10 characters'**
+  String get serverSetupAdminPasswordHint;
+
+  /// No description provided for @serverSetupDataPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Data password'**
+  String get serverSetupDataPassword;
+
+  /// No description provided for @serverSetupDataPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Seals your data on this device. Write it down, it cannot be recovered.'**
+  String get serverSetupDataPasswordHint;
+
+  /// No description provided for @serverSetupSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create admin and connect'**
+  String get serverSetupSubmit;
+
+  /// No description provided for @serverSetupInsecureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow insecure HTTP'**
+  String get serverSetupInsecureTitle;
+
+  /// No description provided for @serverSetupInsecureHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for a server on your own network'**
+  String get serverSetupInsecureHint;
+
+  /// No description provided for @serverShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get serverShowPassword;
+
+  /// No description provided for @serverHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get serverHidePassword;
+
+  /// No description provided for @serverUnlockUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach server: {error}'**
+  String serverUnlockUnreachable(String error);
+
+  /// No description provided for @serverUnlockLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage locked'**
+  String get serverUnlockLockedTitle;
+
+  /// No description provided for @serverUnlockLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted data was found on this server. Set DATA_PASSWORD in your Docker Compose (or secrets) to the storage password and restart the container. After that, users only sign in with their own account password.'**
+  String get serverUnlockLockedBody;
+
+  /// No description provided for @serverUnlockShowEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency unlock (operator)'**
+  String get serverUnlockShowEmergency;
+
+  /// No description provided for @serverUnlockHideEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide emergency unlock'**
+  String get serverUnlockHideEmergency;
+
+  /// No description provided for @serverUnlockEmergencyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks this process only. Prefer DATA_PASSWORD so the next restart does not need this again.'**
+  String get serverUnlockEmergencyHint;
+
+  /// No description provided for @serverUnlockStoragePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage password'**
+  String get serverUnlockStoragePassword;
+
+  /// No description provided for @serverUnlockOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock once'**
+  String get serverUnlockOnce;
+
+  /// No description provided for @serverUnlockCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create encrypted storage'**
+  String get serverUnlockCreateTitle;
+
+  /// No description provided for @serverUnlockCreateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No encrypted data was found. Choose a storage password, then set the same value as DATA_PASSWORD in Compose so restarts unlock automatically. Users will only enter their account password after that.'**
+  String get serverUnlockCreateBody;
+
+  /// No description provided for @serverUnlockNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New storage password'**
+  String get serverUnlockNewPassword;
+
+  /// No description provided for @serverUnlockNewPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 10 characters'**
+  String get serverUnlockNewPasswordHint;
+
+  /// No description provided for @serverUnlockConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get serverUnlockConfirm;
+
+  /// No description provided for @serverUnlockCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create storage'**
+  String get serverUnlockCreate;
+
   /// No description provided for @categoriesNeedCategory.
   ///
   /// In en, this message translates to:

@@ -1092,6 +1092,108 @@ class AppLocalizationsEn extends AppLocalizations {
   String get needsCategoryChip => 'Needs a category';
 
   @override
+  String get serverSetupTitle => 'Hello! Let\'s set things up';
+
+  @override
+  String get serverSetupSubtitle => 'Three things and FireRaccoon is ready.';
+
+  @override
+  String get serverSetupStepFirefly => '1. Firefly III';
+
+  @override
+  String get serverSetupStepYou => '2. You';
+
+  @override
+  String get serverSetupStepLock => '3. Lock it';
+
+  @override
+  String get serverSetupFireflyUrl => 'Firefly III URL';
+
+  @override
+  String get serverSetupTokenLabel => 'Firefly personal access token';
+
+  @override
+  String get serverSetupTokenHint => 'Paste it from Firefly, Options, Profile';
+
+  @override
+  String get serverSetupAdminName => 'Admin name';
+
+  @override
+  String get serverSetupAdminPassword => 'Admin password';
+
+  @override
+  String get serverSetupAdminPasswordHint => 'Min 10 characters';
+
+  @override
+  String get serverSetupDataPassword => 'Data password';
+
+  @override
+  String get serverSetupDataPasswordHint =>
+      'Seals your data on this device. Write it down, it cannot be recovered.';
+
+  @override
+  String get serverSetupSubmit => 'Create admin and connect';
+
+  @override
+  String get serverSetupInsecureTitle => 'Allow insecure HTTP';
+
+  @override
+  String get serverSetupInsecureHint => 'Only for a server on your own network';
+
+  @override
+  String get serverShowPassword => 'Show password';
+
+  @override
+  String get serverHidePassword => 'Hide password';
+
+  @override
+  String serverUnlockUnreachable(String error) {
+    return 'Could not reach server: $error';
+  }
+
+  @override
+  String get serverUnlockLockedTitle => 'Storage locked';
+
+  @override
+  String get serverUnlockLockedBody =>
+      'Encrypted data was found on this server. Set DATA_PASSWORD in your Docker Compose (or secrets) to the storage password and restart the container. After that, users only sign in with their own account password.';
+
+  @override
+  String get serverUnlockShowEmergency => 'Emergency unlock (operator)';
+
+  @override
+  String get serverUnlockHideEmergency => 'Hide emergency unlock';
+
+  @override
+  String get serverUnlockEmergencyHint =>
+      'Unlocks this process only. Prefer DATA_PASSWORD so the next restart does not need this again.';
+
+  @override
+  String get serverUnlockStoragePassword => 'Storage password';
+
+  @override
+  String get serverUnlockOnce => 'Unlock once';
+
+  @override
+  String get serverUnlockCreateTitle => 'Create encrypted storage';
+
+  @override
+  String get serverUnlockCreateBody =>
+      'No encrypted data was found. Choose a storage password, then set the same value as DATA_PASSWORD in Compose so restarts unlock automatically. Users will only enter their account password after that.';
+
+  @override
+  String get serverUnlockNewPassword => 'New storage password';
+
+  @override
+  String get serverUnlockNewPasswordHint => 'At least 10 characters';
+
+  @override
+  String get serverUnlockConfirm => 'Confirm password';
+
+  @override
+  String get serverUnlockCreate => 'Create storage';
+
+  @override
   String categoriesNeedCategory(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

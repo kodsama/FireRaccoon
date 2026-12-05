@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../l10n/l10n_extensions.dart';
 import '../providers/server_session_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/auth_card.dart';
@@ -67,8 +68,11 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
     return async.when(
       loading: () =>
           const Scaffold(body: Center(child: CircularProgressIndicator())),
-      error: (error, _) =>
-          Scaffold(body: Center(child: Text('Could not reach server: $error'))),
+      error: (error, _) => Scaffold(
+        body: Center(
+          child: Text(context.l10n.serverUnlockUnreachable('$error')),
+        ),
+      ),
       data: (session) {
         final storeExists = session?.storeExists ?? false;
         if (storeExists) {
@@ -82,19 +86,16 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
   /// Existing encrypted volume: unlock via DATA_PASSWORD on boot.
   Widget _buildNeedsEnvPassword(BuildContext context) {
     final colors = context.colors;
+    final l10n = context.l10n;
     return AuthCard(
       maxWidth: 520,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const AuthHeader(
-            title: 'Storage locked',
-            subtitle:
-                'Encrypted data was found on this server. Set DATA_PASSWORD '
-                'in your Docker Compose (or secrets) to the storage password '
-                'and restart the container. After that, users only sign in '
-                'with their own account password.',
+          AuthHeader(
+            title: l10n.serverUnlockLockedTitle,
+            subtitle: l10n.serverUnlockLockedBody,
             logoSize: 88,
           ),
           const SizedBox(height: 20),
@@ -119,16 +120,15 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
                   setState(() => _showEmergencyUnlock = !_showEmergencyUnlock),
               child: Text(
                 _showEmergencyUnlock
-                    ? 'Hide emergency unlock'
-                    : 'Emergency unlock (operator)',
+                    ? l10n.serverUnlockHideEmergency
+                    : l10n.serverUnlockShowEmergency,
               ),
             ),
           ),
           if (_showEmergencyUnlock) ...[
             const SizedBox(height: 16),
             Text(
-              'Unlocks this process only. Prefer DATA_PASSWORD '
-              'so the next restart does not need this again.',
+              l10n.serverUnlockEmergencyHint,
               style: TextStyle(fontSize: 14, color: colors.text2),
             ),
             const SizedBox(height: 12),
@@ -136,9 +136,11 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
               controller: _password,
               obscureText: _obscure,
               decoration: InputDecoration(
-                labelText: 'Storage password',
+                labelText: l10n.serverUnlockStoragePassword,
                 suffixIcon: IconButton(
-                  tooltip: _obscure ? 'Show password' : 'Hide password',
+                  tooltip: _obscure
+                      ? l10n.serverShowPassword
+                      : l10n.serverHidePassword,
                   onPressed: () => setState(() => _obscure = !_obscure),
                   icon: Icon(
                     _obscure ? Icons.visibility : Icons.visibility_off,
@@ -162,7 +164,7 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
                         height: 20,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Text('Unlock once'),
+                    : Text(l10n.serverUnlockOnce),
               ),
             ),
           ],
@@ -174,19 +176,16 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
   /// First boot with empty DATA_DIR and no DATA_PASSWORD.
   Widget _buildCreateForm(BuildContext context) {
     final colors = context.colors;
+    final l10n = context.l10n;
     return AuthCard(
       maxWidth: 480,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const AuthHeader(
-            title: 'Create encrypted storage',
-            subtitle:
-                'No encrypted data was found. Choose a storage password, then '
-                'set the same value as DATA_PASSWORD in Compose so restarts '
-                'unlock automatically. Users will only enter their account '
-                'password after that.',
+          AuthHeader(
+            title: l10n.serverUnlockCreateTitle,
+            subtitle: l10n.serverUnlockCreateBody,
             logoSize: 88,
           ),
           const SizedBox(height: 24),
@@ -195,10 +194,12 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
             obscureText: _obscure,
             autofocus: true,
             decoration: InputDecoration(
-              labelText: 'New storage password',
-              helperText: 'At least 10 characters',
+              labelText: l10n.serverUnlockNewPassword,
+              helperText: l10n.serverUnlockNewPasswordHint,
               suffixIcon: IconButton(
-                tooltip: _obscure ? 'Show password' : 'Hide password',
+                tooltip: _obscure
+                    ? l10n.serverShowPassword
+                    : l10n.serverHidePassword,
                 onPressed: () => setState(() => _obscure = !_obscure),
                 icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
               ),
@@ -208,7 +209,7 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
           TextField(
             controller: _confirm,
             obscureText: _obscure,
-            decoration: const InputDecoration(labelText: 'Confirm password'),
+            decoration: InputDecoration(labelText: l10n.serverUnlockConfirm),
             onSubmitted: (_) =>
                 _submit(creating: true, confirmPassword: _confirm.text),
           ),
@@ -230,7 +231,7 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
                       height: 20,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Create storage'),
+                  : Text(l10n.serverUnlockCreate),
             ),
           ),
         ],

@@ -1081,6 +1081,108 @@ class AppLocalizationsJa extends AppLocalizations {
   String get needsCategoryChip => 'カテゴリーが未設定';
 
   @override
+  String get serverSetupTitle => 'こんにちは！セットアップを始めましょう';
+
+  @override
+  String get serverSetupSubtitle => '3つの手順で FireRaccoon が使えるようになります。';
+
+  @override
+  String get serverSetupStepFirefly => '1. Firefly III';
+
+  @override
+  String get serverSetupStepYou => '2. あなた';
+
+  @override
+  String get serverSetupStepLock => '3. ロック';
+
+  @override
+  String get serverSetupFireflyUrl => 'Firefly III の URL';
+
+  @override
+  String get serverSetupTokenLabel => 'Firefly のパーソナルアクセストークン';
+
+  @override
+  String get serverSetupTokenHint => 'Firefly の「オプション」「プロフィール」から貼り付けます';
+
+  @override
+  String get serverSetupAdminName => '管理者名';
+
+  @override
+  String get serverSetupAdminPassword => '管理者パスワード';
+
+  @override
+  String get serverSetupAdminPasswordHint => '10文字以上';
+
+  @override
+  String get serverSetupDataPassword => 'データパスワード';
+
+  @override
+  String get serverSetupDataPasswordHint =>
+      'この端末上のデータを保護します。控えておいてください。復元はできません。';
+
+  @override
+  String get serverSetupSubmit => '管理者を作成して接続';
+
+  @override
+  String get serverSetupInsecureTitle => '安全でない HTTP を許可';
+
+  @override
+  String get serverSetupInsecureHint => '自分のネットワーク上のサーバーにのみ使用してください';
+
+  @override
+  String get serverShowPassword => 'パスワードを表示';
+
+  @override
+  String get serverHidePassword => 'パスワードを隠す';
+
+  @override
+  String serverUnlockUnreachable(String error) {
+    return 'サーバーに接続できませんでした: $error';
+  }
+
+  @override
+  String get serverUnlockLockedTitle => 'ストレージはロックされています';
+
+  @override
+  String get serverUnlockLockedBody =>
+      'このサーバーで暗号化されたデータが見つかりました。Docker Compose（またはシークレット）の DATA_PASSWORD にストレージパスワードを設定し、コンテナを再起動してください。その後は、各ユーザーは自分のアカウントのパスワードだけでサインインできます。';
+
+  @override
+  String get serverUnlockShowEmergency => '緊急アンロック（管理者用）';
+
+  @override
+  String get serverUnlockHideEmergency => '緊急アンロックを隠す';
+
+  @override
+  String get serverUnlockEmergencyHint =>
+      'このプロセスだけをアンロックします。次回の再起動で再び必要にならないよう、DATA_PASSWORD の設定をおすすめします。';
+
+  @override
+  String get serverUnlockStoragePassword => 'ストレージパスワード';
+
+  @override
+  String get serverUnlockOnce => '一度だけアンロック';
+
+  @override
+  String get serverUnlockCreateTitle => '暗号化ストレージを作成';
+
+  @override
+  String get serverUnlockCreateBody =>
+      '暗号化されたデータは見つかりませんでした。ストレージパスワードを決め、Compose の DATA_PASSWORD に同じ値を設定すると、再起動時に自動でアンロックされます。以降、ユーザーが入力するのはアカウントのパスワードだけです。';
+
+  @override
+  String get serverUnlockNewPassword => '新しいストレージパスワード';
+
+  @override
+  String get serverUnlockNewPasswordHint => '10文字以上';
+
+  @override
+  String get serverUnlockConfirm => 'パスワードを確認';
+
+  @override
+  String get serverUnlockCreate => 'ストレージを作成';
+
+  @override
   String categoriesNeedCategory(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
