@@ -47,6 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the default menu is three open sections: Your money, Where it lives and
   Keep it tidy. A menu arranged in Settings stays as it was.
 - The rest of the app follows the same look. Settings is grouped into named
+- Screens gained what their boards promised. Accounts opens a side panel on wide windows. Loans and cards show a payoff planner. Piggy banks are cards you can add money to or take money from, with undo. Subscriptions total each month and year and show a payment calendar. Payees show totals and a detail panel. Categories split money out from money in beside a usual month. Ahead draws a cushion line and lets you try a what-if. History reads as a timeline. Settings lays its cards in two columns on wide windows. Server setup and unlock are translated. On narrow windows the header folds search and the person picker.
   sections. Sign in, server setup and unlock sit on one centred card. Ahead
   opens with today, the lowest point and where the balance ends. Stats,
   Accounts, Piggy banks, Subscriptions, Payees, Categories and History use
