@@ -15,7 +15,10 @@ import '../l10n/l10n_extensions.dart';
 const String _everyone = '\u0000everyone';
 
 class PersonSelectorWidget extends ConsumerWidget {
-  const PersonSelectorWidget({super.key});
+  const PersonSelectorWidget({super.key, this.compact = false});
+
+  /// Shows only the colour dot, for a header with no room for the name.
+  final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -51,7 +54,9 @@ class PersonSelectorWidget extends ConsumerWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       color: colors.surface,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+        padding: compact
+            ? const EdgeInsets.all(12)
+            : const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
         decoration: BoxDecoration(
           color: activePersonId == null
               ? colors.sunken
@@ -75,18 +80,20 @@ class PersonSelectorWidget extends ConsumerWidget {
                 shape: BoxShape.circle,
               ),
             ),
-            const SizedBox(width: 8),
-            Text(
-              activeLabel,
-              style: TextStyle(
-                fontFamily: AppTypography.headingFont,
-                fontWeight: FontWeight.w600,
-                fontSize: 13,
-                color: colors.text,
+            if (!compact) ...[
+              const SizedBox(width: 8),
+              Text(
+                activeLabel,
+                style: TextStyle(
+                  fontFamily: AppTypography.headingFont,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 13,
+                  color: colors.text,
+                ),
               ),
-            ),
-            const SizedBox(width: 4),
-            Icon(LucideIcons.chevronDown, size: 14, color: colors.text3),
+              const SizedBox(width: 4),
+              Icon(LucideIcons.chevronDown, size: 14, color: colors.text3),
+            ],
           ],
         ),
       ),

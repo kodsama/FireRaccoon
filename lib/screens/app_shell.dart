@@ -968,6 +968,7 @@ class _SidebarNetWorthLine extends StatelessWidget {
 class _HeaderState extends ConsumerState<_Header> {
   late final TextEditingController _searchController;
   Timer? _debounce;
+  bool _searchOpen = false;
 
   @override
   void initState() {
@@ -1223,28 +1224,59 @@ class _HeaderState extends ConsumerState<_Header> {
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         final selectorInRow = width >= 1100;
+        // Below this the title, search and controls cannot share a row, so
+        // search folds into an icon and the person selector into its dot.
+        final compact = width < 900;
+        final searchShown = !compact || _searchOpen || query.isNotEmpty;
         final headerRow = Container(
           height: 80,
           padding: const EdgeInsets.symmetric(horizontal: 30),
           color: colors.headerBg,
           child: Row(
             children: [
-              Flexible(
-                child: Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.textTheme.titleLarge,
+              if (!(compact && searchShown))
+                // Search is the part that gives way, so the title is never
+                // handed a share of the free room it might not fill.
+                () {
+                  final titleText = Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.textTheme.titleLarge,
+                  );
+                  return compact ? Expanded(child: titleText) : titleText;
+                }(),
+              if (!(compact && !searchShown)) ...[
+                const SizedBox(width: 24),
+                Expanded(child: search),
+                if (compact)
+                  IconButton(
+                    onPressed: () {
+                      _searchController.clear();
+                      _applySearch('');
+                      setState(() => _searchOpen = false);
+                    },
+                    icon: Icon(LucideIcons.x, size: 20, color: colors.text2),
+                  ),
+              ],
+              if (compact && !searchShown)
+                Tooltip(
+                  message: l10n.tooltipSearchTransactions,
+                  child: IconButton(
+                    onPressed: () => setState(() => _searchOpen = true),
+                    icon: Icon(
+                      LucideIcons.search,
+                      size: 20,
+                      color: colors.text2,
+                    ),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 24),
-              Expanded(child: search),
               const SizedBox(width: 16),
               if (showPeriod && selectorInRow) ...[
                 const PeriodSelector(),
                 const SizedBox(width: 12),
               ],
-              const PersonSelectorWidget(),
+              PersonSelectorWidget(compact: compact),
               const SizedBox(width: 12),
               Tooltip(
                 message: l10n.tooltipUndo,

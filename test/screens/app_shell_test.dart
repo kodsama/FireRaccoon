@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
@@ -106,6 +107,58 @@ void main() {
       ),
     );
   }
+
+  void expectHeaderTitleWhole(WidgetTester tester) {
+    final title = find.byWidgetPredicate(
+      (w) =>
+          w is Text &&
+          w.data == 'Dashboard' &&
+          w.maxLines == 1 &&
+          w.overflow == TextOverflow.ellipsis &&
+          (w.style?.fontSize ?? 0) >= 20,
+    );
+    expect(title, findsOneWidget);
+    final paragraph = tester.renderObject<RenderParagraph>(
+      find.descendant(of: title, matching: find.byType(RichText)),
+    );
+    expect(paragraph.didExceedMaxLines, isFalse);
+  }
+
+  testWidgets(
+    'a narrow header keeps the title whole and folds search to an icon',
+    (tester) async {
+      tester.view.physicalSize = const Size(834, 1000);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      await tester.pumpWidget(await buildTestApp());
+      await tester.pumpAndSettle();
+
+      expectHeaderTitleWhole(tester);
+      expect(find.byType(TextField), findsNothing);
+      expect(find.byIcon(LucideIcons.search), findsOneWidget);
+
+      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.pumpAndSettle();
+      expect(find.byType(TextField), findsOneWidget);
+
+      await tester.tap(find.byIcon(LucideIcons.x));
+      await tester.pumpAndSettle();
+      expect(find.byType(TextField), findsNothing);
+    },
+  );
+
+  testWidgets('a wide header keeps the full search field', (tester) async {
+    tester.view.physicalSize = const Size(1440, 1000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpAndSettle();
+
+    expectHeaderTitleWhole(tester);
+    expect(find.byType(TextField), findsOneWidget);
+  });
 
   testWidgets('AppShell renders sidebar and header', (tester) async {
     tester.view.physicalSize = const Size(1200, 1000);
