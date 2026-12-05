@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fireraccoon/widgets/entity_screen_header.dart';
+import 'package:fireraccoon/theme/app_theme.dart';
 
 import '../helpers/screen_test_app.dart';
 
@@ -72,6 +73,54 @@ void main() {
     final titleBox = tester.getSize(find.text('Transactions'));
     expect(titleBox.width, greaterThan(120));
     expect(find.text('Showing 103 of 1957 transactions'), findsOneWidget);
+  });
+
+  testWidgets('EntityScreenHeader wraps chips so no label is clipped', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(834, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: EntityScreenHeader(
+          title: 'Transactions',
+          trailing: [
+            for (final l in [
+              'Balance: N/A',
+              'Filter Account',
+              'Group By',
+              'Missing information',
+              'All transactions',
+              'Some other filter',
+            ])
+              _toolbarChip(l),
+          ],
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.byType(SingleChildScrollView), findsNothing);
+    expect(find.byType(Wrap), findsOneWidget);
+    expect(tester.getRect(find.text('Some other filter')).right, lessThan(834));
+  });
+
+  testWidgets('create button label uses the bundled body font', (tester) async {
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: EntityScreenHeader(
+          title: 'Accounts',
+          createLabel: 'Account',
+          onCreate: () {},
+        ),
+      ),
+    );
+    await tester.pump();
+
+    final style = DefaultTextStyle.of(tester.element(find.text('Account')));
+    expect(style.style.fontFamily, AppTypography.bodyFont);
   });
 }
 
