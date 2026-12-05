@@ -3203,6 +3203,32 @@ class AppLocalizationsZh extends AppLocalizations {
   String get budgetLabel => '预算';
 
   @override
+  String addedAt(String time) {
+    return '添加于 $time';
+  }
+
+  @override
+  String budgetLeftHelper(String budget, String amount) {
+    return '$budget，剩余 $amount';
+  }
+
+  @override
+  String budgetOverHelper(String budget, String amount) {
+    return '$budget，超出 $amount';
+  }
+
+  @override
+  String budgetLeftHint(String budget, String amount, int days, String perDay) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days 天',
+      one: '1 天',
+    );
+    return '$budget 还剩 $amount，剩余 $_temp0，约每天 $perDay。';
+  }
+
+  @override
   String get piggyBank => '存钱罐';
 
   @override

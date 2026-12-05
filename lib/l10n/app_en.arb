@@ -2249,6 +2249,53 @@
   "moreOptions": "More",
   "foreignAmountLabel": "Foreign amount",
   "budgetLabel": "Budget",
+  "addedAt": "Added {time}",
+  "budgetLeftHelper": "{budget}, {amount} left",
+  "budgetOverHelper": "{budget}, {amount} over",
+  "budgetLeftHint": "{budget} has {amount} left for {days, plural, =1{1 day} other{{days} days}}. That is about {perDay} a day.",
+  "@addedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@budgetLeftHelper": {
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@budgetOverHelper": {
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@budgetLeftHint": {
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "perDay": {
+        "type": "String"
+      }
+    }
+  },
   "piggyBank": "Piggy bank",
   "noPiggyBank": "(no piggy bank)",
   "tags": "Tags",

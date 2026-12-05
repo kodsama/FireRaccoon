@@ -4,7 +4,6 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 import '../l10n/l10n_extensions.dart';
 import '../providers/data_providers.dart';
-import '../providers/undo_history_provider.dart';
 import '../widgets/account_create_dialog.dart';
 import '../widgets/budget_create_dialog.dart';
 import '../widgets/piggy_bank_form_dialog.dart';
@@ -137,29 +136,18 @@ Future<void> openNewTransactionFlow(
       ref: ref,
       initial: initial,
       lockedType: lockType ? type : null,
-      onCreate: (transaction) async {
-        final service = ref.read(apiServiceProvider);
+      onCreate: (transaction) {
         _log.fine(
           'Submitting transaction create (type=${transaction.type}, '
           'amount=${transaction.amount}, source=${transaction.sourceId}, '
           'destination=${transaction.destinationId})',
         );
-        final created = await service?.createTransaction(transaction);
-        if (created != null) {
-          ref
-              .read(undoHistoryProvider.notifier)
-              .record(
-                title: 'Transaction created',
-                details: 'Created transaction "${created.description}"',
-                type: UndoActionType.transactionCreate,
-                undoPayload: {'transactionId': created.id},
-                redoPayload: transactionUndoPayload(created),
-              );
-        }
-        if (invalidateTransactions) {
-          await refreshTransactionLists(ref, filterAccount, upsert: created);
-          _log.finer('Patched transaction caches after transaction create');
-        }
+        return createTransactionFromDialog(
+          ref,
+          transaction,
+          filterAccount: filterAccount,
+          invalidateTransactions: invalidateTransactions,
+        );
       },
     );
 

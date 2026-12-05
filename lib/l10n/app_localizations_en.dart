@@ -3301,6 +3301,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetLabel => 'Budget';
 
   @override
+  String addedAt(String time) {
+    return 'Added $time';
+  }
+
+  @override
+  String budgetLeftHelper(String budget, String amount) {
+    return '$budget, $amount left';
+  }
+
+  @override
+  String budgetOverHelper(String budget, String amount) {
+    return '$budget, $amount over';
+  }
+
+  @override
+  String budgetLeftHint(String budget, String amount, int days, String perDay) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$budget has $amount left for $_temp0. That is about $perDay a day.';
+  }
+
+  @override
   String get piggyBank => 'Piggy bank';
 
   @override
