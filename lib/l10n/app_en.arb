@@ -397,6 +397,94 @@
       }
     }
   },
+  "moneyFlowEverything": "Everything",
+  "moneyFlowShareIn": "{percent}% of everything that came in",
+  "@moneyFlowShareIn": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowShareOut": "{percent}% of everything that went out",
+  "@moneyFlowShareOut": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowShareKept": "{percent}% of what came in stayed with you",
+  "@moneyFlowShareKept": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowLastSixMonths": "Last six months",
+  "moneyFlowWhatIsInside": "What is inside",
+  "moneyFlowSeeTransactions": "{count, plural, =1{See 1 transaction} other{See {count} transactions}}",
+  "@moneyFlowSeeTransactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowSortTransactions": "{count, plural, =1{Sort 1 transaction} other{Sort {count} transactions}}",
+  "@moneyFlowSortTransactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowAverageNote": "{count, plural, =1{1 transaction, {average} on average} other{{count} transactions, {average} on average}}",
+  "@moneyFlowAverageNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "average": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyFlowVsUsualSame": "About usual",
+  "moneyFlowVsUsualUp": "{percent}% more than usual",
+  "@moneyFlowVsUsualUp": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowVsUsualDown": "{percent}% less than usual",
+  "@moneyFlowVsUsualDown": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowVsPreviousSame": "About the same as before",
+  "moneyFlowVsPreviousUp": "{percent}% more than before",
+  "@moneyFlowVsPreviousUp": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowVsPreviousDown": "{percent}% less than before",
+  "@moneyFlowVsPreviousDown": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "noSpendingThisMonth": "No spending this month yet",
   "recentActivity": "Recent activity",
   "viewAll": "View all",

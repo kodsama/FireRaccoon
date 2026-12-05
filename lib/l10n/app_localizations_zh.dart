@@ -735,6 +735,71 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get moneyFlowEverything => '全部';
+
+  @override
+  String moneyFlowShareIn(int percent) {
+    return '占全部收入的$percent%';
+  }
+
+  @override
+  String moneyFlowShareOut(int percent) {
+    return '占全部支出的$percent%';
+  }
+
+  @override
+  String moneyFlowShareKept(int percent) {
+    return '收入中有$percent%留了下来';
+  }
+
+  @override
+  String get moneyFlowLastSixMonths => '最近六个月';
+
+  @override
+  String get moneyFlowWhatIsInside => '明细';
+
+  @override
+  String moneyFlowSeeTransactions(int count) {
+    return '查看$count笔交易';
+  }
+
+  @override
+  String moneyFlowSortTransactions(int count) {
+    return '整理$count笔交易';
+  }
+
+  @override
+  String moneyFlowAverageNote(int count, String average) {
+    return '$count笔，平均$average';
+  }
+
+  @override
+  String get moneyFlowVsUsualSame => '与平时相当';
+
+  @override
+  String moneyFlowVsUsualUp(int percent) {
+    return '比平时多$percent%';
+  }
+
+  @override
+  String moneyFlowVsUsualDown(int percent) {
+    return '比平时少$percent%';
+  }
+
+  @override
+  String get moneyFlowVsPreviousSame => '与之前相当';
+
+  @override
+  String moneyFlowVsPreviousUp(int percent) {
+    return '比之前多$percent%';
+  }
+
+  @override
+  String moneyFlowVsPreviousDown(int percent) {
+    return '比之前少$percent%';
+  }
+
+  @override
   String get noSpendingThisMonth => '本月尚无支出';
 
   @override

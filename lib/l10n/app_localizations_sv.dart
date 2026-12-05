@@ -741,6 +741,89 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get moneyFlowEverything => 'Allt';
+
+  @override
+  String moneyFlowShareIn(int percent) {
+    return '$percent % av allt som kom in';
+  }
+
+  @override
+  String moneyFlowShareOut(int percent) {
+    return '$percent % av allt som gick ut';
+  }
+
+  @override
+  String moneyFlowShareKept(int percent) {
+    return '$percent % av det som kom in fick du behålla';
+  }
+
+  @override
+  String get moneyFlowLastSixMonths => 'Senaste sex månaderna';
+
+  @override
+  String get moneyFlowWhatIsInside => 'Det här ingår';
+
+  @override
+  String moneyFlowSeeTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Visa $count transaktioner',
+      one: 'Visa 1 transaktion',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moneyFlowSortTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sortera $count transaktioner',
+      one: 'Sortera 1 transaktion',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moneyFlowAverageNote(int count, String average) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transaktioner, $average i snitt',
+      one: '1 transaktion, $average i snitt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moneyFlowVsUsualSame => 'Som vanligt';
+
+  @override
+  String moneyFlowVsUsualUp(int percent) {
+    return '$percent % mer än vanligt';
+  }
+
+  @override
+  String moneyFlowVsUsualDown(int percent) {
+    return '$percent % mindre än vanligt';
+  }
+
+  @override
+  String get moneyFlowVsPreviousSame => 'Ungefär som förut';
+
+  @override
+  String moneyFlowVsPreviousUp(int percent) {
+    return '$percent % mer än förut';
+  }
+
+  @override
+  String moneyFlowVsPreviousDown(int percent) {
+    return '$percent % mindre än förut';
+  }
+
+  @override
   String get noSpendingThisMonth => 'Inga utgifter denna månad än';
 
   @override

@@ -742,6 +742,89 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get moneyFlowEverything => 'Tout';
+
+  @override
+  String moneyFlowShareIn(int percent) {
+    return '$percent % de tout ce qui est entré';
+  }
+
+  @override
+  String moneyFlowShareOut(int percent) {
+    return '$percent % de toutes les dépenses';
+  }
+
+  @override
+  String moneyFlowShareKept(int percent) {
+    return '$percent % de ce qui est entré vous est resté';
+  }
+
+  @override
+  String get moneyFlowLastSixMonths => 'Les six derniers mois';
+
+  @override
+  String get moneyFlowWhatIsInside => 'Détail';
+
+  @override
+  String moneyFlowSeeTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Voir $count transactions',
+      one: 'Voir 1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moneyFlowSortTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Trier $count transactions',
+      one: 'Trier 1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moneyFlowAverageNote(int count, String average) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions, $average en moyenne',
+      one: '1 transaction, $average en moyenne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moneyFlowVsUsualSame => 'Habituel';
+
+  @override
+  String moneyFlowVsUsualUp(int percent) {
+    return '$percent % de plus que d’habitude';
+  }
+
+  @override
+  String moneyFlowVsUsualDown(int percent) {
+    return '$percent % de moins que d’habitude';
+  }
+
+  @override
+  String get moneyFlowVsPreviousSame => 'Environ comme avant';
+
+  @override
+  String moneyFlowVsPreviousUp(int percent) {
+    return '$percent % de plus qu’avant';
+  }
+
+  @override
+  String moneyFlowVsPreviousDown(int percent) {
+    return '$percent % de moins qu’avant';
+  }
+
+  @override
   String get noSpendingThisMonth => 'Aucune dépense ce mois-ci';
 
   @override

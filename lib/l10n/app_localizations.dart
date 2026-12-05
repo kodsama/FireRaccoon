@@ -1432,6 +1432,96 @@ abstract class AppLocalizations {
   /// **'{cameIn} came in and {wentOut} went out.'**
   String moneyFlowSummary(String cameIn, String wentOut);
 
+  /// No description provided for @moneyFlowEverything.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything'**
+  String get moneyFlowEverything;
+
+  /// No description provided for @moneyFlowShareIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of everything that came in'**
+  String moneyFlowShareIn(int percent);
+
+  /// No description provided for @moneyFlowShareOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of everything that went out'**
+  String moneyFlowShareOut(int percent);
+
+  /// No description provided for @moneyFlowShareKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of what came in stayed with you'**
+  String moneyFlowShareKept(int percent);
+
+  /// No description provided for @moneyFlowLastSixMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Last six months'**
+  String get moneyFlowLastSixMonths;
+
+  /// No description provided for @moneyFlowWhatIsInside.
+  ///
+  /// In en, this message translates to:
+  /// **'What is inside'**
+  String get moneyFlowWhatIsInside;
+
+  /// No description provided for @moneyFlowSeeTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{See 1 transaction} other{See {count} transactions}}'**
+  String moneyFlowSeeTransactions(int count);
+
+  /// No description provided for @moneyFlowSortTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Sort 1 transaction} other{Sort {count} transactions}}'**
+  String moneyFlowSortTransactions(int count);
+
+  /// No description provided for @moneyFlowAverageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction, {average} on average} other{{count} transactions, {average} on average}}'**
+  String moneyFlowAverageNote(int count, String average);
+
+  /// No description provided for @moneyFlowVsUsualSame.
+  ///
+  /// In en, this message translates to:
+  /// **'About usual'**
+  String get moneyFlowVsUsualSame;
+
+  /// No description provided for @moneyFlowVsUsualUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% more than usual'**
+  String moneyFlowVsUsualUp(int percent);
+
+  /// No description provided for @moneyFlowVsUsualDown.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% less than usual'**
+  String moneyFlowVsUsualDown(int percent);
+
+  /// No description provided for @moneyFlowVsPreviousSame.
+  ///
+  /// In en, this message translates to:
+  /// **'About the same as before'**
+  String get moneyFlowVsPreviousSame;
+
+  /// No description provided for @moneyFlowVsPreviousUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% more than before'**
+  String moneyFlowVsPreviousUp(int percent);
+
+  /// No description provided for @moneyFlowVsPreviousDown.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% less than before'**
+  String moneyFlowVsPreviousDown(int percent);
+
   /// No description provided for @noSpendingThisMonth.
   ///
   /// In en, this message translates to:

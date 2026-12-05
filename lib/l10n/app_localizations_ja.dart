@@ -735,6 +735,71 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get moneyFlowEverything => 'すべて';
+
+  @override
+  String moneyFlowShareIn(int percent) {
+    return '入ってきたお金の$percent%';
+  }
+
+  @override
+  String moneyFlowShareOut(int percent) {
+    return '使ったお金の$percent%';
+  }
+
+  @override
+  String moneyFlowShareKept(int percent) {
+    return '入ってきたお金のうち$percent%が手元に残りました';
+  }
+
+  @override
+  String get moneyFlowLastSixMonths => '直近6か月';
+
+  @override
+  String get moneyFlowWhatIsInside => '内訳';
+
+  @override
+  String moneyFlowSeeTransactions(int count) {
+    return '$count件の取引を見る';
+  }
+
+  @override
+  String moneyFlowSortTransactions(int count) {
+    return '$count件の取引を分類する';
+  }
+
+  @override
+  String moneyFlowAverageNote(int count, String average) {
+    return '$count件・平均$average';
+  }
+
+  @override
+  String get moneyFlowVsUsualSame => 'いつも通り';
+
+  @override
+  String moneyFlowVsUsualUp(int percent) {
+    return 'いつもより$percent%多い';
+  }
+
+  @override
+  String moneyFlowVsUsualDown(int percent) {
+    return 'いつもより$percent%少ない';
+  }
+
+  @override
+  String get moneyFlowVsPreviousSame => '前と同じくらい';
+
+  @override
+  String moneyFlowVsPreviousUp(int percent) {
+    return '前より$percent%多い';
+  }
+
+  @override
+  String moneyFlowVsPreviousDown(int percent) {
+    return '前より$percent%少ない';
+  }
+
+  @override
   String get noSpendingThisMonth => '今月はまだ支出がありません';
 
   @override
