@@ -2392,6 +2392,56 @@ class AppLocalizationsJa extends AppLocalizations {
   String get budgetTodayMark => '期間の中での今日の位置';
 
   @override
+  String get budgetYearTitle => '今年これまで';
+
+  @override
+  String budgetYearSummary(int within, int total) {
+    return '今年は$total回中$within回が上限内';
+  }
+
+  @override
+  String get budgetYearLegendUnder => '90%未満';
+
+  @override
+  String get budgetYearLegendNear => '90〜100%';
+
+  @override
+  String get budgetYearLegendOver => '上限超過';
+
+  @override
+  String get budgetYearBudgetColumn => '予算';
+
+  @override
+  String get budgetYearTotalColumn => '年間';
+
+  @override
+  String get budgetYearCurrentMonthNote => '枠で囲んだ月はまだ終わっていないため、集計に含めていません。';
+
+  @override
+  String budgetOverInMonths(int over, int total) {
+    return '$totalか月中$overか月で超過';
+  }
+
+  @override
+  String get budgetNeverOverThisYear => '今年は一度も超過していません';
+
+  @override
+  String get budgetMonthBarsTitle => '今年の毎月、上限との比較';
+
+  @override
+  String get budgetMonthBarsLimitNote => '各バーの目盛りはその月の上限です。';
+
+  @override
+  String budgetMonthBarTooltip(String month, String spent, String limit) {
+    return '$month: $limit中$spent';
+  }
+
+  @override
+  String budgetYearCellLabel(String name, String month, int percent) {
+    return '$name、$month: $percent%使用';
+  }
+
+  @override
   String budgetSummaryTitle(String period) {
     return 'ここまでの使用額、$period';
   }

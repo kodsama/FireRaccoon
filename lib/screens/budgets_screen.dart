@@ -17,8 +17,11 @@ import '../utils/budget_summary.dart';
 import '../utils/search_filter.dart';
 import '../utils/create_flows.dart';
 import '../widgets/budget_form_dialog.dart';
+import '../widgets/budget_month_bars.dart';
+import '../widgets/budget_over_line.dart';
 import '../widgets/budget_pace.dart';
 import '../widgets/budget_summary_cards.dart';
+import '../widgets/budget_year_grid.dart';
 import '../widgets/confirmation_dialog.dart';
 import '../widgets/entity_header_actions.dart';
 import '../widgets/entity_list_layout.dart';
@@ -116,6 +119,8 @@ class BudgetsScreen extends ConsumerWidget {
                       )
                       .toList(),
                 ),
+                const SizedBox(height: 32),
+                BudgetYearGrid(budgets: visibleBudgets),
               ],
             ),
           );
@@ -363,11 +368,18 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
     return ExpandableEntityCard(
       expanded: _expanded,
       onToggleExpand: _toggleExpand,
-      expandedChild: TransactionsExpandedPanel(
-        loading: _loadingTx,
-        transactions: _visibleTransactions,
-        emptyLabel: l10n.noTransactionsForBudget,
-        onTransactionMutated: _loadTransactions,
+      expandedChild: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          BudgetMonthBars(budgetId: b.id, currencySymbol: currencySymbol),
+          const SizedBox(height: 16),
+          TransactionsExpandedPanel(
+            loading: _loadingTx,
+            transactions: _visibleTransactions,
+            emptyLabel: l10n.noTransactionsForBudget,
+            onTransactionMutated: _loadTransactions,
+          ),
+        ],
       ),
       header: Padding(
         padding: const EdgeInsets.all(24),
@@ -420,6 +432,8 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
               budgetInfo,
               style: TextStyle(color: colors.text2, fontSize: 13),
             ),
+            const SizedBox(height: 4),
+            BudgetOverLine(budgetId: b.id),
             const SizedBox(height: 16),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -682,11 +696,18 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
     return ExpandableEntityCompactRow(
       expanded: _expanded,
       onToggleExpand: _toggleExpand,
-      expandedChild: TransactionsExpandedPanel(
-        loading: _loadingTx,
-        transactions: _visibleTransactions,
-        emptyLabel: l10n.noTransactionsForBudget,
-        onTransactionMutated: _loadTransactions,
+      expandedChild: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          BudgetMonthBars(budgetId: b.id, currencySymbol: currencySymbol),
+          const SizedBox(height: 16),
+          TransactionsExpandedPanel(
+            loading: _loadingTx,
+            transactions: _visibleTransactions,
+            emptyLabel: l10n.noTransactionsForBudget,
+            onTransactionMutated: _loadTransactions,
+          ),
+        ],
       ),
       header: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
@@ -737,6 +758,10 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
                 budgetInfo,
                 style: TextStyle(color: colors.text3, fontSize: 12),
               ),
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: BudgetOverLine(budgetId: b.id),
             ),
             const SizedBox(height: 8),
             ClipRRect(

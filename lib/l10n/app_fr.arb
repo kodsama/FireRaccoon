@@ -1163,6 +1163,66 @@
   "budgetLandsNear": "Devrait finir vers {amount}",
   "budgetPerDayLeft": "{amount} par jour restant",
   "budgetTodayMark": "Où se situe aujourd’hui dans la période",
+  "budgetYearTitle": "L’année jusqu’ici",
+  "budgetYearSummary": "Dans la limite {within} fois sur {total} cette année",
+  "@budgetYearSummary": {
+    "placeholders": {
+      "within": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetYearLegendUnder": "Moins de 90 %",
+  "budgetYearLegendNear": "90 à 100 %",
+  "budgetYearLegendOver": "Au-dessus de la limite",
+  "budgetYearBudgetColumn": "Budget",
+  "budgetYearTotalColumn": "Année",
+  "budgetYearCurrentMonthNote": "Le mois encadré n’est pas terminé, il n’est donc pas compté.",
+  "budgetOverInMonths": "Dépassé dans {over} mois sur {total}",
+  "@budgetOverInMonths": {
+    "placeholders": {
+      "over": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetNeverOverThisYear": "Jamais dépassé cette année",
+  "budgetMonthBarsTitle": "Chaque mois de l’année, face à la limite",
+  "budgetMonthBarsLimitNote": "Le trait sur chaque barre est la limite du mois.",
+  "budgetMonthBarTooltip": "{month} : {spent} sur {limit}",
+  "@budgetMonthBarTooltip": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetYearCellLabel": "{name}, {month} : {percent} % utilisé",
+  "@budgetYearCellLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "budgetSummaryTitle": "Utilisé jusqu’ici, {period}",
   "budgetSummaryUsed": "{spent} sur {limit}",
   "budgetSummaryPerDay": "Il vous reste {amount} par jour à dépenser sur tous les budgets",

@@ -2456,6 +2456,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetTodayMark => 'Where today falls in the period';
 
   @override
+  String get budgetYearTitle => 'The year so far';
+
+  @override
+  String budgetYearSummary(int within, int total) {
+    return 'Inside the limit $within times out of $total this year';
+  }
+
+  @override
+  String get budgetYearLegendUnder => 'Under 90%';
+
+  @override
+  String get budgetYearLegendNear => '90 to 100%';
+
+  @override
+  String get budgetYearLegendOver => 'Over the limit';
+
+  @override
+  String get budgetYearBudgetColumn => 'Budget';
+
+  @override
+  String get budgetYearTotalColumn => 'Year';
+
+  @override
+  String get budgetYearCurrentMonthNote =>
+      'The outlined month has not finished, so it is not counted.';
+
+  @override
+  String budgetOverInMonths(int over, int total) {
+    return 'Over in $over of $total months';
+  }
+
+  @override
+  String get budgetNeverOverThisYear => 'Never over this year';
+
+  @override
+  String get budgetMonthBarsTitle => 'Every month this year, against its limit';
+
+  @override
+  String get budgetMonthBarsLimitNote =>
+      'The tick on each bar is that month’s limit.';
+
+  @override
+  String budgetMonthBarTooltip(String month, String spent, String limit) {
+    return '$month: $spent of $limit';
+  }
+
+  @override
+  String budgetYearCellLabel(String name, String month, int percent) {
+    return '$name, $month: $percent% used';
+  }
+
+  @override
   String budgetSummaryTitle(String period) {
     return 'Used so far, $period';
   }

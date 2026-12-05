@@ -250,7 +250,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Food'), findsOneWidget);
+    // The budget row and its name in the year grid below it.
+    expect(find.text('Food'), findsNWidgets(2));
     expect(find.byType(ListView), findsWidgets);
   });
 

@@ -2389,6 +2389,56 @@ class AppLocalizationsZh extends AppLocalizations {
   String get budgetTodayMark => '今天在这段时间中的位置';
 
   @override
+  String get budgetYearTitle => '今年至今';
+
+  @override
+  String budgetYearSummary(int within, int total) {
+    return '今年$total次中有$within次在限额内';
+  }
+
+  @override
+  String get budgetYearLegendUnder => '低于90%';
+
+  @override
+  String get budgetYearLegendNear => '90至100%';
+
+  @override
+  String get budgetYearLegendOver => '超出限额';
+
+  @override
+  String get budgetYearBudgetColumn => '预算';
+
+  @override
+  String get budgetYearTotalColumn => '全年';
+
+  @override
+  String get budgetYearCurrentMonthNote => '带边框的月份尚未结束，因此不计入统计。';
+
+  @override
+  String budgetOverInMonths(int over, int total) {
+    return '$total个月中有$over个月超支';
+  }
+
+  @override
+  String get budgetNeverOverThisYear => '今年从未超支';
+
+  @override
+  String get budgetMonthBarsTitle => '今年每月与限额对比';
+
+  @override
+  String get budgetMonthBarsLimitNote => '每根柱子上的刻线是当月限额。';
+
+  @override
+  String budgetMonthBarTooltip(String month, String spent, String limit) {
+    return '$month：$spent，限额$limit';
+  }
+
+  @override
+  String budgetYearCellLabel(String name, String month, int percent) {
+    return '$name，$month：已用$percent%';
+  }
+
+  @override
   String budgetSummaryTitle(String period) {
     return '截至目前已用，$period';
   }

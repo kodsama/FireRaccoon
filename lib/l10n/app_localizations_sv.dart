@@ -2455,6 +2455,58 @@ class AppLocalizationsSv extends AppLocalizations {
   String get budgetTodayMark => 'Var dagens datum hamnar i perioden';
 
   @override
+  String get budgetYearTitle => 'Året hittills';
+
+  @override
+  String budgetYearSummary(int within, int total) {
+    return 'Inom gränsen $within gånger av $total i år';
+  }
+
+  @override
+  String get budgetYearLegendUnder => 'Under 90 %';
+
+  @override
+  String get budgetYearLegendNear => '90 till 100 %';
+
+  @override
+  String get budgetYearLegendOver => 'Över gränsen';
+
+  @override
+  String get budgetYearBudgetColumn => 'Budget';
+
+  @override
+  String get budgetYearTotalColumn => 'År';
+
+  @override
+  String get budgetYearCurrentMonthNote =>
+      'Månaden med ram är inte slut än, så den räknas inte.';
+
+  @override
+  String budgetOverInMonths(int over, int total) {
+    return 'Över i $over av $total månader';
+  }
+
+  @override
+  String get budgetNeverOverThisYear => 'Aldrig över i år';
+
+  @override
+  String get budgetMonthBarsTitle => 'Varje månad i år, mot gränsen';
+
+  @override
+  String get budgetMonthBarsLimitNote =>
+      'Strecket på varje stapel är månadens gräns.';
+
+  @override
+  String budgetMonthBarTooltip(String month, String spent, String limit) {
+    return '$month: $spent av $limit';
+  }
+
+  @override
+  String budgetYearCellLabel(String name, String month, int percent) {
+    return '$name, $month: $percent % använt';
+  }
+
+  @override
   String budgetSummaryTitle(String period) {
     return 'Använt hittills, $period';
   }

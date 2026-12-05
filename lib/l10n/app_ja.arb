@@ -1163,6 +1163,66 @@
   "budgetLandsNear": "{amount} 前後になりそう",
   "budgetPerDayLeft": "1日あたり残り {amount}",
   "budgetTodayMark": "期間の中での今日の位置",
+  "budgetYearTitle": "今年これまで",
+  "budgetYearSummary": "今年は{total}回中{within}回が上限内",
+  "@budgetYearSummary": {
+    "placeholders": {
+      "within": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetYearLegendUnder": "90%未満",
+  "budgetYearLegendNear": "90〜100%",
+  "budgetYearLegendOver": "上限超過",
+  "budgetYearBudgetColumn": "予算",
+  "budgetYearTotalColumn": "年間",
+  "budgetYearCurrentMonthNote": "枠で囲んだ月はまだ終わっていないため、集計に含めていません。",
+  "budgetOverInMonths": "{total}か月中{over}か月で超過",
+  "@budgetOverInMonths": {
+    "placeholders": {
+      "over": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetNeverOverThisYear": "今年は一度も超過していません",
+  "budgetMonthBarsTitle": "今年の毎月、上限との比較",
+  "budgetMonthBarsLimitNote": "各バーの目盛りはその月の上限です。",
+  "budgetMonthBarTooltip": "{month}: {limit}中{spent}",
+  "@budgetMonthBarTooltip": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetYearCellLabel": "{name}、{month}: {percent}%使用",
+  "@budgetYearCellLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "budgetSummaryTitle": "ここまでの使用額、{period}",
   "budgetSummaryUsed": "{spent} / {limit}",
   "budgetSummaryPerDay": "全予算で、1日あたり {amount} まで使えます",
