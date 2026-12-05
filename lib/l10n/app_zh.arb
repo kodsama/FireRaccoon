@@ -584,6 +584,8 @@
   "balanceCheckExpected": "预期余额",
   "balanceCheckStatement": "您的余额",
   "balanceCheckStatementHint": "输入账单上的余额",
+  "accountsBankCheckTitle": "与银行核对",
+  "accountsBankCheckHint": "输入银行应用中显示的余额，FireRaccoon 会将其与已记录的金额进行比较。",
   "balanceCheckMatch": "余额一致",
   "balanceCheckDifference": "差额：{amount}",
   "@balanceCheckDifference": {

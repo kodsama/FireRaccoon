@@ -584,6 +584,8 @@
   "balanceCheckExpected": "Förväntat saldo",
   "balanceCheckStatement": "Ditt saldo",
   "balanceCheckStatementHint": "Ange saldo från kontoutdrag",
+  "accountsBankCheckTitle": "Stäm av mot din bank",
+  "accountsBankCheckHint": "Skriv in saldot i din bankapp. FireRaccoon jämför det med det som finns registrerat.",
   "balanceCheckMatch": "Saldona stämmer",
   "balanceCheckDifference": "Skillnad: {amount}",
   "@balanceCheckDifference": {

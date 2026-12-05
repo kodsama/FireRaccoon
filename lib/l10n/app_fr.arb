@@ -584,6 +584,8 @@
   "balanceCheckExpected": "Solde attendu",
   "balanceCheckStatement": "Votre solde",
   "balanceCheckStatementHint": "Saisissez le solde de votre relevé",
+  "accountsBankCheckTitle": "Vérifier avec votre banque",
+  "accountsBankCheckHint": "Saisissez le solde affiché dans votre application bancaire. FireRaccoon le compare à ce qu'il a enregistré.",
   "balanceCheckMatch": "Les soldes correspondent",
   "balanceCheckDifference": "Écart : {amount}",
   "@balanceCheckDifference": {

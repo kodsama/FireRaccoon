@@ -1242,6 +1242,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get balanceCheckStatementHint => 'Enter balance from your statement';
 
   @override
+  String get accountsBankCheckTitle => 'Check against your bank';
+
+  @override
+  String get accountsBankCheckHint =>
+      'Type what your bank app says. FireRaccoon compares it with what it has.';
+
+  @override
   String get balanceCheckMatch => 'Balances match';
 
   @override

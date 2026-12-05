@@ -2320,6 +2320,18 @@ abstract class AppLocalizations {
   /// **'Enter balance from your statement'**
   String get balanceCheckStatementHint;
 
+  /// No description provided for @accountsBankCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check against your bank'**
+  String get accountsBankCheckTitle;
+
+  /// No description provided for @accountsBankCheckHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type what your bank app says. FireRaccoon compares it with what it has.'**
+  String get accountsBankCheckHint;
+
   /// No description provided for @balanceCheckMatch.
   ///
   /// In en, this message translates to:

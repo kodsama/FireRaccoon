@@ -216,6 +216,7 @@ class AccountsScreen extends ConsumerWidget {
                           AccountListPanel(
                             accounts: assetAccounts,
                             expandedAccountName: wide ? null : expandedAccount,
+                            selectedAccountName: selected?.name,
                             format: format,
                             emptyLabel: l10n.noAccountsFound,
                             emptyTransactionsLabel:
@@ -242,6 +243,7 @@ class AccountsScreen extends ConsumerWidget {
                           AccountListPanel(
                             accounts: savingsAccounts,
                             expandedAccountName: wide ? null : expandedAccount,
+                            selectedAccountName: selected?.name,
                             format: format,
                             emptyLabel: l10n.noAccountsFound,
                             emptyTransactionsLabel:
@@ -268,6 +270,7 @@ class AccountsScreen extends ConsumerWidget {
                           AccountListPanel(
                             accounts: creditCards,
                             expandedAccountName: wide ? null : expandedAccount,
+                            selectedAccountName: selected?.name,
                             format: format,
                             emptyLabel: l10n.noAccountsFound,
                             emptyTransactionsLabel:
@@ -294,6 +297,7 @@ class AccountsScreen extends ConsumerWidget {
                           AccountListPanel(
                             accounts: investmentAccounts,
                             expandedAccountName: wide ? null : expandedAccount,
+                            selectedAccountName: selected?.name,
                             format: format,
                             emptyLabel: l10n.noAccountsFound,
                             emptyTransactionsLabel:
@@ -320,6 +324,7 @@ class AccountsScreen extends ConsumerWidget {
                           AccountListPanel(
                             accounts: liabilities,
                             expandedAccountName: wide ? null : expandedAccount,
+                            selectedAccountName: selected?.name,
                             format: format,
                             emptyLabel: l10n.noAccountsFound,
                             emptyTransactionsLabel:

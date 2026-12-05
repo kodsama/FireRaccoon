@@ -163,6 +163,9 @@ mixin _AccountTransactionsPreview<T extends ConsumerStatefulWidget>
 class AccountListPanel extends ConsumerWidget {
   final List<Account> accounts;
   final String? expandedAccountName;
+
+  /// Account whose detail is open beside the list; its grid card gets the ring.
+  final String? selectedAccountName;
   final LocaleFormatting format;
   final String emptyLabel;
   final String emptyTransactionsLabel;
@@ -173,6 +176,7 @@ class AccountListPanel extends ConsumerWidget {
     super.key,
     required this.accounts,
     required this.expandedAccountName,
+    this.selectedAccountName,
     required this.format,
     required this.emptyLabel,
     required this.emptyTransactionsLabel,
@@ -198,6 +202,7 @@ class AccountListPanel extends ConsumerWidget {
               account: acc,
               prognosis: prognosis.forAccount(acc.id),
               isExpanded: expandedAccountName == acc.name,
+              isSelected: selectedAccountName == acc.name,
               format: format,
               emptyTransactionsLabel: emptyTransactionsLabel,
               onToggleExpand: () =>
@@ -349,6 +354,7 @@ class AccountEntityCard extends ConsumerStatefulWidget {
   final Account account;
   final AccountPrognosis? prognosis;
   final bool isExpanded;
+  final bool isSelected;
   final LocaleFormatting format;
   final String emptyTransactionsLabel;
   final VoidCallback onToggleExpand;
@@ -361,6 +367,7 @@ class AccountEntityCard extends ConsumerStatefulWidget {
     required this.account,
     required this.prognosis,
     required this.isExpanded,
+    this.isSelected = false,
     required this.format,
     required this.emptyTransactionsLabel,
     required this.onToggleExpand,
@@ -416,6 +423,7 @@ class _AccountEntityCardState extends ConsumerState<AccountEntityCard>
 
     return ExpandableEntityCard(
       expanded: widget.isExpanded,
+      highlighted: widget.isSelected,
       onToggleExpand: widget.onToggleExpand,
       width: 320,
       expandedChild: TransactionsExpandedPanel(

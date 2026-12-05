@@ -1229,6 +1229,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get balanceCheckStatementHint => '输入账单上的余额';
 
   @override
+  String get accountsBankCheckTitle => '与银行核对';
+
+  @override
+  String get accountsBankCheckHint =>
+      '输入银行应用中显示的余额，FireRaccoon 会将其与已记录的金额进行比较。';
+
+  @override
   String get balanceCheckMatch => '余额一致';
 
   @override

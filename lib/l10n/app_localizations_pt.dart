@@ -1246,6 +1246,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get balanceCheckStatementHint => 'Introduza o saldo do extrato';
 
   @override
+  String get accountsBankCheckTitle => 'Verificar com o seu banco';
+
+  @override
+  String get accountsBankCheckHint =>
+      'Introduza o que a app do seu banco mostra. A FireRaccoon compara com o que tem registado.';
+
+  @override
   String get balanceCheckMatch => 'Os saldos coincidem';
 
   @override

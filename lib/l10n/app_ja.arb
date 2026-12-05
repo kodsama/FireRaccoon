@@ -584,6 +584,8 @@
   "balanceCheckExpected": "想定残高",
   "balanceCheckStatement": "あなたの残高",
   "balanceCheckStatementHint": "明細書の残高を入力",
+  "accountsBankCheckTitle": "銀行の残高と照合",
+  "accountsBankCheckHint": "銀行アプリに表示されている残高を入力してください。FireRaccoon が記録と比較します。",
   "balanceCheckMatch": "残高が一致しました",
   "balanceCheckDifference": "差額: {amount}",
   "@balanceCheckDifference": {

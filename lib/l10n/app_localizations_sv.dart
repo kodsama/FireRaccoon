@@ -1245,6 +1245,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get balanceCheckStatementHint => 'Ange saldo från kontoutdrag';
 
   @override
+  String get accountsBankCheckTitle => 'Stäm av mot din bank';
+
+  @override
+  String get accountsBankCheckHint =>
+      'Skriv in saldot i din bankapp. FireRaccoon jämför det med det som finns registrerat.';
+
+  @override
   String get balanceCheckMatch => 'Saldona stämmer';
 
   @override

@@ -584,6 +584,8 @@
   "balanceCheckExpected": "Saldo esperado",
   "balanceCheckStatement": "O seu saldo",
   "balanceCheckStatementHint": "Introduza o saldo do extrato",
+  "accountsBankCheckTitle": "Verificar com o seu banco",
+  "accountsBankCheckHint": "Introduza o que a app do seu banco mostra. A FireRaccoon compara com o que tem registado.",
   "balanceCheckMatch": "Os saldos coincidem",
   "balanceCheckDifference": "Diferença: {amount}",
   "@balanceCheckDifference": {

@@ -1230,6 +1230,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get balanceCheckStatementHint => '明細書の残高を入力';
 
   @override
+  String get accountsBankCheckTitle => '銀行の残高と照合';
+
+  @override
+  String get accountsBankCheckHint =>
+      '銀行アプリに表示されている残高を入力してください。FireRaccoon が記録と比較します。';
+
+  @override
   String get balanceCheckMatch => '残高が一致しました';
 
   @override

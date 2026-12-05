@@ -87,6 +87,9 @@ class ExpandableEntityCard extends StatelessWidget {
   /// When set, tapping the header uses this instead of [onToggleExpand].
   final VoidCallback? onHeaderTap;
 
+  /// Full accent ring for the card whose detail is open beside the list.
+  final bool highlighted;
+
   const ExpandableEntityCard({
     super.key,
     required this.expanded,
@@ -95,6 +98,7 @@ class ExpandableEntityCard extends StatelessWidget {
     required this.expandedChild,
     this.width = 380,
     this.onHeaderTap,
+    this.highlighted = false,
   });
 
   @override
@@ -111,10 +115,12 @@ class ExpandableEntityCard extends StatelessWidget {
         color: colors.surface,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(
-          color: expanded
+          color: highlighted
+              ? colors.accent.acc
+              : expanded
               ? colors.accent.acc.withValues(alpha: 0.5)
               : colors.border,
-          width: 1.5,
+          width: highlighted ? 2 : 1.5,
         ),
       ),
       child: Column(

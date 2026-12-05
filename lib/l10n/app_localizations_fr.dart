@@ -1250,6 +1250,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get balanceCheckStatementHint => 'Saisissez le solde de votre relevé';
 
   @override
+  String get accountsBankCheckTitle => 'Vérifier avec votre banque';
+
+  @override
+  String get accountsBankCheckHint =>
+      'Saisissez le solde affiché dans votre application bancaire. FireRaccoon le compare à ce qu\'il a enregistré.';
+
+  @override
   String get balanceCheckMatch => 'Les soldes correspondent';
 
   @override
