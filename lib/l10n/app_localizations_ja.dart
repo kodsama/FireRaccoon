@@ -1207,6 +1207,40 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get categoryDetailThisMonth => '今月';
+
+  @override
+  String get categoryDetailUsualMonth => 'いつもの月';
+
+  @override
+  String get categoryDetailSixMonths => '直近6か月';
+
+  @override
+  String get categoryDetailWhere => '使い道';
+
+  @override
+  String get categoryDetailLatest => '最近';
+
+  @override
+  String categoryDetailTrips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count回',
+      one: '1回',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoryDetailSeeAll(int count) {
+    return 'すべて見る（$count）';
+  }
+
+  @override
+  String get categoryDetailEmpty => 'ここにはまだ何もありません。';
+
+  @override
   String categoriesBudgetMonthly(String amount) {
     return '予算 $amount/月';
   }

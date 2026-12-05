@@ -1206,6 +1206,40 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get categoryDetailThisMonth => '本月';
+
+  @override
+  String get categoryDetailUsualMonth => '通常月份';
+
+  @override
+  String get categoryDetailSixMonths => '最近六个月';
+
+  @override
+  String get categoryDetailWhere => '花在哪里';
+
+  @override
+  String get categoryDetailLatest => '最近';
+
+  @override
+  String categoryDetailTrips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 次',
+      one: '1 次',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoryDetailSeeAll(int count) {
+    return '查看全部（$count）';
+  }
+
+  @override
+  String get categoryDetailEmpty => '这里还没有记录。';
+
+  @override
   String categoriesBudgetMonthly(String amount) {
     return '预算 $amount/月';
   }

@@ -2278,6 +2278,54 @@ abstract class AppLocalizations {
   /// **'usual {amount}'**
   String categoriesUsual(String amount);
 
+  /// No description provided for @categoryDetailThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get categoryDetailThisMonth;
+
+  /// No description provided for @categoryDetailUsualMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual month'**
+  String get categoryDetailUsualMonth;
+
+  /// No description provided for @categoryDetailSixMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Last six months'**
+  String get categoryDetailSixMonths;
+
+  /// No description provided for @categoryDetailWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it went'**
+  String get categoryDetailWhere;
+
+  /// No description provided for @categoryDetailLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get categoryDetailLatest;
+
+  /// No description provided for @categoryDetailTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 trip} other{{count} trips}}'**
+  String categoryDetailTrips(int count);
+
+  /// No description provided for @categoryDetailSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all {count}'**
+  String categoryDetailSeeAll(int count);
+
+  /// No description provided for @categoryDetailEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing filed here yet.'**
+  String get categoryDetailEmpty;
+
   /// No description provided for @categoriesBudgetMonthly.
   ///
   /// In en, this message translates to:

@@ -1219,6 +1219,40 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get categoryDetailThisMonth => 'This month';
+
+  @override
+  String get categoryDetailUsualMonth => 'Usual month';
+
+  @override
+  String get categoryDetailSixMonths => 'Last six months';
+
+  @override
+  String get categoryDetailWhere => 'Where it went';
+
+  @override
+  String get categoryDetailLatest => 'Latest';
+
+  @override
+  String categoryDetailTrips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trips',
+      one: '1 trip',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoryDetailSeeAll(int count) {
+    return 'See all $count';
+  }
+
+  @override
+  String get categoryDetailEmpty => 'Nothing filed here yet.';
+
+  @override
   String categoriesBudgetMonthly(String amount) {
     return 'Budget $amount a month';
   }

@@ -1222,6 +1222,40 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get categoryDetailThisMonth => 'Denna månad';
+
+  @override
+  String get categoryDetailUsualMonth => 'Vanlig månad';
+
+  @override
+  String get categoryDetailSixMonths => 'Senaste sex månaderna';
+
+  @override
+  String get categoryDetailWhere => 'Vart pengarna gick';
+
+  @override
+  String get categoryDetailLatest => 'Senaste';
+
+  @override
+  String categoryDetailTrips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count besök',
+      one: '1 besök',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoryDetailSeeAll(int count) {
+    return 'Visa alla $count';
+  }
+
+  @override
+  String get categoryDetailEmpty => 'Inget här än.';
+
+  @override
   String categoriesBudgetMonthly(String amount) {
     return 'Budget $amount per månad';
   }

@@ -690,6 +690,28 @@
       }
     }
   },
+  "categoryDetailThisMonth": "This month",
+  "categoryDetailUsualMonth": "Usual month",
+  "categoryDetailSixMonths": "Last six months",
+  "categoryDetailWhere": "Where it went",
+  "categoryDetailLatest": "Latest",
+  "categoryDetailTrips": "{count, plural, =1{1 trip} other{{count} trips}}",
+  "@categoryDetailTrips": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryDetailSeeAll": "See all {count}",
+  "@categoryDetailSeeAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryDetailEmpty": "Nothing filed here yet.",
   "categoriesBudgetMonthly": "Budget {amount} a month",
   "@categoriesBudgetMonthly": {
     "placeholders": {

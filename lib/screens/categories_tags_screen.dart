@@ -8,13 +8,17 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import '../l10n/l10n_extensions.dart';
 import '../providers/data_providers.dart';
 import '../providers/theme_provider.dart';
+import '../providers/view_mode_provider.dart';
 import '../router/categories_tags_route.dart';
+import '../router/category_detail_route.dart';
 import '../router/route_query.dart';
 import '../router/transactions_route.dart';
 import '../theme/app_theme.dart';
 import '../utils/app_feedback.dart';
 import '../utils/locale_formatting.dart';
+import '../widgets/category_detail_panel.dart';
 import '../widgets/category_form_dialog.dart';
+import '../widgets/category_stats.dart';
 import '../widgets/category_table.dart';
 import '../widgets/tag_form_dialog.dart';
 import '../widgets/confirmation_dialog.dart';
@@ -69,39 +73,45 @@ class CategoriesTagsScreen extends ConsumerWidget {
             // Tab Selector
             Row(
               children: [
-                SegmentedButton<CategoriesTagsTab>(
-                  segments: const [
-                    ButtonSegment(
-                      value: CategoriesTagsTab.categories,
-                      label: Text('Categories'),
-                      icon: Icon(LucideIcons.folder, size: 16),
-                    ),
-                    ButtonSegment(
-                      value: CategoriesTagsTab.tags,
-                      label: Text('Tags'),
-                      icon: Icon(LucideIcons.tag, size: 16),
-                    ),
-                  ],
-                  selected: {activeTab},
-                  onSelectionChanged: (newSelection) {
-                    final tab = newSelection.first;
-                    context.go(
-                      CategoriesTagsRoute.location(
-                        tab: tab,
-                        search: searchQuery.isNotEmpty ? searchQuery : null,
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: SegmentedButton<CategoriesTagsTab>(
+                      segments: const [
+                        ButtonSegment(
+                          value: CategoriesTagsTab.categories,
+                          label: Text('Categories'),
+                          icon: Icon(LucideIcons.folder, size: 16),
+                        ),
+                        ButtonSegment(
+                          value: CategoriesTagsTab.tags,
+                          label: Text('Tags'),
+                          icon: Icon(LucideIcons.tag, size: 16),
+                        ),
+                      ],
+                      selected: {activeTab},
+                      onSelectionChanged: (newSelection) {
+                        final tab = newSelection.first;
+                        context.go(
+                          CategoriesTagsRoute.location(
+                            tab: tab,
+                            search: searchQuery.isNotEmpty ? searchQuery : null,
+                          ),
+                        );
+                      },
+                      style: ButtonStyle(
+                        backgroundColor: WidgetStateProperty.resolveWith(
+                          (states) => states.contains(WidgetState.selected)
+                              ? colors.accent.acc
+                              : colors.surface,
+                        ),
+                        foregroundColor: WidgetStateProperty.resolveWith(
+                          (states) => states.contains(WidgetState.selected)
+                              ? Colors.white
+                              : colors.text2,
+                        ),
                       ),
-                    );
-                  },
-                  style: ButtonStyle(
-                    backgroundColor: WidgetStateProperty.resolveWith(
-                      (states) => states.contains(WidgetState.selected)
-                          ? colors.accent.acc
-                          : colors.surface,
-                    ),
-                    foregroundColor: WidgetStateProperty.resolveWith(
-                      (states) => states.contains(WidgetState.selected)
-                          ? Colors.white
-                          : colors.text2,
                     ),
                   ),
                 ),
@@ -154,17 +164,14 @@ class CategoriesTagsScreen extends ConsumerWidget {
                         ),
                         const SizedBox(height: 20),
                       ],
-                      CategoryTable(
+                      _CategoryMaster(
                         categories: filtered,
-                        flows: categoryFlowsFor(all, clock.now()),
                         monthlyBudgets: categoryMonthlyBudgetsFor(all, budgets),
+                        transactions: all,
                         currencySymbol:
                             ref.watch(primaryCurrencyProvider).value?.symbol ??
                             '',
                         format: ref.watch(localeFormattingProvider),
-                        onOpen: (c) => context.go(
-                          TransactionsRoute.location(categories: [c.name]),
-                        ),
                         actionsFor: (c) => _CategoryActions(category: c),
                       ),
                     ],
@@ -210,6 +217,93 @@ class CategoriesTagsScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+}
+
+/// The categories table, with the chosen category's detail beside it on wide
+/// windows and a page per category on phone.
+class _CategoryMaster extends ConsumerStatefulWidget {
+  final List<Category> categories;
+  final List<Transaction> transactions;
+  final Map<String, double> monthlyBudgets;
+  final String currencySymbol;
+  final LocaleFormatting format;
+  final Widget Function(Category category) actionsFor;
+
+  const _CategoryMaster({
+    required this.categories,
+    required this.transactions,
+    required this.monthlyBudgets,
+    required this.currencySymbol,
+    required this.format,
+    required this.actionsFor,
+  });
+
+  @override
+  ConsumerState<_CategoryMaster> createState() => _CategoryMasterState();
+}
+
+class _CategoryMasterState extends ConsumerState<_CategoryMaster> {
+  String? _selectedName;
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    final roomy = ref.watch(viewModeProvider) == ViewMode.standard;
+    final wide = roomy && width >= 900;
+    final now = clock.now();
+    final flows = categoryFlowsFor(widget.transactions, now);
+    final table = CategoryTable(
+      categories: widget.categories,
+      flows: flows,
+      monthlyBudgets: widget.monthlyBudgets,
+      currencySymbol: widget.currencySymbol,
+      format: widget.format,
+      onOpen: (c) {
+        if (wide) {
+          setState(() => _selectedName = c.name);
+        } else {
+          context.push(CategoryDetailRoute.location(name: c.name));
+        }
+      },
+      actionsFor: widget.actionsFor,
+    );
+    if (!wide) return table;
+
+    final selected = _selectedCategory(flows);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: table),
+        const SizedBox(width: 24),
+        SizedBox(
+          width: 360,
+          child: CategoryDetailPanel(
+            key: ValueKey(selected.name),
+            stats: CategoryStats.of(
+              selected.name,
+              transactions: widget.transactions,
+              now: now,
+            ),
+            currencySymbol: widget.currencySymbol,
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// The chosen category while it is still listed, else the one with the most
+  /// spent this month, as the first thing a reader looks for.
+  Category _selectedCategory(Map<String, CategoryFlow> flows) {
+    for (final c in widget.categories) {
+      if (c.name == _selectedName) return c;
+    }
+    var best = widget.categories.first;
+    for (final c in widget.categories) {
+      final spent = flows[c.name]?.spentMonth ?? 0;
+      if (spent > (flows[best.name]?.spentMonth ?? 0)) best = c;
+    }
+    return best;
   }
 }
 

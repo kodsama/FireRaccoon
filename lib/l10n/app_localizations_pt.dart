@@ -1223,6 +1223,40 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get categoryDetailThisMonth => 'Este mês';
+
+  @override
+  String get categoryDetailUsualMonth => 'Mês habitual';
+
+  @override
+  String get categoryDetailSixMonths => 'Últimos seis meses';
+
+  @override
+  String get categoryDetailWhere => 'Para onde foi';
+
+  @override
+  String get categoryDetailLatest => 'Mais recentes';
+
+  @override
+  String categoryDetailTrips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count visitas',
+      one: '1 visita',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoryDetailSeeAll(int count) {
+    return 'Ver todas ($count)';
+  }
+
+  @override
+  String get categoryDetailEmpty => 'Ainda nada registado aqui.';
+
+  @override
   String categoriesBudgetMonthly(String amount) {
     return 'Orçamento $amount por mês';
   }
