@@ -1603,6 +1603,64 @@
       }
     }
   },
+  "budgetSuggestionsTitle": "Worth a decision",
+  "budgetSuggestionsSubtitle": "The raccoon spotted these patterns. One tap to act, or leave them be.",
+  "budgetSuggestionRaiseTitle": "Over the limit in {months} of the last {window} months",
+  "@budgetSuggestionRaiseTitle": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionRaiseBody": "You average {average} against a {limit} limit. A limit you can keep is more useful than one you always break.",
+  "@budgetSuggestionRaiseBody": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerTitle": "Never above {percent} of the limit in the last {window} months",
+  "@budgetSuggestionLowerTitle": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerBody": "The highest month was {peak} against a {limit} limit. A smaller limit frees {freed} a month without much risk.",
+  "@budgetSuggestionLowerBody": {
+    "placeholders": {
+      "peak": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "freed": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionAccept": "Set it to {amount}",
+  "@budgetSuggestionAccept": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLeave": "Leave it",
   "failedToDeleteBudget": "Failed to delete budget: {error}",
   "@failedToDeleteBudget": {
     "placeholders": {

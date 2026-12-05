@@ -2350,6 +2350,40 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get budgetSuggestionsTitle => '值得决定';
+
+  @override
+  String get budgetSuggestionsSubtitle => '小浣熊发现了这些规律。点一下即可处理，或者不管它。';
+
+  @override
+  String budgetSuggestionRaiseTitle(String months, String window) {
+    return '最近$window个月中有$months个月超出上限';
+  }
+
+  @override
+  String budgetSuggestionRaiseBody(String average, String limit) {
+    return '你平均花费$average，上限是$limit。能守住的上限，比总是超出的上限更有用。';
+  }
+
+  @override
+  String budgetSuggestionLowerTitle(String percent, String window) {
+    return '最近$window个月从未超过上限的$percent';
+  }
+
+  @override
+  String budgetSuggestionLowerBody(String peak, String limit, String freed) {
+    return '花费最多的一个月是$peak，上限是$limit。把上限降低后，每月可释放$freed，风险不大。';
+  }
+
+  @override
+  String budgetSuggestionAccept(String amount) {
+    return '设为$amount';
+  }
+
+  @override
+  String get budgetSuggestionLeave => '保持不变';
+
+  @override
   String failedToDeleteBudget(String error) {
     return '删除预算失败：$error';
   }

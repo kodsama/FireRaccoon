@@ -4180,6 +4180,54 @@ abstract class AppLocalizations {
   /// **'Budget \"{name}\" deleted.'**
   String budgetDeleted(String name);
 
+  /// No description provided for @budgetSuggestionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Worth a decision'**
+  String get budgetSuggestionsTitle;
+
+  /// No description provided for @budgetSuggestionsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The raccoon spotted these patterns. One tap to act, or leave them be.'**
+  String get budgetSuggestionsSubtitle;
+
+  /// No description provided for @budgetSuggestionRaiseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Over the limit in {months} of the last {window} months'**
+  String budgetSuggestionRaiseTitle(String months, String window);
+
+  /// No description provided for @budgetSuggestionRaiseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You average {average} against a {limit} limit. A limit you can keep is more useful than one you always break.'**
+  String budgetSuggestionRaiseBody(String average, String limit);
+
+  /// No description provided for @budgetSuggestionLowerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Never above {percent} of the limit in the last {window} months'**
+  String budgetSuggestionLowerTitle(String percent, String window);
+
+  /// No description provided for @budgetSuggestionLowerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The highest month was {peak} against a {limit} limit. A smaller limit frees {freed} a month without much risk.'**
+  String budgetSuggestionLowerBody(String peak, String limit, String freed);
+
+  /// No description provided for @budgetSuggestionAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Set it to {amount}'**
+  String budgetSuggestionAccept(String amount);
+
+  /// No description provided for @budgetSuggestionLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it'**
+  String get budgetSuggestionLeave;
+
   /// No description provided for @failedToDeleteBudget.
   ///
   /// In en, this message translates to:

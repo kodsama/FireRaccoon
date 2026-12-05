@@ -2353,6 +2353,41 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get budgetSuggestionsTitle => '判断が必要な項目';
+
+  @override
+  String get budgetSuggestionsSubtitle =>
+      'アライグマが見つけたパターンです。ワンタップで対応するか、そのままにできます。';
+
+  @override
+  String budgetSuggestionRaiseTitle(String months, String window) {
+    return '直近$windowか月のうち$monthsか月で上限を超過';
+  }
+
+  @override
+  String budgetSuggestionRaiseBody(String average, String limit) {
+    return '平均支出は$averageで、上限は$limitです。守れる上限のほうが、いつも超える上限より役に立ちます。';
+  }
+
+  @override
+  String budgetSuggestionLowerTitle(String percent, String window) {
+    return '直近$windowか月、上限の$percentを超えたことはありません';
+  }
+
+  @override
+  String budgetSuggestionLowerBody(String peak, String limit, String freed) {
+    return '最も多かった月は$peakで、上限は$limitです。上限を下げれば、リスクはほとんどなく毎月$freed浮きます。';
+  }
+
+  @override
+  String budgetSuggestionAccept(String amount) {
+    return '$amountに設定';
+  }
+
+  @override
+  String get budgetSuggestionLeave => 'そのままにする';
+
+  @override
   String failedToDeleteBudget(String error) {
     return '予算の削除に失敗しました: $error';
   }

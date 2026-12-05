@@ -1133,6 +1133,64 @@
       }
     }
   },
+  "budgetSuggestionsTitle": "判断が必要な項目",
+  "budgetSuggestionsSubtitle": "アライグマが見つけたパターンです。ワンタップで対応するか、そのままにできます。",
+  "budgetSuggestionRaiseTitle": "直近{window}か月のうち{months}か月で上限を超過",
+  "@budgetSuggestionRaiseTitle": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionRaiseBody": "平均支出は{average}で、上限は{limit}です。守れる上限のほうが、いつも超える上限より役に立ちます。",
+  "@budgetSuggestionRaiseBody": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerTitle": "直近{window}か月、上限の{percent}を超えたことはありません",
+  "@budgetSuggestionLowerTitle": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerBody": "最も多かった月は{peak}で、上限は{limit}です。上限を下げれば、リスクはほとんどなく毎月{freed}浮きます。",
+  "@budgetSuggestionLowerBody": {
+    "placeholders": {
+      "peak": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "freed": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionAccept": "{amount}に設定",
+  "@budgetSuggestionAccept": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLeave": "そのままにする",
   "failedToDeleteBudget": "予算の削除に失敗しました: {error}",
   "@failedToDeleteBudget": {
     "placeholders": {

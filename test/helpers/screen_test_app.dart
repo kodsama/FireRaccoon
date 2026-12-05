@@ -58,6 +58,9 @@ Future<Widget> buildScreenTestApp({
     if (entry.value is double) {
       await prefs.setDouble(entry.key, entry.value as double);
     }
+    if (entry.value is List<String>) {
+      await prefs.setStringList(entry.key, entry.value as List<String>);
+    }
   }
 
   final router = GoRouter(

@@ -1133,6 +1133,64 @@
       }
     }
   },
+  "budgetSuggestionsTitle": "值得决定",
+  "budgetSuggestionsSubtitle": "小浣熊发现了这些规律。点一下即可处理，或者不管它。",
+  "budgetSuggestionRaiseTitle": "最近{window}个月中有{months}个月超出上限",
+  "@budgetSuggestionRaiseTitle": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionRaiseBody": "你平均花费{average}，上限是{limit}。能守住的上限，比总是超出的上限更有用。",
+  "@budgetSuggestionRaiseBody": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerTitle": "最近{window}个月从未超过上限的{percent}",
+  "@budgetSuggestionLowerTitle": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerBody": "花费最多的一个月是{peak}，上限是{limit}。把上限降低后，每月可释放{freed}，风险不大。",
+  "@budgetSuggestionLowerBody": {
+    "placeholders": {
+      "peak": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "freed": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionAccept": "设为{amount}",
+  "@budgetSuggestionAccept": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLeave": "保持不变",
   "failedToDeleteBudget": "删除预算失败：{error}",
   "@failedToDeleteBudget": {
     "placeholders": {

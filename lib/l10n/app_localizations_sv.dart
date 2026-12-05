@@ -2416,6 +2416,41 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get budgetSuggestionsTitle => 'Värt ett beslut';
+
+  @override
+  String get budgetSuggestionsSubtitle =>
+      'Tvättbjörnen har sett dessa mönster. Ett tryck för att agera, eller låt dem vara.';
+
+  @override
+  String budgetSuggestionRaiseTitle(String months, String window) {
+    return 'Över gränsen $months av de senaste $window månaderna';
+  }
+
+  @override
+  String budgetSuggestionRaiseBody(String average, String limit) {
+    return 'Du spenderar i snitt $average mot en gräns på $limit. En gräns du klarar av är mer användbar än en du alltid bryter.';
+  }
+
+  @override
+  String budgetSuggestionLowerTitle(String percent, String window) {
+    return 'Aldrig över $percent av gränsen de senaste $window månaderna';
+  }
+
+  @override
+  String budgetSuggestionLowerBody(String peak, String limit, String freed) {
+    return 'Högsta månaden var $peak mot en gräns på $limit. En lägre gräns frigör $freed per månad utan större risk.';
+  }
+
+  @override
+  String budgetSuggestionAccept(String amount) {
+    return 'Sätt till $amount';
+  }
+
+  @override
+  String get budgetSuggestionLeave => 'Låt bli';
+
+  @override
   String failedToDeleteBudget(String error) {
     return 'Kunde inte radera budget: $error';
   }

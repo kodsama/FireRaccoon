@@ -1133,6 +1133,64 @@
       }
     }
   },
+  "budgetSuggestionsTitle": "Värt ett beslut",
+  "budgetSuggestionsSubtitle": "Tvättbjörnen har sett dessa mönster. Ett tryck för att agera, eller låt dem vara.",
+  "budgetSuggestionRaiseTitle": "Över gränsen {months} av de senaste {window} månaderna",
+  "@budgetSuggestionRaiseTitle": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionRaiseBody": "Du spenderar i snitt {average} mot en gräns på {limit}. En gräns du klarar av är mer användbar än en du alltid bryter.",
+  "@budgetSuggestionRaiseBody": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerTitle": "Aldrig över {percent} av gränsen de senaste {window} månaderna",
+  "@budgetSuggestionLowerTitle": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerBody": "Högsta månaden var {peak} mot en gräns på {limit}. En lägre gräns frigör {freed} per månad utan större risk.",
+  "@budgetSuggestionLowerBody": {
+    "placeholders": {
+      "peak": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "freed": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionAccept": "Sätt till {amount}",
+  "@budgetSuggestionAccept": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLeave": "Låt bli",
   "failedToDeleteBudget": "Kunde inte radera budget: {error}",
   "@failedToDeleteBudget": {
     "placeholders": {

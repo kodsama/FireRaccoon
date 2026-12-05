@@ -2425,6 +2425,41 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get budgetSuggestionsTitle => 'Vale uma decisão';
+
+  @override
+  String get budgetSuggestionsSubtitle =>
+      'O guaxinim notou estes padrões. Um toque para agir, ou deixe como está.';
+
+  @override
+  String budgetSuggestionRaiseTitle(String months, String window) {
+    return 'Acima do limite em $months dos últimos $window meses';
+  }
+
+  @override
+  String budgetSuggestionRaiseBody(String average, String limit) {
+    return 'Você gasta em média $average com um limite de $limit. Um limite que você consegue cumprir é mais útil do que um que você sempre ultrapassa.';
+  }
+
+  @override
+  String budgetSuggestionLowerTitle(String percent, String window) {
+    return 'Nunca passou de $percent do limite nos últimos $window meses';
+  }
+
+  @override
+  String budgetSuggestionLowerBody(String peak, String limit, String freed) {
+    return 'O pior mês foi $peak com um limite de $limit. Um limite menor libera $freed por mês sem muito risco.';
+  }
+
+  @override
+  String budgetSuggestionAccept(String amount) {
+    return 'Definir em $amount';
+  }
+
+  @override
+  String get budgetSuggestionLeave => 'Deixar como está';
+
+  @override
   String failedToDeleteBudget(String error) {
     return 'Falha ao eliminar orçamento: $error';
   }

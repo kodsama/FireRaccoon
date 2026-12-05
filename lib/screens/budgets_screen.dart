@@ -22,6 +22,7 @@ import '../widgets/budget_over_line.dart';
 import '../widgets/budget_pace.dart';
 import '../widgets/budget_summary_cards.dart';
 import '../widgets/budget_year_grid.dart';
+import '../widgets/budget_suggestions_section.dart';
 import '../widgets/confirmation_dialog.dart';
 import '../widgets/entity_header_actions.dart';
 import '../widgets/entity_list_layout.dart';
@@ -93,6 +94,7 @@ class BudgetsScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 24),
                 ],
+                const BudgetSuggestionsSection(),
                 EntityListLayout(
                   gridItems: visibleBudgets
                       .map(

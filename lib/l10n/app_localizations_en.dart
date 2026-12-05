@@ -2417,6 +2417,41 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get budgetSuggestionsTitle => 'Worth a decision';
+
+  @override
+  String get budgetSuggestionsSubtitle =>
+      'The raccoon spotted these patterns. One tap to act, or leave them be.';
+
+  @override
+  String budgetSuggestionRaiseTitle(String months, String window) {
+    return 'Over the limit in $months of the last $window months';
+  }
+
+  @override
+  String budgetSuggestionRaiseBody(String average, String limit) {
+    return 'You average $average against a $limit limit. A limit you can keep is more useful than one you always break.';
+  }
+
+  @override
+  String budgetSuggestionLowerTitle(String percent, String window) {
+    return 'Never above $percent of the limit in the last $window months';
+  }
+
+  @override
+  String budgetSuggestionLowerBody(String peak, String limit, String freed) {
+    return 'The highest month was $peak against a $limit limit. A smaller limit frees $freed a month without much risk.';
+  }
+
+  @override
+  String budgetSuggestionAccept(String amount) {
+    return 'Set it to $amount';
+  }
+
+  @override
+  String get budgetSuggestionLeave => 'Leave it';
+
+  @override
   String failedToDeleteBudget(String error) {
     return 'Failed to delete budget: $error';
   }

@@ -1133,6 +1133,64 @@
       }
     }
   },
+  "budgetSuggestionsTitle": "À trancher",
+  "budgetSuggestionsSubtitle": "Le raton a repéré ces tendances. Un geste pour agir, ou laissez-les de côté.",
+  "budgetSuggestionRaiseTitle": "Au-dessus de la limite {months} fois sur les {window} derniers mois",
+  "@budgetSuggestionRaiseTitle": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionRaiseBody": "Vous dépensez en moyenne {average} pour une limite de {limit}. Une limite que vous tenez sert mieux qu'une limite toujours dépassée.",
+  "@budgetSuggestionRaiseBody": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerTitle": "Jamais au-delà de {percent} de la limite sur les {window} derniers mois",
+  "@budgetSuggestionLowerTitle": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerBody": "Le mois le plus chargé a atteint {peak} pour une limite de {limit}. Une limite plus basse libère {freed} par mois sans grand risque.",
+  "@budgetSuggestionLowerBody": {
+    "placeholders": {
+      "peak": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "freed": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionAccept": "La fixer à {amount}",
+  "@budgetSuggestionAccept": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLeave": "Laisser",
   "failedToDeleteBudget": "Échec de la suppression : {error}",
   "@failedToDeleteBudget": {
     "placeholders": {
