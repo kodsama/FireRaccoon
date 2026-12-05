@@ -976,6 +976,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get aheadWhatIfClear => 'クリア';
 
   @override
+  String get aheadJarsTitle => 'いま貯めている貯金箱';
+
+  @override
+  String aheadJarProgress(String saved, String target) {
+    return '$targetのうち$saved';
+  }
+
+  @override
+  String aheadJarReadyBy(String date) {
+    return '$dateまでに完了';
+  }
+
+  @override
   String get aheadCushionField => 'クッション';
 
   @override

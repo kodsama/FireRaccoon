@@ -991,6 +991,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get aheadWhatIfClear => 'Effacer';
 
   @override
+  String get aheadJarsTitle => 'Tirelires que vous remplissez';
+
+  @override
+  String aheadJarProgress(String saved, String target) {
+    return '$saved sur $target';
+  }
+
+  @override
+  String aheadJarReadyBy(String date) {
+    return 'Prêt d\'ici le $date';
+  }
+
+  @override
   String get aheadCushionField => 'Coussin';
 
   @override

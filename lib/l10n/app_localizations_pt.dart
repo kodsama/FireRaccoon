@@ -989,6 +989,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get aheadWhatIfClear => 'Limpar';
 
   @override
+  String get aheadJarsTitle => 'Mealheiros que está a encher';
+
+  @override
+  String aheadJarProgress(String saved, String target) {
+    return '$saved de $target';
+  }
+
+  @override
+  String aheadJarReadyBy(String date) {
+    return 'Pronto até $date';
+  }
+
+  @override
   String get aheadCushionField => 'Almofada';
 
   @override

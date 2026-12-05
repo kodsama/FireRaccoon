@@ -976,6 +976,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aheadWhatIfClear => '清除';
 
   @override
+  String get aheadJarsTitle => '正在存的存钱罐';
+
+  @override
+  String aheadJarProgress(String saved, String target) {
+    return '已存 $saved,目标 $target';
+  }
+
+  @override
+  String aheadJarReadyBy(String date) {
+    return '$date前存够';
+  }
+
+  @override
   String get aheadCushionField => '缓冲金';
 
   @override

@@ -1870,6 +1870,24 @@ abstract class AppLocalizations {
   /// **'Clear'**
   String get aheadWhatIfClear;
 
+  /// No description provided for @aheadJarsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jars you are filling'**
+  String get aheadJarsTitle;
+
+  /// No description provided for @aheadJarProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {target}'**
+  String aheadJarProgress(String saved, String target);
+
+  /// No description provided for @aheadJarReadyBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready by {date}'**
+  String aheadJarReadyBy(String date);
+
   /// No description provided for @aheadCushionField.
   ///
   /// In en, this message translates to:

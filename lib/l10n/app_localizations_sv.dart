@@ -987,6 +987,19 @@ class AppLocalizationsSv extends AppLocalizations {
   String get aheadWhatIfClear => 'Rensa';
 
   @override
+  String get aheadJarsTitle => 'Burkar du fyller';
+
+  @override
+  String aheadJarProgress(String saved, String target) {
+    return '$saved av $target';
+  }
+
+  @override
+  String aheadJarReadyBy(String date) {
+    return 'Klar senast $date';
+  }
+
+  @override
   String get aheadCushionField => 'Buffert';
 
   @override

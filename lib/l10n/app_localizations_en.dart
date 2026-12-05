@@ -987,6 +987,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aheadWhatIfClear => 'Clear';
 
   @override
+  String get aheadJarsTitle => 'Jars you are filling';
+
+  @override
+  String aheadJarProgress(String saved, String target) {
+    return '$saved of $target';
+  }
+
+  @override
+  String aheadJarReadyBy(String date) {
+    return 'Ready by $date';
+  }
+
+  @override
   String get aheadCushionField => 'Cushion';
 
   @override

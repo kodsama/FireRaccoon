@@ -556,6 +556,26 @@
     }
   },
   "aheadWhatIfClear": "Clear",
+  "aheadJarsTitle": "Jars you are filling",
+  "aheadJarProgress": "{saved} of {target}",
+  "@aheadJarProgress": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadJarReadyBy": "Ready by {date}",
+  "@aheadJarReadyBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "aheadCushionField": "Cushion",
   "prognosisLowestPoint": "Lowest point",
   "prognosisWhereItEnds": "Where it ends",

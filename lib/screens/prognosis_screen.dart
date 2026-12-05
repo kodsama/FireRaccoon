@@ -1,12 +1,9 @@
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../models/account.dart';
-import '../models/account_prognosis.dart';
-import '../models/category.dart';
-import '../models/tag.dart';
 import '../providers/data_providers.dart';
 import '../providers/prognosis_settings_provider.dart';
 import '../providers/dashboard_stats_providers.dart';
@@ -97,6 +94,9 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
             ),
       data: (accounts) {
         final prognosis = ref.watch(accountPrognosisProvider);
+        final activeJars = (ref.watch(piggyBanksProvider).value ?? const [])
+            .where((jar) => jar.active)
+            .toList();
         final visibleAccounts = _visibleAccounts(accounts, prognosis);
         final selectedId =
             _selectedAccountId ?? visibleAccounts.firstOrNull?.id;
@@ -259,6 +259,10 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                   account: selectedAccount,
                   format: format,
                 ),
+                const SizedBox(height: 20),
+              ],
+              if (activeJars.isNotEmpty) ...[
+                _JarsPanel(jars: activeJars, format: format),
                 const SizedBox(height: 20),
               ],
               Text(l10n.yourAccounts, style: context.textTheme.titleLarge),
@@ -1650,6 +1654,83 @@ class _UpcomingRow extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Savings jars being filled, each with how far it has got and its target date.
+class _JarsPanel extends StatelessWidget {
+  final List<PiggyBank> jars;
+  final LocaleFormatting format;
+
+  const _JarsPanel({required this.jars, required this.format});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final l10n = context.l10n;
+
+    return _Panel(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l10n.aheadJarsTitle, style: context.textTheme.titleMedium),
+            const SizedBox(height: 12),
+            for (final (index, jar) in jars.indexed) ...[
+              if (index > 0) const SizedBox(height: 14),
+              Text(
+                jar.name,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                l10n.aheadJarProgress(
+                  format.formatMoney(
+                    jar.currentAmount,
+                    jar.currencySymbol,
+                    decimalDigits: 0,
+                  ),
+                  format.formatMoney(
+                    jar.targetAmount,
+                    jar.currencySymbol,
+                    decimalDigits: 0,
+                  ),
+                ),
+                style: TextStyle(
+                  fontFamily: AppTypography.figureFont,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 6),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(6),
+                child: LinearProgressIndicator(
+                  value: jar.targetAmount <= 0
+                      ? 0
+                      : (jar.currentAmount / jar.targetAmount)
+                            .clamp(0, 1)
+                            .toDouble(),
+                  minHeight: 8,
+                  color: colors.accent.acc,
+                  backgroundColor: colors.iconBg,
+                ),
+              ),
+              if (jar.targetDate != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  l10n.aheadJarReadyBy(format.formatIsoDate(jar.targetDate!)),
+                  style: TextStyle(fontSize: 14, color: colors.text2),
+                ),
+              ],
+            ],
+          ],
+        ),
       ),
     );
   }
