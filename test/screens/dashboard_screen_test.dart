@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
@@ -183,7 +184,51 @@ Future<Widget> buildTestApp({
   );
 }
 
+// Thursday 3 December 2026, so the header's date is fixed as well as the hour.
+Future<void> _atHour(int hour, Future<void> Function() body) {
+  return withClock(Clock.fixed(DateTime(2026, 12, 3, hour)), body);
+}
+
 void main() {
+  for (final (hour, greeting) in [
+    (9, 'Good morning'),
+    (14, 'Good afternoon'),
+    (21, 'Good evening'),
+  ]) {
+    testWidgets('the header greets by local time: $greeting', (tester) {
+      return _atHour(hour, () async {
+        tester.view.physicalSize = const Size(1400, 900);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+
+        await tester.pumpWidget(await buildTestApp());
+        await tester.pumpAndSettle();
+
+        expect(find.text(greeting), findsOneWidget);
+        expect(find.text('Thursday, Dec 3'), findsOneWidget);
+      });
+    });
+  }
+
+  testWidgets('the header Add button opens the new transaction dialog', (
+    tester,
+  ) {
+    return _atHour(9, () async {
+      tester.view.physicalSize = const Size(1400, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      await tester.pumpWidget(await buildTestApp());
+      await tester.pumpAndSettle();
+      expect(find.byType(Dialog), findsNothing);
+
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Add'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(Dialog), findsOneWidget);
+    });
+  });
+
   testWidgets('DashboardScreen renders KPIs from live data in normal mode', (
     tester,
   ) async {

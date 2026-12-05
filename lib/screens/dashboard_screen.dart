@@ -16,8 +16,10 @@ import '../router/route_navigation.dart';
 import '../router/route_query.dart';
 import '../router/transactions_route.dart';
 import '../utils/search_filter.dart';
+import '../utils/create_flows.dart';
 import '../theme/app_theme.dart';
 import '../utils/display_labels.dart';
+import '../widgets/entity_screen_header.dart';
 import '../widgets/loading_body.dart';
 import '../widgets/not_connected_view.dart';
 import '../widgets/simple_charts.dart';
@@ -103,6 +105,30 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     );
   }
 
+  Widget _greetingHeader() {
+    final l10n = context.l10n;
+    final format = ref.watch(localeFormattingProvider);
+    final now = clock.now();
+    final greeting = switch (now.hour) {
+      < 12 => l10n.greetingMorning,
+      < 18 => l10n.greetingAfternoon,
+      _ => l10n.greetingEvening,
+    };
+    return EntityScreenHeader(
+      title: greeting,
+      subtitle:
+          '${format.formatWeekdayName(now.weekday)}, ${format.formatDayMonth(now)}',
+      createLabel: l10n.addButton,
+      onCreate: () => openNewTransactionFlow(
+        context,
+        ref,
+        type: 'withdrawal',
+        lockType: false,
+        invalidateTransactions: true,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -117,6 +143,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          _greetingHeader(),
+          const SizedBox(height: 20),
           Center(
             child: Container(
               height: 36,

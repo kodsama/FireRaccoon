@@ -190,6 +190,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navTabAdd => 'Ajouter une transaction';
 
   @override
+  String get greetingMorning => 'Bonjour';
+
+  @override
+  String get greetingAfternoon => 'Bon après-midi';
+
+  @override
+  String get greetingEvening => 'Bonsoir';
+
+  @override
+  String get addButton => 'Ajouter';
+
+  @override
   String get textSize => 'Taille du texte';
 
   @override

@@ -190,6 +190,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navTabAdd => '添加交易';
 
   @override
+  String get greetingMorning => '早上好';
+
+  @override
+  String get greetingAfternoon => '下午好';
+
+  @override
+  String get greetingEvening => '晚上好';
+
+  @override
+  String get addButton => '添加';
+
+  @override
   String get textSize => '文字大小';
 
   @override

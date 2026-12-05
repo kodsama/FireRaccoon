@@ -190,6 +190,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get navTabAdd => '取引を追加';
 
   @override
+  String get greetingMorning => 'おはようございます';
+
+  @override
+  String get greetingAfternoon => 'こんにちは';
+
+  @override
+  String get greetingEvening => 'こんばんは';
+
+  @override
+  String get addButton => '追加';
+
+  @override
   String get textSize => '文字サイズ';
 
   @override

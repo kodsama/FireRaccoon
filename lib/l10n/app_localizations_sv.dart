@@ -190,6 +190,18 @@ class AppLocalizationsSv extends AppLocalizations {
   String get navTabAdd => 'Lägg till en transaktion';
 
   @override
+  String get greetingMorning => 'God morgon';
+
+  @override
+  String get greetingAfternoon => 'God eftermiddag';
+
+  @override
+  String get greetingEvening => 'God kväll';
+
+  @override
+  String get addButton => 'Lägg till';
+
+  @override
   String get textSize => 'Textstorlek';
 
   @override

@@ -191,6 +191,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get navTabAdd => 'Adicionar uma transação';
 
   @override
+  String get greetingMorning => 'Bom dia';
+
+  @override
+  String get greetingAfternoon => 'Boa tarde';
+
+  @override
+  String get greetingEvening => 'Boa noite';
+
+  @override
+  String get addButton => 'Adicionar';
+
+  @override
   String get textSize => 'Tamanho do texto';
 
   @override
