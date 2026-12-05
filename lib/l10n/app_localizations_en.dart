@@ -943,6 +943,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aheadTitle => 'Ahead';
 
   @override
+  String get aheadCushionTitle => 'Your cushion';
+
+  @override
+  String get aheadCushionHint => 'The balance you never want to dip under.';
+
+  @override
+  String get aheadCushionBelow => 'Dips below your cushion';
+
+  @override
+  String get aheadCushionAbove => 'Stays above your cushion';
+
+  @override
+  String aheadCushionLine(String amount) {
+    return 'Your cushion, $amount';
+  }
+
+  @override
+  String get aheadWhatIfTitle => 'What if?';
+
+  @override
+  String get aheadWhatIfHint =>
+      'Add an amount to see how the line changes. Nothing is saved.';
+
+  @override
+  String get aheadWhatIfAmount => 'Amount';
+
+  @override
+  String get aheadWhatIfSignHint => 'Use a minus for money going out.';
+
+  @override
+  String get aheadWhatIfOnce => 'One-off';
+
+  @override
+  String get aheadWhatIfMonthly => 'Every month';
+
+  @override
+  String aheadWhatIfResult(String low, String base, String end) {
+    return 'Lowest point would be $low, not $base. You would end at $end.';
+  }
+
+  @override
+  String get aheadWhatIfClear => 'Clear';
+
+  @override
+  String get aheadCushionField => 'Cushion';
+
+  @override
   String get prognosisLowestPoint => 'Lowest point';
 
   @override
@@ -1043,6 +1090,133 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get needsCategoryChip => 'Needs a category';
+
+  @override
+  String get serverSetupTitle => 'Hello! Let\'s set things up';
+
+  @override
+  String get serverSetupSubtitle => 'Three things and FireRaccoon is ready.';
+
+  @override
+  String get serverSetupStepFirefly => '1. Firefly III';
+
+  @override
+  String get serverSetupStepYou => '2. You';
+
+  @override
+  String get serverSetupStepLock => '3. Lock it';
+
+  @override
+  String get serverSetupFireflyUrl => 'Firefly III URL';
+
+  @override
+  String get serverSetupTokenLabel => 'Firefly personal access token';
+
+  @override
+  String get serverSetupTokenHint => 'Paste it from Firefly, Options, Profile';
+
+  @override
+  String get serverSetupAdminName => 'Admin name';
+
+  @override
+  String get serverSetupAdminPassword => 'Admin password';
+
+  @override
+  String get serverSetupAdminPasswordHint => 'Min 10 characters';
+
+  @override
+  String get serverSetupDataPassword => 'Data password';
+
+  @override
+  String get serverSetupDataPasswordHint =>
+      'Seals your data on this device. Write it down, it cannot be recovered.';
+
+  @override
+  String get serverSetupSubmit => 'Create admin and connect';
+
+  @override
+  String get serverSetupInsecureTitle => 'Allow insecure HTTP';
+
+  @override
+  String get serverSetupInsecureHint => 'Only for a server on your own network';
+
+  @override
+  String get serverShowPassword => 'Show password';
+
+  @override
+  String get serverHidePassword => 'Hide password';
+
+  @override
+  String serverUnlockUnreachable(String error) {
+    return 'Could not reach server: $error';
+  }
+
+  @override
+  String get serverUnlockLockedTitle => 'Storage locked';
+
+  @override
+  String get serverUnlockLockedBody =>
+      'Encrypted data was found on this server. Set DATA_PASSWORD in your Docker Compose (or secrets) to the storage password and restart the container. After that, users only sign in with their own account password.';
+
+  @override
+  String get serverUnlockShowEmergency => 'Emergency unlock (operator)';
+
+  @override
+  String get serverUnlockHideEmergency => 'Hide emergency unlock';
+
+  @override
+  String get serverUnlockEmergencyHint =>
+      'Unlocks this process only. Prefer DATA_PASSWORD so the next restart does not need this again.';
+
+  @override
+  String get serverUnlockStoragePassword => 'Storage password';
+
+  @override
+  String get serverUnlockOnce => 'Unlock once';
+
+  @override
+  String get serverUnlockCreateTitle => 'Create encrypted storage';
+
+  @override
+  String get serverUnlockCreateBody =>
+      'No encrypted data was found. Choose a storage password, then set the same value as DATA_PASSWORD in Compose so restarts unlock automatically. Users will only enter their account password after that.';
+
+  @override
+  String get serverUnlockNewPassword => 'New storage password';
+
+  @override
+  String get serverUnlockNewPasswordHint => 'At least 10 characters';
+
+  @override
+  String get serverUnlockConfirm => 'Confirm password';
+
+  @override
+  String get serverUnlockCreate => 'Create storage';
+
+  @override
+  String categoriesNeedCategory(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions need a category.',
+      one: '1 transaction needs a category.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoriesSortIt => 'Sort it';
+
+  @override
+  String get categoriesMoneyOut => 'Money out';
+
+  @override
+  String get categoriesMoneyIn => 'Money in';
+
+  @override
+  String categoriesUsual(String amount) {
+    return 'usual $amount';
+  }
 
   @override
   String get filtersTooltip => 'Filters';
@@ -1437,6 +1611,80 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nextPayment => 'Next payment';
 
   @override
+  String get payeeSortLabel => 'Sort';
+
+  @override
+  String get payeeSortSpent => 'Most spent';
+
+  @override
+  String get payeeSortRecent => 'Recent';
+
+  @override
+  String get payeeSortName => 'A to Z';
+
+  @override
+  String payeePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments',
+      one: '1 payment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payeeLastPaid(String date) {
+    return 'Last paid $date';
+  }
+
+  @override
+  String get payeeEachTime => 'Each time';
+
+  @override
+  String get payeeUsualCategory => 'Usually filed under';
+
+  @override
+  String get payeeNeedsCategory => 'Needs a category';
+
+  @override
+  String get payeeRecent => 'Recent payments';
+
+  @override
+  String get payeeNoPayments => 'No payments yet';
+
+  @override
+  String get payeeSeeTransactions => 'See transactions';
+
+  @override
+  String get payeeMonthly => 'Month by month';
+
+  @override
+  String get subscriptionsEveryMonth => 'Every month';
+
+  @override
+  String get subscriptionsEveryYear => 'Every year';
+
+  @override
+  String subscriptionsActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subscriptions',
+      one: '1 subscription',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subscriptionsCalendarTitle(String month) {
+    return '$month, day by day';
+  }
+
+  @override
+  String get subscriptionsCalendarLegend => 'Money out';
+
+  @override
   String get repeats => 'Repeats';
 
   @override
@@ -1732,6 +1980,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String piggyBankProgress(String current, String target) {
     return '$current / $target';
+  }
+
+  @override
+  String jarsSummary(String saved, String target, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jars',
+      one: '1 jar',
+    );
+    return '$saved put aside of $target, in $_temp0';
+  }
+
+  @override
+  String get jarFull => 'Full';
+
+  @override
+  String get jarAddMoney => 'Add money';
+
+  @override
+  String get jarTakeOut => 'Take some out';
+
+  @override
+  String get jarUpdated => 'Jar updated.';
+
+  @override
+  String jarUpdateFailed(String error) {
+    return 'Could not update the jar: $error';
   }
 
   @override
@@ -2693,6 +2969,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noLiabilitiesFound => 'No liabilities found.';
 
   @override
+  String get liabilityOwe => 'You owe';
+
+  @override
+  String get liabilityPaidBack => 'Paid back';
+
+  @override
+  String liabilityPaidBackOf(String percent, String total) {
+    return '$percent% of $total paid back';
+  }
+
+  @override
+  String liabilityInterestAbout(String rate) {
+    return 'About $rate interest';
+  }
+
+  @override
+  String get liabilityExtraTitle => 'Pay a little extra each month';
+
+  @override
+  String liabilityBaselineNote(String amount) {
+    return 'Worked out as $amount a month over ten years';
+  }
+
+  @override
+  String get liabilityPaidOff => 'Paid off';
+
+  @override
+  String get liabilityInterestLeft => 'Interest still to pay';
+
+  @override
+  String get liabilitySoonerBy => 'Sooner by';
+
+  @override
+  String get liabilityNeverPaidOff => 'Not at this payment';
+
+  @override
+  String liabilityYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '1 year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String liabilityMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get liabilityYearByYear => 'What is left, year by year';
+
+  @override
+  String get liabilityNoRate => 'Add an interest rate to see a payoff plan.';
+
+  @override
   String get liabilityType => 'Liability type';
 
   @override
@@ -3272,6 +3612,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get historySectionOlder => 'Older';
+
+  @override
+  String get historyStateUndone => 'Undone';
+
+  @override
+  String get historyStateLatest => 'Latest';
+
+  @override
+  String get historyYouAreHere => 'You are here';
 
   @override
   String historyEntriesCount(int count, int limit) {

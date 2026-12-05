@@ -215,4 +215,110 @@ void main() {
     expect(find.text('Piggy bank created'), findsWidgets);
     expect(find.text('Subscription created'), findsNothing);
   });
+
+  testWidgets(
+    'an undone change is marked and the timeline shows where you are',
+    (tester) async {
+      configureLargeScreen(tester);
+      addTearDown(tester.view.resetPhysicalSize);
+
+      await tester.pumpWidget(
+        await buildScreenTestApp(
+          child: const HistoryScreen(),
+          initialLocation: HistoryRoute.location(),
+          extraRoutes: [
+            GoRoute(
+              path: HistoryRoute.path,
+              builder: (context, state) => const HistoryScreen(),
+            ),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(HistoryScreen)),
+      );
+      final notifier = container.read(undoHistoryProvider.notifier);
+      for (final name in ['Rent', 'Gym']) {
+        notifier.record(
+          title: 'Subscription created',
+          details: 'Created subscription "$name"',
+          type: UndoActionType.billCreate,
+          undoPayload: const {'billId': '1'},
+          redoPayload: const {'name': 'x'},
+        );
+      }
+      await tester.pumpAndSettle();
+
+      expect(find.text('Latest'), findsOneWidget);
+      expect(find.text('You are here'), findsNothing);
+      expect(find.text('Undone'), findsNothing);
+
+      await tester.tap(find.text('Undo'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Undone'), findsOneWidget);
+      expect(find.text('Latest'), findsOneWidget);
+      expect(find.text('You are here'), findsOneWidget);
+    },
+  );
+
+  testWidgets('phone header keeps Undo and Redo out and the rest in a menu', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const HistoryScreen(),
+        initialLocation: HistoryRoute.location(),
+        extraRoutes: [
+          GoRoute(
+            path: HistoryRoute.path,
+            builder: (context, state) => const HistoryScreen(),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(HistoryScreen)),
+    );
+    container
+        .read(undoHistoryProvider.notifier)
+        .record(
+          title: 'Subscription created',
+          details: 'Created subscription "Rent"',
+          type: UndoActionType.billCreate,
+          undoPayload: const {'billId': '1'},
+          redoPayload: const {'name': 'Rent'},
+        );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Undo'), findsOneWidget);
+    expect(find.text('Redo'), findsOneWidget);
+    expect(find.text('Clear'), findsNothing);
+    expect(find.text('Export JSON'), findsNothing);
+
+    await tester.tap(find.byType(PopupMenuButton<VoidCallback>));
+    await tester.pumpAndSettle();
+    expect(find.text('Clear'), findsOneWidget);
+    expect(find.text('Export JSON'), findsOneWidget);
+    expect(find.text('Export & Share'), findsOneWidget);
+    expect(find.text('Jump to current'), findsOneWidget);
+
+    await tester.tap(find.text('Jump to current'));
+    await tester.pumpAndSettle();
+    expect(container.read(undoHistoryProvider).entries, isNotEmpty);
+
+    await tester.tap(find.byType(PopupMenuButton<VoidCallback>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Clear'));
+    await tester.pumpAndSettle();
+    expect(container.read(undoHistoryProvider).entries, isEmpty);
+  });
 }

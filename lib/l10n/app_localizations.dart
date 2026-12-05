@@ -1792,6 +1792,90 @@ abstract class AppLocalizations {
   /// **'Ahead'**
   String get aheadTitle;
 
+  /// No description provided for @aheadCushionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cushion'**
+  String get aheadCushionTitle;
+
+  /// No description provided for @aheadCushionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The balance you never want to dip under.'**
+  String get aheadCushionHint;
+
+  /// No description provided for @aheadCushionBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Dips below your cushion'**
+  String get aheadCushionBelow;
+
+  /// No description provided for @aheadCushionAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays above your cushion'**
+  String get aheadCushionAbove;
+
+  /// No description provided for @aheadCushionLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cushion, {amount}'**
+  String aheadCushionLine(String amount);
+
+  /// No description provided for @aheadWhatIfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What if?'**
+  String get aheadWhatIfTitle;
+
+  /// No description provided for @aheadWhatIfHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an amount to see how the line changes. Nothing is saved.'**
+  String get aheadWhatIfHint;
+
+  /// No description provided for @aheadWhatIfAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get aheadWhatIfAmount;
+
+  /// No description provided for @aheadWhatIfSignHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a minus for money going out.'**
+  String get aheadWhatIfSignHint;
+
+  /// No description provided for @aheadWhatIfOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'One-off'**
+  String get aheadWhatIfOnce;
+
+  /// No description provided for @aheadWhatIfMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get aheadWhatIfMonthly;
+
+  /// No description provided for @aheadWhatIfResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest point would be {low}, not {base}. You would end at {end}.'**
+  String aheadWhatIfResult(String low, String base, String end);
+
+  /// No description provided for @aheadWhatIfClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get aheadWhatIfClear;
+
+  /// No description provided for @aheadCushionField.
+  ///
+  /// In en, this message translates to:
+  /// **'Cushion'**
+  String get aheadCushionField;
+
   /// No description provided for @prognosisLowestPoint.
   ///
   /// In en, this message translates to:
@@ -1971,6 +2055,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Needs a category'**
   String get needsCategoryChip;
+
+  /// No description provided for @serverSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello! Let\'s set things up'**
+  String get serverSetupTitle;
+
+  /// No description provided for @serverSetupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Three things and FireRaccoon is ready.'**
+  String get serverSetupSubtitle;
+
+  /// No description provided for @serverSetupStepFirefly.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Firefly III'**
+  String get serverSetupStepFirefly;
+
+  /// No description provided for @serverSetupStepYou.
+  ///
+  /// In en, this message translates to:
+  /// **'2. You'**
+  String get serverSetupStepYou;
+
+  /// No description provided for @serverSetupStepLock.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Lock it'**
+  String get serverSetupStepLock;
+
+  /// No description provided for @serverSetupFireflyUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Firefly III URL'**
+  String get serverSetupFireflyUrl;
+
+  /// No description provided for @serverSetupTokenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Firefly personal access token'**
+  String get serverSetupTokenLabel;
+
+  /// No description provided for @serverSetupTokenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste it from Firefly, Options, Profile'**
+  String get serverSetupTokenHint;
+
+  /// No description provided for @serverSetupAdminName.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin name'**
+  String get serverSetupAdminName;
+
+  /// No description provided for @serverSetupAdminPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin password'**
+  String get serverSetupAdminPassword;
+
+  /// No description provided for @serverSetupAdminPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Min 10 characters'**
+  String get serverSetupAdminPasswordHint;
+
+  /// No description provided for @serverSetupDataPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Data password'**
+  String get serverSetupDataPassword;
+
+  /// No description provided for @serverSetupDataPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Seals your data on this device. Write it down, it cannot be recovered.'**
+  String get serverSetupDataPasswordHint;
+
+  /// No description provided for @serverSetupSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create admin and connect'**
+  String get serverSetupSubmit;
+
+  /// No description provided for @serverSetupInsecureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow insecure HTTP'**
+  String get serverSetupInsecureTitle;
+
+  /// No description provided for @serverSetupInsecureHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for a server on your own network'**
+  String get serverSetupInsecureHint;
+
+  /// No description provided for @serverShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get serverShowPassword;
+
+  /// No description provided for @serverHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get serverHidePassword;
+
+  /// No description provided for @serverUnlockUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach server: {error}'**
+  String serverUnlockUnreachable(String error);
+
+  /// No description provided for @serverUnlockLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage locked'**
+  String get serverUnlockLockedTitle;
+
+  /// No description provided for @serverUnlockLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted data was found on this server. Set DATA_PASSWORD in your Docker Compose (or secrets) to the storage password and restart the container. After that, users only sign in with their own account password.'**
+  String get serverUnlockLockedBody;
+
+  /// No description provided for @serverUnlockShowEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency unlock (operator)'**
+  String get serverUnlockShowEmergency;
+
+  /// No description provided for @serverUnlockHideEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide emergency unlock'**
+  String get serverUnlockHideEmergency;
+
+  /// No description provided for @serverUnlockEmergencyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks this process only. Prefer DATA_PASSWORD so the next restart does not need this again.'**
+  String get serverUnlockEmergencyHint;
+
+  /// No description provided for @serverUnlockStoragePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage password'**
+  String get serverUnlockStoragePassword;
+
+  /// No description provided for @serverUnlockOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock once'**
+  String get serverUnlockOnce;
+
+  /// No description provided for @serverUnlockCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create encrypted storage'**
+  String get serverUnlockCreateTitle;
+
+  /// No description provided for @serverUnlockCreateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No encrypted data was found. Choose a storage password, then set the same value as DATA_PASSWORD in Compose so restarts unlock automatically. Users will only enter their account password after that.'**
+  String get serverUnlockCreateBody;
+
+  /// No description provided for @serverUnlockNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New storage password'**
+  String get serverUnlockNewPassword;
+
+  /// No description provided for @serverUnlockNewPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 10 characters'**
+  String get serverUnlockNewPasswordHint;
+
+  /// No description provided for @serverUnlockConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get serverUnlockConfirm;
+
+  /// No description provided for @serverUnlockCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create storage'**
+  String get serverUnlockCreate;
+
+  /// No description provided for @categoriesNeedCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction needs a category.} other{{count} transactions need a category.}}'**
+  String categoriesNeedCategory(int count);
+
+  /// No description provided for @categoriesSortIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort it'**
+  String get categoriesSortIt;
+
+  /// No description provided for @categoriesMoneyOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Money out'**
+  String get categoriesMoneyOut;
+
+  /// No description provided for @categoriesMoneyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Money in'**
+  String get categoriesMoneyIn;
+
+  /// No description provided for @categoriesUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'usual {amount}'**
+  String categoriesUsual(String amount);
 
   /// No description provided for @filtersTooltip.
   ///
@@ -2644,6 +2950,114 @@ abstract class AppLocalizations {
   /// **'Next payment'**
   String get nextPayment;
 
+  /// No description provided for @payeeSortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get payeeSortLabel;
+
+  /// No description provided for @payeeSortSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Most spent'**
+  String get payeeSortSpent;
+
+  /// No description provided for @payeeSortRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get payeeSortRecent;
+
+  /// No description provided for @payeeSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'A to Z'**
+  String get payeeSortName;
+
+  /// No description provided for @payeePayments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment} other{{count} payments}}'**
+  String payeePayments(int count);
+
+  /// No description provided for @payeeLastPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Last paid {date}'**
+  String payeeLastPaid(String date);
+
+  /// No description provided for @payeeEachTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Each time'**
+  String get payeeEachTime;
+
+  /// No description provided for @payeeUsualCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually filed under'**
+  String get payeeUsualCategory;
+
+  /// No description provided for @payeeNeedsCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a category'**
+  String get payeeNeedsCategory;
+
+  /// No description provided for @payeeRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent payments'**
+  String get payeeRecent;
+
+  /// No description provided for @payeeNoPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments yet'**
+  String get payeeNoPayments;
+
+  /// No description provided for @payeeSeeTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'See transactions'**
+  String get payeeSeeTransactions;
+
+  /// No description provided for @payeeMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Month by month'**
+  String get payeeMonthly;
+
+  /// No description provided for @subscriptionsEveryMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get subscriptionsEveryMonth;
+
+  /// No description provided for @subscriptionsEveryYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Every year'**
+  String get subscriptionsEveryYear;
+
+  /// No description provided for @subscriptionsActiveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 subscription} other{{count} subscriptions}}'**
+  String subscriptionsActiveCount(int count);
+
+  /// No description provided for @subscriptionsCalendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}, day by day'**
+  String subscriptionsCalendarTitle(String month);
+
+  /// No description provided for @subscriptionsCalendarLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Money out'**
+  String get subscriptionsCalendarLegend;
+
   /// No description provided for @repeats.
   ///
   /// In en, this message translates to:
@@ -3165,6 +3579,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{current} / {target}'**
   String piggyBankProgress(String current, String target);
+
+  /// No description provided for @jarsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} put aside of {target}, in {count, plural, =1{1 jar} other{{count} jars}}'**
+  String jarsSummary(String saved, String target, int count);
+
+  /// No description provided for @jarFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get jarFull;
+
+  /// No description provided for @jarAddMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Add money'**
+  String get jarAddMoney;
+
+  /// No description provided for @jarTakeOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Take some out'**
+  String get jarTakeOut;
+
+  /// No description provided for @jarUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Jar updated.'**
+  String get jarUpdated;
+
+  /// No description provided for @jarUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the jar: {error}'**
+  String jarUpdateFailed(String error);
 
   /// No description provided for @piggyBanksTitleRaccoon.
   ///
@@ -4834,6 +5284,90 @@ abstract class AppLocalizations {
   /// **'No liabilities found.'**
   String get noLiabilitiesFound;
 
+  /// No description provided for @liabilityOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe'**
+  String get liabilityOwe;
+
+  /// No description provided for @liabilityPaidBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid back'**
+  String get liabilityPaidBack;
+
+  /// No description provided for @liabilityPaidBackOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of {total} paid back'**
+  String liabilityPaidBackOf(String percent, String total);
+
+  /// No description provided for @liabilityInterestAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About {rate} interest'**
+  String liabilityInterestAbout(String rate);
+
+  /// No description provided for @liabilityExtraTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay a little extra each month'**
+  String get liabilityExtraTitle;
+
+  /// No description provided for @liabilityBaselineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked out as {amount} a month over ten years'**
+  String liabilityBaselineNote(String amount);
+
+  /// No description provided for @liabilityPaidOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid off'**
+  String get liabilityPaidOff;
+
+  /// No description provided for @liabilityInterestLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest still to pay'**
+  String get liabilityInterestLeft;
+
+  /// No description provided for @liabilitySoonerBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sooner by'**
+  String get liabilitySoonerBy;
+
+  /// No description provided for @liabilityNeverPaidOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Not at this payment'**
+  String get liabilityNeverPaidOff;
+
+  /// No description provided for @liabilityYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year} other{{count} years}}'**
+  String liabilityYears(int count);
+
+  /// No description provided for @liabilityMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 month} other{{count} months}}'**
+  String liabilityMonths(int count);
+
+  /// No description provided for @liabilityYearByYear.
+  ///
+  /// In en, this message translates to:
+  /// **'What is left, year by year'**
+  String get liabilityYearByYear;
+
+  /// No description provided for @liabilityNoRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an interest rate to see a payoff plan.'**
+  String get liabilityNoRate;
+
   /// No description provided for @liabilityType.
   ///
   /// In en, this message translates to:
@@ -5853,6 +6387,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Older'**
   String get historySectionOlder;
+
+  /// No description provided for @historyStateUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone'**
+  String get historyStateUndone;
+
+  /// No description provided for @historyStateLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get historyStateLatest;
+
+  /// No description provided for @historyYouAreHere.
+  ///
+  /// In en, this message translates to:
+  /// **'You are here'**
+  String get historyYouAreHere;
 
   /// No description provided for @historyEntriesCount.
   ///

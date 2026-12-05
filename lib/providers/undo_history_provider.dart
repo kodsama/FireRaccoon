@@ -947,6 +947,9 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
       targetDate: _readNullableDate(payload, 'targetDate'),
       notes: payload['notes'] as String?,
       objectGroupTitle: payload['objectGroupTitle'] as String?,
+      currentAmounts: (payload['currentAmounts'] as Map<String, Object?>?)?.map(
+        (id, v) => MapEntry(id, (v as num).toDouble()),
+      ),
     );
   }
 

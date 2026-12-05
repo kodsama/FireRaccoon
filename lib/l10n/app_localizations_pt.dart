@@ -945,6 +945,53 @@ class AppLocalizationsPt extends AppLocalizations {
   String get aheadTitle => 'Adiante';
 
   @override
+  String get aheadCushionTitle => 'A sua almofada';
+
+  @override
+  String get aheadCushionHint => 'O saldo abaixo do qual nunca quer ficar.';
+
+  @override
+  String get aheadCushionBelow => 'Fica abaixo da sua almofada';
+
+  @override
+  String get aheadCushionAbove => 'Fica acima da sua almofada';
+
+  @override
+  String aheadCushionLine(String amount) {
+    return 'A sua almofada, $amount';
+  }
+
+  @override
+  String get aheadWhatIfTitle => 'E se?';
+
+  @override
+  String get aheadWhatIfHint =>
+      'Junte um valor para ver como a linha muda. Nada é guardado.';
+
+  @override
+  String get aheadWhatIfAmount => 'Valor';
+
+  @override
+  String get aheadWhatIfSignHint => 'Use um menos para dinheiro que sai.';
+
+  @override
+  String get aheadWhatIfOnce => 'Uma vez';
+
+  @override
+  String get aheadWhatIfMonthly => 'Todos os meses';
+
+  @override
+  String aheadWhatIfResult(String low, String base, String end) {
+    return 'O ponto mais baixo seria $low, em vez de $base. Terminaria em $end.';
+  }
+
+  @override
+  String get aheadWhatIfClear => 'Limpar';
+
+  @override
+  String get aheadCushionField => 'Almofada';
+
+  @override
   String get prognosisLowestPoint => 'Ponto mais baixo';
 
   @override
@@ -1045,6 +1092,135 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get needsCategoryChip => 'Precisa de categoria';
+
+  @override
+  String get serverSetupTitle => 'Olá! Vamos configurar tudo';
+
+  @override
+  String get serverSetupSubtitle => 'Três passos e o FireRaccoon está pronto.';
+
+  @override
+  String get serverSetupStepFirefly => '1. Firefly III';
+
+  @override
+  String get serverSetupStepYou => '2. Você';
+
+  @override
+  String get serverSetupStepLock => '3. Proteger';
+
+  @override
+  String get serverSetupFireflyUrl => 'URL do Firefly III';
+
+  @override
+  String get serverSetupTokenLabel => 'Token de acesso pessoal do Firefly';
+
+  @override
+  String get serverSetupTokenHint => 'Cole a partir do Firefly, Opções, Perfil';
+
+  @override
+  String get serverSetupAdminName => 'Nome do administrador';
+
+  @override
+  String get serverSetupAdminPassword => 'Senha do administrador';
+
+  @override
+  String get serverSetupAdminPasswordHint => 'Mínimo de 10 caracteres';
+
+  @override
+  String get serverSetupDataPassword => 'Senha dos dados';
+
+  @override
+  String get serverSetupDataPasswordHint =>
+      'Protege seus dados neste dispositivo. Anote, ele não pode ser recuperado.';
+
+  @override
+  String get serverSetupSubmit => 'Criar administrador e conectar';
+
+  @override
+  String get serverSetupInsecureTitle => 'Permitir HTTP inseguro';
+
+  @override
+  String get serverSetupInsecureHint =>
+      'Apenas para um servidor na sua própria rede';
+
+  @override
+  String get serverShowPassword => 'Mostrar senha';
+
+  @override
+  String get serverHidePassword => 'Ocultar senha';
+
+  @override
+  String serverUnlockUnreachable(String error) {
+    return 'Não foi possível alcançar o servidor: $error';
+  }
+
+  @override
+  String get serverUnlockLockedTitle => 'Armazenamento bloqueado';
+
+  @override
+  String get serverUnlockLockedBody =>
+      'Foram encontrados dados criptografados neste servidor. Defina DATA_PASSWORD no seu Docker Compose (ou nos secrets) com a senha do armazenamento e reinicie o contêiner. Depois disso, os usuários entram apenas com a senha da própria conta.';
+
+  @override
+  String get serverUnlockShowEmergency =>
+      'Desbloqueio de emergência (operador)';
+
+  @override
+  String get serverUnlockHideEmergency => 'Ocultar desbloqueio de emergência';
+
+  @override
+  String get serverUnlockEmergencyHint =>
+      'Desbloqueia apenas este processo. Prefira DATA_PASSWORD para não precisar repetir na próxima reinicialização.';
+
+  @override
+  String get serverUnlockStoragePassword => 'Senha do armazenamento';
+
+  @override
+  String get serverUnlockOnce => 'Desbloquear uma vez';
+
+  @override
+  String get serverUnlockCreateTitle => 'Criar armazenamento criptografado';
+
+  @override
+  String get serverUnlockCreateBody =>
+      'Nenhum dado criptografado foi encontrado. Escolha uma senha de armazenamento e defina o mesmo valor em DATA_PASSWORD no Compose, para que as reinicializações desbloqueiem sozinhas. Depois disso, os usuários informam apenas a senha da própria conta.';
+
+  @override
+  String get serverUnlockNewPassword => 'Nova senha do armazenamento';
+
+  @override
+  String get serverUnlockNewPasswordHint => 'Pelo menos 10 caracteres';
+
+  @override
+  String get serverUnlockConfirm => 'Confirmar senha';
+
+  @override
+  String get serverUnlockCreate => 'Criar armazenamento';
+
+  @override
+  String categoriesNeedCategory(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transações precisam de categoria.',
+      one: '1 transação precisa de categoria.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoriesSortIt => 'Resolver';
+
+  @override
+  String get categoriesMoneyOut => 'Dinheiro que saiu';
+
+  @override
+  String get categoriesMoneyIn => 'Dinheiro que entrou';
+
+  @override
+  String categoriesUsual(String amount) {
+    return 'habitual $amount';
+  }
 
   @override
   String get filtersTooltip => 'Filtros';
@@ -1443,6 +1619,80 @@ class AppLocalizationsPt extends AppLocalizations {
   String get nextPayment => 'Próximo pagamento';
 
   @override
+  String get payeeSortLabel => 'Ordenar';
+
+  @override
+  String get payeeSortSpent => 'Mais gasto';
+
+  @override
+  String get payeeSortRecent => 'Recente';
+
+  @override
+  String get payeeSortName => 'A a Z';
+
+  @override
+  String payeePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pagamentos',
+      one: '1 pagamento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payeeLastPaid(String date) {
+    return 'Último pagamento em $date';
+  }
+
+  @override
+  String get payeeEachTime => 'Cada vez';
+
+  @override
+  String get payeeUsualCategory => 'Normalmente em';
+
+  @override
+  String get payeeNeedsCategory => 'Precisa de categoria';
+
+  @override
+  String get payeeRecent => 'Pagamentos recentes';
+
+  @override
+  String get payeeNoPayments => 'Ainda sem pagamentos';
+
+  @override
+  String get payeeSeeTransactions => 'Ver transações';
+
+  @override
+  String get payeeMonthly => 'Mês a mês';
+
+  @override
+  String get subscriptionsEveryMonth => 'Todos os meses';
+
+  @override
+  String get subscriptionsEveryYear => 'Todos os anos';
+
+  @override
+  String subscriptionsActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count assinaturas',
+      one: '1 assinatura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subscriptionsCalendarTitle(String month) {
+    return '$month, dia a dia';
+  }
+
+  @override
+  String get subscriptionsCalendarLegend => 'Dinheiro que sai';
+
+  @override
   String get repeats => 'Repeats';
 
   @override
@@ -1738,6 +1988,34 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String piggyBankProgress(String current, String target) {
     return '$current / $target';
+  }
+
+  @override
+  String jarsSummary(String saved, String target, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mealheiros',
+      one: '1 mealheiro',
+    );
+    return '$saved guardados de $target, em $_temp0';
+  }
+
+  @override
+  String get jarFull => 'Cheio';
+
+  @override
+  String get jarAddMoney => 'Adicionar dinheiro';
+
+  @override
+  String get jarTakeOut => 'Tirar um pouco';
+
+  @override
+  String get jarUpdated => 'Mealheiro atualizado.';
+
+  @override
+  String jarUpdateFailed(String error) {
+    return 'Não foi possível atualizar o mealheiro: $error';
   }
 
   @override
@@ -2699,6 +2977,71 @@ class AppLocalizationsPt extends AppLocalizations {
   String get noLiabilitiesFound => 'No liabilities found.';
 
   @override
+  String get liabilityOwe => 'Você deve';
+
+  @override
+  String get liabilityPaidBack => 'Já pago';
+
+  @override
+  String liabilityPaidBackOf(String percent, String total) {
+    return '$percent% de $total pago';
+  }
+
+  @override
+  String liabilityInterestAbout(String rate) {
+    return 'Cerca de $rate de juros';
+  }
+
+  @override
+  String get liabilityExtraTitle => 'Pague um pouco a mais por mês';
+
+  @override
+  String liabilityBaselineNote(String amount) {
+    return 'Calculado como $amount por mês em dez anos';
+  }
+
+  @override
+  String get liabilityPaidOff => 'Quitado em';
+
+  @override
+  String get liabilityInterestLeft => 'Juros ainda a pagar';
+
+  @override
+  String get liabilitySoonerBy => 'Mais cedo em';
+
+  @override
+  String get liabilityNeverPaidOff => 'Não quita com esse valor';
+
+  @override
+  String liabilityYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count anos',
+      one: '1 ano',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String liabilityMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meses',
+      one: '1 mês',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get liabilityYearByYear => 'O que resta, ano a ano';
+
+  @override
+  String get liabilityNoRate =>
+      'Informe uma taxa de juros para ver o plano de quitação.';
+
+  @override
   String get liabilityType => 'Liability type';
 
   @override
@@ -3284,6 +3627,15 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get historySectionOlder => 'Mais antigo';
+
+  @override
+  String get historyStateUndone => 'Desfeito';
+
+  @override
+  String get historyStateLatest => 'Mais recente';
+
+  @override
+  String get historyYouAreHere => 'Você está aqui';
 
   @override
   String historyEntriesCount(int count, int limit) {

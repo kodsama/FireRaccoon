@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../theme/app_theme.dart';
+import '../providers/dashboard_stats_providers.dart';
 import '../providers/data_providers.dart';
 import '../providers/people_providers.dart';
 import '../providers/account_classification_provider.dart';
@@ -16,7 +17,9 @@ import '../router/route_query.dart';
 import '../utils/app_feedback.dart';
 import '../utils/search_filter.dart';
 import '../utils/create_flows.dart';
+import '../widgets/account_edit_dialog.dart';
 import '../widgets/account_list_panel.dart';
+import '../widgets/accounts_detail_panel.dart';
 import '../widgets/entity_screen_header.dart';
 import '../widgets/entity_section_title.dart';
 import '../widgets/show_inactive_accounts_toggle.dart';
@@ -102,6 +105,7 @@ class AccountsScreen extends ConsumerWidget {
               .where((a) => a.matchesSearch(searchQuery))
               .toList();
 
+          final wide = MediaQuery.sizeOf(context).width >= 1100;
           final isAll = typeFilter == AccountTypeFilter.all;
 
           final showAssets = isAll
@@ -126,6 +130,36 @@ class AccountsScreen extends ConsumerWidget {
               showCreditCards ||
               showInvestment ||
               showLiabilities;
+
+          final selected = wide
+              ? accounts.where((a) => a.name == expandedAccount).firstOrNull
+              : null;
+
+          Widget board(Widget content) => selected == null
+              ? content
+              : Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: content),
+                    const SizedBox(width: 24),
+                    SizedBox(
+                      width: 380,
+                      child: AccountsDetailPanel(
+                        account: selected,
+                        prognosis: ref
+                            .watch(accountPrognosisProvider)
+                            .forAccount(selected.id),
+                        format: format,
+                        onEdit: () => showAccountEditDialog(
+                          context: context,
+                          ref: ref,
+                          account: selected,
+                        ),
+                        onDelete: () => _deleteAccount(context, ref, selected),
+                      ),
+                    ),
+                  ],
+                );
 
           return SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -164,135 +198,147 @@ class AccountsScreen extends ConsumerWidget {
                     const _BalanceDateChip(),
                   ],
                 ),
-                if (!hasAnyCategoryToShow) ...[
-                  const SizedBox(height: 24),
-                  Text(l10n.noAccountsFound),
-                ],
-                if (showAssets) ...[
-                  const SizedBox(height: 24),
-                  EntitySectionTitle(title: fun.assetAccounts),
-                  const SizedBox(height: 16),
-                  if (assetAccounts.isEmpty)
-                    Text(l10n.noAccountsFound)
-                  else
-                    AccountListPanel(
-                      accounts: assetAccounts,
-                      expandedAccountName: expandedAccount,
-                      format: format,
-                      emptyLabel: l10n.noAccountsFound,
-                      emptyTransactionsLabel: l10n.noTransactionsForAccount,
-                      onToggleExpand: (account, isExpanded) =>
-                          _toggleAccountExpand(
-                            context,
-                            typeFilter,
-                            showInactive,
-                            account,
-                            isExpanded,
+                board(
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (!hasAnyCategoryToShow) ...[
+                        const SizedBox(height: 24),
+                        Text(l10n.noAccountsFound),
+                      ],
+                      if (showAssets) ...[
+                        const SizedBox(height: 24),
+                        EntitySectionTitle(title: fun.assetAccounts),
+                        const SizedBox(height: 16),
+                        if (assetAccounts.isEmpty)
+                          Text(l10n.noAccountsFound)
+                        else
+                          AccountListPanel(
+                            accounts: assetAccounts,
+                            expandedAccountName: wide ? null : expandedAccount,
+                            format: format,
+                            emptyLabel: l10n.noAccountsFound,
+                            emptyTransactionsLabel:
+                                l10n.noTransactionsForAccount,
+                            onToggleExpand: (account, isExpanded) =>
+                                _toggleAccountExpand(
+                                  context,
+                                  typeFilter,
+                                  showInactive,
+                                  account,
+                                  expandedAccount == account.name,
+                                ),
+                            onDelete: (account) =>
+                                _deleteAccount(context, ref, account),
                           ),
-                      onDelete: (account) =>
-                          _deleteAccount(context, ref, account),
-                    ),
-                ],
-                if (showSavings) ...[
-                  const SizedBox(height: 32),
-                  EntitySectionTitle(title: fun.savingsAccounts),
-                  const SizedBox(height: 16),
-                  if (savingsAccounts.isEmpty)
-                    Text(l10n.noAccountsFound)
-                  else
-                    AccountListPanel(
-                      accounts: savingsAccounts,
-                      expandedAccountName: expandedAccount,
-                      format: format,
-                      emptyLabel: l10n.noAccountsFound,
-                      emptyTransactionsLabel: l10n.noTransactionsForAccount,
-                      onToggleExpand: (account, isExpanded) =>
-                          _toggleAccountExpand(
-                            context,
-                            typeFilter,
-                            showInactive,
-                            account,
-                            isExpanded,
+                      ],
+                      if (showSavings) ...[
+                        const SizedBox(height: 32),
+                        EntitySectionTitle(title: fun.savingsAccounts),
+                        const SizedBox(height: 16),
+                        if (savingsAccounts.isEmpty)
+                          Text(l10n.noAccountsFound)
+                        else
+                          AccountListPanel(
+                            accounts: savingsAccounts,
+                            expandedAccountName: wide ? null : expandedAccount,
+                            format: format,
+                            emptyLabel: l10n.noAccountsFound,
+                            emptyTransactionsLabel:
+                                l10n.noTransactionsForAccount,
+                            onToggleExpand: (account, isExpanded) =>
+                                _toggleAccountExpand(
+                                  context,
+                                  typeFilter,
+                                  showInactive,
+                                  account,
+                                  expandedAccount == account.name,
+                                ),
+                            onDelete: (account) =>
+                                _deleteAccount(context, ref, account),
                           ),
-                      onDelete: (account) =>
-                          _deleteAccount(context, ref, account),
-                    ),
-                ],
-                if (showCreditCards) ...[
-                  const SizedBox(height: 32),
-                  EntitySectionTitle(title: fun.creditCardAccounts),
-                  const SizedBox(height: 16),
-                  if (creditCards.isEmpty)
-                    Text(l10n.noAccountsFound)
-                  else
-                    AccountListPanel(
-                      accounts: creditCards,
-                      expandedAccountName: expandedAccount,
-                      format: format,
-                      emptyLabel: l10n.noAccountsFound,
-                      emptyTransactionsLabel: l10n.noTransactionsForAccount,
-                      onToggleExpand: (account, isExpanded) =>
-                          _toggleAccountExpand(
-                            context,
-                            typeFilter,
-                            showInactive,
-                            account,
-                            isExpanded,
+                      ],
+                      if (showCreditCards) ...[
+                        const SizedBox(height: 32),
+                        EntitySectionTitle(title: fun.creditCardAccounts),
+                        const SizedBox(height: 16),
+                        if (creditCards.isEmpty)
+                          Text(l10n.noAccountsFound)
+                        else
+                          AccountListPanel(
+                            accounts: creditCards,
+                            expandedAccountName: wide ? null : expandedAccount,
+                            format: format,
+                            emptyLabel: l10n.noAccountsFound,
+                            emptyTransactionsLabel:
+                                l10n.noTransactionsForAccount,
+                            onToggleExpand: (account, isExpanded) =>
+                                _toggleAccountExpand(
+                                  context,
+                                  typeFilter,
+                                  showInactive,
+                                  account,
+                                  expandedAccount == account.name,
+                                ),
+                            onDelete: (account) =>
+                                _deleteAccount(context, ref, account),
                           ),
-                      onDelete: (account) =>
-                          _deleteAccount(context, ref, account),
-                    ),
-                ],
-                if (showInvestment) ...[
-                  const SizedBox(height: 32),
-                  EntitySectionTitle(title: 'Investment Accounts'),
-                  const SizedBox(height: 16),
-                  if (investmentAccounts.isEmpty)
-                    Text(l10n.noAccountsFound)
-                  else
-                    AccountListPanel(
-                      accounts: investmentAccounts,
-                      expandedAccountName: expandedAccount,
-                      format: format,
-                      emptyLabel: l10n.noAccountsFound,
-                      emptyTransactionsLabel: l10n.noTransactionsForAccount,
-                      onToggleExpand: (account, isExpanded) =>
-                          _toggleAccountExpand(
-                            context,
-                            typeFilter,
-                            showInactive,
-                            account,
-                            isExpanded,
+                      ],
+                      if (showInvestment) ...[
+                        const SizedBox(height: 32),
+                        EntitySectionTitle(title: 'Investment Accounts'),
+                        const SizedBox(height: 16),
+                        if (investmentAccounts.isEmpty)
+                          Text(l10n.noAccountsFound)
+                        else
+                          AccountListPanel(
+                            accounts: investmentAccounts,
+                            expandedAccountName: wide ? null : expandedAccount,
+                            format: format,
+                            emptyLabel: l10n.noAccountsFound,
+                            emptyTransactionsLabel:
+                                l10n.noTransactionsForAccount,
+                            onToggleExpand: (account, isExpanded) =>
+                                _toggleAccountExpand(
+                                  context,
+                                  typeFilter,
+                                  showInactive,
+                                  account,
+                                  expandedAccount == account.name,
+                                ),
+                            onDelete: (account) =>
+                                _deleteAccount(context, ref, account),
                           ),
-                      onDelete: (account) =>
-                          _deleteAccount(context, ref, account),
-                    ),
-                ],
-                if (showLiabilities) ...[
-                  const SizedBox(height: 32),
-                  EntitySectionTitle(title: l10n.liabilityAccounts),
-                  const SizedBox(height: 16),
-                  if (liabilities.isEmpty)
-                    Text(l10n.noAccountsFound)
-                  else
-                    AccountListPanel(
-                      accounts: liabilities,
-                      expandedAccountName: expandedAccount,
-                      format: format,
-                      emptyLabel: l10n.noAccountsFound,
-                      emptyTransactionsLabel: l10n.noTransactionsForAccount,
-                      onToggleExpand: (account, isExpanded) =>
-                          _toggleAccountExpand(
-                            context,
-                            typeFilter,
-                            showInactive,
-                            account,
-                            isExpanded,
+                      ],
+                      if (showLiabilities) ...[
+                        const SizedBox(height: 32),
+                        EntitySectionTitle(title: l10n.liabilityAccounts),
+                        const SizedBox(height: 16),
+                        if (liabilities.isEmpty)
+                          Text(l10n.noAccountsFound)
+                        else
+                          AccountListPanel(
+                            accounts: liabilities,
+                            expandedAccountName: wide ? null : expandedAccount,
+                            format: format,
+                            emptyLabel: l10n.noAccountsFound,
+                            emptyTransactionsLabel:
+                                l10n.noTransactionsForAccount,
+                            onToggleExpand: (account, isExpanded) =>
+                                _toggleAccountExpand(
+                                  context,
+                                  typeFilter,
+                                  showInactive,
+                                  account,
+                                  expandedAccount == account.name,
+                                ),
+                            onDelete: (account) =>
+                                _deleteAccount(context, ref, account),
                           ),
-                      onDelete: (account) =>
-                          _deleteAccount(context, ref, account),
-                    ),
-                ],
+                      ],
+                    ],
+                  ),
+                ),
               ],
             ),
           );

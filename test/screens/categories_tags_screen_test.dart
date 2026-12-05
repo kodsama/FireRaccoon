@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:fireraccoon/router/categories_tags_route.dart';
 import 'package:fireraccoon/screens/categories_tags_screen.dart';
+import 'package:fireraccoon/widgets/category_table.dart';
+import 'package:fireraccoon/widgets/period_selector.dart';
 
 import '../helpers/dialog_test_helpers.dart';
 import '../helpers/screen_test_app.dart';
@@ -120,5 +122,24 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Link Category: "Food"'), findsOneWidget);
+  });
+
+  testWidgets('categories split into money out and money in', (tester) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const CategoriesTagsScreen(),
+        initialLocation: CategoriesTagsRoute.location(),
+        extraRoutes: [categoriesTagsRoute()],
+        fireflyService: buildDialogFireflyService(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(CategoryTable), findsOneWidget);
+    expect(find.text('Money out'), findsOneWidget);
+    expect(find.byType(PeriodSelector), findsNothing);
   });
 }

@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,7 +13,9 @@ import '../router/route_query.dart';
 import '../router/transactions_route.dart';
 import '../theme/app_theme.dart';
 import '../utils/app_feedback.dart';
+import '../utils/locale_formatting.dart';
 import '../widgets/category_form_dialog.dart';
+import '../widgets/category_table.dart';
 import '../widgets/tag_form_dialog.dart';
 import '../widgets/confirmation_dialog.dart';
 import '../widgets/entity_header_actions.dart';
@@ -134,13 +137,35 @@ class CategoriesTagsScreen extends ConsumerWidget {
                       ),
                     );
                   }
-                  return EntityListLayout(
-                    gridItems: filtered
-                        .map((c) => _CategoryCard(category: c))
-                        .toList(),
-                    compactItems: filtered
-                        .map((c) => _CategoryRow(category: c))
-                        .toList(),
+                  final all = ref.watch(transactionsProvider).value ?? const [];
+                  final missing = uncategorisedCount(all);
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (missing > 0 && searchQuery.isEmpty) ...[
+                        UncategorisedBanner(
+                          count: missing,
+                          onSort: () => context.go(
+                            TransactionsRoute.location(
+                              missingFields: const {TransactionField.category},
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                      ],
+                      CategoryTable(
+                        categories: filtered,
+                        flows: categoryFlowsFor(all, clock.now()),
+                        currencySymbol:
+                            ref.watch(primaryCurrencyProvider).value?.symbol ??
+                            '',
+                        format: ref.watch(localeFormattingProvider),
+                        onOpen: (c) => context.go(
+                          TransactionsRoute.location(categories: [c.name]),
+                        ),
+                        actionsFor: (c) => _CategoryActions(category: c),
+                      ),
+                    ],
                   );
                 },
               )
@@ -186,9 +211,9 @@ class CategoriesTagsScreen extends ConsumerWidget {
   }
 }
 
-class _CategoryCard extends ConsumerWidget {
+class _CategoryActions extends ConsumerWidget {
   final Category category;
-  const _CategoryCard({required this.category});
+  const _CategoryActions({required this.category});
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
     final confirmed = await showConfirmationDialog(
@@ -215,161 +240,19 @@ class _CategoryCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = context.colors;
-
-    return Card(
-      color: colors.surface,
-      elevation: 0,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(22),
-        side: BorderSide(color: colors.border, width: 1.5),
+    return EntityHeaderActions(
+      onLink: () => showEntityLinkingDialog(
+        context: context,
+        ref: ref,
+        sourceType: EntityLinkingSourceType.category,
+        sourceName: category.name,
       ),
-      child: InkWell(
-        onTap: () =>
-            context.go(TransactionsRoute.location(categories: [category.name])),
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: colors.accent.acc.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Icon(
-                      LucideIcons.folder,
-                      color: colors.accent.acc,
-                      size: 20,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      category.name,
-                      style: TextStyle(
-                        fontFamily: AppTypography.headingFont,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 16,
-                        color: colors.text,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  EntityHeaderActions(
-                    onLink: () => showEntityLinkingDialog(
-                      context: context,
-                      ref: ref,
-                      sourceType: EntityLinkingSourceType.category,
-                      sourceName: category.name,
-                    ),
-                    onEdit: () => showCategoryFormDialog(
-                      context: context,
-                      ref: ref,
-                      category: category,
-                    ),
-                    onDelete: () => _delete(context, ref),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
+      onEdit: () => showCategoryFormDialog(
+        context: context,
+        ref: ref,
+        category: category,
       ),
-    );
-  }
-}
-
-class _CategoryRow extends ConsumerWidget {
-  final Category category;
-  const _CategoryRow({required this.category});
-
-  Future<void> _delete(BuildContext context, WidgetRef ref) async {
-    final confirmed = await showConfirmationDialog(
-      context: context,
-      title: 'Delete Category',
-      message:
-          'Are you sure you want to delete the category "${category.name}"? It will be removed from all transactions.',
-      confirmLabel: 'Delete Category',
-    );
-    if (confirmed == true) {
-      final service = ref.read(apiServiceProvider);
-      if (service != null) {
-        try {
-          await service.deleteCategory(category.id);
-          ref.invalidate(categoriesProvider);
-        } catch (e) {
-          if (context.mounted) {
-            reportError(context, 'Failed to delete category: $e');
-          }
-        }
-      }
-    }
-  }
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final colors = context.colors;
-
-    return Material(
-      color: colors.surface,
-      borderRadius: BorderRadius.circular(12),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () =>
-            context.go(TransactionsRoute.location(categories: [category.name])),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: colors.border),
-          ),
-          child: Row(
-            children: [
-              Icon(LucideIcons.folder, color: colors.accent.acc, size: 18),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  category.name,
-                  style: TextStyle(
-                    fontFamily: AppTypography.headingFont,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 14,
-                    color: colors.text,
-                  ),
-                ),
-              ),
-              EntityHeaderActions(
-                onLink: () => showEntityLinkingDialog(
-                  context: context,
-                  ref: ref,
-                  sourceType: EntityLinkingSourceType.category,
-                  sourceName: category.name,
-                ),
-                onEdit: () => showCategoryFormDialog(
-                  context: context,
-                  ref: ref,
-                  category: category,
-                ),
-                onDelete: () => _delete(context, ref),
-              ),
-            ],
-          ),
-        ),
-      ),
+      onDelete: () => _delete(context, ref),
     );
   }
 }

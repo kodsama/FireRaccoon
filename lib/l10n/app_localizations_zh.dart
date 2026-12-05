@@ -933,6 +933,52 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aheadTitle => '未来展望';
 
   @override
+  String get aheadCushionTitle => '你的缓冲金';
+
+  @override
+  String get aheadCushionHint => '你不希望余额低于的底线。';
+
+  @override
+  String get aheadCushionBelow => '会跌破你的缓冲金';
+
+  @override
+  String get aheadCushionAbove => '保持在缓冲金之上';
+
+  @override
+  String aheadCushionLine(String amount) {
+    return '你的缓冲金,$amount';
+  }
+
+  @override
+  String get aheadWhatIfTitle => '如果呢?';
+
+  @override
+  String get aheadWhatIfHint => '输入一个金额,看看曲线怎么变。不会保存。';
+
+  @override
+  String get aheadWhatIfAmount => '金额';
+
+  @override
+  String get aheadWhatIfSignHint => '支出请用负数。';
+
+  @override
+  String get aheadWhatIfOnce => '一次性';
+
+  @override
+  String get aheadWhatIfMonthly => '每月';
+
+  @override
+  String aheadWhatIfResult(String low, String base, String end) {
+    return '最低点将是 $low,而不是 $base。最终余额为 $end。';
+  }
+
+  @override
+  String get aheadWhatIfClear => '清除';
+
+  @override
+  String get aheadCushionField => '缓冲金';
+
+  @override
   String get prognosisLowestPoint => '最低点';
 
   @override
@@ -1033,6 +1079,131 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get needsCategoryChip => '需要分类';
+
+  @override
+  String get serverSetupTitle => '你好！我们来完成设置';
+
+  @override
+  String get serverSetupSubtitle => '三步之后 FireRaccoon 就可以使用了。';
+
+  @override
+  String get serverSetupStepFirefly => '1. Firefly III';
+
+  @override
+  String get serverSetupStepYou => '2. 你';
+
+  @override
+  String get serverSetupStepLock => '3. 加锁';
+
+  @override
+  String get serverSetupFireflyUrl => 'Firefly III 地址';
+
+  @override
+  String get serverSetupTokenLabel => 'Firefly 个人访问令牌';
+
+  @override
+  String get serverSetupTokenHint => '从 Firefly 的“选项”“个人资料”中粘贴';
+
+  @override
+  String get serverSetupAdminName => '管理员名称';
+
+  @override
+  String get serverSetupAdminPassword => '管理员密码';
+
+  @override
+  String get serverSetupAdminPasswordHint => '至少 10 个字符';
+
+  @override
+  String get serverSetupDataPassword => '数据密码';
+
+  @override
+  String get serverSetupDataPasswordHint => '用于加密此设备上的数据。请记下来，丢失后无法找回。';
+
+  @override
+  String get serverSetupSubmit => '创建管理员并连接';
+
+  @override
+  String get serverSetupInsecureTitle => '允许不安全的 HTTP';
+
+  @override
+  String get serverSetupInsecureHint => '仅适用于您自己网络中的服务器';
+
+  @override
+  String get serverShowPassword => '显示密码';
+
+  @override
+  String get serverHidePassword => '隐藏密码';
+
+  @override
+  String serverUnlockUnreachable(String error) {
+    return '无法连接服务器：$error';
+  }
+
+  @override
+  String get serverUnlockLockedTitle => '存储已锁定';
+
+  @override
+  String get serverUnlockLockedBody =>
+      '在此服务器上发现了加密数据。请在 Docker Compose（或 secrets）中将 DATA_PASSWORD 设为存储密码，然后重启容器。之后用户只需用自己的账户密码登录。';
+
+  @override
+  String get serverUnlockShowEmergency => '紧急解锁（运维人员）';
+
+  @override
+  String get serverUnlockHideEmergency => '隐藏紧急解锁';
+
+  @override
+  String get serverUnlockEmergencyHint =>
+      '仅解锁当前进程。建议使用 DATA_PASSWORD，这样下次重启时就不必再次操作。';
+
+  @override
+  String get serverUnlockStoragePassword => '存储密码';
+
+  @override
+  String get serverUnlockOnce => '仅解锁一次';
+
+  @override
+  String get serverUnlockCreateTitle => '创建加密存储';
+
+  @override
+  String get serverUnlockCreateBody =>
+      '未发现加密数据。请设置一个存储密码，并在 Compose 中将 DATA_PASSWORD 设为相同的值，这样重启时会自动解锁。之后用户只需输入自己的账户密码。';
+
+  @override
+  String get serverUnlockNewPassword => '新的存储密码';
+
+  @override
+  String get serverUnlockNewPasswordHint => '至少 10 个字符';
+
+  @override
+  String get serverUnlockConfirm => '确认密码';
+
+  @override
+  String get serverUnlockCreate => '创建存储';
+
+  @override
+  String categoriesNeedCategory(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '有 $count 笔交易需要分类。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoriesSortIt => '去整理';
+
+  @override
+  String get categoriesMoneyOut => '支出';
+
+  @override
+  String get categoriesMoneyIn => '收入';
+
+  @override
+  String categoriesUsual(String amount) {
+    return '通常 $amount';
+  }
 
   @override
   String get filtersTooltip => '筛选';
@@ -1413,6 +1584,78 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nextPayment => '下次付款';
 
   @override
+  String get payeeSortLabel => '排序';
+
+  @override
+  String get payeeSortSpent => '花费最多';
+
+  @override
+  String get payeeSortRecent => '最近';
+
+  @override
+  String get payeeSortName => '按名称';
+
+  @override
+  String payeePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 笔付款',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payeeLastPaid(String date) {
+    return '最近一次付款 $date';
+  }
+
+  @override
+  String get payeeEachTime => '每次';
+
+  @override
+  String get payeeUsualCategory => '通常归入';
+
+  @override
+  String get payeeNeedsCategory => '需要分类';
+
+  @override
+  String get payeeRecent => '最近付款';
+
+  @override
+  String get payeeNoPayments => '还没有付款';
+
+  @override
+  String get payeeSeeTransactions => '查看交易';
+
+  @override
+  String get payeeMonthly => '按月统计';
+
+  @override
+  String get subscriptionsEveryMonth => '每月';
+
+  @override
+  String get subscriptionsEveryYear => '每年';
+
+  @override
+  String subscriptionsActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个订阅',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subscriptionsCalendarTitle(String month) {
+    return '$month，逐日查看';
+  }
+
+  @override
+  String get subscriptionsCalendarLegend => '支出';
+
+  @override
   String get repeats => '重复';
 
   @override
@@ -1697,6 +1940,28 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String piggyBankProgress(String current, String target) {
     return '$current / $target';
+  }
+
+  @override
+  String jarsSummary(String saved, String target, int count) {
+    return '已存 $saved,目标 $target,共 $count 个存钱罐';
+  }
+
+  @override
+  String get jarFull => '已满';
+
+  @override
+  String get jarAddMoney => '存入';
+
+  @override
+  String get jarTakeOut => '取出一些';
+
+  @override
+  String get jarUpdated => '存钱罐已更新。';
+
+  @override
+  String jarUpdateFailed(String error) {
+    return '无法更新存钱罐:$error';
   }
 
   @override
@@ -2639,6 +2904,58 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noLiabilitiesFound => '未找到负债。';
 
   @override
+  String get liabilityOwe => '待还金额';
+
+  @override
+  String get liabilityPaidBack => '已还';
+
+  @override
+  String liabilityPaidBackOf(String percent, String total) {
+    return '$total中已还$percent%';
+  }
+
+  @override
+  String liabilityInterestAbout(String rate) {
+    return '利息约$rate';
+  }
+
+  @override
+  String get liabilityExtraTitle => '每月多还一点';
+
+  @override
+  String liabilityBaselineNote(String amount) {
+    return '按十年每月$amount估算';
+  }
+
+  @override
+  String get liabilityPaidOff => '还清时间';
+
+  @override
+  String get liabilityInterestLeft => '还需支付的利息';
+
+  @override
+  String get liabilitySoonerBy => '提前';
+
+  @override
+  String get liabilityNeverPaidOff => '按此金额无法还清';
+
+  @override
+  String liabilityYears(int count) {
+    return '$count年';
+  }
+
+  @override
+  String liabilityMonths(int count) {
+    return '$count个月';
+  }
+
+  @override
+  String get liabilityYearByYear => '每年剩余金额';
+
+  @override
+  String get liabilityNoRate => '添加利率即可查看还款计划。';
+
+  @override
   String get liabilityType => '负债类型';
 
   @override
@@ -3178,6 +3495,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get historySectionOlder => '更早';
+
+  @override
+  String get historyStateUndone => '已撤销';
+
+  @override
+  String get historyStateLatest => '最新';
+
+  @override
+  String get historyYouAreHere => '当前位置';
 
   @override
   String historyEntriesCount(int count, int limit) {

@@ -945,6 +945,55 @@ class AppLocalizationsFr extends AppLocalizations {
   String get aheadTitle => 'À venir';
 
   @override
+  String get aheadCushionTitle => 'Votre coussin';
+
+  @override
+  String get aheadCushionHint =>
+      'Le solde sous lequel vous ne voulez jamais descendre.';
+
+  @override
+  String get aheadCushionBelow => 'Passe sous votre coussin';
+
+  @override
+  String get aheadCushionAbove => 'Reste au-dessus de votre coussin';
+
+  @override
+  String aheadCushionLine(String amount) {
+    return 'Votre coussin, $amount';
+  }
+
+  @override
+  String get aheadWhatIfTitle => 'Et si ?';
+
+  @override
+  String get aheadWhatIfHint =>
+      'Ajoutez un montant pour voir la courbe changer. Rien n\'est enregistré.';
+
+  @override
+  String get aheadWhatIfAmount => 'Montant';
+
+  @override
+  String get aheadWhatIfSignHint =>
+      'Mettez un moins pour une sortie d\'argent.';
+
+  @override
+  String get aheadWhatIfOnce => 'Une fois';
+
+  @override
+  String get aheadWhatIfMonthly => 'Chaque mois';
+
+  @override
+  String aheadWhatIfResult(String low, String base, String end) {
+    return 'Le point le plus bas serait $low, au lieu de $base. Vous finiriez à $end.';
+  }
+
+  @override
+  String get aheadWhatIfClear => 'Effacer';
+
+  @override
+  String get aheadCushionField => 'Coussin';
+
+  @override
   String get prognosisLowestPoint => 'Point le plus bas';
 
   @override
@@ -1045,6 +1094,137 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get needsCategoryChip => 'Catégorie manquante';
+
+  @override
+  String get serverSetupTitle => 'Bonjour ! Configurons tout ça';
+
+  @override
+  String get serverSetupSubtitle => 'Trois étapes et FireRaccoon est prêt.';
+
+  @override
+  String get serverSetupStepFirefly => '1. Firefly III';
+
+  @override
+  String get serverSetupStepYou => '2. Vous';
+
+  @override
+  String get serverSetupStepLock => '3. Verrouiller';
+
+  @override
+  String get serverSetupFireflyUrl => 'URL de Firefly III';
+
+  @override
+  String get serverSetupTokenLabel => 'Jeton d\'accès personnel Firefly';
+
+  @override
+  String get serverSetupTokenHint =>
+      'Collez-le depuis Firefly, Options, Profil';
+
+  @override
+  String get serverSetupAdminName => 'Nom de l\'administrateur';
+
+  @override
+  String get serverSetupAdminPassword => 'Mot de passe administrateur';
+
+  @override
+  String get serverSetupAdminPasswordHint => '10 caractères minimum';
+
+  @override
+  String get serverSetupDataPassword => 'Mot de passe des données';
+
+  @override
+  String get serverSetupDataPasswordHint =>
+      'Protège vos données sur cet appareil. Notez-le, il est impossible de le récupérer.';
+
+  @override
+  String get serverSetupSubmit => 'Créer l\'administrateur et se connecter';
+
+  @override
+  String get serverSetupInsecureTitle => 'Autoriser le HTTP non sécurisé';
+
+  @override
+  String get serverSetupInsecureHint =>
+      'Uniquement pour un serveur sur votre propre réseau';
+
+  @override
+  String get serverShowPassword => 'Afficher le mot de passe';
+
+  @override
+  String get serverHidePassword => 'Masquer le mot de passe';
+
+  @override
+  String serverUnlockUnreachable(String error) {
+    return 'Impossible de joindre le serveur : $error';
+  }
+
+  @override
+  String get serverUnlockLockedTitle => 'Stockage verrouillé';
+
+  @override
+  String get serverUnlockLockedBody =>
+      'Des données chiffrées ont été trouvées sur ce serveur. Définissez DATA_PASSWORD dans votre Docker Compose (ou vos secrets) avec le mot de passe de stockage, puis redémarrez le conteneur. Ensuite, chaque utilisateur se connecte uniquement avec le mot de passe de son compte.';
+
+  @override
+  String get serverUnlockShowEmergency =>
+      'Déverrouillage d\'urgence (opérateur)';
+
+  @override
+  String get serverUnlockHideEmergency =>
+      'Masquer le déverrouillage d\'urgence';
+
+  @override
+  String get serverUnlockEmergencyHint =>
+      'Ne déverrouille que ce processus. Préférez DATA_PASSWORD pour ne pas avoir à recommencer au prochain redémarrage.';
+
+  @override
+  String get serverUnlockStoragePassword => 'Mot de passe de stockage';
+
+  @override
+  String get serverUnlockOnce => 'Déverrouiller une fois';
+
+  @override
+  String get serverUnlockCreateTitle => 'Créer le stockage chiffré';
+
+  @override
+  String get serverUnlockCreateBody =>
+      'Aucune donnée chiffrée n\'a été trouvée. Choisissez un mot de passe de stockage, puis définissez la même valeur dans DATA_PASSWORD côté Compose pour que les redémarrages déverrouillent tout seuls. Ensuite, les utilisateurs saisiront uniquement le mot de passe de leur compte.';
+
+  @override
+  String get serverUnlockNewPassword => 'Nouveau mot de passe de stockage';
+
+  @override
+  String get serverUnlockNewPasswordHint => '10 caractères minimum';
+
+  @override
+  String get serverUnlockConfirm => 'Confirmer le mot de passe';
+
+  @override
+  String get serverUnlockCreate => 'Créer le stockage';
+
+  @override
+  String categoriesNeedCategory(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions ont besoin d\'une catégorie.',
+      one: '1 transaction a besoin d\'une catégorie.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoriesSortIt => 'Les trier';
+
+  @override
+  String get categoriesMoneyOut => 'Argent sorti';
+
+  @override
+  String get categoriesMoneyIn => 'Argent entré';
+
+  @override
+  String categoriesUsual(String amount) {
+    return 'habituel $amount';
+  }
 
   @override
   String get filtersTooltip => 'Filtres';
@@ -1445,6 +1625,80 @@ class AppLocalizationsFr extends AppLocalizations {
   String get nextPayment => 'Prochain paiement';
 
   @override
+  String get payeeSortLabel => 'Trier';
+
+  @override
+  String get payeeSortSpent => 'Plus dépensé';
+
+  @override
+  String get payeeSortRecent => 'Récent';
+
+  @override
+  String get payeeSortName => 'A à Z';
+
+  @override
+  String payeePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count paiements',
+      one: '1 paiement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payeeLastPaid(String date) {
+    return 'Dernier paiement le $date';
+  }
+
+  @override
+  String get payeeEachTime => 'Chaque fois';
+
+  @override
+  String get payeeUsualCategory => 'Souvent classé dans';
+
+  @override
+  String get payeeNeedsCategory => 'À classer';
+
+  @override
+  String get payeeRecent => 'Paiements récents';
+
+  @override
+  String get payeeNoPayments => 'Aucun paiement pour l\'instant';
+
+  @override
+  String get payeeSeeTransactions => 'Voir les transactions';
+
+  @override
+  String get payeeMonthly => 'Mois par mois';
+
+  @override
+  String get subscriptionsEveryMonth => 'Chaque mois';
+
+  @override
+  String get subscriptionsEveryYear => 'Chaque année';
+
+  @override
+  String subscriptionsActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count abonnements',
+      one: '1 abonnement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subscriptionsCalendarTitle(String month) {
+    return '$month, jour par jour';
+  }
+
+  @override
+  String get subscriptionsCalendarLegend => 'Argent sorti';
+
+  @override
   String get repeats => 'Repeats';
 
   @override
@@ -1740,6 +1994,34 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String piggyBankProgress(String current, String target) {
     return '$current / $target';
+  }
+
+  @override
+  String jarsSummary(String saved, String target, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tirelires',
+      one: '1 tirelire',
+    );
+    return '$saved mis de côté sur $target, dans $_temp0';
+  }
+
+  @override
+  String get jarFull => 'Pleine';
+
+  @override
+  String get jarAddMoney => 'Ajouter de l\'argent';
+
+  @override
+  String get jarTakeOut => 'En retirer';
+
+  @override
+  String get jarUpdated => 'Tirelire mise à jour.';
+
+  @override
+  String jarUpdateFailed(String error) {
+    return 'Impossible de mettre la tirelire à jour : $error';
   }
 
   @override
@@ -2699,6 +2981,71 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noLiabilitiesFound => 'No liabilities found.';
 
   @override
+  String get liabilityOwe => 'Vous devez';
+
+  @override
+  String get liabilityPaidBack => 'Déjà remboursé';
+
+  @override
+  String liabilityPaidBackOf(String percent, String total) {
+    return '$percent % de $total remboursés';
+  }
+
+  @override
+  String liabilityInterestAbout(String rate) {
+    return 'Environ $rate d\'intérêts';
+  }
+
+  @override
+  String get liabilityExtraTitle => 'Payer un peu plus chaque mois';
+
+  @override
+  String liabilityBaselineNote(String amount) {
+    return 'Calculé à $amount par mois sur dix ans';
+  }
+
+  @override
+  String get liabilityPaidOff => 'Remboursé en';
+
+  @override
+  String get liabilityInterestLeft => 'Intérêts restant à payer';
+
+  @override
+  String get liabilitySoonerBy => 'Plus tôt de';
+
+  @override
+  String get liabilityNeverPaidOff => 'Pas à ce rythme';
+
+  @override
+  String liabilityYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ans',
+      one: '1 an',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String liabilityMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mois',
+      one: '1 mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get liabilityYearByYear => 'Ce qui reste, année par année';
+
+  @override
+  String get liabilityNoRate =>
+      'Ajoutez un taux d\'intérêt pour voir un plan de remboursement.';
+
+  @override
   String get liabilityType => 'Liability type';
 
   @override
@@ -3294,6 +3641,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get historySectionOlder => 'Plus ancien';
+
+  @override
+  String get historyStateUndone => 'Annulé';
+
+  @override
+  String get historyStateLatest => 'Dernier';
+
+  @override
+  String get historyYouAreHere => 'Vous êtes ici';
 
   @override
   String historyEntriesCount(int count, int limit) {

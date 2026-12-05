@@ -7,28 +7,91 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import '../l10n/l10n_extensions.dart';
 import '../providers/data_providers.dart';
 import '../providers/theme_provider.dart';
-import '../router/route_query.dart';
+import '../providers/view_mode_provider.dart';
 import '../router/transactions_route.dart';
+import '../router/route_query.dart';
 import '../theme/app_theme.dart';
-import '../utils/app_feedback.dart';
-import '../widgets/payee_form_dialog.dart';
-import '../widgets/confirmation_dialog.dart';
 import '../widgets/entity_header_actions.dart';
 import '../widgets/entity_linking_dialog.dart';
 import '../widgets/entity_list_layout.dart';
 import '../widgets/entity_screen_header.dart';
+import '../widgets/payee_detail_panel.dart';
+import '../widgets/payee_form_dialog.dart';
+import '../widgets/payee_stats.dart';
+import '../widgets/payee_tile.dart';
 
-class PayeesScreen extends ConsumerWidget {
+enum _PayeeSort { spent, recent, name }
+
+class PayeesScreen extends ConsumerStatefulWidget {
   const PayeesScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PayeesScreen> createState() => _PayeesScreenState();
+}
+
+class _PayeesScreenState extends ConsumerState<PayeesScreen> {
+  _PayeeSort _sort = _PayeeSort.spent;
+  String? _selectedId;
+
+  List<Account> _ordered(List<Account> payees, Map<String, PayeeStats> stats) {
+    final list = [...payees];
+    switch (_sort) {
+      case _PayeeSort.name:
+        list.sort(
+          (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+        );
+      case _PayeeSort.spent:
+        list.sort(
+          (a, b) =>
+              (stats[b.name]?.total ?? 0).compareTo(stats[a.name]?.total ?? 0),
+        );
+      case _PayeeSort.recent:
+        final epoch = DateTime.fromMillisecondsSinceEpoch(0);
+        list.sort(
+          (a, b) => (stats[b.name]?.lastPaid ?? epoch).compareTo(
+            stats[a.name]?.lastPaid ?? epoch,
+          ),
+        );
+    }
+    return list;
+  }
+
+  /// Phone has no room for a side panel, so the same panel opens as a sheet.
+  void _openSheet(Account payee) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) => _PayeeSheet(payeeId: payee.id),
+    );
+  }
+
+  Widget _actions(Account payee) => EntityHeaderActions(
+    onLink: () => showEntityLinkingDialog(
+      context: context,
+      ref: ref,
+      sourceType: EntityLinkingSourceType.payee,
+      sourceName: payee.name,
+    ),
+    onEdit: () => showPayeeFormDialog(context: context, ref: ref, payee: payee),
+    onDelete: () => deletePayee(context, ref, payee),
+  );
+
+  @override
+  Widget build(BuildContext context) {
     final colors = context.colors;
     final l10n = context.l10n;
-    final searchQuery =
-        RouteQuery.searchFrom(GoRouterState.of(context).uri) ?? '';
-
+    final uri = GoRouterState.of(context).uri;
+    final searchQuery = RouteQuery.searchFrom(uri) ?? '';
     final payeesAsync = ref.watch(payeesProvider);
+    final stats = PayeeStats.byPayee(
+      ref.watch(transactionsProvider).value ?? const <Transaction>[],
+    );
+    final width = MediaQuery.sizeOf(context).width;
+    final viewMode = ref.watch(viewModeProvider);
+    final roomy = viewMode == ViewMode.standard;
+    final wide = roomy && width >= 900;
+    final narrow = width < 600;
 
     return Scaffold(
       backgroundColor: colors.pageBg,
@@ -37,59 +100,161 @@ class PayeesScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, st) => Center(child: Text(l10n.errorGeneric(e.toString()))),
         data: (payees) {
-          final filtered = payees
-              .where(
-                (p) =>
-                    searchQuery.isEmpty ||
-                    p.name.toLowerCase().contains(searchQuery.toLowerCase()) ||
-                    (p.iban != null &&
-                        p.iban!.toLowerCase().contains(
-                          searchQuery.toLowerCase(),
-                        )),
-              )
-              .toList();
+          final needle = searchQuery.toLowerCase();
+          final filtered = _ordered(
+            payees
+                .where(
+                  (p) =>
+                      needle.isEmpty ||
+                      p.name.toLowerCase().contains(needle) ||
+                      (p.iban != null &&
+                          p.iban!.toLowerCase().contains(needle)),
+                )
+                .toList(),
+            stats,
+          );
+          final biggest = filtered.fold<double>(
+            0,
+            (m, p) =>
+                (stats[p.name]?.total ?? 0) > m ? stats[p.name]!.total : m,
+          );
+          Account? selected;
+          for (final p in filtered) {
+            if (p.id == _selectedId) selected = p;
+          }
+          selected ??= filtered.isEmpty ? null : filtered.first;
+          final selectedId = selected?.id;
+
+          final controls = Wrap(
+            spacing: 20,
+            runSpacing: 12,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              SizedBox(
+                width: narrow ? double.infinity : 360,
+                child: _PayeeSearchBox(searchQuery: searchQuery, uri: uri),
+              ),
+              _SortSwitch(
+                value: _sort,
+                onChanged: (v) => setState(() => _sort = v),
+              ),
+            ],
+          );
+
+          final Widget list;
+          if (filtered.isEmpty) {
+            list = Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 40),
+                child: Text(
+                  searchQuery.isEmpty
+                      ? 'No payees found. Create your first payee!'
+                      : 'No payees matching "$searchQuery".',
+                  style: TextStyle(color: colors.text3, fontSize: 14),
+                ),
+              ),
+            );
+          } else if (!roomy) {
+            Widget row(Account p, {required bool dense}) => PayeeRow(
+              payee: p,
+              stats: stats[p.name],
+              dense: dense,
+              trailing: _actions(p),
+              onTap: () =>
+                  context.go(TransactionsRoute.location(account: p.name)),
+            );
+            list = EntityListLayout(
+              gridItems: const [],
+              compactItems: [for (final p in filtered) row(p, dense: false)],
+              tightItems: [for (final p in filtered) row(p, dense: true)],
+            );
+          } else if (wide) {
+            list = LayoutBuilder(
+              builder: (context, box) {
+                const gap = 12.0;
+                final cols = ((box.maxWidth + gap) / (250 + gap)).floor().clamp(
+                  1,
+                  6,
+                );
+                final cardWidth = (box.maxWidth - gap * (cols - 1)) / cols;
+                return Wrap(
+                  spacing: gap,
+                  runSpacing: gap,
+                  children: [
+                    for (final p in filtered)
+                      SizedBox(
+                        width: cardWidth,
+                        child: PayeeCard(
+                          payee: p,
+                          stats: stats[p.name],
+                          share: biggest == 0
+                              ? 0
+                              : (stats[p.name]?.total ?? 0) / biggest,
+                          selected: p.id == selectedId,
+                          onTap: () => setState(() => _selectedId = p.id),
+                        ),
+                      ),
+                  ],
+                );
+              },
+            );
+          } else {
+            list = Container(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              decoration: BoxDecoration(
+                color: colors.surface,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: colors.border, width: 1.5),
+              ),
+              child: Column(
+                children: [
+                  for (var i = 0; i < filtered.length; i++) ...[
+                    if (i > 0) Divider(height: 1, color: colors.divider),
+                    PayeeRow(
+                      payee: filtered[i],
+                      stats: stats[filtered[i].name],
+                      onTap: () => _openSheet(filtered[i]),
+                    ),
+                  ],
+                ],
+              ),
+            );
+          }
 
           return SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(30),
+            padding: EdgeInsets.all(narrow ? 16 : 30),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 EntityScreenHeader(
                   title: 'Payees',
-                  subtitle: 'Manage merchants, stores, and payees (destination accounts).',
+                  subtitle: 'Shops, people and companies your money goes to',
                   createLabel: 'New Payee',
                   onCreate: () =>
                       showPayeeFormDialog(context: context, ref: ref),
-                  trailing: [
-                    _PayeeSearchBox(
-                      searchQuery: searchQuery,
-                      uri: GoRouterState.of(context).uri,
-                    ),
-                  ],
                 ),
-                const SizedBox(height: 24),
-                if (filtered.isEmpty)
-                  Center(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 40),
-                      child: Text(
-                        searchQuery.isEmpty
-                            ? 'No payees found. Create your first payee!'
-                            : 'No payees matching "$searchQuery".',
-                        style: TextStyle(color: colors.text3, fontSize: 14),
+                const SizedBox(height: 20),
+                controls,
+                const SizedBox(height: 20),
+                if (wide && selected != null)
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: list),
+                      const SizedBox(width: 24),
+                      SizedBox(
+                        width: 360,
+                        child: PayeeDetailPanel(
+                          key: ValueKey(selected.id),
+                          payee: selected,
+                          stats: stats[selected.name],
+                        ),
                       ),
-                    ),
+                    ],
                   )
                 else
-                  EntityListLayout(
-                    gridItems: filtered
-                        .map((p) => _PayeeCard(payee: p))
-                        .toList(),
-                    compactItems: filtered
-                        .map((p) => _PayeeRow(payee: p))
-                        .toList(),
-                  ),
+                  list,
               ],
             ),
           );
@@ -99,214 +264,118 @@ class PayeesScreen extends ConsumerWidget {
   }
 }
 
-class _PayeeCard extends ConsumerWidget {
-  final Account payee;
-  const _PayeeCard({required this.payee});
-
-  Future<void> _delete(BuildContext context, WidgetRef ref) async {
-    final confirmed = await showConfirmationDialog(
-      context: context,
-      title: 'Delete Payee',
-      message:
-          'Are you sure you want to delete the payee "${payee.name}"? It will be deleted from all associated transactions.',
-      confirmLabel: 'Delete Payee',
-    );
-    if (confirmed == true) {
-      final service = ref.read(apiServiceProvider);
-      if (service != null) {
-        try {
-          await service.deleteAccount(payee.id);
-          ref.invalidate(payeesProvider);
-          ref.invalidate(counterpartyAccountsProvider);
-        } catch (e) {
-          if (context.mounted) {
-            reportError(context, 'Failed to delete payee: $e');
-          }
-        }
-      }
-    }
-  }
+class _PayeeSheet extends ConsumerWidget {
+  final String payeeId;
+  const _PayeeSheet({required this.payeeId});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = context.colors;
-
-    return Card(
-      color: colors.surface,
-      elevation: 0,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(22),
-        side: BorderSide(color: colors.border, width: 1.5),
-      ),
-      child: InkWell(
-        onTap: () =>
-            context.go(TransactionsRoute.location(account: payee.name)),
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: colors.accent.acc.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Icon(
-                      LucideIcons.store,
-                      color: colors.accent.acc,
-                      size: 20,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          payee.name,
-                          style: TextStyle(
-                            fontFamily: AppTypography.headingFont,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 16,
-                            color: colors.text,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        if (payee.iban != null && payee.iban!.isNotEmpty) ...[
-                          const SizedBox(height: 2),
-                          Text(
-                            payee.iban!,
-                            style: TextStyle(color: colors.text3, fontSize: 12),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  EntityHeaderActions(
-                    onLink: () => showEntityLinkingDialog(
-                      context: context,
-                      ref: ref,
-                      sourceType: EntityLinkingSourceType.payee,
-                      sourceName: payee.name,
-                    ),
-                    onEdit: () => showPayeeFormDialog(
-                      context: context,
-                      ref: ref,
-                      payee: payee,
-                    ),
-                    onDelete: () => _delete(context, ref),
-                  ),
-                ],
-              ),
-            ],
-          ),
+    final payees = ref.watch(payeesProvider).value;
+    Account? payee;
+    for (final p in payees ?? const <Account>[]) {
+      if (p.id == payeeId) payee = p;
+    }
+    if (payee == null) {
+      // Deleted from inside the sheet: nothing left to show.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) Navigator.of(context).pop();
+      });
+      return const SizedBox.shrink();
+    }
+    final stats = PayeeStats.byPayee(
+      ref.watch(transactionsProvider).value ?? const <Transaction>[],
+    );
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: PayeeDetailPanel(
+          payee: payee,
+          stats: stats[payee.name],
+          onClose: () => Navigator.of(context).pop(),
         ),
       ),
     );
   }
 }
 
-class _PayeeRow extends ConsumerWidget {
-  final Account payee;
-  const _PayeeRow({required this.payee});
-
-  Future<void> _delete(BuildContext context, WidgetRef ref) async {
-    final confirmed = await showConfirmationDialog(
-      context: context,
-      title: 'Delete Payee',
-      message:
-          'Are you sure you want to delete the payee "${payee.name}"? It will be deleted from all associated transactions.',
-      confirmLabel: 'Delete Payee',
-    );
-    if (confirmed == true) {
-      final service = ref.read(apiServiceProvider);
-      if (service != null) {
-        try {
-          await service.deleteAccount(payee.id);
-          ref.invalidate(payeesProvider);
-          ref.invalidate(counterpartyAccountsProvider);
-        } catch (e) {
-          if (context.mounted) {
-            reportError(context, 'Failed to delete payee: $e');
-          }
-        }
-      }
-    }
-  }
+class _SortSwitch extends StatelessWidget {
+  final _PayeeSort value;
+  final ValueChanged<_PayeeSort> onChanged;
+  const _SortSwitch({required this.value, required this.onChanged});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final colors = context.colors;
-
-    return Material(
-      color: colors.surface,
-      borderRadius: BorderRadius.circular(12),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () =>
-            context.go(TransactionsRoute.location(account: payee.name)),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: colors.border),
-          ),
-          child: Row(
-            children: [
-              Icon(LucideIcons.store, color: colors.accent.acc, size: 18),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      payee.name,
-                      style: TextStyle(
-                        fontFamily: AppTypography.headingFont,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 14,
-                        color: colors.text,
-                      ),
-                    ),
-                    if (payee.iban != null && payee.iban!.isNotEmpty)
-                      Text(
-                        payee.iban!,
-                        style: TextStyle(color: colors.text3, fontSize: 11),
-                      ),
-                  ],
-                ),
-              ),
-              EntityHeaderActions(
-                onLink: () => showEntityLinkingDialog(
-                  context: context,
-                  ref: ref,
-                  sourceType: EntityLinkingSourceType.payee,
-                  sourceName: payee.name,
-                ),
-                onEdit: () => showPayeeFormDialog(
-                  context: context,
-                  ref: ref,
-                  payee: payee,
-                ),
-                onDelete: () => _delete(context, ref),
-              ),
-            ],
+    final l10n = context.l10n;
+    final labels = {
+      _PayeeSort.spent: l10n.payeeSortSpent,
+      _PayeeSort.recent: l10n.payeeSortRecent,
+      _PayeeSort.name: l10n.payeeSortName,
+    };
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          l10n.payeeSortLabel,
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+            color: colors.text2,
           ),
         ),
-      ),
+        const SizedBox(width: 10),
+        Flexible(
+          child: Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: colors.sunken,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final e in labels.entries)
+                  Flexible(
+                    child: Semantics(
+                      button: true,
+                      selected: e.key == value,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(999),
+                        onTap: () => onChanged(e.key),
+                        child: Container(
+                          constraints: const BoxConstraints(minHeight: 40),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 10,
+                          ),
+                          decoration: BoxDecoration(
+                            color: e.key == value ? colors.surface : null,
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              e.value,
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: e.key == value
+                                    ? FontWeight.w700
+                                    : FontWeight.w600,
+                                color: e.key == value
+                                    ? colors.text
+                                    : colors.text2,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -356,18 +425,21 @@ class _PayeeSearchBoxState extends ConsumerState<_PayeeSearchBox> {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final fun = context.funL10n(ref.watch(themeProvider).isRaccoonMode);
+    final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(999),
+      borderSide: BorderSide(color: colors.border, width: 1.5),
+    );
 
     return SizedBox(
-      width: 220,
-      height: 36,
+      height: 48,
       child: TextField(
         controller: _controller,
         onChanged: _onSearchChanged,
-        style: TextStyle(color: colors.text, fontSize: 13),
+        style: TextStyle(color: colors.text, fontSize: 15),
         decoration: InputDecoration(
           hintText: fun.search,
-          hintStyle: TextStyle(color: colors.text3, fontSize: 13),
-          prefixIcon: Icon(LucideIcons.search, size: 15, color: colors.text3),
+          hintStyle: TextStyle(color: colors.text3, fontSize: 15),
+          prefixIcon: Icon(LucideIcons.search, size: 18, color: colors.text3),
           suffixIcon: _controller.text.isNotEmpty
               ? IconButton(
                   icon: Icon(LucideIcons.x, size: 14, color: colors.text3),
@@ -380,21 +452,14 @@ class _PayeeSearchBoxState extends ConsumerState<_PayeeSearchBox> {
                 )
               : null,
           filled: true,
-          fillColor: colors.surface2,
+          fillColor: colors.surface,
           contentPadding: const EdgeInsets.symmetric(
-            horizontal: 10,
-            vertical: 8,
+            horizontal: 14,
+            vertical: 12,
           ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: colors.border),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: colors.border),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
+          border: border,
+          enabledBorder: border,
+          focusedBorder: border.copyWith(
             borderSide: BorderSide(color: colors.accent.acc, width: 1.5),
           ),
         ),

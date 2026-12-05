@@ -933,6 +933,52 @@ class AppLocalizationsJa extends AppLocalizations {
   String get aheadTitle => '今後の見通し';
 
   @override
+  String get aheadCushionTitle => 'クッション';
+
+  @override
+  String get aheadCushionHint => 'これ以下にしたくない残高です。';
+
+  @override
+  String get aheadCushionBelow => 'クッションを下回ります';
+
+  @override
+  String get aheadCushionAbove => 'クッションを上回ったままです';
+
+  @override
+  String aheadCushionLine(String amount) {
+    return 'クッション、$amount';
+  }
+
+  @override
+  String get aheadWhatIfTitle => 'もしも?';
+
+  @override
+  String get aheadWhatIfHint => '金額を入れると線がどう変わるか見られます。保存はされません。';
+
+  @override
+  String get aheadWhatIfAmount => '金額';
+
+  @override
+  String get aheadWhatIfSignHint => '出ていくお金はマイナスで入力します。';
+
+  @override
+  String get aheadWhatIfOnce => '1回だけ';
+
+  @override
+  String get aheadWhatIfMonthly => '毎月';
+
+  @override
+  String aheadWhatIfResult(String low, String base, String end) {
+    return '最低点は$baseではなく$lowになります。最終残高は$endです。';
+  }
+
+  @override
+  String get aheadWhatIfClear => 'クリア';
+
+  @override
+  String get aheadCushionField => 'クッション';
+
+  @override
   String get prognosisLowestPoint => '最低残高';
 
   @override
@@ -1033,6 +1079,132 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get needsCategoryChip => 'カテゴリーが未設定';
+
+  @override
+  String get serverSetupTitle => 'こんにちは！セットアップを始めましょう';
+
+  @override
+  String get serverSetupSubtitle => '3つの手順で FireRaccoon が使えるようになります。';
+
+  @override
+  String get serverSetupStepFirefly => '1. Firefly III';
+
+  @override
+  String get serverSetupStepYou => '2. あなた';
+
+  @override
+  String get serverSetupStepLock => '3. ロック';
+
+  @override
+  String get serverSetupFireflyUrl => 'Firefly III の URL';
+
+  @override
+  String get serverSetupTokenLabel => 'Firefly のパーソナルアクセストークン';
+
+  @override
+  String get serverSetupTokenHint => 'Firefly の「オプション」「プロフィール」から貼り付けます';
+
+  @override
+  String get serverSetupAdminName => '管理者名';
+
+  @override
+  String get serverSetupAdminPassword => '管理者パスワード';
+
+  @override
+  String get serverSetupAdminPasswordHint => '10文字以上';
+
+  @override
+  String get serverSetupDataPassword => 'データパスワード';
+
+  @override
+  String get serverSetupDataPasswordHint =>
+      'この端末上のデータを保護します。控えておいてください。復元はできません。';
+
+  @override
+  String get serverSetupSubmit => '管理者を作成して接続';
+
+  @override
+  String get serverSetupInsecureTitle => '安全でない HTTP を許可';
+
+  @override
+  String get serverSetupInsecureHint => '自分のネットワーク上のサーバーにのみ使用してください';
+
+  @override
+  String get serverShowPassword => 'パスワードを表示';
+
+  @override
+  String get serverHidePassword => 'パスワードを隠す';
+
+  @override
+  String serverUnlockUnreachable(String error) {
+    return 'サーバーに接続できませんでした: $error';
+  }
+
+  @override
+  String get serverUnlockLockedTitle => 'ストレージはロックされています';
+
+  @override
+  String get serverUnlockLockedBody =>
+      'このサーバーで暗号化されたデータが見つかりました。Docker Compose（またはシークレット）の DATA_PASSWORD にストレージパスワードを設定し、コンテナを再起動してください。その後は、各ユーザーは自分のアカウントのパスワードだけでサインインできます。';
+
+  @override
+  String get serverUnlockShowEmergency => '緊急アンロック（管理者用）';
+
+  @override
+  String get serverUnlockHideEmergency => '緊急アンロックを隠す';
+
+  @override
+  String get serverUnlockEmergencyHint =>
+      'このプロセスだけをアンロックします。次回の再起動で再び必要にならないよう、DATA_PASSWORD の設定をおすすめします。';
+
+  @override
+  String get serverUnlockStoragePassword => 'ストレージパスワード';
+
+  @override
+  String get serverUnlockOnce => '一度だけアンロック';
+
+  @override
+  String get serverUnlockCreateTitle => '暗号化ストレージを作成';
+
+  @override
+  String get serverUnlockCreateBody =>
+      '暗号化されたデータは見つかりませんでした。ストレージパスワードを決め、Compose の DATA_PASSWORD に同じ値を設定すると、再起動時に自動でアンロックされます。以降、ユーザーが入力するのはアカウントのパスワードだけです。';
+
+  @override
+  String get serverUnlockNewPassword => '新しいストレージパスワード';
+
+  @override
+  String get serverUnlockNewPasswordHint => '10文字以上';
+
+  @override
+  String get serverUnlockConfirm => 'パスワードを確認';
+
+  @override
+  String get serverUnlockCreate => 'ストレージを作成';
+
+  @override
+  String categoriesNeedCategory(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'カテゴリーが必要な取引が$count件あります。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoriesSortIt => '整理する';
+
+  @override
+  String get categoriesMoneyOut => '出ていくお金';
+
+  @override
+  String get categoriesMoneyIn => '入ってくるお金';
+
+  @override
+  String categoriesUsual(String amount) {
+    return 'いつもは$amount';
+  }
 
   @override
   String get filtersTooltip => 'フィルター';
@@ -1414,6 +1586,78 @@ class AppLocalizationsJa extends AppLocalizations {
   String get nextPayment => '次の支払い';
 
   @override
+  String get payeeSortLabel => '並べ替え';
+
+  @override
+  String get payeeSortSpent => '支出が多い順';
+
+  @override
+  String get payeeSortRecent => '新しい順';
+
+  @override
+  String get payeeSortName => '五十音順';
+
+  @override
+  String payeePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件の支払い',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payeeLastPaid(String date) {
+    return '最後の支払い $date';
+  }
+
+  @override
+  String get payeeEachTime => '1回あたり';
+
+  @override
+  String get payeeUsualCategory => 'よく使う分類';
+
+  @override
+  String get payeeNeedsCategory => '分類が必要です';
+
+  @override
+  String get payeeRecent => '最近の支払い';
+
+  @override
+  String get payeeNoPayments => 'まだ支払いはありません';
+
+  @override
+  String get payeeSeeTransactions => '取引を見る';
+
+  @override
+  String get payeeMonthly => '月ごとの支出';
+
+  @override
+  String get subscriptionsEveryMonth => '毎月';
+
+  @override
+  String get subscriptionsEveryYear => '毎年';
+
+  @override
+  String subscriptionsActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件のサブスクリプション',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subscriptionsCalendarTitle(String month) {
+    return '$month、日ごと';
+  }
+
+  @override
+  String get subscriptionsCalendarLegend => '支出';
+
+  @override
   String get repeats => '繰り返し';
 
   @override
@@ -1698,6 +1942,28 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String piggyBankProgress(String current, String target) {
     return '$current / $target';
+  }
+
+  @override
+  String jarsSummary(String saved, String target, int count) {
+    return '$targetのうち$savedを貯金中、$count個の貯金箱';
+  }
+
+  @override
+  String get jarFull => '満タン';
+
+  @override
+  String get jarAddMoney => 'お金を入れる';
+
+  @override
+  String get jarTakeOut => 'お金を出す';
+
+  @override
+  String get jarUpdated => '貯金箱を更新しました。';
+
+  @override
+  String jarUpdateFailed(String error) {
+    return '貯金箱を更新できませんでした: $error';
   }
 
   @override
@@ -2641,6 +2907,58 @@ class AppLocalizationsJa extends AppLocalizations {
   String get noLiabilitiesFound => '負債が見つかりません。';
 
   @override
+  String get liabilityOwe => '残りの返済額';
+
+  @override
+  String get liabilityPaidBack => '返済済み';
+
+  @override
+  String liabilityPaidBackOf(String percent, String total) {
+    return '$totalのうち$percent%を返済済み';
+  }
+
+  @override
+  String liabilityInterestAbout(String rate) {
+    return '利息は約$rate';
+  }
+
+  @override
+  String get liabilityExtraTitle => '毎月少し多めに払う';
+
+  @override
+  String liabilityBaselineNote(String amount) {
+    return '10年で月$amountとして計算';
+  }
+
+  @override
+  String get liabilityPaidOff => '完済';
+
+  @override
+  String get liabilityInterestLeft => 'これから払う利息';
+
+  @override
+  String get liabilitySoonerBy => '短縮';
+
+  @override
+  String get liabilityNeverPaidOff => 'この額では完済しません';
+
+  @override
+  String liabilityYears(int count) {
+    return '$count年';
+  }
+
+  @override
+  String liabilityMonths(int count) {
+    return '$countか月';
+  }
+
+  @override
+  String get liabilityYearByYear => '年ごとの残高';
+
+  @override
+  String get liabilityNoRate => '利率を入力すると返済計画が表示されます。';
+
+  @override
   String get liabilityType => '負債の種類';
 
   @override
@@ -3183,6 +3501,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get historySectionOlder => 'それ以前';
+
+  @override
+  String get historyStateUndone => '取り消し済み';
+
+  @override
+  String get historyStateLatest => '最新';
+
+  @override
+  String get historyYouAreHere => '現在の位置';
 
   @override
   String historyEntriesCount(int count, int limit) {

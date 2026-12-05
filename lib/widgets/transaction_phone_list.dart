@@ -255,51 +255,84 @@ class ComingUpLink extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    return Material(
-      color: colors.surface,
-      shape: RoundedRectangleBorder(
+    return CustomPaint(
+      foregroundPainter: _DashedRRectPainter(color: colors.border, radius: 18),
+      child: Material(
+        color: colors.surface,
         borderRadius: BorderRadius.circular(18),
-        side: BorderSide(color: colors.border, width: 1.5),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(18),
-        onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 52),
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          child: Row(
-            children: [
-              Icon(LucideIcons.calendarDays, size: 18, color: colors.text),
-              const SizedBox(width: 8),
-              Text(
-                label,
-                style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  color: colors.text,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(18),
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 52),
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: Row(
+              children: [
+                Icon(LucideIcons.calendarDays, size: 18, color: colors.text),
+                const SizedBox(width: 8),
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: colors.text,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  nextLabel,
-                  maxLines: 1,
-                  textAlign: TextAlign.end,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: colors.text2),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    nextLabel,
+                    maxLines: 1,
+                    textAlign: TextAlign.end,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: colors.text2),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 4),
-              Icon(
-                expanded ? LucideIcons.chevronDown : LucideIcons.chevronRight,
-                size: 18,
-                color: colors.text2,
-              ),
-            ],
+                const SizedBox(width: 4),
+                Icon(
+                  expanded ? LucideIcons.chevronDown : LucideIcons.chevronRight,
+                  size: 18,
+                  color: colors.text2,
+                ),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
+}
+
+class _DashedRRectPainter extends CustomPainter {
+  const _DashedRRectPainter({required this.color, required this.radius});
+
+  final Color color;
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5;
+    final path = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          (Offset.zero & size).deflate(paint.strokeWidth / 2),
+          Radius.circular(radius),
+        ),
+      );
+    const dash = 6.0;
+    const gap = 4.0;
+    for (final metric in path.computeMetrics()) {
+      for (var d = 0.0; d < metric.length; d += dash + gap) {
+        canvas.drawPath(metric.extractPath(d, d + dash), paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedRRectPainter old) =>
+      old.color != color || old.radius != radius;
 }
 
 /// Search box for the phone header. It writes the query after a short pause,

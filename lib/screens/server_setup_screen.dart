@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../l10n/l10n_extensions.dart';
 import '../providers/server_session_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/auth_card.dart';
@@ -65,15 +66,16 @@ class _ServerSetupScreenState extends ConsumerState<ServerSetupScreen> {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final l10n = context.l10n;
     return AuthCard(
       maxWidth: 480,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const AuthHeader(
-            title: "Hello! Let's set things up",
-            subtitle: 'Three things and FireRaccoon is ready.',
+          AuthHeader(
+            title: l10n.serverSetupTitle,
+            subtitle: l10n.serverSetupSubtitle,
             logoSize: 80,
           ),
           const SizedBox(height: 20),
@@ -82,8 +84,8 @@ class _ServerSetupScreenState extends ConsumerState<ServerSetupScreen> {
           TextField(
             controller: _fireflyUrl,
             keyboardType: TextInputType.url,
-            decoration: const InputDecoration(
-              labelText: 'Firefly III URL',
+            decoration: InputDecoration(
+              labelText: l10n.serverSetupFireflyUrl,
               hintText: 'https://firefly.example',
             ),
           ),
@@ -91,15 +93,15 @@ class _ServerSetupScreenState extends ConsumerState<ServerSetupScreen> {
           TextField(
             controller: _fireflyToken,
             obscureText: true,
-            decoration: const InputDecoration(
-              labelText: 'Firefly personal access token',
-              hintText: 'Paste it from Firefly, Options, Profile',
+            decoration: InputDecoration(
+              labelText: l10n.serverSetupTokenLabel,
+              hintText: l10n.serverSetupTokenHint,
             ),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: _adminName,
-            decoration: const InputDecoration(labelText: 'Admin name'),
+            decoration: InputDecoration(labelText: l10n.serverSetupAdminName),
             textInputAction: TextInputAction.next,
           ),
           const SizedBox(height: 12),
@@ -107,10 +109,12 @@ class _ServerSetupScreenState extends ConsumerState<ServerSetupScreen> {
             controller: _adminPassword,
             obscureText: _obscure,
             decoration: InputDecoration(
-              labelText: 'Admin password',
-              helperText: 'Min 10 characters',
+              labelText: l10n.serverSetupAdminPassword,
+              helperText: l10n.serverSetupAdminPasswordHint,
               suffixIcon: IconButton(
-                tooltip: _obscure ? 'Show password' : 'Hide password',
+                tooltip: _obscure
+                    ? l10n.serverShowPassword
+                    : l10n.serverHidePassword,
                 onPressed: () => setState(() => _obscure = !_obscure),
                 icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
               ),
@@ -120,11 +124,9 @@ class _ServerSetupScreenState extends ConsumerState<ServerSetupScreen> {
           TextField(
             controller: _dataPassword,
             obscureText: true,
-            decoration: const InputDecoration(
-              labelText: 'Data password',
-              helperText:
-                  'Seals your data on this device. Write it down, it cannot '
-                  'be recovered.',
+            decoration: InputDecoration(
+              labelText: l10n.serverSetupDataPassword,
+              helperText: l10n.serverSetupDataPasswordHint,
               helperMaxLines: 3,
             ),
           ),
@@ -152,7 +154,7 @@ class _ServerSetupScreenState extends ConsumerState<ServerSetupScreen> {
                       height: 20,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Create admin and connect'),
+                  : Text(l10n.serverSetupSubmit),
             ),
           ),
         ],
@@ -169,7 +171,12 @@ class _StepBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    const steps = ['1. Firefly III', '2. You', '3. Lock it'];
+    final l10n = context.l10n;
+    final steps = [
+      l10n.serverSetupStepFirefly,
+      l10n.serverSetupStepYou,
+      l10n.serverSetupStepLock,
+    ];
     return Row(
       children: [
         for (var i = 0; i < steps.length; i++) ...[
@@ -212,6 +219,7 @@ class _InsecureToggle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final l10n = context.l10n;
     return Material(
       color: colors.pageBg,
       borderRadius: BorderRadius.circular(16),
@@ -232,14 +240,14 @@ class _InsecureToggle extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Allow insecure HTTP',
+                      l10n.serverSetupInsecureTitle,
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
                         color: colors.text,
                       ),
                     ),
                     Text(
-                      'Only for a server on your own network',
+                      l10n.serverSetupInsecureHint,
                       style: TextStyle(fontSize: 14, color: colors.text2),
                     ),
                   ],

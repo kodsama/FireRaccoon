@@ -3,6 +3,7 @@ import 'package:fireraccoon/providers/view_mode_provider.dart';
 import 'package:fireraccoon/screens/prognosis_screen.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/mock_firefly_service.dart';
 import '../helpers/screen_test_app.dart';
@@ -185,7 +186,13 @@ void main() {
       findsNothing,
     );
 
-    await tester.tap(find.text('Holiday fund').last);
+    // The account list further down repeats the name, so aim at the menu entry.
+    await tester.tap(
+      find.descendant(
+        of: find.byType(MenuItemButton),
+        matching: find.text('Holiday fund'),
+      ),
+    );
     await pumpScreen(tester);
 
     expect(
@@ -285,5 +292,82 @@ void main() {
     expect(find.text('Lowest point'), findsOneWidget);
     expect(find.text('Where it ends'), findsOneWidget);
     expect(find.text('Upcoming'), findsOneWidget);
+  });
+
+  Future<void> pumpAhead(
+    WidgetTester tester, {
+    Map<String, Object> prefs = const {'isRaccoonMode': false},
+  }) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    final accounts = [_account(id: '1', name: 'Everyday')];
+    final transactions = [_tx('Everyday')];
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const PrognosisScreen(),
+        fireflyService: FakeFireflyService(
+          accounts: accounts,
+          transactions: transactions,
+          transactionPages: {
+            1: TransactionPageResult(
+              transactions: transactions,
+              currentPage: 1,
+              totalPages: 1,
+              total: transactions.length,
+            ),
+          },
+        ),
+        viewMode: ViewMode.compact,
+        prefsValues: prefs,
+      ),
+    );
+    await pumpScreen(tester);
+  }
+
+  testWidgets(
+    'a saved cushion is flagged when the lowest point dips under it',
+    (tester) async {
+      await pumpAhead(
+        tester,
+        prefs: {'isRaccoonMode': false, 'aheadCushion': 5000.0},
+      );
+
+      expect(find.text('Your cushion'), findsOneWidget);
+      expect(find.text('Dips below your cushion'), findsWidgets);
+    },
+  );
+
+  testWidgets('a cushion typed in is remembered and cleared again', (
+    tester,
+  ) async {
+    await pumpAhead(tester);
+    expect(find.text('Dips below your cushion'), findsNothing);
+
+    await tester.enterText(find.widgetWithText(TextField, 'Cushion'), '300');
+    await pumpScreen(tester);
+    expect(find.text('Stays above your cushion'), findsOneWidget);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getDouble('aheadCushion'), 300);
+
+    await tester.enterText(find.widgetWithText(TextField, 'Cushion'), '');
+    await pumpScreen(tester);
+    expect(prefs.containsKey('aheadCushion'), isFalse);
+  });
+
+  testWidgets('what if shows the new lowest point and saves nothing', (
+    tester,
+  ) async {
+    await pumpAhead(tester);
+
+    await tester.enterText(find.widgetWithText(TextField, 'Amount'), '-200');
+    await tester.ensureVisible(find.text('Every month'));
+    await tester.tap(find.text('Every month'));
+    await pumpScreen(tester);
+    expect(find.textContaining('Lowest point would be'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Clear'));
+    await tester.tap(find.text('Clear'));
+    await pumpScreen(tester);
+    expect(find.textContaining('Lowest point would be'), findsNothing);
   });
 }

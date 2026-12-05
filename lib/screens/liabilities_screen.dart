@@ -8,7 +8,10 @@ import '../router/route_navigation.dart';
 import '../router/route_query.dart';
 import '../utils/app_feedback.dart';
 import '../utils/create_flows.dart';
-import '../widgets/account_list_panel.dart';
+import '../router/transactions_route.dart';
+import '../widgets/account_edit_dialog.dart';
+import '../widgets/account_list_panel.dart' show confirmDeleteAccount;
+import '../widgets/liability_card.dart';
 import '../widgets/entity_screen_header.dart';
 import '../widgets/show_inactive_accounts_toggle.dart';
 import '../l10n/l10n_extensions.dart';
@@ -85,22 +88,52 @@ class LiabilitiesScreen extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: 24),
-                AccountListPanel(
-                  accounts: liabilities,
-                  expandedAccountName: expandedAccount,
-                  format: format,
-                  emptyLabel: l10n.noLiabilitiesFound,
-                  emptyTransactionsLabel: l10n.noTransactionsForAccount,
-                  onToggleExpand: (account, isExpanded) {
-                    context.goPreservingSearch(
-                      LiabilitiesRoute.location(
-                        showInactive: showInactive,
-                        account: isExpanded ? null : account.name,
-                      ),
-                    );
-                  },
-                  onDelete: (account) => _deleteAccount(context, ref, account),
-                ),
+                if (liabilities.isEmpty)
+                  Text(l10n.noLiabilitiesFound)
+                else
+                  LayoutBuilder(
+                    builder: (context, box) {
+                      const gap = 20.0;
+                      final columns = box.maxWidth >= 780 ? 2 : 1;
+                      final width =
+                          (box.maxWidth - gap * (columns - 1)) / columns;
+                      return Wrap(
+                        spacing: gap,
+                        runSpacing: gap,
+                        children: [
+                          for (final account in liabilities)
+                            SizedBox(
+                              width: width,
+                              child: LiabilityCard(
+                                account: account,
+                                format: format,
+                                onEdit: () => showAccountEditDialog(
+                                  context: context,
+                                  ref: ref,
+                                  account: account,
+                                ),
+                                onDelete: () =>
+                                    _deleteAccount(context, ref, account),
+                                onReconcile:
+                                    account.type == 'asset' && account.active
+                                    ? () => context.go(
+                                        TransactionsRoute.location(
+                                          account: account.name,
+                                          reconcile: true,
+                                        ),
+                                      )
+                                    : null,
+                                onOpenTransactions: () => context.go(
+                                  TransactionsRoute.location(
+                                    account: account.name,
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      );
+                    },
+                  ),
               ],
             ),
           );

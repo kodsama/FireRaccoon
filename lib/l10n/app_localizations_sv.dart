@@ -943,6 +943,53 @@ class AppLocalizationsSv extends AppLocalizations {
   String get aheadTitle => 'Framöver';
 
   @override
+  String get aheadCushionTitle => 'Din buffert';
+
+  @override
+  String get aheadCushionHint => 'Saldot du aldrig vill hamna under.';
+
+  @override
+  String get aheadCushionBelow => 'Går under din buffert';
+
+  @override
+  String get aheadCushionAbove => 'Håller sig över din buffert';
+
+  @override
+  String aheadCushionLine(String amount) {
+    return 'Din buffert, $amount';
+  }
+
+  @override
+  String get aheadWhatIfTitle => 'Tänk om?';
+
+  @override
+  String get aheadWhatIfHint =>
+      'Lägg till ett belopp för att se hur linjen ändras. Inget sparas.';
+
+  @override
+  String get aheadWhatIfAmount => 'Belopp';
+
+  @override
+  String get aheadWhatIfSignHint => 'Använd minus för pengar som går ut.';
+
+  @override
+  String get aheadWhatIfOnce => 'En gång';
+
+  @override
+  String get aheadWhatIfMonthly => 'Varje månad';
+
+  @override
+  String aheadWhatIfResult(String low, String base, String end) {
+    return 'Lägsta punkten blir $low i stället för $base. Du slutar på $end.';
+  }
+
+  @override
+  String get aheadWhatIfClear => 'Rensa';
+
+  @override
+  String get aheadCushionField => 'Buffert';
+
+  @override
   String get prognosisLowestPoint => 'Lägsta punkt';
 
   @override
@@ -1044,6 +1091,135 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get needsCategoryChip => 'Behöver kategori';
+
+  @override
+  String get serverSetupTitle => 'Hej! Låt oss sätta upp allt';
+
+  @override
+  String get serverSetupSubtitle => 'Tre steg så är FireRaccoon redo.';
+
+  @override
+  String get serverSetupStepFirefly => '1. Firefly III';
+
+  @override
+  String get serverSetupStepYou => '2. Du';
+
+  @override
+  String get serverSetupStepLock => '3. Lås';
+
+  @override
+  String get serverSetupFireflyUrl => 'Firefly III-adress';
+
+  @override
+  String get serverSetupTokenLabel => 'Firefly personlig åtkomsttoken';
+
+  @override
+  String get serverSetupTokenHint =>
+      'Klistra in den från Firefly, Alternativ, Profil';
+
+  @override
+  String get serverSetupAdminName => 'Administratörens namn';
+
+  @override
+  String get serverSetupAdminPassword => 'Administratörens lösenord';
+
+  @override
+  String get serverSetupAdminPasswordHint => 'Minst 10 tecken';
+
+  @override
+  String get serverSetupDataPassword => 'Datalösenord';
+
+  @override
+  String get serverSetupDataPasswordHint =>
+      'Skyddar dina data på den här enheten. Skriv ner det, det går inte att återställa.';
+
+  @override
+  String get serverSetupSubmit => 'Skapa administratör och anslut';
+
+  @override
+  String get serverSetupInsecureTitle => 'Tillåt osäker HTTP';
+
+  @override
+  String get serverSetupInsecureHint =>
+      'Endast för en server på ditt eget nätverk';
+
+  @override
+  String get serverShowPassword => 'Visa lösenord';
+
+  @override
+  String get serverHidePassword => 'Dölj lösenord';
+
+  @override
+  String serverUnlockUnreachable(String error) {
+    return 'Kunde inte nå servern: $error';
+  }
+
+  @override
+  String get serverUnlockLockedTitle => 'Lagringen är låst';
+
+  @override
+  String get serverUnlockLockedBody =>
+      'Krypterade data hittades på den här servern. Sätt DATA_PASSWORD i din Docker Compose (eller dina secrets) till lagringslösenordet och starta om containern. Därefter loggar användarna bara in med sitt eget kontolösenord.';
+
+  @override
+  String get serverUnlockShowEmergency => 'Nödupplåsning (operatör)';
+
+  @override
+  String get serverUnlockHideEmergency => 'Dölj nödupplåsning';
+
+  @override
+  String get serverUnlockEmergencyHint =>
+      'Låser bara upp den här processen. Använd hellre DATA_PASSWORD så behövs inte detta vid nästa omstart.';
+
+  @override
+  String get serverUnlockStoragePassword => 'Lagringslösenord';
+
+  @override
+  String get serverUnlockOnce => 'Lås upp en gång';
+
+  @override
+  String get serverUnlockCreateTitle => 'Skapa krypterad lagring';
+
+  @override
+  String get serverUnlockCreateBody =>
+      'Inga krypterade data hittades. Välj ett lagringslösenord och sätt samma värde som DATA_PASSWORD i Compose så att omstarter låser upp automatiskt. Därefter anger användarna bara sitt kontolösenord.';
+
+  @override
+  String get serverUnlockNewPassword => 'Nytt lagringslösenord';
+
+  @override
+  String get serverUnlockNewPasswordHint => 'Minst 10 tecken';
+
+  @override
+  String get serverUnlockConfirm => 'Bekräfta lösenord';
+
+  @override
+  String get serverUnlockCreate => 'Skapa lagring';
+
+  @override
+  String categoriesNeedCategory(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transaktioner behöver en kategori.',
+      one: '1 transaktion behöver en kategori.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoriesSortIt => 'Sortera';
+
+  @override
+  String get categoriesMoneyOut => 'Pengar ut';
+
+  @override
+  String get categoriesMoneyIn => 'Pengar in';
+
+  @override
+  String categoriesUsual(String amount) {
+    return 'vanligt $amount';
+  }
 
   @override
   String get filtersTooltip => 'Filter';
@@ -1434,6 +1610,80 @@ class AppLocalizationsSv extends AppLocalizations {
   String get nextPayment => 'Nästa betalning';
 
   @override
+  String get payeeSortLabel => 'Sortera';
+
+  @override
+  String get payeeSortSpent => 'Mest spenderat';
+
+  @override
+  String get payeeSortRecent => 'Senaste';
+
+  @override
+  String get payeeSortName => 'A till Ö';
+
+  @override
+  String payeePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count betalningar',
+      one: '1 betalning',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payeeLastPaid(String date) {
+    return 'Senast betald $date';
+  }
+
+  @override
+  String get payeeEachTime => 'Varje gång';
+
+  @override
+  String get payeeUsualCategory => 'Brukar hamna under';
+
+  @override
+  String get payeeNeedsCategory => 'Behöver en kategori';
+
+  @override
+  String get payeeRecent => 'Senaste betalningar';
+
+  @override
+  String get payeeNoPayments => 'Inga betalningar ännu';
+
+  @override
+  String get payeeSeeTransactions => 'Visa transaktioner';
+
+  @override
+  String get payeeMonthly => 'Månad för månad';
+
+  @override
+  String get subscriptionsEveryMonth => 'Varje månad';
+
+  @override
+  String get subscriptionsEveryYear => 'Varje år';
+
+  @override
+  String subscriptionsActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prenumerationer',
+      one: '1 prenumeration',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subscriptionsCalendarTitle(String month) {
+    return '$month, dag för dag';
+  }
+
+  @override
+  String get subscriptionsCalendarLegend => 'Pengar ut';
+
+  @override
   String get repeats => 'Repeats';
 
   @override
@@ -1729,6 +1979,34 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String piggyBankProgress(String current, String target) {
     return '$current / $target';
+  }
+
+  @override
+  String jarsSummary(String saved, String target, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count burkar',
+      one: '1 burk',
+    );
+    return '$saved undan av $target, i $_temp0';
+  }
+
+  @override
+  String get jarFull => 'Full';
+
+  @override
+  String get jarAddMoney => 'Lägg till pengar';
+
+  @override
+  String get jarTakeOut => 'Ta ut lite';
+
+  @override
+  String get jarUpdated => 'Burken uppdaterad.';
+
+  @override
+  String jarUpdateFailed(String error) {
+    return 'Kunde inte uppdatera burken: $error';
   }
 
   @override
@@ -2690,6 +2968,71 @@ class AppLocalizationsSv extends AppLocalizations {
   String get noLiabilitiesFound => 'No liabilities found.';
 
   @override
+  String get liabilityOwe => 'Du är skyldig';
+
+  @override
+  String get liabilityPaidBack => 'Betalt tillbaka';
+
+  @override
+  String liabilityPaidBackOf(String percent, String total) {
+    return '$percent % av $total betalt';
+  }
+
+  @override
+  String liabilityInterestAbout(String rate) {
+    return 'Cirka $rate ränta';
+  }
+
+  @override
+  String get liabilityExtraTitle => 'Betala lite extra varje månad';
+
+  @override
+  String liabilityBaselineNote(String amount) {
+    return 'Räknat som $amount i månaden under tio år';
+  }
+
+  @override
+  String get liabilityPaidOff => 'Skuldfri';
+
+  @override
+  String get liabilityInterestLeft => 'Ränta kvar att betala';
+
+  @override
+  String get liabilitySoonerBy => 'Snabbare med';
+
+  @override
+  String get liabilityNeverPaidOff => 'Går inte med den här summan';
+
+  @override
+  String liabilityYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count år',
+      one: '1 år',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String liabilityMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count månader',
+      one: '1 månad',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get liabilityYearByYear => 'Vad som är kvar, år för år';
+
+  @override
+  String get liabilityNoRate =>
+      'Lägg till en ränta för att se en avbetalningsplan.';
+
+  @override
   String get liabilityType => 'Liability type';
 
   @override
@@ -3267,6 +3610,15 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get historySectionOlder => 'Äldre';
+
+  @override
+  String get historyStateUndone => 'Ångrad';
+
+  @override
+  String get historyStateLatest => 'Senaste';
+
+  @override
+  String get historyYouAreHere => 'Du är här';
 
   @override
   String historyEntriesCount(int count, int limit) {

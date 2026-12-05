@@ -52,7 +52,11 @@ class EntityScreenHeader extends StatelessWidget {
                 minimumSize: const Size(0, 44),
                 padding: const EdgeInsets.symmetric(horizontal: 18),
                 shape: const StadiumBorder(),
+                // styleFrom's textStyle replaces the theme label style, so the
+                // body family must be named or the label falls back to the
+                // platform font.
                 textStyle: const TextStyle(
+                  fontFamily: AppTypography.bodyFont,
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
                 ),
@@ -87,16 +91,12 @@ class EntityScreenHeader extends StatelessWidget {
             ),
           if (trailing.isNotEmpty) ...[
             const SizedBox(height: 12),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  for (var i = 0; i < trailing.length; i++) ...[
-                    if (i > 0) const SizedBox(width: 12),
-                    trailing[i],
-                  ],
-                ],
-              ),
+            // Wraps instead of scrolling so no chip label is cut at 834.
+            Wrap(
+              spacing: 12,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: trailing,
             ),
           ],
         ],

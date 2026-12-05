@@ -469,6 +469,22 @@ void main() {
       final update = input.toUpdateJson();
       expect(update.containsKey('transaction_currency_code'), isFalse);
     });
+
+    test('carries the amount held per account when given', () {
+      final input = PiggyBankInput(
+        name: 'Trip',
+        targetAmount: 100,
+        currencyCode: 'EUR',
+        accountIds: const ['1', '2'],
+        startDate: DateTime(2026, 1, 1),
+        currentAmounts: const {'1': 25.5},
+      );
+
+      expect(input.toUpdateJson()['accounts'], [
+        {'account_id': '1', 'current_amount': '25.50'},
+        {'account_id': '2'},
+      ]);
+    });
   });
 
   group('Transaction.fromJson', () {
