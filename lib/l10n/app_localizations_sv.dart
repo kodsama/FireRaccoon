@@ -3039,6 +3039,31 @@ class AppLocalizationsSv extends AppLocalizations {
   String get expenseLabel => 'Utgift';
 
   @override
+  String get tallyIntoJars => 'Till burkarna';
+
+  @override
+  String tallyPaymentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count betalningar',
+      one: '1 betalning',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tallyJarMoveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count flyttar',
+      one: '1 flytt',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get transactionTypeDeposit => 'Insättning';
 
   @override

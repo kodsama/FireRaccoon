@@ -1251,8 +1251,13 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
             TransactionTallyRow(
               inLabel: l10n.income,
               inValue: format.formatMoney(tally.moneyIn, tallyCurrency),
+              inNote: l10n.tallyPaymentCount(tally.inCount),
               outLabel: l10n.expenseLabel,
               outValue: format.formatMoney(tally.moneyOut, tallyCurrency),
+              outNote: l10n.tallyPaymentCount(tally.outCount),
+              jarsLabel: l10n.tallyIntoJars,
+              jarsValue: format.formatMoney(tally.movedToJars, tallyCurrency),
+              jarsNote: l10n.tallyJarMoveCount(tally.jarCount),
             ),
           ),
           if (hasAnyActiveFilter)

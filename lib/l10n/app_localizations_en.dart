@@ -3040,6 +3040,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseLabel => 'Expense';
 
   @override
+  String get tallyIntoJars => 'Into the jars';
+
+  @override
+  String tallyPaymentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments',
+      one: '1 payment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tallyJarMoveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count moves',
+      one: '1 move',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get transactionTypeDeposit => 'Deposit';
 
   @override

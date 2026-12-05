@@ -2958,6 +2958,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get expenseLabel => '支出';
 
   @override
+  String get tallyIntoJars => '转入存钱罐';
+
+  @override
+  String tallyPaymentCount(int count) {
+    return '$count 笔支出';
+  }
+
+  @override
+  String tallyJarMoveCount(int count) {
+    return '$count 次转入';
+  }
+
+  @override
   String get transactionTypeDeposit => '存款';
 
   @override

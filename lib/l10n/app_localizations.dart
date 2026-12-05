@@ -5260,6 +5260,24 @@ abstract class AppLocalizations {
   /// **'Expense'**
   String get expenseLabel;
 
+  /// No description provided for @tallyIntoJars.
+  ///
+  /// In en, this message translates to:
+  /// **'Into the jars'**
+  String get tallyIntoJars;
+
+  /// No description provided for @tallyPaymentCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment} other{{count} payments}}'**
+  String tallyPaymentCount(int count);
+
+  /// No description provided for @tallyJarMoveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 move} other{{count} moves}}'**
+  String tallyJarMoveCount(int count);
+
   /// No description provided for @transactionTypeDeposit.
   ///
   /// In en, this message translates to:

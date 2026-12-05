@@ -2962,6 +2962,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get expenseLabel => '支出';
 
   @override
+  String get tallyIntoJars => '貯金箱へ';
+
+  @override
+  String tallyPaymentCount(int count) {
+    return '$count件の支払い';
+  }
+
+  @override
+  String tallyJarMoveCount(int count) {
+    return '$count件の入金';
+  }
+
+  @override
   String get transactionTypeDeposit => '入金';
 
   @override

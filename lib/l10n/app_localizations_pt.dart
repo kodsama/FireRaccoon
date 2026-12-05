@@ -3048,6 +3048,31 @@ class AppLocalizationsPt extends AppLocalizations {
   String get expenseLabel => 'Despesa';
 
   @override
+  String get tallyIntoJars => 'Para os mealheiros';
+
+  @override
+  String tallyPaymentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pagamentos',
+      one: '1 pagamento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tallyJarMoveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count movimentos',
+      one: '1 movimento',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get transactionTypeDeposit => 'Depósito';
 
   @override

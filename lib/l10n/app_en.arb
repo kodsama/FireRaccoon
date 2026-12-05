@@ -2070,6 +2070,23 @@
   "assetAccount": "Asset account",
   "expenseAccount": "Expense account",
   "expenseLabel": "Expense",
+  "tallyIntoJars": "Into the jars",
+  "tallyPaymentCount": "{count, plural, =1{1 payment} other{{count} payments}}",
+  "tallyJarMoveCount": "{count, plural, =1{1 move} other{{count} moves}}",
+  "@tallyPaymentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@tallyJarMoveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "transactionTypeDeposit": "Deposit",
   "transactionTypeWithdrawal": "Withdrawal",
   "transactionTypeTransfer": "Transfer",
