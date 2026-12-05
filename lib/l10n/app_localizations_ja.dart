@@ -2610,112 +2610,112 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mcpStatusStarting => '起動中…';
 
   @override
-  String get mcpStatusNoKeys => 'No agent keys yet, so the server is idle';
+  String get mcpStatusNoKeys => 'エージェントキーがまだないため、サーバーは待機中です';
 
   @override
-  String get mcpAgentKeys => 'Agent keys';
+  String get mcpAgentKeys => 'エージェントキー';
 
   @override
   String get mcpAgentKeysHint =>
-      'Agents authenticate with a FireRaccoon key, not your Firefly III token. Each key acts as the person who created it.';
+      'エージェントは Firefly III のトークンではなく FireRaccoon のキーで認証します。各キーは作成した人物として動作します。';
 
   @override
-  String get mcpNoAgentKeys => 'No agent keys yet';
+  String get mcpNoAgentKeys => 'エージェントキーはまだありません';
 
   @override
-  String get mcpCreateKey => 'Create key';
+  String get mcpCreateKey => 'キーを作成';
 
   @override
-  String get mcpKeyLabel => 'Label';
+  String get mcpKeyLabel => 'ラベル';
 
   @override
   String get mcpKeyLabelHint => 'Claude Desktop';
 
   @override
-  String get mcpKeyIssuedTitle => 'Copy your agent key';
+  String get mcpKeyIssuedTitle => 'エージェントキーをコピー';
 
   @override
-  String get mcpForgetKey => 'Forget this key';
+  String get mcpForgetKey => 'このキーを忘れる';
 
   @override
-  String get mcpPickKeyTitle => 'Which key should it use?';
+  String get mcpPickKeyTitle => 'どのキーを使いますか？';
 
   @override
-  String get mcpWithoutKey => 'Without a key';
+  String get mcpWithoutKey => 'キーなし';
 
   @override
-  String get mcpShowKey => 'Show key';
+  String get mcpShowKey => 'キーを表示';
 
   @override
   String get mcpKeyNotRecoverable =>
-      'This key was created before keys could be read back. Revoke it and create a new one.';
+      'このキーは、キーを読み戻せるようになる前に作成されました。取り消して新しく作成してください。';
 
   @override
   String get mcpKeyIssuedBody =>
-      'Paste this into your MCP client as initialize.params.apiKey, or set FIRERACCOON_API_KEY. You can reopen it later from this list.';
+      'MCP クライアントの initialize.params.apiKey に貼り付けるか、FIRERACCOON_API_KEY に設定します。この一覧から後でもう一度開けます。';
 
   @override
-  String get mcpCopyKey => 'Copy';
+  String get mcpCopyKey => 'コピー';
 
   @override
-  String get mcpKeyCopied => 'Agent key copied';
+  String get mcpKeyCopied => 'エージェントキーをコピーしました';
 
   @override
-  String get mcpRevokeKey => 'Revoke';
+  String get mcpRevokeKey => '取り消す';
 
   @override
-  String get mcpRevokeKeyTitle => 'Revoke agent key?';
+  String get mcpRevokeKeyTitle => 'エージェントキーを取り消しますか？';
 
   @override
   String mcpRevokeKeyBody(String label) {
-    return '$label stops working immediately and its open connections drop.';
+    return '$label はすぐに使えなくなり、開いている接続も切断されます。';
   }
 
   @override
   String mcpKeyCreatedAt(String date) {
-    return 'Created $date';
+    return '作成日 $date';
   }
 
   @override
   String mcpKeyRevokedAt(String date) {
-    return 'Revoked $date';
+    return '取り消し日 $date';
   }
 
   @override
-  String get mcpServerCredentials => 'MCP server credentials';
+  String get mcpServerCredentials => 'MCP サーバーの認証情報';
 
   @override
-  String get mcpAddress => 'Address';
+  String get mcpAddress => 'アドレス';
 
   @override
-  String get mcpNotRunning => 'Not running';
+  String get mcpNotRunning => '停止中';
 
   @override
-  String get mcpAuthParameter => 'Auth parameter';
+  String get mcpAuthParameter => '認証パラメーター';
 
   @override
-  String get mcpTransportLabel => 'Transport';
+  String get mcpTransportLabel => 'トランスポート';
 
   @override
-  String get mcpTransportTcp => 'TCP (localhost only)';
+  String get mcpTransportTcp => 'TCP（ローカルホストのみ）';
 
   @override
-  String get mcpCopyConnection => 'Copy connection details';
+  String get mcpCopyConnection => '接続情報をコピー';
 
   @override
-  String get mcpConnectionCopied => 'Connection details copied';
+  String get mcpConnectionCopied => '接続情報をコピーしました';
 
   @override
   String mcpKeyLastUsedAt(String date) {
-    return 'Last used $date';
+    return '最終使用日 $date';
   }
 
   @override
-  String get mcpKeyNeverUsed => 'Never used';
+  String get mcpKeyNeverUsed => '未使用';
 
   @override
   String mcpKeyOwner(String name, String role) {
-    return 'Acts as $name ($role)';
+    return '$name（$role）として動作';
   }
 
   @override
@@ -3640,47 +3640,46 @@ class AppLocalizationsJa extends AppLocalizations {
   String get missingAmount => '金額を入力してください。';
 
   @override
-  String get numberFormat => 'Number format';
+  String get numberFormat => '数値の形式';
 
   @override
-  String get dateFormat => 'Date format';
+  String get dateFormat => '日付の形式';
 
   @override
-  String get followsLanguage => 'Follows the language';
+  String get followsLanguage => '言語に合わせる';
 
   @override
-  String get formattingDescription =>
-      'How amounts and dates are written, which is a separate choice from the language the app is in.';
+  String get formattingDescription => '金額と日付の表記です。アプリの言語とは別に選べます。';
 
   @override
-  String get selectNumberFormat => 'Number format';
+  String get selectNumberFormat => '数値の形式';
 
   @override
-  String get selectDateFormat => 'Date format';
+  String get selectDateFormat => '日付の形式';
 
   @override
-  String get recentProblems => 'Recent problems';
+  String get recentProblems => '最近の問題';
 
   @override
   String get recentProblemsDescription =>
-      'What has failed since this app started, newest last. Nothing here leaves the device until you copy it.';
+      'アプリの起動後に失敗したものを、新しい順に下へ並べます。コピーするまで、ここの内容が端末の外に出ることはありません。';
 
   @override
-  String get noRecentProblems => 'Nothing has failed since this app started.';
+  String get noRecentProblems => 'アプリの起動後に失敗したものはありません。';
 
   @override
-  String get copyProblems => 'Copy';
+  String get copyProblems => 'コピー';
 
   @override
-  String get clearProblems => 'Clear';
+  String get clearProblems => '消去';
 
   @override
   String problemsCopied(int count) {
-    return 'Copied $count lines.';
+    return '$count 行をコピーしました。';
   }
 
   @override
-  String get missingForeignAmount => 'Please enter the foreign amount.';
+  String get missingForeignAmount => '外貨の金額を入力してください。';
 
   @override
   String get missingAccounts => '送金元口座と送金先口座の両方を選択してください。';
@@ -3760,14 +3759,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get changePassword => 'パスワードを変更';
 
   @override
-  String get setPassword => 'Set password';
+  String get setPassword => 'パスワードを設定';
 
   @override
-  String get clearPassword => 'Remove password';
+  String get clearPassword => 'パスワードを削除';
 
   @override
   String get passwordOptionalHint =>
-      'Optional. Leave blank to skip. Required only if login with password is enabled.';
+      '任意です。空欄なら設定しません。パスワードでのログインを有効にする場合のみ必須です。';
 
   @override
   String get currentPassword => '現在のパスワード';
@@ -3853,7 +3852,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get passwordChanged => 'パスワードを更新しました。';
 
   @override
-  String get passwordCleared => 'Password removed.';
+  String get passwordCleared => 'パスワードを削除しました。';
 
   @override
   String get deleteUserConfirmTitle => 'ユーザーを削除';
@@ -3888,173 +3887,169 @@ class AppLocalizationsJa extends AppLocalizations {
   String get biometricUnlockFailed => '生体認証によるロック解除がキャンセルされたか失敗しました。';
 
   @override
-  String get peopleMissingPasswordsTitle => 'Passwords required';
+  String get peopleMissingPasswordsTitle => 'パスワードが必要です';
 
   @override
   String peopleMissingPasswordsMessage(String names) {
-    return 'Set a password for these people before enabling login with password: $names.';
+    return 'パスワードでのログインを有効にする前に、次の人物のパスワードを設定してください: $names。';
   }
 
   @override
-  String get hasPassword => 'Password set';
+  String get hasPassword => 'パスワード設定済み';
 
   @override
-  String get noPasswordSet => 'No password';
+  String get noPasswordSet => 'パスワードなし';
 
   @override
-  String get cropAvatarTitle => 'Adjust photo';
+  String get cropAvatarTitle => '写真を調整';
 
   @override
-  String get saveAvatar => 'Save photo';
+  String get saveAvatar => '写真を保存';
 
   @override
-  String get chooseAvatar => 'Profile picture';
+  String get chooseAvatar => 'プロフィール写真';
 
   @override
-  String get uploadAvatar => 'Upload photo';
+  String get uploadAvatar => '写真をアップロード';
 
   @override
-  String get avatarPresets => 'Raccoon presets';
+  String get avatarPresets => 'アライグマのプリセット';
 
   @override
-  String get avatarTooSmall => 'Image is too small (minimum 10 KB).';
+  String get avatarTooSmall => '画像が小さすぎます（最小 10 KB）。';
 
   @override
-  String get avatarTooLarge => 'Image is too large (maximum 5 MB).';
+  String get avatarTooLarge => '画像が大きすぎます（最大 5 MB）。';
 
   @override
-  String get avatarInvalidFormat =>
-      'Could not read image. Use a JPG or PNG file.';
+  String get avatarInvalidFormat => '画像を読み込めませんでした。JPG または PNG ファイルを使ってください。';
 
   @override
-  String get personAppearance => 'Appearance';
+  String get personAppearance => '外観';
 
   @override
-  String get personLanguage => 'Language';
+  String get personLanguage => '言語';
 
   @override
-  String get allPeople => 'All People';
+  String get allPeople => '全員';
 
   @override
-  String get filterByPersonTooltip => 'Filter by Person';
+  String get filterByPersonTooltip => '人物で絞り込む';
 
   @override
-  String get peopleAndOwnership => 'People';
+  String get peopleAndOwnership => '人物';
 
   @override
-  String get peopleAndOwnershipSubtitle =>
-      'Profiles, roles, passwords, and account ownership';
+  String get peopleAndOwnershipSubtitle => 'プロフィール、役割、パスワード、口座の所有者';
 
   @override
-  String get addPerson => 'Add Person';
+  String get addPerson => '人物を追加';
 
   @override
-  String get editPerson => 'Edit Person';
+  String get editPerson => '人物を編集';
 
   @override
-  String get deletePerson => 'Delete Person';
+  String get deletePerson => '人物を削除';
 
   @override
-  String get cannotDeleteOnlyAdmin =>
-      'Cannot delete the only admin. Promote someone else first.';
+  String get cannotDeleteOnlyAdmin => '唯一の管理者は削除できません。先に別の人を管理者にしてください。';
 
   @override
-  String get cannotDemoteOnlyAdmin =>
-      'Cannot demote the only admin. Promote someone else first.';
+  String get cannotDemoteOnlyAdmin => '唯一の管理者は降格できません。先に別の人を管理者にしてください。';
 
   @override
-  String get personName => 'Person Name';
+  String get personName => '人物名';
 
   @override
-  String get selectOwners => 'Assign Owners';
+  String get selectOwners => '所有者を割り当て';
 
   @override
-  String get customSplit => 'Custom Percentage Split';
+  String get customSplit => '割合を指定して分割';
 
   @override
-  String get accountAssignments => 'Account Assignments & Split Ratios';
+  String get accountAssignments => '口座の割り当てと分割比率';
 
   @override
-  String get colorBadge => 'Color Badge';
+  String get colorBadge => 'カラーバッジ';
 
   @override
-  String get settingsBackup => 'Backup & restore';
+  String get settingsBackup => 'バックアップと復元';
 
   @override
-  String get exportSettingsDisclosureTitle => 'What goes into the file?';
+  String get exportSettingsDisclosureTitle => 'ファイルに含まれるもの';
 
   @override
   String get exportSettingsDisclosure =>
-      'INCLUDED:\n• People, their roles, and account assignments\n• Account classifications, layout, and preferences\n• Prognosis settings and the Firefly URL\n\nNOT INCLUDED:\n• MCP agent keys. They never leave this device, so an agent needs a key issued where it will run.\n• Your Firefly data itself: accounts, transactions, budgets. That stays in Firefly III.\n• Custom profile photos and biometric unlock\n• The Firefly API token and password hashes, unless you set a backup passphrase on the next screen, which seals them into the file';
+      '含まれるもの:\n• 人物、その役割、口座の割り当て\n• 口座の分類、レイアウト、各種設定\n• 予測の設定と Firefly の URL\n\n含まれないもの:\n• MCP エージェントキー。キーはこの端末から出ないため、エージェントには実行する場所で発行したキーが必要です。\n• Firefly のデータ本体（口座、取引、予算）。これは Firefly III に残ります。\n• カスタムのプロフィール写真と生体認証によるロック解除\n• Firefly の API トークンとパスワードのハッシュ。次の画面でバックアップ用パスフレーズを設定した場合のみ、暗号化してファイルに含めます';
 
   @override
-  String get exportSettingsContinue => 'Export';
+  String get exportSettingsContinue => 'エクスポート';
 
   @override
-  String get exportSettings => 'Export settings';
+  String get exportSettings => '設定をエクスポート';
 
   @override
   String get exportSettingsDescription =>
-      'Saves people and their roles, account assignments and classifications, layout, preferences, prognosis settings, and the Firefly URL to a JSON file.\n\nLeft out: MCP agent keys, which never leave this device; your Firefly data itself (accounts, transactions, budgets), which stays in Firefly III; custom profile photos; and biometric unlock. The Firefly API token and password hashes are only included if you set a backup passphrase, which encrypts them.';
+      '人物とその役割、口座の割り当てと分類、レイアウト、各種設定、予測の設定、Firefly の URL を JSON ファイルに保存します。\n\n除外されるもの: この端末から出ない MCP エージェントキー、Firefly III に残る Firefly のデータ本体（口座、取引、予算）、カスタムのプロフィール写真、生体認証によるロック解除。Firefly の API トークンとパスワードのハッシュは、バックアップ用パスフレーズを設定して暗号化した場合のみ含まれます。';
 
   @override
-  String get importSettings => 'Import settings';
+  String get importSettings => '設定をインポート';
 
   @override
   String get importSettingsDescription =>
-      'Replaces what is on this device with a previously exported file: people and their roles, account assignments and classifications, layout, preferences, prognosis settings, and the Firefly connection if the file has one.\n\nDeletes MCP agent keys whose owner no longer exists afterwards. A key created before People were set up belongs to \"this device\", so importing people removes it and any agent using it stops working.\n\nDoes not restore custom profile photos or biometric unlock. Password login stays off unless the file carries portable password hashes and you enter its passphrase.';
+      'この端末の内容を、以前にエクスポートしたファイルで置き換えます。対象は人物とその役割、口座の割り当てと分類、レイアウト、各種設定、予測の設定、ファイルに含まれていれば Firefly の接続です。\n\n実行後、所有者がいなくなった MCP エージェントキーは削除されます。人物を設定する前に作成したキーは「この端末」のものなので、人物をインポートすると削除され、そのキーを使うエージェントは動かなくなります。\n\nカスタムのプロフィール写真と生体認証によるロック解除は復元されません。ファイルに持ち運べるパスワードのハッシュがあり、そのパスフレーズを入力しない限り、パスワードログインはオフのままです。';
 
   @override
-  String get importSettingsConfirmTitle => 'Overwrite settings?';
+  String get importSettingsConfirmTitle => '設定を上書きしますか？';
 
   @override
   String get importSettingsConfirmMessage =>
-      'REPLACED on this device:\n• People, their roles, and account assignments\n• Account classifications\n• Layout: side menu, columns, view mode, row density\n• Theme, language, dashboard period, page size, write-ahead days, undo limit\n• Prognosis settings\n• The Firefly connection, if the file carries one\n\nDELETED:\n• MCP agent keys whose owner no longer exists afterwards. A key created before People were set up belongs to \"this device\" and will be removed, so any agent using it stops working and needs a new key.\n\nNOT RESTORED:\n• Custom profile photos and biometric unlock\n• Password login, unless the file carries portable password hashes and you enter its passphrase';
+      'この端末で置き換えられるもの:\n• 人物、その役割、口座の割り当て\n• 口座の分類\n• レイアウト: サイドメニュー、列、表示モード、行の密度\n• テーマ、言語、ダッシュボードの期間、ページサイズ、先行入力の日数、元に戻す上限\n• 予測の設定\n• ファイルにあれば Firefly の接続\n\n削除されるもの:\n• 実行後に所有者がいなくなる MCP エージェントキー。人物を設定する前に作成したキーは「この端末」のものなので削除され、そのキーを使うエージェントは動かなくなり、新しいキーが必要です。\n\n復元されないもの:\n• カスタムのプロフィール写真と生体認証によるロック解除\n• パスワードログイン。ファイルに持ち運べるパスワードのハッシュがあり、そのパスフレーズを入力した場合を除きます';
 
   @override
-  String get backupPassphraseExportTitle => 'Protect backup';
+  String get backupPassphraseExportTitle => 'バックアップを保護';
 
   @override
   String get backupPassphraseExportMessage =>
-      'Choose a passphrase to encrypt the Firefly API token and password hashes in this file. You will need the same passphrase to import.';
+      'このファイル内の Firefly API トークンとパスワードのハッシュを暗号化するパスフレーズを決めてください。インポート時にも同じパスフレーズが必要です。';
 
   @override
-  String get backupPassphraseImportTitle => 'Unlock backup';
+  String get backupPassphraseImportTitle => 'バックアップのロックを解除';
 
   @override
   String get backupPassphraseImportMessage =>
-      'Enter the passphrase used when this settings file was exported.';
+      'この設定ファイルをエクスポートしたときのパスフレーズを入力してください。';
 
   @override
-  String get backupPassphrase => 'Backup passphrase';
+  String get backupPassphrase => 'バックアップ用パスフレーズ';
 
   @override
-  String get backupPassphraseRequired => 'Enter the backup passphrase.';
+  String get backupPassphraseRequired => 'バックアップ用パスフレーズを入力してください。';
 
   @override
-  String get backupPassphraseShow => 'Show passphrase';
+  String get backupPassphraseShow => 'パスフレーズを表示';
 
   @override
-  String get backupPassphraseHide => 'Hide passphrase';
+  String get backupPassphraseHide => 'パスフレーズを隠す';
 
   @override
   String settingsExportedTo(String path) {
-    return 'Settings exported to $path';
+    return '設定を $path にエクスポートしました';
   }
 
   @override
-  String get settingsImported => 'Settings imported.';
+  String get settingsImported => '設定をインポートしました。';
 
   @override
   String settingsImportFailed(String error) {
-    return 'Could not import settings: $error';
+    return '設定をインポートできませんでした: $error';
   }
 
   @override
-  String get settingsExportSubject => 'FireRaccoon settings';
+  String get settingsExportSubject => 'FireRaccoon の設定';
 
   @override
-  String get settingsExportText => 'FireRaccoon settings backup';
+  String get settingsExportText => 'FireRaccoon の設定バックアップ';
 
   @override
   String get recordedBalance => '記録済み';

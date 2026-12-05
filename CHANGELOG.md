@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- French, Japanese, Portuguese, Swedish and Chinese now cover the agent keys, number and date formats, recent problems, people and avatars, and settings backup, which showed in English until now.
 - A warmer, easier to read look: a cream background, Atkinson Hyperlegible
   Next for text and amounts (a typeface drawn for low vision, with figures
   that line up in columns), Comfortaa kept for headings, and muted text dark
