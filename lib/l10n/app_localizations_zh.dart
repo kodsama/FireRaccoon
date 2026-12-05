@@ -37,6 +37,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navBudgets => '预算';
 
   @override
+  String get navPayees => '收款方';
+
+  @override
+  String get navCategoriesTags => '分类和标签';
+
+  @override
   String get navSubscriptions => '订阅与定期';
 
   @override
@@ -185,6 +191,67 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get navTabMore => '更多';
+
+  @override
+  String get moreNote => '其他内容都在这里。长按任意卡片，可将其固定到底部标签栏。';
+
+  @override
+  String moreStatusLowPoint(String amount) {
+    return '最低点 $amount';
+  }
+
+  @override
+  String moreStatusNet(String amount) {
+    return '净值 $amount';
+  }
+
+  @override
+  String moreStatusOwe(String amount) {
+    return '欠款 $amount';
+  }
+
+  @override
+  String moreStatusPutAside(String amount) {
+    return '已存 $amount';
+  }
+
+  @override
+  String moreStatusBudgets(String spent, String budgeted) {
+    return '$spent / $budgeted';
+  }
+
+  @override
+  String moreStatusSubscriptions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个订阅',
+      one: '1 个订阅',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusPayees(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个收款方',
+      one: '1 个收款方',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusCategories(int categories, int tags) {
+    return '$categories 个分类，$tags 个标签';
+  }
+
+  @override
+  String get moreStatusHistory => '撤销和重做';
+
+  @override
+  String get moreStatusSettings => '格式、服务器、备份';
 
   @override
   String get navTabAdd => '添加交易';

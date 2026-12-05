@@ -37,6 +37,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get navBudgets => '予算';
 
   @override
+  String get navPayees => '支払先';
+
+  @override
+  String get navCategoriesTags => 'カテゴリとタグ';
+
+  @override
   String get navSubscriptions => 'サブスクリプションと定期取引';
 
   @override
@@ -185,6 +191,67 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get navTabMore => 'その他';
+
+  @override
+  String get moreNote => 'そのほかはここにあります。タイルを長押しすると、タブバーに固定できます。';
+
+  @override
+  String moreStatusLowPoint(String amount) {
+    return '最低残高 $amount';
+  }
+
+  @override
+  String moreStatusNet(String amount) {
+    return '純資産 $amount';
+  }
+
+  @override
+  String moreStatusOwe(String amount) {
+    return '残債 $amount';
+  }
+
+  @override
+  String moreStatusPutAside(String amount) {
+    return '$amount を積立中';
+  }
+
+  @override
+  String moreStatusBudgets(String spent, String budgeted) {
+    return '$spent / $budgeted';
+  }
+
+  @override
+  String moreStatusSubscriptions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件のサブスクリプション',
+      one: '1件のサブスクリプション',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusPayees(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件の支払先',
+      one: '1件の支払先',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusCategories(int categories, int tags) {
+    return 'カテゴリ$categories件、タグ$tags件';
+  }
+
+  @override
+  String get moreStatusHistory => '元に戻す・やり直し';
+
+  @override
+  String get moreStatusSettings => '形式、サーバー、バックアップ';
 
   @override
   String get navTabAdd => '取引を追加';

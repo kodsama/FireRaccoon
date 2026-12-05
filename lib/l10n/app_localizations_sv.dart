@@ -37,6 +37,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get navBudgets => 'Budgetar';
 
   @override
+  String get navPayees => 'Betalningsmottagare';
+
+  @override
+  String get navCategoriesTags => 'Kategorier och taggar';
+
+  @override
   String get navSubscriptions => 'Subscriptions & Recurring';
 
   @override
@@ -185,6 +191,68 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get navTabMore => 'Mer';
+
+  @override
+  String get moreNote =>
+      'Resten finns här. Håll in en ruta för att fästa den i menyraden.';
+
+  @override
+  String moreStatusLowPoint(String amount) {
+    return 'Lägsta saldo $amount';
+  }
+
+  @override
+  String moreStatusNet(String amount) {
+    return 'Netto $amount';
+  }
+
+  @override
+  String moreStatusOwe(String amount) {
+    return 'Skuld $amount';
+  }
+
+  @override
+  String moreStatusPutAside(String amount) {
+    return '$amount sparat';
+  }
+
+  @override
+  String moreStatusBudgets(String spent, String budgeted) {
+    return '$spent av $budgeted';
+  }
+
+  @override
+  String moreStatusSubscriptions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prenumerationer',
+      one: '1 prenumeration',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusPayees(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mottagare',
+      one: '1 mottagare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusCategories(int categories, int tags) {
+    return '$categories kategorier, $tags taggar';
+  }
+
+  @override
+  String get moreStatusHistory => 'Ångra och gör om';
+
+  @override
+  String get moreStatusSettings => 'Format, server, säkerhetskopior';
 
   @override
   String get navTabAdd => 'Lägg till en transaktion';

@@ -160,6 +160,18 @@ abstract class AppLocalizations {
   /// **'Budgets'**
   String get navBudgets;
 
+  /// No description provided for @navPayees.
+  ///
+  /// In en, this message translates to:
+  /// **'Payees'**
+  String get navPayees;
+
+  /// No description provided for @navCategoriesTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories and tags'**
+  String get navCategoriesTags;
+
   /// No description provided for @navSubscriptions.
   ///
   /// In en, this message translates to:
@@ -441,6 +453,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More'**
   String get navTabMore;
+
+  /// No description provided for @moreNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything else lives here. Hold any tile to pin it to the tab bar.'**
+  String get moreNote;
+
+  /// No description provided for @moreStatusLowPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Low point {amount}'**
+  String moreStatusLowPoint(String amount);
+
+  /// No description provided for @moreStatusNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net {amount}'**
+  String moreStatusNet(String amount);
+
+  /// No description provided for @moreStatusOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'Owe {amount}'**
+  String moreStatusOwe(String amount);
+
+  /// No description provided for @moreStatusPutAside.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} put aside'**
+  String moreStatusPutAside(String amount);
+
+  /// No description provided for @moreStatusBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {budgeted}'**
+  String moreStatusBudgets(String spent, String budgeted);
+
+  /// No description provided for @moreStatusSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 subscription} other{{count} subscriptions}}'**
+  String moreStatusSubscriptions(int count);
+
+  /// No description provided for @moreStatusPayees.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payee} other{{count} payees}}'**
+  String moreStatusPayees(int count);
+
+  /// No description provided for @moreStatusCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'{categories} categories, {tags} tags'**
+  String moreStatusCategories(int categories, int tags);
+
+  /// No description provided for @moreStatusHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo and redo'**
+  String get moreStatusHistory;
+
+  /// No description provided for @moreStatusSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Formats, server, backups'**
+  String get moreStatusSettings;
 
   /// No description provided for @navTabAdd.
   ///

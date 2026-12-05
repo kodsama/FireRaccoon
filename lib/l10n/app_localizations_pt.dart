@@ -37,6 +37,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get navBudgets => 'Orçamentos';
 
   @override
+  String get navPayees => 'Beneficiários';
+
+  @override
+  String get navCategoriesTags => 'Categorias e etiquetas';
+
+  @override
   String get navSubscriptions => 'Subscriptions & Recurring';
 
   @override
@@ -186,6 +192,68 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get navTabMore => 'Mais';
+
+  @override
+  String get moreNote =>
+      'O resto fica aqui. Segure qualquer bloco para fixá-lo na barra de abas.';
+
+  @override
+  String moreStatusLowPoint(String amount) {
+    return 'Ponto baixo $amount';
+  }
+
+  @override
+  String moreStatusNet(String amount) {
+    return 'Líquido $amount';
+  }
+
+  @override
+  String moreStatusOwe(String amount) {
+    return 'Deve $amount';
+  }
+
+  @override
+  String moreStatusPutAside(String amount) {
+    return '$amount guardados';
+  }
+
+  @override
+  String moreStatusBudgets(String spent, String budgeted) {
+    return '$spent de $budgeted';
+  }
+
+  @override
+  String moreStatusSubscriptions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count assinaturas',
+      one: '1 assinatura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusPayees(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count beneficiários',
+      one: '1 beneficiário',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusCategories(int categories, int tags) {
+    return '$categories categorias, $tags etiquetas';
+  }
+
+  @override
+  String get moreStatusHistory => 'Desfazer e refazer';
+
+  @override
+  String get moreStatusSettings => 'Formatos, servidor, backups';
 
   @override
   String get navTabAdd => 'Adicionar uma transação';

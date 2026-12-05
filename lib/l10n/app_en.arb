@@ -9,6 +9,8 @@
   "navAccounts": "Accounts",
   "navTransactions": "Transactions",
   "navBudgets": "Budgets",
+  "navPayees": "Payees",
+  "navCategoriesTags": "Categories and tags",
   "navSubscriptions": "Subscriptions & Recurring",
   "navPiggyBanks": "Piggy banks",
   "navLiabilities": "Liabilities",
@@ -87,6 +89,79 @@
   "navTabHome": "Home",
   "navTabActivity": "Activity",
   "navTabMore": "More",
+  "moreNote": "Everything else lives here. Hold any tile to pin it to the tab bar.",
+  "moreStatusLowPoint": "Low point {amount}",
+  "@moreStatusLowPoint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moreStatusNet": "Net {amount}",
+  "@moreStatusNet": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moreStatusOwe": "Owe {amount}",
+  "@moreStatusOwe": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moreStatusPutAside": "{amount} put aside",
+  "@moreStatusPutAside": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moreStatusBudgets": "{spent} of {budgeted}",
+  "@moreStatusBudgets": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budgeted": {
+        "type": "String"
+      }
+    }
+  },
+  "moreStatusSubscriptions": "{count, plural, =1{1 subscription} other{{count} subscriptions}}",
+  "@moreStatusSubscriptions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreStatusPayees": "{count, plural, =1{1 payee} other{{count} payees}}",
+  "@moreStatusPayees": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreStatusCategories": "{categories} categories, {tags} tags",
+  "@moreStatusCategories": {
+    "placeholders": {
+      "categories": {
+        "type": "int"
+      },
+      "tags": {
+        "type": "int"
+      }
+    }
+  },
+  "moreStatusHistory": "Undo and redo",
+  "moreStatusSettings": "Formats, server, backups",
   "navTabAdd": "Add a transaction",
   "greetingMorning": "Good morning",
   "greetingAfternoon": "Good afternoon",
