@@ -811,6 +811,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
           }
         }
         ref.invalidate(piggyBanksProvider);
+        ref.invalidate(piggyBankEventsProvider);
         break;
       case UndoActionType.piggyBankUpdate:
         final service = ref.read(apiServiceProvider);
@@ -819,6 +820,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         if (piggyBankId != null && input != null) {
           await service?.updatePiggyBank(piggyBankId, input);
           ref.invalidate(piggyBanksProvider);
+          ref.invalidate(piggyBankEventsProvider);
         }
         break;
       case UndoActionType.piggyBankDelete:
@@ -833,6 +835,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
           }
         }
         ref.invalidate(piggyBanksProvider);
+        ref.invalidate(piggyBankEventsProvider);
         break;
       case UndoActionType.liabilityCreate:
         final service = ref.read(apiServiceProvider);

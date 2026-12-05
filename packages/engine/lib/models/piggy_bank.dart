@@ -89,6 +89,23 @@ class PiggyBank {
   }
 }
 
+/// One money move into or out of a piggy bank. A negative [amount] is money
+/// taken back out.
+class PiggyBankEvent {
+  final DateTime createdAt;
+  final double amount;
+
+  const PiggyBankEvent({required this.createdAt, required this.amount});
+
+  factory PiggyBankEvent.fromJson(Map<String, dynamic> json) {
+    final attrs = json['attributes'] as Map<String, dynamic>? ?? {};
+    return PiggyBankEvent(
+      createdAt: parseFireflyDate(attrs['created_at']) ?? DateTime.now(),
+      amount: double.tryParse(attrs['amount']?.toString() ?? '0') ?? 0.0,
+    );
+  }
+}
+
 class PiggyBankInput {
   final String name;
   final double targetAmount;

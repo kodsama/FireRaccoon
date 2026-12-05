@@ -1036,6 +1036,22 @@
   "jarTakeOut": "En retirer",
   "jarUpdated": "Tirelire mise à jour.",
   "jarUpdateFailed": "Impossible de mettre la tirelire à jour : {error}",
+  "jarFilledIn": "Remplie en {month}",
+  "jarNoPace": "Pas encore de rythme d'épargne",
+  "jarPace": "Rythme",
+  "jarGoal": "Objectif",
+  "jarSavedSoFar": "Épargné",
+  "jarLeftToSave": "Reste à épargner",
+  "jarMonthlyAmount": "{amount} par mois",
+  "jarMovesTitle": "Mouvements",
+  "jarNoMoves": "Aucun mouvement pour le moment.",
+  "jarMoveIn": "Dans la cagnotte",
+  "jarMoveOut": "Retiré",
+  "jarShowTransactions": "Voir les transactions",
+  "jarHistoryUnavailable": "Impossible de charger les mouvements : {error}",
+  "jarChartLabel": "{name} : {saved} épargnés sur {target}",
+  "jarClosePanel": "Fermer",
+  "jarRaccoonNote": "{name} est remplie à {percent} %. {months, plural, =1{Un mois de plus} other{{months} mois de plus}} à {amount} et c'est fini.",
   "@piggyBankProgress": {
     "placeholders": {
       "current": {

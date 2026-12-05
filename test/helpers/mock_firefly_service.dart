@@ -10,6 +10,7 @@ class FakeFireflyService implements FireflyService {
     this.bills = const [],
     this.recurrences = const [],
     this.piggyBanks = const [],
+    this.piggyBankEvents = const {},
     this.currencies = const [],
     this.categories = const [],
     this.tags = const [],
@@ -35,6 +36,7 @@ class FakeFireflyService implements FireflyService {
   final List<Bill> bills;
   final List<Recurrence> recurrences;
   final List<PiggyBank> piggyBanks;
+  final Map<String, List<PiggyBankEvent>> piggyBankEvents;
   final List<FireflyCurrency> currencies;
   final Map<int, TransactionPageResult> transactionPages;
   final Map<String, Map<int, TransactionPageResult>> accountTransactionPages;
@@ -685,6 +687,12 @@ class FakeFireflyService implements FireflyService {
   Future<List<PiggyBank>> getPiggyBanks() async {
     _maybeThrow();
     return piggyBanks;
+  }
+
+  @override
+  Future<List<PiggyBankEvent>> getPiggyBankEvents(String piggyBankId) async {
+    _maybeThrow();
+    return piggyBankEvents[piggyBankId] ?? const [];
   }
 
   @override

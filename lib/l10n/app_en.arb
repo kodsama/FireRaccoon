@@ -1253,6 +1253,72 @@
       }
     }
   },
+  "jarFilledIn": "Filled in {month}",
+  "@jarFilledIn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "jarNoPace": "No saving pace yet",
+  "jarPace": "Pace",
+  "jarGoal": "Goal",
+  "jarSavedSoFar": "Saved",
+  "jarLeftToSave": "Left to save",
+  "jarMonthlyAmount": "{amount} a month",
+  "@jarMonthlyAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarMovesTitle": "Moves",
+  "jarNoMoves": "No moves yet.",
+  "jarMoveIn": "Into the jar",
+  "jarMoveOut": "Taken out",
+  "jarShowTransactions": "Show transactions",
+  "jarHistoryUnavailable": "Could not load the moves: {error}",
+  "@jarHistoryUnavailable": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "jarChartLabel": "{name}: {saved} saved of {target}",
+  "@jarChartLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "jarClosePanel": "Close",
+  "jarRaccoonNote": "{name} is {percent}% full. {months, plural, =1{One more month} other{{months} more months}} of {amount} and it is done.",
+  "@jarRaccoonNote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "@piggyBankProgress": {
     "placeholders": {
       "current": {

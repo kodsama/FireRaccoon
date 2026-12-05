@@ -2050,6 +2050,70 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String jarFilledIn(String month) {
+    return '$monthに満額';
+  }
+
+  @override
+  String get jarNoPace => 'まだ貯めるペースがありません';
+
+  @override
+  String get jarPace => 'ペース';
+
+  @override
+  String get jarGoal => '目標';
+
+  @override
+  String get jarSavedSoFar => '貯金額';
+
+  @override
+  String get jarLeftToSave => 'あと必要な額';
+
+  @override
+  String jarMonthlyAmount(String amount) {
+    return '月$amount';
+  }
+
+  @override
+  String get jarMovesTitle => '入出金';
+
+  @override
+  String get jarNoMoves => 'まだ入出金はありません。';
+
+  @override
+  String get jarMoveIn => '貯金箱に入れた';
+
+  @override
+  String get jarMoveOut => '取り出した';
+
+  @override
+  String get jarShowTransactions => '取引を表示';
+
+  @override
+  String jarHistoryUnavailable(String error) {
+    return '入出金を読み込めませんでした: $error';
+  }
+
+  @override
+  String jarChartLabel(String name, String saved, String target) {
+    return '$name: $targetのうち$saved';
+  }
+
+  @override
+  String get jarClosePanel => '閉じる';
+
+  @override
+  String jarRaccoonNote(String name, int percent, int months, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'あと$monthsか月',
+      one: 'あと1か月',
+    );
+    return '$nameは$percent%たまりました。$_temp0で$amountずつ、それで完了です。';
+  }
+
+  @override
   String get piggyBanksTitleRaccoon => 'ミニ隠し場所';
 
   @override

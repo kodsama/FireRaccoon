@@ -393,6 +393,19 @@ final piggyBanksProvider = FutureProvider<List<PiggyBank>>((ref) async {
   return service.getPiggyBanks();
 });
 
+final piggyBankEventsProvider =
+    FutureProvider.family<List<PiggyBankEvent>, String>((
+      ref,
+      piggyBankId,
+    ) async {
+      final service = await requireFireflyService(
+        ref,
+        'piggyBankEventsProvider',
+      );
+      _log.fine('Loading piggy bank events for $piggyBankId');
+      return service.getPiggyBankEvents(piggyBankId);
+    });
+
 /// End of the month [date] falls in, at the last moment of its last day.
 DateTime endOfMonthFor(DateTime date) =>
     DateTime(date.year, date.month + 1, 0, 23, 59, 59);

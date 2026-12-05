@@ -1036,6 +1036,22 @@
   "jarTakeOut": "取出一些",
   "jarUpdated": "存钱罐已更新。",
   "jarUpdateFailed": "无法更新存钱罐:{error}",
+  "jarFilledIn": "{month}存满",
+  "jarNoPace": "还没有存钱节奏",
+  "jarPace": "节奏",
+  "jarGoal": "目标",
+  "jarSavedSoFar": "已存",
+  "jarLeftToSave": "还需存",
+  "jarMonthlyAmount": "每月{amount}",
+  "jarMovesTitle": "变动",
+  "jarNoMoves": "还没有变动。",
+  "jarMoveIn": "存入罐子",
+  "jarMoveOut": "取出",
+  "jarShowTransactions": "查看交易",
+  "jarHistoryUnavailable": "无法加载变动:{error}",
+  "jarChartLabel": "{name}:已存{saved},目标{target}",
+  "jarClosePanel": "关闭",
+  "jarRaccoonNote": "{name}已存到{percent}%。再{months, plural, =1{一个月} other{{months}个月}},每月{amount},就存满了。",
   "@piggyBankProgress": {
     "placeholders": {
       "current": {

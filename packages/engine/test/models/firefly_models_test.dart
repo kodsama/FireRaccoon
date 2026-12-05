@@ -491,6 +491,20 @@ void main() {
       expect(piggy.accounts.first.name, 'Savings');
     });
 
+    test('PiggyBankEvent parses signed amount and date', () {
+      final event = PiggyBankEvent.fromJson({
+        'id': '9',
+        'type': 'piggy_bank_events',
+        'attributes': {
+          'amount': '-150.00',
+          'created_at': '2026-11-03T00:00:00+00:00',
+        },
+      });
+
+      expect(event.amount, -150);
+      expect(event.createdAt, DateTime(2026, 11, 3));
+    });
+
     test('PiggyBankInput serializes create and update payloads', () {
       final input = PiggyBankInput(
         name: 'Vacation',

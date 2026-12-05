@@ -1036,6 +1036,22 @@
   "jarTakeOut": "Tirar um pouco",
   "jarUpdated": "Mealheiro atualizado.",
   "jarUpdateFailed": "Não foi possível atualizar o mealheiro: {error}",
+  "jarFilledIn": "Cheio em {month}",
+  "jarNoPace": "Ainda sem ritmo de poupança",
+  "jarPace": "Ritmo",
+  "jarGoal": "Meta",
+  "jarSavedSoFar": "Guardado",
+  "jarLeftToSave": "Falta guardar",
+  "jarMonthlyAmount": "{amount} por mês",
+  "jarMovesTitle": "Movimentos",
+  "jarNoMoves": "Ainda sem movimentos.",
+  "jarMoveIn": "Para o mealheiro",
+  "jarMoveOut": "Retirado",
+  "jarShowTransactions": "Ver transações",
+  "jarHistoryUnavailable": "Não foi possível carregar os movimentos: {error}",
+  "jarChartLabel": "{name}: {saved} guardados de {target}",
+  "jarClosePanel": "Fechar",
+  "jarRaccoonNote": "{name} está {percent}% cheio. {months, plural, =1{Mais um mês} other{Mais {months} meses}} de {amount} e fica pronto.",
   "@piggyBankProgress": {
     "placeholders": {
       "current": {

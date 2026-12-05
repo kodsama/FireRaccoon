@@ -1036,6 +1036,22 @@
   "jarTakeOut": "お金を出す",
   "jarUpdated": "貯金箱を更新しました。",
   "jarUpdateFailed": "貯金箱を更新できませんでした: {error}",
+  "jarFilledIn": "{month}に満額",
+  "jarNoPace": "まだ貯めるペースがありません",
+  "jarPace": "ペース",
+  "jarGoal": "目標",
+  "jarSavedSoFar": "貯金額",
+  "jarLeftToSave": "あと必要な額",
+  "jarMonthlyAmount": "月{amount}",
+  "jarMovesTitle": "入出金",
+  "jarNoMoves": "まだ入出金はありません。",
+  "jarMoveIn": "貯金箱に入れた",
+  "jarMoveOut": "取り出した",
+  "jarShowTransactions": "取引を表示",
+  "jarHistoryUnavailable": "入出金を読み込めませんでした: {error}",
+  "jarChartLabel": "{name}: {target}のうち{saved}",
+  "jarClosePanel": "閉じる",
+  "jarRaccoonNote": "{name}は{percent}%たまりました。{months, plural, =1{あと1か月} other{あと{months}か月}}で{amount}ずつ、それで完了です。",
   "@piggyBankProgress": {
     "placeholders": {
       "current": {

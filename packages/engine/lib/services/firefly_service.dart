@@ -160,6 +160,7 @@ abstract class FireflyService {
   });
   Future<void> deleteRecurrence(String recurrenceId);
   Future<List<PiggyBank>> getPiggyBanks();
+  Future<List<PiggyBankEvent>> getPiggyBankEvents(String piggyBankId);
   Future<PiggyBank> createPiggyBank(PiggyBankInput input);
   Future<PiggyBank> updatePiggyBank(String piggyBankId, PiggyBankInput input);
   Future<void> deletePiggyBank(String piggyBankId);

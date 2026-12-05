@@ -1563,6 +1563,18 @@ class FireflyApiService implements FireflyService {
   }
 
   @override
+  Future<List<PiggyBankEvent>> getPiggyBankEvents(String piggyBankId) async {
+    try {
+      return await _fetchList(
+        '/api/v1/piggy-banks/$piggyBankId/events',
+        PiggyBankEvent.fromJson,
+      );
+    } catch (e) {
+      throw FireflyApiException('$e', cause: e);
+    }
+  }
+
+  @override
   Future<PiggyBank> createPiggyBank(PiggyBankInput input) async {
     try {
       final response = await _send(

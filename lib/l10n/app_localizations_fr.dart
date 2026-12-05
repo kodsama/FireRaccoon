@@ -2108,6 +2108,70 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String jarFilledIn(String month) {
+    return 'Remplie en $month';
+  }
+
+  @override
+  String get jarNoPace => 'Pas encore de rythme d\'épargne';
+
+  @override
+  String get jarPace => 'Rythme';
+
+  @override
+  String get jarGoal => 'Objectif';
+
+  @override
+  String get jarSavedSoFar => 'Épargné';
+
+  @override
+  String get jarLeftToSave => 'Reste à épargner';
+
+  @override
+  String jarMonthlyAmount(String amount) {
+    return '$amount par mois';
+  }
+
+  @override
+  String get jarMovesTitle => 'Mouvements';
+
+  @override
+  String get jarNoMoves => 'Aucun mouvement pour le moment.';
+
+  @override
+  String get jarMoveIn => 'Dans la cagnotte';
+
+  @override
+  String get jarMoveOut => 'Retiré';
+
+  @override
+  String get jarShowTransactions => 'Voir les transactions';
+
+  @override
+  String jarHistoryUnavailable(String error) {
+    return 'Impossible de charger les mouvements : $error';
+  }
+
+  @override
+  String jarChartLabel(String name, String saved, String target) {
+    return '$name : $saved épargnés sur $target';
+  }
+
+  @override
+  String get jarClosePanel => 'Fermer';
+
+  @override
+  String jarRaccoonNote(String name, int percent, int months, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months mois de plus',
+      one: 'Un mois de plus',
+    );
+    return '$name est remplie à $percent %. $_temp0 à $amount et c\'est fini.';
+  }
+
+  @override
   String get piggyBanksTitleRaccoon => 'Mini Stashes';
 
   @override

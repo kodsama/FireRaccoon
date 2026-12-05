@@ -2047,6 +2047,70 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String jarFilledIn(String month) {
+    return '$month存满';
+  }
+
+  @override
+  String get jarNoPace => '还没有存钱节奏';
+
+  @override
+  String get jarPace => '节奏';
+
+  @override
+  String get jarGoal => '目标';
+
+  @override
+  String get jarSavedSoFar => '已存';
+
+  @override
+  String get jarLeftToSave => '还需存';
+
+  @override
+  String jarMonthlyAmount(String amount) {
+    return '每月$amount';
+  }
+
+  @override
+  String get jarMovesTitle => '变动';
+
+  @override
+  String get jarNoMoves => '还没有变动。';
+
+  @override
+  String get jarMoveIn => '存入罐子';
+
+  @override
+  String get jarMoveOut => '取出';
+
+  @override
+  String get jarShowTransactions => '查看交易';
+
+  @override
+  String jarHistoryUnavailable(String error) {
+    return '无法加载变动:$error';
+  }
+
+  @override
+  String jarChartLabel(String name, String saved, String target) {
+    return '$name:已存$saved,目标$target';
+  }
+
+  @override
+  String get jarClosePanel => '关闭';
+
+  @override
+  String jarRaccoonNote(String name, int percent, int months, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months个月',
+      one: '一个月',
+    );
+    return '$name已存到$percent%。再$_temp0,每月$amount,就存满了。';
+  }
+
+  @override
   String get piggyBanksTitleRaccoon => '迷你藏匿处';
 
   @override

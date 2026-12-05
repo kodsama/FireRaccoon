@@ -1036,6 +1036,22 @@
   "jarTakeOut": "Ta ut lite",
   "jarUpdated": "Burken uppdaterad.",
   "jarUpdateFailed": "Kunde inte uppdatera burken: {error}",
+  "jarFilledIn": "Full i {month}",
+  "jarNoPace": "Ingen spartakt än",
+  "jarPace": "Takt",
+  "jarGoal": "Mål",
+  "jarSavedSoFar": "Sparat",
+  "jarLeftToSave": "Kvar att spara",
+  "jarMonthlyAmount": "{amount} i månaden",
+  "jarMovesTitle": "Rörelser",
+  "jarNoMoves": "Inga rörelser än.",
+  "jarMoveIn": "Till burken",
+  "jarMoveOut": "Uttaget",
+  "jarShowTransactions": "Visa transaktioner",
+  "jarHistoryUnavailable": "Kunde inte läsa in rörelserna: {error}",
+  "jarChartLabel": "{name}: {saved} sparat av {target}",
+  "jarClosePanel": "Stäng",
+  "jarRaccoonNote": "{name} är {percent} % full. {months, plural, =1{En månad till} other{{months} månader till}} på {amount} så är den klar.",
   "@piggyBankProgress": {
     "placeholders": {
       "current": {

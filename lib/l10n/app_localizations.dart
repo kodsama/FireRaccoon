@@ -3742,6 +3742,102 @@ abstract class AppLocalizations {
   /// **'Could not update the jar: {error}'**
   String jarUpdateFailed(String error);
 
+  /// No description provided for @jarFilledIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in {month}'**
+  String jarFilledIn(String month);
+
+  /// No description provided for @jarNoPace.
+  ///
+  /// In en, this message translates to:
+  /// **'No saving pace yet'**
+  String get jarNoPace;
+
+  /// No description provided for @jarPace.
+  ///
+  /// In en, this message translates to:
+  /// **'Pace'**
+  String get jarPace;
+
+  /// No description provided for @jarGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get jarGoal;
+
+  /// No description provided for @jarSavedSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get jarSavedSoFar;
+
+  /// No description provided for @jarLeftToSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to save'**
+  String get jarLeftToSave;
+
+  /// No description provided for @jarMonthlyAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a month'**
+  String jarMonthlyAmount(String amount);
+
+  /// No description provided for @jarMovesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves'**
+  String get jarMovesTitle;
+
+  /// No description provided for @jarNoMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'No moves yet.'**
+  String get jarNoMoves;
+
+  /// No description provided for @jarMoveIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Into the jar'**
+  String get jarMoveIn;
+
+  /// No description provided for @jarMoveOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken out'**
+  String get jarMoveOut;
+
+  /// No description provided for @jarShowTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Show transactions'**
+  String get jarShowTransactions;
+
+  /// No description provided for @jarHistoryUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the moves: {error}'**
+  String jarHistoryUnavailable(String error);
+
+  /// No description provided for @jarChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {saved} saved of {target}'**
+  String jarChartLabel(String name, String saved, String target);
+
+  /// No description provided for @jarClosePanel.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get jarClosePanel;
+
+  /// No description provided for @jarRaccoonNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is {percent}% full. {months, plural, =1{One more month} other{{months} more months}} of {amount} and it is done.'**
+  String jarRaccoonNote(String name, int percent, int months, String amount);
+
   /// No description provided for @piggyBanksTitleRaccoon.
   ///
   /// In en, this message translates to:
