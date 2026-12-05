@@ -649,6 +649,19 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get pulseEverydayAccount => '日常账户';
+
+  @override
+  String pulseSavedInJar(String amount) {
+    return '储蓄罐里已存 $amount';
+  }
+
+  @override
+  String pulseSafeHero(String amount, String date) {
+    return '到 $date 为止，每天可放心花 $amount';
+  }
+
+  @override
   String pulseNextDays(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,

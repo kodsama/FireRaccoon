@@ -36,10 +36,7 @@ import '../router/stats_route.dart';
 import '../router/transactions_route.dart';
 import '../widgets/period_selector.dart';
 import '../router/route_query.dart';
-
-/// Below this width the sidebar is hidden behind a drawer and content uses
-/// the full width (stacking cards vertically).
-const double kSidebarBreakpoint = 768;
+import '../utils/layout_breakpoints.dart';
 
 /// Whether the sidebar is the full menu or the narrow rail, remembered.
 ///

@@ -1312,6 +1312,24 @@ abstract class AppLocalizations {
   /// **'until {date}, {days, plural, =1{1 day away} other{{days} days away}}'**
   String pulseUntil(String date, int days);
 
+  /// No description provided for @pulseEverydayAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday account'**
+  String get pulseEverydayAccount;
+
+  /// No description provided for @pulseSavedInJar.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} saved in the jar'**
+  String pulseSavedInJar(String amount);
+
+  /// No description provided for @pulseSafeHero.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a day is safe to spend until {date}'**
+  String pulseSafeHero(String amount, String date);
+
   /// No description provided for @pulseNextDays.
   ///
   /// In en, this message translates to:

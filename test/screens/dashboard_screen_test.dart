@@ -244,7 +244,8 @@ void main() {
     expect(find.text('Safe to spend'), findsOneWidget);
     expect(find.text('Budgets this month'), findsOneWidget);
     expect(find.text('Lowest point ahead'), findsOneWidget);
-    expect(find.textContaining('€2,500.00'), findsWidgets);
+    expect(find.text('Everyday account'), findsOneWidget);
+    expect(find.text('€2,500'), findsWidgets);
     // How the period went, in the money flow card.
     expect(find.text('Where it came from, where it went'), findsOneWidget);
     expect(find.text('€1,200'), findsWidgets);
@@ -301,7 +302,7 @@ void main() {
     await tester.pumpWidget(await buildTestApp(raccoonMode: true));
     await tester.pumpAndSettle();
 
-    expect(find.text('Full Stash'), findsOneWidget);
+    expect(find.text('Everyday Stash'), findsOneWidget);
   });
 
   testWidgets('Dashboard toggles layouts', (tester) async {
@@ -385,7 +386,7 @@ void main() {
     await tester.pumpWidget(await buildTestApp());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Total balance'));
+    await tester.tap(find.text('Everyday account'));
     await tester.pumpAndSettle();
     expect(find.text('Transactions'), findsOneWidget);
 

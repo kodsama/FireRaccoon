@@ -312,6 +312,26 @@
       }
     }
   },
+  "pulseEverydayAccount": "Everyday account",
+  "pulseSavedInJar": "{amount} saved in the jar",
+  "pulseSafeHero": "{amount} a day is safe to spend until {date}",
+  "@pulseSavedInJar": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@pulseSafeHero": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "pulseNextDays": "{days, plural, =1{for the next day} other{for the next {days} days}}",
   "@pulseNextDays": {
     "placeholders": {

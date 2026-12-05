@@ -38,6 +38,9 @@ import '../providers/selected_period_provider.dart';
 import '../widgets/period_selector.dart';
 import '../providers/locale_provider.dart';
 import '../providers/dashboard_stats_providers.dart';
+import '../providers/account_classification_provider.dart';
+import '../utils/layout_breakpoints.dart';
+import '../widgets/everyday_balance_hero.dart';
 
 class DashboardScreen extends ConsumerStatefulWidget {
   const DashboardScreen({super.key});
@@ -260,6 +263,29 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           piggyBanks: ref.watch(piggyBanksProvider).asData?.value ?? const [],
           budgets: health,
         );
+        final assets = ref.watch(assetAccountsProvider);
+        final everyday = everydayAccountOf(assets);
+        final classifications = ref.watch(accountClassificationProvider);
+        final savingsTotal = assets
+            .where(
+              (a) =>
+                  getCategoryForAccount(a, classifications) ==
+                  AccountCategory.savings,
+            )
+            .fold(0.0, (sum, a) => sum + a.currentBalance);
+        final now = clock.now();
+        final everydaySafe = computeSafeToSpend(
+          balance: everyday?.currentBalance ?? 0,
+          movements: upcomingMovements(
+            ref.watch(dashboardForecastProvider),
+            reference: now,
+            days: 31,
+            limit: 1 << 20,
+          ),
+          reference: now,
+        );
+        final compactHero =
+            MediaQuery.sizeOf(context).width < kSidebarBreakpoint;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -272,25 +298,57 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             if (raccoonNoteList.isNotEmpty) const SizedBox(height: 16),
             _ResponsiveKpiGrid(
               cards: [
-                _KPICard(
-                  fun.totalBalance,
-                  format.formatMoney(kpis.totalBalance, kpis.currency),
-                  '',
-                  true,
-                  LucideIcons.wallet,
-                  onTap: _openTransactions,
-                  tooltip: fun.totalBalance,
-                  breakdownRows: [
-                    (
-                      l10n.filterAssetsShort,
-                      format.formatMoney(netWorth.assets, kpis.currency),
-                    ),
-                    (
-                      l10n.filterLiabilitiesShort,
-                      format.formatMoney(netWorth.liabilities, kpis.currency),
-                    ),
-                  ],
-                ),
+                everyday == null
+                    ? _KPICard(
+                        fun.totalBalance,
+                        format.formatMoney(kpis.totalBalance, kpis.currency),
+                        '',
+                        true,
+                        LucideIcons.wallet,
+                        onTap: _openTransactions,
+                        tooltip: fun.totalBalance,
+                        breakdownRows: [
+                          (
+                            l10n.filterAssetsShort,
+                            format.formatMoney(netWorth.assets, kpis.currency),
+                          ),
+                          (
+                            l10n.filterLiabilitiesShort,
+                            format.formatMoney(
+                              netWorth.liabilities,
+                              kpis.currency,
+                            ),
+                          ),
+                        ],
+                      )
+                    : EverydayBalanceHero(
+                        title: fun.everydayAccount,
+                        balance: format.formatMoney(
+                          everyday.currentBalance,
+                          kpis.currency,
+                          decimalDigits: 0,
+                        ),
+                        savingsLine: l10n.pulseSavedInJar(
+                          format.formatMoney(
+                            savingsTotal,
+                            kpis.currency,
+                            decimalDigits: 0,
+                          ),
+                        ),
+                        safeLine: everydaySafe.until == null
+                            ? null
+                            : l10n.pulseSafeHero(
+                                format.formatMoney(
+                                  everydaySafe.perDay,
+                                  kpis.currency,
+                                  decimalDigits: 0,
+                                ),
+                                format.formatDayMonth(everydaySafe.until!),
+                              ),
+                        compact: compactHero,
+                        onTap: _openTransactions,
+                        tooltip: fun.everydayAccount,
+                      ),
                 // The rest of the row answers how things stand now, not how
                 // the period went: the money flow card below covers that.
                 _KPICard(

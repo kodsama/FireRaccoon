@@ -654,6 +654,19 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get pulseEverydayAccount => 'Conta do dia a dia';
+
+  @override
+  String pulseSavedInJar(String amount) {
+    return '$amount guardados no pote';
+  }
+
+  @override
+  String pulseSafeHero(String amount, String date) {
+    return '$amount por dia pode gastar até $date';
+  }
+
+  @override
   String pulseNextDays(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,

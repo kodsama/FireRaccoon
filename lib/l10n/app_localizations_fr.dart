@@ -654,6 +654,19 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get pulseEverydayAccount => 'Compte courant';
+
+  @override
+  String pulseSavedInJar(String amount) {
+    return '$amount épargnés dans la cagnotte';
+  }
+
+  @override
+  String pulseSafeHero(String amount, String date) {
+    return '$amount par jour est dépensable jusqu’au $date';
+  }
+
+  @override
   String pulseNextDays(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
