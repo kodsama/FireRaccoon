@@ -2,6 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:fireraccoon/screens/subscriptions_screen.dart';
+import 'package:fireraccoon/providers/view_mode_provider.dart';
+import 'package:fireraccoon/widgets/entity_list_layout.dart';
+import 'package:fireraccoon/widgets/expandable_entity_shell.dart';
 
 import '../helpers/dialog_test_helpers.dart';
 import '../helpers/mock_firefly_service.dart';
@@ -166,6 +169,236 @@ void main() {
 
     expect(find.text('Create Recurring Transaction'), findsOneWidget);
   });
+
+  testWidgets('Show filter narrows the list to one kind of entry', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const SubscriptionsScreen(),
+        fireflyService: buildDialogFireflyService(
+          recurrences: [sampleRecurrence],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final rows = find.byType(ExpandableEntityCompactRow);
+    final billRow = find.descendant(
+      of: rows,
+      matching: find.text('Monthly Rent'),
+    );
+    final recurrenceRow = find.descendant(
+      of: rows,
+      matching: find.text('Weekly groceries'),
+    );
+
+    expect(billRow, findsOneWidget);
+    expect(recurrenceRow, findsOneWidget);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Subscriptions'));
+    await tester.pumpAndSettle();
+
+    expect(billRow, findsOneWidget);
+    expect(recurrenceRow, findsNothing);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Repeating transactions'));
+    await tester.pumpAndSettle();
+
+    expect(billRow, findsNothing);
+    expect(recurrenceRow, findsOneWidget);
+  });
+
+  testWidgets('repeating transaction row shows its next payment date', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const SubscriptionsScreen(),
+        fireflyService: buildDialogFireflyService(
+          recurrences: [sampleRecurrence],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Next payment:'), findsWidgets);
+  });
+
+  testWidgets('list fits a phone-width surface without overflow', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const SubscriptionsScreen(),
+        fireflyService: buildDialogFireflyService(
+          recurrences: [sampleRecurrence],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Weekly groceries'), findsWidgets);
+  });
+
+  testWidgets('pause writes the rule back inactive from the list', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final fake = buildDialogFireflyService(recurrences: [sampleRecurrence]);
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const SubscriptionsScreen(),
+        fireflyService: fake,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(TextButton, 'Pause'));
+    await tester.pumpAndSettle();
+
+    expect(fake.savedRecurrences.single.active, isFalse);
+    expect(fake.savedRecurrences.single.title, 'Weekly groceries');
+  });
+
+  testWidgets('resume writes an inactive rule back active', (tester) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final paused = Recurrence(
+      id: sampleRecurrence.id,
+      type: sampleRecurrence.type,
+      title: sampleRecurrence.title,
+      firstDate: sampleRecurrence.firstDate,
+      active: false,
+      repetitions: sampleRecurrence.repetitions,
+      transactions: sampleRecurrence.transactions,
+    );
+    final fake = buildDialogFireflyService(recurrences: [paused]);
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const SubscriptionsScreen(),
+        fireflyService: fake,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Paused'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(TextButton, 'Resume'));
+    await tester.pumpAndSettle();
+
+    expect(fake.savedRecurrences.single.active, isTrue);
+  });
+
+  testWidgets('footnote names the real write-ahead horizon', (tester) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const SubscriptionsScreen(),
+        fireflyService: buildDialogFireflyService(
+          recurrences: [sampleRecurrence],
+        ),
+        prefsValues: const {
+          'isRaccoonMode': false,
+          'recurrenceWriteAheadDays': 30,
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(
+        'Repeating transactions are written into the ledger 30 days ahead. '
+        'Change that in Settings.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets(
+    'footnote says nothing is written ahead when the horizon is off',
+    (tester) async {
+      configureLargeScreen(tester);
+      addTearDown(tester.view.resetPhysicalSize);
+
+      await tester.pumpWidget(
+        await buildScreenTestApp(
+          child: const SubscriptionsScreen(),
+          fireflyService: buildDialogFireflyService(
+            recurrences: [sampleRecurrence],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text(
+          'Repeating transactions are not written ahead. Change that in Settings.',
+        ),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
+    'a chosen compact view keeps its layout instead of the board list',
+    (tester) async {
+      configureLargeScreen(tester);
+      addTearDown(tester.view.resetPhysicalSize);
+
+      await tester.pumpWidget(
+        await buildScreenTestApp(
+          child: const SubscriptionsScreen(),
+          viewMode: ViewMode.compact,
+          fireflyService: buildDialogFireflyService(
+            recurrences: [sampleRecurrence],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(EntityListLayout), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'the default view draws the board list, not the switcher layout',
+    (tester) async {
+      configureLargeScreen(tester);
+      addTearDown(tester.view.resetPhysicalSize);
+
+      await tester.pumpWidget(
+        await buildScreenTestApp(
+          child: const SubscriptionsScreen(),
+          fireflyService: buildDialogFireflyService(
+            recurrences: [sampleRecurrence],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(EntityListLayout), findsNothing);
+      expect(find.text('Weekly groceries'), findsOneWidget);
+    },
+  );
 
   testWidgets('SubscriptionsScreen opens edit subscription dialog', (
     tester,

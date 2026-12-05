@@ -3238,6 +3238,66 @@ abstract class AppLocalizations {
   /// **'Recurring transaction'**
   String get badgeRecurringTransaction;
 
+  /// No description provided for @subscriptionsShowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get subscriptionsShowLabel;
+
+  /// No description provided for @subscriptionsFilterSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get subscriptionsFilterSubscriptions;
+
+  /// No description provided for @subscriptionsFilterRepeating.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating transactions'**
+  String get subscriptionsFilterRepeating;
+
+  /// No description provided for @subscriptionsWriteAheadFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating transactions are written into the ledger {count} days ahead. Change that in Settings.'**
+  String subscriptionsWriteAheadFootnote(int count);
+
+  /// No description provided for @subscriptionsWriteAheadOffFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating transactions are not written ahead. Change that in Settings.'**
+  String get subscriptionsWriteAheadOffFootnote;
+
+  /// No description provided for @recurringTransactionPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get recurringTransactionPause;
+
+  /// No description provided for @recurringTransactionResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get recurringTransactionResume;
+
+  /// No description provided for @recurringTransactionPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get recurringTransactionPaused;
+
+  /// No description provided for @recurringTransactionPausedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring transaction \"{name}\" paused.'**
+  String recurringTransactionPausedMessage(String name);
+
+  /// No description provided for @recurringTransactionResumedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring transaction \"{name}\" resumed.'**
+  String recurringTransactionResumedMessage(String name);
+
   /// No description provided for @addSubscription.
   ///
   /// In en, this message translates to:

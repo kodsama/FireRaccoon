@@ -10,6 +10,8 @@ import '../router/route_query.dart';
 import '../providers/data_providers.dart';
 import '../providers/undo_history_provider.dart';
 import '../providers/theme_provider.dart';
+import '../providers/view_mode_provider.dart';
+import '../providers/write_ahead_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/app_feedback.dart';
 import '../utils/create_flows.dart';
@@ -19,6 +21,7 @@ import '../widgets/entity_header_actions.dart';
 import '../widgets/entity_list_layout.dart';
 import '../widgets/entity_screen_header.dart';
 import '../widgets/expandable_entity_shell.dart';
+import '../widgets/transaction_category_glyph.dart';
 import '../widgets/transactions_expanded_panel.dart';
 import '../widgets/recurring_transaction_form_dialog.dart';
 import '../widgets/subscription_form_dialog.dart';
@@ -121,7 +124,9 @@ class SubscriptionsScreen extends ConsumerWidget {
   }
 }
 
-class _CombinedList extends ConsumerWidget {
+enum _EntryFilter { all, subscriptions, recurringTransactions }
+
+class _CombinedList extends ConsumerStatefulWidget {
   final AsyncValue<List<Bill>> billsAsync;
   final AsyncValue<List<Recurrence>> recurrencesAsync;
   final String searchQuery;
@@ -133,9 +138,19 @@ class _CombinedList extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_CombinedList> createState() => _CombinedListState();
+}
+
+class _CombinedListState extends ConsumerState<_CombinedList> {
+  _EntryFilter _filter = _EntryFilter.all;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colors = context.colors;
+    final billsAsync = widget.billsAsync;
+    final recurrencesAsync = widget.recurrencesAsync;
+    final searchQuery = widget.searchQuery;
 
     if (billsAsync.isLoading || recurrencesAsync.isLoading) {
       return const Center(child: CircularProgressIndicator());
@@ -154,12 +169,20 @@ class _CombinedList extends ConsumerWidget {
     ]..sort((a, b) => a.sortKey.compareTo(b.sortKey));
 
     final entries = allEntries.where((e) {
+      final matchesFilter = switch (_filter) {
+        _EntryFilter.all => true,
+        _EntryFilter.subscriptions =>
+          e.kind == _RecurringEntryKind.subscription,
+        _EntryFilter.recurringTransactions =>
+          e.kind == _RecurringEntryKind.recurringTransaction,
+      };
+      if (!matchesFilter) return false;
       if (searchQuery.isEmpty) return true;
       final q = searchQuery.toLowerCase();
       return e.sortKey.contains(q);
     }).toList();
 
-    if (entries.isEmpty) {
+    if (allEntries.isEmpty) {
       return Center(
         child: Text(
           l10n.noSubscriptionsOrRecurrencesFound,
@@ -167,6 +190,8 @@ class _CombinedList extends ConsumerWidget {
         ),
       );
     }
+
+    final writeAheadDays = ref.watch(writeAheadDaysProvider);
 
     return SingleChildScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
@@ -179,32 +204,99 @@ class _CombinedList extends ConsumerWidget {
             now: DateTime.now(),
           ),
           if (bills.any((b) => b.active)) const SizedBox(height: 24),
-          EntityListLayout(
-            gridItems: entries
-                .map(
-                  (entry) => switch (entry.kind) {
-                    _RecurringEntryKind.subscription => _SubscriptionCard(
-                      bill: entry.bill!,
+          Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                l10n.subscriptionsShowLabel,
+                style: TextStyle(
+                  color: colors.text2,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final (value, label) in [
+                    (_EntryFilter.all, l10n.filterAllShort),
+                    (
+                      _EntryFilter.subscriptions,
+                      l10n.subscriptionsFilterSubscriptions,
                     ),
-                    _RecurringEntryKind.recurringTransaction =>
-                      _RecurringTransactionCard(recurrence: entry.recurrence!),
-                  },
-                )
-                .toList(),
-            compactItems: entries
-                .map(
-                  (entry) => switch (entry.kind) {
-                    _RecurringEntryKind.subscription => _SubscriptionCompactRow(
-                      bill: entry.bill!,
+                    (
+                      _EntryFilter.recurringTransactions,
+                      l10n.subscriptionsFilterRepeating,
                     ),
-                    _RecurringEntryKind.recurringTransaction =>
-                      _RecurringTransactionCompactRow(
-                        recurrence: entry.recurrence!,
-                      ),
-                  },
-                )
-                .toList(),
+                  ])
+                    ChoiceChip(
+                      label: Text(label),
+                      selected: _filter == value,
+                      onSelected: (_) => setState(() => _filter = value),
+                    ),
+                ],
+              ),
+            ],
           ),
+          const SizedBox(height: 16),
+          if (entries.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 32),
+              child: Center(
+                child: Text(
+                  l10n.noSubscriptionsOrRecurrencesFound,
+                  style: TextStyle(color: colors.text3),
+                ),
+              ),
+            )
+          else
+            _entryList(entries),
+          const SizedBox(height: 14),
+          Text(
+            writeAheadDays == 0
+                ? l10n.subscriptionsWriteAheadOffFootnote
+                : l10n.subscriptionsWriteAheadFootnote(writeAheadDays),
+            style: TextStyle(color: colors.text3, fontSize: 14),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// The board draws one bordered list. Compact and tight are the user's own
+  /// picks from the view switcher, so they keep their layouts.
+  Widget _entryList(List<_RecurringEntry> entries) {
+    final rows = [
+      for (final entry in entries)
+        switch (entry.kind) {
+          _RecurringEntryKind.subscription => _SubscriptionCompactRow(
+            bill: entry.bill!,
+          ),
+          _RecurringEntryKind.recurringTransaction =>
+            _RecurringTransactionCompactRow(recurrence: entry.recurrence!),
+        },
+    ];
+    final viewMode = ref.watch(viewModeProvider);
+    if (viewMode != ViewMode.standard) {
+      return EntityListLayout(gridItems: rows, compactItems: rows);
+    }
+    final colors = context.colors;
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(color: colors.border, width: 1.5),
+      ),
+      child: Column(
+        children: [
+          for (var i = 0; i < rows.length; i++) ...[
+            if (i > 0) Divider(color: colors.border, height: 1),
+            rows[i],
+          ],
         ],
       ),
     );
@@ -379,6 +471,16 @@ void _editBill(BuildContext context, WidgetRef ref, Bill bill) {
   showSubscriptionFormDialog(context: context, ref: ref, bill: bill);
 }
 
+String _scheduleLine(
+  LocaleFormatting format,
+  String repeat,
+  List<PlannedOccurrence> upcoming,
+  String nextLabel,
+) {
+  if (upcoming.isEmpty) return repeat;
+  return '$repeat · $nextLabel: ${format.formatMediumDate(upcoming.first.date)}';
+}
+
 String _billRepeatLabel(BuildContext context, BillRepeatFrequency frequency) {
   final l10n = context.l10n;
   return switch (frequency) {
@@ -390,160 +492,23 @@ String _billRepeatLabel(BuildContext context, BillRepeatFrequency frequency) {
   };
 }
 
-class _SubscriptionCard extends ConsumerStatefulWidget {
-  final Bill bill;
+/// Square glyph for a row, tinted with the accent so it reads as one family.
+class _EntryTile extends StatelessWidget {
+  final IconData icon;
 
-  const _SubscriptionCard({required this.bill});
-
-  @override
-  ConsumerState<_SubscriptionCard> createState() => _SubscriptionCardState();
-}
-
-class _SubscriptionCardState extends ConsumerState<_SubscriptionCard>
-    with _LinkedTransactionsState {
-  @override
-  Future<TransactionPageResult> fetchLinkedTransactions(
-    FireflyService service,
-  ) {
-    return service.getBillTransactionsPage(widget.bill.id, page: 1, limit: 20);
-  }
-
-  @override
-  String get searchFallbackQuery => widget.bill.name;
-
-  @override
-  List<PlannedOccurrence> plannedOccurrences() {
-    final now = DateTime.now();
-    final dates = expandBillOccurrences(
-      bill: widget.bill,
-      rangeStart: now,
-      rangeEnd: now.add(const Duration(days: _plannedHorizonDays)),
-    );
-    return [
-      for (final date in dates.take(_maxPlannedRows))
-        (
-          date: date,
-          amount: widget.bill.amountAvg,
-          description: widget.bill.name,
-          currencySymbol: widget.bill.currencySymbol,
-        ),
-    ];
-  }
+  const _EntryTile({required this.icon});
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final l10n = context.l10n;
-    final format = ref.watch(localeFormattingProvider);
-    final bill = widget.bill;
-
-    return ExpandableEntityCard(
-      expanded: _expanded,
-      onToggleExpand: _toggleExpand,
-      expandedChild: _transactionsPanel(context),
-      header: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                const _KindBadge(kind: _RecurringEntryKind.subscription),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    bill.name,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 16,
-                    ),
-                  ),
-                ),
-                EntityHeaderActions(
-                  leading: [
-                    if (!bill.active)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: colors.text3.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          l10n.subscriptionInactive,
-                          style: TextStyle(
-                            color: colors.text3,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                  ],
-                  onEdit: () => _editBill(context, ref, bill),
-                  onDelete: () => _deleteBill(context, ref, bill),
-                ),
-                ExpandChevron(expanded: _expanded),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Icon(LucideIcons.repeat, size: 16, color: colors.text3),
-                const SizedBox(width: 8),
-                Text(
-                  _billRepeatLabel(context, bill.repeatFrequency),
-                  style: TextStyle(color: colors.text2, fontSize: 13),
-                ),
-                if (bill.skip > 0) ...[
-                  const SizedBox(width: 8),
-                  Text(
-                    '· ${l10n.skip}: ${bill.skip}',
-                    style: TextStyle(color: colors.text3, fontSize: 12),
-                  ),
-                ],
-              ],
-            ),
-            const SizedBox(height: 12),
-            Text(
-              l10n.subscriptionAmountRange(
-                format.formatMoney(bill.amountMin, bill.currencySymbol),
-                format.formatMoney(bill.amountMax, bill.currencySymbol),
-              ),
-              style: TextStyle(
-                fontFamily: AppTypography.figureFont,
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 8),
-            if (bill.active && plannedOccurrences().isNotEmpty) ...[
-              Text(
-                '${l10n.nextPayment}: ${format.formatMediumDate(plannedOccurrences().first.date)}',
-                style: TextStyle(
-                  color: colors.text2,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 4),
-            ],
-            Text(
-              '${l10n.startDate}: ${format.formatMediumDate(bill.date)}',
-              style: TextStyle(color: colors.text3, fontSize: 13),
-            ),
-            if (bill.objectGroupTitle != null &&
-                bill.objectGroupTitle!.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Text(
-                '${l10n.group}: ${bill.objectGroupTitle}',
-                style: TextStyle(color: colors.text3, fontSize: 12),
-              ),
-            ],
-          ],
-        ),
+    final accent = context.colors.accent.acc;
+    return Container(
+      width: 44,
+      height: 44,
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(14),
       ),
+      child: Icon(icon, size: 22, color: accent),
     );
   }
 }
@@ -605,12 +570,16 @@ class _SubscriptionCompactRowState
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(
           children: [
-            const _KindBadge(kind: _RecurringEntryKind.subscription),
+            _EntryTile(
+              icon: categoryGlyph(bill.objectGroupTitle) ?? LucideIcons.repeat,
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  const _KindBadge(kind: _RecurringEntryKind.subscription),
+                  const SizedBox(height: 4),
                   Text(
                     bill.name,
                     style: const TextStyle(fontWeight: FontWeight.w600),
@@ -622,6 +591,16 @@ class _SubscriptionCompactRowState
                       format.formatMoney(bill.amountMax, bill.currencySymbol),
                     ),
                     style: TextStyle(color: colors.text2, fontSize: 12),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    _scheduleLine(
+                      format,
+                      _billRepeatLabel(context, bill.repeatFrequency),
+                      bill.active ? plannedOccurrences() : const [],
+                      l10n.nextPayment,
+                    ),
+                    style: TextStyle(color: colors.text3, fontSize: 12),
                   ),
                 ],
               ),
@@ -636,6 +615,88 @@ class _SubscriptionCompactRowState
       ),
     );
   }
+}
+
+/// Writes the rule back with only [active] changed. The schedule is left out
+/// of the body because [current] is passed, so Firefly never revalidates a
+/// repetition day it would refuse.
+Future<void> _setRecurrenceActive(
+  BuildContext context,
+  WidgetRef ref,
+  Recurrence recurrence, {
+  required bool active,
+}) async {
+  final l10n = context.l10n;
+  try {
+    final service = ref.read(apiServiceProvider);
+    await service?.updateRecurrence(
+      recurrence.id,
+      _recurrenceInputFor(recurrence, active: active),
+      current: recurrence,
+    );
+    ref.invalidate(recurrencesProvider);
+    if (context.mounted) {
+      showInfoToast(
+        context,
+        active
+            ? l10n.recurringTransactionResumedMessage(recurrence.title)
+            : l10n.recurringTransactionPausedMessage(recurrence.title),
+      );
+    }
+  } catch (error, stackTrace) {
+    if (context.mounted) {
+      reportError(
+        context,
+        l10n.errorGeneric(readableError(error)),
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+}
+
+RecurrenceInput _recurrenceInputFor(
+  Recurrence recurrence, {
+  required bool active,
+}) {
+  final tx = recurrence.primaryTransaction;
+  return RecurrenceInput(
+    type: recurrence.type,
+    title: recurrence.title,
+    description: recurrence.description,
+    firstDate: recurrence.firstDate,
+    repeatUntil: recurrence.repeatUntil,
+    nrOfRepetitions: recurrence.nrOfRepetitions,
+    applyRules: recurrence.applyRules,
+    active: active,
+    notes: recurrence.notes,
+    repetitions: [
+      for (final r in recurrence.repetitions)
+        RecurrenceRepetitionInput(
+          type: r.type,
+          moment: r.moment,
+          skip: r.skip,
+          weekend: r.weekend,
+        ),
+    ],
+    transactions: [
+      if (tx != null)
+        RecurrenceTransactionInput(
+          id: tx.id,
+          description: tx.description,
+          amount: tx.amount,
+          currencyCode: tx.currencyCode,
+          foreignAmount: tx.foreignAmount,
+          foreignCurrencyCode: tx.foreignCurrencyCode,
+          sourceId: tx.sourceId ?? '',
+          destinationId: tx.destinationId ?? '',
+          budgetId: tx.budgetId,
+          categoryId: tx.categoryId,
+          billId: tx.billId,
+          tags: tx.tags,
+        ),
+    ],
+  );
 }
 
 Future<void> _deleteRecurrence(
@@ -708,15 +769,6 @@ void _editRecurrence(
   );
 }
 
-String _recurrenceTypeLabel(BuildContext context, Recurrence recurrence) {
-  final l10n = context.l10n;
-  return switch (recurrence.type) {
-    RecurrenceTransactionType.withdrawal => l10n.transactionTypeWithdrawal,
-    RecurrenceTransactionType.deposit => l10n.transactionTypeDeposit,
-    RecurrenceTransactionType.transfer => l10n.transactionTypeTransfer,
-  };
-}
-
 String _recurrenceRepetitionLabel(BuildContext context, Recurrence recurrence) {
   final l10n = context.l10n;
   final repetition = recurrence.primaryRepetition;
@@ -742,169 +794,6 @@ String _recurrenceRepetitionLabel(BuildContext context, Recurrence recurrence) {
     RecurrenceRepetitionType.yearly => l10n.repeatYearly,
     null => l10n.repeatMonthly,
   };
-}
-
-class _RecurringTransactionCard extends ConsumerStatefulWidget {
-  final Recurrence recurrence;
-
-  const _RecurringTransactionCard({required this.recurrence});
-
-  @override
-  ConsumerState<_RecurringTransactionCard> createState() =>
-      _RecurringTransactionCardState();
-}
-
-class _RecurringTransactionCardState
-    extends ConsumerState<_RecurringTransactionCard>
-    with _LinkedTransactionsState {
-  @override
-  Future<TransactionPageResult> fetchLinkedTransactions(
-    FireflyService service,
-  ) {
-    return service.getRecurrenceTransactionsPage(
-      widget.recurrence.id,
-      page: 1,
-      limit: 20,
-    );
-  }
-
-  @override
-  String get searchFallbackQuery =>
-      widget.recurrence.primaryTransaction?.description ??
-      widget.recurrence.title;
-
-  @override
-  List<PlannedOccurrence> plannedOccurrences() {
-    final line = widget.recurrence.primaryTransaction;
-    if (line == null) return const [];
-    final now = DateTime.now();
-    final dates = expandRecurrenceOccurrences(
-      recurrence: widget.recurrence,
-      rangeStart: now,
-      rangeEnd: now.add(const Duration(days: _plannedHorizonDays)),
-    );
-    return [
-      for (final date in dates.take(_maxPlannedRows))
-        (
-          date: date,
-          amount: line.amount,
-          description: line.description,
-          currencySymbol: line.currencySymbol ?? line.currencyCode,
-        ),
-    ];
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final l10n = context.l10n;
-    final format = ref.watch(localeFormattingProvider);
-    final recurrence = widget.recurrence;
-    final tx = recurrence.primaryTransaction;
-
-    return ExpandableEntityCard(
-      expanded: _expanded,
-      onToggleExpand: _toggleExpand,
-      expandedChild: _transactionsPanel(context),
-      header: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                const _KindBadge(
-                  kind: _RecurringEntryKind.recurringTransaction,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    recurrence.title,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 16,
-                    ),
-                  ),
-                ),
-                EntityHeaderActions(
-                  leading: [
-                    if (!recurrence.active)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: colors.text3.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          l10n.recurringTransactionInactive,
-                          style: TextStyle(
-                            color: colors.text3,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                  ],
-                  onEdit: () => _editRecurrence(context, ref, recurrence),
-                  onDelete: () => _deleteRecurrence(context, ref, recurrence),
-                ),
-                ExpandChevron(expanded: _expanded),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Text(
-              _recurrenceTypeLabel(context, recurrence),
-              style: TextStyle(color: colors.text2, fontSize: 13),
-            ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                Icon(LucideIcons.calendarClock, size: 16, color: colors.text3),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    _recurrenceRepetitionLabel(context, recurrence),
-                    style: TextStyle(color: colors.text2, fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            if (tx != null) ...[
-              const SizedBox(height: 12),
-              Text(
-                l10n.recurrenceAmount(
-                  format.formatMoney(
-                    tx.amount,
-                    tx.currencySymbol ?? tx.currencyCode,
-                  ),
-                ),
-                style: TextStyle(
-                  fontFamily: AppTypography.figureFont,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              if (tx.description.isNotEmpty) ...[
-                const SizedBox(height: 8),
-                Text(
-                  tx.description,
-                  style: TextStyle(color: colors.text3, fontSize: 12),
-                ),
-              ],
-            ],
-            const SizedBox(height: 8),
-            Text(
-              '${l10n.firstDate}: ${format.formatMediumDate(recurrence.firstDate)}',
-              style: TextStyle(color: colors.text3, fontSize: 12),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }
 
 class _RecurringTransactionCompactRow extends ConsumerStatefulWidget {
@@ -973,12 +862,18 @@ class _RecurringTransactionCompactRowState
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(
           children: [
-            const _KindBadge(kind: _RecurringEntryKind.recurringTransaction),
+            _EntryTile(
+              icon: categoryGlyph(tx?.categoryName) ?? LucideIcons.repeat,
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  const _KindBadge(
+                    kind: _RecurringEntryKind.recurringTransaction,
+                  ),
+                  const SizedBox(height: 4),
                   Text(
                     recurrence.title,
                     style: const TextStyle(fontWeight: FontWeight.w600),
@@ -994,10 +889,45 @@ class _RecurringTransactionCompactRowState
                       ),
                       style: TextStyle(color: colors.text2, fontSize: 12),
                     ),
+                  const SizedBox(height: 2),
+                  Text(
+                    _scheduleLine(
+                      format,
+                      recurrence.active
+                          ? _recurrenceRepetitionLabel(context, recurrence)
+                          : '${l10n.recurringTransactionPaused} · '
+                                '${_recurrenceRepetitionLabel(context, recurrence)}',
+                      recurrence.active ? plannedOccurrences() : const [],
+                      l10n.nextPayment,
+                    ),
+                    style: TextStyle(color: colors.text3, fontSize: 12),
+                  ),
+                  if (tx?.sourceName case final account?) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      account,
+                      style: TextStyle(color: colors.text3, fontSize: 12),
+                    ),
+                  ],
                 ],
               ),
             ),
             EntityHeaderActions(
+              leading: [
+                TextButton(
+                  onPressed: () => _setRecurrenceActive(
+                    context,
+                    ref,
+                    recurrence,
+                    active: !recurrence.active,
+                  ),
+                  child: Text(
+                    recurrence.active
+                        ? l10n.recurringTransactionPause
+                        : l10n.recurringTransactionResume,
+                  ),
+                ),
+              ],
               onEdit: () => _editRecurrence(context, ref, recurrence),
               onDelete: () => _deleteRecurrence(context, ref, recurrence),
             ),

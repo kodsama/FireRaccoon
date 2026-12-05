@@ -1761,6 +1761,42 @@ class AppLocalizationsZh extends AppLocalizations {
   String get badgeRecurringTransaction => '定期交易';
 
   @override
+  String get subscriptionsShowLabel => '显示';
+
+  @override
+  String get subscriptionsFilterSubscriptions => '订阅';
+
+  @override
+  String get subscriptionsFilterRepeating => '定期交易';
+
+  @override
+  String subscriptionsWriteAheadFootnote(int count) {
+    return '定期交易会提前 $count 天写入账本。可在设置中更改。';
+  }
+
+  @override
+  String get subscriptionsWriteAheadOffFootnote => '定期交易不会提前写入。可在设置中更改。';
+
+  @override
+  String get recurringTransactionPause => '暂停';
+
+  @override
+  String get recurringTransactionResume => '恢复';
+
+  @override
+  String get recurringTransactionPaused => '已暂停';
+
+  @override
+  String recurringTransactionPausedMessage(String name) {
+    return '定期交易“$name”已暂停。';
+  }
+
+  @override
+  String recurringTransactionResumedMessage(String name) {
+    return '定期交易“$name”已恢复。';
+  }
+
+  @override
   String get addSubscription => '订阅';
 
   @override

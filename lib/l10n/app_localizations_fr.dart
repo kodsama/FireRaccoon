@@ -1807,6 +1807,43 @@ class AppLocalizationsFr extends AppLocalizations {
   String get badgeRecurringTransaction => 'Recurring transaction';
 
   @override
+  String get subscriptionsShowLabel => 'Afficher';
+
+  @override
+  String get subscriptionsFilterSubscriptions => 'Abonnements';
+
+  @override
+  String get subscriptionsFilterRepeating => 'Transactions récurrentes';
+
+  @override
+  String subscriptionsWriteAheadFootnote(int count) {
+    return 'Les transactions récurrentes sont écrites dans le registre $count jours à l\'avance. Modifiez cela dans les paramètres.';
+  }
+
+  @override
+  String get subscriptionsWriteAheadOffFootnote =>
+      'Les transactions récurrentes ne sont pas écrites à l\'avance. Modifiez cela dans les paramètres.';
+
+  @override
+  String get recurringTransactionPause => 'Suspendre';
+
+  @override
+  String get recurringTransactionResume => 'Reprendre';
+
+  @override
+  String get recurringTransactionPaused => 'Suspendue';
+
+  @override
+  String recurringTransactionPausedMessage(String name) {
+    return 'Transaction récurrente « $name » suspendue.';
+  }
+
+  @override
+  String recurringTransactionResumedMessage(String name) {
+    return 'Transaction récurrente « $name » reprise.';
+  }
+
+  @override
   String get addSubscription => 'Subscription';
 
   @override

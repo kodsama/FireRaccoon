@@ -1051,6 +1051,37 @@
   "tabRecurringTransactions": "Recurring transactions",
   "badgeSubscription": "Subscription",
   "badgeRecurringTransaction": "Recurring transaction",
+  "subscriptionsShowLabel": "Show",
+  "subscriptionsFilterSubscriptions": "Subscriptions",
+  "subscriptionsFilterRepeating": "Repeating transactions",
+  "subscriptionsWriteAheadFootnote": "Repeating transactions are written into the ledger {count} days ahead. Change that in Settings.",
+  "@subscriptionsWriteAheadFootnote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionsWriteAheadOffFootnote": "Repeating transactions are not written ahead. Change that in Settings.",
+  "recurringTransactionPause": "Pause",
+  "recurringTransactionResume": "Resume",
+  "recurringTransactionPaused": "Paused",
+  "recurringTransactionPausedMessage": "Recurring transaction \"{name}\" paused.",
+  "@recurringTransactionPausedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringTransactionResumedMessage": "Recurring transaction \"{name}\" resumed.",
+  "@recurringTransactionResumedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "addSubscription": "Subscription",
   "addRecurringTransaction": "Recurring",
   "noSubscriptionsOrRecurrencesFound": "No subscriptions or recurring transactions found.",

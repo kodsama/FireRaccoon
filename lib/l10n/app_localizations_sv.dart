@@ -1792,6 +1792,43 @@ class AppLocalizationsSv extends AppLocalizations {
   String get badgeRecurringTransaction => 'Recurring transaction';
 
   @override
+  String get subscriptionsShowLabel => 'Visa';
+
+  @override
+  String get subscriptionsFilterSubscriptions => 'Prenumerationer';
+
+  @override
+  String get subscriptionsFilterRepeating => 'Återkommande transaktioner';
+
+  @override
+  String subscriptionsWriteAheadFootnote(int count) {
+    return 'Återkommande transaktioner skrivs in i liggaren $count dagar i förväg. Ändra det i inställningarna.';
+  }
+
+  @override
+  String get subscriptionsWriteAheadOffFootnote =>
+      'Återkommande transaktioner skrivs inte in i förväg. Ändra det i inställningarna.';
+
+  @override
+  String get recurringTransactionPause => 'Pausa';
+
+  @override
+  String get recurringTransactionResume => 'Återuppta';
+
+  @override
+  String get recurringTransactionPaused => 'Pausad';
+
+  @override
+  String recurringTransactionPausedMessage(String name) {
+    return 'Återkommande transaktionen \"$name\" pausad.';
+  }
+
+  @override
+  String recurringTransactionResumedMessage(String name) {
+    return 'Återkommande transaktionen \"$name\" återupptagen.';
+  }
+
+  @override
   String get addSubscription => 'Subscription';
 
   @override

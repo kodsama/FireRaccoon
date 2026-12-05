@@ -1763,6 +1763,43 @@ class AppLocalizationsJa extends AppLocalizations {
   String get badgeRecurringTransaction => '定期取引';
 
   @override
+  String get subscriptionsShowLabel => '表示';
+
+  @override
+  String get subscriptionsFilterSubscriptions => 'サブスクリプション';
+
+  @override
+  String get subscriptionsFilterRepeating => '定期取引';
+
+  @override
+  String subscriptionsWriteAheadFootnote(int count) {
+    return '定期取引は$count日先まで台帳に書き込まれます。設定で変更できます。';
+  }
+
+  @override
+  String get subscriptionsWriteAheadOffFootnote =>
+      '定期取引は先行して書き込まれていません。設定で変更できます。';
+
+  @override
+  String get recurringTransactionPause => '一時停止';
+
+  @override
+  String get recurringTransactionResume => '再開';
+
+  @override
+  String get recurringTransactionPaused => '一時停止中';
+
+  @override
+  String recurringTransactionPausedMessage(String name) {
+    return '定期取引「$name」を一時停止しました。';
+  }
+
+  @override
+  String recurringTransactionResumedMessage(String name) {
+    return '定期取引「$name」を再開しました。';
+  }
+
+  @override
   String get addSubscription => 'サブスクリプション';
 
   @override
