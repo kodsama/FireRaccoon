@@ -570,6 +570,7 @@
   "categoriesMoneyOut": "Dinheiro que saiu",
   "categoriesMoneyIn": "Dinheiro que entrou",
   "categoriesUsual": "habitual {amount}",
+  "categoriesBudgetMonthly": "Orçamento {amount} por mês",
   "filtersTooltip": "Filtros",
   "filteredBy": "Filtrado por: {account}",
   "@filteredBy": {

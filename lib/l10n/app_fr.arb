@@ -570,6 +570,7 @@
   "categoriesMoneyOut": "Argent sorti",
   "categoriesMoneyIn": "Argent entré",
   "categoriesUsual": "habituel {amount}",
+  "categoriesBudgetMonthly": "Budget {amount} par mois",
   "filtersTooltip": "Filtres",
   "filteredBy": "Filtré par : {account}",
   "@filteredBy": {

@@ -2278,6 +2278,12 @@ abstract class AppLocalizations {
   /// **'usual {amount}'**
   String categoriesUsual(String amount);
 
+  /// No description provided for @categoriesBudgetMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget {amount} a month'**
+  String categoriesBudgetMonthly(String amount);
+
   /// No description provided for @filtersTooltip.
   ///
   /// In en, this message translates to:

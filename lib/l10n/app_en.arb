@@ -690,6 +690,14 @@
       }
     }
   },
+  "categoriesBudgetMonthly": "Budget {amount} a month",
+  "@categoriesBudgetMonthly": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "filtersTooltip": "Filters",
   "filteredBy": "Filtered by: {account}",
   "@filteredBy": {

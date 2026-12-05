@@ -1227,6 +1227,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String categoriesBudgetMonthly(String amount) {
+    return 'Budget $amount par mois';
+  }
+
+  @override
   String get filtersTooltip => 'Filtres';
 
   @override

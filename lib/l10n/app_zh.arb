@@ -570,6 +570,7 @@
   "categoriesMoneyOut": "支出",
   "categoriesMoneyIn": "收入",
   "categoriesUsual": "通常 {amount}",
+  "categoriesBudgetMonthly": "预算 {amount}/月",
   "filtersTooltip": "筛选",
   "filteredBy": "筛选条件：{account}",
   "@filteredBy": {

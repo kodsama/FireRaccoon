@@ -570,6 +570,7 @@
   "categoriesMoneyOut": "出ていくお金",
   "categoriesMoneyIn": "入ってくるお金",
   "categoriesUsual": "いつもは{amount}",
+  "categoriesBudgetMonthly": "予算 {amount}/月",
   "filtersTooltip": "フィルター",
   "filteredBy": "絞り込み: {account}",
   "@filteredBy": {

@@ -138,6 +138,7 @@ class CategoriesTagsScreen extends ConsumerWidget {
                     );
                   }
                   final all = ref.watch(transactionsProvider).value ?? const [];
+                  final budgets = ref.watch(budgetsProvider).value ?? const [];
                   final missing = uncategorisedCount(all);
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -156,6 +157,7 @@ class CategoriesTagsScreen extends ConsumerWidget {
                       CategoryTable(
                         categories: filtered,
                         flows: categoryFlowsFor(all, clock.now()),
+                        monthlyBudgets: categoryMonthlyBudgetsFor(all, budgets),
                         currencySymbol:
                             ref.watch(primaryCurrencyProvider).value?.symbol ??
                             '',

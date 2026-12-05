@@ -1207,6 +1207,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String categoriesBudgetMonthly(String amount) {
+    return '予算 $amount/月';
+  }
+
+  @override
   String get filtersTooltip => 'フィルター';
 
   @override

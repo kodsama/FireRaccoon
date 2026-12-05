@@ -570,6 +570,7 @@
   "categoriesMoneyOut": "Pengar ut",
   "categoriesMoneyIn": "Pengar in",
   "categoriesUsual": "vanligt {amount}",
+  "categoriesBudgetMonthly": "Budget {amount} per månad",
   "filtersTooltip": "Filter",
   "filteredBy": "Filtrerat på: {account}",
   "@filteredBy": {

@@ -1206,6 +1206,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String categoriesBudgetMonthly(String amount) {
+    return '预算 $amount/月';
+  }
+
+  @override
   String get filtersTooltip => '筛选';
 
   @override
