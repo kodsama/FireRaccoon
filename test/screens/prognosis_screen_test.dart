@@ -297,6 +297,7 @@ void main() {
   Future<void> pumpAhead(
     WidgetTester tester, {
     Map<String, Object> prefs = const {'isRaccoonMode': false},
+    List<PiggyBank> piggyBanks = const [],
   }) async {
     configureLargeScreen(tester);
     addTearDown(tester.view.resetPhysicalSize);
@@ -316,6 +317,7 @@ void main() {
               total: transactions.length,
             ),
           },
+          piggyBanks: piggyBanks,
         ),
         viewMode: ViewMode.compact,
         prefsValues: prefs,
@@ -369,5 +371,39 @@ void main() {
     await tester.tap(find.text('Clear'));
     await pumpScreen(tester);
     expect(find.textContaining('Lowest point would be'), findsNothing);
+  });
+  testWidgets('jars being filled show their progress and target date', (
+    tester,
+  ) async {
+    await pumpAhead(
+      tester,
+      piggyBanks: [
+        PiggyBank(
+          id: 'j1',
+          name: 'Japan trip',
+          targetAmount: 40000,
+          currentAmount: 18400,
+          currencyCode: 'EUR',
+          currencySymbol: '€',
+          startDate: DateTime(2026, 1, 1),
+          targetDate: DateTime(2027, 9, 1),
+        ),
+        PiggyBank(
+          id: 'j2',
+          name: 'Old jar',
+          targetAmount: 100,
+          currentAmount: 10,
+          currencyCode: 'EUR',
+          currencySymbol: '€',
+          startDate: DateTime(2026, 1, 1),
+          active: false,
+        ),
+      ],
+    );
+
+    expect(find.text('Jars you are filling'), findsOneWidget);
+    expect(find.text('Japan trip'), findsOneWidget);
+    expect(find.textContaining('Ready by'), findsOneWidget);
+    expect(find.text('Old jar'), findsNothing);
   });
 }

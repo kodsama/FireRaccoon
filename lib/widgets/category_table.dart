@@ -82,6 +82,42 @@ Map<String, CategoryFlow> categoryFlowsFor(
   };
 }
 
+/// Per category, the monthly amount of the budget its spending is most often
+/// booked against. Firefly keeps no category-to-budget field, so the link is
+/// read off the withdrawal legs that name both. Only monthly budgets are
+/// shown: any other period would need a conversion to a month that the
+/// row does not state.
+Map<String, double> categoryMonthlyBudgetsFor(
+  Iterable<Transaction> transactions,
+  Iterable<Budget> budgets,
+) {
+  final legsByCategory = <String, Map<String, int>>{};
+  for (final journal in transactions) {
+    for (final leg in journal.resolvedSplits()) {
+      final budgetId = leg.budgetId;
+      if (leg.type != 'withdrawal' || leg.categoryName.isEmpty) continue;
+      if (budgetId == null || budgetId.isEmpty) continue;
+      legsByCategory
+          .putIfAbsent(leg.categoryName, () => {})
+          .update(budgetId, (n) => n + 1, ifAbsent: () => 1);
+    }
+  }
+
+  final byId = {for (final budget in budgets) budget.id: budget};
+  final monthly = <String, double>{};
+  legsByCategory.forEach((category, counts) {
+    final budgetId = counts.entries
+        .reduce((a, b) => b.value > a.value ? b : a)
+        .key;
+    final budget = byId[budgetId];
+    if (budget == null) return;
+    if (budget.autoBudgetPeriod != AutoBudgetPeriod.monthly) return;
+    if (budget.autoBudgetAmount <= 0) return;
+    monthly[category] = budget.autoBudgetAmount;
+  });
+  return monthly;
+}
+
 /// Transactions that spend or earn money but name no category.
 int uncategorisedCount(Iterable<Transaction> transactions) => transactions
     .where(
@@ -98,6 +134,7 @@ class CategoryTable extends StatelessWidget {
     super.key,
     required this.categories,
     required this.flows,
+    required this.monthlyBudgets,
     required this.currencySymbol,
     required this.format,
     required this.onOpen,
@@ -106,6 +143,9 @@ class CategoryTable extends StatelessWidget {
 
   final List<Category> categories;
   final Map<String, CategoryFlow> flows;
+
+  /// From [categoryMonthlyBudgetsFor]. Only Money out rows draw a budget line.
+  final Map<String, double> monthlyBudgets;
   final String currencySymbol;
   final LocaleFormatting format;
   final void Function(Category category) onOpen;
@@ -116,6 +156,13 @@ class CategoryTable extends StatelessWidget {
     final colors = context.colors;
     final l10n = context.l10n;
     CategoryFlow flowOf(Category c) => flows[c.name] ?? const CategoryFlow();
+    String? budgetLine(Category c, bool show) {
+      final monthly = show ? monthlyBudgets[c.name] : null;
+      if (monthly == null) return null;
+      return l10n.categoriesBudgetMonthly(
+        format.formatMoney(monthly, currencySymbol, decimalDigits: 0),
+      );
+    }
 
     // A category with no history yet sits under Money out, where new ones
     // are most often created.
@@ -141,8 +188,9 @@ class CategoryTable extends StatelessWidget {
       List<Category> rows,
       double Function(CategoryFlow) month,
       double Function(CategoryFlow) usual,
-      Color amountColor,
-    ) {
+      Color amountColor, {
+      bool showBudgets = false,
+    }) {
       if (rows.isEmpty) return const SizedBox.shrink();
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -174,6 +222,7 @@ class CategoryTable extends StatelessWidget {
               money: (v) =>
                   format.formatMoney(v, currencySymbol, decimalDigits: 0),
               usualLabel: l10n.categoriesUsual,
+              budgetLine: budgetLine(category, showBudgets),
               onOpen: () => onOpen(category),
               actions: actionsFor(category),
             ),
@@ -199,6 +248,7 @@ class CategoryTable extends StatelessWidget {
             (f) => f.spentMonth,
             (f) => f.spentUsual,
             colors.moneyOutText,
+            showBudgets: true,
           ),
           section(
             l10n.categoriesMoneyIn,
@@ -283,6 +333,7 @@ class _CategoryRow extends StatelessWidget {
     required this.amountColor,
     required this.money,
     required this.usualLabel,
+    required this.budgetLine,
     required this.onOpen,
     required this.actions,
   });
@@ -293,6 +344,7 @@ class _CategoryRow extends StatelessWidget {
   final Color amountColor;
   final String Function(double) money;
   final String Function(String amount) usualLabel;
+  final String? budgetLine;
   final VoidCallback onOpen;
   final Widget actions;
 
@@ -321,15 +373,36 @@ class _CategoryRow extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(
-                category.name,
-                style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16,
-                  color: colors.text,
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    category.name,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 16,
+                      color: colors.text,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (budgetLine case final line?)
+                    Row(
+                      children: [
+                        Icon(LucideIcons.target, size: 14, color: colors.text2),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            line,
+                            style: TextStyle(color: colors.text2, fontSize: 14),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                ],
               ),
             ),
             const SizedBox(width: 12),

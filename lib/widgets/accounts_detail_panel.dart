@@ -1,12 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../l10n/l10n_extensions.dart';
-import '../models/account.dart';
-import '../models/account_prognosis.dart';
-import '../models/transaction.dart';
 import '../providers/account_classification_provider.dart';
 import '../providers/dashboard_stats_providers.dart';
 import '../providers/data_providers.dart';
@@ -193,6 +192,13 @@ class _AccountsDetailPanelState extends ConsumerState<AccountsDetailPanel> {
             ),
           ),
           const SizedBox(height: 16),
+          _BankCheckBox(
+            key: ValueKey('bank-check-${acc.id}'),
+            expectedBalance: _isOwed(category) ? balance.abs() : balance,
+            currencySymbol: acc.currencySymbol,
+            format: format,
+          ),
+          const SizedBox(height: 16),
           Text(
             l10n.recentActivity,
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
@@ -246,6 +252,166 @@ class _AccountsDetailPanelState extends ConsumerState<AccountsDetailPanel> {
                 label: l10n.delete,
                 color: colors.danger,
                 onPressed: widget.onDelete,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+bool _isOwed(AccountCategory category) =>
+    category == AccountCategory.creditCard ||
+    category == AccountCategory.liability;
+
+/// Compares what the user reads off their bank app with the ledger balance.
+/// Owed accounts are typed as a positive amount, the way a bank app shows them.
+class _BankCheckBox extends StatefulWidget {
+  final double expectedBalance;
+  final String currencySymbol;
+  final LocaleFormatting format;
+
+  const _BankCheckBox({
+    super.key,
+    required this.expectedBalance,
+    required this.currencySymbol,
+    required this.format,
+  });
+
+  @override
+  State<_BankCheckBox> createState() => _BankCheckBoxState();
+}
+
+class _BankCheckBoxState extends State<_BankCheckBox> {
+  final _controller = TextEditingController();
+  final _focusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    // The hint is dropped on focus so the web DOM placeholder cannot stack
+    // on top of Flutter's hint, the same fix as the reconcile panel.
+    _focusNode.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final l10n = context.l10n;
+    final result = compareBalances(
+      expected: widget.expectedBalance,
+      enteredText: _controller.text,
+    );
+    final (IconData?, Color, String) status = switch (result) {
+      BalanceCheckNoInput() => (
+        null,
+        colors.text3,
+        l10n.balanceCheckEnterBalance,
+      ),
+      BalanceCheckInvalidInput() => (
+        LucideIcons.circleAlert,
+        colors.warning,
+        l10n.balanceCheckInvalidAmount,
+      ),
+      BalanceCheckMatch() => (
+        LucideIcons.circleCheck,
+        colors.success,
+        l10n.balanceCheckMatch,
+      ),
+      BalanceCheckMismatch(:final difference) => (
+        LucideIcons.circleAlert,
+        colors.warning,
+        l10n.balanceCheckDifference(
+          widget.format.formatMoney(difference.abs(), widget.currencySymbol),
+        ),
+      ),
+    };
+    final (icon, statusColor, statusText) = status;
+    final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(14),
+      borderSide: BorderSide(color: colors.border, width: 1.5),
+    );
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: colors.surface2,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: colors.border, width: 1.5),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            l10n.accountsBankCheckTitle,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            l10n.accountsBankCheckHint,
+            style: TextStyle(color: colors.text2, fontSize: 14),
+          ),
+          const SizedBox(height: 10),
+          TextField(
+            controller: _controller,
+            focusNode: _focusNode,
+            keyboardType: const TextInputType.numberWithOptions(
+              signed: true,
+              decimal: true,
+            ),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'[-0-9.,\s]')),
+            ],
+            onChanged: (_) => setState(() {}),
+            style: TextStyle(
+              fontFamily: AppTypography.figureFont,
+              fontWeight: FontWeight.w700,
+              color: colors.text,
+            ),
+            decoration: InputDecoration(
+              hintText: _focusNode.hasFocus
+                  ? null
+                  : l10n.balanceCheckStatementHint,
+              isDense: true,
+              filled: true,
+              fillColor: colors.surface,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 14,
+              ),
+              prefixText: widget.currencySymbol,
+              border: border,
+              enabledBorder: border,
+              focusedBorder: border.copyWith(
+                borderSide: BorderSide(color: colors.accent.acc, width: 1.5),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              if (icon != null) ...[
+                Icon(icon, size: 18, color: statusColor),
+                const SizedBox(width: 8),
+              ],
+              Expanded(
+                child: Text(
+                  statusText,
+                  style: TextStyle(
+                    color: statusColor,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
             ],
           ),

@@ -1870,6 +1870,24 @@ abstract class AppLocalizations {
   /// **'Clear'**
   String get aheadWhatIfClear;
 
+  /// No description provided for @aheadJarsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jars you are filling'**
+  String get aheadJarsTitle;
+
+  /// No description provided for @aheadJarProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {target}'**
+  String aheadJarProgress(String saved, String target);
+
+  /// No description provided for @aheadJarReadyBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready by {date}'**
+  String aheadJarReadyBy(String date);
+
   /// No description provided for @aheadCushionField.
   ///
   /// In en, this message translates to:
@@ -2278,6 +2296,60 @@ abstract class AppLocalizations {
   /// **'usual {amount}'**
   String categoriesUsual(String amount);
 
+  /// No description provided for @categoryDetailThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get categoryDetailThisMonth;
+
+  /// No description provided for @categoryDetailUsualMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual month'**
+  String get categoryDetailUsualMonth;
+
+  /// No description provided for @categoryDetailSixMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Last six months'**
+  String get categoryDetailSixMonths;
+
+  /// No description provided for @categoryDetailWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it went'**
+  String get categoryDetailWhere;
+
+  /// No description provided for @categoryDetailLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get categoryDetailLatest;
+
+  /// No description provided for @categoryDetailTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 trip} other{{count} trips}}'**
+  String categoryDetailTrips(int count);
+
+  /// No description provided for @categoryDetailSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all {count}'**
+  String categoryDetailSeeAll(int count);
+
+  /// No description provided for @categoryDetailEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing filed here yet.'**
+  String get categoryDetailEmpty;
+
+  /// No description provided for @categoriesBudgetMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget {amount} a month'**
+  String categoriesBudgetMonthly(String amount);
+
   /// No description provided for @filtersTooltip.
   ///
   /// In en, this message translates to:
@@ -2319,6 +2391,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter balance from your statement'**
   String get balanceCheckStatementHint;
+
+  /// No description provided for @accountsBankCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check against your bank'**
+  String get accountsBankCheckTitle;
+
+  /// No description provided for @accountsBankCheckHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type what your bank app says. FireRaccoon compares it with what it has.'**
+  String get accountsBankCheckHint;
 
   /// No description provided for @balanceCheckMatch.
   ///
@@ -3172,6 +3256,66 @@ abstract class AppLocalizations {
   /// **'Recurring transaction'**
   String get badgeRecurringTransaction;
 
+  /// No description provided for @subscriptionsShowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get subscriptionsShowLabel;
+
+  /// No description provided for @subscriptionsFilterSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get subscriptionsFilterSubscriptions;
+
+  /// No description provided for @subscriptionsFilterRepeating.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating transactions'**
+  String get subscriptionsFilterRepeating;
+
+  /// No description provided for @subscriptionsWriteAheadFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating transactions are written into the ledger {count} days ahead. Change that in Settings.'**
+  String subscriptionsWriteAheadFootnote(int count);
+
+  /// No description provided for @subscriptionsWriteAheadOffFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating transactions are not written ahead. Change that in Settings.'**
+  String get subscriptionsWriteAheadOffFootnote;
+
+  /// No description provided for @recurringTransactionPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get recurringTransactionPause;
+
+  /// No description provided for @recurringTransactionResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get recurringTransactionResume;
+
+  /// No description provided for @recurringTransactionPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get recurringTransactionPaused;
+
+  /// No description provided for @recurringTransactionPausedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring transaction \"{name}\" paused.'**
+  String recurringTransactionPausedMessage(String name);
+
+  /// No description provided for @recurringTransactionResumedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring transaction \"{name}\" resumed.'**
+  String recurringTransactionResumedMessage(String name);
+
   /// No description provided for @addSubscription.
   ///
   /// In en, this message translates to:
@@ -3615,6 +3759,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not update the jar: {error}'**
   String jarUpdateFailed(String error);
+
+  /// No description provided for @jarFilledIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in {month}'**
+  String jarFilledIn(String month);
+
+  /// No description provided for @jarNoPace.
+  ///
+  /// In en, this message translates to:
+  /// **'No saving pace yet'**
+  String get jarNoPace;
+
+  /// No description provided for @jarPace.
+  ///
+  /// In en, this message translates to:
+  /// **'Pace'**
+  String get jarPace;
+
+  /// No description provided for @jarGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get jarGoal;
+
+  /// No description provided for @jarSavedSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get jarSavedSoFar;
+
+  /// No description provided for @jarLeftToSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to save'**
+  String get jarLeftToSave;
+
+  /// No description provided for @jarMonthlyAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a month'**
+  String jarMonthlyAmount(String amount);
+
+  /// No description provided for @jarMovesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves'**
+  String get jarMovesTitle;
+
+  /// No description provided for @jarNoMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'No moves yet.'**
+  String get jarNoMoves;
+
+  /// No description provided for @jarMoveIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Into the jar'**
+  String get jarMoveIn;
+
+  /// No description provided for @jarMoveOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken out'**
+  String get jarMoveOut;
+
+  /// No description provided for @jarShowTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Show transactions'**
+  String get jarShowTransactions;
+
+  /// No description provided for @jarHistoryUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the moves: {error}'**
+  String jarHistoryUnavailable(String error);
+
+  /// No description provided for @jarChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {saved} saved of {target}'**
+  String jarChartLabel(String name, String saved, String target);
+
+  /// No description provided for @jarClosePanel.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get jarClosePanel;
+
+  /// No description provided for @jarRaccoonNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is {percent}% full. {months, plural, =1{One more month} other{{months} more months}} of {amount} and it is done.'**
+  String jarRaccoonNote(String name, int percent, int months, String amount);
 
   /// No description provided for @piggyBanksTitleRaccoon.
   ///
@@ -5296,6 +5536,18 @@ abstract class AppLocalizations {
   /// **'Paid back'**
   String get liabilityPaidBack;
 
+  /// No description provided for @liabilityLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit'**
+  String get liabilityLimit;
+
+  /// No description provided for @liabilityPaidInFullStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Paid in full 1 month in a row} other{Paid in full {count} months in a row}}'**
+  String liabilityPaidInFullStreak(int count);
+
   /// No description provided for @liabilityPaidBackOf.
   ///
   /// In en, this message translates to:
@@ -6411,6 +6663,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} / {limit}'**
   String historyEntriesCount(int count, int limit);
+
+  /// No description provided for @historyUndoExplainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed your mind? Undo walks back one step at a time, even after a restart. Redo walks forward again.'**
+  String get historyUndoExplainer;
+
+  /// No description provided for @historyKeepLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeping the last {count} changes'**
+  String historyKeepLimitTitle(int count);
+
+  /// No description provided for @historyKeepLimitStored.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} stored right now. Change the limit in Settings.'**
+  String historyKeepLimitStored(int count);
+
+  /// No description provided for @historyOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get historyOpenSettings;
 
   /// No description provided for @undoActionTypeThemeMode.
   ///

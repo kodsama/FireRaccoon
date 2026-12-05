@@ -976,6 +976,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aheadWhatIfClear => '清除';
 
   @override
+  String get aheadJarsTitle => '正在存的存钱罐';
+
+  @override
+  String aheadJarProgress(String saved, String target) {
+    return '已存 $saved,目标 $target';
+  }
+
+  @override
+  String aheadJarReadyBy(String date) {
+    return '$date前存够';
+  }
+
+  @override
   String get aheadCushionField => '缓冲金';
 
   @override
@@ -1206,6 +1219,45 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get categoryDetailThisMonth => '本月';
+
+  @override
+  String get categoryDetailUsualMonth => '通常月份';
+
+  @override
+  String get categoryDetailSixMonths => '最近六个月';
+
+  @override
+  String get categoryDetailWhere => '花在哪里';
+
+  @override
+  String get categoryDetailLatest => '最近';
+
+  @override
+  String categoryDetailTrips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 次',
+      one: '1 次',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoryDetailSeeAll(int count) {
+    return '查看全部（$count）';
+  }
+
+  @override
+  String get categoryDetailEmpty => '这里还没有记录。';
+
+  @override
+  String categoriesBudgetMonthly(String amount) {
+    return '预算 $amount/月';
+  }
+
+  @override
   String get filtersTooltip => '筛选';
 
   @override
@@ -1227,6 +1279,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get balanceCheckStatementHint => '输入账单上的余额';
+
+  @override
+  String get accountsBankCheckTitle => '与银行核对';
+
+  @override
+  String get accountsBankCheckHint =>
+      '输入银行应用中显示的余额，FireRaccoon 会将其与已记录的金额进行比较。';
 
   @override
   String get balanceCheckMatch => '余额一致';
@@ -1715,6 +1774,42 @@ class AppLocalizationsZh extends AppLocalizations {
   String get badgeRecurringTransaction => '定期交易';
 
   @override
+  String get subscriptionsShowLabel => '显示';
+
+  @override
+  String get subscriptionsFilterSubscriptions => '订阅';
+
+  @override
+  String get subscriptionsFilterRepeating => '定期交易';
+
+  @override
+  String subscriptionsWriteAheadFootnote(int count) {
+    return '定期交易会提前 $count 天写入账本。可在设置中更改。';
+  }
+
+  @override
+  String get subscriptionsWriteAheadOffFootnote => '定期交易不会提前写入。可在设置中更改。';
+
+  @override
+  String get recurringTransactionPause => '暂停';
+
+  @override
+  String get recurringTransactionResume => '恢复';
+
+  @override
+  String get recurringTransactionPaused => '已暂停';
+
+  @override
+  String recurringTransactionPausedMessage(String name) {
+    return '定期交易“$name”已暂停。';
+  }
+
+  @override
+  String recurringTransactionResumedMessage(String name) {
+    return '定期交易“$name”已恢复。';
+  }
+
+  @override
   String get addSubscription => '订阅';
 
   @override
@@ -1962,6 +2057,70 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String jarUpdateFailed(String error) {
     return '无法更新存钱罐:$error';
+  }
+
+  @override
+  String jarFilledIn(String month) {
+    return '$month存满';
+  }
+
+  @override
+  String get jarNoPace => '还没有存钱节奏';
+
+  @override
+  String get jarPace => '节奏';
+
+  @override
+  String get jarGoal => '目标';
+
+  @override
+  String get jarSavedSoFar => '已存';
+
+  @override
+  String get jarLeftToSave => '还需存';
+
+  @override
+  String jarMonthlyAmount(String amount) {
+    return '每月$amount';
+  }
+
+  @override
+  String get jarMovesTitle => '变动';
+
+  @override
+  String get jarNoMoves => '还没有变动。';
+
+  @override
+  String get jarMoveIn => '存入罐子';
+
+  @override
+  String get jarMoveOut => '取出';
+
+  @override
+  String get jarShowTransactions => '查看交易';
+
+  @override
+  String jarHistoryUnavailable(String error) {
+    return '无法加载变动:$error';
+  }
+
+  @override
+  String jarChartLabel(String name, String saved, String target) {
+    return '$name:已存$saved,目标$target';
+  }
+
+  @override
+  String get jarClosePanel => '关闭';
+
+  @override
+  String jarRaccoonNote(String name, int percent, int months, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months个月',
+      one: '一个月',
+    );
+    return '$name已存到$percent%。再$_temp0,每月$amount,就存满了。';
   }
 
   @override
@@ -2909,6 +3068,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get liabilityPaidBack => '已还';
 
   @override
+  String get liabilityLimit => '额度';
+
+  @override
+  String liabilityPaidInFullStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '连续$count个月全额还清',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String liabilityPaidBackOf(String percent, String total) {
     return '$total中已还$percent%';
   }
@@ -3508,6 +3680,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String historyEntriesCount(int count, int limit) {
     return '$count / $limit';
   }
+
+  @override
+  String get historyUndoExplainer => '改变主意了？撤销会逐步回退，即使重启后也有效。重做则会再次前进。';
+
+  @override
+  String historyKeepLimitTitle(int count) {
+    return '保留最近 $count 项更改';
+  }
+
+  @override
+  String historyKeepLimitStored(int count) {
+    return '当前已存储 $count 项。可在设置中更改上限。';
+  }
+
+  @override
+  String get historyOpenSettings => '打开设置';
 
   @override
   String get undoActionTypeThemeMode => '主题模式';

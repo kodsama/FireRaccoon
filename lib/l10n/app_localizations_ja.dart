@@ -976,6 +976,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get aheadWhatIfClear => 'クリア';
 
   @override
+  String get aheadJarsTitle => 'いま貯めている貯金箱';
+
+  @override
+  String aheadJarProgress(String saved, String target) {
+    return '$targetのうち$saved';
+  }
+
+  @override
+  String aheadJarReadyBy(String date) {
+    return '$dateまでに完了';
+  }
+
+  @override
   String get aheadCushionField => 'クッション';
 
   @override
@@ -1207,6 +1220,45 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get categoryDetailThisMonth => '今月';
+
+  @override
+  String get categoryDetailUsualMonth => 'いつもの月';
+
+  @override
+  String get categoryDetailSixMonths => '直近6か月';
+
+  @override
+  String get categoryDetailWhere => '使い道';
+
+  @override
+  String get categoryDetailLatest => '最近';
+
+  @override
+  String categoryDetailTrips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count回',
+      one: '1回',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoryDetailSeeAll(int count) {
+    return 'すべて見る（$count）';
+  }
+
+  @override
+  String get categoryDetailEmpty => 'ここにはまだ何もありません。';
+
+  @override
+  String categoriesBudgetMonthly(String amount) {
+    return '予算 $amount/月';
+  }
+
+  @override
   String get filtersTooltip => 'フィルター';
 
   @override
@@ -1228,6 +1280,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get balanceCheckStatementHint => '明細書の残高を入力';
+
+  @override
+  String get accountsBankCheckTitle => '銀行の残高と照合';
+
+  @override
+  String get accountsBankCheckHint =>
+      '銀行アプリに表示されている残高を入力してください。FireRaccoon が記録と比較します。';
 
   @override
   String get balanceCheckMatch => '残高が一致しました';
@@ -1717,6 +1776,43 @@ class AppLocalizationsJa extends AppLocalizations {
   String get badgeRecurringTransaction => '定期取引';
 
   @override
+  String get subscriptionsShowLabel => '表示';
+
+  @override
+  String get subscriptionsFilterSubscriptions => 'サブスクリプション';
+
+  @override
+  String get subscriptionsFilterRepeating => '定期取引';
+
+  @override
+  String subscriptionsWriteAheadFootnote(int count) {
+    return '定期取引は$count日先まで台帳に書き込まれます。設定で変更できます。';
+  }
+
+  @override
+  String get subscriptionsWriteAheadOffFootnote =>
+      '定期取引は先行して書き込まれていません。設定で変更できます。';
+
+  @override
+  String get recurringTransactionPause => '一時停止';
+
+  @override
+  String get recurringTransactionResume => '再開';
+
+  @override
+  String get recurringTransactionPaused => '一時停止中';
+
+  @override
+  String recurringTransactionPausedMessage(String name) {
+    return '定期取引「$name」を一時停止しました。';
+  }
+
+  @override
+  String recurringTransactionResumedMessage(String name) {
+    return '定期取引「$name」を再開しました。';
+  }
+
+  @override
   String get addSubscription => 'サブスクリプション';
 
   @override
@@ -1964,6 +2060,70 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String jarUpdateFailed(String error) {
     return '貯金箱を更新できませんでした: $error';
+  }
+
+  @override
+  String jarFilledIn(String month) {
+    return '$monthに満額';
+  }
+
+  @override
+  String get jarNoPace => 'まだ貯めるペースがありません';
+
+  @override
+  String get jarPace => 'ペース';
+
+  @override
+  String get jarGoal => '目標';
+
+  @override
+  String get jarSavedSoFar => '貯金額';
+
+  @override
+  String get jarLeftToSave => 'あと必要な額';
+
+  @override
+  String jarMonthlyAmount(String amount) {
+    return '月$amount';
+  }
+
+  @override
+  String get jarMovesTitle => '入出金';
+
+  @override
+  String get jarNoMoves => 'まだ入出金はありません。';
+
+  @override
+  String get jarMoveIn => '貯金箱に入れた';
+
+  @override
+  String get jarMoveOut => '取り出した';
+
+  @override
+  String get jarShowTransactions => '取引を表示';
+
+  @override
+  String jarHistoryUnavailable(String error) {
+    return '入出金を読み込めませんでした: $error';
+  }
+
+  @override
+  String jarChartLabel(String name, String saved, String target) {
+    return '$name: $targetのうち$saved';
+  }
+
+  @override
+  String get jarClosePanel => '閉じる';
+
+  @override
+  String jarRaccoonNote(String name, int percent, int months, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'あと$monthsか月',
+      one: 'あと1か月',
+    );
+    return '$nameは$percent%たまりました。$_temp0で$amountずつ、それで完了です。';
   }
 
   @override
@@ -2913,6 +3073,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get liabilityPaidBack => '返済済み';
 
   @override
+  String get liabilityLimit => '利用限度額';
+
+  @override
+  String liabilityPaidInFullStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countか月連続で全額返済',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String liabilityPaidBackOf(String percent, String total) {
     return '$totalのうち$percent%を返済済み';
   }
@@ -3515,6 +3688,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String historyEntriesCount(int count, int limit) {
     return '$count / $limit';
   }
+
+  @override
+  String get historyUndoExplainer =>
+      '気が変わりましたか？元に戻すと一度に一つずつ戻り、アプリを再起動した後も有効です。やり直すと再び進みます。';
+
+  @override
+  String historyKeepLimitTitle(int count) {
+    return '直近 $count 件の変更を保持中';
+  }
+
+  @override
+  String historyKeepLimitStored(int count) {
+    return '現在 $count 件を保存しています。上限は設定で変更できます。';
+  }
+
+  @override
+  String get historyOpenSettings => '設定を開く';
 
   @override
   String get undoActionTypeThemeMode => 'テーマモード';

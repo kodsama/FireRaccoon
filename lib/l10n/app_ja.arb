@@ -464,6 +464,9 @@
   "aheadWhatIfMonthly": "毎月",
   "aheadWhatIfResult": "最低点は{base}ではなく{low}になります。最終残高は{end}です。",
   "aheadWhatIfClear": "クリア",
+  "aheadJarsTitle": "いま貯めている貯金箱",
+  "aheadJarProgress": "{target}のうち{saved}",
+  "aheadJarReadyBy": "{date}までに完了",
   "aheadCushionField": "クッション",
   "prognosisLowestPoint": "最低残高",
   "prognosisWhereItEnds": "期末の残高",
@@ -570,6 +573,15 @@
   "categoriesMoneyOut": "出ていくお金",
   "categoriesMoneyIn": "入ってくるお金",
   "categoriesUsual": "いつもは{amount}",
+  "categoryDetailThisMonth": "今月",
+  "categoryDetailUsualMonth": "いつもの月",
+  "categoryDetailSixMonths": "直近6か月",
+  "categoryDetailWhere": "使い道",
+  "categoryDetailLatest": "最近",
+  "categoryDetailTrips": "{count, plural, =1{1回} other{{count}回}}",
+  "categoryDetailSeeAll": "すべて見る（{count}）",
+  "categoryDetailEmpty": "ここにはまだ何もありません。",
+  "categoriesBudgetMonthly": "予算 {amount}/月",
   "filtersTooltip": "フィルター",
   "filteredBy": "絞り込み: {account}",
   "@filteredBy": {
@@ -584,6 +596,8 @@
   "balanceCheckExpected": "想定残高",
   "balanceCheckStatement": "あなたの残高",
   "balanceCheckStatementHint": "明細書の残高を入力",
+  "accountsBankCheckTitle": "銀行の残高と照合",
+  "accountsBankCheckHint": "銀行アプリに表示されている残高を入力してください。FireRaccoon が記録と比較します。",
   "balanceCheckMatch": "残高が一致しました",
   "balanceCheckDifference": "差額: {amount}",
   "@balanceCheckDifference": {
@@ -864,6 +878,16 @@
   "tabRecurringTransactions": "定期取引",
   "badgeSubscription": "サブスクリプション",
   "badgeRecurringTransaction": "定期取引",
+  "subscriptionsShowLabel": "表示",
+  "subscriptionsFilterSubscriptions": "サブスクリプション",
+  "subscriptionsFilterRepeating": "定期取引",
+  "subscriptionsWriteAheadFootnote": "定期取引は{count}日先まで台帳に書き込まれます。設定で変更できます。",
+  "subscriptionsWriteAheadOffFootnote": "定期取引は先行して書き込まれていません。設定で変更できます。",
+  "recurringTransactionPause": "一時停止",
+  "recurringTransactionResume": "再開",
+  "recurringTransactionPaused": "一時停止中",
+  "recurringTransactionPausedMessage": "定期取引「{name}」を一時停止しました。",
+  "recurringTransactionResumedMessage": "定期取引「{name}」を再開しました。",
   "addSubscription": "サブスクリプション",
   "addRecurringTransaction": "定期",
   "noSubscriptionsOrRecurrencesFound": "サブスクリプションまたは定期取引が見つかりません。",
@@ -1015,6 +1039,22 @@
   "jarTakeOut": "お金を出す",
   "jarUpdated": "貯金箱を更新しました。",
   "jarUpdateFailed": "貯金箱を更新できませんでした: {error}",
+  "jarFilledIn": "{month}に満額",
+  "jarNoPace": "まだ貯めるペースがありません",
+  "jarPace": "ペース",
+  "jarGoal": "目標",
+  "jarSavedSoFar": "貯金額",
+  "jarLeftToSave": "あと必要な額",
+  "jarMonthlyAmount": "月{amount}",
+  "jarMovesTitle": "入出金",
+  "jarNoMoves": "まだ入出金はありません。",
+  "jarMoveIn": "貯金箱に入れた",
+  "jarMoveOut": "取り出した",
+  "jarShowTransactions": "取引を表示",
+  "jarHistoryUnavailable": "入出金を読み込めませんでした: {error}",
+  "jarChartLabel": "{name}: {target}のうち{saved}",
+  "jarClosePanel": "閉じる",
+  "jarRaccoonNote": "{name}は{percent}%たまりました。{months, plural, =1{あと1か月} other{あと{months}か月}}で{amount}ずつ、それで完了です。",
   "@piggyBankProgress": {
     "placeholders": {
       "current": {
@@ -1619,6 +1659,15 @@
   "noLiabilitiesFound": "負債が見つかりません。",
   "liabilityOwe": "残りの返済額",
   "liabilityPaidBack": "返済済み",
+  "liabilityLimit": "利用限度額",
+  "liabilityPaidInFullStreak": "{count, plural, other{{count}か月連続で全額返済}}",
+  "@liabilityPaidInFullStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "liabilityPaidBackOf": "{total}のうち{percent}%を返済済み",
   "liabilityInterestAbout": "利息は約{rate}",
   "liabilityExtraTitle": "毎月少し多めに払う",
@@ -1898,6 +1947,10 @@
   "historyStateLatest": "最新",
   "historyYouAreHere": "現在の位置",
   "historyEntriesCount": "{count} / {limit}",
+  "historyUndoExplainer": "気が変わりましたか？元に戻すと一度に一つずつ戻り、アプリを再起動した後も有効です。やり直すと再び進みます。",
+  "historyKeepLimitTitle": "直近 {count} 件の変更を保持中",
+  "historyKeepLimitStored": "現在 {count} 件を保存しています。上限は設定で変更できます。",
+  "historyOpenSettings": "設定を開く",
   "@historyEntriesCount": {
     "placeholders": {
       "count": {

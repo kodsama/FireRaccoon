@@ -987,6 +987,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aheadWhatIfClear => 'Clear';
 
   @override
+  String get aheadJarsTitle => 'Jars you are filling';
+
+  @override
+  String aheadJarProgress(String saved, String target) {
+    return '$saved of $target';
+  }
+
+  @override
+  String aheadJarReadyBy(String date) {
+    return 'Ready by $date';
+  }
+
+  @override
   String get aheadCushionField => 'Cushion';
 
   @override
@@ -1219,6 +1232,45 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get categoryDetailThisMonth => 'This month';
+
+  @override
+  String get categoryDetailUsualMonth => 'Usual month';
+
+  @override
+  String get categoryDetailSixMonths => 'Last six months';
+
+  @override
+  String get categoryDetailWhere => 'Where it went';
+
+  @override
+  String get categoryDetailLatest => 'Latest';
+
+  @override
+  String categoryDetailTrips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trips',
+      one: '1 trip',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoryDetailSeeAll(int count) {
+    return 'See all $count';
+  }
+
+  @override
+  String get categoryDetailEmpty => 'Nothing filed here yet.';
+
+  @override
+  String categoriesBudgetMonthly(String amount) {
+    return 'Budget $amount a month';
+  }
+
+  @override
   String get filtersTooltip => 'Filters';
 
   @override
@@ -1240,6 +1292,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get balanceCheckStatementHint => 'Enter balance from your statement';
+
+  @override
+  String get accountsBankCheckTitle => 'Check against your bank';
+
+  @override
+  String get accountsBankCheckHint =>
+      'Type what your bank app says. FireRaccoon compares it with what it has.';
 
   @override
   String get balanceCheckMatch => 'Balances match';
@@ -1747,6 +1806,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get badgeRecurringTransaction => 'Recurring transaction';
 
   @override
+  String get subscriptionsShowLabel => 'Show';
+
+  @override
+  String get subscriptionsFilterSubscriptions => 'Subscriptions';
+
+  @override
+  String get subscriptionsFilterRepeating => 'Repeating transactions';
+
+  @override
+  String subscriptionsWriteAheadFootnote(int count) {
+    return 'Repeating transactions are written into the ledger $count days ahead. Change that in Settings.';
+  }
+
+  @override
+  String get subscriptionsWriteAheadOffFootnote =>
+      'Repeating transactions are not written ahead. Change that in Settings.';
+
+  @override
+  String get recurringTransactionPause => 'Pause';
+
+  @override
+  String get recurringTransactionResume => 'Resume';
+
+  @override
+  String get recurringTransactionPaused => 'Paused';
+
+  @override
+  String recurringTransactionPausedMessage(String name) {
+    return 'Recurring transaction \"$name\" paused.';
+  }
+
+  @override
+  String recurringTransactionResumedMessage(String name) {
+    return 'Recurring transaction \"$name\" resumed.';
+  }
+
+  @override
   String get addSubscription => 'Subscription';
 
   @override
@@ -2008,6 +2104,70 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String jarUpdateFailed(String error) {
     return 'Could not update the jar: $error';
+  }
+
+  @override
+  String jarFilledIn(String month) {
+    return 'Filled in $month';
+  }
+
+  @override
+  String get jarNoPace => 'No saving pace yet';
+
+  @override
+  String get jarPace => 'Pace';
+
+  @override
+  String get jarGoal => 'Goal';
+
+  @override
+  String get jarSavedSoFar => 'Saved';
+
+  @override
+  String get jarLeftToSave => 'Left to save';
+
+  @override
+  String jarMonthlyAmount(String amount) {
+    return '$amount a month';
+  }
+
+  @override
+  String get jarMovesTitle => 'Moves';
+
+  @override
+  String get jarNoMoves => 'No moves yet.';
+
+  @override
+  String get jarMoveIn => 'Into the jar';
+
+  @override
+  String get jarMoveOut => 'Taken out';
+
+  @override
+  String get jarShowTransactions => 'Show transactions';
+
+  @override
+  String jarHistoryUnavailable(String error) {
+    return 'Could not load the moves: $error';
+  }
+
+  @override
+  String jarChartLabel(String name, String saved, String target) {
+    return '$name: $saved saved of $target';
+  }
+
+  @override
+  String get jarClosePanel => 'Close';
+
+  @override
+  String jarRaccoonNote(String name, int percent, int months, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months more months',
+      one: 'One more month',
+    );
+    return '$name is $percent% full. $_temp0 of $amount and it is done.';
   }
 
   @override
@@ -2975,6 +3135,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get liabilityPaidBack => 'Paid back';
 
   @override
+  String get liabilityLimit => 'Limit';
+
+  @override
+  String liabilityPaidInFullStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Paid in full $count months in a row',
+      one: 'Paid in full 1 month in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String liabilityPaidBackOf(String percent, String total) {
     return '$percent% of $total paid back';
   }
@@ -3626,6 +3800,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String historyEntriesCount(int count, int limit) {
     return '$count / $limit';
   }
+
+  @override
+  String get historyUndoExplainer =>
+      'Changed your mind? Undo walks back one step at a time, even after a restart. Redo walks forward again.';
+
+  @override
+  String historyKeepLimitTitle(int count) {
+    return 'Keeping the last $count changes';
+  }
+
+  @override
+  String historyKeepLimitStored(int count) {
+    return '$count stored right now. Change the limit in Settings.';
+  }
+
+  @override
+  String get historyOpenSettings => 'Open Settings';
 
   @override
   String get undoActionTypeThemeMode => 'Theme mode';

@@ -321,4 +321,95 @@ void main() {
     await tester.pumpAndSettle();
     expect(container.read(undoHistoryProvider).entries, isEmpty);
   });
+
+  testWidgets('the keep-limit card names the limit and opens Settings', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const HistoryScreen(),
+        initialLocation: HistoryRoute.location(),
+        extraRoutes: [
+          GoRoute(
+            path: HistoryRoute.path,
+            builder: (context, state) => const HistoryScreen(),
+          ),
+          GoRoute(
+            path: '/settings',
+            builder: (context, state) => const Text('settings page'),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(
+        'Changed your mind? Undo walks back one step at a time, even after a restart. Redo walks forward again.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Keeping the last 10000 changes'), findsOneWidget);
+    expect(
+      find.text('0 stored right now. Change the limit in Settings.'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('Open Settings'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('settings page'), findsOneWidget);
+  });
+
+  testWidgets('the keep-limit card follows the limit setting', (tester) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const HistoryScreen(),
+        initialLocation: HistoryRoute.location(),
+        prefsValues: const {'isRaccoonMode': false, 'undoHistoryLimit': 500},
+        extraRoutes: [
+          GoRoute(
+            path: HistoryRoute.path,
+            builder: (context, state) => const HistoryScreen(),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Keeping the last 500 changes'), findsOneWidget);
+  });
+
+  testWidgets('phone width stacks the side cards under the list', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const HistoryScreen(),
+        initialLocation: HistoryRoute.location(),
+        extraRoutes: [
+          GoRoute(
+            path: HistoryRoute.path,
+            builder: (context, state) => const HistoryScreen(),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final card = find.text('Open Settings');
+    expect(card, findsOneWidget);
+    expect(tester.takeException(), isNull);
+    expect(tester.getTopLeft(card).dx, lessThan(390 - 16));
+  });
 }

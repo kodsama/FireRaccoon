@@ -6,6 +6,7 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/view_mode_provider.dart';
 import 'package:fireraccoon/screens/accounts_screen.dart';
+import 'package:fireraccoon/widgets/expandable_entity_shell.dart';
 import 'package:fireraccoon/widgets/view_mode_switch.dart';
 import 'package:fireraccoon/utils/locale_formatting.dart';
 
@@ -317,6 +318,63 @@ void main() {
     );
     expect(find.text('Click to reconcile'), findsNothing);
     expect(find.text('View all'), findsOneWidget);
+  });
+
+  testWidgets('the card whose side panel is open carries the accent ring', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const AccountsScreen(),
+        initialLocation: '/accounts?account=Checking',
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final checkingCard = tester.widget<ExpandableEntityCard>(
+      find
+          .ancestor(
+            of: find.text('Checking').first,
+            matching: find.byType(ExpandableEntityCard),
+          )
+          .first,
+    );
+    expect(checkingCard.highlighted, isTrue);
+    final highlighted = tester
+        .widgetList<ExpandableEntityCard>(find.byType(ExpandableEntityCard))
+        .where((card) => card.highlighted);
+    expect(highlighted, hasLength(1));
+  });
+
+  testWidgets('the bank check shows the difference from the account balance', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const AccountsScreen(),
+        initialLocation: '/accounts?account=Checking',
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final panel = find.byKey(const ValueKey('accounts-detail-panel'));
+    final field = find.descendant(of: panel, matching: find.byType(TextField));
+    expect(field, findsOneWidget);
+    expect(find.text('Enter a balance to compare'), findsOneWidget);
+
+    await tester.enterText(field, '2400');
+    await tester.pump();
+    expect(find.textContaining('Difference: '), findsOneWidget);
+    expect(find.text('Balances match'), findsNothing);
+
+    await tester.enterText(field, '2500');
+    await tester.pump();
+    expect(find.text('Balances match'), findsOneWidget);
+    expect(find.textContaining('Difference: '), findsNothing);
   });
 
   testWidgets('no side panel without a selection or on a narrow screen', (

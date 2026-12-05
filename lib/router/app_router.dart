@@ -21,7 +21,9 @@ import '../screens/settings_screen.dart';
 import '../screens/stats_screen.dart';
 import '../screens/history_screen.dart';
 import '../screens/categories_tags_screen.dart';
+import '../screens/category_detail_screen.dart';
 import '../screens/payees_screen.dart';
+import 'category_detail_route.dart';
 import 'stats_route.dart';
 
 /// Decides whether a navigation to [matchedLocation] must be redirected
@@ -130,6 +132,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/categories-tags',
             builder: (context, state) => const CategoriesTagsScreen(),
+          ),
+          GoRoute(
+            path: CategoryDetailRoute.path,
+            builder: (context, state) => CategoryDetailScreen(
+              name: CategoryDetailRoute.nameFrom(state) ?? '',
+            ),
           ),
           GoRoute(
             path: '/payees',

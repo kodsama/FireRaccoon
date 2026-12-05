@@ -2147,6 +2147,36 @@ void main() {
       expect(piggies.single.name, 'New Laptop');
     });
 
+    test('getPiggyBankEvents reads the events of one piggy bank', () async {
+      late Uri requested;
+      final client = MockClient((request) async {
+        requested = request.url;
+        return jsonHttpResponse({
+          'data': [
+            {
+              'id': '77',
+              'type': 'piggy_bank_events',
+              'attributes': {
+                'amount': '250.00',
+                'created_at': '2026-10-01T00:00:00+00:00',
+              },
+            },
+          ],
+        });
+      });
+      final service = FireflyApiService(
+        serverUrl: baseUrl,
+        apiToken: token,
+        client: client,
+      );
+
+      final events = await service.getPiggyBankEvents('4');
+
+      expect(requested.path, '/api/v1/piggy-banks/4/events');
+      expect(events.single.amount, 250);
+      expect(events.single.createdAt, DateTime(2026, 10, 1));
+    });
+
     test('getRecurrence reads one rule, and reports a refusal', () async {
       var path = '';
       var found = true;

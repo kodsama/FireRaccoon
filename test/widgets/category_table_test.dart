@@ -1,6 +1,8 @@
+import 'package:fireraccoon/utils/locale_formatting.dart';
 import 'package:fireraccoon/widgets/category_table.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../helpers/localized_test_app.dart';
 
@@ -10,6 +12,7 @@ Transaction _tx(
   double amount,
   DateTime date, {
   String? categoryId,
+  String? budgetId,
 }) => Transaction(
   id: '$type$category$amount$date',
   type: type,
@@ -20,8 +23,18 @@ Transaction _tx(
   destinationName: 'b',
   categoryName: category,
   categoryId: categoryId,
+  budgetId: budgetId,
   currencySymbol: 'kr',
   currencyCode: 'SEK',
+);
+
+Budget _budget(String id, double amount, AutoBudgetPeriod? period) => Budget(
+  id: id,
+  name: id,
+  active: true,
+  spent: 0,
+  autoBudgetAmount: amount,
+  autoBudgetPeriod: period,
 );
 
 void main() {
@@ -71,6 +84,86 @@ void main() {
       ]),
       2,
     );
+  });
+
+  test(
+    'a category takes the monthly amount of the budget it is spent through',
+    () {
+      final day = DateTime(2026, 12, 2);
+      final monthly = categoryMonthlyBudgetsFor(
+        [
+          _tx('withdrawal', 'Food', 100, day, budgetId: 'b1'),
+          _tx('withdrawal', 'Rent', 100, day),
+        ],
+        [_budget('b1', 7500, AutoBudgetPeriod.monthly)],
+      );
+
+      expect(monthly, {'Food': 7500});
+    },
+  );
+
+  test('the budget most of a category spending names is the one shown', () {
+    final day = DateTime(2026, 12, 2);
+    final monthly = categoryMonthlyBudgetsFor(
+      [
+        _tx('withdrawal', 'Food', 100, day, budgetId: 'b1'),
+        _tx('withdrawal', 'Food', 100, day, budgetId: 'b2'),
+        _tx('withdrawal', 'Food', 100, day, budgetId: 'b2'),
+      ],
+      [
+        _budget('b1', 500, AutoBudgetPeriod.monthly),
+        _budget('b2', 900, AutoBudgetPeriod.monthly),
+      ],
+    );
+
+    expect(monthly, {'Food': 900});
+  });
+
+  test('only monthly budgets on spending legs draw a line', () {
+    final day = DateTime(2026, 12, 2);
+    final monthly = categoryMonthlyBudgetsFor(
+      [
+        _tx('withdrawal', 'Travel', 100, day, budgetId: 'yearly'),
+        _tx('deposit', 'Salary', 100, day, budgetId: 'monthly'),
+      ],
+      [
+        _budget('yearly', 12000, AutoBudgetPeriod.yearly),
+        _budget('monthly', 3000, AutoBudgetPeriod.monthly),
+      ],
+    );
+
+    expect(monthly, isEmpty);
+  });
+
+  testWidgets('a Money out row with a monthly budget shows its line only', (
+    tester,
+  ) async {
+    final format = LocaleFormatting(const Locale('en'));
+    await tester.pumpWidget(
+      buildLocalizedTestApp(
+        child: CategoryTable(
+          categories: const [
+            Category(id: '1', name: 'Food'),
+            Category(id: '2', name: 'Rent'),
+            Category(id: '3', name: 'Salary'),
+          ],
+          flows: {
+            'Food': const CategoryFlow(spentMonth: 100),
+            'Salary': const CategoryFlow(earnedMonth: 900),
+          },
+          monthlyBudgets: const {'Food': 7500, 'Salary': 3000},
+          currencySymbol: 'kr',
+          format: format,
+          onOpen: (_) {},
+          actionsFor: (_) => const SizedBox(),
+        ),
+      ),
+    );
+
+    final line =
+        'Budget ${format.formatMoney(7500, 'kr', decimalDigits: 0)} a month';
+    expect(find.text(line), findsOneWidget);
+    expect(find.textContaining('Budget '), findsOneWidget);
   });
 
   testWidgets('banner names the count and opens the sort action', (

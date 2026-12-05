@@ -989,6 +989,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get aheadWhatIfClear => 'Limpar';
 
   @override
+  String get aheadJarsTitle => 'Mealheiros que está a encher';
+
+  @override
+  String aheadJarProgress(String saved, String target) {
+    return '$saved de $target';
+  }
+
+  @override
+  String aheadJarReadyBy(String date) {
+    return 'Pronto até $date';
+  }
+
+  @override
   String get aheadCushionField => 'Almofada';
 
   @override
@@ -1223,6 +1236,45 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get categoryDetailThisMonth => 'Este mês';
+
+  @override
+  String get categoryDetailUsualMonth => 'Mês habitual';
+
+  @override
+  String get categoryDetailSixMonths => 'Últimos seis meses';
+
+  @override
+  String get categoryDetailWhere => 'Para onde foi';
+
+  @override
+  String get categoryDetailLatest => 'Mais recentes';
+
+  @override
+  String categoryDetailTrips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count visitas',
+      one: '1 visita',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoryDetailSeeAll(int count) {
+    return 'Ver todas ($count)';
+  }
+
+  @override
+  String get categoryDetailEmpty => 'Ainda nada registado aqui.';
+
+  @override
+  String categoriesBudgetMonthly(String amount) {
+    return 'Orçamento $amount por mês';
+  }
+
+  @override
   String get filtersTooltip => 'Filtros';
 
   @override
@@ -1244,6 +1296,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get balanceCheckStatementHint => 'Introduza o saldo do extrato';
+
+  @override
+  String get accountsBankCheckTitle => 'Verificar com o seu banco';
+
+  @override
+  String get accountsBankCheckHint =>
+      'Introduza o que a app do seu banco mostra. A FireRaccoon compara com o que tem registado.';
 
   @override
   String get balanceCheckMatch => 'Os saldos coincidem';
@@ -1755,6 +1814,43 @@ class AppLocalizationsPt extends AppLocalizations {
   String get badgeRecurringTransaction => 'Recurring transaction';
 
   @override
+  String get subscriptionsShowLabel => 'Mostrar';
+
+  @override
+  String get subscriptionsFilterSubscriptions => 'Assinaturas';
+
+  @override
+  String get subscriptionsFilterRepeating => 'Transações recorrentes';
+
+  @override
+  String subscriptionsWriteAheadFootnote(int count) {
+    return 'As transações recorrentes são escritas no livro $count dias antes. Altere isso nas Configurações.';
+  }
+
+  @override
+  String get subscriptionsWriteAheadOffFootnote =>
+      'As transações recorrentes não são escritas antecipadamente. Altere isso nas Configurações.';
+
+  @override
+  String get recurringTransactionPause => 'Pausar';
+
+  @override
+  String get recurringTransactionResume => 'Retomar';
+
+  @override
+  String get recurringTransactionPaused => 'Pausada';
+
+  @override
+  String recurringTransactionPausedMessage(String name) {
+    return 'Transação recorrente \"$name\" pausada.';
+  }
+
+  @override
+  String recurringTransactionResumedMessage(String name) {
+    return 'Transação recorrente \"$name\" retomada.';
+  }
+
+  @override
   String get addSubscription => 'Subscription';
 
   @override
@@ -2016,6 +2112,70 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String jarUpdateFailed(String error) {
     return 'Não foi possível atualizar o mealheiro: $error';
+  }
+
+  @override
+  String jarFilledIn(String month) {
+    return 'Cheio em $month';
+  }
+
+  @override
+  String get jarNoPace => 'Ainda sem ritmo de poupança';
+
+  @override
+  String get jarPace => 'Ritmo';
+
+  @override
+  String get jarGoal => 'Meta';
+
+  @override
+  String get jarSavedSoFar => 'Guardado';
+
+  @override
+  String get jarLeftToSave => 'Falta guardar';
+
+  @override
+  String jarMonthlyAmount(String amount) {
+    return '$amount por mês';
+  }
+
+  @override
+  String get jarMovesTitle => 'Movimentos';
+
+  @override
+  String get jarNoMoves => 'Ainda sem movimentos.';
+
+  @override
+  String get jarMoveIn => 'Para o mealheiro';
+
+  @override
+  String get jarMoveOut => 'Retirado';
+
+  @override
+  String get jarShowTransactions => 'Ver transações';
+
+  @override
+  String jarHistoryUnavailable(String error) {
+    return 'Não foi possível carregar os movimentos: $error';
+  }
+
+  @override
+  String jarChartLabel(String name, String saved, String target) {
+    return '$name: $saved guardados de $target';
+  }
+
+  @override
+  String get jarClosePanel => 'Fechar';
+
+  @override
+  String jarRaccoonNote(String name, int percent, int months, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Mais $months meses',
+      one: 'Mais um mês',
+    );
+    return '$name está $percent% cheio. $_temp0 de $amount e fica pronto.';
   }
 
   @override
@@ -2984,6 +3144,20 @@ class AppLocalizationsPt extends AppLocalizations {
   String get liabilityPaidBack => 'Já pago';
 
   @override
+  String get liabilityLimit => 'Limite';
+
+  @override
+  String liabilityPaidInFullStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Quitado integralmente $count meses seguidos',
+      one: 'Quitado integralmente 1 mês seguido',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String liabilityPaidBackOf(String percent, String total) {
     return '$percent% de $total pago';
   }
@@ -3642,6 +3816,23 @@ class AppLocalizationsPt extends AppLocalizations {
   String historyEntriesCount(int count, int limit) {
     return '$count / $limit';
   }
+
+  @override
+  String get historyUndoExplainer =>
+      'Mudou de ideia? Desfazer volta um passo de cada vez, mesmo depois de reiniciar. Refazer avança de novo.';
+
+  @override
+  String historyKeepLimitTitle(int count) {
+    return 'Mantendo as últimas $count alterações';
+  }
+
+  @override
+  String historyKeepLimitStored(int count) {
+    return '$count guardadas agora. Altere o limite em Definições.';
+  }
+
+  @override
+  String get historyOpenSettings => 'Abrir Definições';
 
   @override
   String get undoActionTypeThemeMode => 'Modo do tema';

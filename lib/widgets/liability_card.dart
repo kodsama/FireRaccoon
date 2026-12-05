@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 
 import 'package:clock/clock.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/l10n_extensions.dart';
-import '../models/account.dart';
 import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
 import 'liability_payoff.dart';
@@ -21,10 +21,14 @@ class LiabilityCard extends StatefulWidget {
     required this.onDelete,
     required this.onOpenTransactions,
     this.onReconcile,
+    this.paidInFullMonths = 0,
   });
 
   /// Null where the account cannot be balance-reconciled.
   final VoidCallback? onReconcile;
+
+  /// Consecutive past months the card was paid in full. Zero hides the note.
+  final int paidInFullMonths;
 
   final Account account;
   final LocaleFormatting format;
@@ -73,6 +77,8 @@ class _LiabilityCardState extends State<LiabilityCard> {
     final rate = (_a.interest ?? 0) > 0
         ? monthlyRate(_a.interest!, _a.interestPeriod)
         : null;
+    // Firefly keeps a credit card's limit in virtual_balance.
+    final limit = isCreditCardAccount(_a) ? _a.virtualBalance : null;
 
     return Container(
       padding: const EdgeInsets.all(20),
@@ -157,6 +163,12 @@ class _LiabilityCardState extends State<LiabilityCard> {
             runSpacing: 8,
             children: [
               _Figure(label: l10n.liabilityOwe, value: _money(_owed)),
+              if (limit != null && limit > 0)
+                _Figure(
+                  label: l10n.liabilityLimit,
+                  value: _money(limit),
+                  color: colors.text2,
+                ),
               if (showProgress)
                 _Figure(
                   label: l10n.liabilityPaidBack,
@@ -174,6 +186,12 @@ class _LiabilityCardState extends State<LiabilityCard> {
                 ((original - _owed) / original * 100).floor().toString(),
                 _money(original),
               ),
+            ),
+          ],
+          if (_isCard && widget.paidInFullMonths > 0) ...[
+            const SizedBox(height: 16),
+            _StreakPill(
+              label: l10n.liabilityPaidInFullStreak(widget.paidInFullMonths),
             ),
           ],
           if (!_isCard && _owed > 0) ...[
@@ -348,6 +366,41 @@ class _Figure extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _StreakPill extends StatelessWidget {
+  const _StreakPill({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+        decoration: BoxDecoration(
+          color: colors.moneyKeptSoft,
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(LucideIcons.check, size: 18, color: colors.moneyKeptText),
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                color: colors.moneyKeptText,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

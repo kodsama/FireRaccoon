@@ -1,3 +1,4 @@
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,13 +16,13 @@ import '../widgets/liability_card.dart';
 import '../widgets/entity_screen_header.dart';
 import '../widgets/show_inactive_accounts_toggle.dart';
 import '../l10n/l10n_extensions.dart';
-import '../models/account.dart';
 import '../providers/account_classification_provider.dart';
 import '../providers/data_providers.dart';
 import '../providers/undo_history_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
 import '../utils/search_filter.dart';
+import '../widgets/transactions_expanded_panel.dart';
 
 class LiabilitiesScreen extends ConsumerWidget {
   const LiabilitiesScreen({super.key});
@@ -60,6 +61,15 @@ class LiabilitiesScreen extends ConsumerWidget {
               .where((a) => showInactive || a.active)
               .where((a) => a.matchesSearch(searchQuery))
               .toList();
+          final Account? selected = _selectedLiability(
+            liabilities,
+            expandedAccount,
+          );
+          final paidInFullMonths = {
+            for (final a in liabilities)
+              if (isCreditCardAccount(a))
+                a.id: ref.watch(cardPaidInFullStreakProvider(a.id)).value ?? 0,
+          };
 
           return SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -107,6 +117,8 @@ class LiabilitiesScreen extends ConsumerWidget {
                               child: LiabilityCard(
                                 account: account,
                                 format: format,
+                                paidInFullMonths:
+                                    paidInFullMonths[account.id] ?? 0,
                                 onEdit: () => showAccountEditDialog(
                                   context: context,
                                   ref: ref,
@@ -123,23 +135,45 @@ class LiabilitiesScreen extends ConsumerWidget {
                                         ),
                                       )
                                     : null,
-                                onOpenTransactions: () => context.go(
-                                  TransactionsRoute.location(
-                                    account: account.name,
-                                  ),
-                                ),
+                                onOpenTransactions: () =>
+                                    context.goPreservingSearch(
+                                      LiabilitiesRoute.location(
+                                        showInactive: showInactive,
+                                        account: expandedAccount == account.name
+                                            ? null
+                                            : account.name,
+                                      ),
+                                    ),
                               ),
                             ),
                         ],
                       );
                     },
                   ),
+                if (selected != null) ...[
+                  const SizedBox(height: 24),
+                  _LiabilityTransactions(
+                    key: ValueKey(selected.id),
+                    account: selected,
+                    onSeeAll: () => context.go(
+                      TransactionsRoute.location(account: selected.name),
+                    ),
+                  ),
+                ],
               ],
             ),
           );
         },
       ),
     );
+  }
+
+  static Account? _selectedLiability(List<Account> liabilities, String? name) {
+    if (name == null) return null;
+    for (final a in liabilities) {
+      if (a.name == name) return a;
+    }
+    return null;
   }
 
   Future<void> _deleteAccount(
@@ -180,5 +214,105 @@ class LiabilitiesScreen extends ConsumerWidget {
         );
       }
     }
+  }
+}
+
+/// Recent rows for the liability picked on its card. Only rows up to today:
+/// the ledger can hold future recurrences, which belong to the planner, not
+/// to what has happened.
+class _LiabilityTransactions extends ConsumerStatefulWidget {
+  const _LiabilityTransactions({
+    super.key,
+    required this.account,
+    required this.onSeeAll,
+  });
+
+  final Account account;
+  final VoidCallback onSeeAll;
+
+  @override
+  ConsumerState<_LiabilityTransactions> createState() =>
+      _LiabilityTransactionsState();
+}
+
+class _LiabilityTransactionsState
+    extends ConsumerState<_LiabilityTransactions> {
+  List<Transaction>? _posted;
+  bool _loading = true;
+  Object? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final service = ref.read(apiServiceProvider);
+      if (service == null) {
+        if (mounted) setState(() => _loading = false);
+        return;
+      }
+      final now = DateTime.now();
+      // Firefly treats end as exclusive, so tomorrow keeps today's rows and
+      // drops the forecast.
+      final tomorrow = DateTime(now.year, now.month, now.day + 1);
+      final page = await service.getAccountTransactionsPage(
+        widget.account.id,
+        page: 1,
+        limit: 20,
+        // Firefly returns nothing for a range with only one bound.
+        start: DateTime(1970, 1, 3),
+        end: tomorrow,
+      );
+      if (mounted) {
+        setState(() {
+          _posted = page.transactions;
+          _loading = false;
+        });
+      }
+    } catch (error) {
+      if (mounted) {
+        setState(() {
+          _posted = null;
+          _loading = false;
+          _error = error;
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final textTheme = context.textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(l10n.transactionsTitle, style: textTheme.titleMedium),
+            ),
+            TextButton(onPressed: widget.onSeeAll, child: Text(l10n.viewAll)),
+          ],
+        ),
+        const SizedBox(height: 12),
+        TransactionsExpandedPanel(
+          loading: _loading,
+          transactions: _posted,
+          loadError: _error,
+          emptyLabel: l10n.noTransactionsForAccount,
+          filterAccount: widget.account.name,
+          onTransactionMutated: _load,
+          onRefresh: _load,
+        ),
+      ],
+    );
   }
 }

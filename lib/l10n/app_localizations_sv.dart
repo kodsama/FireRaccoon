@@ -987,6 +987,19 @@ class AppLocalizationsSv extends AppLocalizations {
   String get aheadWhatIfClear => 'Rensa';
 
   @override
+  String get aheadJarsTitle => 'Burkar du fyller';
+
+  @override
+  String aheadJarProgress(String saved, String target) {
+    return '$saved av $target';
+  }
+
+  @override
+  String aheadJarReadyBy(String date) {
+    return 'Klar senast $date';
+  }
+
+  @override
   String get aheadCushionField => 'Buffert';
 
   @override
@@ -1222,6 +1235,45 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get categoryDetailThisMonth => 'Denna månad';
+
+  @override
+  String get categoryDetailUsualMonth => 'Vanlig månad';
+
+  @override
+  String get categoryDetailSixMonths => 'Senaste sex månaderna';
+
+  @override
+  String get categoryDetailWhere => 'Vart pengarna gick';
+
+  @override
+  String get categoryDetailLatest => 'Senaste';
+
+  @override
+  String categoryDetailTrips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count besök',
+      one: '1 besök',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoryDetailSeeAll(int count) {
+    return 'Visa alla $count';
+  }
+
+  @override
+  String get categoryDetailEmpty => 'Inget här än.';
+
+  @override
+  String categoriesBudgetMonthly(String amount) {
+    return 'Budget $amount per månad';
+  }
+
+  @override
   String get filtersTooltip => 'Filter';
 
   @override
@@ -1243,6 +1295,13 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get balanceCheckStatementHint => 'Ange saldo från kontoutdrag';
+
+  @override
+  String get accountsBankCheckTitle => 'Stäm av mot din bank';
+
+  @override
+  String get accountsBankCheckHint =>
+      'Skriv in saldot i din bankapp. FireRaccoon jämför det med det som finns registrerat.';
 
   @override
   String get balanceCheckMatch => 'Saldona stämmer';
@@ -1746,6 +1805,43 @@ class AppLocalizationsSv extends AppLocalizations {
   String get badgeRecurringTransaction => 'Recurring transaction';
 
   @override
+  String get subscriptionsShowLabel => 'Visa';
+
+  @override
+  String get subscriptionsFilterSubscriptions => 'Prenumerationer';
+
+  @override
+  String get subscriptionsFilterRepeating => 'Återkommande transaktioner';
+
+  @override
+  String subscriptionsWriteAheadFootnote(int count) {
+    return 'Återkommande transaktioner skrivs in i liggaren $count dagar i förväg. Ändra det i inställningarna.';
+  }
+
+  @override
+  String get subscriptionsWriteAheadOffFootnote =>
+      'Återkommande transaktioner skrivs inte in i förväg. Ändra det i inställningarna.';
+
+  @override
+  String get recurringTransactionPause => 'Pausa';
+
+  @override
+  String get recurringTransactionResume => 'Återuppta';
+
+  @override
+  String get recurringTransactionPaused => 'Pausad';
+
+  @override
+  String recurringTransactionPausedMessage(String name) {
+    return 'Återkommande transaktionen \"$name\" pausad.';
+  }
+
+  @override
+  String recurringTransactionResumedMessage(String name) {
+    return 'Återkommande transaktionen \"$name\" återupptagen.';
+  }
+
+  @override
   String get addSubscription => 'Subscription';
 
   @override
@@ -2007,6 +2103,70 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String jarUpdateFailed(String error) {
     return 'Kunde inte uppdatera burken: $error';
+  }
+
+  @override
+  String jarFilledIn(String month) {
+    return 'Full i $month';
+  }
+
+  @override
+  String get jarNoPace => 'Ingen spartakt än';
+
+  @override
+  String get jarPace => 'Takt';
+
+  @override
+  String get jarGoal => 'Mål';
+
+  @override
+  String get jarSavedSoFar => 'Sparat';
+
+  @override
+  String get jarLeftToSave => 'Kvar att spara';
+
+  @override
+  String jarMonthlyAmount(String amount) {
+    return '$amount i månaden';
+  }
+
+  @override
+  String get jarMovesTitle => 'Rörelser';
+
+  @override
+  String get jarNoMoves => 'Inga rörelser än.';
+
+  @override
+  String get jarMoveIn => 'Till burken';
+
+  @override
+  String get jarMoveOut => 'Uttaget';
+
+  @override
+  String get jarShowTransactions => 'Visa transaktioner';
+
+  @override
+  String jarHistoryUnavailable(String error) {
+    return 'Kunde inte läsa in rörelserna: $error';
+  }
+
+  @override
+  String jarChartLabel(String name, String saved, String target) {
+    return '$name: $saved sparat av $target';
+  }
+
+  @override
+  String get jarClosePanel => 'Stäng';
+
+  @override
+  String jarRaccoonNote(String name, int percent, int months, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months månader till',
+      one: 'En månad till',
+    );
+    return '$name är $percent % full. $_temp0 på $amount så är den klar.';
   }
 
   @override
@@ -2974,6 +3134,20 @@ class AppLocalizationsSv extends AppLocalizations {
   String get liabilityPaidBack => 'Betalt tillbaka';
 
   @override
+  String get liabilityLimit => 'Kreditgräns';
+
+  @override
+  String liabilityPaidInFullStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Betald i sin helhet $count månader i rad',
+      one: 'Betald i sin helhet 1 månad i rad',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String liabilityPaidBackOf(String percent, String total) {
     return '$percent % av $total betalt';
   }
@@ -3624,6 +3798,23 @@ class AppLocalizationsSv extends AppLocalizations {
   String historyEntriesCount(int count, int limit) {
     return '$count / $limit';
   }
+
+  @override
+  String get historyUndoExplainer =>
+      'Ångrat dig? Ångra går tillbaka ett steg i taget, även efter en omstart. Gör om går framåt igen.';
+
+  @override
+  String historyKeepLimitTitle(int count) {
+    return 'Behåller de senaste $count ändringarna';
+  }
+
+  @override
+  String historyKeepLimitStored(int count) {
+    return '$count sparade just nu. Ändra gränsen under Inställningar.';
+  }
+
+  @override
+  String get historyOpenSettings => 'Öppna inställningar';
 
   @override
   String get undoActionTypeThemeMode => 'Temaläge';
