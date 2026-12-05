@@ -1163,6 +1163,9 @@
   "budgetLandsNear": "Deve ficar perto de {amount}",
   "budgetPerDayLeft": "{amount} por dia restantes",
   "budgetTodayMark": "Onde fica hoje no período",
+  "budgetSummaryTitle": "Usado até agora, {period}",
+  "budgetSummaryUsed": "{spent} de {limit}",
+  "budgetSummaryPerDay": "Ainda pode gastar {amount} por dia em todos os orçamentos",
   "@leftInBudget": {
     "placeholders": {
       "amount": {

@@ -4234,6 +4234,24 @@ abstract class AppLocalizations {
   /// **'Where today falls in the period'**
   String get budgetTodayMark;
 
+  /// No description provided for @budgetSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Used so far, {period}'**
+  String budgetSummaryTitle(String period);
+
+  /// No description provided for @budgetSummaryUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {limit}'**
+  String budgetSummaryUsed(String spent, String limit);
+
+  /// No description provided for @budgetSummaryPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still spend {amount} a day across every budget'**
+  String budgetSummaryPerDay(String amount);
+
   /// No description provided for @budgetPerPeriod.
   ///
   /// In en, this message translates to:

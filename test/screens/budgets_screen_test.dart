@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
@@ -63,6 +64,45 @@ void main() {
 
     expect(find.textContaining('kr'), findsWidgets);
     expect(find.textContaining('\u20ac'), findsNothing);
+  });
+
+  testWidgets('summary shows the used total and what is left per day', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final fake = FakeFireflyService(
+      budgets: [
+        Budget(
+          id: '1',
+          name: 'Housing',
+          active: true,
+          spent: 16880,
+          autoBudgetAmount: 20000,
+        ),
+      ],
+      primaryCurrency: const FireflyCurrency(
+        id: '2',
+        code: 'SEK',
+        name: 'Swedish krona',
+        symbol: 'kr',
+      ),
+    );
+
+    await withClock(Clock.fixed(DateTime(2026, 12, 5, 12)), () async {
+      await tester.pumpWidget(
+        await buildScreenTestApp(
+          child: const BudgetsScreen(),
+          fireflyService: fake,
+        ),
+      );
+      await tester.pumpAndSettle();
+    });
+
+    expect(find.textContaining('Used so far'), findsOneWidget);
+    expect(find.textContaining('20,000.00'), findsWidgets);
+    expect(find.textContaining('a day across every budget'), findsOneWidget);
   });
 
   testWidgets('BudgetsScreen has no period menu of its own', (tester) async {

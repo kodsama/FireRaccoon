@@ -2455,6 +2455,21 @@ class AppLocalizationsSv extends AppLocalizations {
   String get budgetTodayMark => 'Var dagens datum hamnar i perioden';
 
   @override
+  String budgetSummaryTitle(String period) {
+    return 'Använt hittills, $period';
+  }
+
+  @override
+  String budgetSummaryUsed(String spent, String limit) {
+    return '$spent av $limit';
+  }
+
+  @override
+  String budgetSummaryPerDay(String amount) {
+    return 'Du kan fortfarande spendera $amount per dag över alla budgetar';
+  }
+
+  @override
   String budgetPerPeriod(String amount, String period) {
     return '$amount per $period';
   }

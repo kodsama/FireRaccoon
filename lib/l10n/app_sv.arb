@@ -1163,6 +1163,9 @@
   "budgetLandsNear": "Landar runt {amount}",
   "budgetPerDayLeft": "{amount} per dag kvar",
   "budgetTodayMark": "Var dagens datum hamnar i perioden",
+  "budgetSummaryTitle": "Använt hittills, {period}",
+  "budgetSummaryUsed": "{spent} av {limit}",
+  "budgetSummaryPerDay": "Du kan fortfarande spendera {amount} per dag över alla budgetar",
   "@leftInBudget": {
     "placeholders": {
       "amount": {

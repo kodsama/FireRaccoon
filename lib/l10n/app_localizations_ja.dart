@@ -2392,6 +2392,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get budgetTodayMark => '期間の中での今日の位置';
 
   @override
+  String budgetSummaryTitle(String period) {
+    return 'ここまでの使用額、$period';
+  }
+
+  @override
+  String budgetSummaryUsed(String spent, String limit) {
+    return '$spent / $limit';
+  }
+
+  @override
+  String budgetSummaryPerDay(String amount) {
+    return '全予算で、1日あたり $amount まで使えます';
+  }
+
+  @override
   String budgetPerPeriod(String amount, String period) {
     return '$period あたり $amount';
   }

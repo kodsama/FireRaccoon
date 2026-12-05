@@ -1647,6 +1647,33 @@
     }
   },
   "budgetTodayMark": "Where today falls in the period",
+  "budgetSummaryTitle": "Used so far, {period}",
+  "@budgetSummaryTitle": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSummaryUsed": "{spent} of {limit}",
+  "@budgetSummaryUsed": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSummaryPerDay": "You can still spend {amount} a day across every budget",
+  "@budgetSummaryPerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "@leftInBudget": {
     "placeholders": {
       "amount": {

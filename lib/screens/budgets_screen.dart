@@ -13,10 +13,12 @@ import '../router/budgets_route.dart';
 import '../router/route_navigation.dart';
 import '../router/route_query.dart';
 import '../utils/app_feedback.dart';
+import '../utils/budget_summary.dart';
 import '../utils/search_filter.dart';
 import '../utils/create_flows.dart';
 import '../widgets/budget_form_dialog.dart';
 import '../widgets/budget_pace.dart';
+import '../widgets/budget_summary_cards.dart';
 import '../widgets/confirmation_dialog.dart';
 import '../widgets/entity_header_actions.dart';
 import '../widgets/entity_list_layout.dart';
@@ -38,6 +40,7 @@ class BudgetsScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final fun = context.funL10n(ref.watch(themeProvider).isRaccoonMode);
     final period = ref.watch(selectedPeriodProvider);
+    final format = ref.watch(localeFormattingProvider);
     final expandedBudget = BudgetsRoute.budgetFrom(GoRouterState.of(context));
     final searchQuery = RouteQuery.searchFrom(GoRouterState.of(context).uri);
     final budgetsAsync = ref.watch(budgetsProvider);
@@ -66,6 +69,27 @@ class BudgetsScreen extends ConsumerWidget {
                   onCreate: () => openCreateBudgetDialog(context, ref),
                 ),
                 const SizedBox(height: 24),
+                if (metrics != null && budgets.isNotEmpty) ...[
+                  BudgetSummaryCards(
+                    summary: summarizeBudgets(
+                      metrics: budgets.map(
+                        (b) => metrics[b.id] ?? _fallbackMetrics(b, period),
+                      ),
+                      range: period.range(reference: clock.now()),
+                      now: clock.now(),
+                    ),
+                    periodLabel: periodSelectionLabel(period, l10n, format),
+                    currencySymbol:
+                        ref
+                            .watch(primaryCurrencyProvider)
+                            .asData
+                            ?.value
+                            .symbol ??
+                        '',
+                    format: format,
+                  ),
+                  const SizedBox(height: 24),
+                ],
                 EntityListLayout(
                   gridItems: visibleBudgets
                       .map(

@@ -1163,6 +1163,9 @@
   "budgetLandsNear": "{amount} 前後になりそう",
   "budgetPerDayLeft": "1日あたり残り {amount}",
   "budgetTodayMark": "期間の中での今日の位置",
+  "budgetSummaryTitle": "ここまでの使用額、{period}",
+  "budgetSummaryUsed": "{spent} / {limit}",
+  "budgetSummaryPerDay": "全予算で、1日あたり {amount} まで使えます",
   "@leftInBudget": {
     "placeholders": {
       "amount": {

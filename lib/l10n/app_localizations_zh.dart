@@ -2389,6 +2389,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get budgetTodayMark => '今天在这段时间中的位置';
 
   @override
+  String budgetSummaryTitle(String period) {
+    return '截至目前已用，$period';
+  }
+
+  @override
+  String budgetSummaryUsed(String spent, String limit) {
+    return '$spent / $limit';
+  }
+
+  @override
+  String budgetSummaryPerDay(String amount) {
+    return '所有预算合计，每天还能花 $amount';
+  }
+
+  @override
   String budgetPerPeriod(String amount, String period) {
     return '每$period $amount';
   }

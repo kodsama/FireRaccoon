@@ -2470,6 +2470,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get budgetTodayMark => 'Où se situe aujourd’hui dans la période';
 
   @override
+  String budgetSummaryTitle(String period) {
+    return 'Utilisé jusqu’ici, $period';
+  }
+
+  @override
+  String budgetSummaryUsed(String spent, String limit) {
+    return '$spent sur $limit';
+  }
+
+  @override
+  String budgetSummaryPerDay(String amount) {
+    return 'Il vous reste $amount par jour à dépenser sur tous les budgets';
+  }
+
+  @override
   String budgetPerPeriod(String amount, String period) {
     return '$amount par $period';
   }
