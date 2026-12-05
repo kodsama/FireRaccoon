@@ -1829,6 +1829,7 @@ class _MissingFieldsFilterButton extends StatelessWidget {
             ),
           ),
           child: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
               Icon(LucideIcons.circleHelp, size: 16, color: colors.text),
               const SizedBox(width: 8),

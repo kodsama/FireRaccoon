@@ -25,6 +25,7 @@ import '../widgets/resize_handle.dart';
 import '../widgets/selection_check_control.dart';
 import '../widgets/split_transaction_rows.dart';
 import '../widgets/tight_rows_table_shell.dart';
+import '../widgets/transaction_category_glyph.dart';
 import '../widgets/transaction_edit_panel.dart';
 
 export '../providers/transaction_list_refresh.dart'
@@ -710,7 +711,10 @@ class _TransactionEntityCompactRowState
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(
-              isIncome ? LucideIcons.arrowDownLeft : LucideIcons.arrowUpRight,
+              categoryGlyph(t.categoryName) ??
+                  (isIncome
+                      ? LucideIcons.arrowDownLeft
+                      : LucideIcons.arrowUpRight),
               size: 20,
               color: isIncome ? colors.moneyInText : colors.iconFg,
             ),
@@ -859,6 +863,7 @@ class _TransactionEntityCompactRowState
                               isIncome: isIncome,
                               size: 24,
                               iconSize: 12,
+                              glyph: categoryGlyph(t.categoryName),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
@@ -1088,11 +1093,13 @@ class _TransactionTypeIcon extends StatelessWidget {
   final bool isIncome;
   final double size;
   final double iconSize;
+  final IconData? glyph;
 
   const _TransactionTypeIcon({
     required this.isIncome,
     this.size = 28,
     this.iconSize = 14,
+    this.glyph,
   });
 
   @override
@@ -1109,7 +1116,8 @@ class _TransactionTypeIcon extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
       ),
       child: Icon(
-        isIncome ? LucideIcons.arrowDownLeft : LucideIcons.arrowUpRight,
+        glyph ??
+            (isIncome ? LucideIcons.arrowDownLeft : LucideIcons.arrowUpRight),
         size: iconSize,
         color: isIncome ? colors.success : colors.text2,
       ),
