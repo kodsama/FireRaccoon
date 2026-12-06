@@ -33,12 +33,15 @@ class _StaticFireflyConnectionNotifier extends FireflyConnectionNotifier {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  Future<Widget> buildTestApp([Map<String, Object> stored = const {}]) async {
+  Future<Widget> buildTestApp([
+    Map<String, Object> stored = const {},
+    String location = '/',
+  ]) async {
     SharedPreferences.setMockInitialValues(stored);
     final prefs = await SharedPreferences.getInstance();
 
     final router = GoRouter(
-      initialLocation: '/',
+      initialLocation: location,
       routes: [
         ShellRoute(
           builder: (context, state, child) => AppShell(child: child),
@@ -211,12 +214,28 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
 
-    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpWidget(await buildTestApp(const {}, '/transactions'));
     await tester.pumpAndSettle();
 
     final refresh = tester.getTopLeft(find.byType(FireflyRefreshButton));
     final viewMode = tester.getTopLeft(find.byType(ViewModeSwitcher));
     expect(refresh.dx, lessThan(viewMode.dx));
+  });
+
+  testWidgets('the view-mode control shows only where it changes a list', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 1000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpAndSettle();
+    expect(find.byType(ViewModeSwitcher), findsNothing);
+
+    await tester.pumpWidget(await buildTestApp(const {}, '/transactions'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ViewModeSwitcher), findsOneWidget);
   });
 
   testWidgets('the header refresh takes its account from the route', (

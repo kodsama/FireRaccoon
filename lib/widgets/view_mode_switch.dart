@@ -7,6 +7,20 @@ import '../l10n/app_localizations.dart';
 import '../providers/view_mode_provider.dart';
 import '../widgets/fun_decorated_surface.dart';
 
+/// Pages whose lists change with the view mode. Elsewhere the switcher would
+/// be a control that does nothing, so the header leaves it out.
+const _viewModePages = [
+  '/transactions',
+  '/categories-tags',
+  '/payees',
+  '/piggy-banks',
+  '/subscriptions',
+  '/history',
+];
+
+bool pageHonoursViewMode(String path) =>
+    _viewModePages.any((p) => path == p || path.startsWith('$p/'));
+
 /// A widget that displays a dropdown menu to switch between view modes.
 /// The UI shows an icon and the label of the currently selected mode.
 /// Available view modes: Standard (Cards), Compact (Rows), and Tight (Tight rows).
