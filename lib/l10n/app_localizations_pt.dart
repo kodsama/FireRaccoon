@@ -5526,4 +5526,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String aheadIncomeEndsRunwayLine(String name, String date, String months) {
     return '$name termina em $date. Depois disso, as suas poupanças cobrem $months meses ao seu ritmo habitual de gastos.';
   }
+
+  @override
+  String get periodLengthPayCycle => 'Ciclo de salário';
+
+  @override
+  String get paydayDay => 'Dia de pagamento';
+
+  @override
+  String get paydayDayDescription =>
+      'O dia em que o salário entra. Um ciclo vai do dia de pagamento até à véspera do seguinte. Se o dia cair num fim de semana, o ciclo começa na sexta-feira anterior.';
 }

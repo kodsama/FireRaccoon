@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n_extensions.dart';
+import '../providers/payday_provider.dart';
 import '../providers/selected_period_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
@@ -25,7 +26,7 @@ const _menuLengths = [
 ];
 
 /// The menu entry that asks for dates rather than naming a length.
-enum _MenuAction { pickDates }
+enum _MenuAction { payCycle, pickDates }
 
 /// A preset in words. All time reads "All time", the wording the expense
 /// screens already use for it.
@@ -70,6 +71,7 @@ String periodSelectionLabel(
       DashboardPeriod.thisYear => '${now.year}',
       _ => presetLabel(period, l10n),
     },
+    PayCyclePeriod() => _payCycleLabel(selection, l10n, format, now),
     CustomPeriod custom when custom.isWholeWeek => _weekLabel(
       l10n,
       custom.from,
@@ -90,6 +92,24 @@ String periodSelectionLabel(
         ),
       },
   };
+}
+
+/// The days of a pay cycle without a year, since a cycle is always about a
+/// month long: the first and last day, as in "25 Nov – 24 Dec".
+String _payCycleLabel(
+  PayCyclePeriod cycle,
+  AppLocalizations l10n,
+  LocaleFormatting format,
+  DateTime now,
+) {
+  final bounds = cycle.range(reference: now);
+  final last = DateTime(
+    bounds.end!.year,
+    bounds.end!.month,
+    bounds.end!.day - 1,
+  );
+  return '${format.formatDayMonth(bounds.start!)} '
+      '${l10n.dateRangeSeparator} ${format.formatDayMonth(last)}';
 }
 
 /// The ISO week number of the week starting on [monday]. The week belongs to
@@ -148,6 +168,13 @@ class PeriodSelector extends ConsumerWidget {
                   ),
                 const PopupMenuDivider(),
                 PopupMenuItem<Object>(
+                  value: _MenuAction.payCycle,
+                  child: _MenuRow(
+                    label: l10n.periodLengthPayCycle,
+                    checked: selection is PayCyclePeriod,
+                  ),
+                ),
+                PopupMenuItem<Object>(
                   value: _MenuAction.pickDates,
                   child: _MenuRow(
                     label: l10n.pickDates,
@@ -180,6 +207,11 @@ class PeriodSelector extends ConsumerWidget {
     final notifier = ref.read(selectedPeriodProvider.notifier);
     if (choice is DashboardPeriod) {
       await notifier.select(PeriodSelection.preset(choice));
+      return;
+    }
+
+    if (choice == _MenuAction.payCycle) {
+      await notifier.select(PeriodSelection.payCycle(ref.read(paydayProvider)));
       return;
     }
 

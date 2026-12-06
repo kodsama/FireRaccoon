@@ -5295,4 +5295,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String aheadIncomeEndsRunwayLine(String name, String date, String months) {
     return '$name将于$date结束。此后，按您通常的支出，储蓄可支撑$months个月。';
   }
+
+  @override
+  String get periodLengthPayCycle => '工资周期';
+
+  @override
+  String get paydayDay => '发薪日';
+
+  @override
+  String get paydayDayDescription =>
+      '工资到账的日期。工资周期从发薪日开始，到下一个发薪日的前一天结束。发薪日若在周末，则周期从前一个周五开始。';
 }

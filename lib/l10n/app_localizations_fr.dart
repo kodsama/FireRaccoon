@@ -5543,4 +5543,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String aheadIncomeEndsRunwayLine(String name, String date, String months) {
     return '$name se termine le $date. Ensuite, votre épargne couvre $months mois à votre rythme de dépenses habituel.';
   }
+
+  @override
+  String get periodLengthPayCycle => 'Cycle de paie';
+
+  @override
+  String get paydayDay => 'Jour de paie';
+
+  @override
+  String get paydayDayDescription =>
+      'Le jour où votre salaire arrive. Un cycle de paie va du jour de paie à la veille du suivant. Un jour de paie tombant un week-end fait commencer le cycle le vendredi précédent.';
 }

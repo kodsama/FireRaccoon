@@ -5312,4 +5312,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String aheadIncomeEndsRunwayLine(String name, String date, String months) {
     return '$nameは$dateに終了します。その後は、いつもの支出なら貯蓄で$monthsか月分まかなえます。';
   }
+
+  @override
+  String get periodLengthPayCycle => '給与サイクル';
+
+  @override
+  String get paydayDay => '給料日';
+
+  @override
+  String get paydayDayDescription =>
+      '給料が入る日。給与サイクルは給料日から次の給料日の前日までです。給料日が週末の場合は、その前の金曜日からサイクルが始まります。';
 }

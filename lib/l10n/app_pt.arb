@@ -2643,5 +2643,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "periodLengthPayCycle": "Ciclo de salário",
+  "paydayDay": "Dia de pagamento",
+  "paydayDayDescription": "O dia em que o salário entra. Um ciclo vai do dia de pagamento até à véspera do seguinte. Se o dia cair num fim de semana, o ciclo começa na sexta-feira anterior."
 }

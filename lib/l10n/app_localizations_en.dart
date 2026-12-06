@@ -5498,4 +5498,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String aheadIncomeEndsRunwayLine(String name, String date, String months) {
     return '$name ends $date. After that, savings cover $months months at your usual spending.';
   }
+
+  @override
+  String get periodLengthPayCycle => 'Pay cycle';
+
+  @override
+  String get paydayDay => 'Payday';
+
+  @override
+  String get paydayDayDescription =>
+      'The day your salary arrives. A pay cycle runs from payday to the day before the next one. A payday on a weekend starts the cycle on the Friday before.';
 }

@@ -8,6 +8,7 @@ import 'package:fireraccoon/models/settings_bundle.dart';
 import 'package:fireraccoon/providers/account_classification_provider.dart';
 import 'package:fireraccoon/providers/agent_keys_provider.dart';
 import 'package:fireraccoon/providers/auth_provider.dart';
+import 'package:fireraccoon/providers/payday_provider.dart';
 import 'package:fireraccoon/providers/selected_period_provider.dart';
 import 'package:fireraccoon/providers/locale_provider.dart';
 import 'package:fireraccoon/providers/people_providers.dart';
@@ -423,6 +424,29 @@ void main() {
         to: DateTime(2026, 10, 9),
       ),
     );
+  });
+
+  test('the payday and a pay cycle round-trip through a bundle', () async {
+    final container = await buildContainer();
+    addTearDown(container.dispose);
+    await waitHydrated(container);
+    await container.read(paydayProvider.notifier).setDay(20);
+    await container
+        .read(selectedPeriodProvider.notifier)
+        .select(PeriodSelection.payCycle(20));
+
+    final bundle = await container
+        .read(settingsExportImportProvider)
+        .buildBundle();
+    expect(bundle.device['paydayDay'], 20);
+    expect(bundle.device['defaultDashboardPeriod'], 'payCycle');
+
+    final other = await buildContainer();
+    addTearDown(other.dispose);
+    await waitHydrated(other);
+    await other.read(settingsExportImportProvider).applyBundle(bundle);
+    expect(other.read(paydayProvider), 20);
+    expect(other.read(selectedPeriodProvider), PeriodSelection.payCycle(20));
   });
 
   test('applyBundle ignores unknown enum names with fallbacks', () async {

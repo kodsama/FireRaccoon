@@ -3685,5 +3685,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "periodLengthPayCycle": "Pay cycle",
+  "paydayDay": "Payday",
+  "paydayDayDescription": "The day your salary arrives. A pay cycle runs from payday to the day before the next one. A payday on a weekend starts the cycle on the Friday before."
 }

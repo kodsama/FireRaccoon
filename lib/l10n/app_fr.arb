@@ -2643,5 +2643,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "periodLengthPayCycle": "Cycle de paie",
+  "paydayDay": "Jour de paie",
+  "paydayDayDescription": "Le jour où votre salaire arrive. Un cycle de paie va du jour de paie à la veille du suivant. Un jour de paie tombant un week-end fait commencer le cycle le vendredi précédent."
 }

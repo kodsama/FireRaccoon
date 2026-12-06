@@ -13,6 +13,7 @@ import 'auth_provider.dart';
 import 'column_config_provider.dart';
 import 'selected_period_provider.dart';
 import 'locale_provider.dart';
+import 'payday_provider.dart';
 import 'people_providers.dart';
 import 'prognosis_settings_provider.dart';
 import 'server_session_provider.dart';
@@ -53,6 +54,7 @@ class SettingsExportImport {
     final auth = _ref.read(authProvider);
     final isServer = _ref.read(deploymentConfigProvider).isServer;
     final period = _ref.read(selectedPeriodProvider).toStored();
+    final payday = _ref.read(paydayProvider);
     final transactionPageSize = _ref.read(transactionPageSizeProvider);
     final writeAheadDays = _ref.read(writeAheadDaysProvider);
     final undoHistoryLimit = _ref.read(undoHistoryProvider).limit;
@@ -104,6 +106,7 @@ class SettingsExportImport {
         // by a version that had no such setting also means.
         if (numberLocale != null) 'numberLocale': formatLocaleTag(numberLocale),
         if (dateLocale != null) 'dateLocale': formatLocaleTag(dateLocale),
+        'paydayDay': payday,
         'defaultDashboardPeriod': ?period.preset,
         'periodFrom': ?period.from,
         'periodTo': ?period.to,
@@ -227,10 +230,17 @@ class SettingsExportImport {
         .read(dateLocaleProvider.notifier)
         .set(parseLocaleTag(device['dateLocale'] as String?));
 
+    // Before the period, which reads a stored pay cycle against the payday.
+    final paydayDay = device['paydayDay'];
+    if (paydayDay is int) {
+      await _ref.read(paydayProvider.notifier).setDay(paydayDay);
+    }
+
     final imported = PeriodSelection.fromStored(
       preset: device['defaultDashboardPeriod'] as String?,
       from: device['periodFrom'] as String?,
       to: device['periodTo'] as String?,
+      payday: _ref.read(paydayProvider),
     );
     if (imported != null) {
       await _ref.read(selectedPeriodProvider.notifier).select(imported);

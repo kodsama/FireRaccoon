@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'payday_provider.dart';
 import 'theme_provider.dart';
 
 /// What the app shows until a period has been chosen.
@@ -18,10 +19,13 @@ class SelectedPeriodNotifier extends Notifier<PeriodSelection> {
   @override
   PeriodSelection build() {
     final prefs = ref.watch(sharedPreferencesProvider);
+    // Watched so a changed payday re-reads a stored pay cycle against it.
+    final payday = ref.watch(paydayProvider);
     return PeriodSelection.fromStored(
           preset: prefs.getString(_presetKey),
           from: prefs.getString(_fromKey),
           to: prefs.getString(_toKey),
+          payday: payday,
           reference: clock.now(),
         ) ??
         PeriodSelection.preset(kDefaultDashboardPeriod);

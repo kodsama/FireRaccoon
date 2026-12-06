@@ -14,6 +14,7 @@ import '../providers/locale_provider.dart';
 import '../providers/people_providers.dart';
 import '../providers/theme_provider.dart';
 import '../providers/transaction_page_size_provider.dart';
+import '../providers/payday_provider.dart';
 import '../providers/write_ahead_provider.dart';
 import '../providers/undo_history_provider.dart';
 import '../services/mcp_service.dart';
@@ -808,6 +809,29 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
+                                  ListTile(
+                                    contentPadding: EdgeInsets.zero,
+                                    leading: const Icon(Icons.payments),
+                                    title: Text(l10n.paydayDay),
+                                    subtitle: Text(l10n.paydayDayDescription),
+                                    trailing: DropdownButton<int>(
+                                      value: ref.watch(paydayProvider),
+                                      items: [
+                                        for (var day = 1; day <= 31; day++)
+                                          DropdownMenuItem(
+                                            value: day,
+                                            child: Text('$day'),
+                                          ),
+                                      ],
+                                      onChanged: (value) {
+                                        if (value == null) return;
+                                        ref
+                                            .read(paydayProvider.notifier)
+                                            .setDay(value);
+                                      },
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
                                   ListTile(
                                     contentPadding: EdgeInsets.zero,
                                     leading: const Icon(Icons.event_repeat),

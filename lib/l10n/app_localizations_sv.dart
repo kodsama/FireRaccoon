@@ -5505,4 +5505,14 @@ class AppLocalizationsSv extends AppLocalizations {
   String aheadIncomeEndsRunwayLine(String name, String date, String months) {
     return '$name upphör $date. Efter det räcker sparandet i $months månader med dina vanliga utgifter.';
   }
+
+  @override
+  String get periodLengthPayCycle => 'Löneperiod';
+
+  @override
+  String get paydayDay => 'Löningsdag';
+
+  @override
+  String get paydayDayDescription =>
+      'Dagen lönen kommer. En löneperiod går från löningsdagen till dagen före nästa. Faller löningsdagen på en helg börjar perioden fredagen före.';
 }

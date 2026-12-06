@@ -2643,5 +2643,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "periodLengthPayCycle": "Löneperiod",
+  "paydayDay": "Löningsdag",
+  "paydayDayDescription": "Dagen lönen kommer. En löneperiod går från löningsdagen till dagen före nästa. Faller löningsdagen på en helg börjar perioden fredagen före."
 }
