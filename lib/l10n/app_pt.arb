@@ -2552,5 +2552,26 @@
   "mainAccountsDefaultHint": "Nenhuma escolhida ainda, por isso usa-se a conta padrão",
   "mainAccountsCombined": "Contas principais ({count})",
   "mainAccountsNoneToPick": "Ainda não há contas de ativos visíveis",
-  "mainAccountsOtherPersonHint": "Só a pessoa com sessão iniciada ou um administrador pode alterar isto"
+  "mainAccountsOtherPersonHint": "Só a pessoa com sessão iniciada ou um administrador pode alterar isto",
+  "debtFreeTitle": "Data de quitação de todas as dívidas",
+  "debtFreeBudgetLabel": "Orçamento mensal para dívidas",
+  "debtFreeBudgetHint": "Sugerido: {amount} por mês, os pagamentos habituais dos últimos 3 meses",
+  "@debtFreeBudgetHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtFreeBudgetReset": "Usar o sugerido",
+  "debtFreeAvalanche": "Maior juro primeiro",
+  "debtFreeSnowball": "Menor saldo primeiro",
+  "debtFreeAvalancheShort": "Juro primeiro",
+  "debtFreeSnowballShort": "Saldo primeiro",
+  "debtFreeRecommended": "Recomendado",
+  "debtFreeBy": "Quitada em",
+  "debtFreeInterest": "Juros totais",
+  "debtFreeDebtsTitle": "Dívidas",
+  "debtFreeAddRate": "Informe uma taxa de juros",
+  "debtFreeBelowMinimums": "Este orçamento não cobre todos os pagamentos mínimos, então as dívidas nunca serão quitadas."
 }

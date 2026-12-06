@@ -2627,5 +2627,26 @@
   "mainAccountsDefaultHint": "未選択のため、デフォルトのアカウントを使います",
   "mainAccountsCombined": "メインアカウント（{count}件）",
   "mainAccountsNoneToPick": "表示できる資産アカウントがまだありません",
-  "mainAccountsOtherPersonHint": "変更できるのはサインイン中の人か管理者だけです"
+  "mainAccountsOtherPersonHint": "変更できるのはサインイン中の人か管理者だけです",
+  "debtFreeTitle": "全ての借入の完済予定日",
+  "debtFreeBudgetLabel": "月間の返済予算",
+  "debtFreeBudgetHint": "推奨額 月 {amount}：直近3か月の通常の返済額",
+  "@debtFreeBudgetHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtFreeBudgetReset": "推奨額に戻す",
+  "debtFreeAvalanche": "利率の高い順",
+  "debtFreeSnowball": "残高の少ない順",
+  "debtFreeAvalancheShort": "利率順",
+  "debtFreeSnowballShort": "残高順",
+  "debtFreeRecommended": "おすすめ",
+  "debtFreeBy": "完済予定",
+  "debtFreeInterest": "利息の合計",
+  "debtFreeDebtsTitle": "借入",
+  "debtFreeAddRate": "利率を入力してください",
+  "debtFreeBelowMinimums": "この予算では最低返済額をまかなえないため、完済できません。"
 }

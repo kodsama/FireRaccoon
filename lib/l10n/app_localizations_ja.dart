@@ -5189,4 +5189,48 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mainAccountsOtherPersonHint => '変更できるのはサインイン中の人か管理者だけです';
+
+  @override
+  String get debtFreeTitle => '全ての借入の完済予定日';
+
+  @override
+  String get debtFreeBudgetLabel => '月間の返済予算';
+
+  @override
+  String debtFreeBudgetHint(String amount) {
+    return '推奨額 月 $amount：直近3か月の通常の返済額';
+  }
+
+  @override
+  String get debtFreeBudgetReset => '推奨額に戻す';
+
+  @override
+  String get debtFreeAvalanche => '利率の高い順';
+
+  @override
+  String get debtFreeSnowball => '残高の少ない順';
+
+  @override
+  String get debtFreeAvalancheShort => '利率順';
+
+  @override
+  String get debtFreeSnowballShort => '残高順';
+
+  @override
+  String get debtFreeRecommended => 'おすすめ';
+
+  @override
+  String get debtFreeBy => '完済予定';
+
+  @override
+  String get debtFreeInterest => '利息の合計';
+
+  @override
+  String get debtFreeDebtsTitle => '借入';
+
+  @override
+  String get debtFreeAddRate => '利率を入力してください';
+
+  @override
+  String get debtFreeBelowMinimums => 'この予算では最低返済額をまかなえないため、完済できません。';
 }

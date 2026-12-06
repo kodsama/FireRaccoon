@@ -9219,6 +9219,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only the signed-in person or an admin can change these'**
   String get mainAccountsOtherPersonHint;
+
+  /// No description provided for @debtFreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt-free date across all debts'**
+  String get debtFreeTitle;
+
+  /// No description provided for @debtFreeBudgetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly debt budget'**
+  String get debtFreeBudgetLabel;
+
+  /// No description provided for @debtFreeBudgetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested {amount} a month: the usual payments of the last 3 months'**
+  String debtFreeBudgetHint(String amount);
+
+  /// No description provided for @debtFreeBudgetReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Use suggested'**
+  String get debtFreeBudgetReset;
+
+  /// No description provided for @debtFreeAvalanche.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest interest first'**
+  String get debtFreeAvalanche;
+
+  /// No description provided for @debtFreeSnowball.
+  ///
+  /// In en, this message translates to:
+  /// **'Smallest balance first'**
+  String get debtFreeSnowball;
+
+  /// No description provided for @debtFreeAvalancheShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest first'**
+  String get debtFreeAvalancheShort;
+
+  /// No description provided for @debtFreeSnowballShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance first'**
+  String get debtFreeSnowballShort;
+
+  /// No description provided for @debtFreeRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get debtFreeRecommended;
+
+  /// No description provided for @debtFreeBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt-free by'**
+  String get debtFreeBy;
+
+  /// No description provided for @debtFreeInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Total interest'**
+  String get debtFreeInterest;
+
+  /// No description provided for @debtFreeDebtsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts'**
+  String get debtFreeDebtsTitle;
+
+  /// No description provided for @debtFreeAddRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an interest rate'**
+  String get debtFreeAddRate;
+
+  /// No description provided for @debtFreeBelowMinimums.
+  ///
+  /// In en, this message translates to:
+  /// **'This budget does not cover every minimum payment, so the debts are never cleared.'**
+  String get debtFreeBelowMinimums;
 }
 
 class _AppLocalizationsDelegate

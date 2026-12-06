@@ -8,7 +8,6 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/l10n_extensions.dart';
 import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
-import 'liability_payoff.dart';
 
 /// One loan or card: what is owed, how much is paid back, and for a loan with
 /// a known rate, a slider that shows what a little extra each month changes.

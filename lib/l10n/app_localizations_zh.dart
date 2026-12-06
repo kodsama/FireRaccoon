@@ -5172,4 +5172,48 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mainAccountsOtherPersonHint => '只有当前登录的人或管理员可以更改这些设置';
+
+  @override
+  String get debtFreeTitle => '所有债务的还清日期';
+
+  @override
+  String get debtFreeBudgetLabel => '每月还债预算';
+
+  @override
+  String debtFreeBudgetHint(String amount) {
+    return '建议每月 $amount：最近 3 个月的常规还款额';
+  }
+
+  @override
+  String get debtFreeBudgetReset => '使用建议值';
+
+  @override
+  String get debtFreeAvalanche => '利率最高优先';
+
+  @override
+  String get debtFreeSnowball => '余额最少优先';
+
+  @override
+  String get debtFreeAvalancheShort => '利率优先';
+
+  @override
+  String get debtFreeSnowballShort => '余额优先';
+
+  @override
+  String get debtFreeRecommended => '推荐';
+
+  @override
+  String get debtFreeBy => '还清时间';
+
+  @override
+  String get debtFreeInterest => '利息合计';
+
+  @override
+  String get debtFreeDebtsTitle => '债务';
+
+  @override
+  String get debtFreeAddRate => '添加利率';
+
+  @override
+  String get debtFreeBelowMinimums => '此预算无法覆盖所有最低还款额，因此债务永远无法还清。';
 }

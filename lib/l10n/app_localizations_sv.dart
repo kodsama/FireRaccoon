@@ -5380,4 +5380,49 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get mainAccountsOtherPersonHint =>
       'Bara den inloggade personen eller en administratör kan ändra detta';
+
+  @override
+  String get debtFreeTitle => 'Skuldfri datum för alla skulder';
+
+  @override
+  String get debtFreeBudgetLabel => 'Månadsbudget för skulder';
+
+  @override
+  String debtFreeBudgetHint(String amount) {
+    return 'Förslag $amount i månaden: de vanliga betalningarna under de senaste 3 månaderna';
+  }
+
+  @override
+  String get debtFreeBudgetReset => 'Använd förslaget';
+
+  @override
+  String get debtFreeAvalanche => 'Högst ränta först';
+
+  @override
+  String get debtFreeSnowball => 'Lägst saldo först';
+
+  @override
+  String get debtFreeAvalancheShort => 'Ränta först';
+
+  @override
+  String get debtFreeSnowballShort => 'Saldo först';
+
+  @override
+  String get debtFreeRecommended => 'Rekommenderas';
+
+  @override
+  String get debtFreeBy => 'Skuldfri i';
+
+  @override
+  String get debtFreeInterest => 'Total ränta';
+
+  @override
+  String get debtFreeDebtsTitle => 'Skulder';
+
+  @override
+  String get debtFreeAddRate => 'Lägg till en ränta';
+
+  @override
+  String get debtFreeBelowMinimums =>
+      'Budgeten räcker inte till alla minimibetalningar, så skulderna blir aldrig betalda.';
 }

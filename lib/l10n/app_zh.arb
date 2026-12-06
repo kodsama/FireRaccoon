@@ -2552,5 +2552,26 @@
   "mainAccountsDefaultHint": "尚未选择，因此使用默认账户",
   "mainAccountsCombined": "主账户（{count}个）",
   "mainAccountsNoneToPick": "暂无您可查看的资产账户",
-  "mainAccountsOtherPersonHint": "只有当前登录的人或管理员可以更改这些设置"
+  "mainAccountsOtherPersonHint": "只有当前登录的人或管理员可以更改这些设置",
+  "debtFreeTitle": "所有债务的还清日期",
+  "debtFreeBudgetLabel": "每月还债预算",
+  "debtFreeBudgetHint": "建议每月 {amount}：最近 3 个月的常规还款额",
+  "@debtFreeBudgetHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtFreeBudgetReset": "使用建议值",
+  "debtFreeAvalanche": "利率最高优先",
+  "debtFreeSnowball": "余额最少优先",
+  "debtFreeAvalancheShort": "利率优先",
+  "debtFreeSnowballShort": "余额优先",
+  "debtFreeRecommended": "推荐",
+  "debtFreeBy": "还清时间",
+  "debtFreeInterest": "利息合计",
+  "debtFreeDebtsTitle": "债务",
+  "debtFreeAddRate": "添加利率",
+  "debtFreeBelowMinimums": "此预算无法覆盖所有最低还款额，因此债务永远无法还清。"
 }

@@ -2552,5 +2552,26 @@
   "mainAccountsDefaultHint": "Inga valda ännu, så standardkontot används",
   "mainAccountsCombined": "Huvudkonton ({count})",
   "mainAccountsNoneToPick": "Inga tillgångskonton som du kan se än",
-  "mainAccountsOtherPersonHint": "Bara den inloggade personen eller en administratör kan ändra detta"
+  "mainAccountsOtherPersonHint": "Bara den inloggade personen eller en administratör kan ändra detta",
+  "debtFreeTitle": "Skuldfri datum för alla skulder",
+  "debtFreeBudgetLabel": "Månadsbudget för skulder",
+  "debtFreeBudgetHint": "Förslag {amount} i månaden: de vanliga betalningarna under de senaste 3 månaderna",
+  "@debtFreeBudgetHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtFreeBudgetReset": "Använd förslaget",
+  "debtFreeAvalanche": "Högst ränta först",
+  "debtFreeSnowball": "Lägst saldo först",
+  "debtFreeAvalancheShort": "Ränta först",
+  "debtFreeSnowballShort": "Saldo först",
+  "debtFreeRecommended": "Rekommenderas",
+  "debtFreeBy": "Skuldfri i",
+  "debtFreeInterest": "Total ränta",
+  "debtFreeDebtsTitle": "Skulder",
+  "debtFreeAddRate": "Lägg till en ränta",
+  "debtFreeBelowMinimums": "Budgeten räcker inte till alla minimibetalningar, så skulderna blir aldrig betalda."
 }

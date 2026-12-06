@@ -5373,4 +5373,49 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mainAccountsOtherPersonHint =>
       'Only the signed-in person or an admin can change these';
+
+  @override
+  String get debtFreeTitle => 'Debt-free date across all debts';
+
+  @override
+  String get debtFreeBudgetLabel => 'Monthly debt budget';
+
+  @override
+  String debtFreeBudgetHint(String amount) {
+    return 'Suggested $amount a month: the usual payments of the last 3 months';
+  }
+
+  @override
+  String get debtFreeBudgetReset => 'Use suggested';
+
+  @override
+  String get debtFreeAvalanche => 'Highest interest first';
+
+  @override
+  String get debtFreeSnowball => 'Smallest balance first';
+
+  @override
+  String get debtFreeAvalancheShort => 'Interest first';
+
+  @override
+  String get debtFreeSnowballShort => 'Balance first';
+
+  @override
+  String get debtFreeRecommended => 'Recommended';
+
+  @override
+  String get debtFreeBy => 'Debt-free by';
+
+  @override
+  String get debtFreeInterest => 'Total interest';
+
+  @override
+  String get debtFreeDebtsTitle => 'Debts';
+
+  @override
+  String get debtFreeAddRate => 'Add an interest rate';
+
+  @override
+  String get debtFreeBelowMinimums =>
+      'This budget does not cover every minimum payment, so the debts are never cleared.';
 }

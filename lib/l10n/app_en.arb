@@ -3571,5 +3571,26 @@
     }
   },
   "mainAccountsNoneToPick": "No asset accounts you can see yet",
-  "mainAccountsOtherPersonHint": "Only the signed-in person or an admin can change these"
+  "mainAccountsOtherPersonHint": "Only the signed-in person or an admin can change these",
+  "debtFreeTitle": "Debt-free date across all debts",
+  "debtFreeBudgetLabel": "Monthly debt budget",
+  "debtFreeBudgetHint": "Suggested {amount} a month: the usual payments of the last 3 months",
+  "@debtFreeBudgetHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtFreeBudgetReset": "Use suggested",
+  "debtFreeAvalanche": "Highest interest first",
+  "debtFreeSnowball": "Smallest balance first",
+  "debtFreeAvalancheShort": "Interest first",
+  "debtFreeSnowballShort": "Balance first",
+  "debtFreeRecommended": "Recommended",
+  "debtFreeBy": "Debt-free by",
+  "debtFreeInterest": "Total interest",
+  "debtFreeDebtsTitle": "Debts",
+  "debtFreeAddRate": "Add an interest rate",
+  "debtFreeBelowMinimums": "This budget does not cover every minimum payment, so the debts are never cleared."
 }

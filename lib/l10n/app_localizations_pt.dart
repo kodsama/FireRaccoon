@@ -5401,4 +5401,49 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get mainAccountsOtherPersonHint =>
       'Só a pessoa com sessão iniciada ou um administrador pode alterar isto';
+
+  @override
+  String get debtFreeTitle => 'Data de quitação de todas as dívidas';
+
+  @override
+  String get debtFreeBudgetLabel => 'Orçamento mensal para dívidas';
+
+  @override
+  String debtFreeBudgetHint(String amount) {
+    return 'Sugerido: $amount por mês, os pagamentos habituais dos últimos 3 meses';
+  }
+
+  @override
+  String get debtFreeBudgetReset => 'Usar o sugerido';
+
+  @override
+  String get debtFreeAvalanche => 'Maior juro primeiro';
+
+  @override
+  String get debtFreeSnowball => 'Menor saldo primeiro';
+
+  @override
+  String get debtFreeAvalancheShort => 'Juro primeiro';
+
+  @override
+  String get debtFreeSnowballShort => 'Saldo primeiro';
+
+  @override
+  String get debtFreeRecommended => 'Recomendado';
+
+  @override
+  String get debtFreeBy => 'Quitada em';
+
+  @override
+  String get debtFreeInterest => 'Juros totais';
+
+  @override
+  String get debtFreeDebtsTitle => 'Dívidas';
+
+  @override
+  String get debtFreeAddRate => 'Informe uma taxa de juros';
+
+  @override
+  String get debtFreeBelowMinimums =>
+      'Este orçamento não cobre todos os pagamentos mínimos, então as dívidas nunca serão quitadas.';
 }

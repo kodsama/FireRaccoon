@@ -12,6 +12,7 @@ import '../utils/create_flows.dart';
 import '../router/transactions_route.dart';
 import '../widgets/account_edit_dialog.dart';
 import '../widgets/account_list_panel.dart' show confirmDeleteAccount;
+import '../widgets/debt_free_plan_card.dart';
 import '../widgets/liability_card.dart';
 import '../widgets/entity_screen_header.dart';
 import '../widgets/show_inactive_accounts_toggle.dart';
@@ -98,6 +99,10 @@ class LiabilitiesScreen extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: 24),
+                if (liabilities.isNotEmpty) ...[
+                  DebtFreePlanCard(accounts: liabilities, format: format),
+                  const SizedBox(height: 24),
+                ],
                 if (liabilities.isEmpty)
                   Text(l10n.noLiabilitiesFound)
                 else

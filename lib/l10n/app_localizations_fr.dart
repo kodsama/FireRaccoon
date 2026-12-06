@@ -5418,4 +5418,49 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mainAccountsOtherPersonHint =>
       'Seule la personne connectée ou un administrateur peut les modifier';
+
+  @override
+  String get debtFreeTitle => 'Date sans dette pour toutes les dettes';
+
+  @override
+  String get debtFreeBudgetLabel => 'Budget mensuel pour les dettes';
+
+  @override
+  String debtFreeBudgetHint(String amount) {
+    return 'Suggéré : $amount par mois, les paiements habituels des 3 derniers mois';
+  }
+
+  @override
+  String get debtFreeBudgetReset => 'Utiliser la suggestion';
+
+  @override
+  String get debtFreeAvalanche => 'Intérêt le plus élevé d\'abord';
+
+  @override
+  String get debtFreeSnowball => 'Plus petit solde d\'abord';
+
+  @override
+  String get debtFreeAvalancheShort => 'Intérêt d\'abord';
+
+  @override
+  String get debtFreeSnowballShort => 'Solde d\'abord';
+
+  @override
+  String get debtFreeRecommended => 'Recommandé';
+
+  @override
+  String get debtFreeBy => 'Sans dette en';
+
+  @override
+  String get debtFreeInterest => 'Intérêts totaux';
+
+  @override
+  String get debtFreeDebtsTitle => 'Dettes';
+
+  @override
+  String get debtFreeAddRate => 'Ajoutez un taux d\'intérêt';
+
+  @override
+  String get debtFreeBelowMinimums =>
+      'Ce budget ne couvre pas toutes les mensualités minimales, les dettes ne seront donc jamais remboursées.';
 }
