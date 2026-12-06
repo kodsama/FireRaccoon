@@ -7,25 +7,51 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 import '../theme/app_theme.dart';
 
-/// Money in and money out across [transactions], signed from [accountName]'s
-/// side when one is given. A transfer between own accounts is neither, so it
-/// adds to neither total.
-({double moneyIn, double moneyOut}) tallyMoneyInOut(
-  List<Transaction> transactions, {
-  String? accountName,
-}) {
+/// Money in, money out and money moved into piggy banks across
+/// [transactions], signed from [accountName]'s side when one is given. A
+/// transfer between own accounts is neither in nor out. A transaction tied to
+/// a piggy bank is set aside rather than spent, so it counts only toward the
+/// jars total, whatever its type.
+({
+  double moneyIn,
+  double moneyOut,
+  double movedToJars,
+  int inCount,
+  int outCount,
+  int jarCount,
+})
+tallyMoneyInOut(List<Transaction> transactions, {String? accountName}) {
   var moneyIn = 0.0;
   var moneyOut = 0.0;
+  var movedToJars = 0.0;
+  var inCount = 0;
+  var outCount = 0;
+  var jarCount = 0;
   for (final transaction in transactions) {
+    final piggyBankId = transaction.piggyBankId;
+    if (piggyBankId != null && piggyBankId.isNotEmpty) {
+      movedToJars += transaction.totalAmount.abs();
+      jarCount++;
+      continue;
+    }
     if (transaction.type == 'transfer') continue;
     final signed = signedListAmount(transaction, accountName: accountName);
     if (signed >= 0) {
       moneyIn += signed;
+      inCount++;
     } else {
       moneyOut -= signed;
+      outCount++;
     }
   }
-  return (moneyIn: moneyIn, moneyOut: moneyOut);
+  return (
+    moneyIn: moneyIn,
+    moneyOut: moneyOut,
+    movedToJars: movedToJars,
+    inCount: inCount,
+    outCount: outCount,
+    jarCount: jarCount,
+  );
 }
 
 /// A 48px round icon button, the phone header's search and filter controls.
@@ -74,44 +100,81 @@ class PhoneRoundButton extends StatelessWidget {
   }
 }
 
-/// The In and Out totals for the list on screen, side by side.
+/// The In, Out and Into the jars totals for the list on screen, each with a
+/// short note. Side by side when there is room, stacked on a phone.
 class TransactionTallyRow extends StatelessWidget {
   const TransactionTallyRow({
     super.key,
     required this.inLabel,
     required this.inValue,
+    required this.inNote,
     required this.outLabel,
     required this.outValue,
+    required this.outNote,
+    required this.jarsLabel,
+    required this.jarsValue,
+    required this.jarsNote,
   });
 
   final String inLabel;
   final String inValue;
+  final String inNote;
   final String outLabel;
   final String outValue;
+  final String outNote;
+  final String jarsLabel;
+  final String jarsValue;
+  final String jarsNote;
+
+  static const _sideBySideMinWidth = 560.0;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    return Row(
-      children: [
-        Expanded(
-          child: _TallyCard(
-            icon: LucideIcons.arrowDownLeft,
-            label: inLabel,
-            value: inValue,
-            color: colors.moneyInText,
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _TallyCard(
-            icon: LucideIcons.arrowUpRight,
-            label: outLabel,
-            value: outValue,
-            color: colors.moneyOutText,
-          ),
-        ),
-      ],
+    final cards = [
+      _TallyCard(
+        icon: LucideIcons.arrowDownLeft,
+        label: inLabel,
+        value: inValue,
+        note: inNote,
+        color: colors.moneyInText,
+      ),
+      _TallyCard(
+        icon: LucideIcons.arrowUpRight,
+        label: outLabel,
+        value: outValue,
+        note: outNote,
+        color: colors.moneyOutText,
+      ),
+      _TallyCard(
+        icon: LucideIcons.piggyBank,
+        label: jarsLabel,
+        value: jarsValue,
+        note: jarsNote,
+        color: colors.moneyKeptText,
+      ),
+    ];
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < _sideBySideMinWidth) {
+          return Column(
+            children: [
+              for (var i = 0; i < cards.length; i++) ...[
+                if (i > 0) const SizedBox(height: 12),
+                cards[i],
+              ],
+            ],
+          );
+        }
+        return Row(
+          children: [
+            for (var i = 0; i < cards.length; i++) ...[
+              if (i > 0) const SizedBox(width: 12),
+              Expanded(child: cards[i]),
+            ],
+          ],
+        );
+      },
     );
   }
 }
@@ -121,12 +184,14 @@ class _TallyCard extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.value,
+    required this.note,
     required this.color,
   });
 
   final IconData icon;
   final String label;
   final String value;
+  final String note;
   final Color color;
 
   @override
@@ -165,6 +230,8 @@ class _TallyCard extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 2),
+          Text(note, style: TextStyle(fontSize: 14, color: colors.text3)),
         ],
       ),
     );

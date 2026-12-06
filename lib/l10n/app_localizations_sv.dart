@@ -3039,6 +3039,31 @@ class AppLocalizationsSv extends AppLocalizations {
   String get expenseLabel => 'Utgift';
 
   @override
+  String get tallyIntoJars => 'Till burkarna';
+
+  @override
+  String tallyPaymentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count betalningar',
+      one: '1 betalning',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tallyJarMoveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count flyttar',
+      one: '1 flytt',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get transactionTypeDeposit => 'Insättning';
 
   @override
@@ -3273,6 +3298,32 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get budgetLabel => 'Budget';
+
+  @override
+  String addedAt(String time) {
+    return 'Tillagd $time';
+  }
+
+  @override
+  String budgetLeftHelper(String budget, String amount) {
+    return '$budget, $amount kvar';
+  }
+
+  @override
+  String budgetOverHelper(String budget, String amount) {
+    return '$budget, $amount över';
+  }
+
+  @override
+  String budgetLeftHint(String budget, String amount, int days, String perDay) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dagar',
+      one: '1 dag',
+    );
+    return '$budget har $amount kvar för $_temp0. Det blir ungefär $perDay per dag.';
+  }
 
   @override
   String get piggyBank => 'Piggy bank';

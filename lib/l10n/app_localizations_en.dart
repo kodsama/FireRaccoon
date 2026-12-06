@@ -3040,6 +3040,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseLabel => 'Expense';
 
   @override
+  String get tallyIntoJars => 'Into the jars';
+
+  @override
+  String tallyPaymentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments',
+      one: '1 payment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tallyJarMoveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count moves',
+      one: '1 move',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get transactionTypeDeposit => 'Deposit';
 
   @override
@@ -3274,6 +3299,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetLabel => 'Budget';
+
+  @override
+  String addedAt(String time) {
+    return 'Added $time';
+  }
+
+  @override
+  String budgetLeftHelper(String budget, String amount) {
+    return '$budget, $amount left';
+  }
+
+  @override
+  String budgetOverHelper(String budget, String amount) {
+    return '$budget, $amount over';
+  }
+
+  @override
+  String budgetLeftHint(String budget, String amount, int days, String perDay) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$budget has $amount left for $_temp0. That is about $perDay a day.';
+  }
 
   @override
   String get piggyBank => 'Piggy bank';

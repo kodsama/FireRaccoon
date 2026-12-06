@@ -2962,6 +2962,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get expenseLabel => '支出';
 
   @override
+  String get tallyIntoJars => '貯金箱へ';
+
+  @override
+  String tallyPaymentCount(int count) {
+    return '$count件の支払い';
+  }
+
+  @override
+  String tallyJarMoveCount(int count) {
+    return '$count件の入金';
+  }
+
+  @override
   String get transactionTypeDeposit => '入金';
 
   @override
@@ -3193,6 +3206,32 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get budgetLabel => '予算';
+
+  @override
+  String addedAt(String time) {
+    return '$time に追加';
+  }
+
+  @override
+  String budgetLeftHelper(String budget, String amount) {
+    return '$budget、残り $amount';
+  }
+
+  @override
+  String budgetOverHelper(String budget, String amount) {
+    return '$budget、$amount 超過';
+  }
+
+  @override
+  String budgetLeftHint(String budget, String amount, int days, String perDay) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days日',
+      one: '1日',
+    );
+    return '$budget の残りは $amount、残り $_temp0。1日あたり約 $perDay です。';
+  }
 
   @override
   String get piggyBank => '貯金箱';

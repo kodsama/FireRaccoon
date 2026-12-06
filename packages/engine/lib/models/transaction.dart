@@ -36,6 +36,9 @@ class Transaction {
   final List<Transaction> splits;
   final bool reconciled;
 
+  /// When Firefly recorded the journal. Null on a transaction not yet saved.
+  final DateTime? createdAt;
+
   /// Fields the caller means to erase, by their API name.
   ///
   /// [toSplitJson] leaves an empty value out, so omitting a field and emptying
@@ -74,6 +77,7 @@ class Transaction {
     this.groupTitle,
     this.splits = const [],
     this.reconciled = false,
+    this.createdAt,
     this.clearedFields = const {},
   });
 
@@ -235,6 +239,7 @@ class Transaction {
       interestDate: parseFireflyDate(tx['interest_date']),
       groupTitle: groupTitle,
       reconciled: _parseBool(tx['reconciled']),
+      createdAt: parseFireflyDate(tx['created_at']),
     );
   }
 
@@ -278,6 +283,7 @@ class Transaction {
     String? groupTitle,
     List<Transaction>? splits,
     bool? reconciled,
+    DateTime? createdAt,
     Set<String>? clearedFields,
     bool clearForeignAmount = false,
     bool clearBudget = false,
@@ -325,6 +331,7 @@ class Transaction {
       groupTitle: groupTitle ?? this.groupTitle,
       splits: splits ?? this.splits,
       reconciled: reconciled ?? this.reconciled,
+      createdAt: createdAt ?? this.createdAt,
       clearedFields: clearedFields ?? this.clearedFields,
     );
   }

@@ -5,7 +5,12 @@ import 'package:fireraccoon/widgets/transaction_phone_list.dart';
 
 import '../helpers/screen_test_app.dart';
 
-Transaction _txn(String id, String type, double amount) => Transaction(
+Transaction _txn(
+  String id,
+  String type,
+  double amount, {
+  String? piggyBankId,
+}) => Transaction(
   id: id,
   type: type,
   date: DateTime(2026, 12, 2),
@@ -16,6 +21,7 @@ Transaction _txn(String id, String type, double amount) => Transaction(
   categoryName: 'Food',
   currencySymbol: 'kr',
   currencyCode: 'SEK',
+  piggyBankId: piggyBankId,
 );
 
 void main() {
@@ -92,7 +98,26 @@ void main() {
     expect(taps, 1);
   });
 
-  testWidgets('TransactionTallyRow shows both totals under their labels', (
+  test(
+    'tallyMoneyInOut counts a piggy bank transaction only as moved to jars',
+    () {
+      final tally = tallyMoneyInOut([
+        _txn('pay', 'deposit', 100),
+        _txn('shop', 'withdrawal', 40),
+        _txn('jar', 'withdrawal', 250, piggyBankId: '7'),
+        _txn('jarMove', 'transfer', 50, piggyBankId: '7'),
+      ]);
+
+      expect(tally.moneyIn, 100);
+      expect(tally.moneyOut, 40);
+      expect(tally.movedToJars, 300);
+      expect(tally.inCount, 1);
+      expect(tally.outCount, 1);
+      expect(tally.jarCount, 2);
+    },
+  );
+
+  testWidgets('TransactionTallyRow shows the three totals and their notes', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -101,8 +126,13 @@ void main() {
           child: TransactionTallyRow(
             inLabel: 'Income',
             inValue: '3 200 kr',
+            inNote: '1 payment',
             outLabel: 'Expense',
             outValue: '1 150 kr',
+            outNote: '4 payments',
+            jarsLabel: 'Into the jars',
+            jarsValue: '500 kr',
+            jarsNote: '2 moves',
           ),
         ),
       ),
@@ -111,8 +141,46 @@ void main() {
 
     expect(find.text('Income'), findsOneWidget);
     expect(find.text('3 200 kr'), findsOneWidget);
+    expect(find.text('1 payment'), findsOneWidget);
     expect(find.text('Expense'), findsOneWidget);
     expect(find.text('1 150 kr'), findsOneWidget);
+    expect(find.text('4 payments'), findsOneWidget);
+    expect(find.text('Into the jars'), findsOneWidget);
+    expect(find.text('500 kr'), findsOneWidget);
+    expect(find.text('2 moves'), findsOneWidget);
+  });
+
+  testWidgets('TransactionTallyRow stacks its cards on a phone width', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const Material(
+          child: SizedBox(
+            width: 390,
+            child: TransactionTallyRow(
+              inLabel: 'Income',
+              inValue: '3 200 kr',
+              inNote: '1 payment',
+              outLabel: 'Expense',
+              outValue: '1 150 kr',
+              outNote: '4 payments',
+              jarsLabel: 'Into the jars',
+              jarsValue: '500 kr',
+              jarsNote: '2 moves',
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    final incomeTop = tester.getTopLeft(find.text('Income')).dy;
+    final expenseTop = tester.getTopLeft(find.text('Expense')).dy;
+    final jarsTop = tester.getTopLeft(find.text('Into the jars')).dy;
+    expect(expenseTop, greaterThan(incomeTop));
+    expect(jarsTop, greaterThan(expenseTop));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('TransactionFilterChips scrolls and reports the chip tapped', (

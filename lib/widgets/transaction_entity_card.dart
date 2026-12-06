@@ -87,6 +87,34 @@ Map<String, Object?> transactionUndoPayload(Transaction transaction) {
   };
 }
 
+/// Saves a transaction entered in the add dialog: creates it, records the
+/// undo entry and patches the lists that show it.
+Future<void> createTransactionFromDialog(
+  WidgetRef ref,
+  Transaction transaction, {
+  required String? filterAccount,
+  required bool invalidateTransactions,
+}) async {
+  final service = ref.read(apiServiceProvider);
+  final created = await service?.createTransaction(transaction);
+  if (created != null) {
+    ref
+        .read(undoHistoryProvider.notifier)
+        .record(
+          title: 'Transaction created',
+          details: 'Created transaction "${created.description}"',
+          type: UndoActionType.transactionCreate,
+          undoPayload: {'transactionId': created.id},
+          redoPayload: transactionUndoPayload(created),
+        );
+  }
+  if (invalidateTransactions) {
+    await refreshTransactionLists(ref, filterAccount, upsert: created);
+  }
+}
+
+/// Opens the add dialog filled from [transaction], dated today. Nothing is
+/// written until the dialog is saved.
 Future<void> duplicateTransactionEntity(
   BuildContext context,
   WidgetRef ref,
@@ -96,25 +124,23 @@ Future<void> duplicateTransactionEntity(
 }) async {
   final l10n = context.l10n;
   try {
-    final service = ref.read(apiServiceProvider);
-    final duplicated = await service?.createTransaction(
-      transactionForDuplicate(transaction),
+    final created = await showNewTransactionDialog(
+      context: context,
+      ref: ref,
+      initial: transactionForDuplicate(transaction),
+      lockedType: transaction.type,
+      onCreate: (duplicate) => createTransactionFromDialog(
+        ref,
+        duplicate,
+        filterAccount: filterAccount,
+        invalidateTransactions: true,
+      ),
     );
-    if (duplicated != null) {
-      ref
-          .read(undoHistoryProvider.notifier)
-          .record(
-            title: 'Transaction duplicated',
-            details: 'Duplicated transaction "${transaction.description}"',
-            type: UndoActionType.transactionCreate,
-            undoPayload: {'transactionId': duplicated.id},
-            redoPayload: transactionUndoPayload(duplicated),
-          );
-    }
-    await refreshTransactionLists(ref, filterAccount, upsert: duplicated);
-    await onMutated?.call();
-    if (context.mounted) {
-      showInfoToast(context, l10n.transactionDuplicated);
+    if (created == true) {
+      await onMutated?.call();
+      if (context.mounted) {
+        showInfoToast(context, l10n.transactionDuplicated);
+      }
     }
   } catch (e) {
     if (context.mounted) {
@@ -458,6 +484,7 @@ class _TransactionEntityCardState extends ConsumerState<TransactionEntityCard> {
                 child: TransactionEditPanel(
                   key: ValueKey('edit-${t.id}'),
                   transaction: t,
+                  onDuplicate: _duplicate,
                   onCancel: () => setState(() => _expanded = false),
                   onSave: (updated) async {
                     await saveTransactionEntity(
@@ -824,6 +851,7 @@ class _TransactionEntityCompactRowState
                 child: TransactionEditPanel(
                   key: ValueKey('edit-${t.id}'),
                   transaction: t,
+                  onDuplicate: _duplicate,
                   onCancel: () => setState(() => _expanded = false),
                   onSave: (updated) async {
                     await saveTransactionEntity(
@@ -1611,6 +1639,7 @@ class _TransactionEntityTightRowState
                 child: TransactionEditPanel(
                   key: ValueKey('edit-${t.id}'),
                   transaction: t,
+                  onDuplicate: _duplicate,
                   onCancel: () => setState(() => _expanded = false),
                   onSave: (updated) async {
                     await saveTransactionEntity(

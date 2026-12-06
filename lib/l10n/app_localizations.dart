@@ -5260,6 +5260,24 @@ abstract class AppLocalizations {
   /// **'Expense'**
   String get expenseLabel;
 
+  /// No description provided for @tallyIntoJars.
+  ///
+  /// In en, this message translates to:
+  /// **'Into the jars'**
+  String get tallyIntoJars;
+
+  /// No description provided for @tallyPaymentCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment} other{{count} payments}}'**
+  String tallyPaymentCount(int count);
+
+  /// No description provided for @tallyJarMoveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 move} other{{count} moves}}'**
+  String tallyJarMoveCount(int count);
+
   /// No description provided for @transactionTypeDeposit.
   ///
   /// In en, this message translates to:
@@ -5667,6 +5685,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Budget'**
   String get budgetLabel;
+
+  /// No description provided for @addedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {time}'**
+  String addedAt(String time);
+
+  /// No description provided for @budgetLeftHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'{budget}, {amount} left'**
+  String budgetLeftHelper(String budget, String amount);
+
+  /// No description provided for @budgetOverHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'{budget}, {amount} over'**
+  String budgetOverHelper(String budget, String amount);
+
+  /// No description provided for @budgetLeftHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{budget} has {amount} left for {days, plural, =1{1 day} other{{days} days}}. That is about {perDay} a day.'**
+  String budgetLeftHint(String budget, String amount, int days, String perDay);
 
   /// No description provided for @piggyBank.
   ///
