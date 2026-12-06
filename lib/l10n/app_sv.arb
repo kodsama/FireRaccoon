@@ -608,7 +608,6 @@
   "serverUnlockCreateLinkBody": "Välj ett lagringslösenord. Ställ sedan in samma värde som DATA_PASSWORD i Compose så att omstarter låser upp automatiskt. Användare anger sedan bara sitt kontolösenord.",
   "categoriesNeedCategory": "{count, plural, =1{1 transaktion behöver en kategori.} other{{count} transaktioner behöver en kategori.}}",
   "categoriesSortIt": "Sortera",
-  "raccoonNoteAvatarLabel": "En lapp från tvättbjörnen",
   "raccoonNoteTagTidy": "Städa upp",
   "raccoonNoteTagPace": "Håll takten",
   "raccoonNoteTagJar": "Nästan där",

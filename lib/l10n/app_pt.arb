@@ -608,7 +608,6 @@
   "serverUnlockCreateLinkBody": "Escolha uma senha de armazenamento. Depois, defina o mesmo valor como DATA_PASSWORD no Compose para que as reinicializações desbloqueiem automaticamente. Depois disso, os usuários digitarão apenas a senha da conta.",
   "categoriesNeedCategory": "{count, plural, =1{1 transação precisa de categoria.} other{{count} transações precisam de categoria.}}",
   "categoriesSortIt": "Resolver",
-  "raccoonNoteAvatarLabel": "Um recado do guaxinim",
   "raccoonNoteTagTidy": "Arrumação",
   "raccoonNoteTagPace": "Atenção ao ritmo",
   "raccoonNoteTagJar": "Quase lá",

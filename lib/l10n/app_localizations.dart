@@ -2506,12 +2506,6 @@ abstract class AppLocalizations {
   /// **'Sort it'**
   String get categoriesSortIt;
 
-  /// No description provided for @raccoonNoteAvatarLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'A note from the raccoon'**
-  String get raccoonNoteAvatarLabel;
-
   /// No description provided for @raccoonNoteTagTidy.
   ///
   /// In en, this message translates to:

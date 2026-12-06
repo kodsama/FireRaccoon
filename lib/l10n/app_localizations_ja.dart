@@ -1376,9 +1376,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get categoriesSortIt => '整理する';
 
   @override
-  String get raccoonNoteAvatarLabel => 'アライグマからのメモ';
-
-  @override
   String get raccoonNoteTagTidy => '整理しよう';
 
   @override

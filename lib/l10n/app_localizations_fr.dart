@@ -1415,9 +1415,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get categoriesSortIt => 'Les trier';
 
   @override
-  String get raccoonNoteAvatarLabel => 'Un mot du raton laveur';
-
-  @override
   String get raccoonNoteTagTidy => 'Petit rangement';
 
   @override

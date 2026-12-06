@@ -19,6 +19,8 @@ import 'package:fireraccoon/providers/theme_provider.dart';
 import 'package:fireraccoon/screens/dashboard_screen.dart';
 import 'package:fireraccoon/theme/app_colors.dart';
 import 'package:fireraccoon/theme/app_theme.dart';
+import 'package:fireraccoon/widgets/entity_screen_header.dart';
+import 'package:fireraccoon/widgets/fun_decorated_surface.dart';
 
 import '../helpers/fixed_accounts_notifier.dart';
 import '../helpers/fixed_transactions_notifier.dart';
@@ -210,6 +212,28 @@ void main() {
       });
     });
   }
+
+  testWidgets('the raccoon sits left of the greeting', (tester) {
+    return _atHour(14, () async {
+      tester.view.physicalSize = const Size(1400, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      await tester.pumpWidget(await buildTestApp());
+      await tester.pumpAndSettle();
+
+      final header = find.ancestor(
+        of: find.text('Good afternoon'),
+        matching: find.byType(EntityScreenHeader),
+      );
+      final logo = find.descendant(of: header, matching: find.byType(FunLogo));
+      expect(logo, findsOneWidget);
+      expect(
+        tester.getRect(logo).right,
+        lessThanOrEqualTo(tester.getRect(find.text('Good afternoon')).left),
+      );
+    });
+  });
 
   testWidgets('the header Add button opens the new transaction dialog', (
     tester,

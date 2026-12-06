@@ -45,25 +45,12 @@ class _RaccoonNotesCardState extends State<RaccoonNotesCard> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        Image.asset(
-          'assets/fireraccoon_logo.png',
-          width: 88,
-          height: 88,
-          fit: BoxFit.contain,
-          semanticLabel: l10n.raccoonNoteAvatarLabel,
-        ),
-        const SizedBox(width: 16),
         Expanded(
           child: Container(
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
             decoration: BoxDecoration(
               color: colors.surface,
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(26),
-                topRight: Radius.circular(26),
-                bottomRight: Radius.circular(26),
-                bottomLeft: Radius.circular(8),
-              ),
+              borderRadius: BorderRadius.circular(26),
               border: Border.all(color: colors.border, width: 1.5),
             ),
             child: Column(

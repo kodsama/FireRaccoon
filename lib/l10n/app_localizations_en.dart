@@ -1407,9 +1407,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoriesSortIt => 'Sort it';
 
   @override
-  String get raccoonNoteAvatarLabel => 'A note from the raccoon';
-
-  @override
   String get raccoonNoteTagTidy => 'Tidy up';
 
   @override
