@@ -2,6 +2,7 @@ import 'package:fireraccoon/utils/locale_formatting.dart';
 import 'package:fireraccoon/widgets/money_flow_card.dart';
 import 'package:fireraccoon/widgets/money_flow_chart.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -238,6 +239,33 @@ void main() {
     expect(find.text('Went out to'), findsNothing);
     expect(find.text('Everything'), findsOneWidget);
     expect(find.text('83% of everything that went out'), findsOneWidget);
+  });
+
+  testWidgets('hovering a stream lights it and fades the rest', (tester) async {
+    await pump(tester, _flow, width: 390);
+    MoneyFlowHit? lit() {
+      final paint = tester.widget<CustomPaint>(
+        find
+            .descendant(
+              of: find.byType(MoneyFlowChart),
+              matching: find.byType(CustomPaint),
+            )
+            .first,
+      );
+      return (paint.painter! as MoneyFlowPainter).highlight;
+    }
+
+    final chart = tester.getRect(find.byType(MoneyFlowChart));
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    addTearDown(mouse.removePointer);
+    await mouse.addPointer(location: Offset.zero);
+    await mouse.moveTo(Offset(chart.right - 6, chart.top + 150));
+    await tester.pump();
+    expect(lit(), const MoneyFlowHit(fromSource: false, index: 1));
+
+    await mouse.moveTo(Offset(chart.left - 20, chart.top - 20));
+    await tester.pump();
+    expect(lit(), isNull);
   });
 
   testWidgets(
