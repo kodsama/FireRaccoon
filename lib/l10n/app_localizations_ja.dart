@@ -2686,6 +2686,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get periodChoose => '期間を選ぶ';
 
   @override
+  String get periodLengthWeek => '週';
+
+  @override
+  String get periodLengthMonth => '月';
+
+  @override
+  String get periodLengthQuarter => '四半期';
+
+  @override
+  String get periodLengthYear => '年';
+
+  @override
+  String periodWeekLabel(int week, int year) {
+    return '$year年 第$week週';
+  }
+
+  @override
   String get deltaComparisonPreviousWeek => '前週';
 
   @override

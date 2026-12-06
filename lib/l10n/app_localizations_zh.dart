@@ -2682,6 +2682,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get periodChoose => '选择时段';
 
   @override
+  String get periodLengthWeek => '周';
+
+  @override
+  String get periodLengthMonth => '月';
+
+  @override
+  String get periodLengthQuarter => '季度';
+
+  @override
+  String get periodLengthYear => '年';
+
+  @override
+  String periodWeekLabel(int week, int year) {
+    return '$year年第$week周';
+  }
+
+  @override
   String get deltaComparisonPreviousWeek => '上周';
 
   @override

@@ -38,10 +38,14 @@ sealed class PeriodSelection {
   /// Reads what [toStored] wrote. A custom range wins when both of its dates
   /// are usable, so a stale preset name cannot shadow it. Null when neither
   /// form is usable, which leaves the caller to choose its own default.
+  ///
+  /// A stored "last" preset from before the menu dropped them reads as the step
+  /// back from its current period, so the arrows keep working from it.
   static PeriodSelection? fromStored({
     String? preset,
     String? from,
     String? to,
+    DateTime? reference,
   }) {
     final start = _parseDay(from);
     final end = _parseDay(to);
@@ -49,8 +53,27 @@ sealed class PeriodSelection {
       return PeriodSelection.custom(from: start, to: end);
     }
     final period = DashboardPeriod.values.asNameMap()[preset];
-    return period == null ? null : PeriodSelection.preset(period);
+    if (period == null) return null;
+    final current = _currentOfLegacy(period);
+    if (current == null) return PeriodSelection.preset(period);
+    return PeriodSelection.preset(current).step(-1, reference: reference);
   }
+
+  /// The current period a removed "last" preset was the step back from.
+  /// Null for every other preset.
+  static DashboardPeriod? _currentOfLegacy(DashboardPeriod period) =>
+      switch (period) {
+        DashboardPeriod.lastWeek => DashboardPeriod.thisWeek,
+        DashboardPeriod.lastMonth => DashboardPeriod.thisMonth,
+        DashboardPeriod.lastQuarter => DashboardPeriod.thisQuarter,
+        DashboardPeriod.lastYear => DashboardPeriod.thisYear,
+        _ => null,
+      };
+
+  /// The length the menu marks: the current week, month, quarter or year, or
+  /// the multi-year span or all time. Null for a run of days that is no whole
+  /// unit, such as a range picked by hand.
+  DashboardPeriod? get length;
 
   /// All time has no neighbour, so it is the one period that cannot step.
   bool get canStep => switch (this) {
@@ -168,6 +191,9 @@ final class PresetPeriod extends PeriodSelection {
   final DashboardPeriod period;
 
   @override
+  DashboardPeriod get length => period;
+
+  @override
   bool operator ==(Object other) =>
       other is PresetPeriod && other.period == period;
 
@@ -205,6 +231,21 @@ final class CustomPeriod extends PeriodSelection {
       return CalendarUnit.month;
     }
     return null;
+  }
+
+  /// Seven days from a Monday: the week the arrows step by.
+  bool get isWholeWeek =>
+      from.weekday == DateTime.monday && _daysBetween(from, _nextDay(to)) == 7;
+
+  @override
+  DashboardPeriod? get length {
+    if (isWholeWeek) return DashboardPeriod.thisWeek;
+    return switch (wholeUnit) {
+      CalendarUnit.month => DashboardPeriod.thisMonth,
+      CalendarUnit.quarter => DashboardPeriod.thisQuarter,
+      CalendarUnit.year => DashboardPeriod.thisYear,
+      null => null,
+    };
   }
 
   @override

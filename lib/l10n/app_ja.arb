@@ -1374,6 +1374,21 @@
   "periodPrevious": "前の期間",
   "periodNext": "次の期間",
   "periodChoose": "期間を選ぶ",
+  "periodLengthWeek": "週",
+  "periodLengthMonth": "月",
+  "periodLengthQuarter": "四半期",
+  "periodLengthYear": "年",
+  "periodWeekLabel": "{year}年 第{week}週",
+  "@periodWeekLabel": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
   "deltaComparisonPreviousWeek": "前週",
   "deltaComparisonPreviousMonth": "前月",
   "deltaComparisonPreviousQuarter": "前四半期",

@@ -22,6 +22,7 @@ class SelectedPeriodNotifier extends Notifier<PeriodSelection> {
           preset: prefs.getString(_presetKey),
           from: prefs.getString(_fromKey),
           to: prefs.getString(_toKey),
+          reference: clock.now(),
         ) ??
         PeriodSelection.preset(kDefaultDashboardPeriod);
   }

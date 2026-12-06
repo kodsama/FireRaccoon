@@ -1374,6 +1374,21 @@
   "periodPrevious": "Föregående period",
   "periodNext": "Nästa period",
   "periodChoose": "Välj period",
+  "periodLengthWeek": "Vecka",
+  "periodLengthMonth": "Månad",
+  "periodLengthQuarter": "Kvartal",
+  "periodLengthYear": "År",
+  "periodWeekLabel": "Vecka {week}, {year}",
+  "@periodWeekLabel": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
   "deltaComparisonPreviousWeek": "föregående vecka",
   "deltaComparisonPreviousMonth": "föregående månad",
   "deltaComparisonPreviousQuarter": "föregående kvartal",
