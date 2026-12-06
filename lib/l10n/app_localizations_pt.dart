@@ -1387,6 +1387,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get serverUnlockCreate => 'Criar armazenamento';
 
   @override
+  String get serverUnlockFirstTime => 'Primeira vez aqui? Criar armazenamento';
+
+  @override
+  String get serverUnlockHaveStorage => 'Já tenho armazenamento';
+
+  @override
+  String get serverUnlockCreateLinkBody =>
+      'Escolha uma senha de armazenamento. Depois, defina o mesmo valor como DATA_PASSWORD no Compose para que as reinicializações desbloqueiem automaticamente. Depois disso, os usuários digitarão apenas a senha da conta.';
+
+  @override
   String categoriesNeedCategory(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -4499,6 +4509,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get loginInvalidCredentials => 'Nome de usuário ou senha incorretos.';
+
+  @override
+  String get signInWithPassword => 'Entrar com uma senha';
+
+  @override
+  String get backToProfiles => 'Voltar aos perfis';
 
   @override
   String get passwordTooWeak =>

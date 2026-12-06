@@ -1352,6 +1352,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get serverUnlockCreate => '创建存储';
 
   @override
+  String get serverUnlockFirstTime => '第一次使用？创建存储';
+
+  @override
+  String get serverUnlockHaveStorage => '我已有存储';
+
+  @override
+  String get serverUnlockCreateLinkBody =>
+      '请选择存储密码。然后在 Compose 中把 DATA_PASSWORD 设为相同的值，这样重启后会自动解锁。之后用户只需输入账户密码。';
+
+  @override
   String categoriesNeedCategory(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -4319,6 +4329,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get loginInvalidCredentials => '用户名或密码不正确。';
+
+  @override
+  String get signInWithPassword => '改用密码登录';
+
+  @override
+  String get backToProfiles => '返回用户列表';
 
   @override
   String get passwordTooWeak =>

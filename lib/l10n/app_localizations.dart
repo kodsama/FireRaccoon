@@ -2476,6 +2476,24 @@ abstract class AppLocalizations {
   /// **'Create storage'**
   String get serverUnlockCreate;
 
+  /// No description provided for @serverUnlockFirstTime.
+  ///
+  /// In en, this message translates to:
+  /// **'First time here? Create storage'**
+  String get serverUnlockFirstTime;
+
+  /// No description provided for @serverUnlockHaveStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have storage'**
+  String get serverUnlockHaveStorage;
+
+  /// No description provided for @serverUnlockCreateLinkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a storage password. Then set the same value as DATA_PASSWORD in Compose so restarts unlock automatically. Users will only enter their account password after that.'**
+  String get serverUnlockCreateLinkBody;
+
   /// No description provided for @categoriesNeedCategory.
   ///
   /// In en, this message translates to:
@@ -7707,6 +7725,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Incorrect name or password.'**
   String get loginInvalidCredentials;
+
+  /// No description provided for @signInWithPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with a password instead'**
+  String get signInWithPassword;
+
+  /// No description provided for @backToProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to profiles'**
+  String get backToProfiles;
 
   /// No description provided for @passwordTooWeak.
   ///

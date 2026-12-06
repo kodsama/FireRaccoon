@@ -31,6 +31,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _biometricsAvailable = false;
   String? _error;
 
+  /// Set from the profile picker. Only read while password login is off: with
+  /// it on the password form is the only screen, so this flag cannot reach
+  /// the picker.
+  bool _passwordFormOpen = false;
+
   @override
   void initState() {
     super.initState();
@@ -134,27 +139,41 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     });
   }
 
+  void _setPasswordForm(bool open) {
+    _passwordController.clear();
+    setState(() {
+      _passwordFormOpen = open;
+      _error = null;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final isServer = ref.watch(deploymentConfigProvider).isServer;
     if (isServer) {
-      return _buildPasswordForm(context, canBiometric: false);
+      return _buildPasswordForm(context, canBiometric: false, canGoBack: false);
     }
 
     final peopleState = ref.watch(peopleProvider);
-    if (!peopleState.requirePasswordLogin) {
+    final passwordRequired = peopleState.requirePasswordLogin;
+    if (!passwordRequired && !_passwordFormOpen) {
       return _buildPersonPicker(context, peopleState.people);
     }
 
     final canBiometric =
         _biometricsAvailable && peopleState.canUnlockWithBiometrics;
 
-    return _buildPasswordForm(context, canBiometric: canBiometric);
+    return _buildPasswordForm(
+      context,
+      canBiometric: canBiometric,
+      canGoBack: !passwordRequired,
+    );
   }
 
   Widget _buildPasswordForm(
     BuildContext context, {
     required bool canBiometric,
+    required bool canGoBack,
   }) {
     final l10n = context.l10n;
     final colors = context.colors;
@@ -219,6 +238,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               label: Text(l10n.unlockWithBiometrics),
             ),
           ],
+          if (canGoBack) ...[
+            const SizedBox(height: 12),
+            TextButton(
+              onPressed: _isSubmitting ? null : () => _setPasswordForm(false),
+              child: Text(l10n.backToProfiles),
+            ),
+          ],
         ],
       ),
     );
@@ -267,6 +293,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ),
             );
           }),
+          const SizedBox(height: 14),
+          OutlinedButton(
+            onPressed: _isSubmitting ? null : () => _setPasswordForm(true),
+            child: Text(l10n.signInWithPassword),
+          ),
         ],
       ),
     );

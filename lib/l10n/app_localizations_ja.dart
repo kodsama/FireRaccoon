@@ -1353,6 +1353,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get serverUnlockCreate => 'ストレージを作成';
 
   @override
+  String get serverUnlockFirstTime => '初めてですか？ストレージを作成';
+
+  @override
+  String get serverUnlockHaveStorage => 'ストレージは既にあります';
+
+  @override
+  String get serverUnlockCreateLinkBody =>
+      'ストレージのパスワードを選んでください。次に Compose で同じ値を DATA_PASSWORD に設定すると、再起動時に自動でロックが解除されます。その後、ユーザーはアカウントのパスワードだけを入力します。';
+
+  @override
   String categoriesNeedCategory(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -4330,6 +4340,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get loginInvalidCredentials => 'ユーザー名またはパスワードが正しくありません。';
+
+  @override
+  String get signInWithPassword => 'パスワードでログインする';
+
+  @override
+  String get backToProfiles => 'プロフィール一覧に戻る';
 
   @override
   String get passwordTooWeak =>
