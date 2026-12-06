@@ -169,6 +169,15 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                 selectedAccountId: selectedId,
                 format: format,
                 cushion: _cushion,
+                incomeEnd: incomeEndOutlook(
+                  recurrences:
+                      ref.watch(recurrencesProvider).asData?.value ?? const [],
+                  transactions:
+                      ref.watch(transactionsProvider).asData?.value ?? const [],
+                  liquidBalance: ref.watch(mainAccountsBalanceProvider),
+                  reference: DateTime.now(),
+                  horizonEnd: prognosis.horizonEnd,
+                ),
                 whatIf: _whatIf,
                 marginPercent: settings.marginPercent,
                 horizon: settings.horizon,
@@ -357,6 +366,7 @@ class _ChartPanel extends StatelessWidget {
   final String? selectedAccountId;
   final LocaleFormatting format;
   final double? cushion;
+  final IncomeEndOutlook? incomeEnd;
   final AheadWhatIf? whatIf;
   final double marginPercent;
   final PrognosisHorizon horizon;
@@ -374,6 +384,7 @@ class _ChartPanel extends StatelessWidget {
     required this.selectedAccountId,
     required this.format,
     required this.cushion,
+    required this.incomeEnd,
     required this.whatIf,
     required this.marginPercent,
     required this.horizon,
@@ -480,6 +491,10 @@ class _ChartPanel extends StatelessWidget {
                 markerEndOfMonth: prognosis.endOfThisMonth,
                 markerEndOfNextMonth: prognosis.endOfNextMonth,
                 horizonEnd: prognosis.horizonEnd,
+                incomeEnds: [for (final end in incomeEnd?.ends ?? []) end.date],
+                incomeEndLabel: incomeEnd == null
+                    ? null
+                    : l10n.aheadIncomeEndsMarker,
                 cushion: cushion,
                 cushionLabel: cushion == null
                     ? null
@@ -501,6 +516,13 @@ class _ChartPanel extends StatelessWidget {
               )
             else
               const SizedBox(height: 220),
+            if (incomeEnd != null) ...[
+              const SizedBox(height: 10),
+              Text(
+                _incomeEndText(l10n, incomeEnd!),
+                style: TextStyle(fontSize: 13, color: colors.text2),
+              ),
+            ],
             if (selected != null && selectedAccount != null) ...[
               const SizedBox(height: 14),
               const Divider(height: 1),
@@ -514,6 +536,21 @@ class _ChartPanel extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  String _incomeEndText(AppLocalizations l10n, IncomeEndOutlook outlook) {
+    final first = outlook.ends.first;
+    final date = DateFormat.MMMMd(l10n.localeName).format(first.date);
+    final months = outlook.runwayMonths;
+    if (months == null) return l10n.aheadIncomeEndsLine(first.name, date);
+    return l10n.aheadIncomeEndsRunwayLine(
+      first.name,
+      date,
+      NumberFormat.decimalPatternDigits(
+        locale: l10n.localeName,
+        decimalDigits: 1,
+      ).format(months),
     );
   }
 }

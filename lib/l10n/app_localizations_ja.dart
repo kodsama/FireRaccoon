@@ -5296,4 +5296,20 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardPaymentExpectedNotCounted => '予定、予測に含まず';
+
+  @override
+  String get recurrenceEndsOn => '終了日';
+
+  @override
+  String get aheadIncomeEndsMarker => '終了';
+
+  @override
+  String aheadIncomeEndsLine(String name, String date) {
+    return '$nameは$dateに終了します。';
+  }
+
+  @override
+  String aheadIncomeEndsRunwayLine(String name, String date, String months) {
+    return '$nameは$dateに終了します。その後は、いつもの支出なら貯蓄で$monthsか月分まかなえます。';
+  }
 }

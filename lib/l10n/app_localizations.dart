@@ -9404,6 +9404,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expected, not counted'**
   String get cardPaymentExpectedNotCounted;
+
+  /// No description provided for @recurrenceEndsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on'**
+  String get recurrenceEndsOn;
+
+  /// No description provided for @aheadIncomeEndsMarker.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get aheadIncomeEndsMarker;
+
+  /// No description provided for @aheadIncomeEndsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ends {date}.'**
+  String aheadIncomeEndsLine(String name, String date);
+
+  /// No description provided for @aheadIncomeEndsRunwayLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ends {date}. After that, savings cover {months} months at your usual spending.'**
+  String aheadIncomeEndsRunwayLine(String name, String date, String months);
 }
 
 class _AppLocalizationsDelegate

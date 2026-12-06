@@ -201,6 +201,47 @@ void main() {
       expect(checking.delta, -300);
     });
 
+    test('income stops at its repeat_until date', () {
+      Recurrence income(DateTime? until) => Recurrence(
+        id: 'inc',
+        type: RecurrenceTransactionType.deposit,
+        title: 'Benefit',
+        firstDate: DateTime(2025, 1, 25),
+        repeatUntil: until,
+        repetitions: const [
+          RecurrenceRepetition(
+            type: RecurrenceRepetitionType.monthly,
+            moment: '25',
+          ),
+        ],
+        transactions: const [
+          RecurrenceTransactionLine(
+            description: 'Benefit',
+            amount: 1000,
+            currencyCode: 'EUR',
+            sourceName: 'Employer',
+            destinationId: '1',
+            destinationName: 'Checking',
+          ),
+        ],
+      );
+      double endBalance(DateTime? until) => AccountPrognosisService.compute(
+        accounts: [_account(id: '1', name: 'Checking', balance: 0)],
+        transactions: const [],
+        bills: const [],
+        recurrences: [income(until)],
+        options: PrognosisOptions(
+          reference: reference,
+          horizon: PrognosisHorizon.customDate,
+          customHorizonDate: DateTime(2026, 10, 31),
+        ),
+      ).forAccount('1')!.timeline.last.expected;
+
+      // 25 Jul, Aug, Sep, Oct pay out without an end; two do with one.
+      expect(endBalance(null), 4000);
+      expect(endBalance(DateTime(2026, 8, 31)), 2000);
+    });
+
     test('includes monthly recurrence withdrawal', () {
       final result = AccountPrognosisService.compute(
         accounts: [_account(id: '1', name: 'Checking', balance: 2000)],

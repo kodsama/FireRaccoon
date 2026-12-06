@@ -3658,5 +3658,32 @@
     }
   },
   "cardPaymentExpectedTag": "Expected",
-  "cardPaymentExpectedNotCounted": "Expected, not counted"
+  "cardPaymentExpectedNotCounted": "Expected, not counted",
+  "recurrenceEndsOn": "Ends on",
+  "aheadIncomeEndsMarker": "Ends",
+  "aheadIncomeEndsLine": "{name} ends {date}.",
+  "@aheadIncomeEndsLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadIncomeEndsRunwayLine": "{name} ends {date}. After that, savings cover {months} months at your usual spending.",
+  "@aheadIncomeEndsRunwayLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  }
 }

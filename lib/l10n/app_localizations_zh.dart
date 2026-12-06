@@ -5279,4 +5279,20 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardPaymentExpectedNotCounted => '预计，未计入';
+
+  @override
+  String get recurrenceEndsOn => '结束于';
+
+  @override
+  String get aheadIncomeEndsMarker => '结束';
+
+  @override
+  String aheadIncomeEndsLine(String name, String date) {
+    return '$name将于$date结束。';
+  }
+
+  @override
+  String aheadIncomeEndsRunwayLine(String name, String date, String months) {
+    return '$name将于$date结束。此后，按您通常的支出，储蓄可支撑$months个月。';
+  }
 }

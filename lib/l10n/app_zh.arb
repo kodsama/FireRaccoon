@@ -2616,5 +2616,32 @@
     }
   },
   "cardPaymentExpectedTag": "预计",
-  "cardPaymentExpectedNotCounted": "预计，未计入"
+  "cardPaymentExpectedNotCounted": "预计，未计入",
+  "recurrenceEndsOn": "结束于",
+  "aheadIncomeEndsMarker": "结束",
+  "aheadIncomeEndsLine": "{name}将于{date}结束。",
+  "@aheadIncomeEndsLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadIncomeEndsRunwayLine": "{name}将于{date}结束。此后，按您通常的支出，储蓄可支撑{months}个月。",
+  "@aheadIncomeEndsRunwayLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  }
 }

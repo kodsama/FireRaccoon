@@ -2616,5 +2616,32 @@
     }
   },
   "cardPaymentExpectedTag": "Previsto",
-  "cardPaymentExpectedNotCounted": "Previsto, não contado"
+  "cardPaymentExpectedNotCounted": "Previsto, não contado",
+  "recurrenceEndsOn": "Termina em",
+  "aheadIncomeEndsMarker": "Fim",
+  "aheadIncomeEndsLine": "{name} termina em {date}.",
+  "@aheadIncomeEndsLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadIncomeEndsRunwayLine": "{name} termina em {date}. Depois disso, as suas poupanças cobrem {months} meses ao seu ritmo habitual de gastos.",
+  "@aheadIncomeEndsRunwayLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  }
 }

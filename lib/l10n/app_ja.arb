@@ -2691,5 +2691,32 @@
     }
   },
   "cardPaymentExpectedTag": "予定",
-  "cardPaymentExpectedNotCounted": "予定、予測に含まず"
+  "cardPaymentExpectedNotCounted": "予定、予測に含まず",
+  "recurrenceEndsOn": "終了日",
+  "aheadIncomeEndsMarker": "終了",
+  "aheadIncomeEndsLine": "{name}は{date}に終了します。",
+  "@aheadIncomeEndsLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadIncomeEndsRunwayLine": "{name}は{date}に終了します。その後は、いつもの支出なら貯蓄で{months}か月分まかなえます。",
+  "@aheadIncomeEndsRunwayLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -3,6 +3,7 @@ import 'package:fireraccoon/providers/view_mode_provider.dart';
 import 'package:fireraccoon/screens/prognosis_screen.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/mock_firefly_service.dart';
@@ -455,5 +456,76 @@ void main() {
     expect(find.text('Japan trip'), findsOneWidget);
     expect(find.textContaining('Ready by'), findsOneWidget);
     expect(find.text('Old jar'), findsNothing);
+  });
+
+  testWidgets('ahead says when an income ends and how far savings reach', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final now = DateTime.now();
+    final endsOn = DateTime(now.year, now.month, now.day + 20);
+    final accounts = [_account(id: '1', name: 'Everyday')];
+    // 300 over the three full months before this one is 100 a month, so the
+    // 1000 balance lasts ten months.
+    final transactions = [
+      Transaction(
+        id: 'spend',
+        type: 'withdrawal',
+        date: DateTime(now.year, now.month - 1, 10),
+        amount: 300,
+        description: 'Groceries',
+        sourceName: 'Everyday',
+        destinationName: 'Store',
+        categoryName: 'Food',
+        currencySymbol: '€',
+        currencyCode: 'EUR',
+        sourceId: '1',
+      ),
+    ];
+    final benefit = Recurrence(
+      id: 'r1',
+      type: RecurrenceTransactionType.deposit,
+      title: 'Benefit',
+      firstDate: DateTime(now.year - 1, 1, 25),
+      repeatUntil: endsOn,
+      repetitions: const [
+        RecurrenceRepetition(
+          type: RecurrenceRepetitionType.monthly,
+          moment: '25',
+        ),
+      ],
+    );
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const PrognosisScreen(),
+        fireflyService: FakeFireflyService(
+          accounts: accounts,
+          transactions: transactions,
+          recurrences: [benefit],
+          transactionPages: {
+            1: TransactionPageResult(
+              transactions: transactions,
+              currentPage: 1,
+              totalPages: 1,
+              total: transactions.length,
+            ),
+          },
+        ),
+        viewMode: ViewMode.compact,
+      ),
+    );
+    await pumpScreen(tester);
+
+    final date = DateFormat.MMMMd('en').format(endsOn);
+    expect(
+      find.text(
+        'Benefit ends $date. After that, savings cover 10.0 months at your '
+        'usual spending.',
+      ),
+      findsOneWidget,
+    );
   });
 }

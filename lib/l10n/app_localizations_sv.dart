@@ -5489,4 +5489,20 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get cardPaymentExpectedNotCounted => 'Förväntad, räknas inte med';
+
+  @override
+  String get recurrenceEndsOn => 'Slutar den';
+
+  @override
+  String get aheadIncomeEndsMarker => 'Slut';
+
+  @override
+  String aheadIncomeEndsLine(String name, String date) {
+    return '$name upphör $date.';
+  }
+
+  @override
+  String aheadIncomeEndsRunwayLine(String name, String date, String months) {
+    return '$name upphör $date. Efter det räcker sparandet i $months månader med dina vanliga utgifter.';
+  }
 }

@@ -5527,4 +5527,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cardPaymentExpectedNotCounted => 'Prévu, non compté';
+
+  @override
+  String get recurrenceEndsOn => 'Se termine le';
+
+  @override
+  String get aheadIncomeEndsMarker => 'Fin';
+
+  @override
+  String aheadIncomeEndsLine(String name, String date) {
+    return '$name se termine le $date.';
+  }
+
+  @override
+  String aheadIncomeEndsRunwayLine(String name, String date, String months) {
+    return '$name se termine le $date. Ensuite, votre épargne couvre $months mois à votre rythme de dépenses habituel.';
+  }
 }

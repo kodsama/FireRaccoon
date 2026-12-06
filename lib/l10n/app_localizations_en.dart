@@ -5482,4 +5482,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardPaymentExpectedNotCounted => 'Expected, not counted';
+
+  @override
+  String get recurrenceEndsOn => 'Ends on';
+
+  @override
+  String get aheadIncomeEndsMarker => 'Ends';
+
+  @override
+  String aheadIncomeEndsLine(String name, String date) {
+    return '$name ends $date.';
+  }
+
+  @override
+  String aheadIncomeEndsRunwayLine(String name, String date, String months) {
+    return '$name ends $date. After that, savings cover $months months at your usual spending.';
+  }
 }

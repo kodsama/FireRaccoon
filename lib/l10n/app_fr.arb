@@ -2616,5 +2616,32 @@
     }
   },
   "cardPaymentExpectedTag": "Prévu",
-  "cardPaymentExpectedNotCounted": "Prévu, non compté"
+  "cardPaymentExpectedNotCounted": "Prévu, non compté",
+  "recurrenceEndsOn": "Se termine le",
+  "aheadIncomeEndsMarker": "Fin",
+  "aheadIncomeEndsLine": "{name} se termine le {date}.",
+  "@aheadIncomeEndsLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadIncomeEndsRunwayLine": "{name} se termine le {date}. Ensuite, votre épargne couvre {months} mois à votre rythme de dépenses habituel.",
+  "@aheadIncomeEndsRunwayLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  }
 }
