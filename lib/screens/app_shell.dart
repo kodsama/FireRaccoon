@@ -20,6 +20,7 @@ import '../providers/write_ahead_provider.dart';
 import '../l10n/l10n_extensions.dart';
 import '../utils/locale_formatting.dart';
 import '../providers/auth_provider.dart';
+import '../utils/app_feedback.dart';
 import '../widgets/firefly_refresh_button.dart';
 import '../widgets/insecure_connection_notice.dart';
 import '../widgets/view_mode_switch.dart';
@@ -104,6 +105,51 @@ final expandedSidebarGroupsProvider =
     NotifierProvider<ExpandedSidebarGroupsNotifier, Set<String>>(
       ExpandedSidebarGroupsNotifier.new,
     );
+
+/// Sidebar sections folded down to their heading, remembered between launches.
+class FoldedSidebarSectionsNotifier extends Notifier<Set<String>> {
+  static const _prefsKey = 'foldedSidebarSections';
+
+  @override
+  Set<String> build() =>
+      (ref.watch(sharedPreferencesProvider).getStringList(_prefsKey) ??
+              const [])
+          .toSet();
+
+  Future<void> toggle(String sectionId) async {
+    final folded = Set<String>.from(state);
+    if (!folded.remove(sectionId)) folded.add(sectionId);
+    state = folded;
+    await ref
+        .read(sharedPreferencesProvider)
+        .setStringList(_prefsKey, folded.toList());
+  }
+}
+
+final foldedSidebarSectionsProvider =
+    NotifierProvider<FoldedSidebarSectionsNotifier, Set<String>>(
+      FoldedSidebarSectionsNotifier.new,
+    );
+
+/// Indexes of the entries either side of [index] that are on show, so a move
+/// past a hidden entry is not a move that looks like nothing happened.
+({int? before, int? after}) visibleNeighbours(List<bool> hidden, int index) {
+  int? before;
+  for (var i = index - 1; i >= 0; i--) {
+    if (!hidden[i]) {
+      before = i;
+      break;
+    }
+  }
+  int? after;
+  for (var i = index + 1; i < hidden.length; i++) {
+    if (!hidden[i]) {
+      after = i;
+      break;
+    }
+  }
+  return (before: before, after: after);
+}
 
 /// Pull-to-refresh over any shell page that owns a vertical scrollable.
 class _RefreshableBody extends ConsumerWidget {
@@ -459,6 +505,7 @@ class _Sidebar extends ConsumerWidget {
       String routePath, {
       String? tooltip,
       bool isChild = false,
+      void Function(Offset at)? onMenu,
     }) {
       final isActive =
           path == routePath || (routePath != '/' && path.startsWith(routePath));
@@ -525,7 +572,94 @@ class _Sidebar extends ConsumerWidget {
       );
       return Tooltip(
         message: tooltip ?? l10n.tooltipOpenSection(title),
-        child: child,
+        child: onMenu == null
+            ? child
+            : GestureDetector(
+                onSecondaryTapUp: (d) => onMenu(d.globalPosition),
+                onLongPressStart: (d) => onMenu(d.globalPosition),
+                child: child,
+              ),
+      );
+    }
+
+    final menuConfig = ref.read(sideMenuConfigProvider.notifier);
+
+    /// Right click or long press on a sidebar entry: move it, hide it, or go
+    /// to the full editor in Settings. Hiding offers an undo, since the way
+    /// back is otherwise a trip to Settings.
+    Future<void> openEntryMenu(
+      Offset at, {
+      required String name,
+      VoidCallback? moveUp,
+      VoidCallback? moveDown,
+      required VoidCallback toggleHidden,
+    }) async {
+      final overlay =
+          Overlay.of(context).context.findRenderObject()! as RenderBox;
+      final choice = await showMenu<String>(
+        context: context,
+        position: RelativeRect.fromRect(
+          at & Size.zero,
+          Offset.zero & overlay.size,
+        ),
+        items: [
+          PopupMenuItem(
+            value: 'up',
+            enabled: moveUp != null,
+            child: Text(l10n.sidebarMoveUp),
+          ),
+          PopupMenuItem(
+            value: 'down',
+            enabled: moveDown != null,
+            child: Text(l10n.sidebarMoveDown),
+          ),
+          PopupMenuItem(value: 'hide', child: Text(l10n.sidebarHide)),
+          PopupMenuItem(value: 'customize', child: Text(l10n.sidebarCustomize)),
+        ],
+      );
+      switch (choice) {
+        case 'up':
+          moveUp?.call();
+        case 'down':
+          moveDown?.call();
+        case 'hide':
+          toggleHidden();
+          if (!context.mounted) return;
+          showCardToast(
+            context,
+            (context, close) => Row(
+              children: [
+                Expanded(child: Text(l10n.sidebarHidden(name))),
+                TextButton(
+                  onPressed: () {
+                    toggleHidden();
+                    close();
+                  },
+                  child: Text(l10n.undo),
+                ),
+              ],
+            ),
+          );
+        case 'customize':
+          if (context.mounted) context.go('/settings');
+      }
+    }
+
+    /// Menu for a top-level entry: an item standing alone or a whole section.
+    void Function(Offset) topLevelMenu(SideMenuNode node, String name) {
+      final nodes = sideMenuConfig.nodes;
+      final index = nodes.indexOf(node);
+      final n = visibleNeighbours([for (final x in nodes) x.isHidden], index);
+      return (at) => openEntryMenu(
+        at,
+        name: name,
+        moveUp: n.before == null
+            ? null
+            : () => menuConfig.reorderNodes(index, n.before!),
+        moveDown: n.after == null
+            ? null
+            : () => menuConfig.reorderNodes(index, n.after! + 1),
+        toggleHidden: () => menuConfig.toggleNodeVisibility(node.id),
       );
     }
 
@@ -615,6 +749,7 @@ class _Sidebar extends ConsumerWidget {
           getItemTitle(item),
           getLucideIcon(item.iconName),
           item.routePath,
+          onMenu: topLevelMenu(node, getItemTitle(item)),
         );
       } else {
         final group = node.group!;
@@ -622,16 +757,37 @@ class _Sidebar extends ConsumerWidget {
         if (visibleItems.isEmpty) return const SizedBox.shrink();
 
         final childRoutes = visibleItems.map((i) => i.routePath).toList();
-        final childrenWidgets = visibleItems
-            .map(
-              (i) => navItem(
-                getItemTitle(i),
-                getLucideIcon(i.iconName),
-                i.routePath,
-                isChild: true,
-              ),
-            )
-            .toList();
+        final hiddenItems = [for (final i in group.items) i.isHidden];
+        final childrenWidgets = visibleItems.map((i) {
+          final index = group.items.indexOf(i);
+          final n = visibleNeighbours(hiddenItems, index);
+          return navItem(
+            getItemTitle(i),
+            getLucideIcon(i.iconName),
+            i.routePath,
+            isChild: true,
+            onMenu: (at) => openEntryMenu(
+              at,
+              name: getItemTitle(i),
+              moveUp: n.before == null
+                  ? null
+                  : () => menuConfig.reorderGroupItems(
+                      group.id,
+                      index,
+                      n.before!,
+                    ),
+              moveDown: n.after == null
+                  ? null
+                  : () => menuConfig.reorderGroupItems(
+                      group.id,
+                      index,
+                      n.after! + 1,
+                    ),
+              toggleHidden: () =>
+                  menuConfig.toggleGroupItemVisibility(group.id, i.id),
+            ),
+          );
+        }).toList();
 
         if (group.isCollapsible) {
           return navGroup(
@@ -645,24 +801,61 @@ class _Sidebar extends ConsumerWidget {
           if (!isExpanded) {
             return Column(children: childrenWidgets);
           }
+          final folded = ref.watch(foldedSidebarSectionsProvider);
+          final isFolded = folded.contains(group.id);
+          final hasActiveChild = childRoutes.any(
+            (r) => path == r || (r != '/' && path.startsWith(r)),
+          );
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(26, 14, 26, 4),
-                child: Text(
-                  groupTitle(group),
-                  style: TextStyle(
-                    fontFamily: AppTypography.bodyFont,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 13,
-                    color: colors.text3,
+              Tooltip(
+                message: isFolded
+                    ? l10n.sidebarUnfoldSection(groupTitle(group))
+                    : l10n.sidebarFoldSection(groupTitle(group)),
+                child: GestureDetector(
+                  onSecondaryTapUp: (d) =>
+                      topLevelMenu(node, groupTitle(group))(d.globalPosition),
+                  onLongPressStart: (d) =>
+                      topLevelMenu(node, groupTitle(group))(d.globalPosition),
+                  child: InkWell(
+                    onTap: () => ref
+                        .read(foldedSidebarSectionsProvider.notifier)
+                        .toggle(group.id),
+                    borderRadius: BorderRadius.circular(8),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(26, 14, 22, 4),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              groupTitle(group),
+                              style: TextStyle(
+                                fontFamily: AppTypography.bodyFont,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                                color: isFolded && hasActiveChild
+                                    ? activeFg
+                                    : colors.text3,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          Icon(
+                            isFolded
+                                ? LucideIcons.chevronRight
+                                : LucideIcons.chevronDown,
+                            size: 14,
+                            color: colors.text3,
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
-                  overflow: TextOverflow.ellipsis,
                 ),
               ),
-              ...childrenWidgets,
+              if (!isFolded) ...childrenWidgets,
             ],
           );
         }

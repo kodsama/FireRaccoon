@@ -5316,4 +5316,31 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get statsMerged => 'Sammanslagna';
+
+  @override
+  String get sidebarMoveUp => 'Flytta upp';
+
+  @override
+  String get sidebarMoveDown => 'Flytta ner';
+
+  @override
+  String get sidebarHide => 'Dölj';
+
+  @override
+  String get sidebarCustomize => 'Anpassa sidofältet';
+
+  @override
+  String sidebarHidden(String name) {
+    return '$name dold';
+  }
+
+  @override
+  String sidebarFoldSection(String name) {
+    return 'Fäll ihop $name';
+  }
+
+  @override
+  String sidebarUnfoldSection(String name) {
+    return 'Fäll ut $name';
+  }
 }

@@ -5111,4 +5111,31 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get statsMerged => '合并';
+
+  @override
+  String get sidebarMoveUp => '上移';
+
+  @override
+  String get sidebarMoveDown => '下移';
+
+  @override
+  String get sidebarHide => '隐藏';
+
+  @override
+  String get sidebarCustomize => '自定义侧边栏';
+
+  @override
+  String sidebarHidden(String name) {
+    return '已隐藏$name';
+  }
+
+  @override
+  String sidebarFoldSection(String name) {
+    return '折叠$name';
+  }
+
+  @override
+  String sidebarUnfoldSection(String name) {
+    return '展开$name';
+  }
 }

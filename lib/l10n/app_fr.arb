@@ -2525,5 +2525,12 @@
   "statsLevelGroups": "En détail",
   "statsLevelGroupsHint": "Ce dont chaque type est fait : catégories, étiquettes, etc.",
   "statsSeparated": "Séparés",
-  "statsMerged": "Fusionnés"
+  "statsMerged": "Fusionnés",
+  "sidebarMoveUp": "Monter",
+  "sidebarMoveDown": "Descendre",
+  "sidebarHide": "Masquer",
+  "sidebarCustomize": "Personnaliser la barre latérale",
+  "sidebarHidden": "{name} masqué",
+  "sidebarFoldSection": "Replier {name}",
+  "sidebarUnfoldSection": "Déplier {name}"
 }

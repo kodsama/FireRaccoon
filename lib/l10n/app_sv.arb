@@ -2525,5 +2525,12 @@
   "statsLevelGroups": "I detalj",
   "statsLevelGroupsHint": "Vad varje typ består av: kategorier, taggar och så vidare",
   "statsSeparated": "Separerade",
-  "statsMerged": "Sammanslagna"
+  "statsMerged": "Sammanslagna",
+  "sidebarMoveUp": "Flytta upp",
+  "sidebarMoveDown": "Flytta ner",
+  "sidebarHide": "Dölj",
+  "sidebarCustomize": "Anpassa sidofältet",
+  "sidebarHidden": "{name} dold",
+  "sidebarFoldSection": "Fäll ihop {name}",
+  "sidebarUnfoldSection": "Fäll ut {name}"
 }

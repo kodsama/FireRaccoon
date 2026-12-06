@@ -367,8 +367,8 @@ class SideMenuConfig {
   };
 
   /// Three sections that answer three questions: how the money is doing,
-  /// where it is kept, and the upkeep. They stay open, so every page is one
-  /// tap away.
+  /// where it is kept, and the upkeep. They start open, so every page is one
+  /// tap away until someone folds a section by its heading.
   static SideMenuConfig get defaultConfig => SideMenuConfig(
     nodes: [
       SideMenuNode.group(

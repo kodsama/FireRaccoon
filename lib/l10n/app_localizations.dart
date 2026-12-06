@@ -9117,6 +9117,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Merged'**
   String get statsMerged;
+
+  /// No description provided for @sidebarMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get sidebarMoveUp;
+
+  /// No description provided for @sidebarMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get sidebarMoveDown;
+
+  /// No description provided for @sidebarHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get sidebarHide;
+
+  /// No description provided for @sidebarCustomize.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize sidebar'**
+  String get sidebarCustomize;
+
+  /// No description provided for @sidebarHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} hidden'**
+  String sidebarHidden(String name);
+
+  /// No description provided for @sidebarFoldSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Fold {name}'**
+  String sidebarFoldSection(String name);
+
+  /// No description provided for @sidebarUnfoldSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfold {name}'**
+  String sidebarUnfoldSection(String name);
 }
 
 class _AppLocalizationsDelegate
