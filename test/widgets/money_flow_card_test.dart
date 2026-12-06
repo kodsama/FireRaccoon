@@ -130,4 +130,148 @@ void main() {
     );
     expect(find.byType(MoneyFlowChart), findsNothing);
   });
+
+  final history = MoneyFlow(
+    sources: const [
+      MoneyFlowStream(
+        kind: MoneyFlowKind.category,
+        name: 'Salary',
+        amount: 1000,
+        categories: ['Salary'],
+        usual: 1000,
+        previous: 1000,
+        count: 1,
+      ),
+    ],
+    uses: [
+      MoneyFlowStream(
+        kind: MoneyFlowKind.kept,
+        amount: 400,
+        trend: const [300, 300, 300, 300, 300, 400],
+      ),
+      const MoneyFlowStream(
+        kind: MoneyFlowKind.category,
+        name: 'Rent',
+        amount: 500,
+        categories: ['Rent'],
+        trend: [400, 400, 400, 400, 400, 500],
+        usual: 400,
+        previous: 250,
+        payees: [MapEntry('Landlord', 500)],
+        count: 1,
+      ),
+    ],
+    totalIn: 1000,
+    totalOut: 600,
+    trendMonths: [for (var m = 6; m <= 11; m++) DateTime(2026, m)],
+    singleMonth: true,
+  );
+
+  testWidgets('a month names each row against its usual', (tester) async {
+    await pump(tester, history);
+    expect(find.text('25% more than usual'), findsOneWidget);
+  });
+
+  testWidgets('a longer period names each row against the period before', (
+    tester,
+  ) async {
+    final quarter = MoneyFlow(
+      sources: history.sources,
+      uses: history.uses,
+      totalIn: history.totalIn,
+      totalOut: history.totalOut,
+      trendMonths: history.trendMonths,
+    );
+    await pump(tester, quarter);
+    expect(find.text('100% more than before'), findsOneWidget);
+    expect(find.text('25% more than usual'), findsNothing);
+  });
+
+  testWidgets('selecting a stream opens its detail in place of the lists', (
+    tester,
+  ) async {
+    await pump(tester, history);
+    await tester.tap(find.text('Rent'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Went out to'), findsNothing);
+    expect(find.text('Everything'), findsOneWidget);
+    expect(find.text('83% of everything that went out'), findsOneWidget);
+    expect(find.text('Last six months'), findsOneWidget);
+    expect(find.text('What is inside'), findsOneWidget);
+    expect(find.text('Landlord'), findsOneWidget);
+    expect(find.text('See 1 transaction'), findsOneWidget);
+  });
+
+  testWidgets('everything brings back the lists', (tester) async {
+    await pump(tester, history);
+    await tester.tap(find.text('Rent'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Everything'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Went out to'), findsOneWidget);
+    expect(find.text('What is inside'), findsNothing);
+  });
+
+  testWidgets('kept opens from its tally with its share of what came in', (
+    tester,
+  ) async {
+    await pump(tester, history);
+    await tester.tap(find.text('Kept'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('40% of what came in stayed with you'), findsOneWidget);
+    expect(find.text('See 1 transaction'), findsNothing);
+  });
+
+  testWidgets('tapping a segment of the chart selects that stream', (
+    tester,
+  ) async {
+    await pump(tester, _flow, width: 390);
+    // Narrow chart: no labels, so the right-hand nodes sit at the chart's
+    // edge. Rent is the second use, a band of 110px below the kept band.
+    final chart = tester.getRect(find.byType(MoneyFlowChart));
+    await tester.tapAt(Offset(chart.right - 6, chart.top + 150));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Went out to'), findsNothing);
+    expect(find.text('Everything'), findsOneWidget);
+    expect(find.text('83% of everything that went out'), findsOneWidget);
+  });
+
+  testWidgets(
+    'uncategorized money offers to sort the transactions missing one',
+    (tester) async {
+      await pump(
+        tester,
+        const MoneyFlow(
+          sources: [
+            MoneyFlowStream(
+              kind: MoneyFlowKind.category,
+              name: 'Salary',
+              amount: 1000,
+              categories: ['Salary'],
+              count: 1,
+            ),
+          ],
+          uses: [
+            MoneyFlowStream(
+              kind: MoneyFlowKind.other,
+              amount: 300,
+              categories: [''],
+              count: 2,
+            ),
+          ],
+          totalIn: 1000,
+          totalOut: 300,
+        ),
+      );
+      await tester.tap(find.text('Everything else'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Sort 2 transactions'), findsOneWidget);
+      expect(find.text('See 2 transactions'), findsNothing);
+    },
+  );
 }

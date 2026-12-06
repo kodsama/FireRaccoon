@@ -160,6 +160,18 @@ abstract class AppLocalizations {
   /// **'Budgets'**
   String get navBudgets;
 
+  /// No description provided for @navPayees.
+  ///
+  /// In en, this message translates to:
+  /// **'Payees'**
+  String get navPayees;
+
+  /// No description provided for @navCategoriesTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories and tags'**
+  String get navCategoriesTags;
+
   /// No description provided for @navSubscriptions.
   ///
   /// In en, this message translates to:
@@ -442,11 +454,101 @@ abstract class AppLocalizations {
   /// **'More'**
   String get navTabMore;
 
+  /// No description provided for @moreNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything else lives here. Hold any tile to pin it to the tab bar.'**
+  String get moreNote;
+
+  /// No description provided for @moreStatusLowPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Low point {amount}'**
+  String moreStatusLowPoint(String amount);
+
+  /// No description provided for @moreStatusNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net {amount}'**
+  String moreStatusNet(String amount);
+
+  /// No description provided for @moreStatusOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'Owe {amount}'**
+  String moreStatusOwe(String amount);
+
+  /// No description provided for @moreStatusPutAside.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} put aside'**
+  String moreStatusPutAside(String amount);
+
+  /// No description provided for @moreStatusBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {budgeted}'**
+  String moreStatusBudgets(String spent, String budgeted);
+
+  /// No description provided for @moreStatusSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 subscription} other{{count} subscriptions}}'**
+  String moreStatusSubscriptions(int count);
+
+  /// No description provided for @moreStatusPayees.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payee} other{{count} payees}}'**
+  String moreStatusPayees(int count);
+
+  /// No description provided for @moreStatusCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'{categories} categories, {tags} tags'**
+  String moreStatusCategories(int categories, int tags);
+
+  /// No description provided for @moreStatusHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo and redo'**
+  String get moreStatusHistory;
+
+  /// No description provided for @moreStatusSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Formats, server, backups'**
+  String get moreStatusSettings;
+
   /// No description provided for @navTabAdd.
   ///
   /// In en, this message translates to:
   /// **'Add a transaction'**
   String get navTabAdd;
+
+  /// No description provided for @greetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get greetingMorning;
+
+  /// No description provided for @greetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get greetingAfternoon;
+
+  /// No description provided for @greetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get greetingEvening;
+
+  /// No description provided for @addButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addButton;
 
   /// No description provided for @textSize.
   ///
@@ -1288,6 +1390,24 @@ abstract class AppLocalizations {
   /// **'until {date}, {days, plural, =1{1 day away} other{{days} days away}}'**
   String pulseUntil(String date, int days);
 
+  /// No description provided for @pulseEverydayAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday account'**
+  String get pulseEverydayAccount;
+
+  /// No description provided for @pulseSavedInJar.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} saved in the jar'**
+  String pulseSavedInJar(String amount);
+
+  /// No description provided for @pulseSafeHero.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a day is safe to spend until {date}'**
+  String pulseSafeHero(String amount, String date);
+
   /// No description provided for @pulseNextDays.
   ///
   /// In en, this message translates to:
@@ -1389,6 +1509,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{cameIn} came in and {wentOut} went out.'**
   String moneyFlowSummary(String cameIn, String wentOut);
+
+  /// No description provided for @moneyFlowEverything.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything'**
+  String get moneyFlowEverything;
+
+  /// No description provided for @moneyFlowShareIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of everything that came in'**
+  String moneyFlowShareIn(int percent);
+
+  /// No description provided for @moneyFlowShareOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of everything that went out'**
+  String moneyFlowShareOut(int percent);
+
+  /// No description provided for @moneyFlowShareKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of what came in stayed with you'**
+  String moneyFlowShareKept(int percent);
+
+  /// No description provided for @moneyFlowLastSixMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Last six months'**
+  String get moneyFlowLastSixMonths;
+
+  /// No description provided for @moneyFlowWhatIsInside.
+  ///
+  /// In en, this message translates to:
+  /// **'What is inside'**
+  String get moneyFlowWhatIsInside;
+
+  /// No description provided for @moneyFlowSeeTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{See 1 transaction} other{See {count} transactions}}'**
+  String moneyFlowSeeTransactions(int count);
+
+  /// No description provided for @moneyFlowSortTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Sort 1 transaction} other{Sort {count} transactions}}'**
+  String moneyFlowSortTransactions(int count);
+
+  /// No description provided for @moneyFlowAverageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction, {average} on average} other{{count} transactions, {average} on average}}'**
+  String moneyFlowAverageNote(int count, String average);
+
+  /// No description provided for @moneyFlowVsUsualSame.
+  ///
+  /// In en, this message translates to:
+  /// **'About usual'**
+  String get moneyFlowVsUsualSame;
+
+  /// No description provided for @moneyFlowVsUsualUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% more than usual'**
+  String moneyFlowVsUsualUp(int percent);
+
+  /// No description provided for @moneyFlowVsUsualDown.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% less than usual'**
+  String moneyFlowVsUsualDown(int percent);
+
+  /// No description provided for @moneyFlowVsPreviousSame.
+  ///
+  /// In en, this message translates to:
+  /// **'About the same as before'**
+  String get moneyFlowVsPreviousSame;
+
+  /// No description provided for @moneyFlowVsPreviousUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% more than before'**
+  String moneyFlowVsPreviousUp(int percent);
+
+  /// No description provided for @moneyFlowVsPreviousDown.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% less than before'**
+  String moneyFlowVsPreviousDown(int percent);
 
   /// No description provided for @noSpendingThisMonth.
   ///
@@ -2277,6 +2487,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sort it'**
   String get categoriesSortIt;
+
+  /// No description provided for @raccoonNoteAvatarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'A note from the raccoon'**
+  String get raccoonNoteAvatarLabel;
+
+  /// No description provided for @raccoonNoteTagTidy.
+  ///
+  /// In en, this message translates to:
+  /// **'Tidy up'**
+  String get raccoonNoteTagTidy;
+
+  /// No description provided for @raccoonNoteTagPace.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the pace'**
+  String get raccoonNoteTagPace;
+
+  /// No description provided for @raccoonNoteTagJar.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost there'**
+  String get raccoonNoteTagJar;
+
+  /// No description provided for @raccoonNoteTidyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorting them makes every figure here sharper.'**
+  String get raccoonNoteTidyBody;
+
+  /// No description provided for @raccoonNoteSortNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort them now'**
+  String get raccoonNoteSortNow;
+
+  /// No description provided for @raccoonNoteJarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of {name} saved'**
+  String raccoonNoteJarTitle(int percent, String name);
+
+  /// No description provided for @raccoonNoteJarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left to reach the target.'**
+  String raccoonNoteJarBody(String amount);
+
+  /// No description provided for @raccoonNoteJarCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Look inside the jar'**
+  String get raccoonNoteJarCta;
+
+  /// No description provided for @raccoonNotePaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending runs ahead of the month'**
+  String get raccoonNotePaceTitle;
+
+  /// No description provided for @raccoonNotePaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} more is spent than the month has earned so far.'**
+  String raccoonNotePaceBody(String amount);
+
+  /// No description provided for @raccoonNotePaceCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Open budgets'**
+  String get raccoonNotePaceCta;
+
+  /// No description provided for @raccoonNoteCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Next note, {index} of {total}'**
+  String raccoonNoteCounter(int index, int total);
 
   /// No description provided for @categoriesMoneyOut.
   ///

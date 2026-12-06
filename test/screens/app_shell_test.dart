@@ -67,6 +67,14 @@ void main() {
               path: '/budgets',
               builder: (context, state) => const Text('Budgets Content'),
             ),
+            GoRoute(
+              path: '/projection',
+              builder: (context, state) => const Text('Projection Content'),
+            ),
+            GoRoute(
+              path: '/more',
+              builder: (context, state) => const Text('More Content'),
+            ),
           ],
         ),
       ],
@@ -384,7 +392,7 @@ void main() {
     expect(GoRouterState.of(context).uri.queryParameters['q'], 'savings');
   });
 
-  testWidgets('AppShell hides the sidebar behind a drawer on small screens', (
+  testWidgets('More opens the More page instead of the drawer on phones', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(500, 900);
@@ -394,20 +402,28 @@ void main() {
     await tester.pumpWidget(await buildTestApp());
     await tester.pumpAndSettle();
 
-    // More, in the bottom bar, is the way in; destinations are not inline.
-    expect(find.byIcon(LucideIcons.menu), findsOneWidget);
     expect(find.text('Accounts'), findsNothing);
 
-    // Opening the drawer reveals the destinations.
     await tester.tap(find.byIcon(LucideIcons.menu));
     await tester.pumpAndSettle();
-    expect(find.text('Accounts'), findsWidgets);
-
-    // Tapping Accounts child item navigates and closes the drawer.
-    await tester.tap(find.text('Accounts').last);
-    await tester.pumpAndSettle();
-    expect(find.text('Accounts Content'), findsOneWidget);
+    expect(find.text('More Content'), findsOneWidget);
     expect(find.text('Accounts'), findsNothing);
+  });
+
+  testWidgets('a page pinned to the tab bar takes the free slot', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(await buildTestApp({'phoneTabPin': 'projection'}));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Budgets'), findsNothing);
+    await tester.tap(find.text('Projection'));
+    await tester.pumpAndSettle();
+    expect(find.text('Projection Content'), findsOneWidget);
   });
 
   testWidgets('the sidebar groups pages into three named sections', (

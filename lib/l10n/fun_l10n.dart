@@ -53,6 +53,8 @@ class FunL10n {
   String get tabAccounts => _pick(l10n.tabAccounts, l10n.tabAccountsRaccoon);
   String get tabFocus => _pick(l10n.tabFocus, l10n.tabFocusRaccoon);
   String get totalBalance => _pick(l10n.totalBalance, l10n.totalBalanceRaccoon);
+  String get everydayAccount =>
+      _pick(l10n.pulseEverydayAccount, 'Everyday Stash');
   String get netWorth => _pick(l10n.netWorth, l10n.netWorthRaccoon);
   String get search => _pick(l10n.search, l10n.searchRaccoon);
 

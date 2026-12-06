@@ -24,6 +24,7 @@ import '../screens/categories_tags_screen.dart';
 import '../screens/category_detail_screen.dart';
 import '../screens/payees_screen.dart';
 import 'category_detail_route.dart';
+import '../screens/more_screen.dart';
 import 'stats_route.dart';
 
 /// Decides whether a navigation to [matchedLocation] must be redirected
@@ -184,6 +185,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/history',
             builder: (context, state) => const HistoryScreen(),
+          ),
+          GoRoute(
+            path: MoreScreen.path,
+            builder: (context, state) => const MoreScreen(),
           ),
         ],
       ),

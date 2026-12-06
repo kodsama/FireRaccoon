@@ -37,6 +37,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navBudgets => '预算';
 
   @override
+  String get navPayees => '收款方';
+
+  @override
+  String get navCategoriesTags => '分类和标签';
+
+  @override
   String get navSubscriptions => '订阅与定期';
 
   @override
@@ -187,7 +193,80 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navTabMore => '更多';
 
   @override
+  String get moreNote => '其他内容都在这里。长按任意卡片，可将其固定到底部标签栏。';
+
+  @override
+  String moreStatusLowPoint(String amount) {
+    return '最低点 $amount';
+  }
+
+  @override
+  String moreStatusNet(String amount) {
+    return '净值 $amount';
+  }
+
+  @override
+  String moreStatusOwe(String amount) {
+    return '欠款 $amount';
+  }
+
+  @override
+  String moreStatusPutAside(String amount) {
+    return '已存 $amount';
+  }
+
+  @override
+  String moreStatusBudgets(String spent, String budgeted) {
+    return '$spent / $budgeted';
+  }
+
+  @override
+  String moreStatusSubscriptions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个订阅',
+      one: '1 个订阅',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusPayees(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个收款方',
+      one: '1 个收款方',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusCategories(int categories, int tags) {
+    return '$categories 个分类，$tags 个标签';
+  }
+
+  @override
+  String get moreStatusHistory => '撤销和重做';
+
+  @override
+  String get moreStatusSettings => '格式、服务器、备份';
+
+  @override
   String get navTabAdd => '添加交易';
+
+  @override
+  String get greetingMorning => '早上好';
+
+  @override
+  String get greetingAfternoon => '下午好';
+
+  @override
+  String get greetingEvening => '晚上好';
+
+  @override
+  String get addButton => '添加';
 
   @override
   String get textSize => '文字大小';
@@ -637,6 +716,19 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get pulseEverydayAccount => '日常账户';
+
+  @override
+  String pulseSavedInJar(String amount) {
+    return '储蓄罐里已存 $amount';
+  }
+
+  @override
+  String pulseSafeHero(String amount, String date) {
+    return '到 $date 为止，每天可放心花 $amount';
+  }
+
+  @override
   String pulseNextDays(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -707,6 +799,71 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String moneyFlowSummary(String cameIn, String wentOut) {
     return '收入 $cameIn，支出 $wentOut。';
+  }
+
+  @override
+  String get moneyFlowEverything => '全部';
+
+  @override
+  String moneyFlowShareIn(int percent) {
+    return '占全部收入的$percent%';
+  }
+
+  @override
+  String moneyFlowShareOut(int percent) {
+    return '占全部支出的$percent%';
+  }
+
+  @override
+  String moneyFlowShareKept(int percent) {
+    return '收入中有$percent%留了下来';
+  }
+
+  @override
+  String get moneyFlowLastSixMonths => '最近六个月';
+
+  @override
+  String get moneyFlowWhatIsInside => '明细';
+
+  @override
+  String moneyFlowSeeTransactions(int count) {
+    return '查看$count笔交易';
+  }
+
+  @override
+  String moneyFlowSortTransactions(int count) {
+    return '整理$count笔交易';
+  }
+
+  @override
+  String moneyFlowAverageNote(int count, String average) {
+    return '$count笔，平均$average';
+  }
+
+  @override
+  String get moneyFlowVsUsualSame => '与平时相当';
+
+  @override
+  String moneyFlowVsUsualUp(int percent) {
+    return '比平时多$percent%';
+  }
+
+  @override
+  String moneyFlowVsUsualDown(int percent) {
+    return '比平时少$percent%';
+  }
+
+  @override
+  String get moneyFlowVsPreviousSame => '与之前相当';
+
+  @override
+  String moneyFlowVsPreviousUp(int percent) {
+    return '比之前多$percent%';
+  }
+
+  @override
+  String moneyFlowVsPreviousDown(int percent) {
+    return '比之前少$percent%';
   }
 
   @override
@@ -1206,6 +1363,53 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get categoriesSortIt => '去整理';
+
+  @override
+  String get raccoonNoteAvatarLabel => '浣熊留的便签';
+
+  @override
+  String get raccoonNoteTagTidy => '整理一下';
+
+  @override
+  String get raccoonNoteTagPace => '留意节奏';
+
+  @override
+  String get raccoonNoteTagJar => '快到了';
+
+  @override
+  String get raccoonNoteTidyBody => '整理之后，这里的每个数字都会更准确。';
+
+  @override
+  String get raccoonNoteSortNow => '现在整理';
+
+  @override
+  String raccoonNoteJarTitle(int percent, String name) {
+    return '$name已存到 $percent%';
+  }
+
+  @override
+  String raccoonNoteJarBody(String amount) {
+    return '距离目标还差 $amount。';
+  }
+
+  @override
+  String get raccoonNoteJarCta => '看看存钱罐';
+
+  @override
+  String get raccoonNotePaceTitle => '支出快过本月进度';
+
+  @override
+  String raccoonNotePaceBody(String amount) {
+    return '相比本月已过去的进度，多花了 $amount。';
+  }
+
+  @override
+  String get raccoonNotePaceCta => '打开预算';
+
+  @override
+  String raccoonNoteCounter(int index, int total) {
+    return '下一条便签，第 $index 条，共 $total 条';
+  }
 
   @override
   String get categoriesMoneyOut => '支出';

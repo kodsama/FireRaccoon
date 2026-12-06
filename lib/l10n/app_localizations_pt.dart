@@ -37,6 +37,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get navBudgets => 'Orçamentos';
 
   @override
+  String get navPayees => 'Beneficiários';
+
+  @override
+  String get navCategoriesTags => 'Categorias e etiquetas';
+
+  @override
   String get navSubscriptions => 'Subscriptions & Recurring';
 
   @override
@@ -188,7 +194,81 @@ class AppLocalizationsPt extends AppLocalizations {
   String get navTabMore => 'Mais';
 
   @override
+  String get moreNote =>
+      'O resto fica aqui. Segure qualquer bloco para fixá-lo na barra de abas.';
+
+  @override
+  String moreStatusLowPoint(String amount) {
+    return 'Ponto baixo $amount';
+  }
+
+  @override
+  String moreStatusNet(String amount) {
+    return 'Líquido $amount';
+  }
+
+  @override
+  String moreStatusOwe(String amount) {
+    return 'Deve $amount';
+  }
+
+  @override
+  String moreStatusPutAside(String amount) {
+    return '$amount guardados';
+  }
+
+  @override
+  String moreStatusBudgets(String spent, String budgeted) {
+    return '$spent de $budgeted';
+  }
+
+  @override
+  String moreStatusSubscriptions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count assinaturas',
+      one: '1 assinatura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusPayees(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count beneficiários',
+      one: '1 beneficiário',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusCategories(int categories, int tags) {
+    return '$categories categorias, $tags etiquetas';
+  }
+
+  @override
+  String get moreStatusHistory => 'Desfazer e refazer';
+
+  @override
+  String get moreStatusSettings => 'Formatos, servidor, backups';
+
+  @override
   String get navTabAdd => 'Adicionar uma transação';
+
+  @override
+  String get greetingMorning => 'Bom dia';
+
+  @override
+  String get greetingAfternoon => 'Boa tarde';
+
+  @override
+  String get greetingEvening => 'Boa noite';
+
+  @override
+  String get addButton => 'Adicionar';
 
   @override
   String get textSize => 'Tamanho do texto';
@@ -642,6 +722,19 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get pulseEverydayAccount => 'Conta do dia a dia';
+
+  @override
+  String pulseSavedInJar(String amount) {
+    return '$amount guardados no pote';
+  }
+
+  @override
+  String pulseSafeHero(String amount, String date) {
+    return '$amount por dia pode gastar até $date';
+  }
+
+  @override
   String pulseNextDays(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -714,6 +807,89 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String moneyFlowSummary(String cameIn, String wentOut) {
     return 'Entraram $cameIn e saíram $wentOut.';
+  }
+
+  @override
+  String get moneyFlowEverything => 'Tudo';
+
+  @override
+  String moneyFlowShareIn(int percent) {
+    return '$percent% de tudo que entrou';
+  }
+
+  @override
+  String moneyFlowShareOut(int percent) {
+    return '$percent% de tudo que saiu';
+  }
+
+  @override
+  String moneyFlowShareKept(int percent) {
+    return '$percent% do que entrou ficou com você';
+  }
+
+  @override
+  String get moneyFlowLastSixMonths => 'Últimos seis meses';
+
+  @override
+  String get moneyFlowWhatIsInside => 'O que está incluído';
+
+  @override
+  String moneyFlowSeeTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ver $count transações',
+      one: 'Ver 1 transação',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moneyFlowSortTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Organizar $count transações',
+      one: 'Organizar 1 transação',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moneyFlowAverageNote(int count, String average) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transações, $average em média',
+      one: '1 transação, $average em média',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moneyFlowVsUsualSame => 'Como de costume';
+
+  @override
+  String moneyFlowVsUsualUp(int percent) {
+    return '$percent% a mais que o habitual';
+  }
+
+  @override
+  String moneyFlowVsUsualDown(int percent) {
+    return '$percent% a menos que o habitual';
+  }
+
+  @override
+  String get moneyFlowVsPreviousSame => 'Quase igual ao anterior';
+
+  @override
+  String moneyFlowVsPreviousUp(int percent) {
+    return '$percent% a mais que antes';
+  }
+
+  @override
+  String moneyFlowVsPreviousDown(int percent) {
+    return '$percent% a menos que antes';
   }
 
   @override
@@ -1223,6 +1399,54 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get categoriesSortIt => 'Resolver';
+
+  @override
+  String get raccoonNoteAvatarLabel => 'Um recado do guaxinim';
+
+  @override
+  String get raccoonNoteTagTidy => 'Arrumação';
+
+  @override
+  String get raccoonNoteTagPace => 'Atenção ao ritmo';
+
+  @override
+  String get raccoonNoteTagJar => 'Quase lá';
+
+  @override
+  String get raccoonNoteTidyBody =>
+      'Resolvê-las deixa todos os números daqui mais precisos.';
+
+  @override
+  String get raccoonNoteSortNow => 'Resolver agora';
+
+  @override
+  String raccoonNoteJarTitle(int percent, String name) {
+    return '$percent% de $name guardados';
+  }
+
+  @override
+  String raccoonNoteJarBody(String amount) {
+    return 'Faltam $amount para atingir a meta.';
+  }
+
+  @override
+  String get raccoonNoteJarCta => 'Ver dentro do pote';
+
+  @override
+  String get raccoonNotePaceTitle => 'Os gastos estão à frente do mês';
+
+  @override
+  String raccoonNotePaceBody(String amount) {
+    return 'Gastou-se $amount a mais do que o mês permitiu até agora.';
+  }
+
+  @override
+  String get raccoonNotePaceCta => 'Abrir orçamentos';
+
+  @override
+  String raccoonNoteCounter(int index, int total) {
+    return 'Próximo recado, $index de $total';
+  }
 
   @override
   String get categoriesMoneyOut => 'Dinheiro que saiu';

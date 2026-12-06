@@ -27,7 +27,9 @@ import '../widgets/person_selector_widget.dart';
 import '../widgets/fun_decorated_surface.dart';
 import '../utils/create_flows.dart';
 import '../widgets/autocomplete_text_field.dart';
+import '../models/phone_destinations.dart';
 import '../models/side_menu_config.dart';
+import '../providers/phone_tab_pin_provider.dart';
 import '../providers/side_menu_config_provider.dart';
 import '../providers/stats_layout_provider.dart';
 import '../router/budgets_route.dart';
@@ -36,10 +38,8 @@ import '../router/stats_route.dart';
 import '../router/transactions_route.dart';
 import '../widgets/period_selector.dart';
 import '../router/route_query.dart';
-
-/// Below this width the sidebar is hidden behind a drawer and content uses
-/// the full width (stacking cards vertically).
-const double kSidebarBreakpoint = 768;
+import '../utils/layout_breakpoints.dart';
+import 'more_screen.dart';
 
 /// Whether the sidebar is the full menu or the narrow rail, remembered.
 ///
@@ -179,9 +179,7 @@ class _AppShellState extends ConsumerState<AppShell> {
               ? Drawer(width: 246, child: _Sidebar(inDrawer: true))
               : null,
           bottomNavigationBar: isMobile
-              ? _PhoneTabBar(
-                  onMore: () => _scaffoldKey.currentState?.openDrawer(),
-                )
+              ? _PhoneTabBar(onMore: () => context.go(MoreScreen.path))
               : null,
           // The shell draws its own header instead of an AppBar, and a Scaffold
           // body fills the window: on a phone that put the menu, the search and
@@ -249,6 +247,8 @@ class _PhoneTabBar extends ConsumerWidget {
     final l10n = context.l10n;
     final path = GoRouterState.of(context).uri.path;
     final primary = Theme.of(context).colorScheme.primary;
+    final fun = context.funL10n(ref.watch(themeProvider).isRaccoonMode);
+    final pinned = phoneDestinationById(ref.watch(phoneTabPinProvider))!;
 
     Widget tab(String label, IconData icon, VoidCallback onTap, bool active) {
       final fg = active
@@ -357,12 +357,17 @@ class _PhoneTabBar extends ConsumerWidget {
                 ),
               ),
               tab(
-                l10n.navBudgets,
-                LucideIcons.target,
-                () => context.go('/budgets'),
-                on('/budgets'),
+                pinned.title(fun),
+                getLucideIcon(pinned.iconName),
+                () => context.go(pinned.route),
+                on(pinned.route),
               ),
-              tab(l10n.navTabMore, LucideIcons.menu, onMore, false),
+              tab(
+                l10n.navTabMore,
+                LucideIcons.menu,
+                onMore,
+                on(MoreScreen.path),
+              ),
             ],
           ),
         ),
@@ -1049,6 +1054,7 @@ class _HeaderState extends ConsumerState<_Header> {
     if (location.startsWith('/projection')) title = fun.navProjection;
     if (location.startsWith('/history')) title = fun.navHistory;
     if (location.startsWith('/settings')) title = fun.navSettings;
+    if (location.startsWith(MoreScreen.path)) title = l10n.navTabMore;
 
     final isMobile = widget.isMobile;
 

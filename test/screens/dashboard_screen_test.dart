@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
@@ -101,6 +102,7 @@ final _sampleBudgets = [
 Future<Widget> buildTestApp({
   bool raccoonMode = false,
   String initialLocation = '/',
+  List<Transaction>? transactions,
 }) async {
   SharedPreferences.setMockInitialValues({'isRaccoonMode': raccoonMode});
   final prefs = await SharedPreferences.getInstance();
@@ -145,7 +147,7 @@ Future<Widget> buildTestApp({
     overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
       transactionsProvider.overrideWith(
-        () => FixedTransactionsNotifier(_sampleTransactions),
+        () => FixedTransactionsNotifier(transactions ?? _sampleTransactions),
       ),
       accountsProvider.overrideWith(
         () => FixedAccountsNotifier(_sampleAccounts),
@@ -183,7 +185,51 @@ Future<Widget> buildTestApp({
   );
 }
 
+// Thursday 3 December 2026, so the header's date is fixed as well as the hour.
+Future<void> _atHour(int hour, Future<void> Function() body) {
+  return withClock(Clock.fixed(DateTime(2026, 12, 3, hour)), body);
+}
+
 void main() {
+  for (final (hour, greeting) in [
+    (9, 'Good morning'),
+    (14, 'Good afternoon'),
+    (21, 'Good evening'),
+  ]) {
+    testWidgets('the header greets by local time: $greeting', (tester) {
+      return _atHour(hour, () async {
+        tester.view.physicalSize = const Size(1400, 900);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+
+        await tester.pumpWidget(await buildTestApp());
+        await tester.pumpAndSettle();
+
+        expect(find.text(greeting), findsOneWidget);
+        expect(find.text('Thursday, Dec 3'), findsOneWidget);
+      });
+    });
+  }
+
+  testWidgets('the header Add button opens the new transaction dialog', (
+    tester,
+  ) {
+    return _atHour(9, () async {
+      tester.view.physicalSize = const Size(1400, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      await tester.pumpWidget(await buildTestApp());
+      await tester.pumpAndSettle();
+      expect(find.byType(Dialog), findsNothing);
+
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Add'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(Dialog), findsOneWidget);
+    });
+  });
+
   testWidgets('DashboardScreen renders KPIs from live data in normal mode', (
     tester,
   ) async {
@@ -198,12 +244,52 @@ void main() {
     expect(find.text('Safe to spend'), findsOneWidget);
     expect(find.text('Budgets this month'), findsOneWidget);
     expect(find.text('Lowest point ahead'), findsOneWidget);
-    expect(find.textContaining('€2,500.00'), findsWidgets);
+    expect(find.text('Everyday account'), findsOneWidget);
+    expect(find.text('€2,500'), findsWidgets);
     // How the period went, in the money flow card.
     expect(find.text('Where it came from, where it went'), findsOneWidget);
     expect(find.text('€1,200'), findsWidgets);
     expect(find.text('€45'), findsWidgets);
     expect(find.text('Salary'), findsWidgets);
+  });
+
+  testWidgets('raccoon note sends an uncategorised transaction to the list', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1400, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      await buildTestApp(
+        transactions: [
+          Transaction(
+            id: 'uncat',
+            type: 'withdrawal',
+            date: _sampleDay(4, hour: 9),
+            amount: 80,
+            description: 'Unknown shop',
+            sourceName: 'Checking',
+            destinationName: 'Shop',
+            categoryName: '',
+            currencySymbol: '€',
+            currencyCode: 'EUR',
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // The sample budgets are running ahead of the month, so their note leads.
+    expect(find.text('Spending runs ahead of the month'), findsOneWidget);
+    await tester.tap(find.text('Next note, 1 of 2'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 transaction needs a category.'), findsOneWidget);
+    await tester.tap(find.text('Sort them now'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Transactions'), findsOneWidget);
   });
 
   testWidgets('DashboardScreen renders KPIs correctly in Raccoon mode', (
@@ -216,7 +302,7 @@ void main() {
     await tester.pumpWidget(await buildTestApp(raccoonMode: true));
     await tester.pumpAndSettle();
 
-    expect(find.text('Full Stash'), findsOneWidget);
+    expect(find.text('Everyday Stash'), findsOneWidget);
   });
 
   testWidgets('Dashboard toggles layouts', (tester) async {
@@ -300,7 +386,7 @@ void main() {
     await tester.pumpWidget(await buildTestApp());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Total balance'));
+    await tester.tap(find.text('Everyday account'));
     await tester.pumpAndSettle();
     expect(find.text('Transactions'), findsOneWidget);
 

@@ -9,6 +9,8 @@
   "navAccounts": "Accounts",
   "navTransactions": "Transactions",
   "navBudgets": "Budgets",
+  "navPayees": "Payees",
+  "navCategoriesTags": "Categories and tags",
   "navSubscriptions": "Subscriptions & Recurring",
   "navPiggyBanks": "Piggy banks",
   "navLiabilities": "Liabilities",
@@ -87,7 +89,84 @@
   "navTabHome": "Home",
   "navTabActivity": "Activity",
   "navTabMore": "More",
+  "moreNote": "Everything else lives here. Hold any tile to pin it to the tab bar.",
+  "moreStatusLowPoint": "Low point {amount}",
+  "@moreStatusLowPoint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moreStatusNet": "Net {amount}",
+  "@moreStatusNet": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moreStatusOwe": "Owe {amount}",
+  "@moreStatusOwe": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moreStatusPutAside": "{amount} put aside",
+  "@moreStatusPutAside": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moreStatusBudgets": "{spent} of {budgeted}",
+  "@moreStatusBudgets": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budgeted": {
+        "type": "String"
+      }
+    }
+  },
+  "moreStatusSubscriptions": "{count, plural, =1{1 subscription} other{{count} subscriptions}}",
+  "@moreStatusSubscriptions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreStatusPayees": "{count, plural, =1{1 payee} other{{count} payees}}",
+  "@moreStatusPayees": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreStatusCategories": "{categories} categories, {tags} tags",
+  "@moreStatusCategories": {
+    "placeholders": {
+      "categories": {
+        "type": "int"
+      },
+      "tags": {
+        "type": "int"
+      }
+    }
+  },
+  "moreStatusHistory": "Undo and redo",
+  "moreStatusSettings": "Formats, server, backups",
   "navTabAdd": "Add a transaction",
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "addButton": "Add",
   "textSize": "Text size",
   "textSizeSubtitle": "Bigger text everywhere. Layouts reflow to fit.",
   "textSizeStandard": "Standard",
@@ -308,6 +387,26 @@
       }
     }
   },
+  "pulseEverydayAccount": "Everyday account",
+  "pulseSavedInJar": "{amount} saved in the jar",
+  "pulseSafeHero": "{amount} a day is safe to spend until {date}",
+  "@pulseSavedInJar": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@pulseSafeHero": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "pulseNextDays": "{days, plural, =1{for the next day} other{for the next {days} days}}",
   "@pulseNextDays": {
     "placeholders": {
@@ -370,6 +469,94 @@
       },
       "wentOut": {
         "type": "String"
+      }
+    }
+  },
+  "moneyFlowEverything": "Everything",
+  "moneyFlowShareIn": "{percent}% of everything that came in",
+  "@moneyFlowShareIn": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowShareOut": "{percent}% of everything that went out",
+  "@moneyFlowShareOut": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowShareKept": "{percent}% of what came in stayed with you",
+  "@moneyFlowShareKept": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowLastSixMonths": "Last six months",
+  "moneyFlowWhatIsInside": "What is inside",
+  "moneyFlowSeeTransactions": "{count, plural, =1{See 1 transaction} other{See {count} transactions}}",
+  "@moneyFlowSeeTransactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowSortTransactions": "{count, plural, =1{Sort 1 transaction} other{Sort {count} transactions}}",
+  "@moneyFlowSortTransactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowAverageNote": "{count, plural, =1{1 transaction, {average} on average} other{{count} transactions, {average} on average}}",
+  "@moneyFlowAverageNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "average": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyFlowVsUsualSame": "About usual",
+  "moneyFlowVsUsualUp": "{percent}% more than usual",
+  "@moneyFlowVsUsualUp": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowVsUsualDown": "{percent}% less than usual",
+  "@moneyFlowVsUsualDown": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowVsPreviousSame": "About the same as before",
+  "moneyFlowVsPreviousUp": "{percent}% more than before",
+  "@moneyFlowVsPreviousUp": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowVsPreviousDown": "{percent}% less than before",
+  "@moneyFlowVsPreviousDown": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
       }
     }
   },
@@ -700,6 +887,53 @@
     }
   },
   "categoriesSortIt": "Sort it",
+  "raccoonNoteAvatarLabel": "A note from the raccoon",
+  "raccoonNoteTagTidy": "Tidy up",
+  "raccoonNoteTagPace": "Watch the pace",
+  "raccoonNoteTagJar": "Almost there",
+  "raccoonNoteTidyBody": "Sorting them makes every figure here sharper.",
+  "raccoonNoteSortNow": "Sort them now",
+  "raccoonNoteJarTitle": "{percent}% of {name} saved",
+  "@raccoonNoteJarTitle": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "raccoonNoteJarBody": "{amount} left to reach the target.",
+  "@raccoonNoteJarBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "raccoonNoteJarCta": "Look inside the jar",
+  "raccoonNotePaceTitle": "Spending runs ahead of the month",
+  "raccoonNotePaceBody": "{amount} more is spent than the month has earned so far.",
+  "@raccoonNotePaceBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "raccoonNotePaceCta": "Open budgets",
+  "raccoonNoteCounter": "Next note, {index} of {total}",
+  "@raccoonNoteCounter": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "categoriesMoneyOut": "Money out",
   "categoriesMoneyIn": "Money in",
   "categoriesUsual": "usual {amount}",

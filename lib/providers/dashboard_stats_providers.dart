@@ -117,6 +117,8 @@ final moneyFlowProvider = Provider.autoDispose
       return computeMoneyFlow(
         _transactionsForPeriod(ref, period),
         context.range,
+        comparison: context.comparison,
+        now: clock.now(),
       );
     });
 

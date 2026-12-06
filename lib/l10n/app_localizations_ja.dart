@@ -37,6 +37,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get navBudgets => '予算';
 
   @override
+  String get navPayees => '支払先';
+
+  @override
+  String get navCategoriesTags => 'カテゴリとタグ';
+
+  @override
   String get navSubscriptions => 'サブスクリプションと定期取引';
 
   @override
@@ -187,7 +193,80 @@ class AppLocalizationsJa extends AppLocalizations {
   String get navTabMore => 'その他';
 
   @override
+  String get moreNote => 'そのほかはここにあります。タイルを長押しすると、タブバーに固定できます。';
+
+  @override
+  String moreStatusLowPoint(String amount) {
+    return '最低残高 $amount';
+  }
+
+  @override
+  String moreStatusNet(String amount) {
+    return '純資産 $amount';
+  }
+
+  @override
+  String moreStatusOwe(String amount) {
+    return '残債 $amount';
+  }
+
+  @override
+  String moreStatusPutAside(String amount) {
+    return '$amount を積立中';
+  }
+
+  @override
+  String moreStatusBudgets(String spent, String budgeted) {
+    return '$spent / $budgeted';
+  }
+
+  @override
+  String moreStatusSubscriptions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件のサブスクリプション',
+      one: '1件のサブスクリプション',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusPayees(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件の支払先',
+      one: '1件の支払先',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusCategories(int categories, int tags) {
+    return 'カテゴリ$categories件、タグ$tags件';
+  }
+
+  @override
+  String get moreStatusHistory => '元に戻す・やり直し';
+
+  @override
+  String get moreStatusSettings => '形式、サーバー、バックアップ';
+
+  @override
   String get navTabAdd => '取引を追加';
+
+  @override
+  String get greetingMorning => 'おはようございます';
+
+  @override
+  String get greetingAfternoon => 'こんにちは';
+
+  @override
+  String get greetingEvening => 'こんばんは';
+
+  @override
+  String get addButton => '追加';
 
   @override
   String get textSize => '文字サイズ';
@@ -637,6 +716,19 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get pulseEverydayAccount => '普段使いの口座';
+
+  @override
+  String pulseSavedInJar(String amount) {
+    return '貯金箱に $amount 貯まっています';
+  }
+
+  @override
+  String pulseSafeHero(String amount, String date) {
+    return '$date まで 1日 $amount 使えます';
+  }
+
+  @override
   String pulseNextDays(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -707,6 +799,71 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String moneyFlowSummary(String cameIn, String wentOut) {
     return '$cameIn が入り、$wentOut が出ました。';
+  }
+
+  @override
+  String get moneyFlowEverything => 'すべて';
+
+  @override
+  String moneyFlowShareIn(int percent) {
+    return '入ってきたお金の$percent%';
+  }
+
+  @override
+  String moneyFlowShareOut(int percent) {
+    return '使ったお金の$percent%';
+  }
+
+  @override
+  String moneyFlowShareKept(int percent) {
+    return '入ってきたお金のうち$percent%が手元に残りました';
+  }
+
+  @override
+  String get moneyFlowLastSixMonths => '直近6か月';
+
+  @override
+  String get moneyFlowWhatIsInside => '内訳';
+
+  @override
+  String moneyFlowSeeTransactions(int count) {
+    return '$count件の取引を見る';
+  }
+
+  @override
+  String moneyFlowSortTransactions(int count) {
+    return '$count件の取引を分類する';
+  }
+
+  @override
+  String moneyFlowAverageNote(int count, String average) {
+    return '$count件・平均$average';
+  }
+
+  @override
+  String get moneyFlowVsUsualSame => 'いつも通り';
+
+  @override
+  String moneyFlowVsUsualUp(int percent) {
+    return 'いつもより$percent%多い';
+  }
+
+  @override
+  String moneyFlowVsUsualDown(int percent) {
+    return 'いつもより$percent%少ない';
+  }
+
+  @override
+  String get moneyFlowVsPreviousSame => '前と同じくらい';
+
+  @override
+  String moneyFlowVsPreviousUp(int percent) {
+    return '前より$percent%多い';
+  }
+
+  @override
+  String moneyFlowVsPreviousDown(int percent) {
+    return '前より$percent%少ない';
   }
 
   @override
@@ -1207,6 +1364,53 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get categoriesSortIt => '整理する';
+
+  @override
+  String get raccoonNoteAvatarLabel => 'アライグマからのメモ';
+
+  @override
+  String get raccoonNoteTagTidy => '整理しよう';
+
+  @override
+  String get raccoonNoteTagPace => 'ペースに注意';
+
+  @override
+  String get raccoonNoteTagJar => 'もう少し';
+
+  @override
+  String get raccoonNoteTidyBody => '整理すると、ここのすべての数字がより正確になります。';
+
+  @override
+  String get raccoonNoteSortNow => '今すぐ整理';
+
+  @override
+  String raccoonNoteJarTitle(int percent, String name) {
+    return '$nameの$percent%が貯まりました';
+  }
+
+  @override
+  String raccoonNoteJarBody(String amount) {
+    return '目標まであと$amountです。';
+  }
+
+  @override
+  String get raccoonNoteJarCta => '貯金箱を見る';
+
+  @override
+  String get raccoonNotePaceTitle => '支出が月のペースを超えています';
+
+  @override
+  String raccoonNotePaceBody(String amount) {
+    return 'これまでの月の進み具合より$amount多く使っています。';
+  }
+
+  @override
+  String get raccoonNotePaceCta => '予算を開く';
+
+  @override
+  String raccoonNoteCounter(int index, int total) {
+    return '次のメモ、$index件目（全$total件）';
+  }
 
   @override
   String get categoriesMoneyOut => '出ていくお金';

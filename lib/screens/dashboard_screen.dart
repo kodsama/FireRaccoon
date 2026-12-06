@@ -10,19 +10,25 @@ import '../providers/data_providers.dart';
 import '../router/accounts_route.dart';
 import '../router/budgets_route.dart';
 import '../router/dashboard_route.dart';
+import '../router/piggy_banks_route.dart';
 import '../router/stats_route.dart';
 import '../router/projection_route.dart';
 import '../router/route_navigation.dart';
 import '../router/route_query.dart';
 import '../router/transactions_route.dart';
 import '../utils/search_filter.dart';
+import '../utils/create_flows.dart';
 import '../theme/app_theme.dart';
 import '../utils/display_labels.dart';
+import '../widgets/entity_screen_header.dart';
 import '../widgets/loading_body.dart';
 import '../widgets/not_connected_view.dart';
 import '../widgets/simple_charts.dart';
 import '../widgets/fun_decorated_surface.dart';
 import '../widgets/money_flow_card.dart';
+import '../widgets/category_table.dart';
+import '../widgets/raccoon_notes_card.dart';
+import '../utils/raccoon_notes.dart';
 
 import '../l10n/app_localizations.dart';
 import '../l10n/fun_l10n.dart';
@@ -32,6 +38,9 @@ import '../providers/selected_period_provider.dart';
 import '../widgets/period_selector.dart';
 import '../providers/locale_provider.dart';
 import '../providers/dashboard_stats_providers.dart';
+import '../providers/account_classification_provider.dart';
+import '../utils/layout_breakpoints.dart';
+import '../widgets/everyday_balance_hero.dart';
 
 class DashboardScreen extends ConsumerStatefulWidget {
   const DashboardScreen({super.key});
@@ -77,6 +86,21 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     context.goPreservingSearch(BudgetsRoute.location());
   }
 
+  void _openRaccoonNote(RaccoonNote note) {
+    switch (note) {
+      case UncategorisedNote():
+        context.goPreservingSearch(
+          TransactionsRoute.location(
+            missingFields: const {TransactionField.category},
+          ),
+        );
+      case JarNearTargetNote():
+        context.goPreservingSearch(PiggyBanksRoute.location());
+      case BudgetPaceNote():
+        _openBudgets();
+    }
+  }
+
   ({
     DateRangeBounds range,
     DateRangeBounds? comparison,
@@ -103,6 +127,30 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     );
   }
 
+  Widget _greetingHeader() {
+    final l10n = context.l10n;
+    final format = ref.watch(localeFormattingProvider);
+    final now = clock.now();
+    final greeting = switch (now.hour) {
+      < 12 => l10n.greetingMorning,
+      < 18 => l10n.greetingAfternoon,
+      _ => l10n.greetingEvening,
+    };
+    return EntityScreenHeader(
+      title: greeting,
+      subtitle:
+          '${format.formatWeekdayName(now.weekday)}, ${format.formatDayMonth(now)}',
+      createLabel: l10n.addButton,
+      onCreate: () => openNewTransactionFlow(
+        context,
+        ref,
+        type: 'withdrawal',
+        lockType: false,
+        invalidateTransactions: true,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -117,6 +165,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          _greetingHeader(),
+          const SizedBox(height: 20),
           Center(
             child: Container(
               height: 36,
@@ -208,30 +258,97 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         final safe = ref.watch(safeToSpendProvider);
         final health = ref.watch(budgetHealthProvider);
         final lookahead = ref.watch(ninetyDayOutlookProvider);
+        final raccoonNoteList = raccoonNotes(
+          uncategorisedCount: uncategorisedCount(transactions),
+          piggyBanks: ref.watch(piggyBanksProvider).asData?.value ?? const [],
+          budgets: health,
+        );
+        final assets = ref.watch(assetAccountsProvider);
+        final everyday = everydayAccountOf(assets);
+        final classifications = ref.watch(accountClassificationProvider);
+        final savingsTotal = assets
+            .where(
+              (a) =>
+                  getCategoryForAccount(a, classifications) ==
+                  AccountCategory.savings,
+            )
+            .fold(0.0, (sum, a) => sum + a.currentBalance);
+        final now = clock.now();
+        final everydaySafe = computeSafeToSpend(
+          balance: everyday?.currentBalance ?? 0,
+          movements: upcomingMovements(
+            ref.watch(dashboardForecastProvider),
+            reference: now,
+            days: 31,
+            limit: 1 << 20,
+          ),
+          reference: now,
+        );
+        final compactHero =
+            MediaQuery.sizeOf(context).width < kSidebarBreakpoint;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            RaccoonNotesCard(
+              notes: raccoonNoteList,
+              currency: kpis.currency,
+              format: format,
+              onAction: _openRaccoonNote,
+            ),
+            if (raccoonNoteList.isNotEmpty) const SizedBox(height: 16),
             _ResponsiveKpiGrid(
               cards: [
-                _KPICard(
-                  fun.totalBalance,
-                  format.formatMoney(kpis.totalBalance, kpis.currency),
-                  '',
-                  true,
-                  LucideIcons.wallet,
-                  onTap: _openTransactions,
-                  tooltip: fun.totalBalance,
-                  breakdownRows: [
-                    (
-                      l10n.filterAssetsShort,
-                      format.formatMoney(netWorth.assets, kpis.currency),
-                    ),
-                    (
-                      l10n.filterLiabilitiesShort,
-                      format.formatMoney(netWorth.liabilities, kpis.currency),
-                    ),
-                  ],
-                ),
+                everyday == null
+                    ? _KPICard(
+                        fun.totalBalance,
+                        format.formatMoney(kpis.totalBalance, kpis.currency),
+                        '',
+                        true,
+                        LucideIcons.wallet,
+                        onTap: _openTransactions,
+                        tooltip: fun.totalBalance,
+                        breakdownRows: [
+                          (
+                            l10n.filterAssetsShort,
+                            format.formatMoney(netWorth.assets, kpis.currency),
+                          ),
+                          (
+                            l10n.filterLiabilitiesShort,
+                            format.formatMoney(
+                              netWorth.liabilities,
+                              kpis.currency,
+                            ),
+                          ),
+                        ],
+                      )
+                    : EverydayBalanceHero(
+                        title: fun.everydayAccount,
+                        balance: format.formatMoney(
+                          everyday.currentBalance,
+                          kpis.currency,
+                          decimalDigits: 0,
+                        ),
+                        savingsLine: l10n.pulseSavedInJar(
+                          format.formatMoney(
+                            savingsTotal,
+                            kpis.currency,
+                            decimalDigits: 0,
+                          ),
+                        ),
+                        safeLine: everydaySafe.until == null
+                            ? null
+                            : l10n.pulseSafeHero(
+                                format.formatMoney(
+                                  everydaySafe.perDay,
+                                  kpis.currency,
+                                  decimalDigits: 0,
+                                ),
+                                format.formatDayMonth(everydaySafe.until!),
+                              ),
+                        compact: compactHero,
+                        onTap: _openTransactions,
+                        tooltip: fun.everydayAccount,
+                      ),
                 // The rest of the row answers how things stand now, not how
                 // the period went: the money flow card below covers that.
                 _KPICard(

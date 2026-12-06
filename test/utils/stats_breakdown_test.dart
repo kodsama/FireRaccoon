@@ -466,4 +466,23 @@ void main() {
       expect(breakdown.series.single.parts, isEmpty);
     });
   });
+
+  test('a series over time groups legs under their category', () {
+    expect(
+      statsGroupShares(
+        TransactionTypeFilter.expense,
+        _row('a', category: 'Food', amount: 12),
+        StatsGrouping.time,
+      ).single,
+      isA<MapEntry<String, double>>()
+          .having((e) => e.key, 'key', 'Food')
+          .having((e) => e.value, 'value', 12),
+    );
+  });
+
+  test('each split cuts the series by its own grouping', () {
+    expect(statsSplitGrouping(StatsSplit.category), StatsGrouping.category);
+    expect(statsSplitGrouping(StatsSplit.tag), StatsGrouping.tag);
+    expect(statsSplitGrouping(StatsSplit.budget), StatsGrouping.budget);
+  });
 }

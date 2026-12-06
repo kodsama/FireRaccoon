@@ -19,6 +19,15 @@ class MoneyFlowEntry {
   final Color color;
 }
 
+/// The stream a tap on the chart landed on: [fromSource] says which side,
+/// [index] its place in that side's list.
+class MoneyFlowHit {
+  const MoneyFlowHit({required this.fromSource, required this.index});
+
+  final bool fromSource;
+  final int index;
+}
+
 /// Sources on the left feed one bar in the middle, which splits into uses on
 /// the right; a stream's width is its share of the money.
 class MoneyFlowChart extends StatelessWidget {
@@ -29,6 +38,7 @@ class MoneyFlowChart extends StatelessWidget {
     required this.semanticLabel,
     this.height = 300,
     this.showLabels = true,
+    this.onSelect,
   });
 
   final List<MoneyFlowEntry> sources;
@@ -39,30 +49,101 @@ class MoneyFlowChart extends StatelessWidget {
   /// Off on narrow screens, where the list beside the chart names each stream.
   final bool showLabels;
 
+  /// Called with the stream under a tap, whether that is a node or its ribbon.
+  final ValueChanged<MoneyFlowHit>? onSelect;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final textScaler = MediaQuery.textScalerOf(context);
+    final painter = MoneyFlowPainter(
+      sources: sources,
+      uses: uses,
+      hub: colors.text,
+      labelColor: colors.text,
+      leaderColor: colors.trackStrong,
+      textScaler: MediaQuery.textScalerOf(context),
+      showLabels: showLabels,
+    );
     return Semantics(
       label: semanticLabel,
       image: true,
       excludeSemantics: true,
-      child: SizedBox(
-        height: height,
-        width: double.infinity,
-        child: CustomPaint(
-          painter: MoneyFlowPainter(
-            sources: sources,
-            uses: uses,
-            hub: colors.text,
-            labelColor: colors.text,
-            leaderColor: colors.trackStrong,
-            textScaler: textScaler,
-            showLabels: showLabels,
-          ),
-        ),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final size = Size(constraints.maxWidth, height);
+          final select = onSelect;
+          return GestureDetector(
+            onTapUp: select == null
+                ? null
+                : (details) {
+                    final hit = painter
+                        .layout(size)
+                        ?.hitTest(details.localPosition);
+                    if (hit != null) select(hit);
+                  },
+            child: SizedBox(
+              height: height,
+              width: double.infinity,
+              child: CustomPaint(painter: painter),
+            ),
+          );
+        },
       ),
     );
+  }
+}
+
+/// Where each stream sits on a given canvas, and the shapes that draw it.
+/// Kept so a tap can be matched to the stream it lands on.
+class MoneyFlowLayout {
+  const MoneyFlowLayout({
+    required this.sourceNodes,
+    required this.useNodes,
+    required this.sourceRibbons,
+    required this.useRibbons,
+    required this.hub,
+    required this.sourceLabels,
+    required this.useLabels,
+    required this.lineH,
+    required this.leftLabelEnd,
+    required this.rightLabelStart,
+  });
+
+  final List<Rect> sourceNodes;
+  final List<Rect> useNodes;
+  final List<Path> sourceRibbons;
+  final List<Path> useRibbons;
+  final Rect hub;
+  final List<TextPainter> sourceLabels;
+  final List<TextPainter> useLabels;
+  final double lineH;
+  final double leftLabelEnd;
+  final double rightLabelStart;
+
+  /// The node under [point] wins over the ribbon behind it. The node test
+  /// reaches a few pixels past the bar, so thin streams stay tappable.
+  MoneyFlowHit? hitTest(Offset point) {
+    for (var i = 0; i < sourceNodes.length; i++) {
+      if (sourceNodes[i].inflate(4).contains(point)) {
+        return MoneyFlowHit(fromSource: true, index: i);
+      }
+    }
+    for (var i = 0; i < useNodes.length; i++) {
+      if (useNodes[i].inflate(4).contains(point)) {
+        return MoneyFlowHit(fromSource: false, index: i);
+      }
+    }
+    for (var i = 0; i < sourceRibbons.length; i++) {
+      if (sourceRibbons[i].contains(point)) {
+        return MoneyFlowHit(fromSource: true, index: i);
+      }
+    }
+    for (var i = 0; i < useRibbons.length; i++) {
+      if (useRibbons[i].contains(point)) {
+        return MoneyFlowHit(fromSource: false, index: i);
+      }
+    }
+    return null;
   }
 }
 
@@ -113,13 +194,13 @@ class MoneyFlowPainter extends CustomPainter {
     );
   }
 
-  @override
-  void paint(Canvas canvas, Size size) {
+  /// Null when there is no money to draw.
+  MoneyFlowLayout? layout(Size size) {
     final total = math.max(
       sources.fold(0.0, (s, e) => s + e.amount),
       uses.fold(0.0, (s, e) => s + e.amount),
     );
-    if (total <= 0) return;
+    if (total <= 0) return null;
 
     final leftLabels = [for (final e in sources) _label(e)];
     final rightLabels = [for (final e in uses) _label(e)];
@@ -166,71 +247,110 @@ class MoneyFlowPainter extends CustomPainter {
 
     final left = stack(sources, xl);
     final right = stack(uses, xr);
-    final fill = Paint()..style = PaintingStyle.fill;
 
-    Path ribbon(
-      double x0,
-      double a0,
-      double b0,
-      double x1,
-      double a1,
-      double b1,
-    ) {
-      final xm = (x0 + x1) / 2;
-      return Path()
-        ..moveTo(x0, a0)
-        ..cubicTo(xm, a0, xm, a1, x1, a1)
-        ..lineTo(x1, b1)
-        ..cubicTo(xm, b1, xm, b0, x0, b0)
-        ..close();
-    }
-
+    final leftRibbons = <Path>[];
     var hy = hubTop;
     for (var i = 0; i < sources.length; i++) {
       final h = sources[i].amount * k;
-      canvas.drawPath(
-        ribbon(xl + _node, left[i].top, left[i].top + h, xc, hy, hy + h),
-        fill..color = sources[i].color.withValues(alpha: 0.3),
+      leftRibbons.add(
+        _ribbon(xl + _node, left[i].top, left[i].top + h, xc, hy, hy + h),
       );
       hy += h;
     }
+    final rightRibbons = <Path>[];
     hy = hubTop;
     for (var i = 0; i < uses.length; i++) {
       final h = uses[i].amount * k;
-      canvas.drawPath(
-        ribbon(xc + _node, hy, hy + h, xr, right[i].top, right[i].top + h),
-        fill..color = uses[i].color.withValues(alpha: 0.32),
+      rightRibbons.add(
+        _ribbon(xc + _node, hy, hy + h, xr, right[i].top, right[i].top + h),
       );
       hy += h;
     }
 
-    final round = const Radius.circular(4);
+    return MoneyFlowLayout(
+      sourceNodes: left,
+      useNodes: right,
+      sourceRibbons: leftRibbons,
+      useRibbons: rightRibbons,
+      hub: Rect.fromLTWH(xc, hubTop, _node, hubH),
+      sourceLabels: leftLabels,
+      useLabels: rightLabels,
+      lineH: lineH,
+      leftLabelEnd: xl - _labelGap / 2,
+      rightLabelStart: xr + _node + _labelGap / 2,
+    );
+  }
+
+  static Path _ribbon(
+    double x0,
+    double a0,
+    double b0,
+    double x1,
+    double a1,
+    double b1,
+  ) {
+    final xm = (x0 + x1) / 2;
+    return Path()
+      ..moveTo(x0, a0)
+      ..cubicTo(xm, a0, xm, a1, x1, a1)
+      ..lineTo(x1, b1)
+      ..cubicTo(xm, b1, xm, b0, x0, b0)
+      ..close();
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final layout = this.layout(size);
+    if (layout == null) return;
+
+    final fill = Paint()..style = PaintingStyle.fill;
+    for (var i = 0; i < sources.length; i++) {
+      canvas.drawPath(
+        layout.sourceRibbons[i],
+        fill..color = sources[i].color.withValues(alpha: 0.3),
+      );
+    }
+    for (var i = 0; i < uses.length; i++) {
+      canvas.drawPath(
+        layout.useRibbons[i],
+        fill..color = uses[i].color.withValues(alpha: 0.32),
+      );
+    }
+
+    const round = Radius.circular(4);
     for (var i = 0; i < sources.length; i++) {
       canvas.drawRRect(
-        RRect.fromRectAndRadius(left[i], round),
+        RRect.fromRectAndRadius(layout.sourceNodes[i], round),
         fill..color = sources[i].color,
       );
     }
     for (var i = 0; i < uses.length; i++) {
       canvas.drawRRect(
-        RRect.fromRectAndRadius(right[i], round),
+        RRect.fromRectAndRadius(layout.useNodes[i], round),
         fill..color = uses[i].color,
       );
     }
     canvas.drawRRect(
-      RRect.fromRectAndRadius(Rect.fromLTWH(xc, hubTop, _node, hubH), round),
+      RRect.fromRectAndRadius(layout.hub, round),
       fill..color = hub,
     );
 
     if (!showLabels) return;
-    _drawLabels(canvas, size, leftLabels, left, lineH, end: xl - _labelGap / 2);
     _drawLabels(
       canvas,
       size,
-      rightLabels,
-      right,
-      lineH,
-      start: xr + _node + _labelGap / 2,
+      layout.sourceLabels,
+      layout.sourceNodes,
+      layout.lineH,
+      end: layout.leftLabelEnd,
+    );
+    _drawLabels(
+      canvas,
+      size,
+      layout.useLabels,
+      layout.useNodes,
+      layout.lineH,
+      start: layout.rightLabelStart,
     );
   }
 
