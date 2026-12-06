@@ -2859,5 +2859,13 @@
   },
   "homeLoanPart": "Crédito",
   "homeAssociationPart": "Associação",
-  "homeYourPart": "Sua parte"
+  "homeYourPart": "Sua parte",
+  "currencyEffectTitle": "Efeito cambial",
+  "currencyEffectSpent": "Gasto {amount}",
+  "currencyEffectReceived": "Recebido {amount}",
+  "currencyEffectRate": "Taxa de câmbio {amount}",
+  "currencyEffectFell": "O {currency} caiu {percent}% em relação ao {primary} neste período.",
+  "currencyEffectRose": "O {currency} subiu {percent}% em relação ao {primary} neste período.",
+  "currencyEffectSteady": "O {currency} ficou estável em relação ao {primary} neste período.",
+  "currencyEffectUnavailable": "Sem taxas de câmbio para este período, por isso o efeito cambial está oculto."
 }

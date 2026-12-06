@@ -71,6 +71,16 @@ class FakeFireflyService implements FireflyService {
     if (delay != null) await Future<void>.delayed(delay);
   }
 
+  /// Rate per `FROM>TO` pair, applied to every date. Empty means the server
+  /// has no exchange-rate API.
+  final Map<String, double> exchangeRates = {};
+
+  @override
+  Future<double?> getExchangeRate(String from, String to, DateTime date) async {
+    _maybeThrow();
+    return exchangeRates['$from>$to'];
+  }
+
   @override
   Future<FireflyCurrency> getPrimaryCurrency() async {
     _maybeThrow();

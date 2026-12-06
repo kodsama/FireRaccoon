@@ -5800,4 +5800,40 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get homeYourPart => '自分の持ち分';
+
+  @override
+  String get currencyEffectTitle => '為替の影響';
+
+  @override
+  String currencyEffectSpent(String amount) {
+    return '支出 $amount';
+  }
+
+  @override
+  String currencyEffectReceived(String amount) {
+    return '受取 $amount';
+  }
+
+  @override
+  String currencyEffectRate(String amount) {
+    return '為替レート $amount';
+  }
+
+  @override
+  String currencyEffectFell(String currency, String percent, String primary) {
+    return 'この期間、$currencyは$primaryに対して$percent%下落しました。';
+  }
+
+  @override
+  String currencyEffectRose(String currency, String percent, String primary) {
+    return 'この期間、$currencyは$primaryに対して$percent%上昇しました。';
+  }
+
+  @override
+  String currencyEffectSteady(String currency, String primary) {
+    return 'この期間、$currencyは$primaryに対してほぼ横ばいでした。';
+  }
+
+  @override
+  String get currencyEffectUnavailable => 'この期間の為替レートがないため、為替の影響は非表示です。';
 }

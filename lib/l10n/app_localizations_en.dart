@@ -6009,4 +6009,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeYourPart => 'Yours';
+
+  @override
+  String get currencyEffectTitle => 'Currency effect';
+
+  @override
+  String currencyEffectSpent(String amount) {
+    return 'Spent $amount';
+  }
+
+  @override
+  String currencyEffectReceived(String amount) {
+    return 'Received $amount';
+  }
+
+  @override
+  String currencyEffectRate(String amount) {
+    return 'Exchange rate $amount';
+  }
+
+  @override
+  String currencyEffectFell(String currency, String percent, String primary) {
+    return 'The $currency fell $percent% against the $primary this period.';
+  }
+
+  @override
+  String currencyEffectRose(String currency, String percent, String primary) {
+    return 'The $currency rose $percent% against the $primary this period.';
+  }
+
+  @override
+  String currencyEffectSteady(String currency, String primary) {
+    return 'The $currency held steady against the $primary this period.';
+  }
+
+  @override
+  String get currencyEffectUnavailable =>
+      'No exchange rates for this period, so the currency effect is hidden.';
 }

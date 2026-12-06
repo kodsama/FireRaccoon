@@ -10266,6 +10266,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yours'**
   String get homeYourPart;
+
+  /// No description provided for @currencyEffectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency effect'**
+  String get currencyEffectTitle;
+
+  /// No description provided for @currencyEffectSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent {amount}'**
+  String currencyEffectSpent(String amount);
+
+  /// No description provided for @currencyEffectReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received {amount}'**
+  String currencyEffectReceived(String amount);
+
+  /// No description provided for @currencyEffectRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange rate {amount}'**
+  String currencyEffectRate(String amount);
+
+  /// No description provided for @currencyEffectFell.
+  ///
+  /// In en, this message translates to:
+  /// **'The {currency} fell {percent}% against the {primary} this period.'**
+  String currencyEffectFell(String currency, String percent, String primary);
+
+  /// No description provided for @currencyEffectRose.
+  ///
+  /// In en, this message translates to:
+  /// **'The {currency} rose {percent}% against the {primary} this period.'**
+  String currencyEffectRose(String currency, String percent, String primary);
+
+  /// No description provided for @currencyEffectSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'The {currency} held steady against the {primary} this period.'**
+  String currencyEffectSteady(String currency, String primary);
+
+  /// No description provided for @currencyEffectUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No exchange rates for this period, so the currency effect is hidden.'**
+  String get currencyEffectUnavailable;
 }
 
 class _AppLocalizationsDelegate

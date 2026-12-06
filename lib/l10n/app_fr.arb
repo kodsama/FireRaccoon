@@ -2859,5 +2859,13 @@
   },
   "homeLoanPart": "Prêt",
   "homeAssociationPart": "Association",
-  "homeYourPart": "Votre part"
+  "homeYourPart": "Votre part",
+  "currencyEffectTitle": "Effet de change",
+  "currencyEffectSpent": "Dépensé {amount}",
+  "currencyEffectReceived": "Reçu {amount}",
+  "currencyEffectRate": "Taux de change {amount}",
+  "currencyEffectFell": "Le {currency} a perdu {percent} % face au {primary} sur la période.",
+  "currencyEffectRose": "Le {currency} a gagné {percent} % face au {primary} sur la période.",
+  "currencyEffectSteady": "Le {currency} est resté stable face au {primary} sur la période.",
+  "currencyEffectUnavailable": "Aucun taux de change pour cette période : l'effet de change est masqué."
 }

@@ -4049,5 +4049,70 @@
   },
   "homeLoanPart": "Loan",
   "homeAssociationPart": "Association",
-  "homeYourPart": "Yours"
+  "homeYourPart": "Yours",
+  "currencyEffectTitle": "Currency effect",
+  "currencyEffectSpent": "Spent {amount}",
+  "@currencyEffectSpent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyEffectReceived": "Received {amount}",
+  "@currencyEffectReceived": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyEffectRate": "Exchange rate {amount}",
+  "@currencyEffectRate": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyEffectFell": "The {currency} fell {percent}% against the {primary} this period.",
+  "@currencyEffectFell": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "primary": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyEffectRose": "The {currency} rose {percent}% against the {primary} this period.",
+  "@currencyEffectRose": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "primary": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyEffectSteady": "The {currency} held steady against the {primary} this period.",
+  "@currencyEffectSteady": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "primary": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyEffectUnavailable": "No exchange rates for this period, so the currency effect is hidden."
 }

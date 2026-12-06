@@ -2859,5 +2859,13 @@
   },
   "homeLoanPart": "贷款",
   "homeAssociationPart": "协会",
-  "homeYourPart": "您的份额"
+  "homeYourPart": "您的份额",
+  "currencyEffectTitle": "汇率影响",
+  "currencyEffectSpent": "支出 {amount}",
+  "currencyEffectReceived": "收入 {amount}",
+  "currencyEffectRate": "汇率 {amount}",
+  "currencyEffectFell": "本期{currency}对{primary}下跌了{percent}%。",
+  "currencyEffectRose": "本期{currency}对{primary}上涨了{percent}%。",
+  "currencyEffectSteady": "本期{currency}对{primary}基本持平。",
+  "currencyEffectUnavailable": "本期没有汇率数据，因此隐藏汇率影响。"
 }

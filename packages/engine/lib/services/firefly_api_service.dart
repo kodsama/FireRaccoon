@@ -525,6 +525,24 @@ class FireflyApiService implements FireflyService {
   }
 
   @override
+  Future<double?> getExchangeRate(String from, String to, DateTime date) async {
+    return _runLogged('getExchangeRate', () async {
+      final response = await _send(
+        'GET',
+        '/api/v1/exchange-rates/$from/$to/${_formatApiDate(date)}',
+        maxAttempts: _readMaxAttempts,
+      );
+      // 404 covers both an older server and a pair with no rate; the caller
+      // treats either as "no split to show".
+      if (response.statusCode != 200) return null;
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+      final attributes = (data['data'] as Map<String, dynamic>?)?['attributes'];
+      final rate = attributes is Map ? attributes['rate'] : null;
+      return double.tryParse(rate?.toString() ?? '');
+    }, context: {'from': from, 'to': to, 'date': date});
+  }
+
+  @override
   Future<void> setPrimaryCurrency(String code) async {
     return _runLogged('setPrimaryCurrency', () async {
       // Firefly answers 415 without a content type, even though this POST

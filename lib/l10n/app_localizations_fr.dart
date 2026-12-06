@@ -6056,4 +6056,41 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeYourPart => 'Votre part';
+
+  @override
+  String get currencyEffectTitle => 'Effet de change';
+
+  @override
+  String currencyEffectSpent(String amount) {
+    return 'Dépensé $amount';
+  }
+
+  @override
+  String currencyEffectReceived(String amount) {
+    return 'Reçu $amount';
+  }
+
+  @override
+  String currencyEffectRate(String amount) {
+    return 'Taux de change $amount';
+  }
+
+  @override
+  String currencyEffectFell(String currency, String percent, String primary) {
+    return 'Le $currency a perdu $percent % face au $primary sur la période.';
+  }
+
+  @override
+  String currencyEffectRose(String currency, String percent, String primary) {
+    return 'Le $currency a gagné $percent % face au $primary sur la période.';
+  }
+
+  @override
+  String currencyEffectSteady(String currency, String primary) {
+    return 'Le $currency est resté stable face au $primary sur la période.';
+  }
+
+  @override
+  String get currencyEffectUnavailable =>
+      'Aucun taux de change pour cette période : l\'effet de change est masqué.';
 }

@@ -7,6 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../l10n/l10n_extensions.dart';
 import '../providers/account_classification_provider.dart';
+import '../providers/currency_effect_provider.dart';
 import '../providers/dashboard_stats_providers.dart';
 import '../providers/data_providers.dart';
 import '../router/transactions_route.dart';
@@ -193,6 +194,8 @@ class _AccountsDetailPanelState extends ConsumerState<AccountsDetailPanel> {
               height: 64,
             ),
           ),
+          if (acc.type == 'asset' || acc.type == 'liability')
+            _CurrencyEffectSection(account: acc, format: format),
           const SizedBox(height: 16),
           _BankCheckBox(
             key: ValueKey('bank-check-${acc.id}'),
@@ -266,6 +269,129 @@ class _AccountsDetailPanelState extends ConsumerState<AccountsDetailPanel> {
               ),
             ],
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Splits a foreign-currency account's change in value into the money that
+/// moved and the exchange rate. Draws nothing for an account in the primary
+/// currency, and says why when the server has no rates to split with.
+class _CurrencyEffectSection extends ConsumerWidget {
+  final Account account;
+  final LocaleFormatting format;
+
+  const _CurrencyEffectSection({required this.account, required this.format});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final result = ref
+        .watch(
+          currencyEffectProvider((
+            accountId: account.id,
+            currencyCode: account.currencyCode,
+          )),
+        )
+        .asData
+        ?.value;
+    if (result == null) return const SizedBox.shrink();
+    final colors = context.colors;
+    final l10n = context.l10n;
+    final effect = result.effect;
+    if (effect == null) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 16),
+        child: Text(
+          l10n.currencyEffectUnavailable,
+          key: const ValueKey('currency-effect-unavailable'),
+          style: TextStyle(color: colors.text3, fontSize: 13),
+        ),
+      );
+    }
+
+    final primary = ref.watch(primaryCurrencyProvider).asData?.value;
+    final symbol = primary?.symbol ?? result.primaryCurrencyCode;
+    String nameOf(String code) {
+      final known = ref.watch(currenciesProvider).asData?.value;
+      for (final currency in known ?? const <FireflyCurrency>[]) {
+        if (currency.code == code) return currency.name;
+      }
+      return code;
+    }
+
+    final movedShare = effect.moved.abs();
+    final rateShare = effect.rateEffect.abs();
+    final both = movedShare + rateShare;
+    final percent = effect.rateChangePercent;
+    final currency = nameOf(result.accountCurrencyCode);
+    final primaryName = primary?.name ?? result.primaryCurrencyCode;
+    final sentence = percent.abs() < 0.05
+        ? l10n.currencyEffectSteady(currency, primaryName)
+        : percent < 0
+        ? l10n.currencyEffectFell(
+            currency,
+            format.formatPercent(percent.abs()),
+            primaryName,
+          )
+        : l10n.currencyEffectRose(
+            currency,
+            format.formatPercent(percent),
+            primaryName,
+          );
+
+    return Padding(
+      key: const ValueKey('currency-effect'),
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.currencyEffectTitle,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 8),
+          if (both > 0)
+            ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: SizedBox(
+                height: 10,
+                child: Row(
+                  children: [
+                    Expanded(
+                      flex: (movedShare / both * 1000).round(),
+                      child: ColoredBox(color: colors.accent.acc),
+                    ),
+                    Expanded(
+                      flex: (rateShare / both * 1000).round(),
+                      child: ColoredBox(color: colors.warning),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          const SizedBox(height: 8),
+          Text(
+            [
+              effect.moved < 0
+                  ? l10n.currencyEffectSpent(
+                      format.formatMoney(effect.moved.abs(), symbol),
+                    )
+                  : l10n.currencyEffectReceived(
+                      format.formatMoney(effect.moved, symbol),
+                    ),
+              l10n.currencyEffectRate(
+                format.formatSignedMoney(effect.rateEffect, symbol),
+              ),
+            ].join(' · '),
+            style: TextStyle(
+              color: colors.text,
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(sentence, style: TextStyle(color: colors.text2, fontSize: 14)),
         ],
       ),
     );

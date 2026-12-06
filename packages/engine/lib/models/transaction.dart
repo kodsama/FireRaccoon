@@ -20,6 +20,12 @@ class Transaction {
   final double? foreignAmount;
   final String? foreignCurrencySymbol;
   final String? foreignCurrencyCode;
+
+  /// [amount] converted by Firefly into the primary currency, at the rate it
+  /// holds for the day. Only sent when the server converts to a native
+  /// currency, so null means unknown rather than equal.
+  final double? nativeAmount;
+  final String? nativeCurrencyCode;
   final String? sourceId;
   final String? destinationId;
   final String? categoryId;
@@ -62,6 +68,8 @@ class Transaction {
     this.foreignAmount,
     this.foreignCurrencySymbol,
     this.foreignCurrencyCode,
+    this.nativeAmount,
+    this.nativeCurrencyCode,
     this.sourceId,
     this.destinationId,
     this.categoryId,
@@ -225,6 +233,10 @@ class Transaction {
           : null,
       foreignCurrencySymbol: tx['foreign_currency_symbol'] as String?,
       foreignCurrencyCode: tx['foreign_currency_code'] as String?,
+      nativeAmount: tx['native_amount'] != null
+          ? double.tryParse(tx['native_amount'].toString())
+          : null,
+      nativeCurrencyCode: tx['native_currency_code'] as String?,
       sourceId: tx['source_id']?.toString(),
       destinationId: tx['destination_id']?.toString(),
       categoryId: tx['category_id']?.toString(),
@@ -268,6 +280,8 @@ class Transaction {
     double? foreignAmount,
     String? foreignCurrencySymbol,
     String? foreignCurrencyCode,
+    double? nativeAmount,
+    String? nativeCurrencyCode,
     String? sourceId,
     String? destinationId,
     String? categoryId,
@@ -312,6 +326,8 @@ class Transaction {
       foreignCurrencyCode: clearForeignAmount
           ? null
           : (foreignCurrencyCode ?? this.foreignCurrencyCode),
+      nativeAmount: nativeAmount ?? this.nativeAmount,
+      nativeCurrencyCode: nativeCurrencyCode ?? this.nativeCurrencyCode,
       sourceId: sourceId ?? this.sourceId,
       destinationId: destinationId ?? this.destinationId,
       categoryId: categoryId ?? this.categoryId,

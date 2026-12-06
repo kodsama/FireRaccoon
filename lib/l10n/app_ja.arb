@@ -2934,5 +2934,13 @@
   },
   "homeLoanPart": "ローン",
   "homeAssociationPart": "管理組合",
-  "homeYourPart": "自分の持ち分"
+  "homeYourPart": "自分の持ち分",
+  "currencyEffectTitle": "為替の影響",
+  "currencyEffectSpent": "支出 {amount}",
+  "currencyEffectReceived": "受取 {amount}",
+  "currencyEffectRate": "為替レート {amount}",
+  "currencyEffectFell": "この期間、{currency}は{primary}に対して{percent}%下落しました。",
+  "currencyEffectRose": "この期間、{currency}は{primary}に対して{percent}%上昇しました。",
+  "currencyEffectSteady": "この期間、{currency}は{primary}に対してほぼ横ばいでした。",
+  "currencyEffectUnavailable": "この期間の為替レートがないため、為替の影響は非表示です。"
 }

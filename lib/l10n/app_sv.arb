@@ -2859,5 +2859,13 @@
   },
   "homeLoanPart": "Lån",
   "homeAssociationPart": "Förening",
-  "homeYourPart": "Din del"
+  "homeYourPart": "Din del",
+  "currencyEffectTitle": "Valutaeffekt",
+  "currencyEffectSpent": "Spenderat {amount}",
+  "currencyEffectReceived": "Mottaget {amount}",
+  "currencyEffectRate": "Växelkurs {amount}",
+  "currencyEffectFell": "{currency} föll {percent} % mot {primary} under perioden.",
+  "currencyEffectRose": "{currency} steg {percent} % mot {primary} under perioden.",
+  "currencyEffectSteady": "{currency} låg stilla mot {primary} under perioden.",
+  "currencyEffectUnavailable": "Inga växelkurser för perioden, så valutaeffekten är dold."
 }

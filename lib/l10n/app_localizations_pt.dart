@@ -6039,4 +6039,41 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get homeYourPart => 'Sua parte';
+
+  @override
+  String get currencyEffectTitle => 'Efeito cambial';
+
+  @override
+  String currencyEffectSpent(String amount) {
+    return 'Gasto $amount';
+  }
+
+  @override
+  String currencyEffectReceived(String amount) {
+    return 'Recebido $amount';
+  }
+
+  @override
+  String currencyEffectRate(String amount) {
+    return 'Taxa de câmbio $amount';
+  }
+
+  @override
+  String currencyEffectFell(String currency, String percent, String primary) {
+    return 'O $currency caiu $percent% em relação ao $primary neste período.';
+  }
+
+  @override
+  String currencyEffectRose(String currency, String percent, String primary) {
+    return 'O $currency subiu $percent% em relação ao $primary neste período.';
+  }
+
+  @override
+  String currencyEffectSteady(String currency, String primary) {
+    return 'O $currency ficou estável em relação ao $primary neste período.';
+  }
+
+  @override
+  String get currencyEffectUnavailable =>
+      'Sem taxas de câmbio para este período, por isso o efeito cambial está oculto.';
 }

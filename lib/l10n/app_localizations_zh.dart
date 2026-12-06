@@ -5781,4 +5781,40 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get homeYourPart => '您的份额';
+
+  @override
+  String get currencyEffectTitle => '汇率影响';
+
+  @override
+  String currencyEffectSpent(String amount) {
+    return '支出 $amount';
+  }
+
+  @override
+  String currencyEffectReceived(String amount) {
+    return '收入 $amount';
+  }
+
+  @override
+  String currencyEffectRate(String amount) {
+    return '汇率 $amount';
+  }
+
+  @override
+  String currencyEffectFell(String currency, String percent, String primary) {
+    return '本期$currency对$primary下跌了$percent%。';
+  }
+
+  @override
+  String currencyEffectRose(String currency, String percent, String primary) {
+    return '本期$currency对$primary上涨了$percent%。';
+  }
+
+  @override
+  String currencyEffectSteady(String currency, String primary) {
+    return '本期$currency对$primary基本持平。';
+  }
+
+  @override
+  String get currencyEffectUnavailable => '本期没有汇率数据，因此隐藏汇率影响。';
 }

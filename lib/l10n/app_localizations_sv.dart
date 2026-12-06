@@ -6017,4 +6017,41 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get homeYourPart => 'Din del';
+
+  @override
+  String get currencyEffectTitle => 'Valutaeffekt';
+
+  @override
+  String currencyEffectSpent(String amount) {
+    return 'Spenderat $amount';
+  }
+
+  @override
+  String currencyEffectReceived(String amount) {
+    return 'Mottaget $amount';
+  }
+
+  @override
+  String currencyEffectRate(String amount) {
+    return 'Växelkurs $amount';
+  }
+
+  @override
+  String currencyEffectFell(String currency, String percent, String primary) {
+    return '$currency föll $percent % mot $primary under perioden.';
+  }
+
+  @override
+  String currencyEffectRose(String currency, String percent, String primary) {
+    return '$currency steg $percent % mot $primary under perioden.';
+  }
+
+  @override
+  String currencyEffectSteady(String currency, String primary) {
+    return '$currency låg stilla mot $primary under perioden.';
+  }
+
+  @override
+  String get currencyEffectUnavailable =>
+      'Inga växelkurser för perioden, så valutaeffekten är dold.';
 }

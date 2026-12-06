@@ -60,6 +60,36 @@ void main() {
       expect(output.any((line) => line.contains(token)), isFalse);
     });
 
+    test(
+      'reads an exchange rate for a day, and null when there is none',
+      () async {
+        final client = MockClient((request) async {
+          if (request.url.path == '/api/v1/exchange-rates/EUR/SEK/2026-11-03') {
+            return jsonHttpResponse({
+              'data': {
+                'attributes': {'rate': '11.25'},
+              },
+            });
+          }
+          return jsonHttpResponse({'message': 'none'}, status: 404);
+        });
+        final service = FireflyApiService(
+          serverUrl: baseUrl,
+          apiToken: token,
+          client: client,
+        );
+
+        expect(
+          await service.getExchangeRate('EUR', 'SEK', DateTime(2026, 11, 3)),
+          11.25,
+        );
+        expect(
+          await service.getExchangeRate('EUR', 'NOK', DateTime(2026, 11, 3)),
+          isNull,
+        );
+      },
+    );
+
     test('strips trailing slash from server URL', () async {
       final client = MockClient((request) async {
         expect(request.url.origin, 'https://firefly.test');
