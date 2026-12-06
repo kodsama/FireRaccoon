@@ -7708,6 +7708,18 @@ abstract class AppLocalizations {
   /// **'Incorrect name or password.'**
   String get loginInvalidCredentials;
 
+  /// No description provided for @signInWithPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with a password instead'**
+  String get signInWithPassword;
+
+  /// No description provided for @backToProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to profiles'**
+  String get backToProfiles;
+
   /// No description provided for @passwordTooWeak.
   ///
   /// In en, this message translates to:

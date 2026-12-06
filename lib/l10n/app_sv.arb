@@ -2152,6 +2152,8 @@
   "loginSubtitle": "Logga in för att fortsätta till FireRaccoon.",
   "loginMissingFields": "Ange användarnamn och lösenord.",
   "loginInvalidCredentials": "Fel användarnamn eller lösenord.",
+  "signInWithPassword": "Logga in med ett lösenord",
+  "backToProfiles": "Tillbaka till profilerna",
   "passwordTooWeak": "Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.",
   "passwordRequirements": "At least 10 characters, with uppercase, lowercase, a digit, and a special character.",
   "passwordMissingRequirements": "Password is missing {requirements}.",

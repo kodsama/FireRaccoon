@@ -4482,6 +4482,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginInvalidCredentials => 'Incorrect name or password.';
 
   @override
+  String get signInWithPassword => 'Sign in with a password instead';
+
+  @override
+  String get backToProfiles => 'Back to profiles';
+
+  @override
   String get passwordTooWeak =>
       'Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.';
 

@@ -4519,6 +4519,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Nom d\'utilisateur ou mot de passe incorrect.';
 
   @override
+  String get signInWithPassword => 'Se connecter avec un mot de passe';
+
+  @override
+  String get backToProfiles => 'Retour aux profils';
+
+  @override
   String get passwordTooWeak =>
       'Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.';
 

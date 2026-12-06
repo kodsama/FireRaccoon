@@ -4501,6 +4501,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get loginInvalidCredentials => 'Nome de usuário ou senha incorretos.';
 
   @override
+  String get signInWithPassword => 'Entrar com uma senha';
+
+  @override
+  String get backToProfiles => 'Voltar aos perfis';
+
+  @override
   String get passwordTooWeak =>
       'Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.';
 

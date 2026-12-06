@@ -2152,6 +2152,8 @@
   "loginSubtitle": "Connectez-vous pour continuer vers FireRaccoon.",
   "loginMissingFields": "Saisissez votre nom d'utilisateur et votre mot de passe.",
   "loginInvalidCredentials": "Nom d'utilisateur ou mot de passe incorrect.",
+  "signInWithPassword": "Se connecter avec un mot de passe",
+  "backToProfiles": "Retour aux profils",
   "passwordTooWeak": "Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.",
   "passwordRequirements": "At least 10 characters, with uppercase, lowercase, a digit, and a special character.",
   "passwordMissingRequirements": "Password is missing {requirements}.",

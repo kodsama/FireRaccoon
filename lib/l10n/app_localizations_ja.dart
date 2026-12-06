@@ -4332,6 +4332,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get loginInvalidCredentials => 'ユーザー名またはパスワードが正しくありません。';
 
   @override
+  String get signInWithPassword => 'パスワードでログインする';
+
+  @override
+  String get backToProfiles => 'プロフィール一覧に戻る';
+
+  @override
   String get passwordTooWeak =>
       'Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.';
 

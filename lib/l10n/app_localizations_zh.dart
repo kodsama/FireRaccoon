@@ -4321,6 +4321,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginInvalidCredentials => '用户名或密码不正确。';
 
   @override
+  String get signInWithPassword => '改用密码登录';
+
+  @override
+  String get backToProfiles => '返回用户列表';
+
+  @override
   String get passwordTooWeak =>
       'Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.';
 

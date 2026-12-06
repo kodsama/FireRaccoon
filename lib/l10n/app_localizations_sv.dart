@@ -4483,6 +4483,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get loginInvalidCredentials => 'Fel användarnamn eller lösenord.';
 
   @override
+  String get signInWithPassword => 'Logga in med ett lösenord';
+
+  @override
+  String get backToProfiles => 'Tillbaka till profilerna';
+
+  @override
   String get passwordTooWeak =>
       'Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.';
 
