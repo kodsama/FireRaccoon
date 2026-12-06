@@ -128,14 +128,12 @@ final netWorthSparklineProvider = Provider.autoDispose
     .family<List<double>, CashFlowBucketsKey>((ref, key) {
       final period = ref.watch(dashboardPeriodContextProvider(key.period));
       final netWorth = ref.watch(netWorthBreakdownProvider).netWorth;
-      final buckets = ref.watch(cashFlowBucketsProvider(key));
       return netWorthSparkline(
         accounts: _shareOfAccounts(ref),
         transactions: _transactionsForPeriod(ref, key.period),
         range: period.range,
         languageCode: key.languageCode,
         netWorth: netWorth,
-        buckets: buckets,
       );
     });
 

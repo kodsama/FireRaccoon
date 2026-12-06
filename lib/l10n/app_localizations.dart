@@ -9889,6 +9889,431 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a second scenario to compare.'**
   String get scenarioNeedTwo;
+
+  /// No description provided for @accessNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get accessNow;
+
+  /// No description provided for @accessWithinDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Within days'**
+  String get accessWithinDays;
+
+  /// No description provided for @accessLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get accessLocked;
+
+  /// No description provided for @accessNowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking, savings and cash'**
+  String get accessNowHint;
+
+  /// No description provided for @accessWithinDaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Funds and investments'**
+  String get accessWithinDaysHint;
+
+  /// No description provided for @accessLockedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pension and property'**
+  String get accessLockedHint;
+
+  /// No description provided for @accessSpeedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How quickly money can be reached'**
+  String get accessSpeedTitle;
+
+  /// No description provided for @accessSpeedField.
+  ///
+  /// In en, this message translates to:
+  /// **'How quickly it can be reached'**
+  String get accessSpeedField;
+
+  /// No description provided for @accessSpeedAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get accessSpeedAuto;
+
+  /// No description provided for @emergencyFundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency fund'**
+  String get emergencyFundTitle;
+
+  /// No description provided for @emergencyFundProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{months} of {target} months'**
+  String emergencyFundProgress(String months, int target);
+
+  /// No description provided for @emergencyFundSaveAside.
+  ///
+  /// In en, this message translates to:
+  /// **'Put {amount} a month aside to reach {target} months by {month}'**
+  String emergencyFundSaveAside(String amount, int target, String month);
+
+  /// No description provided for @emergencyFundReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You can cover {target} months of essential spending.'**
+  String emergencyFundReached(int target);
+
+  /// No description provided for @emergencyFundSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark essential categories in Settings to see how many months your money covers.'**
+  String get emergencyFundSetUp;
+
+  /// No description provided for @emergencySettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Essential categories and the months to aim for'**
+  String get emergencySettingsSubtitle;
+
+  /// No description provided for @emergencyTargetMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Target: {count} months'**
+  String emergencyTargetMonths(int count);
+
+  /// No description provided for @emergencyNoCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories yet'**
+  String get emergencyNoCategories;
+
+  /// No description provided for @emergencyEssentialCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Essential for the emergency fund'**
+  String get emergencyEssentialCategory;
+
+  /// No description provided for @emergencyEssentialCategoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts towards essential monthly spending'**
+  String get emergencyEssentialCategoryHint;
+
+  /// No description provided for @navWealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Wealth'**
+  String get navWealth;
+
+  /// No description provided for @navWealthRaccoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoard Tally'**
+  String get navWealthRaccoon;
+
+  /// No description provided for @wealthChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth over time'**
+  String get wealthChartTitle;
+
+  /// No description provided for @wealthMoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved versus market'**
+  String get wealthMoveTitle;
+
+  /// No description provided for @wealthChangeOverPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over the period'**
+  String wealthChangeOverPeriod(String amount);
+
+  /// No description provided for @wealthMoveSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} in {month}: {saved} you saved, {market} the market.'**
+  String wealthMoveSentence(
+    String change,
+    String month,
+    String saved,
+    String market,
+  );
+
+  /// No description provided for @wealthLegendCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get wealthLegendCash;
+
+  /// No description provided for @wealthLegendInvestments.
+  ///
+  /// In en, this message translates to:
+  /// **'Investments'**
+  String get wealthLegendInvestments;
+
+  /// No description provided for @wealthLegendHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get wealthLegendHome;
+
+  /// No description provided for @wealthLegendPension.
+  ///
+  /// In en, this message translates to:
+  /// **'Pension'**
+  String get wealthLegendPension;
+
+  /// No description provided for @wealthLegendDebts.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts'**
+  String get wealthLegendDebts;
+
+  /// No description provided for @wealthWaterfallStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get wealthWaterfallStart;
+
+  /// No description provided for @wealthWaterfallSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get wealthWaterfallSaved;
+
+  /// No description provided for @wealthWaterfallMarket.
+  ///
+  /// In en, this message translates to:
+  /// **'Market'**
+  String get wealthWaterfallMarket;
+
+  /// No description provided for @wealthWaterfallNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get wealthWaterfallNow;
+
+  /// No description provided for @wealthNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough balance history for this period yet.'**
+  String get wealthNoHistory;
+
+  /// No description provided for @wealthNoMonthMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs the month before to split the change.'**
+  String get wealthNoMonthMove;
+
+  /// No description provided for @investmentValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment values'**
+  String get investmentValues;
+
+  /// No description provided for @investmentPaidIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in {amount}'**
+  String investmentPaidIn(String amount);
+
+  /// No description provided for @investmentHoldingColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Holding'**
+  String get investmentHoldingColumn;
+
+  /// No description provided for @investmentValueColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get investmentValueColumn;
+
+  /// No description provided for @investmentReturnColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Versus paid in'**
+  String get investmentReturnColumn;
+
+  /// No description provided for @investmentImportAvanza.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Avanza export'**
+  String get investmentImportAvanza;
+
+  /// No description provided for @investmentUpdateValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Update value'**
+  String get investmentUpdateValue;
+
+  /// No description provided for @investmentImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import holdings'**
+  String get investmentImportTitle;
+
+  /// No description provided for @investmentImportMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} holdings worth {value}. This posts a change of {delta} so the account balance matches.'**
+  String investmentImportMessage(String count, String value, String delta);
+
+  /// No description provided for @investmentPostChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Post change'**
+  String get investmentPostChange;
+
+  /// No description provided for @investmentImportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not an Avanza holdings export: {reason}'**
+  String investmentImportFailed(String reason);
+
+  /// No description provided for @investmentNoHoldings.
+  ///
+  /// In en, this message translates to:
+  /// **'No holdings imported yet. Import an Avanza export or update the value.'**
+  String get investmentNoHoldings;
+
+  /// No description provided for @investmentValueUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Value updated'**
+  String get investmentValueUpdated;
+
+  /// No description provided for @investmentAlreadyAtValue.
+  ///
+  /// In en, this message translates to:
+  /// **'The account already holds that value'**
+  String get investmentAlreadyAtValue;
+
+  /// No description provided for @investmentNewValue.
+  ///
+  /// In en, this message translates to:
+  /// **'New value'**
+  String get investmentNewValue;
+
+  /// No description provided for @homeEquity.
+  ///
+  /// In en, this message translates to:
+  /// **'Home equity'**
+  String get homeEquity;
+
+  /// No description provided for @homeTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Track as home'**
+  String get homeTrack;
+
+  /// No description provided for @homeStopTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop tracking'**
+  String get homeStopTracking;
+
+  /// No description provided for @homeSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Home settings'**
+  String get homeSettings;
+
+  /// No description provided for @homeMortgage.
+  ///
+  /// In en, this message translates to:
+  /// **'Mortgage'**
+  String get homeMortgage;
+
+  /// No description provided for @homeNoMortgage.
+  ///
+  /// In en, this message translates to:
+  /// **'No mortgage linked'**
+  String get homeNoMortgage;
+
+  /// No description provided for @homeAssociationDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Association\'s share of debt'**
+  String get homeAssociationDebt;
+
+  /// No description provided for @homeEquityAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Equity {amount}'**
+  String homeEquityAmount(String amount);
+
+  /// No description provided for @homeLoanPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan'**
+  String get homeLoanPart;
+
+  /// No description provided for @homeAssociationPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Association'**
+  String get homeAssociationPart;
+
+  /// No description provided for @homeYourPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours'**
+  String get homeYourPart;
+
+  /// No description provided for @currencyEffectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency effect'**
+  String get currencyEffectTitle;
+
+  /// No description provided for @currencyEffectSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent {amount}'**
+  String currencyEffectSpent(String amount);
+
+  /// No description provided for @currencyEffectReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received {amount}'**
+  String currencyEffectReceived(String amount);
+
+  /// No description provided for @currencyEffectRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange rate {amount}'**
+  String currencyEffectRate(String amount);
+
+  /// No description provided for @currencyEffectFell.
+  ///
+  /// In en, this message translates to:
+  /// **'The {currency} fell {percent}% against the {primary} this period.'**
+  String currencyEffectFell(String currency, String percent, String primary);
+
+  /// No description provided for @currencyEffectRose.
+  ///
+  /// In en, this message translates to:
+  /// **'The {currency} rose {percent}% against the {primary} this period.'**
+  String currencyEffectRose(String currency, String percent, String primary);
+
+  /// No description provided for @currencyEffectSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'The {currency} held steady against the {primary} this period.'**
+  String currencyEffectSteady(String currency, String primary);
+
+  /// No description provided for @currencyEffectUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No exchange rates for this period, so the currency effect is hidden.'**
+  String get currencyEffectUnavailable;
 }
 
 class _AppLocalizationsDelegate

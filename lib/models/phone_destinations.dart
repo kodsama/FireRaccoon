@@ -61,6 +61,12 @@ final List<PhoneDestination> kPhoneDestinations = [
     title: (fun) => fun.navStats,
   ),
   PhoneDestination(
+    id: 'wealth',
+    route: '/wealth',
+    iconName: 'coins',
+    title: (fun) => fun.navWealth,
+  ),
+  PhoneDestination(
     id: 'payees',
     route: '/payees',
     iconName: 'store',

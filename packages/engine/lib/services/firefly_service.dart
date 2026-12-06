@@ -15,6 +15,10 @@ import '../models/transaction_page.dart';
 abstract class FireflyService {
   Future<FireflyCurrency> getPrimaryCurrency();
   Future<void> setPrimaryCurrency(String code);
+
+  /// Units of [to] per one unit of [from] on [date], or null when the server
+  /// holds no such rate (or predates Firefly's exchange-rate API).
+  Future<double?> getExchangeRate(String from, String to, DateTime date);
   Future<FireflyUser> getCurrentUser();
   Future<List<Account>> getAccounts({
     List<String> types = const ['asset', 'liability'],
@@ -22,6 +26,16 @@ abstract class FireflyService {
   Future<Account> getAccount(String accountId, {DateTime? date});
   Future<double> getAccountBalanceAtDate(String accountId, DateTime date);
   Future<Map<String, List<double>>> getAccountBalanceHistories({
+    required List<Account> accounts,
+    required DateTime start,
+    required DateTime end,
+    String period = '1M',
+  });
+
+  /// Balance per account name, per bucket date key as Firefly labels it.
+  /// Unlike [getAccountBalanceHistories] the dates survive, so accounts can
+  /// be lined up on the same months.
+  Future<Map<String, Map<String, double>>> getAccountBalanceSeries({
     required List<Account> accounts,
     required DateTime start,
     required DateTime end,

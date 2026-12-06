@@ -5793,4 +5793,257 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scenarioNeedTwo => 'Add a second scenario to compare.';
+
+  @override
+  String get accessNow => 'Now';
+
+  @override
+  String get accessWithinDays => 'Within days';
+
+  @override
+  String get accessLocked => 'Locked';
+
+  @override
+  String get accessNowHint => 'Checking, savings and cash';
+
+  @override
+  String get accessWithinDaysHint => 'Funds and investments';
+
+  @override
+  String get accessLockedHint => 'Pension and property';
+
+  @override
+  String get accessSpeedTitle => 'How quickly money can be reached';
+
+  @override
+  String get accessSpeedField => 'How quickly it can be reached';
+
+  @override
+  String get accessSpeedAuto => 'Automatic';
+
+  @override
+  String get emergencyFundTitle => 'Emergency fund';
+
+  @override
+  String emergencyFundProgress(String months, int target) {
+    return '$months of $target months';
+  }
+
+  @override
+  String emergencyFundSaveAside(String amount, int target, String month) {
+    return 'Put $amount a month aside to reach $target months by $month';
+  }
+
+  @override
+  String emergencyFundReached(int target) {
+    return 'You can cover $target months of essential spending.';
+  }
+
+  @override
+  String get emergencyFundSetUp =>
+      'Mark essential categories in Settings to see how many months your money covers.';
+
+  @override
+  String get emergencySettingsSubtitle =>
+      'Essential categories and the months to aim for';
+
+  @override
+  String emergencyTargetMonths(int count) {
+    return 'Target: $count months';
+  }
+
+  @override
+  String get emergencyNoCategories => 'No categories yet';
+
+  @override
+  String get emergencyEssentialCategory => 'Essential for the emergency fund';
+
+  @override
+  String get emergencyEssentialCategoryHint =>
+      'Counts towards essential monthly spending';
+
+  @override
+  String get navWealth => 'Wealth';
+
+  @override
+  String get navWealthRaccoon => 'Hoard Tally';
+
+  @override
+  String get wealthChartTitle => 'Net worth over time';
+
+  @override
+  String get wealthMoveTitle => 'Saved versus market';
+
+  @override
+  String wealthChangeOverPeriod(String amount) {
+    return '$amount over the period';
+  }
+
+  @override
+  String wealthMoveSentence(
+    String change,
+    String month,
+    String saved,
+    String market,
+  ) {
+    return '$change in $month: $saved you saved, $market the market.';
+  }
+
+  @override
+  String get wealthLegendCash => 'Cash';
+
+  @override
+  String get wealthLegendInvestments => 'Investments';
+
+  @override
+  String get wealthLegendHome => 'Home';
+
+  @override
+  String get wealthLegendPension => 'Pension';
+
+  @override
+  String get wealthLegendDebts => 'Debts';
+
+  @override
+  String get wealthWaterfallStart => 'Start';
+
+  @override
+  String get wealthWaterfallSaved => 'Saved';
+
+  @override
+  String get wealthWaterfallMarket => 'Market';
+
+  @override
+  String get wealthWaterfallNow => 'Now';
+
+  @override
+  String get wealthNoHistory =>
+      'Not enough balance history for this period yet.';
+
+  @override
+  String get wealthNoMonthMove => 'Needs the month before to split the change.';
+
+  @override
+  String get investmentValues => 'Investment values';
+
+  @override
+  String investmentPaidIn(String amount) {
+    return 'Paid in $amount';
+  }
+
+  @override
+  String get investmentHoldingColumn => 'Holding';
+
+  @override
+  String get investmentValueColumn => 'Value';
+
+  @override
+  String get investmentReturnColumn => 'Versus paid in';
+
+  @override
+  String get investmentImportAvanza => 'Import Avanza export';
+
+  @override
+  String get investmentUpdateValue => 'Update value';
+
+  @override
+  String get investmentImportTitle => 'Import holdings';
+
+  @override
+  String investmentImportMessage(String count, String value, String delta) {
+    return '$count holdings worth $value. This posts a change of $delta so the account balance matches.';
+  }
+
+  @override
+  String get investmentPostChange => 'Post change';
+
+  @override
+  String investmentImportFailed(String reason) {
+    return 'This file is not an Avanza holdings export: $reason';
+  }
+
+  @override
+  String get investmentNoHoldings =>
+      'No holdings imported yet. Import an Avanza export or update the value.';
+
+  @override
+  String get investmentValueUpdated => 'Value updated';
+
+  @override
+  String get investmentAlreadyAtValue => 'The account already holds that value';
+
+  @override
+  String get investmentNewValue => 'New value';
+
+  @override
+  String get homeEquity => 'Home equity';
+
+  @override
+  String get homeTrack => 'Track as home';
+
+  @override
+  String get homeStopTracking => 'Stop tracking';
+
+  @override
+  String get homeSettings => 'Home settings';
+
+  @override
+  String get homeMortgage => 'Mortgage';
+
+  @override
+  String get homeNoMortgage => 'No mortgage linked';
+
+  @override
+  String get homeAssociationDebt => 'Association\'s share of debt';
+
+  @override
+  String homeEquityAmount(String amount) {
+    return 'Equity $amount';
+  }
+
+  @override
+  String get homeLoanPart => 'Loan';
+
+  @override
+  String get homeAssociationPart => 'Association';
+
+  @override
+  String get homeYourPart => 'Yours';
+
+  @override
+  String get currencyEffectTitle => 'Currency effect';
+
+  @override
+  String currencyEffectSpent(String amount) {
+    return 'Spent $amount';
+  }
+
+  @override
+  String currencyEffectReceived(String amount) {
+    return 'Received $amount';
+  }
+
+  @override
+  String currencyEffectRate(String amount) {
+    return 'Exchange rate $amount';
+  }
+
+  @override
+  String currencyEffectFell(String currency, String percent, String primary) {
+    return 'The $currency fell $percent% against the $primary this period.';
+  }
+
+  @override
+  String currencyEffectRose(String currency, String percent, String primary) {
+    return 'The $currency rose $percent% against the $primary this period.';
+  }
+
+  @override
+  String currencyEffectSteady(String currency, String primary) {
+    return 'The $currency held steady against the $primary this period.';
+  }
+
+  @override
+  String get currencyEffectUnavailable =>
+      'No exchange rates for this period, so the currency effect is hidden.';
 }

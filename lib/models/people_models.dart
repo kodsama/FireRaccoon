@@ -61,12 +61,20 @@ class PersonPreferences {
   /// empty means none picked, so the default account stands in.
   final List<String>? mainAccountIds;
 
+  /// Categories this person counts as essential for the emergency fund.
+  final List<String>? essentialCategories;
+
+  /// Months of essential spending this person wants within reach.
+  final int? emergencyTargetMonths;
+
   const PersonPreferences({
     this.themeModeName,
     this.funModeName,
     this.localeCode,
     this.personFilterId,
     this.mainAccountIds,
+    this.essentialCategories,
+    this.emergencyTargetMonths,
   });
 
   PersonPreferences copyWith({
@@ -76,6 +84,8 @@ class PersonPreferences {
     String? personFilterId,
     bool clearPersonFilterId = false,
     List<String>? mainAccountIds,
+    List<String>? essentialCategories,
+    int? emergencyTargetMonths,
   }) {
     return PersonPreferences(
       themeModeName: themeModeName ?? this.themeModeName,
@@ -85,6 +95,9 @@ class PersonPreferences {
           ? null
           : (personFilterId ?? this.personFilterId),
       mainAccountIds: mainAccountIds ?? this.mainAccountIds,
+      essentialCategories: essentialCategories ?? this.essentialCategories,
+      emergencyTargetMonths:
+          emergencyTargetMonths ?? this.emergencyTargetMonths,
     );
   }
 
@@ -94,10 +107,14 @@ class PersonPreferences {
     if (localeCode != null) 'localeCode': localeCode,
     if (personFilterId != null) 'personFilterId': personFilterId,
     if (mainAccountIds != null) 'mainAccountIds': mainAccountIds,
+    if (essentialCategories != null) 'essentialCategories': essentialCategories,
+    if (emergencyTargetMonths != null)
+      'emergencyTargetMonths': emergencyTargetMonths,
   };
 
   factory PersonPreferences.fromJson(Map<String, dynamic> json) {
     final rawMain = json['mainAccountIds'];
+    final rawEssential = json['essentialCategories'];
     return PersonPreferences(
       themeModeName: json['themeModeName'] as String?,
       funModeName: json['funModeName'] as String?,
@@ -106,6 +123,10 @@ class PersonPreferences {
       mainAccountIds: rawMain is List
           ? rawMain.whereType<String>().toList()
           : null,
+      essentialCategories: rawEssential is List
+          ? rawEssential.whereType<String>().toList()
+          : null,
+      emergencyTargetMonths: (json['emergencyTargetMonths'] as num?)?.toInt(),
     );
   }
 
@@ -118,7 +139,9 @@ class PersonPreferences {
           funModeName == other.funModeName &&
           localeCode == other.localeCode &&
           personFilterId == other.personFilterId &&
-          _sameIds(mainAccountIds, other.mainAccountIds);
+          _sameIds(mainAccountIds, other.mainAccountIds) &&
+          _sameIds(essentialCategories, other.essentialCategories) &&
+          emergencyTargetMonths == other.emergencyTargetMonths;
 
   @override
   int get hashCode => Object.hash(
@@ -127,6 +150,8 @@ class PersonPreferences {
     localeCode,
     personFilterId,
     mainAccountIds == null ? null : Object.hashAll(mainAccountIds!),
+    essentialCategories == null ? null : Object.hashAll(essentialCategories!),
+    emergencyTargetMonths,
   );
 }
 

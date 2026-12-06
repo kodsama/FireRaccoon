@@ -128,13 +128,14 @@ MoneyFlowChange? changeAgainst(double value, double base) {
 /// the six-month trend unless [range] is a single calendar month, which
 /// anchors on its own month.
 MoneyFlow computeMoneyFlow(
-  List<Transaction> transactions,
+  List<Transaction> ledger,
   DateRangeBounds range, {
   int maxSources = 4,
   int maxUses = 7,
   DateRangeBounds? comparison,
   DateTime? now,
 }) {
+  final transactions = withoutRevaluations(ledger);
   final inRange = filterByDateRange(transactions, range, (t) => t.date);
   final income = sortedCategorySumEntries(
     computeCategorySums(inRange.where((t) => t.type == 'deposit')),

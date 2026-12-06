@@ -5588,4 +5588,252 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get scenarioNeedTwo => '比べるには2つ目のシナリオを追加してください。';
+
+  @override
+  String get accessNow => 'すぐ';
+
+  @override
+  String get accessWithinDays => '数日以内';
+
+  @override
+  String get accessLocked => '拘束中';
+
+  @override
+  String get accessNowHint => '普通預金、貯蓄、現金';
+
+  @override
+  String get accessWithinDaysHint => '投資信託や投資口座';
+
+  @override
+  String get accessLockedHint => '年金や不動産';
+
+  @override
+  String get accessSpeedTitle => 'お金に手が届くまでの早さ';
+
+  @override
+  String get accessSpeedField => '手が届くまでの早さ';
+
+  @override
+  String get accessSpeedAuto => '自動';
+
+  @override
+  String get emergencyFundTitle => '緊急資金';
+
+  @override
+  String emergencyFundProgress(String months, int target) {
+    return '$targetか月のうち$monthsか月';
+  }
+
+  @override
+  String emergencyFundSaveAside(String amount, int target, String month) {
+    return '$monthまでに$targetか月分に届くには、毎月$amountを取り分けましょう';
+  }
+
+  @override
+  String emergencyFundReached(int target) {
+    return '必要な支出の$targetか月分をまかなえます。';
+  }
+
+  @override
+  String get emergencyFundSetUp => '設定で必須カテゴリを選ぶと、手元のお金が何か月分かわかります。';
+
+  @override
+  String get emergencySettingsSubtitle => '必須カテゴリと目標の月数';
+
+  @override
+  String emergencyTargetMonths(int count) {
+    return '目標: $countか月';
+  }
+
+  @override
+  String get emergencyNoCategories => 'カテゴリはまだありません';
+
+  @override
+  String get emergencyEssentialCategory => '緊急資金の必須カテゴリ';
+
+  @override
+  String get emergencyEssentialCategoryHint => '毎月の必須支出に含まれます';
+
+  @override
+  String get navWealth => '資産推移';
+
+  @override
+  String get navWealthRaccoon => '宝物の集計';
+
+  @override
+  String get wealthChartTitle => '純資産の推移';
+
+  @override
+  String get wealthMoveTitle => '貯金と市場';
+
+  @override
+  String wealthChangeOverPeriod(String amount) {
+    return '期間中 $amount';
+  }
+
+  @override
+  String wealthMoveSentence(
+    String change,
+    String month,
+    String saved,
+    String market,
+  ) {
+    return '$monthは$change：貯金 $saved、市場 $market。';
+  }
+
+  @override
+  String get wealthLegendCash => '現金';
+
+  @override
+  String get wealthLegendInvestments => '投資';
+
+  @override
+  String get wealthLegendHome => '住宅';
+
+  @override
+  String get wealthLegendPension => '年金';
+
+  @override
+  String get wealthLegendDebts => '負債';
+
+  @override
+  String get wealthWaterfallStart => '開始';
+
+  @override
+  String get wealthWaterfallSaved => '貯金';
+
+  @override
+  String get wealthWaterfallMarket => '市場';
+
+  @override
+  String get wealthWaterfallNow => '現在';
+
+  @override
+  String get wealthNoHistory => 'この期間の残高履歴はまだ十分ではありません。';
+
+  @override
+  String get wealthNoMonthMove => '変化を分けるには前月のデータが必要です。';
+
+  @override
+  String get investmentValues => '投資の評価額';
+
+  @override
+  String investmentPaidIn(String amount) {
+    return '払込額 $amount';
+  }
+
+  @override
+  String get investmentHoldingColumn => '銘柄';
+
+  @override
+  String get investmentValueColumn => '評価額';
+
+  @override
+  String get investmentReturnColumn => '払込比';
+
+  @override
+  String get investmentImportAvanza => 'Avanzaのエクスポートを読み込む';
+
+  @override
+  String get investmentUpdateValue => '評価額を更新';
+
+  @override
+  String get investmentImportTitle => '銘柄を読み込む';
+
+  @override
+  String investmentImportMessage(String count, String value, String delta) {
+    return '$count件の銘柄、評価額 $value。残高に合わせて $delta の変動を記録します。';
+  }
+
+  @override
+  String get investmentPostChange => '変動を記録';
+
+  @override
+  String investmentImportFailed(String reason) {
+    return 'これはAvanzaの銘柄エクスポートではありません: $reason';
+  }
+
+  @override
+  String get investmentNoHoldings =>
+      'まだ銘柄を読み込んでいません。Avanzaのエクスポートを読み込むか、評価額を更新してください。';
+
+  @override
+  String get investmentValueUpdated => '評価額を更新しました';
+
+  @override
+  String get investmentAlreadyAtValue => '口座にはすでにその評価額が記録されています';
+
+  @override
+  String get investmentNewValue => '新しい評価額';
+
+  @override
+  String get homeEquity => '住宅の純資産';
+
+  @override
+  String get homeTrack => '住宅として追跡';
+
+  @override
+  String get homeStopTracking => '追跡をやめる';
+
+  @override
+  String get homeSettings => '住宅の設定';
+
+  @override
+  String get homeMortgage => '住宅ローン';
+
+  @override
+  String get homeNoMortgage => 'ローンは紐付けなし';
+
+  @override
+  String get homeAssociationDebt => '管理組合の負債の持ち分';
+
+  @override
+  String homeEquityAmount(String amount) {
+    return '純資産 $amount';
+  }
+
+  @override
+  String get homeLoanPart => 'ローン';
+
+  @override
+  String get homeAssociationPart => '管理組合';
+
+  @override
+  String get homeYourPart => '自分の持ち分';
+
+  @override
+  String get currencyEffectTitle => '為替の影響';
+
+  @override
+  String currencyEffectSpent(String amount) {
+    return '支出 $amount';
+  }
+
+  @override
+  String currencyEffectReceived(String amount) {
+    return '受取 $amount';
+  }
+
+  @override
+  String currencyEffectRate(String amount) {
+    return '為替レート $amount';
+  }
+
+  @override
+  String currencyEffectFell(String currency, String percent, String primary) {
+    return 'この期間、$currencyは$primaryに対して$percent%下落しました。';
+  }
+
+  @override
+  String currencyEffectRose(String currency, String percent, String primary) {
+    return 'この期間、$currencyは$primaryに対して$percent%上昇しました。';
+  }
+
+  @override
+  String currencyEffectSteady(String currency, String primary) {
+    return 'この期間、$currencyは$primaryに対してほぼ横ばいでした。';
+  }
+
+  @override
+  String get currencyEffectUnavailable => 'この期間の為替レートがないため、為替の影響は非表示です。';
 }

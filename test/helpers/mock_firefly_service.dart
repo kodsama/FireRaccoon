@@ -71,6 +71,16 @@ class FakeFireflyService implements FireflyService {
     if (delay != null) await Future<void>.delayed(delay);
   }
 
+  /// Rate per `FROM>TO` pair, applied to every date. Empty means the server
+  /// has no exchange-rate API.
+  final Map<String, double> exchangeRates = {};
+
+  @override
+  Future<double?> getExchangeRate(String from, String to, DateTime date) async {
+    _maybeThrow();
+    return exchangeRates['$from>$to'];
+  }
+
   @override
   Future<FireflyCurrency> getPrimaryCurrency() async {
     _maybeThrow();
@@ -148,6 +158,30 @@ class FakeFireflyService implements FireflyService {
       for (final account in accounts)
         account.name: [account.currentBalance * 0.9, account.currentBalance],
     };
+  }
+
+  @override
+  Future<Map<String, Map<String, double>>> getAccountBalanceSeries({
+    required List<Account> accounts,
+    required DateTime start,
+    required DateTime end,
+    String period = '1M',
+  }) async {
+    final historyError = accountBalanceHistoriesError;
+    if (historyError != null) throw historyError;
+    _maybeThrow();
+    return {
+      for (final account in accounts)
+        account.name: {
+          _monthKey(end.year, end.month - 1): account.currentBalance * 0.9,
+          _monthKey(end.year, end.month): account.currentBalance,
+        },
+    };
+  }
+
+  String _monthKey(int year, int month) {
+    final normalised = DateTime(year, month);
+    return '${normalised.year}-${normalised.month.toString().padLeft(2, '0')}-01';
   }
 
   @override

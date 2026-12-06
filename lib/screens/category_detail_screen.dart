@@ -10,6 +10,7 @@ import '../router/categories_tags_route.dart';
 import '../theme/app_theme.dart';
 import '../widgets/category_detail_panel.dart';
 import '../widgets/category_stats.dart';
+import '../widgets/emergency_settings_section.dart';
 
 /// Phone page for one category, the same detail the wide layout shows as a
 /// side panel on the categories list.
@@ -50,6 +51,8 @@ class CategoryDetailScreen extends ConsumerWidget {
                     }
                   },
                 ),
+                const SizedBox(height: 8),
+                EssentialCategorySwitch(name: name),
                 const SizedBox(height: 8),
                 CategoryDetailPanel(
                   stats: CategoryStats.of(

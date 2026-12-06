@@ -4,12 +4,14 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../l10n/l10n_extensions.dart';
 import '../models/account.dart';
+import '../providers/access_speed_provider.dart';
 import '../providers/account_classification_provider.dart';
 import '../providers/data_providers.dart';
 import '../providers/fixed_rate_provider.dart';
 import '../providers/people_providers.dart';
 import '../providers/undo_history_provider.dart';
 import '../theme/app_theme.dart';
+import '../utils/access_speed.dart';
 import '../utils/app_feedback.dart';
 import '../utils/autocomplete_suggestions.dart';
 import '../utils/fixed_rate.dart';
@@ -58,6 +60,7 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
   late String _type;
   late String _currencyCode;
   late AccountCategory _selectedCategory;
+  AccessSpeed? _accessSpeed;
   late String _selectedRole;
   late String _liabilityType;
   late String _liabilityDirection;
@@ -115,6 +118,7 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
 
     final customMap = ref.read(accountClassificationProvider);
     _selectedCategory = getCategoryForAccount(acc, customMap);
+    _accessSpeed = ref.read(accessSpeedOverridesProvider)[acc.id];
 
     _tabController = TabController(length: 3, vsync: this);
 
@@ -245,6 +249,9 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
       await ref
           .read(accountClassificationProvider.notifier)
           .setClassification(acc.id, _selectedCategory);
+      await ref
+          .read(accessSpeedOverridesProvider.notifier)
+          .set(acc.id, _accessSpeed);
 
       final fixedAfter = double.tryParse(
         _fixedRateAfterController.text.trim().replaceAll(',', '.'),
@@ -691,6 +698,35 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                   setState(() => _selectedCategory = val);
                                 }
                               },
+                            ),
+                            const SizedBox(height: 14),
+                            DropdownButtonFormField<AccessSpeed?>(
+                              isExpanded: true,
+                              initialValue: _accessSpeed,
+                              decoration: InputDecoration(
+                                labelText: context.l10n.accessSpeedField,
+                                border: const OutlineInputBorder(),
+                              ),
+                              items: [
+                                DropdownMenuItem(
+                                  value: null,
+                                  child: Text(context.l10n.accessSpeedAuto),
+                                ),
+                                DropdownMenuItem(
+                                  value: AccessSpeed.now,
+                                  child: Text(context.l10n.accessNow),
+                                ),
+                                DropdownMenuItem(
+                                  value: AccessSpeed.withinDays,
+                                  child: Text(context.l10n.accessWithinDays),
+                                ),
+                                DropdownMenuItem(
+                                  value: AccessSpeed.locked,
+                                  child: Text(context.l10n.accessLocked),
+                                ),
+                              ],
+                              onChanged: (val) =>
+                                  setState(() => _accessSpeed = val),
                             ),
                             if (_isMismatch) ...[
                               const SizedBox(height: 12),

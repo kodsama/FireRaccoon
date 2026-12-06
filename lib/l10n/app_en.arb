@@ -3893,5 +3893,226 @@
       }
     }
   },
-  "scenarioNeedTwo": "Add a second scenario to compare."
+  "scenarioNeedTwo": "Add a second scenario to compare.",
+  "accessNow": "Now",
+  "accessWithinDays": "Within days",
+  "accessLocked": "Locked",
+  "accessNowHint": "Checking, savings and cash",
+  "accessWithinDaysHint": "Funds and investments",
+  "accessLockedHint": "Pension and property",
+  "accessSpeedTitle": "How quickly money can be reached",
+  "accessSpeedField": "How quickly it can be reached",
+  "accessSpeedAuto": "Automatic",
+  "emergencyFundTitle": "Emergency fund",
+  "emergencyFundProgress": "{months} of {target} months",
+  "@emergencyFundProgress": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencyFundSaveAside": "Put {amount} a month aside to reach {target} months by {month}",
+  "@emergencyFundSaveAside": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "target": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyFundReached": "You can cover {target} months of essential spending.",
+  "@emergencyFundReached": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencyFundSetUp": "Mark essential categories in Settings to see how many months your money covers.",
+  "emergencySettingsSubtitle": "Essential categories and the months to aim for",
+  "emergencyTargetMonths": "Target: {count} months",
+  "@emergencyTargetMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencyNoCategories": "No categories yet",
+  "emergencyEssentialCategory": "Essential for the emergency fund",
+  "emergencyEssentialCategoryHint": "Counts towards essential monthly spending",
+  "navWealth": "Wealth",
+  "navWealthRaccoon": "Hoard Tally",
+  "wealthChartTitle": "Net worth over time",
+  "wealthMoveTitle": "Saved versus market",
+  "wealthChangeOverPeriod": "{amount} over the period",
+  "@wealthChangeOverPeriod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthMoveSentence": "{change} in {month}: {saved} you saved, {market} the market.",
+  "@wealthMoveSentence": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthLegendCash": "Cash",
+  "wealthLegendInvestments": "Investments",
+  "wealthLegendHome": "Home",
+  "wealthLegendPension": "Pension",
+  "wealthLegendDebts": "Debts",
+  "wealthWaterfallStart": "Start",
+  "wealthWaterfallSaved": "Saved",
+  "wealthWaterfallMarket": "Market",
+  "wealthWaterfallNow": "Now",
+  "wealthNoHistory": "Not enough balance history for this period yet.",
+  "wealthNoMonthMove": "Needs the month before to split the change.",
+  "investmentValues": "Investment values",
+  "investmentPaidIn": "Paid in {amount}",
+  "@investmentPaidIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentHoldingColumn": "Holding",
+  "investmentValueColumn": "Value",
+  "investmentReturnColumn": "Versus paid in",
+  "investmentImportAvanza": "Import Avanza export",
+  "investmentUpdateValue": "Update value",
+  "investmentImportTitle": "Import holdings",
+  "investmentImportMessage": "{count} holdings worth {value}. This posts a change of {delta} so the account balance matches.",
+  "@investmentImportMessage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentPostChange": "Post change",
+  "investmentImportFailed": "This file is not an Avanza holdings export: {reason}",
+  "@investmentImportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentNoHoldings": "No holdings imported yet. Import an Avanza export or update the value.",
+  "investmentValueUpdated": "Value updated",
+  "investmentAlreadyAtValue": "The account already holds that value",
+  "investmentNewValue": "New value",
+  "homeEquity": "Home equity",
+  "homeTrack": "Track as home",
+  "homeStopTracking": "Stop tracking",
+  "homeSettings": "Home settings",
+  "homeMortgage": "Mortgage",
+  "homeNoMortgage": "No mortgage linked",
+  "homeAssociationDebt": "Association's share of debt",
+  "homeEquityAmount": "Equity {amount}",
+  "@homeEquityAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLoanPart": "Loan",
+  "homeAssociationPart": "Association",
+  "homeYourPart": "Yours",
+  "currencyEffectTitle": "Currency effect",
+  "currencyEffectSpent": "Spent {amount}",
+  "@currencyEffectSpent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyEffectReceived": "Received {amount}",
+  "@currencyEffectReceived": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyEffectRate": "Exchange rate {amount}",
+  "@currencyEffectRate": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyEffectFell": "The {currency} fell {percent}% against the {primary} this period.",
+  "@currencyEffectFell": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "primary": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyEffectRose": "The {currency} rose {percent}% against the {primary} this period.",
+  "@currencyEffectRose": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "primary": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyEffectSteady": "The {currency} held steady against the {primary} this period.",
+  "@currencyEffectSteady": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "primary": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyEffectUnavailable": "No exchange rates for this period, so the currency effect is hidden."
 }

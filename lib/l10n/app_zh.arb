@@ -2740,5 +2740,132 @@
   "scenarioColBelow": "低于缓冲的月数",
   "scenarioCushionMissing": "在 Ahead 中设置缓冲，即可统计低于缓冲的月数。",
   "scenarioRowChanges": "{count, plural, =0{无变化} other{{count}项变化}}",
-  "scenarioNeedTwo": "再添加一个情景即可比较。"
+  "scenarioNeedTwo": "再添加一个情景即可比较。",
+  "accessNow": "立即",
+  "accessWithinDays": "数日内",
+  "accessLocked": "锁定",
+  "accessNowHint": "活期、储蓄和现金",
+  "accessWithinDaysHint": "基金和投资",
+  "accessLockedHint": "养老金和房产",
+  "accessSpeedTitle": "资金多快可以动用",
+  "accessSpeedField": "动用速度",
+  "accessSpeedAuto": "自动",
+  "emergencyFundTitle": "应急资金",
+  "emergencyFundProgress": "目标{target}个月，已有{months}个月",
+  "emergencyFundSaveAside": "每月存入{amount}，可在{month}前达到{target}个月",
+  "emergencyFundReached": "可覆盖{target}个月的必要支出。",
+  "emergencyFundSetUp": "在设置中标记必要类别，即可看到现有资金能支撑几个月。",
+  "emergencySettingsSubtitle": "必要类别和目标月数",
+  "emergencyTargetMonths": "目标：{count}个月",
+  "emergencyNoCategories": "暂无类别",
+  "emergencyEssentialCategory": "应急资金的必要类别",
+  "emergencyEssentialCategoryHint": "计入每月必要支出",
+  "navWealth": "财富",
+  "navWealthRaccoon": "宝藏清点",
+  "wealthChartTitle": "净资产变化",
+  "wealthMoveTitle": "储蓄与市场",
+  "wealthChangeOverPeriod": "期间内 {amount}",
+  "@wealthChangeOverPeriod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthMoveSentence": "{month}净资产{change}：你储蓄 {saved}，市场 {market}。",
+  "@wealthMoveSentence": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthLegendCash": "现金",
+  "wealthLegendInvestments": "投资",
+  "wealthLegendHome": "住房",
+  "wealthLegendPension": "养老金",
+  "wealthLegendDebts": "债务",
+  "wealthWaterfallStart": "起点",
+  "wealthWaterfallSaved": "储蓄",
+  "wealthWaterfallMarket": "市场",
+  "wealthWaterfallNow": "现在",
+  "wealthNoHistory": "这一时期的余额历史还不够。",
+  "wealthNoMonthMove": "需要前一个月的数据才能拆分变化。",
+  "investmentValues": "投资价值",
+  "investmentPaidIn": "已投入 {amount}",
+  "@investmentPaidIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentHoldingColumn": "持仓",
+  "investmentValueColumn": "价值",
+  "investmentReturnColumn": "相对投入",
+  "investmentImportAvanza": "导入 Avanza 导出文件",
+  "investmentUpdateValue": "更新价值",
+  "investmentImportTitle": "导入持仓",
+  "investmentImportMessage": "{count} 项持仓，价值 {value}。将记录 {delta} 的变动，使余额与之相符。",
+  "@investmentImportMessage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentPostChange": "记录变动",
+  "investmentImportFailed": "此文件不是 Avanza 持仓导出文件：{reason}",
+  "@investmentImportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentNoHoldings": "尚未导入持仓。请导入 Avanza 导出文件或更新价值。",
+  "investmentValueUpdated": "价值已更新",
+  "investmentAlreadyAtValue": "账户已是该价值",
+  "investmentNewValue": "新价值",
+  "homeEquity": "房产净值",
+  "homeTrack": "作为房产跟踪",
+  "homeStopTracking": "停止跟踪",
+  "homeSettings": "房产设置",
+  "homeMortgage": "房贷",
+  "homeNoMortgage": "未关联房贷",
+  "homeAssociationDebt": "业主协会债务份额",
+  "homeEquityAmount": "净值 {amount}",
+  "@homeEquityAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLoanPart": "贷款",
+  "homeAssociationPart": "协会",
+  "homeYourPart": "您的份额",
+  "currencyEffectTitle": "汇率影响",
+  "currencyEffectSpent": "支出 {amount}",
+  "currencyEffectReceived": "收入 {amount}",
+  "currencyEffectRate": "汇率 {amount}",
+  "currencyEffectFell": "本期{currency}对{primary}下跌了{percent}%。",
+  "currencyEffectRose": "本期{currency}对{primary}上涨了{percent}%。",
+  "currencyEffectSteady": "本期{currency}对{primary}基本持平。",
+  "currencyEffectUnavailable": "本期没有汇率数据，因此隐藏汇率影响。"
 }

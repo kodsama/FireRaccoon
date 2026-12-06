@@ -5821,4 +5821,259 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get scenarioNeedTwo => 'Adicione um segundo cenário para comparar.';
+
+  @override
+  String get accessNow => 'Agora';
+
+  @override
+  String get accessWithinDays => 'Em poucos dias';
+
+  @override
+  String get accessLocked => 'Bloqueado';
+
+  @override
+  String get accessNowHint => 'Conta à ordem, poupança e dinheiro';
+
+  @override
+  String get accessWithinDaysHint => 'Fundos e investimentos';
+
+  @override
+  String get accessLockedHint => 'Reforma e imóveis';
+
+  @override
+  String get accessSpeedTitle => 'Com que rapidez o dinheiro está acessível';
+
+  @override
+  String get accessSpeedField => 'Rapidez de acesso';
+
+  @override
+  String get accessSpeedAuto => 'Automático';
+
+  @override
+  String get emergencyFundTitle => 'Fundo de emergência';
+
+  @override
+  String emergencyFundProgress(String months, int target) {
+    return '$months de $target meses';
+  }
+
+  @override
+  String emergencyFundSaveAside(String amount, int target, String month) {
+    return 'Reserve $amount por mês para chegar a $target meses até $month';
+  }
+
+  @override
+  String emergencyFundReached(int target) {
+    return 'Cobre $target meses de despesas essenciais.';
+  }
+
+  @override
+  String get emergencyFundSetUp =>
+      'Marque categorias essenciais nas Definições para ver quantos meses o seu dinheiro cobre.';
+
+  @override
+  String get emergencySettingsSubtitle =>
+      'Categorias essenciais e meses a atingir';
+
+  @override
+  String emergencyTargetMonths(int count) {
+    return 'Meta: $count meses';
+  }
+
+  @override
+  String get emergencyNoCategories => 'Ainda sem categorias';
+
+  @override
+  String get emergencyEssentialCategory =>
+      'Essencial para o fundo de emergência';
+
+  @override
+  String get emergencyEssentialCategoryHint =>
+      'Conta para as despesas essenciais mensais';
+
+  @override
+  String get navWealth => 'Patrimônio';
+
+  @override
+  String get navWealthRaccoon => 'Contagem do tesouro';
+
+  @override
+  String get wealthChartTitle => 'Patrimônio líquido ao longo do tempo';
+
+  @override
+  String get wealthMoveTitle => 'Poupado versus mercado';
+
+  @override
+  String wealthChangeOverPeriod(String amount) {
+    return '$amount no período';
+  }
+
+  @override
+  String wealthMoveSentence(
+    String change,
+    String month,
+    String saved,
+    String market,
+  ) {
+    return '$change em $month: $saved que você poupou, $market o mercado.';
+  }
+
+  @override
+  String get wealthLegendCash => 'Dinheiro';
+
+  @override
+  String get wealthLegendInvestments => 'Investimentos';
+
+  @override
+  String get wealthLegendHome => 'Imóvel';
+
+  @override
+  String get wealthLegendPension => 'Previdência';
+
+  @override
+  String get wealthLegendDebts => 'Dívidas';
+
+  @override
+  String get wealthWaterfallStart => 'Início';
+
+  @override
+  String get wealthWaterfallSaved => 'Poupado';
+
+  @override
+  String get wealthWaterfallMarket => 'Mercado';
+
+  @override
+  String get wealthWaterfallNow => 'Agora';
+
+  @override
+  String get wealthNoHistory =>
+      'Ainda não há histórico de saldos suficiente para este período.';
+
+  @override
+  String get wealthNoMonthMove =>
+      'É preciso o mês anterior para dividir a variação.';
+
+  @override
+  String get investmentValues => 'Valores do investimento';
+
+  @override
+  String investmentPaidIn(String amount) {
+    return 'Investido $amount';
+  }
+
+  @override
+  String get investmentHoldingColumn => 'Ativo';
+
+  @override
+  String get investmentValueColumn => 'Valor';
+
+  @override
+  String get investmentReturnColumn => 'Face ao investido';
+
+  @override
+  String get investmentImportAvanza => 'Importar exportação da Avanza';
+
+  @override
+  String get investmentUpdateValue => 'Atualizar valor';
+
+  @override
+  String get investmentImportTitle => 'Importar ativos';
+
+  @override
+  String investmentImportMessage(String count, String value, String delta) {
+    return '$count ativos no valor de $value. Será lançada uma variação de $delta para o saldo corresponder.';
+  }
+
+  @override
+  String get investmentPostChange => 'Lançar variação';
+
+  @override
+  String investmentImportFailed(String reason) {
+    return 'Este ficheiro não é uma exportação de ativos da Avanza: $reason';
+  }
+
+  @override
+  String get investmentNoHoldings =>
+      'Ainda não há ativos importados. Importe uma exportação da Avanza ou atualize o valor.';
+
+  @override
+  String get investmentValueUpdated => 'Valor atualizado';
+
+  @override
+  String get investmentAlreadyAtValue => 'A conta já tem esse valor';
+
+  @override
+  String get investmentNewValue => 'Novo valor';
+
+  @override
+  String get homeEquity => 'Património da casa';
+
+  @override
+  String get homeTrack => 'Acompanhar como casa';
+
+  @override
+  String get homeStopTracking => 'Deixar de acompanhar';
+
+  @override
+  String get homeSettings => 'Definições da casa';
+
+  @override
+  String get homeMortgage => 'Crédito habitação';
+
+  @override
+  String get homeNoMortgage => 'Sem crédito associado';
+
+  @override
+  String get homeAssociationDebt => 'Parte da dívida da associação';
+
+  @override
+  String homeEquityAmount(String amount) {
+    return 'Património $amount';
+  }
+
+  @override
+  String get homeLoanPart => 'Crédito';
+
+  @override
+  String get homeAssociationPart => 'Associação';
+
+  @override
+  String get homeYourPart => 'Sua parte';
+
+  @override
+  String get currencyEffectTitle => 'Efeito cambial';
+
+  @override
+  String currencyEffectSpent(String amount) {
+    return 'Gasto $amount';
+  }
+
+  @override
+  String currencyEffectReceived(String amount) {
+    return 'Recebido $amount';
+  }
+
+  @override
+  String currencyEffectRate(String amount) {
+    return 'Taxa de câmbio $amount';
+  }
+
+  @override
+  String currencyEffectFell(String currency, String percent, String primary) {
+    return 'O $currency caiu $percent% em relação ao $primary neste período.';
+  }
+
+  @override
+  String currencyEffectRose(String currency, String percent, String primary) {
+    return 'O $currency subiu $percent% em relação ao $primary neste período.';
+  }
+
+  @override
+  String currencyEffectSteady(String currency, String primary) {
+    return 'O $currency ficou estável em relação ao $primary neste período.';
+  }
+
+  @override
+  String get currencyEffectUnavailable =>
+      'Sem taxas de câmbio para este período, por isso o efeito cambial está oculto.';
 }

@@ -2740,5 +2740,132 @@
   "scenarioColBelow": "Mois sous le coussin",
   "scenarioCushionMissing": "Définissez un coussin dans Ahead pour compter les mois en dessous.",
   "scenarioRowChanges": "{count, plural, =0{Aucun changement} =1{1 changement} other{{count} changements}}",
-  "scenarioNeedTwo": "Ajoutez un second scénario pour comparer."
+  "scenarioNeedTwo": "Ajoutez un second scénario pour comparer.",
+  "accessNow": "Tout de suite",
+  "accessWithinDays": "Sous quelques jours",
+  "accessLocked": "Bloqué",
+  "accessNowHint": "Compte courant, épargne et espèces",
+  "accessWithinDaysHint": "Fonds et placements",
+  "accessLockedHint": "Retraite et immobilier",
+  "accessSpeedTitle": "À quelle vitesse l'argent est accessible",
+  "accessSpeedField": "Rapidité d’accès",
+  "accessSpeedAuto": "Automatique",
+  "emergencyFundTitle": "Fonds d'urgence",
+  "emergencyFundProgress": "{months} mois sur {target}",
+  "emergencyFundSaveAside": "Mettez {amount} de côté par mois pour atteindre {target} mois d’ici {month}",
+  "emergencyFundReached": "Vous couvrez {target} mois de dépenses essentielles.",
+  "emergencyFundSetUp": "Marquez des catégories essentielles dans les Réglages pour voir combien de mois votre argent couvre.",
+  "emergencySettingsSubtitle": "Catégories essentielles et nombre de mois visé",
+  "emergencyTargetMonths": "Objectif : {count} mois",
+  "emergencyNoCategories": "Aucune catégorie pour le moment",
+  "emergencyEssentialCategory": "Essentielle pour le fonds d'urgence",
+  "emergencyEssentialCategoryHint": "Comptée dans les dépenses essentielles mensuelles",
+  "navWealth": "Patrimoine",
+  "navWealthRaccoon": "Compte du butin",
+  "wealthChartTitle": "Patrimoine net au fil du temps",
+  "wealthMoveTitle": "Épargné contre marché",
+  "wealthChangeOverPeriod": "{amount} sur la période",
+  "@wealthChangeOverPeriod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthMoveSentence": "{change} en {month} : {saved} épargnés, {market} le marché.",
+  "@wealthMoveSentence": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthLegendCash": "Liquidités",
+  "wealthLegendInvestments": "Placements",
+  "wealthLegendHome": "Logement",
+  "wealthLegendPension": "Retraite",
+  "wealthLegendDebts": "Dettes",
+  "wealthWaterfallStart": "Début",
+  "wealthWaterfallSaved": "Épargne",
+  "wealthWaterfallMarket": "Marché",
+  "wealthWaterfallNow": "Maintenant",
+  "wealthNoHistory": "Pas encore assez d'historique de soldes pour cette période.",
+  "wealthNoMonthMove": "Il faut le mois précédent pour répartir la variation.",
+  "investmentValues": "Valeurs du portefeuille",
+  "investmentPaidIn": "Versé {amount}",
+  "@investmentPaidIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentHoldingColumn": "Titre",
+  "investmentValueColumn": "Valeur",
+  "investmentReturnColumn": "Par rapport au versé",
+  "investmentImportAvanza": "Importer l'export Avanza",
+  "investmentUpdateValue": "Mettre à jour la valeur",
+  "investmentImportTitle": "Importer les titres",
+  "investmentImportMessage": "{count} titres valant {value}. Une variation de {delta} sera enregistrée pour que le solde corresponde.",
+  "@investmentImportMessage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentPostChange": "Enregistrer",
+  "investmentImportFailed": "Ce fichier n'est pas un export de titres Avanza : {reason}",
+  "@investmentImportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentNoHoldings": "Aucun titre importé. Importez un export Avanza ou mettez la valeur à jour.",
+  "investmentValueUpdated": "Valeur mise à jour",
+  "investmentAlreadyAtValue": "Le compte affiche déjà cette valeur",
+  "investmentNewValue": "Nouvelle valeur",
+  "homeEquity": "Valeur nette du logement",
+  "homeTrack": "Suivre comme logement",
+  "homeStopTracking": "Arrêter le suivi",
+  "homeSettings": "Paramètres du logement",
+  "homeMortgage": "Prêt immobilier",
+  "homeNoMortgage": "Aucun prêt lié",
+  "homeAssociationDebt": "Part de la dette de l'association",
+  "homeEquityAmount": "Valeur nette {amount}",
+  "@homeEquityAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLoanPart": "Prêt",
+  "homeAssociationPart": "Association",
+  "homeYourPart": "Votre part",
+  "currencyEffectTitle": "Effet de change",
+  "currencyEffectSpent": "Dépensé {amount}",
+  "currencyEffectReceived": "Reçu {amount}",
+  "currencyEffectRate": "Taux de change {amount}",
+  "currencyEffectFell": "Le {currency} a perdu {percent} % face au {primary} sur la période.",
+  "currencyEffectRose": "Le {currency} a gagné {percent} % face au {primary} sur la période.",
+  "currencyEffectSteady": "Le {currency} est resté stable face au {primary} sur la période.",
+  "currencyEffectUnavailable": "Aucun taux de change pour cette période : l'effet de change est masqué."
 }

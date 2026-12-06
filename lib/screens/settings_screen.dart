@@ -30,6 +30,7 @@ import '../widgets/confirmation_dialog.dart';
 import '../widgets/diagnostics_section.dart';
 import '../widgets/firefly_backup_section.dart';
 import '../widgets/mcp_settings_section.dart';
+import '../widgets/emergency_settings_section.dart';
 import '../widgets/main_accounts_settings_section.dart';
 import '../widgets/people_settings_section.dart';
 import '../widgets/settings_backup_section.dart';
@@ -688,6 +689,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       // deal of the cards after it does not move.
                       const SizedBox(height: 24),
                       const MainAccountsSettingsSection(),
+                      const SizedBox(height: 24),
+                      const EmergencySettingsSection(),
                     ],
                   ),
                   Column(

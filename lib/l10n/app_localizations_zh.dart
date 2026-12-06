@@ -5570,4 +5570,251 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get scenarioNeedTwo => '再添加一个情景即可比较。';
+
+  @override
+  String get accessNow => '立即';
+
+  @override
+  String get accessWithinDays => '数日内';
+
+  @override
+  String get accessLocked => '锁定';
+
+  @override
+  String get accessNowHint => '活期、储蓄和现金';
+
+  @override
+  String get accessWithinDaysHint => '基金和投资';
+
+  @override
+  String get accessLockedHint => '养老金和房产';
+
+  @override
+  String get accessSpeedTitle => '资金多快可以动用';
+
+  @override
+  String get accessSpeedField => '动用速度';
+
+  @override
+  String get accessSpeedAuto => '自动';
+
+  @override
+  String get emergencyFundTitle => '应急资金';
+
+  @override
+  String emergencyFundProgress(String months, int target) {
+    return '目标$target个月，已有$months个月';
+  }
+
+  @override
+  String emergencyFundSaveAside(String amount, int target, String month) {
+    return '每月存入$amount，可在$month前达到$target个月';
+  }
+
+  @override
+  String emergencyFundReached(int target) {
+    return '可覆盖$target个月的必要支出。';
+  }
+
+  @override
+  String get emergencyFundSetUp => '在设置中标记必要类别，即可看到现有资金能支撑几个月。';
+
+  @override
+  String get emergencySettingsSubtitle => '必要类别和目标月数';
+
+  @override
+  String emergencyTargetMonths(int count) {
+    return '目标：$count个月';
+  }
+
+  @override
+  String get emergencyNoCategories => '暂无类别';
+
+  @override
+  String get emergencyEssentialCategory => '应急资金的必要类别';
+
+  @override
+  String get emergencyEssentialCategoryHint => '计入每月必要支出';
+
+  @override
+  String get navWealth => '财富';
+
+  @override
+  String get navWealthRaccoon => '宝藏清点';
+
+  @override
+  String get wealthChartTitle => '净资产变化';
+
+  @override
+  String get wealthMoveTitle => '储蓄与市场';
+
+  @override
+  String wealthChangeOverPeriod(String amount) {
+    return '期间内 $amount';
+  }
+
+  @override
+  String wealthMoveSentence(
+    String change,
+    String month,
+    String saved,
+    String market,
+  ) {
+    return '$month净资产$change：你储蓄 $saved，市场 $market。';
+  }
+
+  @override
+  String get wealthLegendCash => '现金';
+
+  @override
+  String get wealthLegendInvestments => '投资';
+
+  @override
+  String get wealthLegendHome => '住房';
+
+  @override
+  String get wealthLegendPension => '养老金';
+
+  @override
+  String get wealthLegendDebts => '债务';
+
+  @override
+  String get wealthWaterfallStart => '起点';
+
+  @override
+  String get wealthWaterfallSaved => '储蓄';
+
+  @override
+  String get wealthWaterfallMarket => '市场';
+
+  @override
+  String get wealthWaterfallNow => '现在';
+
+  @override
+  String get wealthNoHistory => '这一时期的余额历史还不够。';
+
+  @override
+  String get wealthNoMonthMove => '需要前一个月的数据才能拆分变化。';
+
+  @override
+  String get investmentValues => '投资价值';
+
+  @override
+  String investmentPaidIn(String amount) {
+    return '已投入 $amount';
+  }
+
+  @override
+  String get investmentHoldingColumn => '持仓';
+
+  @override
+  String get investmentValueColumn => '价值';
+
+  @override
+  String get investmentReturnColumn => '相对投入';
+
+  @override
+  String get investmentImportAvanza => '导入 Avanza 导出文件';
+
+  @override
+  String get investmentUpdateValue => '更新价值';
+
+  @override
+  String get investmentImportTitle => '导入持仓';
+
+  @override
+  String investmentImportMessage(String count, String value, String delta) {
+    return '$count 项持仓，价值 $value。将记录 $delta 的变动，使余额与之相符。';
+  }
+
+  @override
+  String get investmentPostChange => '记录变动';
+
+  @override
+  String investmentImportFailed(String reason) {
+    return '此文件不是 Avanza 持仓导出文件：$reason';
+  }
+
+  @override
+  String get investmentNoHoldings => '尚未导入持仓。请导入 Avanza 导出文件或更新价值。';
+
+  @override
+  String get investmentValueUpdated => '价值已更新';
+
+  @override
+  String get investmentAlreadyAtValue => '账户已是该价值';
+
+  @override
+  String get investmentNewValue => '新价值';
+
+  @override
+  String get homeEquity => '房产净值';
+
+  @override
+  String get homeTrack => '作为房产跟踪';
+
+  @override
+  String get homeStopTracking => '停止跟踪';
+
+  @override
+  String get homeSettings => '房产设置';
+
+  @override
+  String get homeMortgage => '房贷';
+
+  @override
+  String get homeNoMortgage => '未关联房贷';
+
+  @override
+  String get homeAssociationDebt => '业主协会债务份额';
+
+  @override
+  String homeEquityAmount(String amount) {
+    return '净值 $amount';
+  }
+
+  @override
+  String get homeLoanPart => '贷款';
+
+  @override
+  String get homeAssociationPart => '协会';
+
+  @override
+  String get homeYourPart => '您的份额';
+
+  @override
+  String get currencyEffectTitle => '汇率影响';
+
+  @override
+  String currencyEffectSpent(String amount) {
+    return '支出 $amount';
+  }
+
+  @override
+  String currencyEffectReceived(String amount) {
+    return '收入 $amount';
+  }
+
+  @override
+  String currencyEffectRate(String amount) {
+    return '汇率 $amount';
+  }
+
+  @override
+  String currencyEffectFell(String currency, String percent, String primary) {
+    return '本期$currency对$primary下跌了$percent%。';
+  }
+
+  @override
+  String currencyEffectRose(String currency, String percent, String primary) {
+    return '本期$currency对$primary上涨了$percent%。';
+  }
+
+  @override
+  String currencyEffectSteady(String currency, String primary) {
+    return '本期$currency对$primary基本持平。';
+  }
+
+  @override
+  String get currencyEffectUnavailable => '本期没有汇率数据，因此隐藏汇率影响。';
 }

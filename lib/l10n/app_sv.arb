@@ -2740,5 +2740,132 @@
   "scenarioColBelow": "Månader under buffert",
   "scenarioCushionMissing": "Ställ in en buffert i Ahead för att räkna månaderna under den.",
   "scenarioRowChanges": "{count, plural, =0{Inga förändringar} =1{1 förändring} other{{count} förändringar}}",
-  "scenarioNeedTwo": "Lägg till ett andra scenario för att jämföra."
+  "scenarioNeedTwo": "Lägg till ett andra scenario för att jämföra.",
+  "accessNow": "Nu",
+  "accessWithinDays": "Inom dagar",
+  "accessLocked": "Låst",
+  "accessNowHint": "Lönekonto, sparkonto och kontanter",
+  "accessWithinDaysHint": "Fonder och investeringar",
+  "accessLockedHint": "Pension och bostad",
+  "accessSpeedTitle": "Hur snabbt pengarna går att nå",
+  "accessSpeedField": "Hur snabbt det går att nå",
+  "accessSpeedAuto": "Automatiskt",
+  "emergencyFundTitle": "Buffert",
+  "emergencyFundProgress": "{months} av {target} månader",
+  "emergencyFundSaveAside": "Lägg undan {amount} i månaden för att nå {target} månader till {month}",
+  "emergencyFundReached": "Du klarar {target} månaders nödvändiga utgifter.",
+  "emergencyFundSetUp": "Markera nödvändiga kategorier i Inställningar för att se hur många månader pengarna räcker.",
+  "emergencySettingsSubtitle": "Nödvändiga kategorier och målet i månader",
+  "emergencyTargetMonths": "Mål: {count} månader",
+  "emergencyNoCategories": "Inga kategorier än",
+  "emergencyEssentialCategory": "Nödvändig för bufferten",
+  "emergencyEssentialCategoryHint": "Räknas med i nödvändiga utgifter per månad",
+  "navWealth": "Förmögenhet",
+  "navWealthRaccoon": "Skattkammarräkning",
+  "wealthChartTitle": "Förmögenhet över tid",
+  "wealthMoveTitle": "Sparat mot marknaden",
+  "wealthChangeOverPeriod": "{amount} under perioden",
+  "@wealthChangeOverPeriod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthMoveSentence": "{change} i {month}: {saved} du sparade, {market} marknaden.",
+  "@wealthMoveSentence": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthLegendCash": "Kontanter",
+  "wealthLegendInvestments": "Investeringar",
+  "wealthLegendHome": "Bostad",
+  "wealthLegendPension": "Pension",
+  "wealthLegendDebts": "Skulder",
+  "wealthWaterfallStart": "Start",
+  "wealthWaterfallSaved": "Sparat",
+  "wealthWaterfallMarket": "Marknad",
+  "wealthWaterfallNow": "Nu",
+  "wealthNoHistory": "Ännu inte tillräckligt med saldohistorik för perioden.",
+  "wealthNoMonthMove": "Behöver föregående månad för att dela upp förändringen.",
+  "investmentValues": "Investeringsvärden",
+  "investmentPaidIn": "Insatt {amount}",
+  "@investmentPaidIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentHoldingColumn": "Innehav",
+  "investmentValueColumn": "Värde",
+  "investmentReturnColumn": "Mot insatt",
+  "investmentImportAvanza": "Importera Avanza-export",
+  "investmentUpdateValue": "Uppdatera värde",
+  "investmentImportTitle": "Importera innehav",
+  "investmentImportMessage": "{count} innehav värda {value}. En värdeförändring på {delta} bokförs så att saldot stämmer.",
+  "@investmentImportMessage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentPostChange": "Bokför förändring",
+  "investmentImportFailed": "Den här filen är inte en Avanza-export av innehav: {reason}",
+  "@investmentImportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentNoHoldings": "Inga innehav importerade än. Importera en Avanza-export eller uppdatera värdet.",
+  "investmentValueUpdated": "Värdet uppdaterat",
+  "investmentAlreadyAtValue": "Kontot har redan det värdet",
+  "investmentNewValue": "Nytt värde",
+  "homeEquity": "Eget kapital i bostaden",
+  "homeTrack": "Följ som bostad",
+  "homeStopTracking": "Sluta följa",
+  "homeSettings": "Bostadsinställningar",
+  "homeMortgage": "Bolån",
+  "homeNoMortgage": "Inget bolån kopplat",
+  "homeAssociationDebt": "Föreningens skuld per andel",
+  "homeEquityAmount": "Eget kapital {amount}",
+  "@homeEquityAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLoanPart": "Lån",
+  "homeAssociationPart": "Förening",
+  "homeYourPart": "Din del",
+  "currencyEffectTitle": "Valutaeffekt",
+  "currencyEffectSpent": "Spenderat {amount}",
+  "currencyEffectReceived": "Mottaget {amount}",
+  "currencyEffectRate": "Växelkurs {amount}",
+  "currencyEffectFell": "{currency} föll {percent} % mot {primary} under perioden.",
+  "currencyEffectRose": "{currency} steg {percent} % mot {primary} under perioden.",
+  "currencyEffectSteady": "{currency} låg stilla mot {primary} under perioden.",
+  "currencyEffectUnavailable": "Inga växelkurser för perioden, så valutaeffekten är dold."
 }

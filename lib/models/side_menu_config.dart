@@ -336,6 +336,13 @@ class SideMenuConfig {
       defaultTitle: 'Stats',
       iconName: 'pieChart',
     ),
+    'wealth': SideMenuItem(
+      id: 'wealth',
+      routePath: '/wealth',
+      defaultTitleKey: 'navWealth',
+      defaultTitle: 'Wealth',
+      iconName: 'coins',
+    ),
     'payees': SideMenuItem(
       id: 'payees',
       routePath: '/payees',
@@ -383,6 +390,7 @@ class SideMenuConfig {
             defaultItems['budgets']!,
             defaultItems['projection']!,
             defaultItems['stats']!,
+            defaultItems['wealth']!,
           ],
         ),
       ),

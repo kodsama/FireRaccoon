@@ -5800,4 +5800,258 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get scenarioNeedTwo => 'Lägg till ett andra scenario för att jämföra.';
+
+  @override
+  String get accessNow => 'Nu';
+
+  @override
+  String get accessWithinDays => 'Inom dagar';
+
+  @override
+  String get accessLocked => 'Låst';
+
+  @override
+  String get accessNowHint => 'Lönekonto, sparkonto och kontanter';
+
+  @override
+  String get accessWithinDaysHint => 'Fonder och investeringar';
+
+  @override
+  String get accessLockedHint => 'Pension och bostad';
+
+  @override
+  String get accessSpeedTitle => 'Hur snabbt pengarna går att nå';
+
+  @override
+  String get accessSpeedField => 'Hur snabbt det går att nå';
+
+  @override
+  String get accessSpeedAuto => 'Automatiskt';
+
+  @override
+  String get emergencyFundTitle => 'Buffert';
+
+  @override
+  String emergencyFundProgress(String months, int target) {
+    return '$months av $target månader';
+  }
+
+  @override
+  String emergencyFundSaveAside(String amount, int target, String month) {
+    return 'Lägg undan $amount i månaden för att nå $target månader till $month';
+  }
+
+  @override
+  String emergencyFundReached(int target) {
+    return 'Du klarar $target månaders nödvändiga utgifter.';
+  }
+
+  @override
+  String get emergencyFundSetUp =>
+      'Markera nödvändiga kategorier i Inställningar för att se hur många månader pengarna räcker.';
+
+  @override
+  String get emergencySettingsSubtitle =>
+      'Nödvändiga kategorier och målet i månader';
+
+  @override
+  String emergencyTargetMonths(int count) {
+    return 'Mål: $count månader';
+  }
+
+  @override
+  String get emergencyNoCategories => 'Inga kategorier än';
+
+  @override
+  String get emergencyEssentialCategory => 'Nödvändig för bufferten';
+
+  @override
+  String get emergencyEssentialCategoryHint =>
+      'Räknas med i nödvändiga utgifter per månad';
+
+  @override
+  String get navWealth => 'Förmögenhet';
+
+  @override
+  String get navWealthRaccoon => 'Skattkammarräkning';
+
+  @override
+  String get wealthChartTitle => 'Förmögenhet över tid';
+
+  @override
+  String get wealthMoveTitle => 'Sparat mot marknaden';
+
+  @override
+  String wealthChangeOverPeriod(String amount) {
+    return '$amount under perioden';
+  }
+
+  @override
+  String wealthMoveSentence(
+    String change,
+    String month,
+    String saved,
+    String market,
+  ) {
+    return '$change i $month: $saved du sparade, $market marknaden.';
+  }
+
+  @override
+  String get wealthLegendCash => 'Kontanter';
+
+  @override
+  String get wealthLegendInvestments => 'Investeringar';
+
+  @override
+  String get wealthLegendHome => 'Bostad';
+
+  @override
+  String get wealthLegendPension => 'Pension';
+
+  @override
+  String get wealthLegendDebts => 'Skulder';
+
+  @override
+  String get wealthWaterfallStart => 'Start';
+
+  @override
+  String get wealthWaterfallSaved => 'Sparat';
+
+  @override
+  String get wealthWaterfallMarket => 'Marknad';
+
+  @override
+  String get wealthWaterfallNow => 'Nu';
+
+  @override
+  String get wealthNoHistory =>
+      'Ännu inte tillräckligt med saldohistorik för perioden.';
+
+  @override
+  String get wealthNoMonthMove =>
+      'Behöver föregående månad för att dela upp förändringen.';
+
+  @override
+  String get investmentValues => 'Investeringsvärden';
+
+  @override
+  String investmentPaidIn(String amount) {
+    return 'Insatt $amount';
+  }
+
+  @override
+  String get investmentHoldingColumn => 'Innehav';
+
+  @override
+  String get investmentValueColumn => 'Värde';
+
+  @override
+  String get investmentReturnColumn => 'Mot insatt';
+
+  @override
+  String get investmentImportAvanza => 'Importera Avanza-export';
+
+  @override
+  String get investmentUpdateValue => 'Uppdatera värde';
+
+  @override
+  String get investmentImportTitle => 'Importera innehav';
+
+  @override
+  String investmentImportMessage(String count, String value, String delta) {
+    return '$count innehav värda $value. En värdeförändring på $delta bokförs så att saldot stämmer.';
+  }
+
+  @override
+  String get investmentPostChange => 'Bokför förändring';
+
+  @override
+  String investmentImportFailed(String reason) {
+    return 'Den här filen är inte en Avanza-export av innehav: $reason';
+  }
+
+  @override
+  String get investmentNoHoldings =>
+      'Inga innehav importerade än. Importera en Avanza-export eller uppdatera värdet.';
+
+  @override
+  String get investmentValueUpdated => 'Värdet uppdaterat';
+
+  @override
+  String get investmentAlreadyAtValue => 'Kontot har redan det värdet';
+
+  @override
+  String get investmentNewValue => 'Nytt värde';
+
+  @override
+  String get homeEquity => 'Eget kapital i bostaden';
+
+  @override
+  String get homeTrack => 'Följ som bostad';
+
+  @override
+  String get homeStopTracking => 'Sluta följa';
+
+  @override
+  String get homeSettings => 'Bostadsinställningar';
+
+  @override
+  String get homeMortgage => 'Bolån';
+
+  @override
+  String get homeNoMortgage => 'Inget bolån kopplat';
+
+  @override
+  String get homeAssociationDebt => 'Föreningens skuld per andel';
+
+  @override
+  String homeEquityAmount(String amount) {
+    return 'Eget kapital $amount';
+  }
+
+  @override
+  String get homeLoanPart => 'Lån';
+
+  @override
+  String get homeAssociationPart => 'Förening';
+
+  @override
+  String get homeYourPart => 'Din del';
+
+  @override
+  String get currencyEffectTitle => 'Valutaeffekt';
+
+  @override
+  String currencyEffectSpent(String amount) {
+    return 'Spenderat $amount';
+  }
+
+  @override
+  String currencyEffectReceived(String amount) {
+    return 'Mottaget $amount';
+  }
+
+  @override
+  String currencyEffectRate(String amount) {
+    return 'Växelkurs $amount';
+  }
+
+  @override
+  String currencyEffectFell(String currency, String percent, String primary) {
+    return '$currency föll $percent % mot $primary under perioden.';
+  }
+
+  @override
+  String currencyEffectRose(String currency, String percent, String primary) {
+    return '$currency steg $percent % mot $primary under perioden.';
+  }
+
+  @override
+  String currencyEffectSteady(String currency, String primary) {
+    return '$currency låg stilla mot $primary under perioden.';
+  }
+
+  @override
+  String get currencyEffectUnavailable =>
+      'Inga växelkurser för perioden, så valutaeffekten är dold.';
 }

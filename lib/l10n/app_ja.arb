@@ -2815,5 +2815,132 @@
   "scenarioColBelow": "クッションを下回る月数",
   "scenarioCushionMissing": "Ahead でクッションを設定すると、下回る月数を数えます。",
   "scenarioRowChanges": "{count, plural, =0{変更なし} other{{count}件の変更}}",
-  "scenarioNeedTwo": "比べるには2つ目のシナリオを追加してください。"
+  "scenarioNeedTwo": "比べるには2つ目のシナリオを追加してください。",
+  "accessNow": "すぐ",
+  "accessWithinDays": "数日以内",
+  "accessLocked": "拘束中",
+  "accessNowHint": "普通預金、貯蓄、現金",
+  "accessWithinDaysHint": "投資信託や投資口座",
+  "accessLockedHint": "年金や不動産",
+  "accessSpeedTitle": "お金に手が届くまでの早さ",
+  "accessSpeedField": "手が届くまでの早さ",
+  "accessSpeedAuto": "自動",
+  "emergencyFundTitle": "緊急資金",
+  "emergencyFundProgress": "{target}か月のうち{months}か月",
+  "emergencyFundSaveAside": "{month}までに{target}か月分に届くには、毎月{amount}を取り分けましょう",
+  "emergencyFundReached": "必要な支出の{target}か月分をまかなえます。",
+  "emergencyFundSetUp": "設定で必須カテゴリを選ぶと、手元のお金が何か月分かわかります。",
+  "emergencySettingsSubtitle": "必須カテゴリと目標の月数",
+  "emergencyTargetMonths": "目標: {count}か月",
+  "emergencyNoCategories": "カテゴリはまだありません",
+  "emergencyEssentialCategory": "緊急資金の必須カテゴリ",
+  "emergencyEssentialCategoryHint": "毎月の必須支出に含まれます",
+  "navWealth": "資産推移",
+  "navWealthRaccoon": "宝物の集計",
+  "wealthChartTitle": "純資産の推移",
+  "wealthMoveTitle": "貯金と市場",
+  "wealthChangeOverPeriod": "期間中 {amount}",
+  "@wealthChangeOverPeriod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthMoveSentence": "{month}は{change}：貯金 {saved}、市場 {market}。",
+  "@wealthMoveSentence": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthLegendCash": "現金",
+  "wealthLegendInvestments": "投資",
+  "wealthLegendHome": "住宅",
+  "wealthLegendPension": "年金",
+  "wealthLegendDebts": "負債",
+  "wealthWaterfallStart": "開始",
+  "wealthWaterfallSaved": "貯金",
+  "wealthWaterfallMarket": "市場",
+  "wealthWaterfallNow": "現在",
+  "wealthNoHistory": "この期間の残高履歴はまだ十分ではありません。",
+  "wealthNoMonthMove": "変化を分けるには前月のデータが必要です。",
+  "investmentValues": "投資の評価額",
+  "investmentPaidIn": "払込額 {amount}",
+  "@investmentPaidIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentHoldingColumn": "銘柄",
+  "investmentValueColumn": "評価額",
+  "investmentReturnColumn": "払込比",
+  "investmentImportAvanza": "Avanzaのエクスポートを読み込む",
+  "investmentUpdateValue": "評価額を更新",
+  "investmentImportTitle": "銘柄を読み込む",
+  "investmentImportMessage": "{count}件の銘柄、評価額 {value}。残高に合わせて {delta} の変動を記録します。",
+  "@investmentImportMessage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentPostChange": "変動を記録",
+  "investmentImportFailed": "これはAvanzaの銘柄エクスポートではありません: {reason}",
+  "@investmentImportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentNoHoldings": "まだ銘柄を読み込んでいません。Avanzaのエクスポートを読み込むか、評価額を更新してください。",
+  "investmentValueUpdated": "評価額を更新しました",
+  "investmentAlreadyAtValue": "口座にはすでにその評価額が記録されています",
+  "investmentNewValue": "新しい評価額",
+  "homeEquity": "住宅の純資産",
+  "homeTrack": "住宅として追跡",
+  "homeStopTracking": "追跡をやめる",
+  "homeSettings": "住宅の設定",
+  "homeMortgage": "住宅ローン",
+  "homeNoMortgage": "ローンは紐付けなし",
+  "homeAssociationDebt": "管理組合の負債の持ち分",
+  "homeEquityAmount": "純資産 {amount}",
+  "@homeEquityAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLoanPart": "ローン",
+  "homeAssociationPart": "管理組合",
+  "homeYourPart": "自分の持ち分",
+  "currencyEffectTitle": "為替の影響",
+  "currencyEffectSpent": "支出 {amount}",
+  "currencyEffectReceived": "受取 {amount}",
+  "currencyEffectRate": "為替レート {amount}",
+  "currencyEffectFell": "この期間、{currency}は{primary}に対して{percent}%下落しました。",
+  "currencyEffectRose": "この期間、{currency}は{primary}に対して{percent}%上昇しました。",
+  "currencyEffectSteady": "この期間、{currency}は{primary}に対してほぼ横ばいでした。",
+  "currencyEffectUnavailable": "この期間の為替レートがないため、為替の影響は非表示です。"
 }

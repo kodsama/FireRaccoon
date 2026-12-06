@@ -6,6 +6,7 @@ import '../models/budget.dart';
 import '../models/transaction.dart';
 import '../services/recurrence_scheduler.dart';
 import 'date_range.dart';
+import 'transaction_filters.dart';
 import 'transaction_splits.dart';
 
 class DashboardKpis {
@@ -189,10 +190,11 @@ DashboardKpis computeDashboardKpis({
   required String periodLabel,
   double? netWorth,
 }) {
-  final periodTxs = _transactionsInRange(transactions, periodRange);
+  final flows = withoutRevaluations(transactions);
+  final periodTxs = _transactionsInRange(flows, periodRange);
   final previousTxs = comparisonRange == null
       ? const <Transaction>[]
-      : _transactionsInRange(transactions, comparisonRange);
+      : _transactionsInRange(flows, comparisonRange);
 
   final periodIncome = _sumByType(periodTxs, 'deposit');
   final periodSpending = _sumByType(periodTxs, 'withdrawal');
@@ -273,11 +275,15 @@ List<CashFlowBucket> trimEmptyCashFlowEdges(List<CashFlowBucket> buckets) {
 }
 
 List<CashFlowBucket> computeCashFlowBuckets(
-  List<Transaction> transactions,
+  List<Transaction> ledger,
   DateRangeBounds range, {
   String languageCode = 'en',
   DateTime? reference,
+  bool includeRevaluations = false,
 }) {
+  final transactions = includeRevaluations
+      ? ledger
+      : withoutRevaluations(ledger);
   if (range.start == null && range.end == null) {
     return _bucketByYear(transactions, languageCode: languageCode);
   }
@@ -510,6 +516,7 @@ EndOfMonthOutlook computeEndOfMonthOutlook({
   required List<Transaction> transactions,
   DateTime? reference,
 }) {
+  final flows = withoutRevaluations(transactions);
   final now = reference ?? DateTime.now();
   final daysInMonth = DateTime(now.year, now.month + 1, 0).day;
   final daysElapsed = now.day.clamp(1, daysInMonth);
@@ -517,7 +524,7 @@ EndOfMonthOutlook computeEndOfMonthOutlook({
     start: DateTime(now.year, now.month, 1),
     end: DateTime(now.year, now.month + 1, 1),
   );
-  final monthTxs = _transactionsInRange(transactions, monthRange);
+  final monthTxs = _transactionsInRange(flows, monthRange);
 
   final income = _sumByType(monthTxs, 'deposit');
   final spending = _sumByType(monthTxs, 'withdrawal');
@@ -623,21 +630,25 @@ List<double> netWorthSparklineFromBuckets({
   return values;
 }
 
+/// Net worth reads the balances, so the steps back through time have to
+/// carry revaluations too or the line would not land on the figure it ends at.
 List<double> netWorthSparkline({
   required List<Account> accounts,
   required List<Transaction> transactions,
   required DateRangeBounds range,
   String languageCode = 'en',
   double? netWorth,
-  List<CashFlowBucket>? buckets,
 }) {
   final resolvedNetWorth = netWorth ?? computeNetWorth(accounts);
-  final resolvedBuckets =
-      buckets ??
-      computeCashFlowBuckets(transactions, range, languageCode: languageCode);
+  final buckets = computeCashFlowBuckets(
+    transactions,
+    range,
+    languageCode: languageCode,
+    includeRevaluations: true,
+  );
   return netWorthSparklineFromBuckets(
     netWorth: resolvedNetWorth,
-    buckets: resolvedBuckets,
+    buckets: buckets,
   );
 }
 

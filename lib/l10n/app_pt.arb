@@ -2740,5 +2740,132 @@
   "scenarioColBelow": "Meses abaixo da almofada",
   "scenarioCushionMissing": "Defina uma almofada em Ahead para contar os meses abaixo dela.",
   "scenarioRowChanges": "{count, plural, =0{Sem alterações} =1{1 alteração} other{{count} alterações}}",
-  "scenarioNeedTwo": "Adicione um segundo cenário para comparar."
+  "scenarioNeedTwo": "Adicione um segundo cenário para comparar.",
+  "accessNow": "Agora",
+  "accessWithinDays": "Em poucos dias",
+  "accessLocked": "Bloqueado",
+  "accessNowHint": "Conta à ordem, poupança e dinheiro",
+  "accessWithinDaysHint": "Fundos e investimentos",
+  "accessLockedHint": "Reforma e imóveis",
+  "accessSpeedTitle": "Com que rapidez o dinheiro está acessível",
+  "accessSpeedField": "Rapidez de acesso",
+  "accessSpeedAuto": "Automático",
+  "emergencyFundTitle": "Fundo de emergência",
+  "emergencyFundProgress": "{months} de {target} meses",
+  "emergencyFundSaveAside": "Reserve {amount} por mês para chegar a {target} meses até {month}",
+  "emergencyFundReached": "Cobre {target} meses de despesas essenciais.",
+  "emergencyFundSetUp": "Marque categorias essenciais nas Definições para ver quantos meses o seu dinheiro cobre.",
+  "emergencySettingsSubtitle": "Categorias essenciais e meses a atingir",
+  "emergencyTargetMonths": "Meta: {count} meses",
+  "emergencyNoCategories": "Ainda sem categorias",
+  "emergencyEssentialCategory": "Essencial para o fundo de emergência",
+  "emergencyEssentialCategoryHint": "Conta para as despesas essenciais mensais",
+  "navWealth": "Patrimônio",
+  "navWealthRaccoon": "Contagem do tesouro",
+  "wealthChartTitle": "Patrimônio líquido ao longo do tempo",
+  "wealthMoveTitle": "Poupado versus mercado",
+  "wealthChangeOverPeriod": "{amount} no período",
+  "@wealthChangeOverPeriod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthMoveSentence": "{change} em {month}: {saved} que você poupou, {market} o mercado.",
+  "@wealthMoveSentence": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthLegendCash": "Dinheiro",
+  "wealthLegendInvestments": "Investimentos",
+  "wealthLegendHome": "Imóvel",
+  "wealthLegendPension": "Previdência",
+  "wealthLegendDebts": "Dívidas",
+  "wealthWaterfallStart": "Início",
+  "wealthWaterfallSaved": "Poupado",
+  "wealthWaterfallMarket": "Mercado",
+  "wealthWaterfallNow": "Agora",
+  "wealthNoHistory": "Ainda não há histórico de saldos suficiente para este período.",
+  "wealthNoMonthMove": "É preciso o mês anterior para dividir a variação.",
+  "investmentValues": "Valores do investimento",
+  "investmentPaidIn": "Investido {amount}",
+  "@investmentPaidIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentHoldingColumn": "Ativo",
+  "investmentValueColumn": "Valor",
+  "investmentReturnColumn": "Face ao investido",
+  "investmentImportAvanza": "Importar exportação da Avanza",
+  "investmentUpdateValue": "Atualizar valor",
+  "investmentImportTitle": "Importar ativos",
+  "investmentImportMessage": "{count} ativos no valor de {value}. Será lançada uma variação de {delta} para o saldo corresponder.",
+  "@investmentImportMessage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentPostChange": "Lançar variação",
+  "investmentImportFailed": "Este ficheiro não é uma exportação de ativos da Avanza: {reason}",
+  "@investmentImportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentNoHoldings": "Ainda não há ativos importados. Importe uma exportação da Avanza ou atualize o valor.",
+  "investmentValueUpdated": "Valor atualizado",
+  "investmentAlreadyAtValue": "A conta já tem esse valor",
+  "investmentNewValue": "Novo valor",
+  "homeEquity": "Património da casa",
+  "homeTrack": "Acompanhar como casa",
+  "homeStopTracking": "Deixar de acompanhar",
+  "homeSettings": "Definições da casa",
+  "homeMortgage": "Crédito habitação",
+  "homeNoMortgage": "Sem crédito associado",
+  "homeAssociationDebt": "Parte da dívida da associação",
+  "homeEquityAmount": "Património {amount}",
+  "@homeEquityAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLoanPart": "Crédito",
+  "homeAssociationPart": "Associação",
+  "homeYourPart": "Sua parte",
+  "currencyEffectTitle": "Efeito cambial",
+  "currencyEffectSpent": "Gasto {amount}",
+  "currencyEffectReceived": "Recebido {amount}",
+  "currencyEffectRate": "Taxa de câmbio {amount}",
+  "currencyEffectFell": "O {currency} caiu {percent}% em relação ao {primary} neste período.",
+  "currencyEffectRose": "O {currency} subiu {percent}% em relação ao {primary} neste período.",
+  "currencyEffectSteady": "O {currency} ficou estável em relação ao {primary} neste período.",
+  "currencyEffectUnavailable": "Sem taxas de câmbio para este período, por isso o efeito cambial está oculto."
 }
