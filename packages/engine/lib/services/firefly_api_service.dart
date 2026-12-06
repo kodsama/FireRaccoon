@@ -731,7 +731,7 @@ class FireflyApiService implements FireflyService {
 
     final response = await _send(
       'GET',
-      '/api/v1/chart/balance/balance?$query',
+      '/api/v1/chart/account/overview?$query',
       maxAttempts: _readMaxAttempts,
     );
     if (response.statusCode != 200) {
