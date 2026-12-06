@@ -8,6 +8,7 @@ import '../providers/paginated_transactions_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/app_feedback.dart';
 import 'confirmation_dialog.dart';
+import 'rule_suggestion_card.dart';
 
 enum EntityLinkingSourceType { payee, category, tag }
 
@@ -181,6 +182,7 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
 
     try {
       int txUpdatedCount = 0;
+      final categoryChanges = <({Transaction previous, Transaction updated})>[];
       for (final tx in impactedTxs) {
         Transaction updated;
         switch (_targetType) {
@@ -205,6 +207,7 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
             break;
         }
         await service.updateTransaction(updated);
+        categoryChanges.add((previous: tx, updated: updated));
         txUpdatedCount++;
       }
 
@@ -251,6 +254,9 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
           '${recUpdatedCount > 0 ? " and $recUpdatedCount recurring transaction(s)" : ""}'
           '!',
         );
+        if (_targetType == EntityLinkingTargetType.category) {
+          offerRuleSuggestion(context, ref, categoryChanges);
+        }
       }
     } catch (e) {
       if (mounted) {

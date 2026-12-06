@@ -6213,4 +6213,28 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get recapSwipeHint => 'Deslize para os meses anteriores';
+
+  @override
+  String ruleSuggestionPrompt(String payee, String category) {
+    return 'Você colocou $payee em $category duas vezes. Fazer isso sempre?';
+  }
+
+  @override
+  String get ruleSuggestionMake => 'Criar uma regra';
+
+  @override
+  String get ruleSuggestionNotNow => 'Agora não';
+
+  @override
+  String get ruleSuggestionStemLabel => 'O nome contém';
+
+  @override
+  String ruleSuggestionCreated(String payee, String category) {
+    return 'Regra criada: $payee agora vai para $category.';
+  }
+
+  @override
+  String ruleSuggestionFailed(String error) {
+    return 'Não foi possível criar a regra: $error';
+  }
 }

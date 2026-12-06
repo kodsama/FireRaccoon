@@ -4266,5 +4266,38 @@
   },
   "recapEarlierMonth": "Earlier month",
   "recapLaterMonth": "Later month",
-  "recapSwipeHint": "Swipe for earlier months"
+  "recapSwipeHint": "Swipe for earlier months",
+  "ruleSuggestionPrompt": "You put {payee} under {category} twice. Do that every time?",
+  "@ruleSuggestionPrompt": {
+    "placeholders": {
+      "payee": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleSuggestionMake": "Make it a rule",
+  "ruleSuggestionNotNow": "Not now",
+  "ruleSuggestionStemLabel": "Name contains",
+  "ruleSuggestionCreated": "Rule created: {payee} now goes under {category}.",
+  "@ruleSuggestionCreated": {
+    "placeholders": {
+      "payee": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleSuggestionFailed": "Could not create the rule: {error}",
+  "@ruleSuggestionFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
 }

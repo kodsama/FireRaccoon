@@ -10536,6 +10536,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Swipe for earlier months'**
   String get recapSwipeHint;
+
+  /// No description provided for @ruleSuggestionPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'You put {payee} under {category} twice. Do that every time?'**
+  String ruleSuggestionPrompt(String payee, String category);
+
+  /// No description provided for @ruleSuggestionMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it a rule'**
+  String get ruleSuggestionMake;
+
+  /// No description provided for @ruleSuggestionNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get ruleSuggestionNotNow;
+
+  /// No description provided for @ruleSuggestionStemLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name contains'**
+  String get ruleSuggestionStemLabel;
+
+  /// No description provided for @ruleSuggestionCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule created: {payee} now goes under {category}.'**
+  String ruleSuggestionCreated(String payee, String category);
+
+  /// No description provided for @ruleSuggestionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create the rule: {error}'**
+  String ruleSuggestionFailed(String error);
 }
 
 class _AppLocalizationsDelegate

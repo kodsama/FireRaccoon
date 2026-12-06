@@ -1,6 +1,7 @@
 import '../models/account.dart';
 import '../models/bill.dart';
 import '../models/recurrence.dart';
+import '../models/rule_input.dart';
 import '../models/budget.dart';
 import '../models/category.dart';
 import '../models/currency.dart';
@@ -181,6 +182,12 @@ abstract class FireflyService {
   Future<Transaction> createTransaction(Transaction transaction);
   Future<Transaction> updateTransaction(Transaction transaction);
   Future<void> deleteTransaction(String transactionId);
+
+  /// The id of the rule group titled [title], created when none exists.
+  Future<String> ensureRuleGroup(String title);
+
+  /// Creates [input] in the rule group [ruleGroupId] and returns its id.
+  Future<String> createRule(RuleInput input, {required String ruleGroupId});
   Future<dynamic> getPreference(String name);
   Future<void> setPreference(String name, dynamic data);
 

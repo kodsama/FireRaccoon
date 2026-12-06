@@ -27,6 +27,7 @@ import '../widgets/split_transaction_rows.dart';
 import '../widgets/tight_rows_table_shell.dart';
 import '../widgets/transaction_category_glyph.dart';
 import '../widgets/transaction_edit_panel.dart';
+import '../widgets/rule_suggestion_card.dart';
 
 export '../providers/transaction_list_refresh.dart'
     show refreshTransactionLists;
@@ -251,6 +252,9 @@ Future<void> saveTransactionEntity(
     await refreshTransactionLists(ref, filterAccount, upsert: saved);
     if (context.mounted) {
       showInfoToast(context, l10n.transactionSaved);
+      offerRuleSuggestion(context, ref, [
+        (previous: previous, updated: saved ?? updated),
+      ]);
     }
   } catch (e, stackTrace) {
     if (context.mounted) {

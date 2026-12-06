@@ -3094,5 +3094,11 @@
   },
   "recapEarlierMonth": "前の月",
   "recapLaterMonth": "次の月",
-  "recapSwipeHint": "スワイプで前の月へ"
+  "recapSwipeHint": "スワイプで前の月へ",
+  "ruleSuggestionPrompt": "{payee} を {category} に2回分類しました。毎回そうしますか？",
+  "ruleSuggestionMake": "ルールにする",
+  "ruleSuggestionNotNow": "今はしない",
+  "ruleSuggestionStemLabel": "名前に含む文字",
+  "ruleSuggestionCreated": "ルールを作成しました: {payee} は今後 {category} に分類されます。",
+  "ruleSuggestionFailed": "ルールを作成できませんでした: {error}"
 }

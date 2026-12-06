@@ -6191,4 +6191,28 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get recapSwipeHint => 'Svep för tidigare månader';
+
+  @override
+  String ruleSuggestionPrompt(String payee, String category) {
+    return 'Du har lagt $payee under $category två gånger. Göra så varje gång?';
+  }
+
+  @override
+  String get ruleSuggestionMake => 'Gör en regel';
+
+  @override
+  String get ruleSuggestionNotNow => 'Inte nu';
+
+  @override
+  String get ruleSuggestionStemLabel => 'Namnet innehåller';
+
+  @override
+  String ruleSuggestionCreated(String payee, String category) {
+    return 'Regel skapad: $payee hamnar nu under $category.';
+  }
+
+  @override
+  String ruleSuggestionFailed(String error) {
+    return 'Det gick inte att skapa regeln: $error';
+  }
 }

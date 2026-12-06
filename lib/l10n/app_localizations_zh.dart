@@ -5954,4 +5954,28 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get recapSwipeHint => '左右滑动查看之前的月份';
+
+  @override
+  String ruleSuggestionPrompt(String payee, String category) {
+    return '你已两次把 $payee 归入 $category。每次都这样做吗？';
+  }
+
+  @override
+  String get ruleSuggestionMake => '设为规则';
+
+  @override
+  String get ruleSuggestionNotNow => '暂不';
+
+  @override
+  String get ruleSuggestionStemLabel => '名称包含';
+
+  @override
+  String ruleSuggestionCreated(String payee, String category) {
+    return '规则已创建：$payee 今后将归入 $category。';
+  }
+
+  @override
+  String ruleSuggestionFailed(String error) {
+    return '无法创建规则：$error';
+  }
 }

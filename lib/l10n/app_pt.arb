@@ -3019,5 +3019,11 @@
   },
   "recapEarlierMonth": "Mês anterior",
   "recapLaterMonth": "Próximo mês",
-  "recapSwipeHint": "Deslize para os meses anteriores"
+  "recapSwipeHint": "Deslize para os meses anteriores",
+  "ruleSuggestionPrompt": "Você colocou {payee} em {category} duas vezes. Fazer isso sempre?",
+  "ruleSuggestionMake": "Criar uma regra",
+  "ruleSuggestionNotNow": "Agora não",
+  "ruleSuggestionStemLabel": "O nome contém",
+  "ruleSuggestionCreated": "Regra criada: {payee} agora vai para {category}.",
+  "ruleSuggestionFailed": "Não foi possível criar a regra: {error}"
 }

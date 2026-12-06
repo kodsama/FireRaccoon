@@ -5973,4 +5973,28 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get recapSwipeHint => 'スワイプで前の月へ';
+
+  @override
+  String ruleSuggestionPrompt(String payee, String category) {
+    return '$payee を $category に2回分類しました。毎回そうしますか？';
+  }
+
+  @override
+  String get ruleSuggestionMake => 'ルールにする';
+
+  @override
+  String get ruleSuggestionNotNow => '今はしない';
+
+  @override
+  String get ruleSuggestionStemLabel => '名前に含む文字';
+
+  @override
+  String ruleSuggestionCreated(String payee, String category) {
+    return 'ルールを作成しました: $payee は今後 $category に分類されます。';
+  }
+
+  @override
+  String ruleSuggestionFailed(String error) {
+    return 'ルールを作成できませんでした: $error';
+  }
 }

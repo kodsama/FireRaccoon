@@ -3019,5 +3019,11 @@
   },
   "recapEarlierMonth": "Tidigare månad",
   "recapLaterMonth": "Senare månad",
-  "recapSwipeHint": "Svep för tidigare månader"
+  "recapSwipeHint": "Svep för tidigare månader",
+  "ruleSuggestionPrompt": "Du har lagt {payee} under {category} två gånger. Göra så varje gång?",
+  "ruleSuggestionMake": "Gör en regel",
+  "ruleSuggestionNotNow": "Inte nu",
+  "ruleSuggestionStemLabel": "Namnet innehåller",
+  "ruleSuggestionCreated": "Regel skapad: {payee} hamnar nu under {category}.",
+  "ruleSuggestionFailed": "Det gick inte att skapa regeln: {error}"
 }
