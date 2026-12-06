@@ -435,4 +435,118 @@ void main() {
       );
     });
   });
+
+  group('stored last presets', () {
+    test('a stored last month reads as the month before this one', () {
+      expect(
+        PeriodSelection.fromStored(preset: 'lastMonth', reference: reference),
+        _custom(DateTime(2026, 10, 1), DateTime(2026, 10, 31)),
+      );
+    });
+
+    test('a stored last quarter reads as the quarter before this one', () {
+      expect(
+        PeriodSelection.fromStored(preset: 'lastQuarter', reference: reference),
+        _custom(DateTime(2026, 7, 1), DateTime(2026, 9, 30)),
+      );
+    });
+
+    test('a stored last week reads as the week before this one', () {
+      expect(
+        PeriodSelection.fromStored(preset: 'lastWeek', reference: reference),
+        _custom(DateTime(2026, 11, 9), DateTime(2026, 11, 15)),
+      );
+    });
+
+    test('a stored last year reads as the year before this one', () {
+      expect(
+        PeriodSelection.fromStored(preset: 'lastYear', reference: reference),
+        _custom(DateTime(2025, 1, 1), DateTime(2025, 12, 31)),
+      );
+    });
+
+    test('a stored current period and a span are kept as they are', () {
+      expect(
+        PeriodSelection.fromStored(preset: 'thisMonth', reference: reference),
+        _preset(DashboardPeriod.thisMonth),
+      );
+      expect(
+        PeriodSelection.fromStored(preset: 'last5Years', reference: reference),
+        _preset(DashboardPeriod.last5Years),
+      );
+    });
+
+    test('a stored last month still steps by the month', () {
+      final stored = PeriodSelection.fromStored(
+        preset: 'lastMonth',
+        reference: reference,
+      )!;
+      expect(
+        stored.step(-1, reference: reference),
+        _custom(DateTime(2026, 9, 1), DateTime(2026, 9, 30)),
+      );
+    });
+  });
+
+  group('length', () {
+    test('a current period is its own length', () {
+      for (final period in [
+        DashboardPeriod.thisWeek,
+        DashboardPeriod.thisMonth,
+        DashboardPeriod.thisQuarter,
+        DashboardPeriod.thisYear,
+        DashboardPeriod.last2Years,
+        DashboardPeriod.all,
+      ]) {
+        expect(_preset(period).length, period);
+      }
+    });
+
+    test('a month, quarter or year stepped back keeps its length', () {
+      expect(
+        _preset(DashboardPeriod.thisMonth)
+            .step(-2, reference: reference)
+            .length,
+        DashboardPeriod.thisMonth,
+      );
+      expect(
+        _preset(DashboardPeriod.thisQuarter)
+            .step(-1, reference: reference)
+            .length,
+        DashboardPeriod.thisQuarter,
+      );
+      expect(
+        _preset(DashboardPeriod.thisYear).step(-1, reference: reference).length,
+        DashboardPeriod.thisYear,
+      );
+    });
+
+    test('a week stepped back keeps the week length', () {
+      final stepped = _preset(DashboardPeriod.thisWeek)
+          .step(-3, reference: reference);
+      expect(stepped, _custom(DateTime(2026, 10, 26), DateTime(2026, 11, 1)));
+      expect(stepped.length, DashboardPeriod.thisWeek);
+    });
+
+    test('a run of days that is no whole unit has no length', () {
+      expect(
+        _custom(DateTime(2026, 10, 3), DateTime(2026, 10, 9)).length,
+        isNull,
+      );
+      expect(
+        _custom(DateTime(2026, 10, 1), DateTime(2026, 10, 30)).length,
+        isNull,
+      );
+    });
+
+    test('a week must start on a Monday to be a week', () {
+      expect(
+        (_custom(
+          DateTime(2026, 11, 10),
+          DateTime(2026, 11, 16),
+        ) as CustomPeriod).isWholeWeek,
+        isFalse,
+      );
+    });
+  });
 }

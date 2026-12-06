@@ -10,23 +10,21 @@ import '../providers/selected_period_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
 
-/// The periods the menu offers, in the order people reach for them.
-const _menuPresets = [
-  DashboardPeriod.thisMonth,
-  DashboardPeriod.lastMonth,
-  DashboardPeriod.thisQuarter,
-  DashboardPeriod.lastQuarter,
-  DashboardPeriod.thisYear,
-  DashboardPeriod.lastYear,
+/// The lengths the menu offers. A current length is the week, month, quarter or
+/// year being lived in, and the arrows step by it. The multi-year spans step by
+/// their own length.
+const _menuLengths = [
   DashboardPeriod.thisWeek,
-  DashboardPeriod.lastWeek,
+  DashboardPeriod.thisMonth,
+  DashboardPeriod.thisQuarter,
+  DashboardPeriod.thisYear,
   DashboardPeriod.last2Years,
   DashboardPeriod.last5Years,
   DashboardPeriod.last10Years,
   DashboardPeriod.all,
 ];
 
-/// The menu entry that asks for dates rather than naming a preset.
+/// The menu entry that asks for dates rather than naming a length.
 enum _MenuAction { pickDates }
 
 /// A preset in words. All time reads "All time", the wording the expense
@@ -36,30 +34,76 @@ String presetLabel(DashboardPeriod period, AppLocalizations l10n) =>
     ? l10n.expensePeriodAll
     : period.localizedLabel(l10n);
 
-/// The selection in words. A custom range that is a whole month, quarter or
-/// year reads as that unit, so stepping back once from this month says
+/// A length in the menu. The current ones read as their unit alone, since the
+/// label shows which week, month, quarter or year is on screen.
+String lengthLabel(DashboardPeriod period, AppLocalizations l10n) =>
+    switch (period) {
+      DashboardPeriod.thisWeek => l10n.periodLengthWeek,
+      DashboardPeriod.thisMonth => l10n.periodLengthMonth,
+      DashboardPeriod.thisQuarter => l10n.periodLengthQuarter,
+      DashboardPeriod.thisYear => l10n.periodLengthYear,
+      _ => presetLabel(period, l10n),
+    };
+
+/// The selection in words, as the period it covers today. The current week,
+/// month, quarter and year read as their dates, so they keep saying which
+/// period is on screen. A custom range that is a whole week, month, quarter or
+/// year reads the same way, so stepping back once from this month says
 /// "October 2026". Any other run of days reads as its dates.
 String periodSelectionLabel(
   PeriodSelection selection,
   AppLocalizations l10n,
   LocaleFormatting format,
-) => switch (selection) {
-  PresetPeriod(:final period) => presetLabel(period, l10n),
-  CustomPeriod(:final from, :final to, :final wholeUnit) => switch (wholeUnit) {
-    CalendarUnit.month => format.formatMonthYear(from),
-    CalendarUnit.quarter => l10n.statsQuarterLabel(
-      (from.month - 1) ~/ 3 + 1,
-      from.year,
+) {
+  final now = clock.now();
+  return switch (selection) {
+    PresetPeriod(:final period) => switch (period) {
+      DashboardPeriod.thisWeek => _weekLabel(
+        l10n,
+        DateTime(now.year, now.month, now.day - (now.weekday - 1)),
+      ),
+      DashboardPeriod.thisMonth => format.formatMonthYear(now),
+      DashboardPeriod.thisQuarter => l10n.statsQuarterLabel(
+        (now.month - 1) ~/ 3 + 1,
+        now.year,
+      ),
+      DashboardPeriod.thisYear => '${now.year}',
+      _ => presetLabel(period, l10n),
+    },
+    CustomPeriod custom when custom.isWholeWeek => _weekLabel(
+      l10n,
+      custom.from,
     ),
-    CalendarUnit.year => '${from.year}',
-    null => format.formatDateRange(
-      from,
-      to,
-      ellipsis: l10n.dateEllipsis,
-      separator: l10n.dateRangeSeparator,
-    ),
-  },
-};
+    CustomPeriod(:final from, :final to, :final wholeUnit) =>
+      switch (wholeUnit) {
+        CalendarUnit.month => format.formatMonthYear(from),
+        CalendarUnit.quarter => l10n.statsQuarterLabel(
+          (from.month - 1) ~/ 3 + 1,
+          from.year,
+        ),
+        CalendarUnit.year => '${from.year}',
+        null => format.formatDateRange(
+          from,
+          to,
+          ellipsis: l10n.dateEllipsis,
+          separator: l10n.dateRangeSeparator,
+        ),
+      },
+  };
+}
+
+/// The ISO week number of the week starting on [monday]. The week belongs to
+/// the year of its Thursday, so a week that starts in late December can be week
+/// 1 of the next year.
+String _weekLabel(AppLocalizations l10n, DateTime monday) {
+  final thursday = DateTime(monday.year, monday.month, monday.day + 3);
+  final dayOfYear = DateTime.utc(
+    thursday.year,
+    thursday.month,
+    thursday.day,
+  ).difference(DateTime.utc(thursday.year)).inDays;
+  return l10n.periodWeekLabel(dayOfYear ~/ 7 + 1, thursday.year);
+}
 
 /// The one period picker, placed wherever a view depends on dates. The arrows
 /// step to the neighbouring period and the label opens the menu.
@@ -94,12 +138,12 @@ class PeriodSelector extends ConsumerWidget {
               tooltip: l10n.periodChoose,
               onSelected: (choice) => _choose(context, ref, selection, choice),
               itemBuilder: (context) => [
-                for (final period in _menuPresets)
+                for (final period in _menuLengths)
                   PopupMenuItem<Object>(
                     value: period,
                     child: _MenuRow(
-                      label: presetLabel(period, l10n),
-                      checked: selection == PeriodSelection.preset(period),
+                      label: lengthLabel(period, l10n),
+                      checked: selection.length == period,
                     ),
                   ),
                 const PopupMenuDivider(),
@@ -107,7 +151,8 @@ class PeriodSelector extends ConsumerWidget {
                   value: _MenuAction.pickDates,
                   child: _MenuRow(
                     label: l10n.pickDates,
-                    checked: selection is CustomPeriod,
+                    checked:
+                        selection is CustomPeriod && selection.length == null,
                   ),
                 ),
               ],

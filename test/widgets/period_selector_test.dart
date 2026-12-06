@@ -62,10 +62,67 @@ void main() {
   setUpAll(_loadAppFont);
 
   group('label', () {
-    testWidgets('a preset reads as its name', (tester) async {
+    testWidgets('the current month reads as its month and year', (
+      tester,
+    ) async {
       await withClock(_clock, () async {
         await _pump(tester);
-        expect(find.text('This month'), findsOneWidget);
+        expect(find.text('November 2026'), findsOneWidget);
+      });
+    });
+
+    testWidgets('the current week reads as its ISO week number', (
+      tester,
+    ) async {
+      await withClock(_clock, () async {
+        await _pump(tester, prefs: {'defaultDashboardPeriod': 'thisWeek'});
+        expect(find.text('Week 47, 2026'), findsOneWidget);
+      });
+    });
+
+    testWidgets('a week that runs into January is named by its own year', (
+      tester,
+    ) async {
+      // Friday 1 January 2027 is in the week of Monday 28 December 2026, which is
+      // week 53 of 2026.
+      await withClock(Clock.fixed(DateTime(2027, 1, 1)), () async {
+        await _pump(tester, prefs: {'defaultDashboardPeriod': 'thisWeek'});
+        expect(find.text('Week 53, 2026'), findsOneWidget);
+      });
+    });
+
+    testWidgets('the current quarter reads as its quarter and year', (
+      tester,
+    ) async {
+      await withClock(_clock, () async {
+        await _pump(tester, prefs: {'defaultDashboardPeriod': 'thisQuarter'});
+        expect(find.text('Q4 2026'), findsOneWidget);
+      });
+    });
+
+    testWidgets('the current year reads as the year alone', (tester) async {
+      await withClock(_clock, () async {
+        await _pump(tester, prefs: {'defaultDashboardPeriod': 'thisYear'});
+        expect(find.text('2026'), findsOneWidget);
+      });
+    });
+
+    testWidgets('a stored last month reads as the month before this one', (
+      tester,
+    ) async {
+      await withClock(_clock, () async {
+        await _pump(tester, prefs: {'defaultDashboardPeriod': 'lastMonth'});
+        expect(find.text('October 2026'), findsOneWidget);
+      });
+    });
+
+    testWidgets('a whole week reads as its week number', (tester) async {
+      await withClock(_clock, () async {
+        await _pump(
+          tester,
+          prefs: {'periodFrom': '2026-11-09', 'periodTo': '2026-11-15'},
+        );
+        expect(find.text('Week 46, 2026'), findsOneWidget);
       });
     });
 
@@ -137,7 +194,32 @@ void main() {
         await tester.tap(find.byTooltip('Next period'));
         await tester.pumpAndSettle();
 
-        expect(find.text('This month'), findsOneWidget);
+        expect(find.text('November 2026'), findsOneWidget);
+      });
+    });
+
+    testWidgets('the week arrows step by a week', (tester) async {
+      await withClock(_clock, () async {
+        final prefs = await _pump(
+          tester,
+          prefs: {'defaultDashboardPeriod': 'thisWeek'},
+        );
+        await tester.tap(find.byTooltip('Previous period'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Week 46, 2026'), findsOneWidget);
+        expect(prefs.getString('periodFrom'), '2026-11-09');
+        expect(prefs.getString('periodTo'), '2026-11-15');
+      });
+    });
+
+    testWidgets('the year arrows step by a year', (tester) async {
+      await withClock(_clock, () async {
+        await _pump(tester, prefs: {'defaultDashboardPeriod': 'thisYear'});
+        await tester.tap(find.byTooltip('Previous period'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('2025'), findsOneWidget);
       });
     });
 
@@ -157,35 +239,46 @@ void main() {
   });
 
   group('menu', () {
-    testWidgets('lists the periods and marks the one shown', (tester) async {
+    testWidgets('lists the lengths and marks the one shown', (tester) async {
       await withClock(_clock, () async {
         await _pump(tester);
-        await tester.tap(find.text('This month'));
+        await tester.tap(find.text('November 2026'));
         await tester.pumpAndSettle();
 
-        expect(find.text('Last quarter'), findsOneWidget);
+        expect(find.text('Week'), findsOneWidget);
+        expect(find.text('Quarter'), findsOneWidget);
         expect(find.text('Last 10 years'), findsOneWidget);
         expect(find.text('Pick Dates'), findsOneWidget);
-        expect(find.byIcon(LucideIcons.check), findsOneWidget);
+        expect(find.text('Last month'), findsNothing);
+        expect(find.text('Last quarter'), findsNothing);
+        expect(
+          find.descendant(
+            of: find.widgetWithText(PopupMenuItem<Object>, 'Month'),
+            matching: find.byIcon(LucideIcons.check),
+          ),
+          findsOneWidget,
+        );
       });
     });
 
-    testWidgets('choosing a period selects it and keeps it for next time', (
-      tester,
-    ) async {
+    testWidgets('choosing a length lands on the current one', (tester) async {
       await withClock(_clock, () async {
-        final prefs = await _pump(tester);
-        await tester.tap(find.text('This month'));
+        final prefs = await _pump(
+          tester,
+          prefs: {'periodFrom': '2026-10-01', 'periodTo': '2026-10-31'},
+        );
+        await tester.tap(find.text('October 2026'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Last quarter'));
+        await tester.tap(find.text('Quarter'));
         await tester.pumpAndSettle();
 
-        expect(find.text('Last quarter'), findsOneWidget);
-        expect(prefs.getString('defaultDashboardPeriod'), 'lastQuarter');
+        expect(find.text('Q4 2026'), findsOneWidget);
+        expect(prefs.getString('defaultDashboardPeriod'), 'thisQuarter');
+        expect(prefs.containsKey('periodFrom'), isFalse);
       });
     });
 
-    testWidgets('a whole month in the menu is not marked as a preset', (
+    testWidgets('a whole month stepped back is still marked as a month', (
       tester,
     ) async {
       await withClock(_clock, () async {
@@ -196,8 +289,34 @@ void main() {
         await tester.tap(find.text('October 2026'));
         await tester.pumpAndSettle();
 
-        // Only Pick Dates is marked: a custom range is not one of the presets.
-        expect(find.byIcon(LucideIcons.check), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.widgetWithText(PopupMenuItem<Object>, 'Month'),
+            matching: find.byIcon(LucideIcons.check),
+          ),
+          findsOneWidget,
+        );
+      });
+    });
+
+    testWidgets('a run of days picked by hand is marked as Pick Dates', (
+      tester,
+    ) async {
+      await withClock(_clock, () async {
+        await _pump(
+          tester,
+          prefs: {'periodFrom': '2026-10-03', 'periodTo': '2026-10-09'},
+        );
+        await tester.tap(find.text('2026-10-03 – 2026-10-09'));
+        await tester.pumpAndSettle();
+
+        expect(
+          find.descendant(
+            of: find.widgetWithText(PopupMenuItem<Object>, 'Pick Dates'),
+            matching: find.byIcon(LucideIcons.check),
+          ),
+          findsOneWidget,
+        );
       });
     });
 
@@ -206,21 +325,21 @@ void main() {
     ) async {
       await withClock(_clock, () async {
         await _pump(tester, width: 800);
-        await tester.tap(find.text('This month'));
+        await tester.tap(find.text('November 2026'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Pick Dates'));
         await tester.pumpAndSettle();
         await tester.tap(find.byType(CloseButton));
         await tester.pumpAndSettle();
 
-        expect(find.text('This month'), findsOneWidget);
+        expect(find.text('November 2026'), findsOneWidget);
       });
     });
 
     testWidgets('picking dates selects that range', (tester) async {
       await withClock(_clock, () async {
         final prefs = await _pump(tester, width: 800);
-        await tester.tap(find.text('This month'));
+        await tester.tap(find.text('November 2026'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Pick Dates'));
         await tester.pumpAndSettle();
@@ -242,7 +361,7 @@ void main() {
     ) async {
       await withClock(_clock, () async {
         final prefs = await _pump(tester);
-        await tester.tap(find.text('This month'));
+        await tester.tap(find.text('November 2026'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Pick Dates'));
         await tester.pumpAndSettle();

@@ -1374,6 +1374,21 @@
   "periodPrevious": "Período anterior",
   "periodNext": "Próximo período",
   "periodChoose": "Escolher período",
+  "periodLengthWeek": "Semana",
+  "periodLengthMonth": "Mês",
+  "periodLengthQuarter": "Trimestre",
+  "periodLengthYear": "Ano",
+  "periodWeekLabel": "Semana {week}, {year}",
+  "@periodWeekLabel": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
   "deltaComparisonPreviousWeek": "semana anterior",
   "deltaComparisonPreviousMonth": "mês anterior",
   "deltaComparisonPreviousQuarter": "trimestre anterior",

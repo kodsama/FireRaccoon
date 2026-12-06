@@ -4762,6 +4762,36 @@ abstract class AppLocalizations {
   /// **'Choose period'**
   String get periodChoose;
 
+  /// No description provided for @periodLengthWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get periodLengthWeek;
+
+  /// No description provided for @periodLengthMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get periodLengthMonth;
+
+  /// No description provided for @periodLengthQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarter'**
+  String get periodLengthQuarter;
+
+  /// No description provided for @periodLengthYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get periodLengthYear;
+
+  /// No description provided for @periodWeekLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week}, {year}'**
+  String periodWeekLabel(int week, int year);
+
   /// No description provided for @deltaComparisonPreviousWeek.
   ///
   /// In en, this message translates to:

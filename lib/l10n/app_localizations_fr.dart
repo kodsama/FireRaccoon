@@ -2768,6 +2768,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get periodChoose => 'Choisir la période';
 
   @override
+  String get periodLengthWeek => 'Semaine';
+
+  @override
+  String get periodLengthMonth => 'Mois';
+
+  @override
+  String get periodLengthQuarter => 'Trimestre';
+
+  @override
+  String get periodLengthYear => 'Année';
+
+  @override
+  String periodWeekLabel(int week, int year) {
+    return 'Semaine $week, $year';
+  }
+
+  @override
   String get deltaComparisonPreviousWeek => 'semaine précédente';
 
   @override

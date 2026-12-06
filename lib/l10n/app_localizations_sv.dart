@@ -2755,6 +2755,23 @@ class AppLocalizationsSv extends AppLocalizations {
   String get periodChoose => 'Välj period';
 
   @override
+  String get periodLengthWeek => 'Vecka';
+
+  @override
+  String get periodLengthMonth => 'Månad';
+
+  @override
+  String get periodLengthQuarter => 'Kvartal';
+
+  @override
+  String get periodLengthYear => 'År';
+
+  @override
+  String periodWeekLabel(int week, int year) {
+    return 'Vecka $week, $year';
+  }
+
+  @override
   String get deltaComparisonPreviousWeek => 'föregående vecka';
 
   @override

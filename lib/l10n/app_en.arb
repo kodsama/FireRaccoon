@@ -1882,6 +1882,21 @@
   "periodPrevious": "Previous period",
   "periodNext": "Next period",
   "periodChoose": "Choose period",
+  "periodLengthWeek": "Week",
+  "periodLengthMonth": "Month",
+  "periodLengthQuarter": "Quarter",
+  "periodLengthYear": "Year",
+  "periodWeekLabel": "Week {week}, {year}",
+  "@periodWeekLabel": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
   "deltaComparisonPreviousWeek": "previous week",
   "deltaComparisonPreviousMonth": "previous month",
   "deltaComparisonPreviousQuarter": "previous quarter",

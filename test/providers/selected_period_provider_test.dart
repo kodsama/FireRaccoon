@@ -34,11 +34,11 @@ void main() {
 
     test('opens on the preset that was stored', () async {
       final (container, _) = await _container({
-        'defaultDashboardPeriod': 'lastQuarter',
+        'defaultDashboardPeriod': 'thisQuarter',
       });
       expect(
         container.read(selectedPeriodProvider),
-        PeriodSelection.preset(DashboardPeriod.lastQuarter),
+        PeriodSelection.preset(DashboardPeriod.thisQuarter),
       );
     });
 
@@ -52,6 +52,38 @@ void main() {
         PeriodSelection.custom(
           from: DateTime(2026, 10, 3),
           to: DateTime(2026, 10, 9),
+        ),
+      );
+    });
+
+    test('a stored last month opens on the month before this one', () async {
+      final (container, _) = await _container({
+        'defaultDashboardPeriod': 'lastMonth',
+      });
+      expect(
+        withClock(
+          Clock.fixed(_today),
+          () => container.read(selectedPeriodProvider),
+        ),
+        PeriodSelection.custom(
+          from: DateTime(2026, 10, 1),
+          to: DateTime(2026, 10, 31),
+        ),
+      );
+    });
+
+    test('a stored last week opens on the week before this one', () async {
+      final (container, _) = await _container({
+        'defaultDashboardPeriod': 'lastWeek',
+      });
+      expect(
+        withClock(
+          Clock.fixed(_today),
+          () => container.read(selectedPeriodProvider),
+        ),
+        PeriodSelection.custom(
+          from: DateTime(2026, 11, 9),
+          to: DateTime(2026, 11, 15),
         ),
       );
     });
