@@ -6,11 +6,13 @@ import '../l10n/l10n_extensions.dart';
 import '../models/account.dart';
 import '../providers/account_classification_provider.dart';
 import '../providers/data_providers.dart';
+import '../providers/fixed_rate_provider.dart';
 import '../providers/people_providers.dart';
 import '../providers/undo_history_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/app_feedback.dart';
 import '../utils/autocomplete_suggestions.dart';
+import '../utils/fixed_rate.dart';
 import '../utils/locale_formatting.dart';
 import 'autocomplete_text_field.dart';
 import 'tooltip_helpers.dart';
@@ -49,6 +51,8 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
   late TextEditingController _openingBalanceController;
   late TextEditingController _virtualBalanceController;
   late TextEditingController _interestController;
+  late TextEditingController _fixedRateAfterController;
+  DateTime? _fixedRateEnds;
   late TextEditingController _notesController;
 
   late String _type;
@@ -103,6 +107,11 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
     _includeNetWorth = acc.includeNetWorth;
     _openingBalanceDate = acc.openingBalanceDate;
     _interestPeriod = acc.interestPeriod ?? 'monthly';
+    final fixed = ref.read(fixedRateProvider)[acc.id];
+    _fixedRateEnds = fixed?.endsOn;
+    _fixedRateAfterController = TextEditingController(
+      text: fixed?.assumedRate.toString() ?? '',
+    );
 
     final customMap = ref.read(accountClassificationProvider);
     _selectedCategory = getCategoryForAccount(acc, customMap);
@@ -129,6 +138,7 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
     _openingBalanceController.dispose();
     _virtualBalanceController.dispose();
     _interestController.dispose();
+    _fixedRateAfterController.dispose();
     _notesController.dispose();
     _tabController.dispose();
     _animController.dispose();
@@ -235,6 +245,21 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
       await ref
           .read(accountClassificationProvider.notifier)
           .setClassification(acc.id, _selectedCategory);
+
+      final fixedAfter = double.tryParse(
+        _fixedRateAfterController.text.trim().replaceAll(',', '.'),
+      );
+      ref
+          .read(fixedRateProvider.notifier)
+          .setTerms(
+            acc.id,
+            _type == 'liability' && _fixedRateEnds != null && fixedAfter != null
+                ? FixedRateTerms(
+                    endsOn: _fixedRateEnds!,
+                    assumedRate: fixedAfter,
+                  )
+                : null,
+          );
 
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
@@ -988,6 +1013,62 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                           setState(() => _interestPeriod = val);
                                         }
                                       },
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 14),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: OutlinedButton(
+                                      style: OutlinedButton.styleFrom(
+                                        minimumSize: const Size(0, 56),
+                                      ),
+                                      onPressed: () async {
+                                        final picked = await showDatePicker(
+                                          context: context,
+                                          initialDate:
+                                              _fixedRateEnds ?? DateTime.now(),
+                                          firstDate: DateTime(2000),
+                                          lastDate: DateTime(2100),
+                                        );
+                                        if (picked != null) {
+                                          setState(
+                                            () => _fixedRateEnds = picked,
+                                          );
+                                        }
+                                      },
+                                      child: Text(
+                                        _fixedRateEnds == null
+                                            ? '${context.l10n.liabilityFixedRateEndsLabel}: ${context.l10n.liabilityFixedRateNotSet}'
+                                            : '${context.l10n.liabilityFixedRateEndsLabel}: ${formatter.formatMediumDate(_fixedRateEnds!)}',
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  ),
+                                  if (_fixedRateEnds != null)
+                                    IconButton(
+                                      tooltip:
+                                          context.l10n.liabilityFixedRateClear,
+                                      onPressed: () =>
+                                          setState(() => _fixedRateEnds = null),
+                                      icon: const Icon(Icons.close),
+                                    ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: TextField(
+                                      controller: _fixedRateAfterController,
+                                      keyboardType:
+                                          const TextInputType.numberWithOptions(
+                                            decimal: true,
+                                          ),
+                                      decoration: InputDecoration(
+                                        labelText: context
+                                            .l10n
+                                            .liabilityFixedRateAfterLabel,
+                                        border: const OutlineInputBorder(),
+                                      ),
                                     ),
                                   ),
                                 ],

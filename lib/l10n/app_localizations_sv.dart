@@ -5425,4 +5425,31 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get debtFreeBelowMinimums =>
       'Budgeten räcker inte till alla minimibetalningar, så skulderna blir aldrig betalda.';
+
+  @override
+  String liabilityFixedRateEnds(String date) {
+    return 'Bunden ränta slutar $date';
+  }
+
+  @override
+  String liabilityFixedRatePayment(
+    String now,
+    String rate,
+    String after,
+    String change,
+  ) {
+    return 'Nu $now i månaden. Med $rate efteråt: $after ($change i månaden).';
+  }
+
+  @override
+  String get liabilityFixedRateEndsLabel => 'Bunden ränta slutar';
+
+  @override
+  String get liabilityFixedRateAfterLabel => 'Ränta efteråt (%)';
+
+  @override
+  String get liabilityFixedRateNotSet => 'Inte angiven';
+
+  @override
+  String get liabilityFixedRateClear => 'Rensa';
 }

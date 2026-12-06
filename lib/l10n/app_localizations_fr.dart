@@ -5463,4 +5463,31 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get debtFreeBelowMinimums =>
       'Ce budget ne couvre pas toutes les mensualités minimales, les dettes ne seront donc jamais remboursées.';
+
+  @override
+  String liabilityFixedRateEnds(String date) {
+    return 'Taux fixe jusqu\'au $date';
+  }
+
+  @override
+  String liabilityFixedRatePayment(
+    String now,
+    String rate,
+    String after,
+    String change,
+  ) {
+    return 'Actuellement $now par mois. À $rate ensuite : $after ($change par mois).';
+  }
+
+  @override
+  String get liabilityFixedRateEndsLabel => 'Fin du taux fixe';
+
+  @override
+  String get liabilityFixedRateAfterLabel => 'Taux après (%)';
+
+  @override
+  String get liabilityFixedRateNotSet => 'Non défini';
+
+  @override
+  String get liabilityFixedRateClear => 'Effacer';
 }

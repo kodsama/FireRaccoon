@@ -19,6 +19,7 @@ import '../widgets/show_inactive_accounts_toggle.dart';
 import '../l10n/l10n_extensions.dart';
 import '../providers/account_classification_provider.dart';
 import '../providers/data_providers.dart';
+import '../providers/fixed_rate_provider.dart';
 import '../providers/undo_history_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
@@ -72,6 +73,8 @@ class LiabilitiesScreen extends ConsumerWidget {
                 a.id: ref.watch(cardPaidInFullStreakProvider(a.id)).value ?? 0,
           };
 
+          final fixedRates = ref.watch(fixedRateProvider);
+
           return SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.all(30),
@@ -122,6 +125,7 @@ class LiabilitiesScreen extends ConsumerWidget {
                               child: LiabilityCard(
                                 account: account,
                                 format: format,
+                                fixedRate: fixedRates[account.id],
                                 paidInFullMonths:
                                     paidInFullMonths[account.id] ?? 0,
                                 onEdit: () => showAccountEditDialog(

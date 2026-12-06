@@ -5418,4 +5418,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get debtFreeBelowMinimums =>
       'This budget does not cover every minimum payment, so the debts are never cleared.';
+
+  @override
+  String liabilityFixedRateEnds(String date) {
+    return 'Fixed rate ends $date';
+  }
+
+  @override
+  String liabilityFixedRatePayment(
+    String now,
+    String rate,
+    String after,
+    String change,
+  ) {
+    return 'Now $now a month. At $rate after that: $after ($change a month).';
+  }
+
+  @override
+  String get liabilityFixedRateEndsLabel => 'Fixed rate ends';
+
+  @override
+  String get liabilityFixedRateAfterLabel => 'Rate after it (%)';
+
+  @override
+  String get liabilityFixedRateNotSet => 'Not set';
+
+  @override
+  String get liabilityFixedRateClear => 'Clear';
 }

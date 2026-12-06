@@ -2573,5 +2573,11 @@
   "debtFreeInterest": "Intérêts totaux",
   "debtFreeDebtsTitle": "Dettes",
   "debtFreeAddRate": "Ajoutez un taux d'intérêt",
-  "debtFreeBelowMinimums": "Ce budget ne couvre pas toutes les mensualités minimales, les dettes ne seront donc jamais remboursées."
+  "debtFreeBelowMinimums": "Ce budget ne couvre pas toutes les mensualités minimales, les dettes ne seront donc jamais remboursées.",
+  "liabilityFixedRateEnds": "Taux fixe jusqu'au {date}",
+  "liabilityFixedRatePayment": "Actuellement {now} par mois. À {rate} ensuite : {after} ({change} par mois).",
+  "liabilityFixedRateEndsLabel": "Fin du taux fixe",
+  "liabilityFixedRateAfterLabel": "Taux après (%)",
+  "liabilityFixedRateNotSet": "Non défini",
+  "liabilityFixedRateClear": "Effacer"
 }

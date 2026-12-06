@@ -3592,5 +3592,34 @@
   "debtFreeInterest": "Total interest",
   "debtFreeDebtsTitle": "Debts",
   "debtFreeAddRate": "Add an interest rate",
-  "debtFreeBelowMinimums": "This budget does not cover every minimum payment, so the debts are never cleared."
+  "debtFreeBelowMinimums": "This budget does not cover every minimum payment, so the debts are never cleared.",
+  "liabilityFixedRateEnds": "Fixed rate ends {date}",
+  "@liabilityFixedRateEnds": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "liabilityFixedRatePayment": "Now {now} a month. At {rate} after that: {after} ({change} a month).",
+  "@liabilityFixedRatePayment": {
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "liabilityFixedRateEndsLabel": "Fixed rate ends",
+  "liabilityFixedRateAfterLabel": "Rate after it (%)",
+  "liabilityFixedRateNotSet": "Not set",
+  "liabilityFixedRateClear": "Clear"
 }

@@ -5446,4 +5446,31 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get debtFreeBelowMinimums =>
       'Este orçamento não cobre todos os pagamentos mínimos, então as dívidas nunca serão quitadas.';
+
+  @override
+  String liabilityFixedRateEnds(String date) {
+    return 'Taxa fixa termina em $date';
+  }
+
+  @override
+  String liabilityFixedRatePayment(
+    String now,
+    String rate,
+    String after,
+    String change,
+  ) {
+    return 'Agora $now por mês. A $rate depois disso: $after ($change por mês).';
+  }
+
+  @override
+  String get liabilityFixedRateEndsLabel => 'Fim da taxa fixa';
+
+  @override
+  String get liabilityFixedRateAfterLabel => 'Taxa depois (%)';
+
+  @override
+  String get liabilityFixedRateNotSet => 'Não definido';
+
+  @override
+  String get liabilityFixedRateClear => 'Limpar';
 }

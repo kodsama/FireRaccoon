@@ -5233,4 +5233,31 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get debtFreeBelowMinimums => 'この予算では最低返済額をまかなえないため、完済できません。';
+
+  @override
+  String liabilityFixedRateEnds(String date) {
+    return '固定金利は$dateに終了';
+  }
+
+  @override
+  String liabilityFixedRatePayment(
+    String now,
+    String rate,
+    String after,
+    String change,
+  ) {
+    return '現在は月$now。その後$rateなら月$after($change)。';
+  }
+
+  @override
+  String get liabilityFixedRateEndsLabel => '固定金利の終了日';
+
+  @override
+  String get liabilityFixedRateAfterLabel => '終了後の金利(%)';
+
+  @override
+  String get liabilityFixedRateNotSet => '未設定';
+
+  @override
+  String get liabilityFixedRateClear => 'クリア';
 }

@@ -9303,6 +9303,47 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This budget does not cover every minimum payment, so the debts are never cleared.'**
   String get debtFreeBelowMinimums;
+
+  /// No description provided for @liabilityFixedRateEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed rate ends {date}'**
+  String liabilityFixedRateEnds(String date);
+
+  /// No description provided for @liabilityFixedRatePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Now {now} a month. At {rate} after that: {after} ({change} a month).'**
+  String liabilityFixedRatePayment(
+    String now,
+    String rate,
+    String after,
+    String change,
+  );
+
+  /// No description provided for @liabilityFixedRateEndsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed rate ends'**
+  String get liabilityFixedRateEndsLabel;
+
+  /// No description provided for @liabilityFixedRateAfterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate after it (%)'**
+  String get liabilityFixedRateAfterLabel;
+
+  /// No description provided for @liabilityFixedRateNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get liabilityFixedRateNotSet;
+
+  /// No description provided for @liabilityFixedRateClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get liabilityFixedRateClear;
 }
 
 class _AppLocalizationsDelegate

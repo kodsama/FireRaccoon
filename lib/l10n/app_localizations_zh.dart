@@ -5216,4 +5216,31 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get debtFreeBelowMinimums => '此预算无法覆盖所有最低还款额，因此债务永远无法还清。';
+
+  @override
+  String liabilityFixedRateEnds(String date) {
+    return '固定利率于$date结束';
+  }
+
+  @override
+  String liabilityFixedRatePayment(
+    String now,
+    String rate,
+    String after,
+    String change,
+  ) {
+    return '目前每月$now。之后按$rate计算:每月$after($change)。';
+  }
+
+  @override
+  String get liabilityFixedRateEndsLabel => '固定利率结束日';
+
+  @override
+  String get liabilityFixedRateAfterLabel => '之后的利率(%)';
+
+  @override
+  String get liabilityFixedRateNotSet => '未设置';
+
+  @override
+  String get liabilityFixedRateClear => '清除';
 }
