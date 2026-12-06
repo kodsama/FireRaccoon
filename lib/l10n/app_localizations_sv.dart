@@ -5616,4 +5616,188 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get fireRealReturnLabel => 'Real avkastning';
+
+  @override
+  String get scenarioTabScenarios => 'Scenarier';
+
+  @override
+  String get scenarioTitle => 'Långsiktiga scenarier';
+
+  @override
+  String get scenarioHint =>
+      'Lägg förändringar ovanpå dagens läge och jämför upp till fyra vägar, ett till tio år fram.';
+
+  @override
+  String get scenarioYears => 'År framåt';
+
+  @override
+  String scenarioYearsValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count år',
+      one: '1 år',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scenarioAdd => 'Lägg till scenario';
+
+  @override
+  String get scenarioEmpty =>
+      'Spara två till fyra scenarier för att jämföra dem här. Varje scenario är en uppsättning förändringar på dagens läge.';
+
+  @override
+  String get scenarioBaseline => 'Dagens läge';
+
+  @override
+  String get scenarioFull =>
+      'Högst fyra scenarier. Ta bort ett för att lägga till ett nytt.';
+
+  @override
+  String get scenarioNewTitle => 'Nytt scenario';
+
+  @override
+  String get scenarioEditTitle => 'Redigera scenario';
+
+  @override
+  String get scenarioChangesTitle => 'Förändringar';
+
+  @override
+  String get scenarioNoChanges =>
+      'Inga förändringar än. Just nu är detta samma som dagens läge.';
+
+  @override
+  String get scenarioAddChange => 'Lägg till förändring';
+
+  @override
+  String get scenarioChangeTitle => 'Ny förändring';
+
+  @override
+  String get scenarioChangeKind => 'Typ';
+
+  @override
+  String get changeIncome => 'Inkomstförändring';
+
+  @override
+  String get changeSpending => 'Utgiftsförändring';
+
+  @override
+  String get changeOneOff => 'Engångsbelopp';
+
+  @override
+  String get changeNewLoan => 'Nytt lån';
+
+  @override
+  String get changeLoanRate => 'Ränteförändring på lån';
+
+  @override
+  String get changeMonthlyAmount => 'Belopp per månad';
+
+  @override
+  String get changeFromDate => 'Från';
+
+  @override
+  String get changeStartDate => 'Start';
+
+  @override
+  String get changeDate => 'Datum';
+
+  @override
+  String get changeMonths => 'Månader (tomt för hela perioden)';
+
+  @override
+  String get changeIncomeHint =>
+      'Minus för en sänkning, till exempel lägre lön under föräldraledigheten.';
+
+  @override
+  String get changeSpendingHint =>
+      'Extra utgifter per månad. Ange ett positivt belopp.';
+
+  @override
+  String get changeOneOffHint =>
+      'Minus för pengar som går ut, till exempel en kontantinsats.';
+
+  @override
+  String get changePrincipal => 'Lånat belopp';
+
+  @override
+  String get changeRate => 'Årsränta (%)';
+
+  @override
+  String get changeTerm => 'Löptid (månader)';
+
+  @override
+  String get changeLoan => 'Lån';
+
+  @override
+  String get changeNewRate => 'Ny årsränta (%)';
+
+  @override
+  String get changeNoLoans => 'Inga lån med skuld att räkna om.';
+
+  @override
+  String changeRecurringDetail(String amount, String from) {
+    return '$amount per månad från $from';
+  }
+
+  @override
+  String changeRecurringDetailFor(String amount, String from, String months) {
+    return '$amount per månad från $from i $months månader';
+  }
+
+  @override
+  String changeOneOffDetail(String amount, String date) {
+    return '$amount den $date';
+  }
+
+  @override
+  String changeNewLoanDetail(
+    String amount,
+    String rate,
+    String months,
+    String start,
+  ) {
+    return '$amount till $rate % på $months månader från $start';
+  }
+
+  @override
+  String changeLoanRateDetail(String account, String rate, String from) {
+    return '$account till $rate % från $from';
+  }
+
+  @override
+  String get scenarioChartTitle => 'Nettoförmögenhet per scenario';
+
+  @override
+  String get scenarioColScenario => 'Scenario';
+
+  @override
+  String get scenarioColEnd => 'Nettoförmögenhet i slutet';
+
+  @override
+  String get scenarioColLowest => 'Lägsta saldo på huvudkonton';
+
+  @override
+  String get scenarioColBelow => 'Månader under buffert';
+
+  @override
+  String get scenarioCushionMissing =>
+      'Ställ in en buffert i Ahead för att räkna månaderna under den.';
+
+  @override
+  String scenarioRowChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count förändringar',
+      one: '1 förändring',
+      zero: 'Inga förändringar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scenarioNeedTwo => 'Lägg till ett andra scenario för att jämföra.';
 }

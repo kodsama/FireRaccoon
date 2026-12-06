@@ -9596,6 +9596,299 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Real return'**
   String get fireRealReturnLabel;
+
+  /// No description provided for @scenarioTabScenarios.
+  ///
+  /// In en, this message translates to:
+  /// **'Scenarios'**
+  String get scenarioTabScenarios;
+
+  /// No description provided for @scenarioTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-term scenarios'**
+  String get scenarioTitle;
+
+  /// No description provided for @scenarioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Lay changes over today\'s baseline and compare up to four paths, one to ten years out.'**
+  String get scenarioHint;
+
+  /// No description provided for @scenarioYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Years ahead'**
+  String get scenarioYears;
+
+  /// No description provided for @scenarioYearsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year} other{{count} years}}'**
+  String scenarioYearsValue(int count);
+
+  /// No description provided for @scenarioAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add scenario'**
+  String get scenarioAdd;
+
+  /// No description provided for @scenarioEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Save two to four scenarios to compare them here. Each one is a set of changes over today\'s baseline.'**
+  String get scenarioEmpty;
+
+  /// No description provided for @scenarioBaseline.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s baseline'**
+  String get scenarioBaseline;
+
+  /// No description provided for @scenarioFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Four scenarios at most. Delete one to add another.'**
+  String get scenarioFull;
+
+  /// No description provided for @scenarioNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New scenario'**
+  String get scenarioNewTitle;
+
+  /// No description provided for @scenarioEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit scenario'**
+  String get scenarioEditTitle;
+
+  /// No description provided for @scenarioChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes'**
+  String get scenarioChangesTitle;
+
+  /// No description provided for @scenarioNoChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'No changes yet. For now this is today\'s baseline.'**
+  String get scenarioNoChanges;
+
+  /// No description provided for @scenarioAddChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Add change'**
+  String get scenarioAddChange;
+
+  /// No description provided for @scenarioChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New change'**
+  String get scenarioChangeTitle;
+
+  /// No description provided for @scenarioChangeKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get scenarioChangeKind;
+
+  /// No description provided for @changeIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income change'**
+  String get changeIncome;
+
+  /// No description provided for @changeSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending change'**
+  String get changeSpending;
+
+  /// No description provided for @changeOneOff.
+  ///
+  /// In en, this message translates to:
+  /// **'One-off amount'**
+  String get changeOneOff;
+
+  /// No description provided for @changeNewLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'New loan'**
+  String get changeNewLoan;
+
+  /// No description provided for @changeLoanRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan rate change'**
+  String get changeLoanRate;
+
+  /// No description provided for @changeMonthlyAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount per month'**
+  String get changeMonthlyAmount;
+
+  /// No description provided for @changeFromDate.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get changeFromDate;
+
+  /// No description provided for @changeStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get changeStartDate;
+
+  /// No description provided for @changeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get changeDate;
+
+  /// No description provided for @changeMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Months (blank runs to the end)'**
+  String get changeMonths;
+
+  /// No description provided for @changeIncomeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Negative for a cut, such as a lower salary during leave.'**
+  String get changeIncomeHint;
+
+  /// No description provided for @changeSpendingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra spending per month. Enter a positive amount.'**
+  String get changeSpendingHint;
+
+  /// No description provided for @changeOneOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Negative for money out, such as a down payment.'**
+  String get changeOneOffHint;
+
+  /// No description provided for @changePrincipal.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount borrowed'**
+  String get changePrincipal;
+
+  /// No description provided for @changeRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual rate (%)'**
+  String get changeRate;
+
+  /// No description provided for @changeTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Term (months)'**
+  String get changeTerm;
+
+  /// No description provided for @changeLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan'**
+  String get changeLoan;
+
+  /// No description provided for @changeNewRate.
+  ///
+  /// In en, this message translates to:
+  /// **'New annual rate (%)'**
+  String get changeNewRate;
+
+  /// No description provided for @changeNoLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'No loan with money owed to re-price.'**
+  String get changeNoLoans;
+
+  /// No description provided for @changeRecurringDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a month from {from}'**
+  String changeRecurringDetail(String amount, String from);
+
+  /// No description provided for @changeRecurringDetailFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a month from {from} for {months} months'**
+  String changeRecurringDetailFor(String amount, String from, String months);
+
+  /// No description provided for @changeOneOffDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} on {date}'**
+  String changeOneOffDetail(String amount, String date);
+
+  /// No description provided for @changeNewLoanDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} at {rate}% over {months} months from {start}'**
+  String changeNewLoanDetail(
+    String amount,
+    String rate,
+    String months,
+    String start,
+  );
+
+  /// No description provided for @changeLoanRateDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{account} to {rate}% from {from}'**
+  String changeLoanRateDetail(String account, String rate, String from);
+
+  /// No description provided for @scenarioChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth by scenario'**
+  String get scenarioChartTitle;
+
+  /// No description provided for @scenarioColScenario.
+  ///
+  /// In en, this message translates to:
+  /// **'Scenario'**
+  String get scenarioColScenario;
+
+  /// No description provided for @scenarioColEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth at end'**
+  String get scenarioColEnd;
+
+  /// No description provided for @scenarioColLowest.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest main balance'**
+  String get scenarioColLowest;
+
+  /// No description provided for @scenarioColBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Months below cushion'**
+  String get scenarioColBelow;
+
+  /// No description provided for @scenarioCushionMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a cushion on Ahead to count the months below it.'**
+  String get scenarioCushionMissing;
+
+  /// No description provided for @scenarioRowChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No changes} =1{1 change} other{{count} changes}}'**
+  String scenarioRowChanges(int count);
+
+  /// No description provided for @scenarioNeedTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a second scenario to compare.'**
+  String get scenarioNeedTwo;
 }
 
 class _AppLocalizationsDelegate

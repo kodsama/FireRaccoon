@@ -5401,4 +5401,173 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get fireRealReturnLabel => '实际回报';
+
+  @override
+  String get scenarioTabScenarios => '情景';
+
+  @override
+  String get scenarioTitle => '长期情景';
+
+  @override
+  String get scenarioHint => '在今天的基线上叠加变化，比较最多四条路径，时间从一年到十年。';
+
+  @override
+  String get scenarioYears => '展望年数';
+
+  @override
+  String scenarioYearsValue(int count) {
+    return '$count年';
+  }
+
+  @override
+  String get scenarioAdd => '添加情景';
+
+  @override
+  String get scenarioEmpty => '保存两到四个情景即可在此比较。每个情景都是在今天基线上的一组变化。';
+
+  @override
+  String get scenarioBaseline => '今天的基线';
+
+  @override
+  String get scenarioFull => '最多四个情景。删除一个后才能再添加。';
+
+  @override
+  String get scenarioNewTitle => '新情景';
+
+  @override
+  String get scenarioEditTitle => '编辑情景';
+
+  @override
+  String get scenarioChangesTitle => '变化';
+
+  @override
+  String get scenarioNoChanges => '还没有变化。目前与今天的基线相同。';
+
+  @override
+  String get scenarioAddChange => '添加变化';
+
+  @override
+  String get scenarioChangeTitle => '新变化';
+
+  @override
+  String get scenarioChangeKind => '类型';
+
+  @override
+  String get changeIncome => '收入变化';
+
+  @override
+  String get changeSpending => '支出变化';
+
+  @override
+  String get changeOneOff => '一次性金额';
+
+  @override
+  String get changeNewLoan => '新贷款';
+
+  @override
+  String get changeLoanRate => '贷款利率变化';
+
+  @override
+  String get changeMonthlyAmount => '每月金额';
+
+  @override
+  String get changeFromDate => '起始';
+
+  @override
+  String get changeStartDate => '开始日期';
+
+  @override
+  String get changeDate => '日期';
+
+  @override
+  String get changeMonths => '月数（留空则持续到最后）';
+
+  @override
+  String get changeIncomeHint => '减少请填负数，例如休假期间的薪资下降。';
+
+  @override
+  String get changeSpendingHint => '每月额外支出，请填正数。';
+
+  @override
+  String get changeOneOffHint => '支出请填负数，例如首付。';
+
+  @override
+  String get changePrincipal => '借款金额';
+
+  @override
+  String get changeRate => '年利率（%）';
+
+  @override
+  String get changeTerm => '期限（月）';
+
+  @override
+  String get changeLoan => '贷款';
+
+  @override
+  String get changeNewRate => '新年利率（%）';
+
+  @override
+  String get changeNoLoans => '没有可调整利率的欠款贷款。';
+
+  @override
+  String changeRecurringDetail(String amount, String from) {
+    return '每月$amount，从$from起';
+  }
+
+  @override
+  String changeRecurringDetailFor(String amount, String from, String months) {
+    return '每月$amount，从$from起，持续$months个月';
+  }
+
+  @override
+  String changeOneOffDetail(String amount, String date) {
+    return '$date，$amount';
+  }
+
+  @override
+  String changeNewLoanDetail(
+    String amount,
+    String rate,
+    String months,
+    String start,
+  ) {
+    return '$start起，$amount，年利率$rate%，$months个月还清';
+  }
+
+  @override
+  String changeLoanRateDetail(String account, String rate, String from) {
+    return '$account，从$from起改为年利率$rate%';
+  }
+
+  @override
+  String get scenarioChartTitle => '各情景的净资产';
+
+  @override
+  String get scenarioColScenario => '情景';
+
+  @override
+  String get scenarioColEnd => '期末净资产';
+
+  @override
+  String get scenarioColLowest => '主要账户最低余额';
+
+  @override
+  String get scenarioColBelow => '低于缓冲的月数';
+
+  @override
+  String get scenarioCushionMissing => '在 Ahead 中设置缓冲，即可统计低于缓冲的月数。';
+
+  @override
+  String scenarioRowChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count项变化',
+      zero: '无变化',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scenarioNeedTwo => '再添加一个情景即可比较。';
 }

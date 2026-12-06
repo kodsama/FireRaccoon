@@ -5637,4 +5637,188 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get fireRealReturnLabel => 'Retorno real';
+
+  @override
+  String get scenarioTabScenarios => 'Cenários';
+
+  @override
+  String get scenarioTitle => 'Cenários de longo prazo';
+
+  @override
+  String get scenarioHint =>
+      'Aplique alterações à situação atual e compare até quatro caminhos, de um a dez anos.';
+
+  @override
+  String get scenarioYears => 'Anos à frente';
+
+  @override
+  String scenarioYearsValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count anos',
+      one: '1 ano',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scenarioAdd => 'Adicionar cenário';
+
+  @override
+  String get scenarioEmpty =>
+      'Guarde dois a quatro cenários para os comparar aqui. Cada um é um conjunto de alterações sobre a situação atual.';
+
+  @override
+  String get scenarioBaseline => 'Situação atual';
+
+  @override
+  String get scenarioFull =>
+      'No máximo quatro cenários. Apague um para adicionar outro.';
+
+  @override
+  String get scenarioNewTitle => 'Novo cenário';
+
+  @override
+  String get scenarioEditTitle => 'Editar cenário';
+
+  @override
+  String get scenarioChangesTitle => 'Alterações';
+
+  @override
+  String get scenarioNoChanges =>
+      'Ainda sem alterações. Por agora, é igual à situação atual.';
+
+  @override
+  String get scenarioAddChange => 'Adicionar alteração';
+
+  @override
+  String get scenarioChangeTitle => 'Nova alteração';
+
+  @override
+  String get scenarioChangeKind => 'Tipo';
+
+  @override
+  String get changeIncome => 'Alteração de rendimento';
+
+  @override
+  String get changeSpending => 'Alteração de despesas';
+
+  @override
+  String get changeOneOff => 'Montante único';
+
+  @override
+  String get changeNewLoan => 'Novo empréstimo';
+
+  @override
+  String get changeLoanRate => 'Alteração da taxa de um empréstimo';
+
+  @override
+  String get changeMonthlyAmount => 'Montante por mês';
+
+  @override
+  String get changeFromDate => 'A partir de';
+
+  @override
+  String get changeStartDate => 'Início';
+
+  @override
+  String get changeDate => 'Data';
+
+  @override
+  String get changeMonths => 'Meses (vazio até ao fim)';
+
+  @override
+  String get changeIncomeHint =>
+      'Negativo para um corte, como um salário mais baixo durante a licença.';
+
+  @override
+  String get changeSpendingHint =>
+      'Despesa extra por mês. Introduza um montante positivo.';
+
+  @override
+  String get changeOneOffHint =>
+      'Negativo para dinheiro que sai, como uma entrada para casa.';
+
+  @override
+  String get changePrincipal => 'Montante emprestado';
+
+  @override
+  String get changeRate => 'Taxa anual (%)';
+
+  @override
+  String get changeTerm => 'Prazo (meses)';
+
+  @override
+  String get changeLoan => 'Empréstimo';
+
+  @override
+  String get changeNewRate => 'Nova taxa anual (%)';
+
+  @override
+  String get changeNoLoans => 'Não há empréstimos com dívida para reajustar.';
+
+  @override
+  String changeRecurringDetail(String amount, String from) {
+    return '$amount por mês a partir de $from';
+  }
+
+  @override
+  String changeRecurringDetailFor(String amount, String from, String months) {
+    return '$amount por mês a partir de $from durante $months meses';
+  }
+
+  @override
+  String changeOneOffDetail(String amount, String date) {
+    return '$amount em $date';
+  }
+
+  @override
+  String changeNewLoanDetail(
+    String amount,
+    String rate,
+    String months,
+    String start,
+  ) {
+    return '$amount a $rate % em $months meses a partir de $start';
+  }
+
+  @override
+  String changeLoanRateDetail(String account, String rate, String from) {
+    return '$account para $rate % a partir de $from';
+  }
+
+  @override
+  String get scenarioChartTitle => 'Património líquido por cenário';
+
+  @override
+  String get scenarioColScenario => 'Cenário';
+
+  @override
+  String get scenarioColEnd => 'Património líquido no fim';
+
+  @override
+  String get scenarioColLowest => 'Saldo mais baixo das contas principais';
+
+  @override
+  String get scenarioColBelow => 'Meses abaixo da almofada';
+
+  @override
+  String get scenarioCushionMissing =>
+      'Defina uma almofada em Ahead para contar os meses abaixo dela.';
+
+  @override
+  String scenarioRowChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alterações',
+      one: '1 alteração',
+      zero: 'Sem alterações',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scenarioNeedTwo => 'Adicione um segundo cenário para comparar.';
 }

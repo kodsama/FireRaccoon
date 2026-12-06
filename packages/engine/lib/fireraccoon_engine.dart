@@ -69,3 +69,5 @@ export 'utils/card_payment_projection.dart';
 export 'utils/income_end.dart';
 export 'services/reconciliation_service.dart';
 export 'services/tag_merge_service.dart';
+export 'models/long_term_scenario.dart';
+export 'services/long_term_scenario_service.dart';
