@@ -5821,4 +5821,73 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get scenarioNeedTwo => 'Adicione um segundo cenário para comparar.';
+
+  @override
+  String get accessNow => 'Agora';
+
+  @override
+  String get accessWithinDays => 'Em poucos dias';
+
+  @override
+  String get accessLocked => 'Bloqueado';
+
+  @override
+  String get accessNowHint => 'Conta à ordem, poupança e dinheiro';
+
+  @override
+  String get accessWithinDaysHint => 'Fundos e investimentos';
+
+  @override
+  String get accessLockedHint => 'Reforma e imóveis';
+
+  @override
+  String get accessSpeedTitle => 'Com que rapidez o dinheiro está acessível';
+
+  @override
+  String get accessSpeedField => 'Rapidez de acesso';
+
+  @override
+  String get accessSpeedAuto => 'Automático';
+
+  @override
+  String get emergencyFundTitle => 'Fundo de emergência';
+
+  @override
+  String emergencyFundProgress(String months, int target) {
+    return '$months de $target meses';
+  }
+
+  @override
+  String emergencyFundSaveAside(String amount, int target, String month) {
+    return 'Reserve $amount por mês para chegar a $target meses até $month';
+  }
+
+  @override
+  String emergencyFundReached(int target) {
+    return 'Cobre $target meses de despesas essenciais.';
+  }
+
+  @override
+  String get emergencyFundSetUp =>
+      'Marque categorias essenciais nas Definições para ver quantos meses o seu dinheiro cobre.';
+
+  @override
+  String get emergencySettingsSubtitle =>
+      'Categorias essenciais e meses a atingir';
+
+  @override
+  String emergencyTargetMonths(int count) {
+    return 'Meta: $count meses';
+  }
+
+  @override
+  String get emergencyNoCategories => 'Ainda sem categorias';
+
+  @override
+  String get emergencyEssentialCategory =>
+      'Essencial para o fundo de emergência';
+
+  @override
+  String get emergencyEssentialCategoryHint =>
+      'Conta para as despesas essenciais mensais';
 }

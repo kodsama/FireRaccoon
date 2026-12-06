@@ -5588,4 +5588,69 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get scenarioNeedTwo => '比べるには2つ目のシナリオを追加してください。';
+
+  @override
+  String get accessNow => 'すぐ';
+
+  @override
+  String get accessWithinDays => '数日以内';
+
+  @override
+  String get accessLocked => '拘束中';
+
+  @override
+  String get accessNowHint => '普通預金、貯蓄、現金';
+
+  @override
+  String get accessWithinDaysHint => '投資信託や投資口座';
+
+  @override
+  String get accessLockedHint => '年金や不動産';
+
+  @override
+  String get accessSpeedTitle => 'お金に手が届くまでの早さ';
+
+  @override
+  String get accessSpeedField => '手が届くまでの早さ';
+
+  @override
+  String get accessSpeedAuto => '自動';
+
+  @override
+  String get emergencyFundTitle => '緊急資金';
+
+  @override
+  String emergencyFundProgress(String months, int target) {
+    return '$targetか月のうち$monthsか月';
+  }
+
+  @override
+  String emergencyFundSaveAside(String amount, int target, String month) {
+    return '$monthまでに$targetか月分に届くには、毎月$amountを取り分けましょう';
+  }
+
+  @override
+  String emergencyFundReached(int target) {
+    return '必要な支出の$targetか月分をまかなえます。';
+  }
+
+  @override
+  String get emergencyFundSetUp => '設定で必須カテゴリを選ぶと、手元のお金が何か月分かわかります。';
+
+  @override
+  String get emergencySettingsSubtitle => '必須カテゴリと目標の月数';
+
+  @override
+  String emergencyTargetMonths(int count) {
+    return '目標: $countか月';
+  }
+
+  @override
+  String get emergencyNoCategories => 'カテゴリはまだありません';
+
+  @override
+  String get emergencyEssentialCategory => '緊急資金の必須カテゴリ';
+
+  @override
+  String get emergencyEssentialCategoryHint => '毎月の必須支出に含まれます';
 }

@@ -42,6 +42,7 @@ export 'utils/dashboard_period.dart';
 export 'utils/pay_cycle.dart';
 export 'utils/period_selection.dart';
 export 'utils/dashboard_stats.dart';
+export 'utils/emergency_fund.dart';
 export 'utils/fire.dart';
 export 'utils/money_flow.dart';
 export 'utils/safe_to_spend.dart';

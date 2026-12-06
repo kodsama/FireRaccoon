@@ -5793,4 +5793,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scenarioNeedTwo => 'Add a second scenario to compare.';
+
+  @override
+  String get accessNow => 'Now';
+
+  @override
+  String get accessWithinDays => 'Within days';
+
+  @override
+  String get accessLocked => 'Locked';
+
+  @override
+  String get accessNowHint => 'Checking, savings and cash';
+
+  @override
+  String get accessWithinDaysHint => 'Funds and investments';
+
+  @override
+  String get accessLockedHint => 'Pension and property';
+
+  @override
+  String get accessSpeedTitle => 'How quickly money can be reached';
+
+  @override
+  String get accessSpeedField => 'How quickly it can be reached';
+
+  @override
+  String get accessSpeedAuto => 'Automatic';
+
+  @override
+  String get emergencyFundTitle => 'Emergency fund';
+
+  @override
+  String emergencyFundProgress(String months, int target) {
+    return '$months of $target months';
+  }
+
+  @override
+  String emergencyFundSaveAside(String amount, int target, String month) {
+    return 'Put $amount a month aside to reach $target months by $month';
+  }
+
+  @override
+  String emergencyFundReached(int target) {
+    return 'You can cover $target months of essential spending.';
+  }
+
+  @override
+  String get emergencyFundSetUp =>
+      'Mark essential categories in Settings to see how many months your money covers.';
+
+  @override
+  String get emergencySettingsSubtitle =>
+      'Essential categories and the months to aim for';
+
+  @override
+  String emergencyTargetMonths(int count) {
+    return 'Target: $count months';
+  }
+
+  @override
+  String get emergencyNoCategories => 'No categories yet';
+
+  @override
+  String get emergencyEssentialCategory => 'Essential for the emergency fund';
+
+  @override
+  String get emergencyEssentialCategoryHint =>
+      'Counts towards essential monthly spending';
 }

@@ -17,6 +17,7 @@ import '../theme/app_theme.dart';
 import '../utils/app_feedback.dart';
 import '../utils/locale_formatting.dart';
 import '../widgets/category_detail_panel.dart';
+import '../widgets/emergency_settings_section.dart';
 import '../widgets/category_form_dialog.dart';
 import '../widgets/category_stats.dart';
 import '../widgets/category_table.dart';
@@ -278,14 +279,21 @@ class _CategoryMasterState extends ConsumerState<_CategoryMaster> {
         const SizedBox(width: 24),
         SizedBox(
           width: 360,
-          child: CategoryDetailPanel(
-            key: ValueKey(selected.name),
-            stats: CategoryStats.of(
-              selected.name,
-              transactions: widget.transactions,
-              now: now,
-            ),
-            currencySymbol: widget.currencySymbol,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              EssentialCategorySwitch(name: selected.name),
+              const SizedBox(height: 8),
+              CategoryDetailPanel(
+                key: ValueKey(selected.name),
+                stats: CategoryStats.of(
+                  selected.name,
+                  transactions: widget.transactions,
+                  now: now,
+                ),
+                currencySymbol: widget.currencySymbol,
+              ),
+            ],
           ),
         ),
       ],

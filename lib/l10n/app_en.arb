@@ -3893,5 +3893,61 @@
       }
     }
   },
-  "scenarioNeedTwo": "Add a second scenario to compare."
+  "scenarioNeedTwo": "Add a second scenario to compare.",
+  "accessNow": "Now",
+  "accessWithinDays": "Within days",
+  "accessLocked": "Locked",
+  "accessNowHint": "Checking, savings and cash",
+  "accessWithinDaysHint": "Funds and investments",
+  "accessLockedHint": "Pension and property",
+  "accessSpeedTitle": "How quickly money can be reached",
+  "accessSpeedField": "How quickly it can be reached",
+  "accessSpeedAuto": "Automatic",
+  "emergencyFundTitle": "Emergency fund",
+  "emergencyFundProgress": "{months} of {target} months",
+  "@emergencyFundProgress": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencyFundSaveAside": "Put {amount} a month aside to reach {target} months by {month}",
+  "@emergencyFundSaveAside": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "target": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyFundReached": "You can cover {target} months of essential spending.",
+  "@emergencyFundReached": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencyFundSetUp": "Mark essential categories in Settings to see how many months your money covers.",
+  "emergencySettingsSubtitle": "Essential categories and the months to aim for",
+  "emergencyTargetMonths": "Target: {count} months",
+  "@emergencyTargetMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencyNoCategories": "No categories yet",
+  "emergencyEssentialCategory": "Essential for the emergency fund",
+  "emergencyEssentialCategoryHint": "Counts towards essential monthly spending"
 }

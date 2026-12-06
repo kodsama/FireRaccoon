@@ -5570,4 +5570,69 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get scenarioNeedTwo => '再添加一个情景即可比较。';
+
+  @override
+  String get accessNow => '立即';
+
+  @override
+  String get accessWithinDays => '数日内';
+
+  @override
+  String get accessLocked => '锁定';
+
+  @override
+  String get accessNowHint => '活期、储蓄和现金';
+
+  @override
+  String get accessWithinDaysHint => '基金和投资';
+
+  @override
+  String get accessLockedHint => '养老金和房产';
+
+  @override
+  String get accessSpeedTitle => '资金多快可以动用';
+
+  @override
+  String get accessSpeedField => '动用速度';
+
+  @override
+  String get accessSpeedAuto => '自动';
+
+  @override
+  String get emergencyFundTitle => '应急资金';
+
+  @override
+  String emergencyFundProgress(String months, int target) {
+    return '目标$target个月，已有$months个月';
+  }
+
+  @override
+  String emergencyFundSaveAside(String amount, int target, String month) {
+    return '每月存入$amount，可在$month前达到$target个月';
+  }
+
+  @override
+  String emergencyFundReached(int target) {
+    return '可覆盖$target个月的必要支出。';
+  }
+
+  @override
+  String get emergencyFundSetUp => '在设置中标记必要类别，即可看到现有资金能支撑几个月。';
+
+  @override
+  String get emergencySettingsSubtitle => '必要类别和目标月数';
+
+  @override
+  String emergencyTargetMonths(int count) {
+    return '目标：$count个月';
+  }
+
+  @override
+  String get emergencyNoCategories => '暂无类别';
+
+  @override
+  String get emergencyEssentialCategory => '应急资金的必要类别';
+
+  @override
+  String get emergencyEssentialCategoryHint => '计入每月必要支出';
 }

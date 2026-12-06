@@ -17,7 +17,9 @@ import '../router/route_query.dart';
 import '../utils/app_feedback.dart';
 import '../utils/search_filter.dart';
 import '../utils/create_flows.dart';
+import '../widgets/access_speed_tiles.dart';
 import '../widgets/account_edit_dialog.dart';
+import '../widgets/emergency_fund_card.dart';
 import '../widgets/account_list_panel.dart';
 import '../widgets/accounts_detail_panel.dart';
 import '../widgets/entity_screen_header.dart';
@@ -198,6 +200,10 @@ class AccountsScreen extends ConsumerWidget {
                     const _BalanceDateChip(),
                   ],
                 ),
+                const SizedBox(height: 24),
+                const AccessSpeedTiles(),
+                const SizedBox(height: 16),
+                const EmergencyFundCard(),
                 board(
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

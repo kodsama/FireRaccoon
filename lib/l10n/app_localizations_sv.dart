@@ -5800,4 +5800,72 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get scenarioNeedTwo => 'Lägg till ett andra scenario för att jämföra.';
+
+  @override
+  String get accessNow => 'Nu';
+
+  @override
+  String get accessWithinDays => 'Inom dagar';
+
+  @override
+  String get accessLocked => 'Låst';
+
+  @override
+  String get accessNowHint => 'Lönekonto, sparkonto och kontanter';
+
+  @override
+  String get accessWithinDaysHint => 'Fonder och investeringar';
+
+  @override
+  String get accessLockedHint => 'Pension och bostad';
+
+  @override
+  String get accessSpeedTitle => 'Hur snabbt pengarna går att nå';
+
+  @override
+  String get accessSpeedField => 'Hur snabbt det går att nå';
+
+  @override
+  String get accessSpeedAuto => 'Automatiskt';
+
+  @override
+  String get emergencyFundTitle => 'Buffert';
+
+  @override
+  String emergencyFundProgress(String months, int target) {
+    return '$months av $target månader';
+  }
+
+  @override
+  String emergencyFundSaveAside(String amount, int target, String month) {
+    return 'Lägg undan $amount i månaden för att nå $target månader till $month';
+  }
+
+  @override
+  String emergencyFundReached(int target) {
+    return 'Du klarar $target månaders nödvändiga utgifter.';
+  }
+
+  @override
+  String get emergencyFundSetUp =>
+      'Markera nödvändiga kategorier i Inställningar för att se hur många månader pengarna räcker.';
+
+  @override
+  String get emergencySettingsSubtitle =>
+      'Nödvändiga kategorier och målet i månader';
+
+  @override
+  String emergencyTargetMonths(int count) {
+    return 'Mål: $count månader';
+  }
+
+  @override
+  String get emergencyNoCategories => 'Inga kategorier än';
+
+  @override
+  String get emergencyEssentialCategory => 'Nödvändig för bufferten';
+
+  @override
+  String get emergencyEssentialCategoryHint =>
+      'Räknas med i nödvändiga utgifter per månad';
 }

@@ -9889,6 +9889,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a second scenario to compare.'**
   String get scenarioNeedTwo;
+
+  /// No description provided for @accessNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get accessNow;
+
+  /// No description provided for @accessWithinDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Within days'**
+  String get accessWithinDays;
+
+  /// No description provided for @accessLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get accessLocked;
+
+  /// No description provided for @accessNowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking, savings and cash'**
+  String get accessNowHint;
+
+  /// No description provided for @accessWithinDaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Funds and investments'**
+  String get accessWithinDaysHint;
+
+  /// No description provided for @accessLockedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pension and property'**
+  String get accessLockedHint;
+
+  /// No description provided for @accessSpeedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How quickly money can be reached'**
+  String get accessSpeedTitle;
+
+  /// No description provided for @accessSpeedField.
+  ///
+  /// In en, this message translates to:
+  /// **'How quickly it can be reached'**
+  String get accessSpeedField;
+
+  /// No description provided for @accessSpeedAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get accessSpeedAuto;
+
+  /// No description provided for @emergencyFundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency fund'**
+  String get emergencyFundTitle;
+
+  /// No description provided for @emergencyFundProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{months} of {target} months'**
+  String emergencyFundProgress(String months, int target);
+
+  /// No description provided for @emergencyFundSaveAside.
+  ///
+  /// In en, this message translates to:
+  /// **'Put {amount} a month aside to reach {target} months by {month}'**
+  String emergencyFundSaveAside(String amount, int target, String month);
+
+  /// No description provided for @emergencyFundReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You can cover {target} months of essential spending.'**
+  String emergencyFundReached(int target);
+
+  /// No description provided for @emergencyFundSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark essential categories in Settings to see how many months your money covers.'**
+  String get emergencyFundSetUp;
+
+  /// No description provided for @emergencySettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Essential categories and the months to aim for'**
+  String get emergencySettingsSubtitle;
+
+  /// No description provided for @emergencyTargetMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Target: {count} months'**
+  String emergencyTargetMonths(int count);
+
+  /// No description provided for @emergencyNoCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories yet'**
+  String get emergencyNoCategories;
+
+  /// No description provided for @emergencyEssentialCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Essential for the emergency fund'**
+  String get emergencyEssentialCategory;
+
+  /// No description provided for @emergencyEssentialCategoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts towards essential monthly spending'**
+  String get emergencyEssentialCategoryHint;
 }
 
 class _AppLocalizationsDelegate
