@@ -2674,5 +2674,23 @@
         "type": "String"
       }
     }
-  }
+  },
+  "fireTitle": "Número FIRE",
+  "fireHint": "O valor que precisa de ter investido para viver dos rendimentos, com base nas suas despesas dos últimos 12 meses completos.",
+  "fireNumberLabel": "O seu número FIRE",
+  "fireProgress": "{percent}% do caminho",
+  "fireAssetsLine": "{amount} investidos e poupados",
+  "fireAssetsNote": "Conta todas as contas de ativos. Casa e reforma estão incluídas, porque as contas não são classificadas assim.",
+  "fireNoSpending": "Sem despesas registadas nos últimos 12 meses, por isso não há número a atingir.",
+  "fireYearsLine": "{years, plural, =1{Cerca de 1 ano em falta} other{Cerca de {years} anos em falta}}",
+  "fireYearsReached": "Já chegou lá",
+  "fireYearsOver": "Mais de 60 anos com a poupança atual",
+  "fireYearsNever": "Fora de alcance com a poupança atual",
+  "fireYearsBasis": "Com a sua poupança dos últimos 12 meses e um retorno real de {rate}%",
+  "fireSavingsRateTitle": "Taxa de poupança",
+  "fireSavingsRateNow": "{percent}% no mês passado",
+  "fireSavingsRateNone": "Sem rendimento no mês passado",
+  "fireSavingsRateHint": "Parte do rendimento que fica de cada mês, sem transferências.",
+  "fireWithdrawalRateLabel": "Taxa de levantamento",
+  "fireRealReturnLabel": "Retorno real"
 }

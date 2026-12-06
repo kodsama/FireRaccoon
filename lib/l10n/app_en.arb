@@ -3716,5 +3716,58 @@
         "type": "String"
       }
     }
-  }
+  },
+  "fireTitle": "FIRE number",
+  "fireHint": "What you would need invested to live off the returns, from your spending over the last 12 complete months.",
+  "fireNumberLabel": "Your FIRE number",
+  "fireProgress": "{percent}% of the way",
+  "@fireProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "fireAssetsLine": "{amount} invested and saved",
+  "@fireAssetsLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fireAssetsNote": "Counts every asset account. Home and pension are included, because accounts are not classified that way.",
+  "fireNoSpending": "No spending recorded in the last 12 months, so there is no number to reach.",
+  "fireYearsLine": "{years, plural, =1{About 1 year to go} other{About {years} years to go}}",
+  "@fireYearsLine": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "fireYearsReached": "You are there",
+  "fireYearsOver": "More than 60 years at your current savings",
+  "fireYearsNever": "Out of reach at your current savings",
+  "fireYearsBasis": "At your savings over the last 12 months and a real return of {rate}%",
+  "@fireYearsBasis": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "fireSavingsRateTitle": "Savings rate",
+  "fireSavingsRateNow": "{percent}% last month",
+  "@fireSavingsRateNow": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "fireSavingsRateNone": "No income last month",
+  "fireSavingsRateHint": "Share of income kept each month, transfers left out.",
+  "fireWithdrawalRateLabel": "Withdrawal rate",
+  "fireRealReturnLabel": "Real return"
 }

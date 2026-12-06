@@ -5535,4 +5535,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String jarReachingAtPace(String month) {
     return 'Reaching it at this pace: $month';
   }
+
+  @override
+  String get fireTitle => 'FIRE number';
+
+  @override
+  String get fireHint =>
+      'What you would need invested to live off the returns, from your spending over the last 12 complete months.';
+
+  @override
+  String get fireNumberLabel => 'Your FIRE number';
+
+  @override
+  String fireProgress(String percent) {
+    return '$percent% of the way';
+  }
+
+  @override
+  String fireAssetsLine(String amount) {
+    return '$amount invested and saved';
+  }
+
+  @override
+  String get fireAssetsNote =>
+      'Counts every asset account. Home and pension are included, because accounts are not classified that way.';
+
+  @override
+  String get fireNoSpending =>
+      'No spending recorded in the last 12 months, so there is no number to reach.';
+
+  @override
+  String fireYearsLine(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'About $years years to go',
+      one: 'About 1 year to go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireYearsReached => 'You are there';
+
+  @override
+  String get fireYearsOver => 'More than 60 years at your current savings';
+
+  @override
+  String get fireYearsNever => 'Out of reach at your current savings';
+
+  @override
+  String fireYearsBasis(String rate) {
+    return 'At your savings over the last 12 months and a real return of $rate%';
+  }
+
+  @override
+  String get fireSavingsRateTitle => 'Savings rate';
+
+  @override
+  String fireSavingsRateNow(String percent) {
+    return '$percent% last month';
+  }
+
+  @override
+  String get fireSavingsRateNone => 'No income last month';
+
+  @override
+  String get fireSavingsRateHint =>
+      'Share of income kept each month, transfers left out.';
+
+  @override
+  String get fireWithdrawalRateLabel => 'Withdrawal rate';
+
+  @override
+  String get fireRealReturnLabel => 'Real return';
 }

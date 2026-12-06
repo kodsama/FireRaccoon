@@ -339,3 +339,14 @@ DateTime _monthOf(DateTime date) => DateTime(date.year, date.month);
 
 DateRangeBounds _monthBounds(DateTime month) =>
     DateRangeBounds(start: month, end: DateTime(month.year, month.month + 1));
+
+/// What came in and what went out over [range], by the same rules the money
+/// flow uses: deposits and withdrawals only, transfers left out. Kept is the
+/// difference.
+({double income, double spending}) flowTotals(
+  Iterable<Transaction> transactions,
+  DateRangeBounds range,
+) => (
+  income: _sumSplits(transactions, range, 'deposit', null),
+  spending: _sumSplits(transactions, range, 'withdrawal', null),
+);

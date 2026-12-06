@@ -2674,5 +2674,23 @@
         "type": "String"
       }
     }
-  }
+  },
+  "fireTitle": "FIRE 目标",
+  "fireHint": "靠投资收益生活所需的资产，依据最近 12 个完整月份的支出计算。",
+  "fireNumberLabel": "你的 FIRE 目标",
+  "fireProgress": "已完成 {percent}%",
+  "fireAssetsLine": "已投资和储蓄 {amount}",
+  "fireAssetsNote": "计入所有资产账户。账户没有按此分类，因此住房和养老金也包含在内。",
+  "fireNoSpending": "最近 12 个月没有支出记录，无法算出目标。",
+  "fireYearsLine": "{years, plural, other{还需约 {years} 年}}",
+  "fireYearsReached": "你已达成",
+  "fireYearsOver": "按目前储蓄需要超过 60 年",
+  "fireYearsNever": "按目前储蓄无法达成",
+  "fireYearsBasis": "按最近 12 个月的储蓄和 {rate}% 的实际回报计算",
+  "fireSavingsRateTitle": "储蓄率",
+  "fireSavingsRateNow": "上月 {percent}%",
+  "fireSavingsRateNone": "上月没有收入",
+  "fireSavingsRateHint": "每月留存收入的比例，不含转账。",
+  "fireWithdrawalRateLabel": "提取率",
+  "fireRealReturnLabel": "实际回报"
 }

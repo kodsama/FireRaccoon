@@ -5332,4 +5332,73 @@ class AppLocalizationsZh extends AppLocalizations {
   String jarReachingAtPace(String month) {
     return '按此速度达成：$month';
   }
+
+  @override
+  String get fireTitle => 'FIRE 目标';
+
+  @override
+  String get fireHint => '靠投资收益生活所需的资产，依据最近 12 个完整月份的支出计算。';
+
+  @override
+  String get fireNumberLabel => '你的 FIRE 目标';
+
+  @override
+  String fireProgress(String percent) {
+    return '已完成 $percent%';
+  }
+
+  @override
+  String fireAssetsLine(String amount) {
+    return '已投资和储蓄 $amount';
+  }
+
+  @override
+  String get fireAssetsNote => '计入所有资产账户。账户没有按此分类，因此住房和养老金也包含在内。';
+
+  @override
+  String get fireNoSpending => '最近 12 个月没有支出记录，无法算出目标。';
+
+  @override
+  String fireYearsLine(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '还需约 $years 年',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireYearsReached => '你已达成';
+
+  @override
+  String get fireYearsOver => '按目前储蓄需要超过 60 年';
+
+  @override
+  String get fireYearsNever => '按目前储蓄无法达成';
+
+  @override
+  String fireYearsBasis(String rate) {
+    return '按最近 12 个月的储蓄和 $rate% 的实际回报计算';
+  }
+
+  @override
+  String get fireSavingsRateTitle => '储蓄率';
+
+  @override
+  String fireSavingsRateNow(String percent) {
+    return '上月 $percent%';
+  }
+
+  @override
+  String get fireSavingsRateNone => '上月没有收入';
+
+  @override
+  String get fireSavingsRateHint => '每月留存收入的比例，不含转账。';
+
+  @override
+  String get fireWithdrawalRateLabel => '提取率';
+
+  @override
+  String get fireRealReturnLabel => '实际回报';
 }

@@ -2674,5 +2674,23 @@
         "type": "String"
       }
     }
-  }
+  },
+  "fireTitle": "FIRE-tal",
+  "fireHint": "Vad du behöver ha investerat för att leva på avkastningen, utifrån dina utgifter de senaste 12 hela månaderna.",
+  "fireNumberLabel": "Ditt FIRE-tal",
+  "fireProgress": "{percent} % av vägen",
+  "fireAssetsLine": "{amount} investerat och sparat",
+  "fireAssetsNote": "Räknar alla tillgångskonton. Bostad och pension ingår, eftersom konton inte är klassade så.",
+  "fireNoSpending": "Inga utgifter de senaste 12 månaderna, så det finns inget tal att nå.",
+  "fireYearsLine": "{years, plural, =1{Ungefär 1 år kvar} other{Ungefär {years} år kvar}}",
+  "fireYearsReached": "Du är framme",
+  "fireYearsOver": "Mer än 60 år med ditt nuvarande sparande",
+  "fireYearsNever": "Utom räckhåll med ditt nuvarande sparande",
+  "fireYearsBasis": "Med ditt sparande de senaste 12 månaderna och en real avkastning på {rate} %",
+  "fireSavingsRateTitle": "Sparkvot",
+  "fireSavingsRateNow": "{percent} % förra månaden",
+  "fireSavingsRateNone": "Ingen inkomst förra månaden",
+  "fireSavingsRateHint": "Andel av inkomsten du behåller varje månad, utan överföringar.",
+  "fireWithdrawalRateLabel": "Uttagsnivå",
+  "fireRealReturnLabel": "Real avkastning"
 }

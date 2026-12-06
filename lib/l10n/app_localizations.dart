@@ -9488,6 +9488,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reaching it at this pace: {month}'**
   String jarReachingAtPace(String month);
+
+  /// No description provided for @fireTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'FIRE number'**
+  String get fireTitle;
+
+  /// No description provided for @fireHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What you would need invested to live off the returns, from your spending over the last 12 complete months.'**
+  String get fireHint;
+
+  /// No description provided for @fireNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your FIRE number'**
+  String get fireNumberLabel;
+
+  /// No description provided for @fireProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of the way'**
+  String fireProgress(String percent);
+
+  /// No description provided for @fireAssetsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} invested and saved'**
+  String fireAssetsLine(String amount);
+
+  /// No description provided for @fireAssetsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts every asset account. Home and pension are included, because accounts are not classified that way.'**
+  String get fireAssetsNote;
+
+  /// No description provided for @fireNoSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'No spending recorded in the last 12 months, so there is no number to reach.'**
+  String get fireNoSpending;
+
+  /// No description provided for @fireYearsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{years, plural, =1{About 1 year to go} other{About {years} years to go}}'**
+  String fireYearsLine(int years);
+
+  /// No description provided for @fireYearsReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You are there'**
+  String get fireYearsReached;
+
+  /// No description provided for @fireYearsOver.
+  ///
+  /// In en, this message translates to:
+  /// **'More than 60 years at your current savings'**
+  String get fireYearsOver;
+
+  /// No description provided for @fireYearsNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of reach at your current savings'**
+  String get fireYearsNever;
+
+  /// No description provided for @fireYearsBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'At your savings over the last 12 months and a real return of {rate}%'**
+  String fireYearsBasis(String rate);
+
+  /// No description provided for @fireSavingsRateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings rate'**
+  String get fireSavingsRateTitle;
+
+  /// No description provided for @fireSavingsRateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% last month'**
+  String fireSavingsRateNow(String percent);
+
+  /// No description provided for @fireSavingsRateNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No income last month'**
+  String get fireSavingsRateNone;
+
+  /// No description provided for @fireSavingsRateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share of income kept each month, transfers left out.'**
+  String get fireSavingsRateHint;
+
+  /// No description provided for @fireWithdrawalRateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal rate'**
+  String get fireWithdrawalRateLabel;
+
+  /// No description provided for @fireRealReturnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Real return'**
+  String get fireRealReturnLabel;
 }
 
 class _AppLocalizationsDelegate

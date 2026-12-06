@@ -2749,5 +2749,23 @@
         "type": "String"
       }
     }
-  }
+  },
+  "fireTitle": "FIRE目標額",
+  "fireHint": "運用益で暮らすために必要な資産額です。直近12か月分の支出から計算します。",
+  "fireNumberLabel": "あなたのFIRE目標額",
+  "fireProgress": "達成率 {percent}%",
+  "fireAssetsLine": "投資と貯蓄 {amount}",
+  "fireAssetsNote": "すべての資産アカウントを含みます。口座は分類されていないため、住宅と年金も含まれます。",
+  "fireNoSpending": "直近12か月に支出がないため、目標額を計算できません。",
+  "fireYearsLine": "{years, plural, other{あと約{years}年}}",
+  "fireYearsReached": "達成しています",
+  "fireYearsOver": "今の貯蓄ペースでは60年超",
+  "fireYearsNever": "今の貯蓄ペースでは届きません",
+  "fireYearsBasis": "直近12か月の貯蓄と実質利回り{rate}%で計算",
+  "fireSavingsRateTitle": "貯蓄率",
+  "fireSavingsRateNow": "先月 {percent}%",
+  "fireSavingsRateNone": "先月は収入がありません",
+  "fireSavingsRateHint": "毎月の収入のうち手元に残した割合です。振替は含みません。",
+  "fireWithdrawalRateLabel": "取り崩し率",
+  "fireRealReturnLabel": "実質利回り"
 }

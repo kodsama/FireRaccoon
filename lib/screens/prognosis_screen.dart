@@ -18,6 +18,7 @@ import '../l10n/l10n_extensions.dart';
 import '../widgets/ahead_cushion.dart';
 import '../widgets/ahead_what_if.dart';
 import '../widgets/entity_list_layout.dart';
+import '../widgets/fire_card.dart';
 import '../widgets/loading_body.dart';
 import '../widgets/name_filter_dialog.dart';
 import '../widgets/not_connected_view.dart';
@@ -294,6 +295,8 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                 _JarsPanel(jars: activeJars, format: format),
                 const SizedBox(height: 20),
               ],
+              const FireCard(),
+              const SizedBox(height: 20),
               Text(l10n.yourAccounts, style: context.textTheme.titleLarge),
               const SizedBox(height: 16),
               EntityListLayout(

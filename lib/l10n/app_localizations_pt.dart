@@ -5563,4 +5563,78 @@ class AppLocalizationsPt extends AppLocalizations {
   String jarReachingAtPace(String month) {
     return 'Atingido neste ritmo: $month';
   }
+
+  @override
+  String get fireTitle => 'Número FIRE';
+
+  @override
+  String get fireHint =>
+      'O valor que precisa de ter investido para viver dos rendimentos, com base nas suas despesas dos últimos 12 meses completos.';
+
+  @override
+  String get fireNumberLabel => 'O seu número FIRE';
+
+  @override
+  String fireProgress(String percent) {
+    return '$percent% do caminho';
+  }
+
+  @override
+  String fireAssetsLine(String amount) {
+    return '$amount investidos e poupados';
+  }
+
+  @override
+  String get fireAssetsNote =>
+      'Conta todas as contas de ativos. Casa e reforma estão incluídas, porque as contas não são classificadas assim.';
+
+  @override
+  String get fireNoSpending =>
+      'Sem despesas registadas nos últimos 12 meses, por isso não há número a atingir.';
+
+  @override
+  String fireYearsLine(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'Cerca de $years anos em falta',
+      one: 'Cerca de 1 ano em falta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireYearsReached => 'Já chegou lá';
+
+  @override
+  String get fireYearsOver => 'Mais de 60 anos com a poupança atual';
+
+  @override
+  String get fireYearsNever => 'Fora de alcance com a poupança atual';
+
+  @override
+  String fireYearsBasis(String rate) {
+    return 'Com a sua poupança dos últimos 12 meses e um retorno real de $rate%';
+  }
+
+  @override
+  String get fireSavingsRateTitle => 'Taxa de poupança';
+
+  @override
+  String fireSavingsRateNow(String percent) {
+    return '$percent% no mês passado';
+  }
+
+  @override
+  String get fireSavingsRateNone => 'Sem rendimento no mês passado';
+
+  @override
+  String get fireSavingsRateHint =>
+      'Parte do rendimento que fica de cada mês, sem transferências.';
+
+  @override
+  String get fireWithdrawalRateLabel => 'Taxa de levantamento';
+
+  @override
+  String get fireRealReturnLabel => 'Retorno real';
 }

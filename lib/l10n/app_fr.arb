@@ -2674,5 +2674,23 @@
         "type": "String"
       }
     }
-  }
+  },
+  "fireTitle": "Nombre FIRE",
+  "fireHint": "Le capital à investir pour vivre des rendements, d'après vos dépenses des 12 derniers mois complets.",
+  "fireNumberLabel": "Votre nombre FIRE",
+  "fireProgress": "{percent} % du chemin",
+  "fireAssetsLine": "{amount} investis et épargnés",
+  "fireAssetsNote": "Compte tous les comptes d'actifs. Le logement et la retraite y sont inclus, car les comptes ne sont pas classés ainsi.",
+  "fireNoSpending": "Aucune dépense enregistrée sur 12 mois, donc aucun nombre à atteindre.",
+  "fireYearsLine": "{years, plural, =1{Environ 1 an restant} other{Environ {years} ans restants}}",
+  "fireYearsReached": "Vous y êtes",
+  "fireYearsOver": "Plus de 60 ans au rythme d'épargne actuel",
+  "fireYearsNever": "Hors de portée au rythme d'épargne actuel",
+  "fireYearsBasis": "Avec votre épargne des 12 derniers mois et un rendement réel de {rate} %",
+  "fireSavingsRateTitle": "Taux d'épargne",
+  "fireSavingsRateNow": "{percent} % le mois dernier",
+  "fireSavingsRateNone": "Aucun revenu le mois dernier",
+  "fireSavingsRateHint": "Part des revenus conservée chaque mois, virements exclus.",
+  "fireWithdrawalRateLabel": "Taux de retrait",
+  "fireRealReturnLabel": "Rendement réel"
 }

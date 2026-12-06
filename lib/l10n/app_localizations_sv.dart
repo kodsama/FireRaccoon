@@ -5542,4 +5542,78 @@ class AppLocalizationsSv extends AppLocalizations {
   String jarReachingAtPace(String month) {
     return 'Målet nås i detta tempo: $month';
   }
+
+  @override
+  String get fireTitle => 'FIRE-tal';
+
+  @override
+  String get fireHint =>
+      'Vad du behöver ha investerat för att leva på avkastningen, utifrån dina utgifter de senaste 12 hela månaderna.';
+
+  @override
+  String get fireNumberLabel => 'Ditt FIRE-tal';
+
+  @override
+  String fireProgress(String percent) {
+    return '$percent % av vägen';
+  }
+
+  @override
+  String fireAssetsLine(String amount) {
+    return '$amount investerat och sparat';
+  }
+
+  @override
+  String get fireAssetsNote =>
+      'Räknar alla tillgångskonton. Bostad och pension ingår, eftersom konton inte är klassade så.';
+
+  @override
+  String get fireNoSpending =>
+      'Inga utgifter de senaste 12 månaderna, så det finns inget tal att nå.';
+
+  @override
+  String fireYearsLine(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'Ungefär $years år kvar',
+      one: 'Ungefär 1 år kvar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireYearsReached => 'Du är framme';
+
+  @override
+  String get fireYearsOver => 'Mer än 60 år med ditt nuvarande sparande';
+
+  @override
+  String get fireYearsNever => 'Utom räckhåll med ditt nuvarande sparande';
+
+  @override
+  String fireYearsBasis(String rate) {
+    return 'Med ditt sparande de senaste 12 månaderna och en real avkastning på $rate %';
+  }
+
+  @override
+  String get fireSavingsRateTitle => 'Sparkvot';
+
+  @override
+  String fireSavingsRateNow(String percent) {
+    return '$percent % förra månaden';
+  }
+
+  @override
+  String get fireSavingsRateNone => 'Ingen inkomst förra månaden';
+
+  @override
+  String get fireSavingsRateHint =>
+      'Andel av inkomsten du behåller varje månad, utan överföringar.';
+
+  @override
+  String get fireWithdrawalRateLabel => 'Uttagsnivå';
+
+  @override
+  String get fireRealReturnLabel => 'Real avkastning';
 }

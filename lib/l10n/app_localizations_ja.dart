@@ -5349,4 +5349,73 @@ class AppLocalizationsJa extends AppLocalizations {
   String jarReachingAtPace(String month) {
     return 'このペースでの達成：$month';
   }
+
+  @override
+  String get fireTitle => 'FIRE目標額';
+
+  @override
+  String get fireHint => '運用益で暮らすために必要な資産額です。直近12か月分の支出から計算します。';
+
+  @override
+  String get fireNumberLabel => 'あなたのFIRE目標額';
+
+  @override
+  String fireProgress(String percent) {
+    return '達成率 $percent%';
+  }
+
+  @override
+  String fireAssetsLine(String amount) {
+    return '投資と貯蓄 $amount';
+  }
+
+  @override
+  String get fireAssetsNote => 'すべての資産アカウントを含みます。口座は分類されていないため、住宅と年金も含まれます。';
+
+  @override
+  String get fireNoSpending => '直近12か月に支出がないため、目標額を計算できません。';
+
+  @override
+  String fireYearsLine(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'あと約$years年',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireYearsReached => '達成しています';
+
+  @override
+  String get fireYearsOver => '今の貯蓄ペースでは60年超';
+
+  @override
+  String get fireYearsNever => '今の貯蓄ペースでは届きません';
+
+  @override
+  String fireYearsBasis(String rate) {
+    return '直近12か月の貯蓄と実質利回り$rate%で計算';
+  }
+
+  @override
+  String get fireSavingsRateTitle => '貯蓄率';
+
+  @override
+  String fireSavingsRateNow(String percent) {
+    return '先月 $percent%';
+  }
+
+  @override
+  String get fireSavingsRateNone => '先月は収入がありません';
+
+  @override
+  String get fireSavingsRateHint => '毎月の収入のうち手元に残した割合です。振替は含みません。';
+
+  @override
+  String get fireWithdrawalRateLabel => '取り崩し率';
+
+  @override
+  String get fireRealReturnLabel => '実質利回り';
 }

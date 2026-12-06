@@ -5580,4 +5580,78 @@ class AppLocalizationsFr extends AppLocalizations {
   String jarReachingAtPace(String month) {
     return 'Atteint à ce rythme : $month';
   }
+
+  @override
+  String get fireTitle => 'Nombre FIRE';
+
+  @override
+  String get fireHint =>
+      'Le capital à investir pour vivre des rendements, d\'après vos dépenses des 12 derniers mois complets.';
+
+  @override
+  String get fireNumberLabel => 'Votre nombre FIRE';
+
+  @override
+  String fireProgress(String percent) {
+    return '$percent % du chemin';
+  }
+
+  @override
+  String fireAssetsLine(String amount) {
+    return '$amount investis et épargnés';
+  }
+
+  @override
+  String get fireAssetsNote =>
+      'Compte tous les comptes d\'actifs. Le logement et la retraite y sont inclus, car les comptes ne sont pas classés ainsi.';
+
+  @override
+  String get fireNoSpending =>
+      'Aucune dépense enregistrée sur 12 mois, donc aucun nombre à atteindre.';
+
+  @override
+  String fireYearsLine(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'Environ $years ans restants',
+      one: 'Environ 1 an restant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireYearsReached => 'Vous y êtes';
+
+  @override
+  String get fireYearsOver => 'Plus de 60 ans au rythme d\'épargne actuel';
+
+  @override
+  String get fireYearsNever => 'Hors de portée au rythme d\'épargne actuel';
+
+  @override
+  String fireYearsBasis(String rate) {
+    return 'Avec votre épargne des 12 derniers mois et un rendement réel de $rate %';
+  }
+
+  @override
+  String get fireSavingsRateTitle => 'Taux d\'épargne';
+
+  @override
+  String fireSavingsRateNow(String percent) {
+    return '$percent % le mois dernier';
+  }
+
+  @override
+  String get fireSavingsRateNone => 'Aucun revenu le mois dernier';
+
+  @override
+  String get fireSavingsRateHint =>
+      'Part des revenus conservée chaque mois, virements exclus.';
+
+  @override
+  String get fireWithdrawalRateLabel => 'Taux de retrait';
+
+  @override
+  String get fireRealReturnLabel => 'Rendement réel';
 }
