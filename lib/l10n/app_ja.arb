@@ -2600,5 +2600,12 @@
   "statsLevelGroups": "詳細",
   "statsLevelGroupsHint": "各種類の内訳：カテゴリやタグなど",
   "statsSeparated": "分けて表示",
-  "statsMerged": "まとめて表示"
+  "statsMerged": "まとめて表示",
+  "sidebarMoveUp": "上へ移動",
+  "sidebarMoveDown": "下へ移動",
+  "sidebarHide": "非表示",
+  "sidebarCustomize": "サイドバーをカスタマイズ",
+  "sidebarHidden": "{name}を非表示にしました",
+  "sidebarFoldSection": "{name}を折りたたむ",
+  "sidebarUnfoldSection": "{name}を展開"
 }

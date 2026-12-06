@@ -5,6 +5,7 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -220,6 +221,77 @@ void main() {
     final refresh = tester.getTopLeft(find.byType(FireflyRefreshButton));
     final viewMode = tester.getTopLeft(find.byType(ViewModeSwitcher));
     expect(refresh.dx, lessThan(viewMode.dx));
+  });
+
+  testWidgets('a sidebar section folds by its heading and stays folded', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 1000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Open Liabilities.'), findsOneWidget);
+
+    await tester.tap(find.text('Where it lives'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Open Liabilities.'), findsNothing);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getStringList('foldedSidebarSections'), ['group_places']);
+
+    await tester.tap(find.text('Where it lives'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Open Liabilities.'), findsOneWidget);
+  });
+
+  testWidgets('a right click hides a sidebar entry, with an undo', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 1000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(
+      find.byTooltip('Open Liabilities.'),
+      buttons: kSecondaryButton,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hide'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Open Liabilities.'), findsNothing);
+    expect(find.text('Liabilities hidden'), findsOneWidget);
+
+    await tester.tap(find.text('Undo'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Open Liabilities.'), findsOneWidget);
+  });
+
+  testWidgets('a right click moves a sidebar entry down past its neighbour', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 1000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpAndSettle();
+
+    double top(String label) =>
+        tester.getTopLeft(find.byTooltip('Open $label.')).dy;
+    expect(top('Liabilities'), lessThan(top('Piggy banks')));
+
+    await tester.tap(
+      find.byTooltip('Open Liabilities.'),
+      buttons: kSecondaryButton,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Move down'));
+    await tester.pumpAndSettle();
+    expect(top('Liabilities'), greaterThan(top('Piggy banks')));
   });
 
   testWidgets('the view-mode control shows only where it changes a list', (

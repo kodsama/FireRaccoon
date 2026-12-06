@@ -81,6 +81,52 @@ void _show(BuildContext context, String message, {required bool isError}) {
   overlay.insert(entry);
 }
 
+/// Shows an interactive card in the same overlay slot as the toasts.
+///
+/// For a question that needs buttons or a field, which a toast cannot hold. It
+/// stays until [builder]'s `close` is called or another message replaces it, so
+/// ignoring it costs nothing and it never blocks the screen underneath.
+void showCardToast(
+  BuildContext context,
+  Widget Function(BuildContext context, VoidCallback close) builder,
+) {
+  final overlay = Overlay.maybeOf(context, rootOverlay: true);
+  if (overlay == null) return;
+  dismissToast();
+
+  late final OverlayEntry entry;
+  void close() {
+    if (_current == entry) dismissToast();
+  }
+
+  entry = OverlayEntry(
+    builder: (context) => Positioned(
+      left: 16,
+      right: 16,
+      bottom: 16 + MediaQuery.viewInsetsOf(context).bottom,
+      child: SafeArea(
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          child: Material(
+            color: Theme.of(context).colorScheme.surfaceContainerHigh,
+            elevation: 6,
+            borderRadius: BorderRadius.circular(8),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 720),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: builder(context, close),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+  _current = entry;
+  overlay.insert(entry);
+}
+
 /// Removes the visible message, if any.
 void dismissToast() {
   final entry = _current;

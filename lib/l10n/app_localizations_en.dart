@@ -5309,4 +5309,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsMerged => 'Merged';
+
+  @override
+  String get sidebarMoveUp => 'Move up';
+
+  @override
+  String get sidebarMoveDown => 'Move down';
+
+  @override
+  String get sidebarHide => 'Hide';
+
+  @override
+  String get sidebarCustomize => 'Customize sidebar';
+
+  @override
+  String sidebarHidden(String name) {
+    return '$name hidden';
+  }
+
+  @override
+  String sidebarFoldSection(String name) {
+    return 'Fold $name';
+  }
+
+  @override
+  String sidebarUnfoldSection(String name) {
+    return 'Unfold $name';
+  }
 }

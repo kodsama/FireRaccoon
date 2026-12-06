@@ -5337,4 +5337,31 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get statsMerged => 'Juntos';
+
+  @override
+  String get sidebarMoveUp => 'Mover para cima';
+
+  @override
+  String get sidebarMoveDown => 'Mover para baixo';
+
+  @override
+  String get sidebarHide => 'Ocultar';
+
+  @override
+  String get sidebarCustomize => 'Personalizar barra lateral';
+
+  @override
+  String sidebarHidden(String name) {
+    return '$name oculto';
+  }
+
+  @override
+  String sidebarFoldSection(String name) {
+    return 'Recolher $name';
+  }
+
+  @override
+  String sidebarUnfoldSection(String name) {
+    return 'Expandir $name';
+  }
 }

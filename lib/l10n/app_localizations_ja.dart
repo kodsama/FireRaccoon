@@ -5128,4 +5128,31 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get statsMerged => 'まとめて表示';
+
+  @override
+  String get sidebarMoveUp => '上へ移動';
+
+  @override
+  String get sidebarMoveDown => '下へ移動';
+
+  @override
+  String get sidebarHide => '非表示';
+
+  @override
+  String get sidebarCustomize => 'サイドバーをカスタマイズ';
+
+  @override
+  String sidebarHidden(String name) {
+    return '$nameを非表示にしました';
+  }
+
+  @override
+  String sidebarFoldSection(String name) {
+    return '$nameを折りたたむ';
+  }
+
+  @override
+  String sidebarUnfoldSection(String name) {
+    return '$nameを展開';
+  }
 }
