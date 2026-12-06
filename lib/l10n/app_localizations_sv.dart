@@ -2416,6 +2416,41 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get budgetSuggestionsTitle => 'Värt ett beslut';
+
+  @override
+  String get budgetSuggestionsSubtitle =>
+      'Tvättbjörnen har sett dessa mönster. Ett tryck för att agera, eller låt dem vara.';
+
+  @override
+  String budgetSuggestionRaiseTitle(String months, String window) {
+    return 'Över gränsen $months av de senaste $window månaderna';
+  }
+
+  @override
+  String budgetSuggestionRaiseBody(String average, String limit) {
+    return 'Du spenderar i snitt $average mot en gräns på $limit. En gräns du klarar av är mer användbar än en du alltid bryter.';
+  }
+
+  @override
+  String budgetSuggestionLowerTitle(String percent, String window) {
+    return 'Aldrig över $percent av gränsen de senaste $window månaderna';
+  }
+
+  @override
+  String budgetSuggestionLowerBody(String peak, String limit, String freed) {
+    return 'Högsta månaden var $peak mot en gräns på $limit. En lägre gräns frigör $freed per månad utan större risk.';
+  }
+
+  @override
+  String budgetSuggestionAccept(String amount) {
+    return 'Sätt till $amount';
+  }
+
+  @override
+  String get budgetSuggestionLeave => 'Låt bli';
+
+  @override
   String failedToDeleteBudget(String error) {
     return 'Kunde inte radera budget: $error';
   }
@@ -2453,6 +2488,73 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get budgetTodayMark => 'Var dagens datum hamnar i perioden';
+
+  @override
+  String get budgetYearTitle => 'Året hittills';
+
+  @override
+  String budgetYearSummary(int within, int total) {
+    return 'Inom gränsen $within gånger av $total i år';
+  }
+
+  @override
+  String get budgetYearLegendUnder => 'Under 90 %';
+
+  @override
+  String get budgetYearLegendNear => '90 till 100 %';
+
+  @override
+  String get budgetYearLegendOver => 'Över gränsen';
+
+  @override
+  String get budgetYearBudgetColumn => 'Budget';
+
+  @override
+  String get budgetYearTotalColumn => 'År';
+
+  @override
+  String get budgetYearCurrentMonthNote =>
+      'Månaden med ram är inte slut än, så den räknas inte.';
+
+  @override
+  String budgetOverInMonths(int over, int total) {
+    return 'Över i $over av $total månader';
+  }
+
+  @override
+  String get budgetNeverOverThisYear => 'Aldrig över i år';
+
+  @override
+  String get budgetMonthBarsTitle => 'Varje månad i år, mot gränsen';
+
+  @override
+  String get budgetMonthBarsLimitNote =>
+      'Strecket på varje stapel är månadens gräns.';
+
+  @override
+  String budgetMonthBarTooltip(String month, String spent, String limit) {
+    return '$month: $spent av $limit';
+  }
+
+  @override
+  String budgetYearCellLabel(String name, String month, int percent) {
+    return '$name, $month: $percent % använt';
+  }
+
+  @override
+  String budgetSummaryTitle(String period) {
+    return 'Använt hittills, $period';
+  }
+
+  @override
+  String budgetSummaryUsed(String spent, String limit) {
+    return '$spent av $limit';
+  }
+
+  @override
+  String budgetSummaryPerDay(String amount) {
+    return 'Du kan fortfarande spendera $amount per dag över alla budgetar';
+  }
 
   @override
   String budgetPerPeriod(String amount, String period) {

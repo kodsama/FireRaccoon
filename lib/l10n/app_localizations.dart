@@ -4180,6 +4180,54 @@ abstract class AppLocalizations {
   /// **'Budget \"{name}\" deleted.'**
   String budgetDeleted(String name);
 
+  /// No description provided for @budgetSuggestionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Worth a decision'**
+  String get budgetSuggestionsTitle;
+
+  /// No description provided for @budgetSuggestionsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The raccoon spotted these patterns. One tap to act, or leave them be.'**
+  String get budgetSuggestionsSubtitle;
+
+  /// No description provided for @budgetSuggestionRaiseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Over the limit in {months} of the last {window} months'**
+  String budgetSuggestionRaiseTitle(String months, String window);
+
+  /// No description provided for @budgetSuggestionRaiseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You average {average} against a {limit} limit. A limit you can keep is more useful than one you always break.'**
+  String budgetSuggestionRaiseBody(String average, String limit);
+
+  /// No description provided for @budgetSuggestionLowerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Never above {percent} of the limit in the last {window} months'**
+  String budgetSuggestionLowerTitle(String percent, String window);
+
+  /// No description provided for @budgetSuggestionLowerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The highest month was {peak} against a {limit} limit. A smaller limit frees {freed} a month without much risk.'**
+  String budgetSuggestionLowerBody(String peak, String limit, String freed);
+
+  /// No description provided for @budgetSuggestionAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Set it to {amount}'**
+  String budgetSuggestionAccept(String amount);
+
+  /// No description provided for @budgetSuggestionLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it'**
+  String get budgetSuggestionLeave;
+
   /// No description provided for @failedToDeleteBudget.
   ///
   /// In en, this message translates to:
@@ -4233,6 +4281,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Where today falls in the period'**
   String get budgetTodayMark;
+
+  /// No description provided for @budgetYearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The year so far'**
+  String get budgetYearTitle;
+
+  /// No description provided for @budgetYearSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Inside the limit {within} times out of {total} this year'**
+  String budgetYearSummary(int within, int total);
+
+  /// No description provided for @budgetYearLegendUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 90%'**
+  String get budgetYearLegendUnder;
+
+  /// No description provided for @budgetYearLegendNear.
+  ///
+  /// In en, this message translates to:
+  /// **'90 to 100%'**
+  String get budgetYearLegendNear;
+
+  /// No description provided for @budgetYearLegendOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over the limit'**
+  String get budgetYearLegendOver;
+
+  /// No description provided for @budgetYearBudgetColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get budgetYearBudgetColumn;
+
+  /// No description provided for @budgetYearTotalColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get budgetYearTotalColumn;
+
+  /// No description provided for @budgetYearCurrentMonthNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The outlined month has not finished, so it is not counted.'**
+  String get budgetYearCurrentMonthNote;
+
+  /// No description provided for @budgetOverInMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Over in {over} of {total} months'**
+  String budgetOverInMonths(int over, int total);
+
+  /// No description provided for @budgetNeverOverThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Never over this year'**
+  String get budgetNeverOverThisYear;
+
+  /// No description provided for @budgetMonthBarsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month this year, against its limit'**
+  String get budgetMonthBarsTitle;
+
+  /// No description provided for @budgetMonthBarsLimitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The tick on each bar is that month’s limit.'**
+  String get budgetMonthBarsLimitNote;
+
+  /// No description provided for @budgetMonthBarTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}: {spent} of {limit}'**
+  String budgetMonthBarTooltip(String month, String spent, String limit);
+
+  /// No description provided for @budgetYearCellLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {month}: {percent}% used'**
+  String budgetYearCellLabel(String name, String month, int percent);
+
+  /// No description provided for @budgetSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Used so far, {period}'**
+  String budgetSummaryTitle(String period);
+
+  /// No description provided for @budgetSummaryUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {limit}'**
+  String budgetSummaryUsed(String spent, String limit);
+
+  /// No description provided for @budgetSummaryPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still spend {amount} a day across every budget'**
+  String budgetSummaryPerDay(String amount);
 
   /// No description provided for @budgetPerPeriod.
   ///

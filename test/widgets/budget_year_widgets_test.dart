@@ -1,0 +1,151 @@
+import 'package:fireraccoon/providers/budget_year_providers.dart';
+import 'package:fireraccoon/utils/budget_year.dart';
+import 'package:fireraccoon/widgets/budget_month_bars.dart';
+import 'package:fireraccoon/widgets/budget_over_line.dart';
+import 'package:fireraccoon/widgets/budget_year_grid.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../helpers/screen_test_app.dart';
+
+/// September is running, so January to August are finished. Food runs 100 a
+/// month more each month against 500, so it is inside for five months and over
+/// for three. Rent is inside every finished month.
+BudgetYear _year() {
+  List<BudgetMonthFigures?> months(List<double> spent, double limit) => [
+    for (final amount in spent) BudgetMonthFigures(spent: amount, limit: limit),
+    ...List<BudgetMonthFigures?>.filled(12 - spent.length, null),
+  ];
+  return BudgetYear(
+    year: 2026,
+    currentMonth: 9,
+    byBudget: {
+      'food': months(const [100, 200, 300, 400, 500, 600, 700, 800, 900], 500),
+      'rent': months(const [100, 100, 100, 100, 100, 100, 100, 100, 100], 500),
+    },
+  );
+}
+
+final _budgets = [
+  Budget(
+    id: 'food',
+    name: 'Food',
+    active: true,
+    spent: 900,
+    autoBudgetAmount: 500,
+  ),
+  Budget(
+    id: 'rent',
+    name: 'Rent',
+    active: true,
+    spent: 100,
+    autoBudgetAmount: 500,
+  ),
+];
+
+Future<void> _pump(
+  WidgetTester tester,
+  Widget child, {
+  BudgetYear? year,
+}) async {
+  await tester.pumpWidget(
+    await buildScreenTestApp(
+      child: child,
+      extraOverrides: [
+        budgetYearProvider.overrideWith((ref) async => year ?? _year()),
+      ],
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+void _useSize(WidgetTester tester, Size logical) {
+  tester.view.physicalSize = logical * 2;
+  tester.view.devicePixelRatio = 2;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+}
+
+void main() {
+  testWidgets('the year grid counts every finished month inside the limit', (
+    tester,
+  ) async {
+    _useSize(tester, const Size(1440, 900));
+
+    await _pump(tester, BudgetYearGrid(budgets: _budgets));
+
+    expect(find.text('The year so far'), findsOneWidget);
+    // Food 5 of 8 inside, Rent 8 of 8: 13 of 16. September is not counted.
+    expect(
+      find.text('Inside the limit 13 times out of 16 this year'),
+      findsOneWidget,
+    );
+    expect(find.text('Food'), findsOneWidget);
+    expect(
+      find.text('The outlined month has not finished, so it is not counted.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('the year grid stacks one row per budget on a phone', (
+    tester,
+  ) async {
+    _useSize(tester, const Size(390, 844));
+
+    await _pump(tester, BudgetYearGrid(budgets: _budgets));
+
+    expect(
+      find.text('Inside the limit 13 times out of 16 this year'),
+      findsOneWidget,
+    );
+    expect(find.text('Over in 3 of 8 months'), findsOneWidget);
+    expect(find.text('Never over this year'), findsOneWidget);
+  });
+
+  testWidgets('a budget line says how many finished months it went over', (
+    tester,
+  ) async {
+    _useSize(tester, const Size(390, 844));
+
+    await _pump(tester, const BudgetOverLine(budgetId: 'food'));
+
+    expect(find.text('Over in 3 of 8 months'), findsOneWidget);
+  });
+
+  testWidgets('a budget with no tallied month shows no line', (tester) async {
+    _useSize(tester, const Size(390, 844));
+
+    await _pump(tester, const BudgetOverLine(budgetId: 'unknown'));
+
+    expect(find.textContaining('Over in'), findsNothing);
+    expect(find.textContaining('Never over'), findsNothing);
+  });
+
+  testWidgets('the month bars carry one tooltip per month reached', (
+    tester,
+  ) async {
+    _useSize(tester, const Size(390, 844));
+
+    await _pump(
+      tester,
+      const BudgetMonthBars(budgetId: 'food', currencySymbol: 'kr'),
+    );
+
+    expect(
+      find.text('Every month this year, against its limit'),
+      findsOneWidget,
+    );
+    // January to September are reached; October to December are not.
+    expect(find.byType(Tooltip), findsNWidgets(9));
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Tooltip &&
+            (widget.message ?? '').startsWith('Jun:') &&
+            (widget.message ?? '').contains(' of '),
+      ),
+      findsOneWidget,
+    );
+  });
+}

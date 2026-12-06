@@ -2350,6 +2350,40 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get budgetSuggestionsTitle => '值得决定';
+
+  @override
+  String get budgetSuggestionsSubtitle => '小浣熊发现了这些规律。点一下即可处理，或者不管它。';
+
+  @override
+  String budgetSuggestionRaiseTitle(String months, String window) {
+    return '最近$window个月中有$months个月超出上限';
+  }
+
+  @override
+  String budgetSuggestionRaiseBody(String average, String limit) {
+    return '你平均花费$average，上限是$limit。能守住的上限，比总是超出的上限更有用。';
+  }
+
+  @override
+  String budgetSuggestionLowerTitle(String percent, String window) {
+    return '最近$window个月从未超过上限的$percent';
+  }
+
+  @override
+  String budgetSuggestionLowerBody(String peak, String limit, String freed) {
+    return '花费最多的一个月是$peak，上限是$limit。把上限降低后，每月可释放$freed，风险不大。';
+  }
+
+  @override
+  String budgetSuggestionAccept(String amount) {
+    return '设为$amount';
+  }
+
+  @override
+  String get budgetSuggestionLeave => '保持不变';
+
+  @override
   String failedToDeleteBudget(String error) {
     return '删除预算失败：$error';
   }
@@ -2387,6 +2421,71 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get budgetTodayMark => '今天在这段时间中的位置';
+
+  @override
+  String get budgetYearTitle => '今年至今';
+
+  @override
+  String budgetYearSummary(int within, int total) {
+    return '今年$total次中有$within次在限额内';
+  }
+
+  @override
+  String get budgetYearLegendUnder => '低于90%';
+
+  @override
+  String get budgetYearLegendNear => '90至100%';
+
+  @override
+  String get budgetYearLegendOver => '超出限额';
+
+  @override
+  String get budgetYearBudgetColumn => '预算';
+
+  @override
+  String get budgetYearTotalColumn => '全年';
+
+  @override
+  String get budgetYearCurrentMonthNote => '带边框的月份尚未结束，因此不计入统计。';
+
+  @override
+  String budgetOverInMonths(int over, int total) {
+    return '$total个月中有$over个月超支';
+  }
+
+  @override
+  String get budgetNeverOverThisYear => '今年从未超支';
+
+  @override
+  String get budgetMonthBarsTitle => '今年每月与限额对比';
+
+  @override
+  String get budgetMonthBarsLimitNote => '每根柱子上的刻线是当月限额。';
+
+  @override
+  String budgetMonthBarTooltip(String month, String spent, String limit) {
+    return '$month：$spent，限额$limit';
+  }
+
+  @override
+  String budgetYearCellLabel(String name, String month, int percent) {
+    return '$name，$month：已用$percent%';
+  }
+
+  @override
+  String budgetSummaryTitle(String period) {
+    return '截至目前已用，$period';
+  }
+
+  @override
+  String budgetSummaryUsed(String spent, String limit) {
+    return '$spent / $limit';
+  }
+
+  @override
+  String budgetSummaryPerDay(String amount) {
+    return '所有预算合计，每天还能花 $amount';
+  }
 
   @override
   String budgetPerPeriod(String amount, String period) {

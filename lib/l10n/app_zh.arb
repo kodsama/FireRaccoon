@@ -1133,6 +1133,64 @@
       }
     }
   },
+  "budgetSuggestionsTitle": "值得决定",
+  "budgetSuggestionsSubtitle": "小浣熊发现了这些规律。点一下即可处理，或者不管它。",
+  "budgetSuggestionRaiseTitle": "最近{window}个月中有{months}个月超出上限",
+  "@budgetSuggestionRaiseTitle": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionRaiseBody": "你平均花费{average}，上限是{limit}。能守住的上限，比总是超出的上限更有用。",
+  "@budgetSuggestionRaiseBody": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerTitle": "最近{window}个月从未超过上限的{percent}",
+  "@budgetSuggestionLowerTitle": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerBody": "花费最多的一个月是{peak}，上限是{limit}。把上限降低后，每月可释放{freed}，风险不大。",
+  "@budgetSuggestionLowerBody": {
+    "placeholders": {
+      "peak": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "freed": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionAccept": "设为{amount}",
+  "@budgetSuggestionAccept": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLeave": "保持不变",
   "failedToDeleteBudget": "删除预算失败：{error}",
   "@failedToDeleteBudget": {
     "placeholders": {
@@ -1163,6 +1221,69 @@
   "budgetLandsNear": "预计约 {amount}",
   "budgetPerDayLeft": "每天还剩 {amount}",
   "budgetTodayMark": "今天在这段时间中的位置",
+  "budgetYearTitle": "今年至今",
+  "budgetYearSummary": "今年{total}次中有{within}次在限额内",
+  "@budgetYearSummary": {
+    "placeholders": {
+      "within": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetYearLegendUnder": "低于90%",
+  "budgetYearLegendNear": "90至100%",
+  "budgetYearLegendOver": "超出限额",
+  "budgetYearBudgetColumn": "预算",
+  "budgetYearTotalColumn": "全年",
+  "budgetYearCurrentMonthNote": "带边框的月份尚未结束，因此不计入统计。",
+  "budgetOverInMonths": "{total}个月中有{over}个月超支",
+  "@budgetOverInMonths": {
+    "placeholders": {
+      "over": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetNeverOverThisYear": "今年从未超支",
+  "budgetMonthBarsTitle": "今年每月与限额对比",
+  "budgetMonthBarsLimitNote": "每根柱子上的刻线是当月限额。",
+  "budgetMonthBarTooltip": "{month}：{spent}，限额{limit}",
+  "@budgetMonthBarTooltip": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetYearCellLabel": "{name}，{month}：已用{percent}%",
+  "@budgetYearCellLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetSummaryTitle": "截至目前已用，{period}",
+  "budgetSummaryUsed": "{spent} / {limit}",
+  "budgetSummaryPerDay": "所有预算合计，每天还能花 {amount}",
   "@leftInBudget": {
     "placeholders": {
       "amount": {

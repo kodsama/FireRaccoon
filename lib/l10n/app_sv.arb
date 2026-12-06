@@ -1133,6 +1133,64 @@
       }
     }
   },
+  "budgetSuggestionsTitle": "Värt ett beslut",
+  "budgetSuggestionsSubtitle": "Tvättbjörnen har sett dessa mönster. Ett tryck för att agera, eller låt dem vara.",
+  "budgetSuggestionRaiseTitle": "Över gränsen {months} av de senaste {window} månaderna",
+  "@budgetSuggestionRaiseTitle": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionRaiseBody": "Du spenderar i snitt {average} mot en gräns på {limit}. En gräns du klarar av är mer användbar än en du alltid bryter.",
+  "@budgetSuggestionRaiseBody": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerTitle": "Aldrig över {percent} av gränsen de senaste {window} månaderna",
+  "@budgetSuggestionLowerTitle": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerBody": "Högsta månaden var {peak} mot en gräns på {limit}. En lägre gräns frigör {freed} per månad utan större risk.",
+  "@budgetSuggestionLowerBody": {
+    "placeholders": {
+      "peak": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "freed": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionAccept": "Sätt till {amount}",
+  "@budgetSuggestionAccept": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLeave": "Låt bli",
   "failedToDeleteBudget": "Kunde inte radera budget: {error}",
   "@failedToDeleteBudget": {
     "placeholders": {
@@ -1163,6 +1221,69 @@
   "budgetLandsNear": "Landar runt {amount}",
   "budgetPerDayLeft": "{amount} per dag kvar",
   "budgetTodayMark": "Var dagens datum hamnar i perioden",
+  "budgetYearTitle": "Året hittills",
+  "budgetYearSummary": "Inom gränsen {within} gånger av {total} i år",
+  "@budgetYearSummary": {
+    "placeholders": {
+      "within": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetYearLegendUnder": "Under 90 %",
+  "budgetYearLegendNear": "90 till 100 %",
+  "budgetYearLegendOver": "Över gränsen",
+  "budgetYearBudgetColumn": "Budget",
+  "budgetYearTotalColumn": "År",
+  "budgetYearCurrentMonthNote": "Månaden med ram är inte slut än, så den räknas inte.",
+  "budgetOverInMonths": "Över i {over} av {total} månader",
+  "@budgetOverInMonths": {
+    "placeholders": {
+      "over": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetNeverOverThisYear": "Aldrig över i år",
+  "budgetMonthBarsTitle": "Varje månad i år, mot gränsen",
+  "budgetMonthBarsLimitNote": "Strecket på varje stapel är månadens gräns.",
+  "budgetMonthBarTooltip": "{month}: {spent} av {limit}",
+  "@budgetMonthBarTooltip": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetYearCellLabel": "{name}, {month}: {percent} % använt",
+  "@budgetYearCellLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetSummaryTitle": "Använt hittills, {period}",
+  "budgetSummaryUsed": "{spent} av {limit}",
+  "budgetSummaryPerDay": "Du kan fortfarande spendera {amount} per dag över alla budgetar",
   "@leftInBudget": {
     "placeholders": {
       "amount": {

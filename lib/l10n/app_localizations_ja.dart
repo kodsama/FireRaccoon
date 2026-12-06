@@ -2353,6 +2353,41 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get budgetSuggestionsTitle => '判断が必要な項目';
+
+  @override
+  String get budgetSuggestionsSubtitle =>
+      'アライグマが見つけたパターンです。ワンタップで対応するか、そのままにできます。';
+
+  @override
+  String budgetSuggestionRaiseTitle(String months, String window) {
+    return '直近$windowか月のうち$monthsか月で上限を超過';
+  }
+
+  @override
+  String budgetSuggestionRaiseBody(String average, String limit) {
+    return '平均支出は$averageで、上限は$limitです。守れる上限のほうが、いつも超える上限より役に立ちます。';
+  }
+
+  @override
+  String budgetSuggestionLowerTitle(String percent, String window) {
+    return '直近$windowか月、上限の$percentを超えたことはありません';
+  }
+
+  @override
+  String budgetSuggestionLowerBody(String peak, String limit, String freed) {
+    return '最も多かった月は$peakで、上限は$limitです。上限を下げれば、リスクはほとんどなく毎月$freed浮きます。';
+  }
+
+  @override
+  String budgetSuggestionAccept(String amount) {
+    return '$amountに設定';
+  }
+
+  @override
+  String get budgetSuggestionLeave => 'そのままにする';
+
+  @override
   String failedToDeleteBudget(String error) {
     return '予算の削除に失敗しました: $error';
   }
@@ -2390,6 +2425,71 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get budgetTodayMark => '期間の中での今日の位置';
+
+  @override
+  String get budgetYearTitle => '今年これまで';
+
+  @override
+  String budgetYearSummary(int within, int total) {
+    return '今年は$total回中$within回が上限内';
+  }
+
+  @override
+  String get budgetYearLegendUnder => '90%未満';
+
+  @override
+  String get budgetYearLegendNear => '90〜100%';
+
+  @override
+  String get budgetYearLegendOver => '上限超過';
+
+  @override
+  String get budgetYearBudgetColumn => '予算';
+
+  @override
+  String get budgetYearTotalColumn => '年間';
+
+  @override
+  String get budgetYearCurrentMonthNote => '枠で囲んだ月はまだ終わっていないため、集計に含めていません。';
+
+  @override
+  String budgetOverInMonths(int over, int total) {
+    return '$totalか月中$overか月で超過';
+  }
+
+  @override
+  String get budgetNeverOverThisYear => '今年は一度も超過していません';
+
+  @override
+  String get budgetMonthBarsTitle => '今年の毎月、上限との比較';
+
+  @override
+  String get budgetMonthBarsLimitNote => '各バーの目盛りはその月の上限です。';
+
+  @override
+  String budgetMonthBarTooltip(String month, String spent, String limit) {
+    return '$month: $limit中$spent';
+  }
+
+  @override
+  String budgetYearCellLabel(String name, String month, int percent) {
+    return '$name、$month: $percent%使用';
+  }
+
+  @override
+  String budgetSummaryTitle(String period) {
+    return 'ここまでの使用額、$period';
+  }
+
+  @override
+  String budgetSummaryUsed(String spent, String limit) {
+    return '$spent / $limit';
+  }
+
+  @override
+  String budgetSummaryPerDay(String amount) {
+    return '全予算で、1日あたり $amount まで使えます';
+  }
 
   @override
   String budgetPerPeriod(String amount, String period) {

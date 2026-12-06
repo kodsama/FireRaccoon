@@ -2417,6 +2417,41 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get budgetSuggestionsTitle => 'Worth a decision';
+
+  @override
+  String get budgetSuggestionsSubtitle =>
+      'The raccoon spotted these patterns. One tap to act, or leave them be.';
+
+  @override
+  String budgetSuggestionRaiseTitle(String months, String window) {
+    return 'Over the limit in $months of the last $window months';
+  }
+
+  @override
+  String budgetSuggestionRaiseBody(String average, String limit) {
+    return 'You average $average against a $limit limit. A limit you can keep is more useful than one you always break.';
+  }
+
+  @override
+  String budgetSuggestionLowerTitle(String percent, String window) {
+    return 'Never above $percent of the limit in the last $window months';
+  }
+
+  @override
+  String budgetSuggestionLowerBody(String peak, String limit, String freed) {
+    return 'The highest month was $peak against a $limit limit. A smaller limit frees $freed a month without much risk.';
+  }
+
+  @override
+  String budgetSuggestionAccept(String amount) {
+    return 'Set it to $amount';
+  }
+
+  @override
+  String get budgetSuggestionLeave => 'Leave it';
+
+  @override
   String failedToDeleteBudget(String error) {
     return 'Failed to delete budget: $error';
   }
@@ -2454,6 +2489,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetTodayMark => 'Where today falls in the period';
+
+  @override
+  String get budgetYearTitle => 'The year so far';
+
+  @override
+  String budgetYearSummary(int within, int total) {
+    return 'Inside the limit $within times out of $total this year';
+  }
+
+  @override
+  String get budgetYearLegendUnder => 'Under 90%';
+
+  @override
+  String get budgetYearLegendNear => '90 to 100%';
+
+  @override
+  String get budgetYearLegendOver => 'Over the limit';
+
+  @override
+  String get budgetYearBudgetColumn => 'Budget';
+
+  @override
+  String get budgetYearTotalColumn => 'Year';
+
+  @override
+  String get budgetYearCurrentMonthNote =>
+      'The outlined month has not finished, so it is not counted.';
+
+  @override
+  String budgetOverInMonths(int over, int total) {
+    return 'Over in $over of $total months';
+  }
+
+  @override
+  String get budgetNeverOverThisYear => 'Never over this year';
+
+  @override
+  String get budgetMonthBarsTitle => 'Every month this year, against its limit';
+
+  @override
+  String get budgetMonthBarsLimitNote =>
+      'The tick on each bar is that month’s limit.';
+
+  @override
+  String budgetMonthBarTooltip(String month, String spent, String limit) {
+    return '$month: $spent of $limit';
+  }
+
+  @override
+  String budgetYearCellLabel(String name, String month, int percent) {
+    return '$name, $month: $percent% used';
+  }
+
+  @override
+  String budgetSummaryTitle(String period) {
+    return 'Used so far, $period';
+  }
+
+  @override
+  String budgetSummaryUsed(String spent, String limit) {
+    return '$spent of $limit';
+  }
+
+  @override
+  String budgetSummaryPerDay(String amount) {
+    return 'You can still spend $amount a day across every budget';
+  }
 
   @override
   String budgetPerPeriod(String amount, String period) {

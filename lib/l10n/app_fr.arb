@@ -1133,6 +1133,64 @@
       }
     }
   },
+  "budgetSuggestionsTitle": "À trancher",
+  "budgetSuggestionsSubtitle": "Le raton a repéré ces tendances. Un geste pour agir, ou laissez-les de côté.",
+  "budgetSuggestionRaiseTitle": "Au-dessus de la limite {months} fois sur les {window} derniers mois",
+  "@budgetSuggestionRaiseTitle": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionRaiseBody": "Vous dépensez en moyenne {average} pour une limite de {limit}. Une limite que vous tenez sert mieux qu'une limite toujours dépassée.",
+  "@budgetSuggestionRaiseBody": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerTitle": "Jamais au-delà de {percent} de la limite sur les {window} derniers mois",
+  "@budgetSuggestionLowerTitle": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerBody": "Le mois le plus chargé a atteint {peak} pour une limite de {limit}. Une limite plus basse libère {freed} par mois sans grand risque.",
+  "@budgetSuggestionLowerBody": {
+    "placeholders": {
+      "peak": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "freed": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionAccept": "La fixer à {amount}",
+  "@budgetSuggestionAccept": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLeave": "Laisser",
   "failedToDeleteBudget": "Échec de la suppression : {error}",
   "@failedToDeleteBudget": {
     "placeholders": {
@@ -1163,6 +1221,69 @@
   "budgetLandsNear": "Devrait finir vers {amount}",
   "budgetPerDayLeft": "{amount} par jour restant",
   "budgetTodayMark": "Où se situe aujourd’hui dans la période",
+  "budgetYearTitle": "L’année jusqu’ici",
+  "budgetYearSummary": "Dans la limite {within} fois sur {total} cette année",
+  "@budgetYearSummary": {
+    "placeholders": {
+      "within": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetYearLegendUnder": "Moins de 90 %",
+  "budgetYearLegendNear": "90 à 100 %",
+  "budgetYearLegendOver": "Au-dessus de la limite",
+  "budgetYearBudgetColumn": "Budget",
+  "budgetYearTotalColumn": "Année",
+  "budgetYearCurrentMonthNote": "Le mois encadré n’est pas terminé, il n’est donc pas compté.",
+  "budgetOverInMonths": "Dépassé dans {over} mois sur {total}",
+  "@budgetOverInMonths": {
+    "placeholders": {
+      "over": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetNeverOverThisYear": "Jamais dépassé cette année",
+  "budgetMonthBarsTitle": "Chaque mois de l’année, face à la limite",
+  "budgetMonthBarsLimitNote": "Le trait sur chaque barre est la limite du mois.",
+  "budgetMonthBarTooltip": "{month} : {spent} sur {limit}",
+  "@budgetMonthBarTooltip": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetYearCellLabel": "{name}, {month} : {percent} % utilisé",
+  "@budgetYearCellLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetSummaryTitle": "Utilisé jusqu’ici, {period}",
+  "budgetSummaryUsed": "{spent} sur {limit}",
+  "budgetSummaryPerDay": "Il vous reste {amount} par jour à dépenser sur tous les budgets",
   "@leftInBudget": {
     "placeholders": {
       "amount": {
