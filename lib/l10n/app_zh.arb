@@ -2867,5 +2867,199 @@
   "currencyEffectFell": "本期{currency}对{primary}下跌了{percent}%。",
   "currencyEffectRose": "本期{currency}对{primary}上涨了{percent}%。",
   "currencyEffectSteady": "本期{currency}对{primary}基本持平。",
-  "currencyEffectUnavailable": "本期没有汇率数据，因此隐藏汇率影响。"
+  "currencyEffectUnavailable": "本期没有汇率数据，因此隐藏汇率影响。",
+  "navReview": "回顾",
+  "reviewBankTitle": "账户与银行一致",
+  "reviewBankClear": "所有账户一致",
+  "reviewBankPending": "还有 {count} 个待核对",
+  "@reviewBankPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBankAttention": "{count} 个与银行不符",
+  "@reviewBankAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUncategorisedTitle": "没有分类的交易",
+  "reviewUncategorisedClear": "所有交易都有分类",
+  "reviewUncategorisedCount": "{count} 个待分类",
+  "@reviewUncategorisedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewShowTransactions": "查看交易",
+  "reviewUnusualTitle": "异常支出",
+  "reviewUnusualClear": "没有异常",
+  "reviewUnusualCount": "{count} 笔远高于平时",
+  "@reviewUnusualCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUnusualLine": "{payee}花了{amount}，通常为{usual}",
+  "@reviewUnusualLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "payee": {
+        "type": "String"
+      },
+      "usual": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewBudgetsTitle": "预算的结果",
+  "reviewBudgetsSummary": "{counted} 个中有 {onTrack} 个在轨道内",
+  "@reviewBudgetsSummary": {
+    "placeholders": {
+      "onTrack": {
+        "type": "int"
+      },
+      "counted": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBudgetsNone": "没有设置上限的预算",
+  "reviewLoading": "正在加载…",
+  "reviewNetWorthTitle": "净资产",
+  "reviewNetWorthChange": "本月变化 {change}",
+  "@reviewNetWorthChange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCloseMonth": "结算本月",
+  "reviewClosedOn": "{month}已于{date}结算",
+  "@reviewClosedOn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewReopen": "重新打开",
+  "reviewRecapTitle": "与平时相比",
+  "recapShowAll": "显示全部",
+  "recapShowFewer": "收起",
+  "moreStatusReview": "核对本月",
+  "recapKept": "{month}已结束。你存下了{amount}。",
+  "@recapKept": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapKeptBest": "{month}已结束。你存下了{amount}，是{since}以来最好的一个月！",
+  "@recapKeptBest": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "recapSpentMore": "{month}已结束。你的支出比收入多了{amount}。",
+  "@recapSpentMore": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapAboutUsual": "与平时相当",
+  "recapBestThisYear": "今年最高",
+  "recapNewThisMonth": "本月新出现",
+  "recapMoreThanUsual": "比平时多{percent}%",
+  "@recapMoreThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapLessThanUsual": "比平时少{percent}%",
+  "@recapLessThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapEarlierMonth": "上一个月",
+  "recapLaterMonth": "下一个月",
+  "recapSwipeHint": "左右滑动查看之前的月份",
+  "ruleSuggestionPrompt": "你已两次把 {payee} 归入 {category}。每次都这样做吗？",
+  "ruleSuggestionMake": "设为规则",
+  "ruleSuggestionNotNow": "暂不",
+  "ruleSuggestionStemLabel": "名称包含",
+  "ruleSuggestionCreated": "规则已创建：{payee} 今后将归入 {category}。",
+  "ruleSuggestionFailed": "无法创建规则：{error}",
+  "householdSplitTitle": "家庭分摊",
+  "householdSplitSubtitle": "共同支出、谁付款以及尚欠金额",
+  "householdSplitSettings": "分摊设置",
+  "householdSplitTagLabel": "共享标签",
+  "householdSplitRatioLabel": "{name}的份额",
+  "householdSplitRatioHint": "相对权重：60 和 40 即按 60/40 分摊。",
+  "householdSplitMonthPrevious": "上个月",
+  "householdSplitMonthNext": "下个月",
+  "householdSplitTotals": "已付 {paid} · 应付 {share}",
+  "householdSplitEmptyMonth": "本月没有共享支出。",
+  "householdSplitPaidBy": "由{name}支付",
+  "householdSplitNoPayer": "无付款人：该账户没有所有者",
+  "householdSplitOwesYou": "{name}欠你 {amount}",
+  "householdSplitYouOwe": "你欠{name} {amount}",
+  "householdSplitSettled": "已结清，没有欠款。",
+  "householdSplitSettleUp": "结算",
+  "householdSplitSettleConfirmTitle": "与{name}结算？",
+  "householdSplitSettleConfirmBody": "将{amount}从{from}转到{to}，标记为 settlement。",
+  "householdSplitSettledSnack": "已结算 {amount}。",
+  "householdSplitNoSettleAccount": "双方都没有可用于结算的资产账户。",
+  "householdSplitSettleFailed": "无法记录结算。",
+  "householdSplitNeedsTwo": "添加第二个人即可分摊费用。",
+  "importStatement": "导入对账单",
+  "importStatementChooseFile": "选择银行导出文件",
+  "importStatementAccount": "账户",
+  "importStatementNotRecognised": "FireRaccoon 无法识别此文件。支持 Handelsbanken、Revolut、Bank Norwegian 和 Avanza 的导出文件。",
+  "importStatementAlreadyInFirefly": "Firefly 中已有",
+  "importStatementNew": "新增",
+  "importStatementLikePayee": "与 {payee} 相似",
+  "importStatementNoSuggestion": "没有相似的付款，使用银行的文字。",
+  "importStatementCounts": "{existing} 笔已在 Firefly 中，{fresh} 笔新增",
+  "importStatementSkipped": "已略过 {count} 行：待处理、其他币种或无法读取",
+  "importStatementAddNew": "添加 {count} 笔",
+  "importStatementAdded": "已添加 {count} 笔交易。",
+  "importStatementStopped": "在 {added} 笔之后停止：{error}",
+  "importStatementNothingNew": "此对账单的每一行都已在 Firefly 中。"
 }

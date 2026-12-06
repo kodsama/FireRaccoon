@@ -6054,4 +6054,314 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get currencyEffectUnavailable =>
       'Inga växelkurser för perioden, så valutaeffekten är dold.';
+
+  @override
+  String get navReview => 'Granskning';
+
+  @override
+  String get reviewBankTitle => 'Kontona stämmer med banken';
+
+  @override
+  String get reviewBankClear => 'Alla konton stämmer';
+
+  @override
+  String reviewBankPending(int count) {
+    return '$count kvar att kontrollera';
+  }
+
+  @override
+  String reviewBankAttention(int count) {
+    return '$count skiljer sig från banken';
+  }
+
+  @override
+  String get reviewUncategorisedTitle => 'Transaktioner utan kategori';
+
+  @override
+  String get reviewUncategorisedClear => 'Allt har en kategori';
+
+  @override
+  String reviewUncategorisedCount(int count) {
+    return '$count att kategorisera';
+  }
+
+  @override
+  String get reviewShowTransactions => 'Visa transaktioner';
+
+  @override
+  String get reviewUnusualTitle => 'Ovanliga utgifter';
+
+  @override
+  String get reviewUnusualClear => 'Inget ovanligt';
+
+  @override
+  String reviewUnusualCount(int count) {
+    return '$count klart över det vanliga';
+  }
+
+  @override
+  String reviewUnusualLine(String amount, String payee, String usual) {
+    return '$amount hos $payee, normalt $usual';
+  }
+
+  @override
+  String get reviewBudgetsTitle => 'Så gick budgetarna';
+
+  @override
+  String reviewBudgetsSummary(int onTrack, int counted) {
+    return '$onTrack av $counted på rätt spår';
+  }
+
+  @override
+  String get reviewBudgetsNone => 'Inga budgetar hade någon gräns';
+
+  @override
+  String get reviewLoading => 'Laddar…';
+
+  @override
+  String get reviewNetWorthTitle => 'Nettoförmögenhet';
+
+  @override
+  String reviewNetWorthChange(String change) {
+    return '$change under månaden';
+  }
+
+  @override
+  String get reviewCloseMonth => 'Avsluta månaden';
+
+  @override
+  String reviewClosedOn(String month, String date) {
+    return '$month avslutad $date';
+  }
+
+  @override
+  String get reviewReopen => 'Öppna igen';
+
+  @override
+  String get reviewRecapTitle => 'Jämfört med vanligt';
+
+  @override
+  String get recapShowAll => 'Visa alla';
+
+  @override
+  String get recapShowFewer => 'Visa färre';
+
+  @override
+  String get moreStatusReview => 'Granska månaden';
+
+  @override
+  String recapKept(String month, String amount) {
+    return '$month är avslutad. Du sparade $amount.';
+  }
+
+  @override
+  String recapKeptBest(String month, String amount, String since) {
+    return '$month är avslutad. Du sparade $amount, din bästa månad sedan $since!';
+  }
+
+  @override
+  String recapSpentMore(String month, String amount) {
+    return '$month är avslutad. Du spenderade $amount mer än det som kom in.';
+  }
+
+  @override
+  String get recapAboutUsual => 'Ungefär som vanligt';
+
+  @override
+  String get recapBestThisYear => 'Bäst i år';
+
+  @override
+  String get recapNewThisMonth => 'Nytt den här månaden';
+
+  @override
+  String recapMoreThanUsual(int percent) {
+    return '$percent % mer än vanligt';
+  }
+
+  @override
+  String recapLessThanUsual(int percent) {
+    return '$percent % mindre än vanligt';
+  }
+
+  @override
+  String get recapEarlierMonth => 'Tidigare månad';
+
+  @override
+  String get recapLaterMonth => 'Senare månad';
+
+  @override
+  String get recapSwipeHint => 'Svep för tidigare månader';
+
+  @override
+  String ruleSuggestionPrompt(String payee, String category) {
+    return 'Du har lagt $payee under $category två gånger. Göra så varje gång?';
+  }
+
+  @override
+  String get ruleSuggestionMake => 'Gör en regel';
+
+  @override
+  String get ruleSuggestionNotNow => 'Inte nu';
+
+  @override
+  String get ruleSuggestionStemLabel => 'Namnet innehåller';
+
+  @override
+  String ruleSuggestionCreated(String payee, String category) {
+    return 'Regel skapad: $payee hamnar nu under $category.';
+  }
+
+  @override
+  String ruleSuggestionFailed(String error) {
+    return 'Det gick inte att skapa regeln: $error';
+  }
+
+  @override
+  String get householdSplitTitle => 'Hushållsfördelning';
+
+  @override
+  String get householdSplitSubtitle =>
+      'Gemensamma utgifter, vem som betalade och vad som återstår';
+
+  @override
+  String get householdSplitSettings => 'Fördelningsinställningar';
+
+  @override
+  String get householdSplitTagLabel => 'Delad tagg';
+
+  @override
+  String householdSplitRatioLabel(String name) {
+    return '${name}s andel';
+  }
+
+  @override
+  String get householdSplitRatioHint =>
+      'Relativa vikter: 60 och 40 delar 60/40.';
+
+  @override
+  String get householdSplitMonthPrevious => 'Föregående månad';
+
+  @override
+  String get householdSplitMonthNext => 'Nästa månad';
+
+  @override
+  String householdSplitTotals(String paid, String share) {
+    return 'Betalat $paid · rättvis andel $share';
+  }
+
+  @override
+  String get householdSplitEmptyMonth =>
+      'Inga gemensamma utgifter den här månaden.';
+
+  @override
+  String householdSplitPaidBy(String name) {
+    return 'Betald av $name';
+  }
+
+  @override
+  String get householdSplitNoPayer => 'Ingen betalare: kontot har ingen ägare';
+
+  @override
+  String householdSplitOwesYou(String name, String amount) {
+    return '$name är skyldig dig $amount';
+  }
+
+  @override
+  String householdSplitYouOwe(String name, String amount) {
+    return 'Du är skyldig $name $amount';
+  }
+
+  @override
+  String get householdSplitSettled => 'Allt jämnt. Inget att betala.';
+
+  @override
+  String get householdSplitSettleUp => 'Gör upp';
+
+  @override
+  String householdSplitSettleConfirmTitle(String name) {
+    return 'Göra upp med $name?';
+  }
+
+  @override
+  String householdSplitSettleConfirmBody(
+    String amount,
+    String from,
+    String to,
+  ) {
+    return 'Flyttar $amount från $from till $to, märkt settlement.';
+  }
+
+  @override
+  String householdSplitSettledSnack(String amount) {
+    return '$amount uppgjort.';
+  }
+
+  @override
+  String get householdSplitNoSettleAccount =>
+      'Ingen av er har ett tillgångskonto att göra upp från.';
+
+  @override
+  String get householdSplitSettleFailed =>
+      'Det gick inte att registrera uppgörelsen.';
+
+  @override
+  String get householdSplitNeedsTwo =>
+      'Lägg till en andra person för att dela kostnader.';
+
+  @override
+  String get importStatement => 'Importera kontoutdrag';
+
+  @override
+  String get importStatementChooseFile => 'Välj bankexport';
+
+  @override
+  String get importStatementAccount => 'Konto';
+
+  @override
+  String get importStatementNotRecognised =>
+      'FireRaccoon känner inte igen filen. Den läser export från Handelsbanken, Revolut, Bank Norwegian och Avanza.';
+
+  @override
+  String get importStatementAlreadyInFirefly => 'Finns redan i Firefly';
+
+  @override
+  String get importStatementNew => 'Ny';
+
+  @override
+  String importStatementLikePayee(String payee) {
+    return 'Som $payee';
+  }
+
+  @override
+  String get importStatementNoSuggestion =>
+      'Ingen liknande betalning. Bankens text används.';
+
+  @override
+  String importStatementCounts(int existing, int fresh) {
+    return '$existing finns redan i Firefly, $fresh nya';
+  }
+
+  @override
+  String importStatementSkipped(int count) {
+    return '$count rader utelämnade: väntande, annan valuta eller oläsliga';
+  }
+
+  @override
+  String importStatementAddNew(int count) {
+    return 'Lägg till $count nya';
+  }
+
+  @override
+  String importStatementAdded(int count) {
+    return '$count transaktioner tillagda.';
+  }
+
+  @override
+  String importStatementStopped(int added, String error) {
+    return 'Avbröts efter $added transaktioner: $error';
+  }
+
+  @override
+  String get importStatementNothingNew =>
+      'Alla rader i kontoutdraget finns redan i Firefly.';
 }

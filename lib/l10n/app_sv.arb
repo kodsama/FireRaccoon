@@ -2867,5 +2867,199 @@
   "currencyEffectFell": "{currency} föll {percent} % mot {primary} under perioden.",
   "currencyEffectRose": "{currency} steg {percent} % mot {primary} under perioden.",
   "currencyEffectSteady": "{currency} låg stilla mot {primary} under perioden.",
-  "currencyEffectUnavailable": "Inga växelkurser för perioden, så valutaeffekten är dold."
+  "currencyEffectUnavailable": "Inga växelkurser för perioden, så valutaeffekten är dold.",
+  "navReview": "Granskning",
+  "reviewBankTitle": "Kontona stämmer med banken",
+  "reviewBankClear": "Alla konton stämmer",
+  "reviewBankPending": "{count} kvar att kontrollera",
+  "@reviewBankPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBankAttention": "{count} skiljer sig från banken",
+  "@reviewBankAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUncategorisedTitle": "Transaktioner utan kategori",
+  "reviewUncategorisedClear": "Allt har en kategori",
+  "reviewUncategorisedCount": "{count} att kategorisera",
+  "@reviewUncategorisedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewShowTransactions": "Visa transaktioner",
+  "reviewUnusualTitle": "Ovanliga utgifter",
+  "reviewUnusualClear": "Inget ovanligt",
+  "reviewUnusualCount": "{count} klart över det vanliga",
+  "@reviewUnusualCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUnusualLine": "{amount} hos {payee}, normalt {usual}",
+  "@reviewUnusualLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "payee": {
+        "type": "String"
+      },
+      "usual": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewBudgetsTitle": "Så gick budgetarna",
+  "reviewBudgetsSummary": "{onTrack} av {counted} på rätt spår",
+  "@reviewBudgetsSummary": {
+    "placeholders": {
+      "onTrack": {
+        "type": "int"
+      },
+      "counted": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBudgetsNone": "Inga budgetar hade någon gräns",
+  "reviewLoading": "Laddar…",
+  "reviewNetWorthTitle": "Nettoförmögenhet",
+  "reviewNetWorthChange": "{change} under månaden",
+  "@reviewNetWorthChange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCloseMonth": "Avsluta månaden",
+  "reviewClosedOn": "{month} avslutad {date}",
+  "@reviewClosedOn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewReopen": "Öppna igen",
+  "reviewRecapTitle": "Jämfört med vanligt",
+  "recapShowAll": "Visa alla",
+  "recapShowFewer": "Visa färre",
+  "moreStatusReview": "Granska månaden",
+  "recapKept": "{month} är avslutad. Du sparade {amount}.",
+  "@recapKept": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapKeptBest": "{month} är avslutad. Du sparade {amount}, din bästa månad sedan {since}!",
+  "@recapKeptBest": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "recapSpentMore": "{month} är avslutad. Du spenderade {amount} mer än det som kom in.",
+  "@recapSpentMore": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapAboutUsual": "Ungefär som vanligt",
+  "recapBestThisYear": "Bäst i år",
+  "recapNewThisMonth": "Nytt den här månaden",
+  "recapMoreThanUsual": "{percent} % mer än vanligt",
+  "@recapMoreThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapLessThanUsual": "{percent} % mindre än vanligt",
+  "@recapLessThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapEarlierMonth": "Tidigare månad",
+  "recapLaterMonth": "Senare månad",
+  "recapSwipeHint": "Svep för tidigare månader",
+  "ruleSuggestionPrompt": "Du har lagt {payee} under {category} två gånger. Göra så varje gång?",
+  "ruleSuggestionMake": "Gör en regel",
+  "ruleSuggestionNotNow": "Inte nu",
+  "ruleSuggestionStemLabel": "Namnet innehåller",
+  "ruleSuggestionCreated": "Regel skapad: {payee} hamnar nu under {category}.",
+  "ruleSuggestionFailed": "Det gick inte att skapa regeln: {error}",
+  "householdSplitTitle": "Hushållsfördelning",
+  "householdSplitSubtitle": "Gemensamma utgifter, vem som betalade och vad som återstår",
+  "householdSplitSettings": "Fördelningsinställningar",
+  "householdSplitTagLabel": "Delad tagg",
+  "householdSplitRatioLabel": "{name}s andel",
+  "householdSplitRatioHint": "Relativa vikter: 60 och 40 delar 60/40.",
+  "householdSplitMonthPrevious": "Föregående månad",
+  "householdSplitMonthNext": "Nästa månad",
+  "householdSplitTotals": "Betalat {paid} · rättvis andel {share}",
+  "householdSplitEmptyMonth": "Inga gemensamma utgifter den här månaden.",
+  "householdSplitPaidBy": "Betald av {name}",
+  "householdSplitNoPayer": "Ingen betalare: kontot har ingen ägare",
+  "householdSplitOwesYou": "{name} är skyldig dig {amount}",
+  "householdSplitYouOwe": "Du är skyldig {name} {amount}",
+  "householdSplitSettled": "Allt jämnt. Inget att betala.",
+  "householdSplitSettleUp": "Gör upp",
+  "householdSplitSettleConfirmTitle": "Göra upp med {name}?",
+  "householdSplitSettleConfirmBody": "Flyttar {amount} från {from} till {to}, märkt settlement.",
+  "householdSplitSettledSnack": "{amount} uppgjort.",
+  "householdSplitNoSettleAccount": "Ingen av er har ett tillgångskonto att göra upp från.",
+  "householdSplitSettleFailed": "Det gick inte att registrera uppgörelsen.",
+  "householdSplitNeedsTwo": "Lägg till en andra person för att dela kostnader.",
+  "importStatement": "Importera kontoutdrag",
+  "importStatementChooseFile": "Välj bankexport",
+  "importStatementAccount": "Konto",
+  "importStatementNotRecognised": "FireRaccoon känner inte igen filen. Den läser export från Handelsbanken, Revolut, Bank Norwegian och Avanza.",
+  "importStatementAlreadyInFirefly": "Finns redan i Firefly",
+  "importStatementNew": "Ny",
+  "importStatementLikePayee": "Som {payee}",
+  "importStatementNoSuggestion": "Ingen liknande betalning. Bankens text används.",
+  "importStatementCounts": "{existing} finns redan i Firefly, {fresh} nya",
+  "importStatementSkipped": "{count} rader utelämnade: väntande, annan valuta eller oläsliga",
+  "importStatementAddNew": "Lägg till {count} nya",
+  "importStatementAdded": "{count} transaktioner tillagda.",
+  "importStatementStopped": "Avbröts efter {added} transaktioner: {error}",
+  "importStatementNothingNew": "Alla rader i kontoutdraget finns redan i Firefly."
 }

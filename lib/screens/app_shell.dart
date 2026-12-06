@@ -1249,6 +1249,7 @@ class _HeaderState extends ConsumerState<_Header> {
     if (location.startsWith('/liabilities')) title = fun.navLiabilities;
     if (location.startsWith('/projection')) title = fun.navProjection;
     if (location.startsWith('/history')) title = fun.navHistory;
+    if (location.startsWith('/review')) title = l10n.navReview;
     if (location.startsWith('/settings')) title = fun.navSettings;
     if (location.startsWith(MoreScreen.path)) title = l10n.navTabMore;
 

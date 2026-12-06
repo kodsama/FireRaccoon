@@ -5817,4 +5817,306 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get currencyEffectUnavailable => '本期没有汇率数据，因此隐藏汇率影响。';
+
+  @override
+  String get navReview => '回顾';
+
+  @override
+  String get reviewBankTitle => '账户与银行一致';
+
+  @override
+  String get reviewBankClear => '所有账户一致';
+
+  @override
+  String reviewBankPending(int count) {
+    return '还有 $count 个待核对';
+  }
+
+  @override
+  String reviewBankAttention(int count) {
+    return '$count 个与银行不符';
+  }
+
+  @override
+  String get reviewUncategorisedTitle => '没有分类的交易';
+
+  @override
+  String get reviewUncategorisedClear => '所有交易都有分类';
+
+  @override
+  String reviewUncategorisedCount(int count) {
+    return '$count 个待分类';
+  }
+
+  @override
+  String get reviewShowTransactions => '查看交易';
+
+  @override
+  String get reviewUnusualTitle => '异常支出';
+
+  @override
+  String get reviewUnusualClear => '没有异常';
+
+  @override
+  String reviewUnusualCount(int count) {
+    return '$count 笔远高于平时';
+  }
+
+  @override
+  String reviewUnusualLine(String amount, String payee, String usual) {
+    return '$payee花了$amount，通常为$usual';
+  }
+
+  @override
+  String get reviewBudgetsTitle => '预算的结果';
+
+  @override
+  String reviewBudgetsSummary(int onTrack, int counted) {
+    return '$counted 个中有 $onTrack 个在轨道内';
+  }
+
+  @override
+  String get reviewBudgetsNone => '没有设置上限的预算';
+
+  @override
+  String get reviewLoading => '正在加载…';
+
+  @override
+  String get reviewNetWorthTitle => '净资产';
+
+  @override
+  String reviewNetWorthChange(String change) {
+    return '本月变化 $change';
+  }
+
+  @override
+  String get reviewCloseMonth => '结算本月';
+
+  @override
+  String reviewClosedOn(String month, String date) {
+    return '$month已于$date结算';
+  }
+
+  @override
+  String get reviewReopen => '重新打开';
+
+  @override
+  String get reviewRecapTitle => '与平时相比';
+
+  @override
+  String get recapShowAll => '显示全部';
+
+  @override
+  String get recapShowFewer => '收起';
+
+  @override
+  String get moreStatusReview => '核对本月';
+
+  @override
+  String recapKept(String month, String amount) {
+    return '$month已结束。你存下了$amount。';
+  }
+
+  @override
+  String recapKeptBest(String month, String amount, String since) {
+    return '$month已结束。你存下了$amount，是$since以来最好的一个月！';
+  }
+
+  @override
+  String recapSpentMore(String month, String amount) {
+    return '$month已结束。你的支出比收入多了$amount。';
+  }
+
+  @override
+  String get recapAboutUsual => '与平时相当';
+
+  @override
+  String get recapBestThisYear => '今年最高';
+
+  @override
+  String get recapNewThisMonth => '本月新出现';
+
+  @override
+  String recapMoreThanUsual(int percent) {
+    return '比平时多$percent%';
+  }
+
+  @override
+  String recapLessThanUsual(int percent) {
+    return '比平时少$percent%';
+  }
+
+  @override
+  String get recapEarlierMonth => '上一个月';
+
+  @override
+  String get recapLaterMonth => '下一个月';
+
+  @override
+  String get recapSwipeHint => '左右滑动查看之前的月份';
+
+  @override
+  String ruleSuggestionPrompt(String payee, String category) {
+    return '你已两次把 $payee 归入 $category。每次都这样做吗？';
+  }
+
+  @override
+  String get ruleSuggestionMake => '设为规则';
+
+  @override
+  String get ruleSuggestionNotNow => '暂不';
+
+  @override
+  String get ruleSuggestionStemLabel => '名称包含';
+
+  @override
+  String ruleSuggestionCreated(String payee, String category) {
+    return '规则已创建：$payee 今后将归入 $category。';
+  }
+
+  @override
+  String ruleSuggestionFailed(String error) {
+    return '无法创建规则：$error';
+  }
+
+  @override
+  String get householdSplitTitle => '家庭分摊';
+
+  @override
+  String get householdSplitSubtitle => '共同支出、谁付款以及尚欠金额';
+
+  @override
+  String get householdSplitSettings => '分摊设置';
+
+  @override
+  String get householdSplitTagLabel => '共享标签';
+
+  @override
+  String householdSplitRatioLabel(String name) {
+    return '$name的份额';
+  }
+
+  @override
+  String get householdSplitRatioHint => '相对权重：60 和 40 即按 60/40 分摊。';
+
+  @override
+  String get householdSplitMonthPrevious => '上个月';
+
+  @override
+  String get householdSplitMonthNext => '下个月';
+
+  @override
+  String householdSplitTotals(String paid, String share) {
+    return '已付 $paid · 应付 $share';
+  }
+
+  @override
+  String get householdSplitEmptyMonth => '本月没有共享支出。';
+
+  @override
+  String householdSplitPaidBy(String name) {
+    return '由$name支付';
+  }
+
+  @override
+  String get householdSplitNoPayer => '无付款人：该账户没有所有者';
+
+  @override
+  String householdSplitOwesYou(String name, String amount) {
+    return '$name欠你 $amount';
+  }
+
+  @override
+  String householdSplitYouOwe(String name, String amount) {
+    return '你欠$name $amount';
+  }
+
+  @override
+  String get householdSplitSettled => '已结清，没有欠款。';
+
+  @override
+  String get householdSplitSettleUp => '结算';
+
+  @override
+  String householdSplitSettleConfirmTitle(String name) {
+    return '与$name结算？';
+  }
+
+  @override
+  String householdSplitSettleConfirmBody(
+    String amount,
+    String from,
+    String to,
+  ) {
+    return '将$amount从$from转到$to，标记为 settlement。';
+  }
+
+  @override
+  String householdSplitSettledSnack(String amount) {
+    return '已结算 $amount。';
+  }
+
+  @override
+  String get householdSplitNoSettleAccount => '双方都没有可用于结算的资产账户。';
+
+  @override
+  String get householdSplitSettleFailed => '无法记录结算。';
+
+  @override
+  String get householdSplitNeedsTwo => '添加第二个人即可分摊费用。';
+
+  @override
+  String get importStatement => '导入对账单';
+
+  @override
+  String get importStatementChooseFile => '选择银行导出文件';
+
+  @override
+  String get importStatementAccount => '账户';
+
+  @override
+  String get importStatementNotRecognised =>
+      'FireRaccoon 无法识别此文件。支持 Handelsbanken、Revolut、Bank Norwegian 和 Avanza 的导出文件。';
+
+  @override
+  String get importStatementAlreadyInFirefly => 'Firefly 中已有';
+
+  @override
+  String get importStatementNew => '新增';
+
+  @override
+  String importStatementLikePayee(String payee) {
+    return '与 $payee 相似';
+  }
+
+  @override
+  String get importStatementNoSuggestion => '没有相似的付款，使用银行的文字。';
+
+  @override
+  String importStatementCounts(int existing, int fresh) {
+    return '$existing 笔已在 Firefly 中，$fresh 笔新增';
+  }
+
+  @override
+  String importStatementSkipped(int count) {
+    return '已略过 $count 行：待处理、其他币种或无法读取';
+  }
+
+  @override
+  String importStatementAddNew(int count) {
+    return '添加 $count 笔';
+  }
+
+  @override
+  String importStatementAdded(int count) {
+    return '已添加 $count 笔交易。';
+  }
+
+  @override
+  String importStatementStopped(int added, String error) {
+    return '在 $added 笔之后停止：$error';
+  }
+
+  @override
+  String get importStatementNothingNew => '此对账单的每一行都已在 Firefly 中。';
 }

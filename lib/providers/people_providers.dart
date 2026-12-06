@@ -817,6 +817,10 @@ class PeopleNotifier extends Notifier<PeopleState> {
     );
   }
 
+  Future<void> setHouseholdSplit(HouseholdSplitConfig household) async {
+    await _setConfig(state.config.copyWith(household: household));
+  }
+
   Future<Person?> login(String name, String password) async {
     final normalized = name.trim().toLowerCase();
     Person? match;

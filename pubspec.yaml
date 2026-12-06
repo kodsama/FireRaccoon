@@ -70,6 +70,7 @@ dependencies:
   package_info_plus: ^10.2.1
   image: ^4.9.1
   archive: ^4.2.0
+  xml: ^7.0.1
   file_selector: ^1.1.0
   cryptography: ^2.9.0
   material_ui: ^1.12.0

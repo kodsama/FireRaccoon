@@ -3615,6 +3615,106 @@ void main() {
       );
     });
 
+    group('rules', () {
+      const rule = RuleInput.withdrawal(
+        title: 'ICA to Groceries',
+        stem: 'ICA',
+        category: 'Groceries',
+      );
+
+      FireflyApiService serviceFor(MockClient client) => FireflyApiService(
+        serverUrl: baseUrl,
+        apiToken: token,
+        client: client,
+      );
+
+      test('ensureRuleGroup reuses a group with the same title', () async {
+        final client = MockClient((request) async {
+          expect(request.method, 'GET');
+          return jsonHttpResponse({
+            'data': [
+              {
+                'id': '3',
+                'attributes': {'title': 'Other'},
+              },
+              {
+                'id': '4',
+                'attributes': {'title': ' fireraccoon SUGGESTIONS '},
+              },
+            ],
+          });
+        });
+        expect(
+          await serviceFor(client).ensureRuleGroup('FireRaccoon suggestions'),
+          '4',
+        );
+      });
+
+      test('ensureRuleGroup creates the group when missing', () async {
+        Map<String, dynamic>? posted;
+        final client = MockClient((request) async {
+          if (request.method == 'GET') {
+            return jsonHttpResponse({'data': <Object>[]});
+          }
+          expect(request.url.path, '/api/v1/rule-groups');
+          posted = jsonDecode(request.body) as Map<String, dynamic>;
+          return jsonHttpResponse({
+            'data': {'id': '9'},
+          }, status: 201);
+        });
+        expect(
+          await serviceFor(client).ensureRuleGroup('FireRaccoon suggestions'),
+          '9',
+        );
+        expect(posted, {'title': 'FireRaccoon suggestions', 'active': true});
+      });
+
+      test('createRule posts the rule payload and returns its id', () async {
+        Map<String, dynamic>? posted;
+        final client = MockClient((request) async {
+          expect(request.method, 'POST');
+          expect(request.url.path, '/api/v1/rules');
+          posted = jsonDecode(request.body) as Map<String, dynamic>;
+          return jsonHttpResponse({
+            'data': {'id': '12'},
+          }, status: 201);
+        });
+        expect(
+          await serviceFor(client).createRule(rule, ruleGroupId: '4'),
+          '12',
+        );
+        expect(posted, rule.toJson('4'));
+      });
+
+      test('failures surface as FireflyApiException', () async {
+        final refusing = serviceFor(
+          MockClient((request) async {
+            if (request.method == 'GET') {
+              return jsonHttpResponse({'data': <Object>[]});
+            }
+            return http.Response('{"message":"no"}', 422);
+          }),
+        );
+        await expectLater(
+          refusing.ensureRuleGroup('g'),
+          throwsA(isA<FireflyApiException>()),
+        );
+        await expectLater(
+          refusing.createRule(rule, ruleGroupId: '1'),
+          throwsA(isA<FireflyApiException>()),
+        );
+        final down = serviceFor(MockClient((_) async => throw Exception('x')));
+        await expectLater(
+          down.ensureRuleGroup('g'),
+          throwsA(isA<FireflyApiException>()),
+        );
+        await expectLater(
+          down.createRule(rule, ruleGroupId: '1'),
+          throwsA(isA<FireflyApiException>()),
+        );
+      });
+    });
+
     test('attempts are counted as asked', () async {
       var calls = 0;
       final client = MockClient((_) async {

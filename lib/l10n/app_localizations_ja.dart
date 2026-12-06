@@ -5836,4 +5836,306 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get currencyEffectUnavailable => 'この期間の為替レートがないため、為替の影響は非表示です。';
+
+  @override
+  String get navReview => 'レビュー';
+
+  @override
+  String get reviewBankTitle => '口座が銀行と一致';
+
+  @override
+  String get reviewBankClear => 'すべての口座が一致';
+
+  @override
+  String reviewBankPending(int count) {
+    return '未確認 $count 件';
+  }
+
+  @override
+  String reviewBankAttention(int count) {
+    return '銀行と違うものが $count 件';
+  }
+
+  @override
+  String get reviewUncategorisedTitle => 'カテゴリーのない取引';
+
+  @override
+  String get reviewUncategorisedClear => 'すべてにカテゴリーがあります';
+
+  @override
+  String reviewUncategorisedCount(int count) {
+    return 'カテゴリー未設定 $count 件';
+  }
+
+  @override
+  String get reviewShowTransactions => '取引を表示';
+
+  @override
+  String get reviewUnusualTitle => 'いつもと違う支出';
+
+  @override
+  String get reviewUnusualClear => 'いつもと違う支出はありません';
+
+  @override
+  String reviewUnusualCount(int count) {
+    return 'いつもより大幅に多い支出 $count 件';
+  }
+
+  @override
+  String reviewUnusualLine(String amount, String payee, String usual) {
+    return '$payeeで$amount、いつもは$usual';
+  }
+
+  @override
+  String get reviewBudgetsTitle => '予算の結果';
+
+  @override
+  String reviewBudgetsSummary(int onTrack, int counted) {
+    return '$counted件中$onTrack件が予算内';
+  }
+
+  @override
+  String get reviewBudgetsNone => '上限が設定された予算はありません';
+
+  @override
+  String get reviewLoading => '読み込み中…';
+
+  @override
+  String get reviewNetWorthTitle => '純資産';
+
+  @override
+  String reviewNetWorthChange(String change) {
+    return '今月で$change';
+  }
+
+  @override
+  String get reviewCloseMonth => '今月を締める';
+
+  @override
+  String reviewClosedOn(String month, String date) {
+    return '$monthは$dateに締めました';
+  }
+
+  @override
+  String get reviewReopen => '締めを取り消す';
+
+  @override
+  String get reviewRecapTitle => 'いつもと比べて';
+
+  @override
+  String get recapShowAll => 'すべて表示';
+
+  @override
+  String get recapShowFewer => '一部だけ表示';
+
+  @override
+  String get moreStatusReview => '今月を確認';
+
+  @override
+  String recapKept(String month, String amount) {
+    return '$monthが締まりました。$amountを残せました。';
+  }
+
+  @override
+  String recapKeptBest(String month, String amount, String since) {
+    return '$monthが締まりました。$amountを残せました。$since以来で最高の月です！';
+  }
+
+  @override
+  String recapSpentMore(String month, String amount) {
+    return '$monthが締まりました。入ってきたお金より$amount多く使いました。';
+  }
+
+  @override
+  String get recapAboutUsual => 'いつも通り';
+
+  @override
+  String get recapBestThisYear => '今年の最高';
+
+  @override
+  String get recapNewThisMonth => '今月が初めて';
+
+  @override
+  String recapMoreThanUsual(int percent) {
+    return 'いつもより$percent%多い';
+  }
+
+  @override
+  String recapLessThanUsual(int percent) {
+    return 'いつもより$percent%少ない';
+  }
+
+  @override
+  String get recapEarlierMonth => '前の月';
+
+  @override
+  String get recapLaterMonth => '次の月';
+
+  @override
+  String get recapSwipeHint => 'スワイプで前の月へ';
+
+  @override
+  String ruleSuggestionPrompt(String payee, String category) {
+    return '$payee を $category に2回分類しました。毎回そうしますか？';
+  }
+
+  @override
+  String get ruleSuggestionMake => 'ルールにする';
+
+  @override
+  String get ruleSuggestionNotNow => '今はしない';
+
+  @override
+  String get ruleSuggestionStemLabel => '名前に含む文字';
+
+  @override
+  String ruleSuggestionCreated(String payee, String category) {
+    return 'ルールを作成しました: $payee は今後 $category に分類されます。';
+  }
+
+  @override
+  String ruleSuggestionFailed(String error) {
+    return 'ルールを作成できませんでした: $error';
+  }
+
+  @override
+  String get householdSplitTitle => '世帯の割り勘';
+
+  @override
+  String get householdSplitSubtitle => '共有の支出、支払った人、未精算の金額';
+
+  @override
+  String get householdSplitSettings => '割り勘の設定';
+
+  @override
+  String get householdSplitTagLabel => '共有タグ';
+
+  @override
+  String householdSplitRatioLabel(String name) {
+    return '$nameの割合';
+  }
+
+  @override
+  String get householdSplitRatioHint => '相対的な重み。60 と 40 なら 60/40 に分けます。';
+
+  @override
+  String get householdSplitMonthPrevious => '前の月';
+
+  @override
+  String get householdSplitMonthNext => '次の月';
+
+  @override
+  String householdSplitTotals(String paid, String share) {
+    return '支払い $paid · 適正な負担 $share';
+  }
+
+  @override
+  String get householdSplitEmptyMonth => '今月の共有支出はありません。';
+
+  @override
+  String householdSplitPaidBy(String name) {
+    return '支払い: $name';
+  }
+
+  @override
+  String get householdSplitNoPayer => '支払者なし: 口座に所有者がいません';
+
+  @override
+  String householdSplitOwesYou(String name, String amount) {
+    return '$nameからの未払い: $amount';
+  }
+
+  @override
+  String householdSplitYouOwe(String name, String amount) {
+    return '$nameへ $amount 支払う必要があります';
+  }
+
+  @override
+  String get householdSplitSettled => '精算済み。未払いはありません。';
+
+  @override
+  String get householdSplitSettleUp => '精算する';
+
+  @override
+  String householdSplitSettleConfirmTitle(String name) {
+    return '$nameと精算しますか？';
+  }
+
+  @override
+  String householdSplitSettleConfirmBody(
+    String amount,
+    String from,
+    String to,
+  ) {
+    return '$fromから$toへ $amount を移動し、settlement タグを付けます。';
+  }
+
+  @override
+  String householdSplitSettledSnack(String amount) {
+    return '$amountを精算しました。';
+  }
+
+  @override
+  String get householdSplitNoSettleAccount => '精算に使える資産口座が両方にありません。';
+
+  @override
+  String get householdSplitSettleFailed => '精算を記録できませんでした。';
+
+  @override
+  String get householdSplitNeedsTwo => '費用を分けるには2人目を追加してください。';
+
+  @override
+  String get importStatement => '明細を取り込む';
+
+  @override
+  String get importStatementChooseFile => '銀行の書き出しファイルを選ぶ';
+
+  @override
+  String get importStatementAccount => '口座';
+
+  @override
+  String get importStatementNotRecognised =>
+      'このファイルは認識できません。Handelsbanken、Revolut、Bank Norwegian、Avanza の書き出しに対応しています。';
+
+  @override
+  String get importStatementAlreadyInFirefly => 'Firefly に登録済み';
+
+  @override
+  String get importStatementNew => '新規';
+
+  @override
+  String importStatementLikePayee(String payee) {
+    return '$payee と同様';
+  }
+
+  @override
+  String get importStatementNoSuggestion => '似た支払いはありません。銀行の文字列を使います。';
+
+  @override
+  String importStatementCounts(int existing, int fresh) {
+    return 'Firefly に $existing 件登録済み、新規 $fresh 件';
+  }
+
+  @override
+  String importStatementSkipped(int count) {
+    return '$count 行を除外（保留中、別通貨、読み取り不可）';
+  }
+
+  @override
+  String importStatementAddNew(int count) {
+    return '$count 件を追加';
+  }
+
+  @override
+  String importStatementAdded(int count) {
+    return '$count 件の取引を追加しました。';
+  }
+
+  @override
+  String importStatementStopped(int added, String error) {
+    return '$added 件の後で中断: $error';
+  }
+
+  @override
+  String get importStatementNothingNew => 'この明細の行はすべて Firefly に登録済みです。';
 }

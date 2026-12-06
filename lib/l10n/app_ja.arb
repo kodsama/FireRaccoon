@@ -2942,5 +2942,199 @@
   "currencyEffectFell": "この期間、{currency}は{primary}に対して{percent}%下落しました。",
   "currencyEffectRose": "この期間、{currency}は{primary}に対して{percent}%上昇しました。",
   "currencyEffectSteady": "この期間、{currency}は{primary}に対してほぼ横ばいでした。",
-  "currencyEffectUnavailable": "この期間の為替レートがないため、為替の影響は非表示です。"
+  "currencyEffectUnavailable": "この期間の為替レートがないため、為替の影響は非表示です。",
+  "navReview": "レビュー",
+  "reviewBankTitle": "口座が銀行と一致",
+  "reviewBankClear": "すべての口座が一致",
+  "reviewBankPending": "未確認 {count} 件",
+  "@reviewBankPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBankAttention": "銀行と違うものが {count} 件",
+  "@reviewBankAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUncategorisedTitle": "カテゴリーのない取引",
+  "reviewUncategorisedClear": "すべてにカテゴリーがあります",
+  "reviewUncategorisedCount": "カテゴリー未設定 {count} 件",
+  "@reviewUncategorisedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewShowTransactions": "取引を表示",
+  "reviewUnusualTitle": "いつもと違う支出",
+  "reviewUnusualClear": "いつもと違う支出はありません",
+  "reviewUnusualCount": "いつもより大幅に多い支出 {count} 件",
+  "@reviewUnusualCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUnusualLine": "{payee}で{amount}、いつもは{usual}",
+  "@reviewUnusualLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "payee": {
+        "type": "String"
+      },
+      "usual": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewBudgetsTitle": "予算の結果",
+  "reviewBudgetsSummary": "{counted}件中{onTrack}件が予算内",
+  "@reviewBudgetsSummary": {
+    "placeholders": {
+      "onTrack": {
+        "type": "int"
+      },
+      "counted": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBudgetsNone": "上限が設定された予算はありません",
+  "reviewLoading": "読み込み中…",
+  "reviewNetWorthTitle": "純資産",
+  "reviewNetWorthChange": "今月で{change}",
+  "@reviewNetWorthChange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCloseMonth": "今月を締める",
+  "reviewClosedOn": "{month}は{date}に締めました",
+  "@reviewClosedOn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewReopen": "締めを取り消す",
+  "reviewRecapTitle": "いつもと比べて",
+  "recapShowAll": "すべて表示",
+  "recapShowFewer": "一部だけ表示",
+  "moreStatusReview": "今月を確認",
+  "recapKept": "{month}が締まりました。{amount}を残せました。",
+  "@recapKept": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapKeptBest": "{month}が締まりました。{amount}を残せました。{since}以来で最高の月です！",
+  "@recapKeptBest": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "recapSpentMore": "{month}が締まりました。入ってきたお金より{amount}多く使いました。",
+  "@recapSpentMore": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapAboutUsual": "いつも通り",
+  "recapBestThisYear": "今年の最高",
+  "recapNewThisMonth": "今月が初めて",
+  "recapMoreThanUsual": "いつもより{percent}%多い",
+  "@recapMoreThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapLessThanUsual": "いつもより{percent}%少ない",
+  "@recapLessThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapEarlierMonth": "前の月",
+  "recapLaterMonth": "次の月",
+  "recapSwipeHint": "スワイプで前の月へ",
+  "ruleSuggestionPrompt": "{payee} を {category} に2回分類しました。毎回そうしますか？",
+  "ruleSuggestionMake": "ルールにする",
+  "ruleSuggestionNotNow": "今はしない",
+  "ruleSuggestionStemLabel": "名前に含む文字",
+  "ruleSuggestionCreated": "ルールを作成しました: {payee} は今後 {category} に分類されます。",
+  "ruleSuggestionFailed": "ルールを作成できませんでした: {error}",
+  "householdSplitTitle": "世帯の割り勘",
+  "householdSplitSubtitle": "共有の支出、支払った人、未精算の金額",
+  "householdSplitSettings": "割り勘の設定",
+  "householdSplitTagLabel": "共有タグ",
+  "householdSplitRatioLabel": "{name}の割合",
+  "householdSplitRatioHint": "相対的な重み。60 と 40 なら 60/40 に分けます。",
+  "householdSplitMonthPrevious": "前の月",
+  "householdSplitMonthNext": "次の月",
+  "householdSplitTotals": "支払い {paid} · 適正な負担 {share}",
+  "householdSplitEmptyMonth": "今月の共有支出はありません。",
+  "householdSplitPaidBy": "支払い: {name}",
+  "householdSplitNoPayer": "支払者なし: 口座に所有者がいません",
+  "householdSplitOwesYou": "{name}からの未払い: {amount}",
+  "householdSplitYouOwe": "{name}へ {amount} 支払う必要があります",
+  "householdSplitSettled": "精算済み。未払いはありません。",
+  "householdSplitSettleUp": "精算する",
+  "householdSplitSettleConfirmTitle": "{name}と精算しますか？",
+  "householdSplitSettleConfirmBody": "{from}から{to}へ {amount} を移動し、settlement タグを付けます。",
+  "householdSplitSettledSnack": "{amount}を精算しました。",
+  "householdSplitNoSettleAccount": "精算に使える資産口座が両方にありません。",
+  "householdSplitSettleFailed": "精算を記録できませんでした。",
+  "householdSplitNeedsTwo": "費用を分けるには2人目を追加してください。",
+  "importStatement": "明細を取り込む",
+  "importStatementChooseFile": "銀行の書き出しファイルを選ぶ",
+  "importStatementAccount": "口座",
+  "importStatementNotRecognised": "このファイルは認識できません。Handelsbanken、Revolut、Bank Norwegian、Avanza の書き出しに対応しています。",
+  "importStatementAlreadyInFirefly": "Firefly に登録済み",
+  "importStatementNew": "新規",
+  "importStatementLikePayee": "{payee} と同様",
+  "importStatementNoSuggestion": "似た支払いはありません。銀行の文字列を使います。",
+  "importStatementCounts": "Firefly に {existing} 件登録済み、新規 {fresh} 件",
+  "importStatementSkipped": "{count} 行を除外（保留中、別通貨、読み取り不可）",
+  "importStatementAddNew": "{count} 件を追加",
+  "importStatementAdded": "{count} 件の取引を追加しました。",
+  "importStatementStopped": "{added} 件の後で中断: {error}",
+  "importStatementNothingNew": "この明細の行はすべて Firefly に登録済みです。"
 }

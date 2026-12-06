@@ -2867,5 +2867,199 @@
   "currencyEffectFell": "O {currency} caiu {percent}% em relação ao {primary} neste período.",
   "currencyEffectRose": "O {currency} subiu {percent}% em relação ao {primary} neste período.",
   "currencyEffectSteady": "O {currency} ficou estável em relação ao {primary} neste período.",
-  "currencyEffectUnavailable": "Sem taxas de câmbio para este período, por isso o efeito cambial está oculto."
+  "currencyEffectUnavailable": "Sem taxas de câmbio para este período, por isso o efeito cambial está oculto.",
+  "navReview": "Revisão",
+  "reviewBankTitle": "As contas batem com o banco",
+  "reviewBankClear": "Todas as contas batem",
+  "reviewBankPending": "{count} por verificar",
+  "@reviewBankPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBankAttention": "{count} diferem do banco",
+  "@reviewBankAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUncategorisedTitle": "Transações sem categoria",
+  "reviewUncategorisedClear": "Tudo tem uma categoria",
+  "reviewUncategorisedCount": "{count} a categorizar",
+  "@reviewUncategorisedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewShowTransactions": "Ver transações",
+  "reviewUnusualTitle": "Gastos incomuns",
+  "reviewUnusualClear": "Nada incomum",
+  "reviewUnusualCount": "{count} bem acima do habitual",
+  "@reviewUnusualCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUnusualLine": "{amount} em {payee}, normalmente {usual}",
+  "@reviewUnusualLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "payee": {
+        "type": "String"
+      },
+      "usual": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewBudgetsTitle": "Como terminaram os orçamentos",
+  "reviewBudgetsSummary": "{onTrack} de {counted} dentro do previsto",
+  "@reviewBudgetsSummary": {
+    "placeholders": {
+      "onTrack": {
+        "type": "int"
+      },
+      "counted": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBudgetsNone": "Nenhum orçamento tinha limite",
+  "reviewLoading": "A carregar…",
+  "reviewNetWorthTitle": "Património líquido",
+  "reviewNetWorthChange": "{change} no mês",
+  "@reviewNetWorthChange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCloseMonth": "Fechar o mês",
+  "reviewClosedOn": "{month} fechado em {date}",
+  "@reviewClosedOn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewReopen": "Reabrir",
+  "reviewRecapTitle": "Comparado com o habitual",
+  "recapShowAll": "Mostrar tudo",
+  "recapShowFewer": "Mostrar menos",
+  "moreStatusReview": "Rever o mês",
+  "recapKept": "{month} está fechado. Você guardou {amount}.",
+  "@recapKept": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapKeptBest": "{month} está fechado. Você guardou {amount}, seu melhor mês desde {since}!",
+  "@recapKeptBest": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "recapSpentMore": "{month} está fechado. Você gastou {amount} a mais do que entrou.",
+  "@recapSpentMore": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapAboutUsual": "Dentro do normal",
+  "recapBestThisYear": "Melhor do ano",
+  "recapNewThisMonth": "Novo este mês",
+  "recapMoreThanUsual": "{percent}% acima do normal",
+  "@recapMoreThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapLessThanUsual": "{percent}% abaixo do normal",
+  "@recapLessThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapEarlierMonth": "Mês anterior",
+  "recapLaterMonth": "Próximo mês",
+  "recapSwipeHint": "Deslize para os meses anteriores",
+  "ruleSuggestionPrompt": "Você colocou {payee} em {category} duas vezes. Fazer isso sempre?",
+  "ruleSuggestionMake": "Criar uma regra",
+  "ruleSuggestionNotNow": "Agora não",
+  "ruleSuggestionStemLabel": "O nome contém",
+  "ruleSuggestionCreated": "Regra criada: {payee} agora vai para {category}.",
+  "ruleSuggestionFailed": "Não foi possível criar a regra: {error}",
+  "householdSplitTitle": "Divisão do lar",
+  "householdSplitSubtitle": "Despesas partilhadas, quem pagou e o que ainda falta acertar",
+  "householdSplitSettings": "Configurações da divisão",
+  "householdSplitTagLabel": "Etiqueta partilhada",
+  "householdSplitRatioLabel": "Parte de {name}",
+  "householdSplitRatioHint": "Pesos relativos: 60 e 40 dividem 60/40.",
+  "householdSplitMonthPrevious": "Mês anterior",
+  "householdSplitMonthNext": "Próximo mês",
+  "householdSplitTotals": "Pago {paid} · parte justa {share}",
+  "householdSplitEmptyMonth": "Nenhuma despesa partilhada neste mês.",
+  "householdSplitPaidBy": "Pago por {name}",
+  "householdSplitNoPayer": "Sem pagador: a conta não tem titular",
+  "householdSplitOwesYou": "{name} deve-lhe {amount}",
+  "householdSplitYouOwe": "Deve {amount} a {name}",
+  "householdSplitSettled": "Tudo certo. Nada a pagar.",
+  "householdSplitSettleUp": "Acertar contas",
+  "householdSplitSettleConfirmTitle": "Acertar contas com {name}?",
+  "householdSplitSettleConfirmBody": "Transfere {amount} de {from} para {to}, com a etiqueta settlement.",
+  "householdSplitSettledSnack": "{amount} acertado.",
+  "householdSplitNoSettleAccount": "Nenhum dos dois tem uma conta de ativos para acertar.",
+  "householdSplitSettleFailed": "Não foi possível registar o acerto.",
+  "householdSplitNeedsTwo": "Adicione uma segunda pessoa para dividir custos.",
+  "importStatement": "Importar extrato",
+  "importStatementChooseFile": "Escolher exportação do banco",
+  "importStatementAccount": "Conta",
+  "importStatementNotRecognised": "O FireRaccoon não reconhece este arquivo. Ele lê exportações da Handelsbanken, Revolut, Bank Norwegian e Avanza.",
+  "importStatementAlreadyInFirefly": "Já no Firefly",
+  "importStatementNew": "Novo",
+  "importStatementLikePayee": "Como {payee}",
+  "importStatementNoSuggestion": "Nenhum pagamento parecido. Usa o texto do banco.",
+  "importStatementCounts": "{existing} já no Firefly, {fresh} novas",
+  "importStatementSkipped": "{count} linhas deixadas de fora: pendentes, outra moeda ou ilegíveis",
+  "importStatementAddNew": "Adicionar {count} novas",
+  "importStatementAdded": "{count} transações adicionadas.",
+  "importStatementStopped": "Interrompido após {added} transações: {error}",
+  "importStatementNothingNew": "Todas as linhas deste extrato já estão no Firefly."
 }

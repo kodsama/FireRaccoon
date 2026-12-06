@@ -15,6 +15,7 @@ import '../models/firefly_user.dart';
 import '../models/liability.dart';
 import '../models/piggy_bank.dart';
 import '../models/recurrence.dart';
+import '../models/rule_input.dart';
 import '../models/tag.dart';
 import '../models/transaction.dart';
 import '../models/transaction_page.dart';
@@ -1277,6 +1278,62 @@ class FireflyApiService implements FireflyService {
       }
       final data = jsonDecode(response.body) as Map<String, dynamic>;
       return Category.fromJson(data['data'] as Map<String, dynamic>);
+    } catch (e) {
+      throw FireflyApiException('$e', cause: e);
+    }
+  }
+
+  @override
+  Future<String> ensureRuleGroup(String title) async {
+    try {
+      final groups = await _fetchList<Map<String, dynamic>>(
+        '/api/v1/rule-groups',
+        (json) => json,
+      );
+      for (final group in groups) {
+        final attrs = group['attributes'] as Map<String, dynamic>? ?? {};
+        if ((attrs['title'] as String?)?.trim().toLowerCase() ==
+            title.trim().toLowerCase()) {
+          return group['id'] as String;
+        }
+      }
+      final response = await _send(
+        'POST',
+        '/api/v1/rule-groups',
+        headers: {..._headers, 'Content-Type': 'application/json'},
+        body: jsonEncode({'title': title, 'active': true}),
+      );
+      if (response.statusCode != 200 && response.statusCode != 201) {
+        throw _refusedWrite(response, 'create rule group');
+      }
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+      return (data['data'] as Map<String, dynamic>)['id'] as String;
+    } on FireflyApiException {
+      rethrow;
+    } catch (e) {
+      throw FireflyApiException('$e', cause: e);
+    }
+  }
+
+  @override
+  Future<String> createRule(
+    RuleInput input, {
+    required String ruleGroupId,
+  }) async {
+    try {
+      final response = await _send(
+        'POST',
+        '/api/v1/rules',
+        headers: {..._headers, 'Content-Type': 'application/json'},
+        body: jsonEncode(input.toJson(ruleGroupId)),
+      );
+      if (response.statusCode != 200 && response.statusCode != 201) {
+        throw _refusedWrite(response, 'create rule');
+      }
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+      return (data['data'] as Map<String, dynamic>)['id'] as String;
+    } on FireflyApiException {
+      rethrow;
     } catch (e) {
       throw FireflyApiException('$e', cause: e);
     }

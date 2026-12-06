@@ -62,6 +62,7 @@ class MoreScreen extends ConsumerWidget {
         tags.length,
       ),
       'history' => l10n.moreStatusHistory,
+      'review' => l10n.moreStatusReview,
       _ => l10n.moreStatusSettings,
     };
 

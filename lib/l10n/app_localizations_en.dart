@@ -6046,4 +6046,311 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get currencyEffectUnavailable =>
       'No exchange rates for this period, so the currency effect is hidden.';
+
+  @override
+  String get navReview => 'Review';
+
+  @override
+  String get reviewBankTitle => 'Accounts match the bank';
+
+  @override
+  String get reviewBankClear => 'All accounts match';
+
+  @override
+  String reviewBankPending(int count) {
+    return '$count still to check';
+  }
+
+  @override
+  String reviewBankAttention(int count) {
+    return '$count differ from the bank';
+  }
+
+  @override
+  String get reviewUncategorisedTitle => 'Transactions without a category';
+
+  @override
+  String get reviewUncategorisedClear => 'Everything has a category';
+
+  @override
+  String reviewUncategorisedCount(int count) {
+    return '$count to categorise';
+  }
+
+  @override
+  String get reviewShowTransactions => 'Show transactions';
+
+  @override
+  String get reviewUnusualTitle => 'Unusual spending';
+
+  @override
+  String get reviewUnusualClear => 'Nothing unusual';
+
+  @override
+  String reviewUnusualCount(int count) {
+    return '$count well above the usual';
+  }
+
+  @override
+  String reviewUnusualLine(String amount, String payee, String usual) {
+    return '$amount at $payee, usually $usual';
+  }
+
+  @override
+  String get reviewBudgetsTitle => 'How budgets ended';
+
+  @override
+  String reviewBudgetsSummary(int onTrack, int counted) {
+    return '$onTrack of $counted on track';
+  }
+
+  @override
+  String get reviewBudgetsNone => 'No budgets had a limit';
+
+  @override
+  String get reviewLoading => 'Loading…';
+
+  @override
+  String get reviewNetWorthTitle => 'Net worth';
+
+  @override
+  String reviewNetWorthChange(String change) {
+    return '$change over the month';
+  }
+
+  @override
+  String get reviewCloseMonth => 'Close the month';
+
+  @override
+  String reviewClosedOn(String month, String date) {
+    return '$month closed on $date';
+  }
+
+  @override
+  String get reviewReopen => 'Reopen';
+
+  @override
+  String get reviewRecapTitle => 'Compared to usual';
+
+  @override
+  String get recapShowAll => 'Show all';
+
+  @override
+  String get recapShowFewer => 'Show fewer';
+
+  @override
+  String get moreStatusReview => 'Check the month';
+
+  @override
+  String recapKept(String month, String amount) {
+    return '$month is wrapped up. You kept $amount.';
+  }
+
+  @override
+  String recapKeptBest(String month, String amount, String since) {
+    return '$month is wrapped up. You kept $amount, your best month since $since!';
+  }
+
+  @override
+  String recapSpentMore(String month, String amount) {
+    return '$month is wrapped up. You spent $amount more than came in.';
+  }
+
+  @override
+  String get recapAboutUsual => 'About usual';
+
+  @override
+  String get recapBestThisYear => 'Best this year';
+
+  @override
+  String get recapNewThisMonth => 'New this month';
+
+  @override
+  String recapMoreThanUsual(int percent) {
+    return '$percent% more than usual';
+  }
+
+  @override
+  String recapLessThanUsual(int percent) {
+    return '$percent% less than usual';
+  }
+
+  @override
+  String get recapEarlierMonth => 'Earlier month';
+
+  @override
+  String get recapLaterMonth => 'Later month';
+
+  @override
+  String get recapSwipeHint => 'Swipe for earlier months';
+
+  @override
+  String ruleSuggestionPrompt(String payee, String category) {
+    return 'You put $payee under $category twice. Do that every time?';
+  }
+
+  @override
+  String get ruleSuggestionMake => 'Make it a rule';
+
+  @override
+  String get ruleSuggestionNotNow => 'Not now';
+
+  @override
+  String get ruleSuggestionStemLabel => 'Name contains';
+
+  @override
+  String ruleSuggestionCreated(String payee, String category) {
+    return 'Rule created: $payee now goes under $category.';
+  }
+
+  @override
+  String ruleSuggestionFailed(String error) {
+    return 'Could not create the rule: $error';
+  }
+
+  @override
+  String get householdSplitTitle => 'Household split';
+
+  @override
+  String get householdSplitSubtitle =>
+      'Shared expenses, who paid, and what is still owed';
+
+  @override
+  String get householdSplitSettings => 'Split settings';
+
+  @override
+  String get householdSplitTagLabel => 'Shared tag';
+
+  @override
+  String householdSplitRatioLabel(String name) {
+    return 'Share of $name';
+  }
+
+  @override
+  String get householdSplitRatioHint =>
+      'Relative weights: 60 and 40 split 60/40.';
+
+  @override
+  String get householdSplitMonthPrevious => 'Previous month';
+
+  @override
+  String get householdSplitMonthNext => 'Next month';
+
+  @override
+  String householdSplitTotals(String paid, String share) {
+    return 'Paid $paid · fair share $share';
+  }
+
+  @override
+  String get householdSplitEmptyMonth => 'No shared expenses this month.';
+
+  @override
+  String householdSplitPaidBy(String name) {
+    return 'Paid by $name';
+  }
+
+  @override
+  String get householdSplitNoPayer => 'No payer: the account has no owner';
+
+  @override
+  String householdSplitOwesYou(String name, String amount) {
+    return '$name owes you $amount';
+  }
+
+  @override
+  String householdSplitYouOwe(String name, String amount) {
+    return 'You owe $name $amount';
+  }
+
+  @override
+  String get householdSplitSettled => 'All square. Nothing owed.';
+
+  @override
+  String get householdSplitSettleUp => 'Settle up';
+
+  @override
+  String householdSplitSettleConfirmTitle(String name) {
+    return 'Settle up with $name?';
+  }
+
+  @override
+  String householdSplitSettleConfirmBody(
+    String amount,
+    String from,
+    String to,
+  ) {
+    return 'Moves $amount from $from to $to, tagged settlement.';
+  }
+
+  @override
+  String householdSplitSettledSnack(String amount) {
+    return 'Settled $amount.';
+  }
+
+  @override
+  String get householdSplitNoSettleAccount =>
+      'Neither side has an asset account to settle from.';
+
+  @override
+  String get householdSplitSettleFailed => 'Could not record the settlement.';
+
+  @override
+  String get householdSplitNeedsTwo => 'Add a second person to split costs.';
+
+  @override
+  String get importStatement => 'Import statement';
+
+  @override
+  String get importStatementChooseFile => 'Choose bank export';
+
+  @override
+  String get importStatementAccount => 'Account';
+
+  @override
+  String get importStatementNotRecognised =>
+      'FireRaccoon does not recognise this file. It reads Handelsbanken, Revolut, Bank Norwegian and Avanza exports.';
+
+  @override
+  String get importStatementAlreadyInFirefly => 'Already in Firefly';
+
+  @override
+  String get importStatementNew => 'New';
+
+  @override
+  String importStatementLikePayee(String payee) {
+    return 'Like $payee';
+  }
+
+  @override
+  String get importStatementNoSuggestion =>
+      'No similar payment. The bank text is used.';
+
+  @override
+  String importStatementCounts(int existing, int fresh) {
+    return '$existing already in Firefly, $fresh new';
+  }
+
+  @override
+  String importStatementSkipped(int count) {
+    return '$count lines left out: pending, another currency or unreadable';
+  }
+
+  @override
+  String importStatementAddNew(int count) {
+    return 'Add $count new';
+  }
+
+  @override
+  String importStatementAdded(int count) {
+    return 'Added $count transactions.';
+  }
+
+  @override
+  String importStatementStopped(int added, String error) {
+    return 'Stopped after $added transactions: $error';
+  }
+
+  @override
+  String get importStatementNothingNew =>
+      'Every line of this statement is already in Firefly.';
 }

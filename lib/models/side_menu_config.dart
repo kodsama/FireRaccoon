@@ -59,6 +59,8 @@ IconData getLucideIcon(String iconName) {
       return LucideIcons.globe;
     case 'grid':
       return LucideIcons.grid;
+    case 'clipboardCheck':
+      return LucideIcons.clipboardCheck;
     default:
       return LucideIcons.folder;
   }
@@ -371,6 +373,13 @@ class SideMenuConfig {
       defaultTitle: 'History',
       iconName: 'history',
     ),
+    'review': SideMenuItem(
+      id: 'review',
+      routePath: '/review',
+      defaultTitleKey: 'navReview',
+      defaultTitle: 'Review',
+      iconName: 'clipboardCheck',
+    ),
   };
 
   /// Three sections that answer three questions: how the money is doing,
@@ -418,6 +427,7 @@ class SideMenuConfig {
             defaultItems['payees']!,
             defaultItems['categories_tags']!,
             defaultItems['history']!,
+            defaultItems['review']!,
           ],
         ),
       ),

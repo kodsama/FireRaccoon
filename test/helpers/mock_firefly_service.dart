@@ -525,6 +525,28 @@ class FakeFireflyService implements FireflyService {
     return Category(id: 'cat-${categories.length + 1}', name: name);
   }
 
+  /// Titles passed to [ensureRuleGroup] and the rules written through
+  /// [createRule], with the group each went into.
+  final List<String> ensuredRuleGroups = [];
+  final List<({RuleInput input, String ruleGroupId})> createdRules = [];
+
+  @override
+  Future<String> ensureRuleGroup(String title) async {
+    _maybeThrow();
+    ensuredRuleGroups.add(title);
+    return 'group-1';
+  }
+
+  @override
+  Future<String> createRule(
+    RuleInput input, {
+    required String ruleGroupId,
+  }) async {
+    _maybeThrow();
+    createdRules.add((input: input, ruleGroupId: ruleGroupId));
+    return 'rule-${createdRules.length}';
+  }
+
   @override
   Future<Category> updateCategory(
     String categoryId,
