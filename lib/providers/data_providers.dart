@@ -351,6 +351,29 @@ final cardPaidInFullStreakProvider = FutureProvider.family<int, String>((
   return paidInFullStreak([for (final balance in balances) -balance]);
 });
 
+/// The payment a loan or card usually gets each month, from the last
+/// [kDebtHistoryMonths] completed months. Zero when nothing was paid.
+final usualMonthlyPaymentProvider = FutureProvider.family<double, String>((
+  ref,
+  accountId,
+) async {
+  final service = await requireFireflyService(
+    ref,
+    'usualMonthlyPaymentProvider',
+  );
+  final today = clock.now();
+  final transactions = await service.getAccountTransactions(
+    accountId,
+    start: DateTime(today.year, today.month - kDebtHistoryMonths, 1),
+    end: DateTime(today.year, today.month, 1),
+  );
+  return usualMonthlyPayment(
+    transactions: transactions,
+    accountId: accountId,
+    today: today,
+  );
+});
+
 final budgetsProvider = FutureProvider<List<Budget>>((ref) async {
   final service = await requireFireflyService(ref, 'budgetsProvider');
   _log.fine('Loading budgets');

@@ -1,4 +1,6 @@
+import 'package:clock/clock.dart';
 import 'package:fireraccoon/models/account.dart';
+import 'package:fireraccoon/utils/fixed_rate.dart';
 import 'package:fireraccoon/utils/locale_formatting.dart';
 import 'package:fireraccoon/widgets/liability_card.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,6 +29,7 @@ void main() {
     WidgetTester tester,
     Account a, {
     int paidInFullMonths = 0,
+    FixedRateTerms? fixedRate,
   }) async {
     tester.view.physicalSize = const Size(600, 2000);
     tester.view.devicePixelRatio = 1;
@@ -42,6 +45,7 @@ void main() {
             onDelete: () => deletes++,
             onOpenTransactions: () => opens++,
             paidInFullMonths: paidInFullMonths,
+            fixedRate: fixedRate,
           ),
         ),
       ),
@@ -119,6 +123,60 @@ void main() {
     await tester.pump();
     expect(find.text('+kr 0'), findsNothing);
     expect(find.text('0 months'), findsNothing);
+  });
+
+  testWidgets('fixed rate inside six months shows chip and payment change', (
+    tester,
+  ) async {
+    await withClock(Clock.fixed(DateTime(2026, 12, 5)), () async {
+      await pump(
+        tester,
+        _loan(),
+        fixedRate: FixedRateTerms(endsOn: DateTime(2027, 3, 1), assumedRate: 5),
+      );
+    });
+    expect(find.textContaining('Fixed rate ends'), findsOneWidget);
+    expect(find.textContaining('At 5.0% after that'), findsOneWidget);
+    expect(find.textContaining('+kr'), findsWidgets);
+  });
+
+  testWidgets('fixed rate further out shows the payment but no chip', (
+    tester,
+  ) async {
+    await withClock(Clock.fixed(DateTime(2026, 12, 5)), () async {
+      await pump(
+        tester,
+        _loan(),
+        fixedRate: FixedRateTerms(endsOn: DateTime(2028, 3, 1), assumedRate: 5),
+      );
+    });
+    expect(find.textContaining('Fixed rate ends'), findsNothing);
+    expect(find.textContaining('At 5.0% after that'), findsOneWidget);
+  });
+
+  testWidgets('a lower assumed rate reads as a drop', (tester) async {
+    await withClock(Clock.fixed(DateTime(2026, 12, 5)), () async {
+      await pump(
+        tester,
+        _loan(interest: 4),
+        fixedRate: FixedRateTerms(endsOn: DateTime(2027, 3, 1), assumedRate: 1),
+      );
+    });
+    expect(find.textContaining('(-kr'), findsOneWidget);
+  });
+
+  testWidgets('an ended fixed rate shows nothing', (tester) async {
+    await withClock(Clock.fixed(DateTime(2026, 12, 5)), () async {
+      await pump(
+        tester,
+        _loan(),
+        fixedRate: FixedRateTerms(
+          endsOn: DateTime(2026, 11, 1),
+          assumedRate: 5,
+        ),
+      );
+    });
+    expect(find.textContaining('after that'), findsNothing);
   });
 
   testWidgets('no rate explains instead of planning', (tester) async {

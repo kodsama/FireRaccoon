@@ -9219,6 +9219,191 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only the signed-in person or an admin can change these'**
   String get mainAccountsOtherPersonHint;
+
+  /// No description provided for @debtFreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt-free date across all debts'**
+  String get debtFreeTitle;
+
+  /// No description provided for @debtFreeBudgetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly debt budget'**
+  String get debtFreeBudgetLabel;
+
+  /// No description provided for @debtFreeBudgetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested {amount} a month: the usual payments of the last 3 months'**
+  String debtFreeBudgetHint(String amount);
+
+  /// No description provided for @debtFreeBudgetReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Use suggested'**
+  String get debtFreeBudgetReset;
+
+  /// No description provided for @debtFreeAvalanche.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest interest first'**
+  String get debtFreeAvalanche;
+
+  /// No description provided for @debtFreeSnowball.
+  ///
+  /// In en, this message translates to:
+  /// **'Smallest balance first'**
+  String get debtFreeSnowball;
+
+  /// No description provided for @debtFreeAvalancheShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest first'**
+  String get debtFreeAvalancheShort;
+
+  /// No description provided for @debtFreeSnowballShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance first'**
+  String get debtFreeSnowballShort;
+
+  /// No description provided for @debtFreeRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get debtFreeRecommended;
+
+  /// No description provided for @debtFreeBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt-free by'**
+  String get debtFreeBy;
+
+  /// No description provided for @debtFreeInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Total interest'**
+  String get debtFreeInterest;
+
+  /// No description provided for @debtFreeDebtsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts'**
+  String get debtFreeDebtsTitle;
+
+  /// No description provided for @debtFreeAddRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an interest rate'**
+  String get debtFreeAddRate;
+
+  /// No description provided for @debtFreeBelowMinimums.
+  ///
+  /// In en, this message translates to:
+  /// **'This budget does not cover every minimum payment, so the debts are never cleared.'**
+  String get debtFreeBelowMinimums;
+
+  /// No description provided for @liabilityFixedRateEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed rate ends {date}'**
+  String liabilityFixedRateEnds(String date);
+
+  /// No description provided for @liabilityFixedRatePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Now {now} a month. At {rate} after that: {after} ({change} a month).'**
+  String liabilityFixedRatePayment(
+    String now,
+    String rate,
+    String after,
+    String change,
+  );
+
+  /// No description provided for @liabilityFixedRateEndsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed rate ends'**
+  String get liabilityFixedRateEndsLabel;
+
+  /// No description provided for @liabilityFixedRateAfterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate after it (%)'**
+  String get liabilityFixedRateAfterLabel;
+
+  /// No description provided for @liabilityFixedRateNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get liabilityFixedRateNotSet;
+
+  /// No description provided for @liabilityFixedRateClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get liabilityFixedRateClear;
+
+  /// No description provided for @cardPaymentExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected payment {amount} on {date} from {account}'**
+  String cardPaymentExpected(String amount, String date, String account);
+
+  /// No description provided for @cardPaymentNothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay yet from {account}'**
+  String cardPaymentNothingYet(String account);
+
+  /// No description provided for @cardPaymentChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the account that pays this card'**
+  String get cardPaymentChoose;
+
+  /// No description provided for @cardPaymentChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get cardPaymentChange;
+
+  /// No description provided for @cardPaymentCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Count in forecast'**
+  String get cardPaymentCount;
+
+  /// No description provided for @cardPaymentPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pays this card from'**
+  String get cardPaymentPickTitle;
+
+  /// No description provided for @cardPaymentMonthEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment day is set, so it falls on month end'**
+  String get cardPaymentMonthEnd;
+
+  /// No description provided for @cardPaymentUpcomingRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected payment to {card}'**
+  String cardPaymentUpcomingRow(String card);
+
+  /// No description provided for @cardPaymentExpectedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected'**
+  String get cardPaymentExpectedTag;
+
+  /// No description provided for @cardPaymentExpectedNotCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected, not counted'**
+  String get cardPaymentExpectedNotCounted;
 }
 
 class _AppLocalizationsDelegate

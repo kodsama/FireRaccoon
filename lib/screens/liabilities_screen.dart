@@ -12,12 +12,15 @@ import '../utils/create_flows.dart';
 import '../router/transactions_route.dart';
 import '../widgets/account_edit_dialog.dart';
 import '../widgets/account_list_panel.dart' show confirmDeleteAccount;
+import '../widgets/debt_free_plan_card.dart';
+import '../widgets/card_payment_section.dart';
 import '../widgets/liability_card.dart';
 import '../widgets/entity_screen_header.dart';
 import '../widgets/show_inactive_accounts_toggle.dart';
 import '../l10n/l10n_extensions.dart';
 import '../providers/account_classification_provider.dart';
 import '../providers/data_providers.dart';
+import '../providers/fixed_rate_provider.dart';
 import '../providers/undo_history_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
@@ -71,6 +74,8 @@ class LiabilitiesScreen extends ConsumerWidget {
                 a.id: ref.watch(cardPaidInFullStreakProvider(a.id)).value ?? 0,
           };
 
+          final fixedRates = ref.watch(fixedRateProvider);
+
           return SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.all(30),
@@ -98,6 +103,10 @@ class LiabilitiesScreen extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: 24),
+                if (liabilities.isNotEmpty) ...[
+                  DebtFreePlanCard(accounts: liabilities, format: format),
+                  const SizedBox(height: 24),
+                ],
                 if (liabilities.isEmpty)
                   Text(l10n.noLiabilitiesFound)
                 else
@@ -117,8 +126,15 @@ class LiabilitiesScreen extends ConsumerWidget {
                               child: LiabilityCard(
                                 account: account,
                                 format: format,
+                                fixedRate: fixedRates[account.id],
                                 paidInFullMonths:
                                     paidInFullMonths[account.id] ?? 0,
+                                paymentSection: isCreditCardAccount(account)
+                                    ? CardPaymentSection(
+                                        card: account,
+                                        format: format,
+                                      )
+                                    : null,
                                 onEdit: () => showAccountEditDialog(
                                   context: context,
                                   ref: ref,

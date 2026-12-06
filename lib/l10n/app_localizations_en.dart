@@ -5373,4 +5373,113 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mainAccountsOtherPersonHint =>
       'Only the signed-in person or an admin can change these';
+
+  @override
+  String get debtFreeTitle => 'Debt-free date across all debts';
+
+  @override
+  String get debtFreeBudgetLabel => 'Monthly debt budget';
+
+  @override
+  String debtFreeBudgetHint(String amount) {
+    return 'Suggested $amount a month: the usual payments of the last 3 months';
+  }
+
+  @override
+  String get debtFreeBudgetReset => 'Use suggested';
+
+  @override
+  String get debtFreeAvalanche => 'Highest interest first';
+
+  @override
+  String get debtFreeSnowball => 'Smallest balance first';
+
+  @override
+  String get debtFreeAvalancheShort => 'Interest first';
+
+  @override
+  String get debtFreeSnowballShort => 'Balance first';
+
+  @override
+  String get debtFreeRecommended => 'Recommended';
+
+  @override
+  String get debtFreeBy => 'Debt-free by';
+
+  @override
+  String get debtFreeInterest => 'Total interest';
+
+  @override
+  String get debtFreeDebtsTitle => 'Debts';
+
+  @override
+  String get debtFreeAddRate => 'Add an interest rate';
+
+  @override
+  String get debtFreeBelowMinimums =>
+      'This budget does not cover every minimum payment, so the debts are never cleared.';
+
+  @override
+  String liabilityFixedRateEnds(String date) {
+    return 'Fixed rate ends $date';
+  }
+
+  @override
+  String liabilityFixedRatePayment(
+    String now,
+    String rate,
+    String after,
+    String change,
+  ) {
+    return 'Now $now a month. At $rate after that: $after ($change a month).';
+  }
+
+  @override
+  String get liabilityFixedRateEndsLabel => 'Fixed rate ends';
+
+  @override
+  String get liabilityFixedRateAfterLabel => 'Rate after it (%)';
+
+  @override
+  String get liabilityFixedRateNotSet => 'Not set';
+
+  @override
+  String get liabilityFixedRateClear => 'Clear';
+
+  @override
+  String cardPaymentExpected(String amount, String date, String account) {
+    return 'Expected payment $amount on $date from $account';
+  }
+
+  @override
+  String cardPaymentNothingYet(String account) {
+    return 'Nothing to pay yet from $account';
+  }
+
+  @override
+  String get cardPaymentChoose => 'Choose the account that pays this card';
+
+  @override
+  String get cardPaymentChange => 'Change';
+
+  @override
+  String get cardPaymentCount => 'Count in forecast';
+
+  @override
+  String get cardPaymentPickTitle => 'Pays this card from';
+
+  @override
+  String get cardPaymentMonthEnd =>
+      'No payment day is set, so it falls on month end';
+
+  @override
+  String cardPaymentUpcomingRow(String card) {
+    return 'Expected payment to $card';
+  }
+
+  @override
+  String get cardPaymentExpectedTag => 'Expected';
+
+  @override
+  String get cardPaymentExpectedNotCounted => 'Expected, not counted';
 }

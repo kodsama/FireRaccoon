@@ -721,6 +721,9 @@ class UpcomingMovement {
   final double amount;
   final PrognosisEventSource source;
 
+  /// False for a projection the user chose not to count against the balance.
+  final bool counted;
+
   const UpcomingMovement({
     required this.date,
     required this.description,
@@ -728,6 +731,7 @@ class UpcomingMovement {
     required this.currencySymbol,
     required this.amount,
     required this.source,
+    this.counted = true,
   });
 
   bool get isIncome => amount > 0;
@@ -763,6 +767,7 @@ List<UpcomingMovement> upcomingMovements(
           currencySymbol: account.currencySymbol,
           amount: event.expectedDelta,
           source: event.source,
+          counted: event.counted,
         ),
       );
     }

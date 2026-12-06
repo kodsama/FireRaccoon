@@ -2552,5 +2552,69 @@
   "mainAccountsDefaultHint": "Nenhuma escolhida ainda, por isso usa-se a conta padrão",
   "mainAccountsCombined": "Contas principais ({count})",
   "mainAccountsNoneToPick": "Ainda não há contas de ativos visíveis",
-  "mainAccountsOtherPersonHint": "Só a pessoa com sessão iniciada ou um administrador pode alterar isto"
+  "mainAccountsOtherPersonHint": "Só a pessoa com sessão iniciada ou um administrador pode alterar isto",
+  "debtFreeTitle": "Data de quitação de todas as dívidas",
+  "debtFreeBudgetLabel": "Orçamento mensal para dívidas",
+  "debtFreeBudgetHint": "Sugerido: {amount} por mês, os pagamentos habituais dos últimos 3 meses",
+  "@debtFreeBudgetHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtFreeBudgetReset": "Usar o sugerido",
+  "debtFreeAvalanche": "Maior juro primeiro",
+  "debtFreeSnowball": "Menor saldo primeiro",
+  "debtFreeAvalancheShort": "Juro primeiro",
+  "debtFreeSnowballShort": "Saldo primeiro",
+  "debtFreeRecommended": "Recomendado",
+  "debtFreeBy": "Quitada em",
+  "debtFreeInterest": "Juros totais",
+  "debtFreeDebtsTitle": "Dívidas",
+  "debtFreeAddRate": "Informe uma taxa de juros",
+  "debtFreeBelowMinimums": "Este orçamento não cobre todos os pagamentos mínimos, então as dívidas nunca serão quitadas.",
+  "liabilityFixedRateEnds": "Taxa fixa termina em {date}",
+  "liabilityFixedRatePayment": "Agora {now} por mês. A {rate} depois disso: {after} ({change} por mês).",
+  "liabilityFixedRateEndsLabel": "Fim da taxa fixa",
+  "liabilityFixedRateAfterLabel": "Taxa depois (%)",
+  "liabilityFixedRateNotSet": "Não definido",
+  "liabilityFixedRateClear": "Limpar",
+  "cardPaymentExpected": "Pagamento previsto de {amount} em {date} de {account}",
+  "@cardPaymentExpected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentNothingYet": "Nada a pagar ainda de {account}",
+  "@cardPaymentNothingYet": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentChoose": "Escolha a conta que paga este cartão",
+  "cardPaymentChange": "Alterar",
+  "cardPaymentCount": "Contar na previsão",
+  "cardPaymentPickTitle": "Este cartão é pago de",
+  "cardPaymentMonthEnd": "Não há dia de pagamento definido, por isso cai no fim do mês",
+  "cardPaymentUpcomingRow": "Pagamento previsto para {card}",
+  "@cardPaymentUpcomingRow": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentExpectedTag": "Previsto",
+  "cardPaymentExpectedNotCounted": "Previsto, não contado"
 }

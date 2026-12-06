@@ -5189,4 +5189,111 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mainAccountsOtherPersonHint => '変更できるのはサインイン中の人か管理者だけです';
+
+  @override
+  String get debtFreeTitle => '全ての借入の完済予定日';
+
+  @override
+  String get debtFreeBudgetLabel => '月間の返済予算';
+
+  @override
+  String debtFreeBudgetHint(String amount) {
+    return '推奨額 月 $amount：直近3か月の通常の返済額';
+  }
+
+  @override
+  String get debtFreeBudgetReset => '推奨額に戻す';
+
+  @override
+  String get debtFreeAvalanche => '利率の高い順';
+
+  @override
+  String get debtFreeSnowball => '残高の少ない順';
+
+  @override
+  String get debtFreeAvalancheShort => '利率順';
+
+  @override
+  String get debtFreeSnowballShort => '残高順';
+
+  @override
+  String get debtFreeRecommended => 'おすすめ';
+
+  @override
+  String get debtFreeBy => '完済予定';
+
+  @override
+  String get debtFreeInterest => '利息の合計';
+
+  @override
+  String get debtFreeDebtsTitle => '借入';
+
+  @override
+  String get debtFreeAddRate => '利率を入力してください';
+
+  @override
+  String get debtFreeBelowMinimums => 'この予算では最低返済額をまかなえないため、完済できません。';
+
+  @override
+  String liabilityFixedRateEnds(String date) {
+    return '固定金利は$dateに終了';
+  }
+
+  @override
+  String liabilityFixedRatePayment(
+    String now,
+    String rate,
+    String after,
+    String change,
+  ) {
+    return '現在は月$now。その後$rateなら月$after($change)。';
+  }
+
+  @override
+  String get liabilityFixedRateEndsLabel => '固定金利の終了日';
+
+  @override
+  String get liabilityFixedRateAfterLabel => '終了後の金利(%)';
+
+  @override
+  String get liabilityFixedRateNotSet => '未設定';
+
+  @override
+  String get liabilityFixedRateClear => 'クリア';
+
+  @override
+  String cardPaymentExpected(String amount, String date, String account) {
+    return '$dateに$accountから$amountを支払う予定';
+  }
+
+  @override
+  String cardPaymentNothingYet(String account) {
+    return '$accountからの支払いはまだありません';
+  }
+
+  @override
+  String get cardPaymentChoose => 'このカードを支払う口座を選んでください';
+
+  @override
+  String get cardPaymentChange => '変更';
+
+  @override
+  String get cardPaymentCount => '予測に含める';
+
+  @override
+  String get cardPaymentPickTitle => 'このカードの支払い元';
+
+  @override
+  String get cardPaymentMonthEnd => '支払日が未設定のため月末扱いです';
+
+  @override
+  String cardPaymentUpcomingRow(String card) {
+    return '$cardへの支払い予定';
+  }
+
+  @override
+  String get cardPaymentExpectedTag => '予定';
+
+  @override
+  String get cardPaymentExpectedNotCounted => '予定、予測に含まず';
 }

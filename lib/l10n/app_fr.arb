@@ -2552,5 +2552,69 @@
   "mainAccountsDefaultHint": "Aucun choisi pour l'instant, on prend votre compte par défaut",
   "mainAccountsCombined": "Comptes principaux ({count})",
   "mainAccountsNoneToPick": "Aucun compte d'actif visible pour l'instant",
-  "mainAccountsOtherPersonHint": "Seule la personne connectée ou un administrateur peut les modifier"
+  "mainAccountsOtherPersonHint": "Seule la personne connectée ou un administrateur peut les modifier",
+  "debtFreeTitle": "Date sans dette pour toutes les dettes",
+  "debtFreeBudgetLabel": "Budget mensuel pour les dettes",
+  "debtFreeBudgetHint": "Suggéré : {amount} par mois, les paiements habituels des 3 derniers mois",
+  "@debtFreeBudgetHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtFreeBudgetReset": "Utiliser la suggestion",
+  "debtFreeAvalanche": "Intérêt le plus élevé d'abord",
+  "debtFreeSnowball": "Plus petit solde d'abord",
+  "debtFreeAvalancheShort": "Intérêt d'abord",
+  "debtFreeSnowballShort": "Solde d'abord",
+  "debtFreeRecommended": "Recommandé",
+  "debtFreeBy": "Sans dette en",
+  "debtFreeInterest": "Intérêts totaux",
+  "debtFreeDebtsTitle": "Dettes",
+  "debtFreeAddRate": "Ajoutez un taux d'intérêt",
+  "debtFreeBelowMinimums": "Ce budget ne couvre pas toutes les mensualités minimales, les dettes ne seront donc jamais remboursées.",
+  "liabilityFixedRateEnds": "Taux fixe jusqu'au {date}",
+  "liabilityFixedRatePayment": "Actuellement {now} par mois. À {rate} ensuite : {after} ({change} par mois).",
+  "liabilityFixedRateEndsLabel": "Fin du taux fixe",
+  "liabilityFixedRateAfterLabel": "Taux après (%)",
+  "liabilityFixedRateNotSet": "Non défini",
+  "liabilityFixedRateClear": "Effacer",
+  "cardPaymentExpected": "Paiement prévu de {amount} le {date} depuis {account}",
+  "@cardPaymentExpected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentNothingYet": "Rien à payer pour l'instant depuis {account}",
+  "@cardPaymentNothingYet": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentChoose": "Choisissez le compte qui paie cette carte",
+  "cardPaymentChange": "Modifier",
+  "cardPaymentCount": "Compter dans la prévision",
+  "cardPaymentPickTitle": "Cette carte est payée depuis",
+  "cardPaymentMonthEnd": "Aucun jour de paiement n'est défini, il tombe en fin de mois",
+  "cardPaymentUpcomingRow": "Paiement prévu vers {card}",
+  "@cardPaymentUpcomingRow": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentExpectedTag": "Prévu",
+  "cardPaymentExpectedNotCounted": "Prévu, non compté"
 }

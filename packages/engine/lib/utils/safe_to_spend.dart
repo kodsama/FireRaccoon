@@ -35,7 +35,7 @@ SafeToSpend computeSafeToSpend({
   final net = <(DateTime, String), double>{};
   for (final m in movements) {
     final day = DateTime(m.date.year, m.date.month, m.date.day);
-    if (day.isBefore(today)) continue;
+    if (day.isBefore(today) || !m.counted) continue;
     final key = (day, m.description);
     net[key] = (net[key] ?? 0) + m.amount;
   }

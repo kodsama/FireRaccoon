@@ -2,6 +2,7 @@ import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
+import 'card_payment_provider.dart';
 import 'data_providers.dart';
 import 'people_providers.dart';
 import 'prognosis_settings_provider.dart';
@@ -162,6 +163,7 @@ final dashboardForecastProvider = Provider<AccountPrognosisResult>((ref) {
     transactions: _transactions(ref),
     bills: bills,
     recurrences: recurrences,
+    cardPayments: ref.watch(cardPaymentProjectionsProvider),
     options: PrognosisOptions(
       reference: reference,
       inclusion: settings.inclusion,
@@ -227,6 +229,7 @@ final accountPrognosisProvider = Provider<AccountPrognosisResult>((ref) {
     transactions: _transactions(ref),
     bills: bills,
     recurrences: recurrences,
+    cardPayments: ref.watch(cardPaymentProjectionsProvider),
     options: options,
   );
 });

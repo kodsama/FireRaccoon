@@ -5172,4 +5172,111 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mainAccountsOtherPersonHint => '只有当前登录的人或管理员可以更改这些设置';
+
+  @override
+  String get debtFreeTitle => '所有债务的还清日期';
+
+  @override
+  String get debtFreeBudgetLabel => '每月还债预算';
+
+  @override
+  String debtFreeBudgetHint(String amount) {
+    return '建议每月 $amount：最近 3 个月的常规还款额';
+  }
+
+  @override
+  String get debtFreeBudgetReset => '使用建议值';
+
+  @override
+  String get debtFreeAvalanche => '利率最高优先';
+
+  @override
+  String get debtFreeSnowball => '余额最少优先';
+
+  @override
+  String get debtFreeAvalancheShort => '利率优先';
+
+  @override
+  String get debtFreeSnowballShort => '余额优先';
+
+  @override
+  String get debtFreeRecommended => '推荐';
+
+  @override
+  String get debtFreeBy => '还清时间';
+
+  @override
+  String get debtFreeInterest => '利息合计';
+
+  @override
+  String get debtFreeDebtsTitle => '债务';
+
+  @override
+  String get debtFreeAddRate => '添加利率';
+
+  @override
+  String get debtFreeBelowMinimums => '此预算无法覆盖所有最低还款额，因此债务永远无法还清。';
+
+  @override
+  String liabilityFixedRateEnds(String date) {
+    return '固定利率于$date结束';
+  }
+
+  @override
+  String liabilityFixedRatePayment(
+    String now,
+    String rate,
+    String after,
+    String change,
+  ) {
+    return '目前每月$now。之后按$rate计算:每月$after($change)。';
+  }
+
+  @override
+  String get liabilityFixedRateEndsLabel => '固定利率结束日';
+
+  @override
+  String get liabilityFixedRateAfterLabel => '之后的利率(%)';
+
+  @override
+  String get liabilityFixedRateNotSet => '未设置';
+
+  @override
+  String get liabilityFixedRateClear => '清除';
+
+  @override
+  String cardPaymentExpected(String amount, String date, String account) {
+    return '$date从$account预计付款$amount';
+  }
+
+  @override
+  String cardPaymentNothingYet(String account) {
+    return '暂时无需从$account付款';
+  }
+
+  @override
+  String get cardPaymentChoose => '选择为此卡付款的账户';
+
+  @override
+  String get cardPaymentChange => '更改';
+
+  @override
+  String get cardPaymentCount => '计入预测';
+
+  @override
+  String get cardPaymentPickTitle => '此卡的付款账户';
+
+  @override
+  String get cardPaymentMonthEnd => '未设置还款日，因此按月末计算';
+
+  @override
+  String cardPaymentUpcomingRow(String card) {
+    return '预计向$card付款';
+  }
+
+  @override
+  String get cardPaymentExpectedTag => '预计';
+
+  @override
+  String get cardPaymentExpectedNotCounted => '预计，未计入';
 }

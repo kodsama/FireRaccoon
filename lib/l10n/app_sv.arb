@@ -2552,5 +2552,69 @@
   "mainAccountsDefaultHint": "Inga valda ännu, så standardkontot används",
   "mainAccountsCombined": "Huvudkonton ({count})",
   "mainAccountsNoneToPick": "Inga tillgångskonton som du kan se än",
-  "mainAccountsOtherPersonHint": "Bara den inloggade personen eller en administratör kan ändra detta"
+  "mainAccountsOtherPersonHint": "Bara den inloggade personen eller en administratör kan ändra detta",
+  "debtFreeTitle": "Skuldfri datum för alla skulder",
+  "debtFreeBudgetLabel": "Månadsbudget för skulder",
+  "debtFreeBudgetHint": "Förslag {amount} i månaden: de vanliga betalningarna under de senaste 3 månaderna",
+  "@debtFreeBudgetHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtFreeBudgetReset": "Använd förslaget",
+  "debtFreeAvalanche": "Högst ränta först",
+  "debtFreeSnowball": "Lägst saldo först",
+  "debtFreeAvalancheShort": "Ränta först",
+  "debtFreeSnowballShort": "Saldo först",
+  "debtFreeRecommended": "Rekommenderas",
+  "debtFreeBy": "Skuldfri i",
+  "debtFreeInterest": "Total ränta",
+  "debtFreeDebtsTitle": "Skulder",
+  "debtFreeAddRate": "Lägg till en ränta",
+  "debtFreeBelowMinimums": "Budgeten räcker inte till alla minimibetalningar, så skulderna blir aldrig betalda.",
+  "liabilityFixedRateEnds": "Bunden ränta slutar {date}",
+  "liabilityFixedRatePayment": "Nu {now} i månaden. Med {rate} efteråt: {after} ({change} i månaden).",
+  "liabilityFixedRateEndsLabel": "Bunden ränta slutar",
+  "liabilityFixedRateAfterLabel": "Ränta efteråt (%)",
+  "liabilityFixedRateNotSet": "Inte angiven",
+  "liabilityFixedRateClear": "Rensa",
+  "cardPaymentExpected": "Förväntad betalning {amount} {date} från {account}",
+  "@cardPaymentExpected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentNothingYet": "Inget att betala än från {account}",
+  "@cardPaymentNothingYet": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentChoose": "Välj kontot som betalar det här kortet",
+  "cardPaymentChange": "Ändra",
+  "cardPaymentCount": "Räkna med i prognosen",
+  "cardPaymentPickTitle": "Betalas från",
+  "cardPaymentMonthEnd": "Ingen betaldag är satt, så den infaller sista dagen i månaden",
+  "cardPaymentUpcomingRow": "Förväntad betalning till {card}",
+  "@cardPaymentUpcomingRow": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentExpectedTag": "Förväntad",
+  "cardPaymentExpectedNotCounted": "Förväntad, räknas inte med"
 }

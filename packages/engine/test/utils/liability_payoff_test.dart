@@ -1,5 +1,5 @@
-import 'package:fireraccoon/widgets/liability_payoff.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
+import 'package:test/test.dart';
 
 void main() {
   test('zero interest takes balance over payment months', () {

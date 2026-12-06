@@ -7,8 +7,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/l10n_extensions.dart';
 import '../theme/app_theme.dart';
+import '../utils/fixed_rate.dart';
 import '../utils/locale_formatting.dart';
-import 'liability_payoff.dart';
 
 /// One loan or card: what is owed, how much is paid back, and for a loan with
 /// a known rate, a slider that shows what a little extra each month changes.
@@ -22,13 +22,22 @@ class LiabilityCard extends StatefulWidget {
     required this.onOpenTransactions,
     this.onReconcile,
     this.paidInFullMonths = 0,
+    this.fixedRate,
+    this.paymentSection,
   });
+
+  /// The card's expected next payment, shown under the streak. Null where the
+  /// account is not a credit card.
+  final Widget? paymentSection;
 
   /// Null where the account cannot be balance-reconciled.
   final VoidCallback? onReconcile;
 
   /// Consecutive past months the card was paid in full. Zero hides the note.
   final int paidInFullMonths;
+
+  /// When the loan's fixed rate ends and the rate to assume after it.
+  final FixedRateTerms? fixedRate;
 
   final Account account;
   final LocaleFormatting format;
@@ -194,6 +203,10 @@ class _LiabilityCardState extends State<LiabilityCard> {
               label: l10n.liabilityPaidInFullStreak(widget.paidInFullMonths),
             ),
           ],
+          if (widget.paymentSection != null) ...[
+            const SizedBox(height: 16),
+            widget.paymentSection!,
+          ],
           if (!_isCard && _owed > 0) ...[
             const SizedBox(height: 16),
             if (rate == null)
@@ -201,8 +214,14 @@ class _LiabilityCardState extends State<LiabilityCard> {
                 l10n.liabilityNoRate,
                 style: TextStyle(color: colors.text2, fontSize: 14),
               )
-            else
+            else ...[
+              if (widget.fixedRate case final terms?
+                  when !fixedRateEnded(clock.now(), terms.endsOn)) ...[
+                _buildFixedRate(context, rate, terms),
+                const SizedBox(height: 16),
+              ],
               _buildPlanner(context, rate),
+            ],
           ],
           const SizedBox(height: 16),
           Align(
@@ -219,6 +238,57 @@ class _LiabilityCardState extends State<LiabilityCard> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildFixedRate(
+    BuildContext context,
+    double rate,
+    FixedRateTerms terms,
+  ) {
+    final colors = context.colors;
+    final l10n = context.l10n;
+    final payments = fixedRatePayments(
+      owed: _owed,
+      currentRate: rate,
+      assumedYearlyPercent: terms.assumedRate,
+    );
+    final change = payments.change;
+    final changeText = '${change < 0 ? '-' : '+'}${_money(change.abs())}';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (showFixedRateChip(clock.now(), terms.endsOn))
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: colors.moneyOutSoft,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Text(
+                l10n.liabilityFixedRateEnds(
+                  widget.format.formatDayMonth(terms.endsOn),
+                ),
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: colors.moneyOutText,
+                ),
+              ),
+            ),
+          ),
+        Text(
+          l10n.liabilityFixedRatePayment(
+            _money(payments.now),
+            '${widget.format.formatNumber(terms.assumedRate, decimalDigits: 1)}%',
+            _money(payments.after),
+            changeText,
+          ),
+          style: TextStyle(color: colors.text2, fontSize: 14),
+        ),
+      ],
     );
   }
 

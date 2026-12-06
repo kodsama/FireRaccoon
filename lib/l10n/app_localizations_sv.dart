@@ -5380,4 +5380,113 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get mainAccountsOtherPersonHint =>
       'Bara den inloggade personen eller en administratör kan ändra detta';
+
+  @override
+  String get debtFreeTitle => 'Skuldfri datum för alla skulder';
+
+  @override
+  String get debtFreeBudgetLabel => 'Månadsbudget för skulder';
+
+  @override
+  String debtFreeBudgetHint(String amount) {
+    return 'Förslag $amount i månaden: de vanliga betalningarna under de senaste 3 månaderna';
+  }
+
+  @override
+  String get debtFreeBudgetReset => 'Använd förslaget';
+
+  @override
+  String get debtFreeAvalanche => 'Högst ränta först';
+
+  @override
+  String get debtFreeSnowball => 'Lägst saldo först';
+
+  @override
+  String get debtFreeAvalancheShort => 'Ränta först';
+
+  @override
+  String get debtFreeSnowballShort => 'Saldo först';
+
+  @override
+  String get debtFreeRecommended => 'Rekommenderas';
+
+  @override
+  String get debtFreeBy => 'Skuldfri i';
+
+  @override
+  String get debtFreeInterest => 'Total ränta';
+
+  @override
+  String get debtFreeDebtsTitle => 'Skulder';
+
+  @override
+  String get debtFreeAddRate => 'Lägg till en ränta';
+
+  @override
+  String get debtFreeBelowMinimums =>
+      'Budgeten räcker inte till alla minimibetalningar, så skulderna blir aldrig betalda.';
+
+  @override
+  String liabilityFixedRateEnds(String date) {
+    return 'Bunden ränta slutar $date';
+  }
+
+  @override
+  String liabilityFixedRatePayment(
+    String now,
+    String rate,
+    String after,
+    String change,
+  ) {
+    return 'Nu $now i månaden. Med $rate efteråt: $after ($change i månaden).';
+  }
+
+  @override
+  String get liabilityFixedRateEndsLabel => 'Bunden ränta slutar';
+
+  @override
+  String get liabilityFixedRateAfterLabel => 'Ränta efteråt (%)';
+
+  @override
+  String get liabilityFixedRateNotSet => 'Inte angiven';
+
+  @override
+  String get liabilityFixedRateClear => 'Rensa';
+
+  @override
+  String cardPaymentExpected(String amount, String date, String account) {
+    return 'Förväntad betalning $amount $date från $account';
+  }
+
+  @override
+  String cardPaymentNothingYet(String account) {
+    return 'Inget att betala än från $account';
+  }
+
+  @override
+  String get cardPaymentChoose => 'Välj kontot som betalar det här kortet';
+
+  @override
+  String get cardPaymentChange => 'Ändra';
+
+  @override
+  String get cardPaymentCount => 'Räkna med i prognosen';
+
+  @override
+  String get cardPaymentPickTitle => 'Betalas från';
+
+  @override
+  String get cardPaymentMonthEnd =>
+      'Ingen betaldag är satt, så den infaller sista dagen i månaden';
+
+  @override
+  String cardPaymentUpcomingRow(String card) {
+    return 'Förväntad betalning till $card';
+  }
+
+  @override
+  String get cardPaymentExpectedTag => 'Förväntad';
+
+  @override
+  String get cardPaymentExpectedNotCounted => 'Förväntad, räknas inte med';
 }
