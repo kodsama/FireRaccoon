@@ -235,6 +235,61 @@ void main() {
     expect(find.text('persistent'), findsOneWidget);
   });
 
+  testWidgets('a card stays until its own close is called', (tester) async {
+    await _pumpHost(
+      tester,
+      onPressed: (c) => showCardToast(
+        c,
+        (context, close) =>
+            TextButton(onPressed: close, child: const Text('done')),
+      ),
+    );
+    await tester.tap(find.text('go'));
+    await tester.pump(const Duration(seconds: 10));
+    expect(find.text('done'), findsOneWidget);
+
+    await tester.tap(find.text('done'));
+    await tester.pump();
+    expect(find.text('done'), findsNothing);
+  });
+
+  testWidgets('a replaced card cannot close what took its place', (
+    tester,
+  ) async {
+    late VoidCallback closeFirst;
+    await _pumpHost(
+      tester,
+      onPressed: (c) => showCardToast(c, (context, close) {
+        closeFirst = close;
+        return const Text('card');
+      }),
+    );
+    await tester.tap(find.text('go'));
+    await tester.pump();
+    showErrorToast(tester.element(find.text('go')), 'newer');
+    await tester.pump();
+
+    closeFirst();
+    await tester.pump();
+    expect(find.text('newer'), findsOneWidget);
+  });
+
+  testWidgets('a card without an overlay shows nothing', (tester) async {
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: Builder(
+          builder: (context) {
+            showCardToast(context, (context, close) => const Text('card'));
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    expect(find.text('card'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('dismissing twice is harmless', (tester) async {
     await _pumpHost(tester, onPressed: (c) => showErrorToast(c, 'boom'));
     await tester.tap(find.text('go'));
