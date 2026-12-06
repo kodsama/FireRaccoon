@@ -2531,5 +2531,11 @@
   "sidebarCustomize": "Personalizar barra lateral",
   "sidebarHidden": "{name} oculto",
   "sidebarFoldSection": "Recolher {name}",
-  "sidebarUnfoldSection": "Expandir {name}"
+  "sidebarUnfoldSection": "Expandir {name}",
+  "mainAccounts": "Contas principais",
+  "mainAccountsSubtitle": "As contas com que começam a visão geral, a Previsão e as Estatísticas",
+  "mainAccountsDefaultHint": "Nenhuma escolhida ainda, por isso usa-se a conta padrão",
+  "mainAccountsCombined": "Contas principais ({count})",
+  "mainAccountsNoneToPick": "Ainda não há contas de ativos visíveis",
+  "mainAccountsOtherPersonHint": "Só a pessoa com sessão iniciada ou um administrador pode alterar isto"
 }

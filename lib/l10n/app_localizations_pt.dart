@@ -5361,4 +5361,27 @@ class AppLocalizationsPt extends AppLocalizations {
   String sidebarUnfoldSection(String name) {
     return 'Expandir $name';
   }
+
+  @override
+  String get mainAccounts => 'Contas principais';
+
+  @override
+  String get mainAccountsSubtitle =>
+      'As contas com que começam a visão geral, a Previsão e as Estatísticas';
+
+  @override
+  String get mainAccountsDefaultHint =>
+      'Nenhuma escolhida ainda, por isso usa-se a conta padrão';
+
+  @override
+  String mainAccountsCombined(int count) {
+    return 'Contas principais ($count)';
+  }
+
+  @override
+  String get mainAccountsNoneToPick => 'Ainda não há contas de ativos visíveis';
+
+  @override
+  String get mainAccountsOtherPersonHint =>
+      'Só a pessoa com sessão iniciada ou um administrador pode alterar isto';
 }

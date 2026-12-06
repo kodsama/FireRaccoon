@@ -5,12 +5,14 @@ import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../providers/data_providers.dart';
+import '../providers/main_accounts_provider.dart';
 import '../providers/prognosis_settings_provider.dart';
 import '../providers/dashboard_stats_providers.dart';
 import '../providers/theme_provider.dart';
 import '../providers/undo_history_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
+import '../utils/main_accounts.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n_extensions.dart';
 import '../widgets/ahead_cushion.dart';
@@ -42,12 +44,21 @@ class PrognosisView extends ConsumerStatefulWidget {
 
 class _PrognosisViewState extends ConsumerState<PrognosisView> {
   static const _cushionKey = 'aheadCushion';
+  static const _accountKey = 'aheadAccount';
 
-  String? _selectedAccountId;
+  late String? _selectedAccountId = ref
+      .read(sharedPreferencesProvider)
+      .getString(_accountKey);
   late double? _cushion = ref
       .read(sharedPreferencesProvider)
       .getDouble(_cushionKey);
   AheadWhatIf? _whatIf;
+
+  void _selectAccount(String? id) {
+    if (id == null) return;
+    setState(() => _selectedAccountId = id);
+    ref.read(sharedPreferencesProvider).setString(_accountKey, id);
+  }
 
   void _setCushion(double? value) {
     setState(() => _cushion = value);
@@ -98,8 +109,18 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
             .where((jar) => jar.active)
             .toList();
         final visibleAccounts = _visibleAccounts(accounts, prognosis);
+        final saved = visibleAccounts
+            .where((a) => a.id == _selectedAccountId)
+            .firstOrNull;
         final selectedId =
-            _selectedAccountId ?? visibleAccounts.firstOrNull?.id;
+            (saved ??
+                    aheadOpeningAccount(
+                      forecastable: visibleAccounts,
+                      mainAccounts: ref.watch(mainAccountsProvider),
+                      transactions:
+                          ref.watch(transactionsProvider).value ?? const [],
+                    ))
+                ?.id;
         final selected = selectedId == null
             ? null
             : prognosis.forAccount(selectedId);
@@ -152,8 +173,7 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                 marginPercent: settings.marginPercent,
                 horizon: settings.horizon,
                 customHorizonDate: settings.customHorizonDate,
-                onAccountChanged: (id) =>
-                    setState(() => _selectedAccountId = id),
+                onAccountChanged: (id) => _selectAccount(id),
                 onMarginChanged: (value) {
                   final previous = settings.marginPercent;
                   final next = value.clamp(0, 50).toDouble();
@@ -274,8 +294,7 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                         account: account,
                         prognosis: prognosis.forAccount(account.id)!,
                         format: format,
-                        onTap: () =>
-                            setState(() => _selectedAccountId = account.id),
+                        onTap: () => _selectAccount(account.id),
                         selected: account.id == selectedId,
                       ),
                     )
@@ -286,8 +305,7 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                         account: account,
                         prognosis: prognosis.forAccount(account.id)!,
                         format: format,
-                        onTap: () =>
-                            setState(() => _selectedAccountId = account.id),
+                        onTap: () => _selectAccount(account.id),
                         selected: account.id == selectedId,
                       ),
                     )

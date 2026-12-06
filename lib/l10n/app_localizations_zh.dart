@@ -5135,4 +5135,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String sidebarUnfoldSection(String name) {
     return '展开$name';
   }
+
+  @override
+  String get mainAccounts => '主账户';
+
+  @override
+  String get mainAccountsSubtitle => '概览、预测和统计默认使用的账户';
+
+  @override
+  String get mainAccountsDefaultHint => '尚未选择，因此使用默认账户';
+
+  @override
+  String mainAccountsCombined(int count) {
+    return '主账户（$count个）';
+  }
+
+  @override
+  String get mainAccountsNoneToPick => '暂无您可查看的资产账户';
+
+  @override
+  String get mainAccountsOtherPersonHint => '只有当前登录的人或管理员可以更改这些设置';
 }

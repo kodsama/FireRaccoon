@@ -8,6 +8,7 @@ import '../l10n/app_localizations.dart';
 import '../l10n/fun_l10n.dart';
 import '../l10n/l10n_extensions.dart';
 import '../providers/data_providers.dart';
+import '../providers/main_accounts_provider.dart';
 import '../providers/selected_period_provider.dart';
 import '../widgets/period_selector.dart';
 import '../providers/people_providers.dart';
@@ -61,7 +62,10 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
     _opened ??= uri;
     _changed = _changed || uri != _opened;
     if (_changed) ref.read(statsLastLocationProvider).remember(uri);
-    final filters = StatsRoute.filtersFrom(GoRouterState.of(context));
+    final filters = StatsRoute.filtersFrom(GoRouterState.of(context))
+        .withMainAccounts({
+          for (final account in ref.watch(mainAccountsProvider)) account.name,
+        });
     final scope = StatsScope(period: selection, types: filters.types);
     final words = RouteQuery.searchFrom(uri);
     final transactionsAsync = ref.watch(statsTransactionsProvider(scope));
@@ -80,7 +84,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
         categories: filters.categories,
         tags: filters.tags,
         budgets: filters.budgets,
-        accounts: filters.accounts,
+        accounts: filters.scopedAccounts,
         words: words,
         grouping: overTime ? StatsGrouping.category : filters.grouping,
         interval: overTime ? interval : (monthly ? StatsInterval.month : null),
@@ -178,6 +182,13 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                   selected: filters.accounts,
                   onPicked: (names) => filters.location(accounts: names),
                 ),
+                if (filters.accounts.isEmpty)
+                  _AccountScopeButton(
+                    allAccounts: filters.allAccounts,
+                    onPicked: (all) => context.goPreservingSearch(
+                      filters.location(allAccounts: all),
+                    ),
+                  ),
               ],
             ),
             const SizedBox(height: 24),
@@ -237,7 +248,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
         displayLabelOrUnknown(category, l10n),
       ...filters.tags,
       ...filters.budgets,
-      ...filters.accounts,
+      ...filters.scopedAccounts,
       if (words != null) '"$words"',
     ];
     return parts.join(' · ');
@@ -260,7 +271,7 @@ String _transactionsFor(
     tags: tag != null ? [tag] : filters.tags,
     budgets: budget != null ? [budget] : filters.budgets,
     type: type ?? filters.singleType ?? TransactionTypeFilter.all,
-    accounts: account != null ? [account] : filters.accounts.toList(),
+    accounts: account != null ? [account] : filters.scopedAccounts.toList(),
   );
 }
 
@@ -323,7 +334,7 @@ class _StatsBodyState extends State<_StatsBody> {
       widget.filters.categories.map(categoryGroupKey).toSet(),
     StatsGrouping.tag => widget.filters.tags,
     StatsGrouping.budget => widget.filters.budgets,
-    StatsGrouping.account => widget.filters.accounts,
+    StatsGrouping.account => widget.filters.scopedAccounts,
     StatsGrouping.payee || StatsGrouping.time => const {},
   };
 
@@ -1130,6 +1141,39 @@ class _TypeToggles extends StatelessWidget {
             },
           ),
       ],
+    );
+  }
+}
+
+/// Picks what Stats counts when no account is named: the main accounts, or
+/// every account. Shown only while no account is picked by name.
+class _AccountScopeButton extends StatelessWidget {
+  final bool allAccounts;
+  final void Function(bool all) onPicked;
+
+  const _AccountScopeButton({
+    required this.allAccounts,
+    required this.onPicked,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return PopupMenuButton<bool>(
+      tooltip: l10n.mainAccounts,
+      initialValue: allAccounts,
+      onSelected: onPicked,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      itemBuilder: (_) => [
+        PopupMenuItem(value: false, child: Text(l10n.mainAccounts)),
+        PopupMenuItem(value: true, child: Text(l10n.allAccounts)),
+      ],
+      child: FilterPill(
+        icon: LucideIcons.star,
+        label: allAccounts ? l10n.allAccounts : l10n.mainAccounts,
+        tooltip: l10n.mainAccounts,
+        active: allAccounts,
+      ),
     );
   }
 }

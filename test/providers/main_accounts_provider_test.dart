@@ -1,0 +1,275 @@
+import 'package:material_ui/material_ui.dart' show ThemeMode;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_secure_storage/test/test_flutter_secure_storage_platform.dart';
+import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage_platform_interface.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:fireraccoon/models/people_models.dart';
+import 'package:fireraccoon/providers/data_providers.dart';
+import 'package:fireraccoon/providers/main_accounts_provider.dart';
+import 'package:fireraccoon/providers/people_providers.dart';
+import 'package:fireraccoon/providers/theme_provider.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
+
+import '../helpers/fake_biometric_auth.dart';
+import '../helpers/fixed_accounts_notifier.dart';
+import '../helpers/fixed_transactions_notifier.dart';
+import '../helpers/password_cost.dart';
+
+Account _account(
+  String id, {
+  String role = 'savingAsset',
+  double balance = 0,
+}) => Account(
+  id: id,
+  name: 'Account $id',
+  type: 'asset',
+  role: role,
+  currentBalance: balance,
+  currencySymbol: '€',
+  currencyCode: 'EUR',
+);
+
+Transaction _from(String accountId) => Transaction(
+  id: 't-$accountId-${DateTime.now().microsecondsSinceEpoch}',
+  type: 'withdrawal',
+  date: DateTime(2026, 12, 1),
+  amount: 1,
+  description: 'x',
+  sourceId: accountId,
+  sourceName: accountId,
+  destinationName: 'Shop',
+  categoryName: 'Food',
+  currencySymbol: '€',
+  currencyCode: 'EUR',
+);
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() {
+    FlutterSecureStoragePlatform.instance = TestFlutterSecureStoragePlatform(
+      {},
+    );
+  });
+
+  /// Builds a container with the given accounts and transactions, and with
+  /// people on or off as the test needs.
+  Future<ProviderContainer> buildContainer({
+    required List<Account> accounts,
+    List<Transaction> transactions = const [],
+    Map<String, Object> prefs = const {},
+  }) async {
+    SharedPreferences.setMockInitialValues(prefs);
+    final sharedPrefs = await SharedPreferences.getInstance();
+    final container = ProviderContainer(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(sharedPrefs),
+        peopleProvider.overrideWith(
+          () => PeopleNotifier(
+            storage: const FlutterSecureStorage(),
+            biometricAuth: FakeBiometricAuth(),
+            pbkdf2Iterations: kTestPbkdf2Iterations,
+          ),
+        ),
+        accountsProvider.overrideWith(() => FixedAccountsNotifier(accounts)),
+        transactionsProvider.overrideWith(
+          () => FixedTransactionsNotifier(transactions),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.listen(peopleProvider, (_, _) {});
+    await container.read(accountsProvider.future);
+    await container.read(transactionsProvider.future);
+    await _waitHydrated(container);
+    return container;
+  }
+
+  group('main accounts per person', () {
+    late ProviderContainer container;
+
+    setUp(() async {
+      container = await buildContainer(
+        accounts: [
+          _account('everyday', role: 'defaultAsset'),
+          _account('alex-savings', role: 'savingAsset'),
+          _account('bob-wallet', role: 'savingAsset'),
+        ],
+      );
+      final people = container.read(peopleProvider.notifier);
+      final alex = await people.addPerson(name: 'Alex', colorValue: 0xFF3B82F6);
+      final bob = await people.addPerson(name: 'Bob', colorValue: 0xFF10B981);
+      await people.setAccountOwners('alex-savings', ownerIds: [alex.id]);
+      await people.setAccountOwners('bob-wallet', ownerIds: [bob.id]);
+      await people.selectPerson(alex.id);
+    });
+
+    test('each person keeps their own picks', () async {
+      await container.read(mainAccountsActionsProvider).setPicked([
+        'alex-savings',
+      ]);
+      expect(_ids(container), ['alex-savings']);
+
+      await container
+          .read(peopleProvider.notifier)
+          .selectPerson(_personId(container, 'Bob'));
+      await container.read(mainAccountsActionsProvider).setPicked([
+        'bob-wallet',
+      ]);
+      expect(_ids(container), ['bob-wallet']);
+
+      await container
+          .read(peopleProvider.notifier)
+          .selectPerson(_personId(container, 'Alex'));
+      expect(_ids(container), ['alex-savings']);
+    });
+
+    test('a person is only offered accounts they can see', () async {
+      await container
+          .read(peopleProvider.notifier)
+          .selectPerson(_personId(container, 'Bob'));
+      final offered = container
+          .read(mainAccountCandidatesProvider)
+          .map((a) => a.id);
+      expect(offered, containsAll(['everyday', 'bob-wallet']));
+      expect(offered, isNot(contains('alex-savings')));
+    });
+
+    test('an account picked by someone else does not come through', () async {
+      await container.read(mainAccountsActionsProvider).setPicked([
+        'alex-savings',
+      ]);
+
+      await container
+          .read(peopleProvider.notifier)
+          .selectPerson(_personId(container, 'Bob'));
+      expect(_ids(container), ['everyday']);
+    });
+
+    test('viewing another person narrows to their accounts only', () async {
+      await container
+          .read(peopleProvider.notifier)
+          .selectPerson(_personId(container, 'Bob'));
+      await container.read(mainAccountsActionsProvider).setPicked([
+        'bob-wallet',
+      ]);
+
+      // Alex is signed in and looks at Bob's view: Bob's pick is Bob's
+      // account, and Alex does not hold a share of it, so it stays out.
+      await container
+          .read(peopleProvider.notifier)
+          .selectPerson(_personId(container, 'Alex'));
+      container
+          .read(activePersonFilterProvider.notifier)
+          .setPersonFilter(_personId(container, 'Bob'));
+      expect(_ids(container), ['everyday']);
+    });
+
+    test('a theme change keeps the picks stored with the person', () async {
+      await container.read(mainAccountsActionsProvider).setPicked([
+        'alex-savings',
+      ]);
+
+      container.read(themeProvider.notifier).setThemeMode(ThemeMode.dark);
+      await _settle();
+
+      final alex = container.read(currentPersonProvider)!;
+      expect(alex.preferences.mainAccountIds, ['alex-savings']);
+      expect(alex.preferences.themeModeName, ThemeMode.dark.name);
+    });
+
+    test('picks survive the export and import round trip', () async {
+      await container.read(mainAccountsActionsProvider).setPicked([
+        'alex-savings',
+      ]);
+      final alex = container.read(currentPersonProvider)!;
+
+      final restored = Person.fromJson(alex.toJson());
+      expect(restored.preferences.mainAccountIds, ['alex-savings']);
+    });
+  });
+
+  group('main accounts without people', () {
+    test('picks are kept on the device', () async {
+      final container = await buildContainer(
+        accounts: [
+          _account('everyday', role: 'defaultAsset'),
+          _account('holiday'),
+        ],
+      );
+
+      await container.read(mainAccountsActionsProvider).setPicked(['holiday']);
+      expect(_ids(container), ['holiday']);
+
+      final prefs = container.read(sharedPreferencesProvider);
+      expect(prefs.getStringList(kDeviceMainAccountIdsKey), ['holiday']);
+    });
+  });
+
+  group('main accounts default and balance', () {
+    test(
+      'nothing picked uses the default account with most transactions',
+      () async {
+        final container = await buildContainer(
+          accounts: [
+            _account('quiet', role: 'defaultAsset'),
+            _account('busy', role: 'defaultAsset'),
+            _account('savings', role: 'savingAsset'),
+          ],
+          transactions: [
+            _from('busy'),
+            _from('busy'),
+            _from('quiet'),
+            for (var i = 0; i < 5; i++) _from('savings'),
+          ],
+        );
+
+        expect(_ids(container), ['busy']);
+      },
+    );
+
+    test('several picks sum into one combined balance', () async {
+      final container = await buildContainer(
+        accounts: [
+          _account('everyday', role: 'defaultAsset', balance: 100),
+          _account('holiday', balance: 250),
+          _account('rainy-day', balance: 40),
+        ],
+      );
+
+      await container.read(mainAccountsActionsProvider).setPicked([
+        'everyday',
+        'holiday',
+      ]);
+
+      expect(_ids(container), ['everyday', 'holiday']);
+      expect(container.read(mainAccountsBalanceProvider), 350);
+    });
+  });
+}
+
+List<String> _ids(ProviderContainer container) => [
+  for (final account in container.read(mainAccountsProvider)) account.id,
+];
+
+String _personId(ProviderContainer container, String name) => container
+    .read(peopleSettingsProvider)
+    .people
+    .firstWhere((person) => person.name == name)
+    .id;
+
+Future<void> _waitHydrated(ProviderContainer container) async {
+  for (var i = 0; i < 40; i++) {
+    if (container.read(peopleProvider).isHydrated) return;
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+  }
+  fail('people provider never hydrated');
+}
+
+Future<void> _settle() async {
+  for (var i = 0; i < 10; i++) {
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+  }
+}

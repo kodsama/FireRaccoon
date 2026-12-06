@@ -47,7 +47,18 @@ class StatsRouteFilters {
   final Set<String> categories;
   final Set<String> tags;
   final Set<String> budgets;
+
+  /// Explicit account picks. Empty leaves the account scope to [allAccounts]
+  /// or to the main accounts, see [scopedAccounts].
   final Set<String> accounts;
+
+  /// Set from the link when the page should count every account rather than
+  /// the main ones. Ignored once [accounts] names some.
+  final bool allAccounts;
+
+  /// Names of the main accounts, resolved from the signed-in person's picks
+  /// by the page rather than read from the link. The default account scope.
+  final Set<String> mainAccounts;
 
   /// How the page is laid out rather than what it counts, so clearing the
   /// filters leaves these alone. A `null` [interval] follows the period.
@@ -65,6 +76,8 @@ class StatsRouteFilters {
     this.tags = const {},
     this.budgets = const {},
     this.accounts = const {},
+    this.allAccounts = false,
+    this.mainAccounts = const {},
     this.grouping = StatsGrouping.category,
     this.interval,
     this.chart,
@@ -73,6 +86,29 @@ class StatsRouteFilters {
   });
 
   bool get overTime => grouping == StatsGrouping.time;
+
+  /// The account names the page counts: the explicit picks, else every
+  /// account when asked for, else the main accounts.
+  Set<String> get scopedAccounts {
+    if (accounts.isNotEmpty) return accounts;
+    return allAccounts ? const {} : mainAccounts;
+  }
+
+  /// This view with the main account names it should default to.
+  StatsRouteFilters withMainAccounts(Set<String> names) => StatsRouteFilters(
+    types: types,
+    categories: categories,
+    tags: tags,
+    budgets: budgets,
+    accounts: accounts,
+    allAccounts: allAccounts,
+    mainAccounts: names,
+    grouping: grouping,
+    interval: interval,
+    chart: chart,
+    split: split,
+    showNet: showNet,
+  );
 
   /// The charts [grouping] can be drawn as, the default first.
   List<StatsChart> get charts => overTime ? _timeCharts : _breakdownCharts;
@@ -94,6 +130,7 @@ class StatsRouteFilters {
       tags.isNotEmpty ||
       budgets.isNotEmpty ||
       accounts.isNotEmpty ||
+      allAccounts ||
       !_sameTypes(types, defaultTypes);
 
   /// This view with the named filters changed and the rest kept.
@@ -105,6 +142,7 @@ class StatsRouteFilters {
     Set<String>? tags,
     Set<String>? budgets,
     Set<String>? accounts,
+    bool? allAccounts,
     StatsGrouping? grouping,
     StatsInterval? interval,
     bool autoInterval = false,
@@ -124,6 +162,7 @@ class StatsRouteFilters {
       tags: tags ?? this.tags,
       budgets: budgets ?? this.budgets,
       accounts: accounts ?? this.accounts,
+      allAccounts: allAccounts ?? this.allAccounts,
       grouping: grouping ?? this.grouping,
       interval: autoInterval ? null : (interval ?? this.interval),
       chart: chart ?? (crossed ? null : this.chart),
@@ -154,6 +193,7 @@ class StatsRoute {
     Iterable<String> tags = const [],
     Iterable<String> budgets = const [],
     Iterable<String> accounts = const [],
+    bool allAccounts = false,
     StatsGrouping grouping = StatsGrouping.category,
     StatsInterval? interval,
     StatsChart? chart,
@@ -170,6 +210,7 @@ class StatsRoute {
       'tag': tags,
       'budget': budgets,
       'account': accounts,
+      'accountScope': allAccounts ? 'all' : null,
       'view': grouping == StatsGrouping.category ? null : grouping.name,
       'interval': interval?.name,
       'chart': chart?.name,
@@ -217,6 +258,7 @@ class StatsRoute {
       tags: RouteQuery.values(uri, 'tag'),
       budgets: RouteQuery.values(uri, 'budget'),
       accounts: RouteQuery.values(uri, 'account'),
+      allAccounts: RouteQuery.param(uri, 'accountScope') == 'all',
       grouping: RouteQuery.enumFrom(
         uri,
         'view',

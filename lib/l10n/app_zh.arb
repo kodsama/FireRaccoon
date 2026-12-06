@@ -2531,5 +2531,11 @@
   "sidebarCustomize": "自定义侧边栏",
   "sidebarHidden": "已隐藏{name}",
   "sidebarFoldSection": "折叠{name}",
-  "sidebarUnfoldSection": "展开{name}"
+  "sidebarUnfoldSection": "展开{name}",
+  "mainAccounts": "主账户",
+  "mainAccountsSubtitle": "概览、预测和统计默认使用的账户",
+  "mainAccountsDefaultHint": "尚未选择，因此使用默认账户",
+  "mainAccountsCombined": "主账户（{count}个）",
+  "mainAccountsNoneToPick": "暂无您可查看的资产账户",
+  "mainAccountsOtherPersonHint": "只有当前登录的人或管理员可以更改这些设置"
 }

@@ -5333,4 +5333,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String sidebarUnfoldSection(String name) {
     return 'Unfold $name';
   }
+
+  @override
+  String get mainAccounts => 'Main accounts';
+
+  @override
+  String get mainAccountsSubtitle =>
+      'The accounts the overview, Ahead and Stats start from';
+
+  @override
+  String get mainAccountsDefaultHint =>
+      'Nothing picked yet, so your default account is used';
+
+  @override
+  String mainAccountsCombined(int count) {
+    return 'Main accounts ($count)';
+  }
+
+  @override
+  String get mainAccountsNoneToPick => 'No asset accounts you can see yet';
+
+  @override
+  String get mainAccountsOtherPersonHint =>
+      'Only the signed-in person or an admin can change these';
 }

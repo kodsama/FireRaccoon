@@ -195,4 +195,48 @@ void main() {
       expect(next.categories, {'Food'});
     });
   });
+
+  group('StatsRouteFilters account scope', () {
+    test('counts the main accounts when no account is named', () {
+      const filters = StatsRouteFilters(mainAccounts: {'Everyday'});
+      expect(filters.scopedAccounts, {'Everyday'});
+      expect(filters.hasActiveFilters, isFalse);
+    });
+
+    test('a named account takes the place of the main accounts', () {
+      const filters = StatsRouteFilters(
+        accounts: {'Holiday fund'},
+        mainAccounts: {'Everyday'},
+      );
+      expect(filters.scopedAccounts, {'Holiday fund'});
+    });
+
+    test('all accounts lifts the main accounts and counts as a filter', () {
+      final filters = StatsRoute.filtersFromUri(
+        Uri.parse(StatsRoute.location(allAccounts: true)),
+      ).withMainAccounts({'Everyday'});
+      expect(filters.allAccounts, isTrue);
+      expect(filters.scopedAccounts, isEmpty);
+      expect(filters.hasActiveFilters, isTrue);
+    });
+
+    test('the default scope stays out of the link', () {
+      expect(StatsRoute.location(), '/stats');
+      expect(
+        StatsRoute.location(allAccounts: true),
+        contains('accountScope=all'),
+      );
+    });
+
+    test('clearing the filters returns to the main accounts', () {
+      final filters = StatsRoute.filtersFromUri(
+        Uri.parse(StatsRoute.location(allAccounts: true)),
+      );
+      final cleared = StatsRoute.filtersFromUri(
+        Uri.parse(filters.clearedLocation),
+      ).withMainAccounts({'Everyday'});
+      expect(cleared.allAccounts, isFalse);
+      expect(cleared.scopedAccounts, {'Everyday'});
+    });
+  });
 }

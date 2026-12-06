@@ -9153,6 +9153,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unfold {name}'**
   String sidebarUnfoldSection(String name);
+
+  /// No description provided for @mainAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Main accounts'**
+  String get mainAccounts;
+
+  /// No description provided for @mainAccountsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The accounts the overview, Ahead and Stats start from'**
+  String get mainAccountsSubtitle;
+
+  /// No description provided for @mainAccountsDefaultHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing picked yet, so your default account is used'**
+  String get mainAccountsDefaultHint;
+
+  /// No description provided for @mainAccountsCombined.
+  ///
+  /// In en, this message translates to:
+  /// **'Main accounts ({count})'**
+  String mainAccountsCombined(int count);
+
+  /// No description provided for @mainAccountsNoneToPick.
+  ///
+  /// In en, this message translates to:
+  /// **'No asset accounts you can see yet'**
+  String get mainAccountsNoneToPick;
+
+  /// No description provided for @mainAccountsOtherPersonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the signed-in person or an admin can change these'**
+  String get mainAccountsOtherPersonHint;
 }
 
 class _AppLocalizationsDelegate

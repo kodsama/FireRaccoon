@@ -1,18 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 import '../theme/app_theme.dart';
 
-/// The account a household spends from day to day: the first active asset
-/// account Firefly marks as a default (checking) account. Null when none is.
-Account? everydayAccountOf(List<Account> assetAccounts) {
-  for (final account in assetAccounts) {
-    if (account.role == 'defaultAsset') return account;
-  }
-  return null;
-}
-
-/// Balance of the everyday account, with what sits in savings under it on
+/// Balance of the main accounts, with what sits in savings under it on
 /// desktop, or with the safe-to-spend line on phone where that line is the
 /// point of the card.
 class EverydayBalanceHero extends StatelessWidget {

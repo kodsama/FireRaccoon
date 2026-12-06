@@ -135,6 +135,53 @@ void main() {
     expect(find.text('Mid next month'), findsWidgets);
   });
 
+  testWidgets('ahead opens on the first main account when none is remembered', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    // The default account is Everyday, since it has the transactions, so
+    // opening on Holiday fund can only come from the main account pick.
+    final accounts = [
+      _account(id: '1', name: 'Everyday'),
+      _account(id: '2', name: 'Holiday fund'),
+    ];
+    final transactions = [_tx('Everyday')];
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const PrognosisScreen(),
+        fireflyService: FakeFireflyService(
+          accounts: accounts,
+          transactions: transactions,
+          transactionPages: {
+            1: TransactionPageResult(
+              transactions: transactions,
+              currentPage: 1,
+              totalPages: 1,
+              total: transactions.length,
+            ),
+          },
+        ),
+        viewMode: ViewMode.compact,
+        prefsValues: const {
+          'isRaccoonMode': false,
+          'main_account_ids': ['2'],
+        },
+      ),
+    );
+    await pumpScreen(tester);
+
+    expect(
+      tester
+          .widget<DropdownMenu<String>>(find.byType(DropdownMenu<String>))
+          .controller!
+          .text,
+      'Holiday fund',
+    );
+  });
+
   testWidgets('the account dropdown opens, filters, and selects', (
     tester,
   ) async {
@@ -199,6 +246,9 @@ void main() {
       tester.widget<DropdownMenu<String>>(picker).controller!.text,
       'Holiday fund',
     );
+    // Remembered, so Ahead opens on it next time.
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('aheadAccount'), '2');
   });
 
   testWidgets('a tag can be left out of the forecast and put back', (

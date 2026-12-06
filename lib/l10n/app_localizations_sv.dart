@@ -5340,4 +5340,27 @@ class AppLocalizationsSv extends AppLocalizations {
   String sidebarUnfoldSection(String name) {
     return 'Fäll ut $name';
   }
+
+  @override
+  String get mainAccounts => 'Huvudkonton';
+
+  @override
+  String get mainAccountsSubtitle =>
+      'Kontona som översikt, Framöver och Statistik utgår från';
+
+  @override
+  String get mainAccountsDefaultHint =>
+      'Inga valda ännu, så standardkontot används';
+
+  @override
+  String mainAccountsCombined(int count) {
+    return 'Huvudkonton ($count)';
+  }
+
+  @override
+  String get mainAccountsNoneToPick => 'Inga tillgångskonton som du kan se än';
+
+  @override
+  String get mainAccountsOtherPersonHint =>
+      'Bara den inloggade personen eller en administratör kan ändra detta';
 }
