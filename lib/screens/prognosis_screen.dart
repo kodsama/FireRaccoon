@@ -42,12 +42,21 @@ class PrognosisView extends ConsumerStatefulWidget {
 
 class _PrognosisViewState extends ConsumerState<PrognosisView> {
   static const _cushionKey = 'aheadCushion';
+  static const _accountKey = 'aheadAccount';
 
-  String? _selectedAccountId;
+  late String? _selectedAccountId = ref
+      .read(sharedPreferencesProvider)
+      .getString(_accountKey);
   late double? _cushion = ref
       .read(sharedPreferencesProvider)
       .getDouble(_cushionKey);
   AheadWhatIf? _whatIf;
+
+  void _selectAccount(String? id) {
+    if (id == null) return;
+    setState(() => _selectedAccountId = id);
+    ref.read(sharedPreferencesProvider).setString(_accountKey, id);
+  }
 
   void _setCushion(double? value) {
     setState(() => _cushion = value);
@@ -98,8 +107,16 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
             .where((jar) => jar.active)
             .toList();
         final visibleAccounts = _visibleAccounts(accounts, prognosis);
+        final saved = visibleAccounts
+            .where((a) => a.id == _selectedAccountId)
+            .firstOrNull;
         final selectedId =
-            _selectedAccountId ?? visibleAccounts.firstOrNull?.id;
+            (saved ??
+                    defaultForecastAccount(
+                      visibleAccounts,
+                      ref.watch(transactionsProvider).value ?? const [],
+                    ))
+                ?.id;
         final selected = selectedId == null
             ? null
             : prognosis.forAccount(selectedId);
@@ -152,8 +169,7 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                 marginPercent: settings.marginPercent,
                 horizon: settings.horizon,
                 customHorizonDate: settings.customHorizonDate,
-                onAccountChanged: (id) =>
-                    setState(() => _selectedAccountId = id),
+                onAccountChanged: (id) => _selectAccount(id),
                 onMarginChanged: (value) {
                   final previous = settings.marginPercent;
                   final next = value.clamp(0, 50).toDouble();
@@ -274,8 +290,7 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                         account: account,
                         prognosis: prognosis.forAccount(account.id)!,
                         format: format,
-                        onTap: () =>
-                            setState(() => _selectedAccountId = account.id),
+                        onTap: () => _selectAccount(account.id),
                         selected: account.id == selectedId,
                       ),
                     )
@@ -286,8 +301,7 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                         account: account,
                         prognosis: prognosis.forAccount(account.id)!,
                         format: format,
-                        onTap: () =>
-                            setState(() => _selectedAccountId = account.id),
+                        onTap: () => _selectAccount(account.id),
                         selected: account.id == selectedId,
                       ),
                     )
@@ -1734,4 +1748,25 @@ class _JarsPanel extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The account Ahead opens on before one has been picked: the Firefly default
+/// account that sees the most transactions, as the one money moves through.
+/// Without a default account, the busiest of [accounts].
+Account? defaultForecastAccount(
+  List<Account> accounts,
+  List<Transaction> transactions,
+) {
+  final defaults = accounts.where((a) => a.role == 'defaultAsset').toList();
+  final candidates = defaults.isEmpty ? accounts : defaults;
+  if (candidates.isEmpty) return null;
+  final counts = <String, int>{};
+  for (final t in transactions) {
+    for (final id in {t.sourceId, t.destinationId}) {
+      if (id != null) counts[id] = (counts[id] ?? 0) + 1;
+    }
+  }
+  return candidates.reduce(
+    (best, a) => (counts[a.id] ?? 0) > (counts[best.id] ?? 0) ? a : best,
+  );
 }
