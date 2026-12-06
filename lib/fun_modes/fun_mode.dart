@@ -1,2 +1,21 @@
-/// Playful overlay themes — Raccoon Mode today, Christmas & birthdays tomorrow.
-enum FunMode { none, raccoon, christmas, birthday }
+/// Playful overlay themes: user-picked modes, then seasonal defaults chosen by date.
+enum FunMode {
+  none,
+  raccoon,
+  christmas,
+  birthday,
+  semla,
+  valentine,
+  easter,
+  waffle,
+  earthDay,
+  valborg,
+  nationalDay,
+  pride,
+  midsummer,
+  kraftskiva,
+  autumn,
+  cinnamonBun,
+  halloween,
+  newYear,
+}
