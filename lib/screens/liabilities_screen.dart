@@ -13,6 +13,7 @@ import '../router/transactions_route.dart';
 import '../widgets/account_edit_dialog.dart';
 import '../widgets/account_list_panel.dart' show confirmDeleteAccount;
 import '../widgets/debt_free_plan_card.dart';
+import '../widgets/card_payment_section.dart';
 import '../widgets/liability_card.dart';
 import '../widgets/entity_screen_header.dart';
 import '../widgets/show_inactive_accounts_toggle.dart';
@@ -128,6 +129,12 @@ class LiabilitiesScreen extends ConsumerWidget {
                                 fixedRate: fixedRates[account.id],
                                 paidInFullMonths:
                                     paidInFullMonths[account.id] ?? 0,
+                                paymentSection: isCreditCardAccount(account)
+                                    ? CardPaymentSection(
+                                        card: account,
+                                        format: format,
+                                      )
+                                    : null,
                                 onEdit: () => showAccountEditDialog(
                                   context: context,
                                   ref: ref,

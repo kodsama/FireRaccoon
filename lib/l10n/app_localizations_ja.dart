@@ -5260,4 +5260,40 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get liabilityFixedRateClear => 'クリア';
+
+  @override
+  String cardPaymentExpected(String amount, String date, String account) {
+    return '$dateに$accountから$amountを支払う予定';
+  }
+
+  @override
+  String cardPaymentNothingYet(String account) {
+    return '$accountからの支払いはまだありません';
+  }
+
+  @override
+  String get cardPaymentChoose => 'このカードを支払う口座を選んでください';
+
+  @override
+  String get cardPaymentChange => '変更';
+
+  @override
+  String get cardPaymentCount => '予測に含める';
+
+  @override
+  String get cardPaymentPickTitle => 'このカードの支払い元';
+
+  @override
+  String get cardPaymentMonthEnd => '支払日が未設定のため月末扱いです';
+
+  @override
+  String cardPaymentUpcomingRow(String card) {
+    return '$cardへの支払い予定';
+  }
+
+  @override
+  String get cardPaymentExpectedTag => '予定';
+
+  @override
+  String get cardPaymentExpectedNotCounted => '予定、予測に含まず';
 }

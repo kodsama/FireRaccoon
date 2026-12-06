@@ -2579,5 +2579,42 @@
   "liabilityFixedRateEndsLabel": "固定利率结束日",
   "liabilityFixedRateAfterLabel": "之后的利率(%)",
   "liabilityFixedRateNotSet": "未设置",
-  "liabilityFixedRateClear": "清除"
+  "liabilityFixedRateClear": "清除",
+  "cardPaymentExpected": "{date}从{account}预计付款{amount}",
+  "@cardPaymentExpected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentNothingYet": "暂时无需从{account}付款",
+  "@cardPaymentNothingYet": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentChoose": "选择为此卡付款的账户",
+  "cardPaymentChange": "更改",
+  "cardPaymentCount": "计入预测",
+  "cardPaymentPickTitle": "此卡的付款账户",
+  "cardPaymentMonthEnd": "未设置还款日，因此按月末计算",
+  "cardPaymentUpcomingRow": "预计向{card}付款",
+  "@cardPaymentUpcomingRow": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentExpectedTag": "预计",
+  "cardPaymentExpectedNotCounted": "预计，未计入"
 }

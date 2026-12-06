@@ -63,5 +63,6 @@ export 'utils/credit_card_payback.dart';
 export 'utils/debt_free_plan.dart';
 export 'utils/liability_payoff.dart';
 export 'utils/card_payment_streak.dart';
+export 'utils/card_payment_projection.dart';
 export 'services/reconciliation_service.dart';
 export 'services/tag_merge_service.dart';

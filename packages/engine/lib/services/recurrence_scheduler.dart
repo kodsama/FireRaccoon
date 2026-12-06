@@ -21,6 +21,7 @@ class ScheduledCashFlow {
   final String? categoryName;
   final List<String> tags;
   final String? notes;
+  final bool countedInForecast;
 
   const ScheduledCashFlow({
     required this.date,
@@ -39,6 +40,7 @@ class ScheduledCashFlow {
     this.categoryName,
     this.tags = const [],
     this.notes,
+    this.countedInForecast = true,
   });
 }
 

@@ -4,6 +4,7 @@ import '../models/bill.dart';
 import '../models/recurrence.dart';
 import '../models/transaction.dart';
 import '../utils/account_balance.dart';
+import '../utils/card_payment_projection.dart';
 import '../utils/transaction_filters.dart';
 import 'recurrence_scheduler.dart';
 
@@ -37,6 +38,7 @@ class AccountPrognosisService {
     required List<Bill> bills,
     required List<Recurrence> recurrences,
     PrognosisOptions options = const PrognosisOptions(),
+    List<CardPaymentProjection> cardPayments = const [],
   }) {
     final reference = options.reference ?? DateTime.now();
     final endOfThisMonth = prognosisHorizonEnd(
@@ -69,6 +71,7 @@ class AccountPrognosisService {
       endOfNextMonth: endOfNextMonth,
       horizonEnd: horizonEnd,
       options: options,
+      cardPayments: cardPayments,
     );
   }
 
@@ -84,6 +87,7 @@ class AccountPrognosisService {
     required DateTime endOfNextMonth,
     required DateTime horizonEnd,
     required PrognosisOptions options,
+    required List<CardPaymentProjection> cardPayments,
   }) {
     final accountsById = {for (final account in accounts) account.id: account};
     final accountsByName = {
@@ -111,6 +115,7 @@ class AccountPrognosisService {
         rangeStart: rangeStart,
         rangeEnd: flowHorizonEnd,
       ),
+      ..._cardPaymentFlows(cardPayments),
     ];
 
     final dedupedFlows = _dedupeFlows(flows);
@@ -159,6 +164,7 @@ class AccountPrognosisService {
                 description: flow.description,
                 source: _flowSource(flow),
                 isCreditCardRelated: isCcRelated,
+                counted: flow.countedInForecast,
               ),
             );
       }
@@ -174,7 +180,10 @@ class AccountPrognosisService {
           final sorted = [...events]..sort((a, b) => a.date.compareTo(b.date));
           final rawTimeline = _buildTimelineRaw(
             startBalance: currentBalance,
-            events: sorted,
+            events: [
+              for (final event in sorted)
+                if (event.counted) event,
+            ],
             rangeStart: prognosisStartOfDay(reference),
             rangeEnd: horizonEnd,
           );
@@ -707,6 +716,28 @@ List<ScheduledCashFlow> _billFlows({
   return flows;
 }
 
+/// One flow per projected card payment, dated on its statement's payment day.
+///
+/// The description is the card's name: the screen words the row, because it
+/// is the only one that knows the language.
+List<ScheduledCashFlow> _cardPaymentFlows(
+  List<CardPaymentProjection> projections,
+) => [
+  for (final projection in projections)
+    ScheduledCashFlow(
+      date: projection.paymentDate,
+      description: projection.cardName,
+      transactionType: 'transfer',
+      sourceId: projection.paybackAccountId,
+      sourceName: projection.paybackAccountName,
+      destinationName: projection.cardName,
+      destinationId: projection.cardId,
+      amount: projection.amount,
+      source: ScheduledFlowSource.cardPayment,
+      countedInForecast: projection.countedInForecast,
+    ),
+];
+
 Map<String, BillAccountTemplate> _inferBillTemplates(
   List<Transaction> transactions,
   List<Account> accounts,
@@ -804,7 +835,8 @@ List<ScheduledCashFlow> _dedupeFlows(List<ScheduledCashFlow> flows) {
 int _flowPriority(ScheduledCashFlow flow) {
   if (flow.source == ScheduledFlowSource.transaction) return 0;
   if (flow.source == ScheduledFlowSource.recurrence) return 1;
-  return 2;
+  if (flow.source == ScheduledFlowSource.bill) return 2;
+  return 3;
 }
 
 String _flowKey(ScheduledCashFlow flow) {
@@ -891,6 +923,7 @@ PrognosisEventSource _flowSource(ScheduledCashFlow flow) {
   return switch (flow.source) {
     ScheduledFlowSource.recurrence => PrognosisEventSource.recurrence,
     ScheduledFlowSource.bill => PrognosisEventSource.bill,
+    ScheduledFlowSource.cardPayment => PrognosisEventSource.cardPayment,
     ScheduledFlowSource.transaction =>
       PrognosisEventSource.scheduledTransaction,
   };

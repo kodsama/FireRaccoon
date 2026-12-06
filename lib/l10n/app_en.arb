@@ -3621,5 +3621,42 @@
   "liabilityFixedRateEndsLabel": "Fixed rate ends",
   "liabilityFixedRateAfterLabel": "Rate after it (%)",
   "liabilityFixedRateNotSet": "Not set",
-  "liabilityFixedRateClear": "Clear"
+  "liabilityFixedRateClear": "Clear",
+  "cardPaymentExpected": "Expected payment {amount} on {date} from {account}",
+  "@cardPaymentExpected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentNothingYet": "Nothing to pay yet from {account}",
+  "@cardPaymentNothingYet": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentChoose": "Choose the account that pays this card",
+  "cardPaymentChange": "Change",
+  "cardPaymentCount": "Count in forecast",
+  "cardPaymentPickTitle": "Pays this card from",
+  "cardPaymentMonthEnd": "No payment day is set, so it falls on month end",
+  "cardPaymentUpcomingRow": "Expected payment to {card}",
+  "@cardPaymentUpcomingRow": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentExpectedTag": "Expected",
+  "cardPaymentExpectedNotCounted": "Expected, not counted"
 }

@@ -2579,5 +2579,42 @@
   "liabilityFixedRateEndsLabel": "Bunden ränta slutar",
   "liabilityFixedRateAfterLabel": "Ränta efteråt (%)",
   "liabilityFixedRateNotSet": "Inte angiven",
-  "liabilityFixedRateClear": "Rensa"
+  "liabilityFixedRateClear": "Rensa",
+  "cardPaymentExpected": "Förväntad betalning {amount} {date} från {account}",
+  "@cardPaymentExpected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentNothingYet": "Inget att betala än från {account}",
+  "@cardPaymentNothingYet": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentChoose": "Välj kontot som betalar det här kortet",
+  "cardPaymentChange": "Ändra",
+  "cardPaymentCount": "Räkna med i prognosen",
+  "cardPaymentPickTitle": "Betalas från",
+  "cardPaymentMonthEnd": "Ingen betaldag är satt, så den infaller sista dagen i månaden",
+  "cardPaymentUpcomingRow": "Förväntad betalning till {card}",
+  "@cardPaymentUpcomingRow": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentExpectedTag": "Förväntad",
+  "cardPaymentExpectedNotCounted": "Förväntad, räknas inte med"
 }

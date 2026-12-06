@@ -5452,4 +5452,41 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get liabilityFixedRateClear => 'Rensa';
+
+  @override
+  String cardPaymentExpected(String amount, String date, String account) {
+    return 'Förväntad betalning $amount $date från $account';
+  }
+
+  @override
+  String cardPaymentNothingYet(String account) {
+    return 'Inget att betala än från $account';
+  }
+
+  @override
+  String get cardPaymentChoose => 'Välj kontot som betalar det här kortet';
+
+  @override
+  String get cardPaymentChange => 'Ändra';
+
+  @override
+  String get cardPaymentCount => 'Räkna med i prognosen';
+
+  @override
+  String get cardPaymentPickTitle => 'Betalas från';
+
+  @override
+  String get cardPaymentMonthEnd =>
+      'Ingen betaldag är satt, så den infaller sista dagen i månaden';
+
+  @override
+  String cardPaymentUpcomingRow(String card) {
+    return 'Förväntad betalning till $card';
+  }
+
+  @override
+  String get cardPaymentExpectedTag => 'Förväntad';
+
+  @override
+  String get cardPaymentExpectedNotCounted => 'Förväntad, räknas inte med';
 }

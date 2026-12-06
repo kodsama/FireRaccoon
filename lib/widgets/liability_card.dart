@@ -23,7 +23,12 @@ class LiabilityCard extends StatefulWidget {
     this.onReconcile,
     this.paidInFullMonths = 0,
     this.fixedRate,
+    this.paymentSection,
   });
+
+  /// The card's expected next payment, shown under the streak. Null where the
+  /// account is not a credit card.
+  final Widget? paymentSection;
 
   /// Null where the account cannot be balance-reconciled.
   final VoidCallback? onReconcile;
@@ -197,6 +202,10 @@ class _LiabilityCardState extends State<LiabilityCard> {
             _StreakPill(
               label: l10n.liabilityPaidInFullStreak(widget.paidInFullMonths),
             ),
+          ],
+          if (widget.paymentSection != null) ...[
+            const SizedBox(height: 16),
+            widget.paymentSection!,
           ],
           if (!_isCard && _owed > 0) ...[
             const SizedBox(height: 16),

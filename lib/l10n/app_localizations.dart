@@ -9344,6 +9344,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear'**
   String get liabilityFixedRateClear;
+
+  /// No description provided for @cardPaymentExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected payment {amount} on {date} from {account}'**
+  String cardPaymentExpected(String amount, String date, String account);
+
+  /// No description provided for @cardPaymentNothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay yet from {account}'**
+  String cardPaymentNothingYet(String account);
+
+  /// No description provided for @cardPaymentChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the account that pays this card'**
+  String get cardPaymentChoose;
+
+  /// No description provided for @cardPaymentChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get cardPaymentChange;
+
+  /// No description provided for @cardPaymentCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Count in forecast'**
+  String get cardPaymentCount;
+
+  /// No description provided for @cardPaymentPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pays this card from'**
+  String get cardPaymentPickTitle;
+
+  /// No description provided for @cardPaymentMonthEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment day is set, so it falls on month end'**
+  String get cardPaymentMonthEnd;
+
+  /// No description provided for @cardPaymentUpcomingRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected payment to {card}'**
+  String cardPaymentUpcomingRow(String card);
+
+  /// No description provided for @cardPaymentExpectedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected'**
+  String get cardPaymentExpectedTag;
+
+  /// No description provided for @cardPaymentExpectedNotCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected, not counted'**
+  String get cardPaymentExpectedNotCounted;
 }
 
 class _AppLocalizationsDelegate

@@ -1588,7 +1588,11 @@ class _UpcomingPanel extends StatelessWidget {
               for (final (index, event) in shown.indexed)
                 _UpcomingRow(
                   date: dateFormat.format(event.date),
-                  description: event.description,
+                  description: event.isProjected
+                      ? l10n.cardPaymentUpcomingRow(event.description)
+                      : event.description,
+                  projected: event.isProjected,
+                  counted: event.counted,
                   amount: format.formatMoney(
                     event.expectedDelta,
                     account.currencySymbol,
@@ -1609,6 +1613,8 @@ class _UpcomingRow extends StatelessWidget {
   final String amount;
   final bool incoming;
   final bool showDivider;
+  final bool projected;
+  final bool counted;
 
   const _UpcomingRow({
     required this.date,
@@ -1616,11 +1622,14 @@ class _UpcomingRow extends StatelessWidget {
     required this.amount,
     required this.incoming,
     required this.showDivider,
+    this.projected = false,
+    this.counted = true,
   });
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final l10n = context.l10n;
     return Container(
       constraints: const BoxConstraints(minHeight: 56),
       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -1662,6 +1671,14 @@ class _UpcomingRow extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ),
+          if (projected) ...[
+            const SizedBox(width: 8),
+            _ExpectedTag(
+              label: counted
+                  ? l10n.cardPaymentExpectedTag
+                  : l10n.cardPaymentExpectedNotCounted,
+            ),
+          ],
           const SizedBox(width: 12),
           Text(
             amount,
@@ -1673,6 +1690,26 @@ class _UpcomingRow extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Marks a row the forecast projected rather than read from Firefly.
+class _ExpectedTag extends StatelessWidget {
+  final String label;
+
+  const _ExpectedTag({required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: colors.border),
+      ),
+      child: Text(label, style: TextStyle(fontSize: 12, color: colors.text3)),
     );
   }
 }

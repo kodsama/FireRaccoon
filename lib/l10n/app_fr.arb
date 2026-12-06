@@ -2579,5 +2579,42 @@
   "liabilityFixedRateEndsLabel": "Fin du taux fixe",
   "liabilityFixedRateAfterLabel": "Taux après (%)",
   "liabilityFixedRateNotSet": "Non défini",
-  "liabilityFixedRateClear": "Effacer"
+  "liabilityFixedRateClear": "Effacer",
+  "cardPaymentExpected": "Paiement prévu de {amount} le {date} depuis {account}",
+  "@cardPaymentExpected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentNothingYet": "Rien à payer pour l'instant depuis {account}",
+  "@cardPaymentNothingYet": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentChoose": "Choisissez le compte qui paie cette carte",
+  "cardPaymentChange": "Modifier",
+  "cardPaymentCount": "Compter dans la prévision",
+  "cardPaymentPickTitle": "Cette carte est payée depuis",
+  "cardPaymentMonthEnd": "Aucun jour de paiement n'est défini, il tombe en fin de mois",
+  "cardPaymentUpcomingRow": "Paiement prévu vers {card}",
+  "@cardPaymentUpcomingRow": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentExpectedTag": "Prévu",
+  "cardPaymentExpectedNotCounted": "Prévu, non compté"
 }

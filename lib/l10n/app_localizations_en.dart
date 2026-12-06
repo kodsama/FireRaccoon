@@ -5445,4 +5445,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get liabilityFixedRateClear => 'Clear';
+
+  @override
+  String cardPaymentExpected(String amount, String date, String account) {
+    return 'Expected payment $amount on $date from $account';
+  }
+
+  @override
+  String cardPaymentNothingYet(String account) {
+    return 'Nothing to pay yet from $account';
+  }
+
+  @override
+  String get cardPaymentChoose => 'Choose the account that pays this card';
+
+  @override
+  String get cardPaymentChange => 'Change';
+
+  @override
+  String get cardPaymentCount => 'Count in forecast';
+
+  @override
+  String get cardPaymentPickTitle => 'Pays this card from';
+
+  @override
+  String get cardPaymentMonthEnd =>
+      'No payment day is set, so it falls on month end';
+
+  @override
+  String cardPaymentUpcomingRow(String card) {
+    return 'Expected payment to $card';
+  }
+
+  @override
+  String get cardPaymentExpectedTag => 'Expected';
+
+  @override
+  String get cardPaymentExpectedNotCounted => 'Expected, not counted';
 }

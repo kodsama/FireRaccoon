@@ -5243,4 +5243,40 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get liabilityFixedRateClear => '清除';
+
+  @override
+  String cardPaymentExpected(String amount, String date, String account) {
+    return '$date从$account预计付款$amount';
+  }
+
+  @override
+  String cardPaymentNothingYet(String account) {
+    return '暂时无需从$account付款';
+  }
+
+  @override
+  String get cardPaymentChoose => '选择为此卡付款的账户';
+
+  @override
+  String get cardPaymentChange => '更改';
+
+  @override
+  String get cardPaymentCount => '计入预测';
+
+  @override
+  String get cardPaymentPickTitle => '此卡的付款账户';
+
+  @override
+  String get cardPaymentMonthEnd => '未设置还款日，因此按月末计算';
+
+  @override
+  String cardPaymentUpcomingRow(String card) {
+    return '预计向$card付款';
+  }
+
+  @override
+  String get cardPaymentExpectedTag => '预计';
+
+  @override
+  String get cardPaymentExpectedNotCounted => '预计，未计入';
 }

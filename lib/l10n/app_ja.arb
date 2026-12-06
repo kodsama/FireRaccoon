@@ -2654,5 +2654,42 @@
   "liabilityFixedRateEndsLabel": "固定金利の終了日",
   "liabilityFixedRateAfterLabel": "終了後の金利(%)",
   "liabilityFixedRateNotSet": "未設定",
-  "liabilityFixedRateClear": "クリア"
+  "liabilityFixedRateClear": "クリア",
+  "cardPaymentExpected": "{date}に{account}から{amount}を支払う予定",
+  "@cardPaymentExpected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentNothingYet": "{account}からの支払いはまだありません",
+  "@cardPaymentNothingYet": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentChoose": "このカードを支払う口座を選んでください",
+  "cardPaymentChange": "変更",
+  "cardPaymentCount": "予測に含める",
+  "cardPaymentPickTitle": "このカードの支払い元",
+  "cardPaymentMonthEnd": "支払日が未設定のため月末扱いです",
+  "cardPaymentUpcomingRow": "{card}への支払い予定",
+  "@cardPaymentUpcomingRow": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentExpectedTag": "予定",
+  "cardPaymentExpectedNotCounted": "予定、予測に含まず"
 }
