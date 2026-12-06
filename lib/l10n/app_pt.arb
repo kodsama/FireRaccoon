@@ -2646,5 +2646,33 @@
   },
   "periodLengthPayCycle": "Ciclo de salário",
   "paydayDay": "Dia de pagamento",
-  "paydayDayDescription": "O dia em que o salário entra. Um ciclo vai do dia de pagamento até à véspera do seguinte. Se o dia cair num fim de semana, o ciclo começa na sexta-feira anterior."
+  "paydayDayDescription": "O dia em que o salário entra. Um ciclo vai do dia de pagamento até à véspera do seguinte. Se o dia cair num fim de semana, o ciclo começa na sexta-feira anterior.",
+  "jarGoalOnTrack": "No caminho",
+  "jarGoalBehind": "Atrasado",
+  "jarGoalAhead": "Adiantado",
+  "jarGoalPassed": "Data-alvo ultrapassada",
+  "jarNeededPerMonth": "Necessário: {amount} por mês",
+  "@jarNeededPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarPutInPerMonth": "Você deposita: {amount} por mês",
+  "@jarPutInPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarReachingAtPace": "Atingido neste ritmo: {month}",
+  "@jarReachingAtPace": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  }
 }

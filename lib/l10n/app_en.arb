@@ -3688,5 +3688,33 @@
   },
   "periodLengthPayCycle": "Pay cycle",
   "paydayDay": "Payday",
-  "paydayDayDescription": "The day your salary arrives. A pay cycle runs from payday to the day before the next one. A payday on a weekend starts the cycle on the Friday before."
+  "paydayDayDescription": "The day your salary arrives. A pay cycle runs from payday to the day before the next one. A payday on a weekend starts the cycle on the Friday before.",
+  "jarGoalOnTrack": "On track",
+  "jarGoalBehind": "Behind",
+  "jarGoalAhead": "Ahead",
+  "jarGoalPassed": "Target date passed",
+  "jarNeededPerMonth": "Needed: {amount} a month",
+  "@jarNeededPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarPutInPerMonth": "You put in: {amount} a month",
+  "@jarPutInPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarReachingAtPace": "Reaching it at this pace: {month}",
+  "@jarReachingAtPace": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -2646,5 +2646,33 @@
   },
   "periodLengthPayCycle": "Cycle de paie",
   "paydayDay": "Jour de paie",
-  "paydayDayDescription": "Le jour où votre salaire arrive. Un cycle de paie va du jour de paie à la veille du suivant. Un jour de paie tombant un week-end fait commencer le cycle le vendredi précédent."
+  "paydayDayDescription": "Le jour où votre salaire arrive. Un cycle de paie va du jour de paie à la veille du suivant. Un jour de paie tombant un week-end fait commencer le cycle le vendredi précédent.",
+  "jarGoalOnTrack": "Dans les temps",
+  "jarGoalBehind": "En retard",
+  "jarGoalAhead": "En avance",
+  "jarGoalPassed": "Date cible dépassée",
+  "jarNeededPerMonth": "Nécessaire : {amount} par mois",
+  "@jarNeededPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarPutInPerMonth": "Vous versez : {amount} par mois",
+  "@jarPutInPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarReachingAtPace": "Atteint à ce rythme : {month}",
+  "@jarReachingAtPace": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  }
 }

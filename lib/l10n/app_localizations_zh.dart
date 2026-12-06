@@ -5305,4 +5305,31 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get paydayDayDescription =>
       '工资到账的日期。工资周期从发薪日开始，到下一个发薪日的前一天结束。发薪日若在周末，则周期从前一个周五开始。';
+
+  @override
+  String get jarGoalOnTrack => '进度正常';
+
+  @override
+  String get jarGoalBehind => '落后';
+
+  @override
+  String get jarGoalAhead => '领先';
+
+  @override
+  String get jarGoalPassed => '目标日期已过';
+
+  @override
+  String jarNeededPerMonth(String amount) {
+    return '每月所需：$amount';
+  }
+
+  @override
+  String jarPutInPerMonth(String amount) {
+    return '每月存入：$amount';
+  }
+
+  @override
+  String jarReachingAtPace(String month) {
+    return '按此速度达成：$month';
+  }
 }

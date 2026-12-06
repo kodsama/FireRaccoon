@@ -2646,5 +2646,33 @@
   },
   "periodLengthPayCycle": "工资周期",
   "paydayDay": "发薪日",
-  "paydayDayDescription": "工资到账的日期。工资周期从发薪日开始，到下一个发薪日的前一天结束。发薪日若在周末，则周期从前一个周五开始。"
+  "paydayDayDescription": "工资到账的日期。工资周期从发薪日开始，到下一个发薪日的前一天结束。发薪日若在周末，则周期从前一个周五开始。",
+  "jarGoalOnTrack": "进度正常",
+  "jarGoalBehind": "落后",
+  "jarGoalAhead": "领先",
+  "jarGoalPassed": "目标日期已过",
+  "jarNeededPerMonth": "每月所需：{amount}",
+  "@jarNeededPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarPutInPerMonth": "每月存入：{amount}",
+  "@jarPutInPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarReachingAtPace": "按此速度达成：{month}",
+  "@jarReachingAtPace": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  }
 }

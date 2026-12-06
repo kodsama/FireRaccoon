@@ -5515,4 +5515,31 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get paydayDayDescription =>
       'Dagen lönen kommer. En löneperiod går från löningsdagen till dagen före nästa. Faller löningsdagen på en helg börjar perioden fredagen före.';
+
+  @override
+  String get jarGoalOnTrack => 'I fas';
+
+  @override
+  String get jarGoalBehind => 'Efter';
+
+  @override
+  String get jarGoalAhead => 'Före';
+
+  @override
+  String get jarGoalPassed => 'Måldatumet har passerat';
+
+  @override
+  String jarNeededPerMonth(String amount) {
+    return 'Behövs: $amount i månaden';
+  }
+
+  @override
+  String jarPutInPerMonth(String amount) {
+    return 'Du sätter in: $amount i månaden';
+  }
+
+  @override
+  String jarReachingAtPace(String month) {
+    return 'Målet nås i detta tempo: $month';
+  }
 }

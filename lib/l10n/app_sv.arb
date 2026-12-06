@@ -2646,5 +2646,33 @@
   },
   "periodLengthPayCycle": "Löneperiod",
   "paydayDay": "Löningsdag",
-  "paydayDayDescription": "Dagen lönen kommer. En löneperiod går från löningsdagen till dagen före nästa. Faller löningsdagen på en helg börjar perioden fredagen före."
+  "paydayDayDescription": "Dagen lönen kommer. En löneperiod går från löningsdagen till dagen före nästa. Faller löningsdagen på en helg börjar perioden fredagen före.",
+  "jarGoalOnTrack": "I fas",
+  "jarGoalBehind": "Efter",
+  "jarGoalAhead": "Före",
+  "jarGoalPassed": "Måldatumet har passerat",
+  "jarNeededPerMonth": "Behövs: {amount} i månaden",
+  "@jarNeededPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarPutInPerMonth": "Du sätter in: {amount} i månaden",
+  "@jarPutInPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarReachingAtPace": "Målet nås i detta tempo: {month}",
+  "@jarReachingAtPace": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  }
 }

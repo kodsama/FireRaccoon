@@ -5536,4 +5536,31 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get paydayDayDescription =>
       'O dia em que o salário entra. Um ciclo vai do dia de pagamento até à véspera do seguinte. Se o dia cair num fim de semana, o ciclo começa na sexta-feira anterior.';
+
+  @override
+  String get jarGoalOnTrack => 'No caminho';
+
+  @override
+  String get jarGoalBehind => 'Atrasado';
+
+  @override
+  String get jarGoalAhead => 'Adiantado';
+
+  @override
+  String get jarGoalPassed => 'Data-alvo ultrapassada';
+
+  @override
+  String jarNeededPerMonth(String amount) {
+    return 'Necessário: $amount por mês';
+  }
+
+  @override
+  String jarPutInPerMonth(String amount) {
+    return 'Você deposita: $amount por mês';
+  }
+
+  @override
+  String jarReachingAtPace(String month) {
+    return 'Atingido neste ritmo: $month';
+  }
 }

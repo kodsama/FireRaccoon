@@ -5508,4 +5508,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get paydayDayDescription =>
       'The day your salary arrives. A pay cycle runs from payday to the day before the next one. A payday on a weekend starts the cycle on the Friday before.';
+
+  @override
+  String get jarGoalOnTrack => 'On track';
+
+  @override
+  String get jarGoalBehind => 'Behind';
+
+  @override
+  String get jarGoalAhead => 'Ahead';
+
+  @override
+  String get jarGoalPassed => 'Target date passed';
+
+  @override
+  String jarNeededPerMonth(String amount) {
+    return 'Needed: $amount a month';
+  }
+
+  @override
+  String jarPutInPerMonth(String amount) {
+    return 'You put in: $amount a month';
+  }
+
+  @override
+  String jarReachingAtPace(String month) {
+    return 'Reaching it at this pace: $month';
+  }
 }

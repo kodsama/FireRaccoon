@@ -8,6 +8,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
 import 'entity_header_actions.dart';
+import 'jar_goal_plan.dart';
 
 /// Columns of at least [minCardWidth], sharing the row evenly; one column on a phone.
 class JarGrid extends StatelessWidget {
@@ -210,6 +211,8 @@ class JarCard extends ConsumerWidget {
                   colors: colors,
                 ),
               ],
+              const SizedBox(height: 12),
+              JarGoalPlanView(piggyBank: piggyBank),
               if (piggyBank.accounts.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 Text(

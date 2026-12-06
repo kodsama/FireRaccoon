@@ -131,4 +131,83 @@ void main() {
       },
     );
   });
+
+  group('jarGoalPlan', () {
+    // 4000 target, 1000 saved, due 2027-03-05: 3000 over 90 days, ~1015 a month.
+    final due = DateTime(2027, 3, 5);
+    JarGoalPlan plan(double moved, {DateTime? targetDate}) => jarGoalPlan(
+      jar: _jar(targetDate: targetDate ?? due),
+      events: [_move(DateTime(2026, 11, 1), moved)],
+      now: _now,
+    );
+
+    test('needed per month spreads what is left over the months to go', () {
+      expect(plan(0).neededMonthly, closeTo(3000 / (90 / 30.4375), 0.001));
+    });
+
+    test('actual is the last three months of moves averaged', () {
+      final result = jarGoalPlan(
+        jar: _jar(targetDate: due),
+        events: [
+          _move(DateTime(2026, 9, 10), 600),
+          _move(DateTime(2026, 11, 1), -300),
+          _move(DateTime(2026, 5, 1), 9000),
+        ],
+        now: _now,
+      );
+      expect(result.actualMonthly, 100);
+    });
+
+    test('behind below 95 percent of the need', () {
+      expect(plan(2800).status, JarGoalStatus.behind);
+    });
+
+    test('on track from 95 percent of the need up to 125 percent', () {
+      expect(plan(3000).status, JarGoalStatus.onTrack);
+      expect(plan(3600).status, JarGoalStatus.onTrack);
+    });
+
+    test('ahead at 125 percent of the need or more', () {
+      expect(plan(4000).status, JarGoalStatus.ahead);
+    });
+
+    test('zero contributions is behind with a zero pace', () {
+      final result = jarGoalPlan(
+        jar: _jar(targetDate: due),
+        events: [],
+        now: _now,
+      );
+      expect(result.status, JarGoalStatus.behind);
+      expect(result.actualMonthly, 0);
+    });
+
+    test('net withdrawals never make the pace negative', () {
+      expect(plan(-500).actualMonthly, 0);
+    });
+
+    test('a target date in the past is passed with no monthly need', () {
+      final result = plan(900, targetDate: DateTime(2026, 12, 4));
+      expect(result.status, JarGoalStatus.passed);
+      expect(result.neededMonthly, isNull);
+    });
+
+    test('a target date today still counts as a month to save', () {
+      expect(plan(0, targetDate: DateTime(2026, 12, 5)).neededMonthly, 3000);
+    });
+
+    test('a full jar is full whatever its date', () {
+      final result = jarGoalPlan(
+        jar: _jar(saved: 4000, targetDate: DateTime(2026, 1, 1)),
+        events: [],
+        now: _now,
+      );
+      expect(result.status, JarGoalStatus.full);
+    });
+
+    test('no target date gives no monthly need', () {
+      final result = jarGoalPlan(jar: _jar(), events: [], now: _now);
+      expect(result.status, JarGoalStatus.noDate);
+      expect(result.neededMonthly, isNull);
+    });
+  });
 }

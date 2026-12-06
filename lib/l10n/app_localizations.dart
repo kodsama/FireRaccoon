@@ -9446,6 +9446,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The day your salary arrives. A pay cycle runs from payday to the day before the next one. A payday on a weekend starts the cycle on the Friday before.'**
   String get paydayDayDescription;
+
+  /// No description provided for @jarGoalOnTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'On track'**
+  String get jarGoalOnTrack;
+
+  /// No description provided for @jarGoalBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'Behind'**
+  String get jarGoalBehind;
+
+  /// No description provided for @jarGoalAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahead'**
+  String get jarGoalAhead;
+
+  /// No description provided for @jarGoalPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Target date passed'**
+  String get jarGoalPassed;
+
+  /// No description provided for @jarNeededPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed: {amount} a month'**
+  String jarNeededPerMonth(String amount);
+
+  /// No description provided for @jarPutInPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'You put in: {amount} a month'**
+  String jarPutInPerMonth(String amount);
+
+  /// No description provided for @jarReachingAtPace.
+  ///
+  /// In en, this message translates to:
+  /// **'Reaching it at this pace: {month}'**
+  String jarReachingAtPace(String month);
 }
 
 class _AppLocalizationsDelegate

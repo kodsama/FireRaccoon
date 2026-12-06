@@ -14,6 +14,7 @@ import '../utils/jar_projection.dart';
 import '../utils/locale_formatting.dart';
 import 'entity_header_actions.dart';
 import 'jar_card.dart';
+import 'jar_goal_plan.dart';
 
 /// Moves shown in the panel, newest first.
 const _movesShown = 10;
@@ -209,6 +210,16 @@ class JarDetailPanel extends ConsumerWidget {
                 ),
             ],
           ),
+          if (piggyBank.targetDate != null) ...[
+            const SizedBox(height: 12),
+            Center(
+              child: JarGoalPlanView(
+                piggyBank: piggyBank,
+                events: events,
+                showPaceDate: false,
+              ),
+            ),
+          ],
           const SizedBox(height: 12),
           _StatusChip(
             icon: filled == null ? null : LucideIcons.calendar,

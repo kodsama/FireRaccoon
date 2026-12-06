@@ -5322,4 +5322,31 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get paydayDayDescription =>
       '給料が入る日。給与サイクルは給料日から次の給料日の前日までです。給料日が週末の場合は、その前の金曜日からサイクルが始まります。';
+
+  @override
+  String get jarGoalOnTrack => '順調';
+
+  @override
+  String get jarGoalBehind => '遅れ';
+
+  @override
+  String get jarGoalAhead => '前倒し';
+
+  @override
+  String get jarGoalPassed => '目標日を過ぎました';
+
+  @override
+  String jarNeededPerMonth(String amount) {
+    return '必要額：月$amount';
+  }
+
+  @override
+  String jarPutInPerMonth(String amount) {
+    return '積立額：月$amount';
+  }
+
+  @override
+  String jarReachingAtPace(String month) {
+    return 'このペースでの達成：$month';
+  }
 }
