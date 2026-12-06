@@ -6076,4 +6076,141 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get currencyEffectUnavailable =>
       'Sem taxas de câmbio para este período, por isso o efeito cambial está oculto.';
+
+  @override
+  String get navReview => 'Revisão';
+
+  @override
+  String get reviewBankTitle => 'As contas batem com o banco';
+
+  @override
+  String get reviewBankClear => 'Todas as contas batem';
+
+  @override
+  String reviewBankPending(int count) {
+    return '$count por verificar';
+  }
+
+  @override
+  String reviewBankAttention(int count) {
+    return '$count diferem do banco';
+  }
+
+  @override
+  String get reviewUncategorisedTitle => 'Transações sem categoria';
+
+  @override
+  String get reviewUncategorisedClear => 'Tudo tem uma categoria';
+
+  @override
+  String reviewUncategorisedCount(int count) {
+    return '$count a categorizar';
+  }
+
+  @override
+  String get reviewShowTransactions => 'Ver transações';
+
+  @override
+  String get reviewUnusualTitle => 'Gastos incomuns';
+
+  @override
+  String get reviewUnusualClear => 'Nada incomum';
+
+  @override
+  String reviewUnusualCount(int count) {
+    return '$count bem acima do habitual';
+  }
+
+  @override
+  String reviewUnusualLine(String amount, String payee, String usual) {
+    return '$amount em $payee, normalmente $usual';
+  }
+
+  @override
+  String get reviewBudgetsTitle => 'Como terminaram os orçamentos';
+
+  @override
+  String reviewBudgetsSummary(int onTrack, int counted) {
+    return '$onTrack de $counted dentro do previsto';
+  }
+
+  @override
+  String get reviewBudgetsNone => 'Nenhum orçamento tinha limite';
+
+  @override
+  String get reviewLoading => 'A carregar…';
+
+  @override
+  String get reviewNetWorthTitle => 'Património líquido';
+
+  @override
+  String reviewNetWorthChange(String change) {
+    return '$change no mês';
+  }
+
+  @override
+  String get reviewCloseMonth => 'Fechar o mês';
+
+  @override
+  String reviewClosedOn(String month, String date) {
+    return '$month fechado em $date';
+  }
+
+  @override
+  String get reviewReopen => 'Reabrir';
+
+  @override
+  String get reviewRecapTitle => 'Comparado com o habitual';
+
+  @override
+  String get recapShowAll => 'Mostrar tudo';
+
+  @override
+  String get recapShowFewer => 'Mostrar menos';
+
+  @override
+  String get moreStatusReview => 'Rever o mês';
+
+  @override
+  String recapKept(String month, String amount) {
+    return '$month está fechado. Você guardou $amount.';
+  }
+
+  @override
+  String recapKeptBest(String month, String amount, String since) {
+    return '$month está fechado. Você guardou $amount, seu melhor mês desde $since!';
+  }
+
+  @override
+  String recapSpentMore(String month, String amount) {
+    return '$month está fechado. Você gastou $amount a mais do que entrou.';
+  }
+
+  @override
+  String get recapAboutUsual => 'Dentro do normal';
+
+  @override
+  String get recapBestThisYear => 'Melhor do ano';
+
+  @override
+  String get recapNewThisMonth => 'Novo este mês';
+
+  @override
+  String recapMoreThanUsual(int percent) {
+    return '$percent% acima do normal';
+  }
+
+  @override
+  String recapLessThanUsual(int percent) {
+    return '$percent% abaixo do normal';
+  }
+
+  @override
+  String get recapEarlierMonth => 'Mês anterior';
+
+  @override
+  String get recapLaterMonth => 'Próximo mês';
+
+  @override
+  String get recapSwipeHint => 'Deslize para os meses anteriores';
 }

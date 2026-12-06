@@ -4114,5 +4114,157 @@
       }
     }
   },
-  "currencyEffectUnavailable": "No exchange rates for this period, so the currency effect is hidden."
+  "currencyEffectUnavailable": "No exchange rates for this period, so the currency effect is hidden.",
+  "navReview": "Review",
+  "reviewBankTitle": "Accounts match the bank",
+  "reviewBankClear": "All accounts match",
+  "reviewBankPending": "{count} still to check",
+  "@reviewBankPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBankAttention": "{count} differ from the bank",
+  "@reviewBankAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUncategorisedTitle": "Transactions without a category",
+  "reviewUncategorisedClear": "Everything has a category",
+  "reviewUncategorisedCount": "{count} to categorise",
+  "@reviewUncategorisedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewShowTransactions": "Show transactions",
+  "reviewUnusualTitle": "Unusual spending",
+  "reviewUnusualClear": "Nothing unusual",
+  "reviewUnusualCount": "{count} well above the usual",
+  "@reviewUnusualCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUnusualLine": "{amount} at {payee}, usually {usual}",
+  "@reviewUnusualLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "payee": {
+        "type": "String"
+      },
+      "usual": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewBudgetsTitle": "How budgets ended",
+  "reviewBudgetsSummary": "{onTrack} of {counted} on track",
+  "@reviewBudgetsSummary": {
+    "placeholders": {
+      "onTrack": {
+        "type": "int"
+      },
+      "counted": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBudgetsNone": "No budgets had a limit",
+  "reviewLoading": "Loading…",
+  "reviewNetWorthTitle": "Net worth",
+  "reviewNetWorthChange": "{change} over the month",
+  "@reviewNetWorthChange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCloseMonth": "Close the month",
+  "reviewClosedOn": "{month} closed on {date}",
+  "@reviewClosedOn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewReopen": "Reopen",
+  "reviewRecapTitle": "Compared to usual",
+  "recapShowAll": "Show all",
+  "recapShowFewer": "Show fewer",
+  "moreStatusReview": "Check the month",
+  "recapKept": "{month} is wrapped up. You kept {amount}.",
+  "@recapKept": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapKeptBest": "{month} is wrapped up. You kept {amount}, your best month since {since}!",
+  "@recapKeptBest": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "recapSpentMore": "{month} is wrapped up. You spent {amount} more than came in.",
+  "@recapSpentMore": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapAboutUsual": "About usual",
+  "recapBestThisYear": "Best this year",
+  "recapNewThisMonth": "New this month",
+  "recapMoreThanUsual": "{percent}% more than usual",
+  "@recapMoreThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapLessThanUsual": "{percent}% less than usual",
+  "@recapLessThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapEarlierMonth": "Earlier month",
+  "recapLaterMonth": "Later month",
+  "recapSwipeHint": "Swipe for earlier months"
 }

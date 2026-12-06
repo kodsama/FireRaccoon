@@ -18,6 +18,7 @@ void main() {
       expect(getLucideIcon('store'), LucideIcons.store);
       expect(getLucideIcon('sparkles'), LucideIcons.sparkles);
       expect(getLucideIcon('history'), LucideIcons.history);
+      expect(getLucideIcon('clipboardCheck'), LucideIcons.clipboardCheck);
       expect(getLucideIcon('folder'), LucideIcons.folder);
       expect(getLucideIcon('layers'), LucideIcons.layers);
       expect(getLucideIcon('list'), LucideIcons.list);

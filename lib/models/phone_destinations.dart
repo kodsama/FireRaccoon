@@ -85,6 +85,12 @@ final List<PhoneDestination> kPhoneDestinations = [
     title: (fun) => fun.navHistory,
   ),
   PhoneDestination(
+    id: 'review',
+    route: '/review',
+    iconName: 'clipboardCheck',
+    title: (fun) => fun.l10n.navReview,
+  ),
+  PhoneDestination(
     id: 'settings',
     route: '/settings',
     iconName: 'settings',

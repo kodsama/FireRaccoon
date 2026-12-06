@@ -10314,6 +10314,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No exchange rates for this period, so the currency effect is hidden.'**
   String get currencyEffectUnavailable;
+
+  /// No description provided for @navReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get navReview;
+
+  /// No description provided for @reviewBankTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts match the bank'**
+  String get reviewBankTitle;
+
+  /// No description provided for @reviewBankClear.
+  ///
+  /// In en, this message translates to:
+  /// **'All accounts match'**
+  String get reviewBankClear;
+
+  /// No description provided for @reviewBankPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} still to check'**
+  String reviewBankPending(int count);
+
+  /// No description provided for @reviewBankAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} differ from the bank'**
+  String reviewBankAttention(int count);
+
+  /// No description provided for @reviewUncategorisedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions without a category'**
+  String get reviewUncategorisedTitle;
+
+  /// No description provided for @reviewUncategorisedClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything has a category'**
+  String get reviewUncategorisedClear;
+
+  /// No description provided for @reviewUncategorisedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to categorise'**
+  String reviewUncategorisedCount(int count);
+
+  /// No description provided for @reviewShowTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Show transactions'**
+  String get reviewShowTransactions;
+
+  /// No description provided for @reviewUnusualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unusual spending'**
+  String get reviewUnusualTitle;
+
+  /// No description provided for @reviewUnusualClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing unusual'**
+  String get reviewUnusualClear;
+
+  /// No description provided for @reviewUnusualCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} well above the usual'**
+  String reviewUnusualCount(int count);
+
+  /// No description provided for @reviewUnusualLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} at {payee}, usually {usual}'**
+  String reviewUnusualLine(String amount, String payee, String usual);
+
+  /// No description provided for @reviewBudgetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How budgets ended'**
+  String get reviewBudgetsTitle;
+
+  /// No description provided for @reviewBudgetsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{onTrack} of {counted} on track'**
+  String reviewBudgetsSummary(int onTrack, int counted);
+
+  /// No description provided for @reviewBudgetsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No budgets had a limit'**
+  String get reviewBudgetsNone;
+
+  /// No description provided for @reviewLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get reviewLoading;
+
+  /// No description provided for @reviewNetWorthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth'**
+  String get reviewNetWorthTitle;
+
+  /// No description provided for @reviewNetWorthChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} over the month'**
+  String reviewNetWorthChange(String change);
+
+  /// No description provided for @reviewCloseMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the month'**
+  String get reviewCloseMonth;
+
+  /// No description provided for @reviewClosedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} closed on {date}'**
+  String reviewClosedOn(String month, String date);
+
+  /// No description provided for @reviewReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get reviewReopen;
+
+  /// No description provided for @reviewRecapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compared to usual'**
+  String get reviewRecapTitle;
+
+  /// No description provided for @recapShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get recapShowAll;
+
+  /// No description provided for @recapShowFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer'**
+  String get recapShowFewer;
+
+  /// No description provided for @moreStatusReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the month'**
+  String get moreStatusReview;
+
+  /// No description provided for @recapKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} is wrapped up. You kept {amount}.'**
+  String recapKept(String month, String amount);
+
+  /// No description provided for @recapKeptBest.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} is wrapped up. You kept {amount}, your best month since {since}!'**
+  String recapKeptBest(String month, String amount, String since);
+
+  /// No description provided for @recapSpentMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} is wrapped up. You spent {amount} more than came in.'**
+  String recapSpentMore(String month, String amount);
+
+  /// No description provided for @recapAboutUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'About usual'**
+  String get recapAboutUsual;
+
+  /// No description provided for @recapBestThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Best this year'**
+  String get recapBestThisYear;
+
+  /// No description provided for @recapNewThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'New this month'**
+  String get recapNewThisMonth;
+
+  /// No description provided for @recapMoreThanUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% more than usual'**
+  String recapMoreThanUsual(int percent);
+
+  /// No description provided for @recapLessThanUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% less than usual'**
+  String recapLessThanUsual(int percent);
+
+  /// No description provided for @recapEarlierMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier month'**
+  String get recapEarlierMonth;
+
+  /// No description provided for @recapLaterMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Later month'**
+  String get recapLaterMonth;
+
+  /// No description provided for @recapSwipeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe for earlier months'**
+  String get recapSwipeHint;
 }
 
 class _AppLocalizationsDelegate

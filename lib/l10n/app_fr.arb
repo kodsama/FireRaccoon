@@ -2867,5 +2867,157 @@
   "currencyEffectFell": "Le {currency} a perdu {percent} % face au {primary} sur la période.",
   "currencyEffectRose": "Le {currency} a gagné {percent} % face au {primary} sur la période.",
   "currencyEffectSteady": "Le {currency} est resté stable face au {primary} sur la période.",
-  "currencyEffectUnavailable": "Aucun taux de change pour cette période : l'effet de change est masqué."
+  "currencyEffectUnavailable": "Aucun taux de change pour cette période : l'effet de change est masqué.",
+  "navReview": "Revue",
+  "reviewBankTitle": "Les comptes correspondent à la banque",
+  "reviewBankClear": "Tous les comptes correspondent",
+  "reviewBankPending": "{count} à vérifier",
+  "@reviewBankPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBankAttention": "{count} diffèrent de la banque",
+  "@reviewBankAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUncategorisedTitle": "Opérations sans catégorie",
+  "reviewUncategorisedClear": "Tout a une catégorie",
+  "reviewUncategorisedCount": "{count} à catégoriser",
+  "@reviewUncategorisedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewShowTransactions": "Voir les opérations",
+  "reviewUnusualTitle": "Dépenses inhabituelles",
+  "reviewUnusualClear": "Rien d’inhabituel",
+  "reviewUnusualCount": "{count} nettement au-dessus de l’habitude",
+  "@reviewUnusualCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUnusualLine": "{amount} chez {payee}, d’habitude {usual}",
+  "@reviewUnusualLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "payee": {
+        "type": "String"
+      },
+      "usual": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewBudgetsTitle": "Bilan des budgets",
+  "reviewBudgetsSummary": "{onTrack} sur {counted} dans les clous",
+  "@reviewBudgetsSummary": {
+    "placeholders": {
+      "onTrack": {
+        "type": "int"
+      },
+      "counted": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBudgetsNone": "Aucun budget n’avait de plafond",
+  "reviewLoading": "Chargement…",
+  "reviewNetWorthTitle": "Patrimoine net",
+  "reviewNetWorthChange": "{change} sur le mois",
+  "@reviewNetWorthChange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCloseMonth": "Clôturer le mois",
+  "reviewClosedOn": "{month} clôturé le {date}",
+  "@reviewClosedOn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewReopen": "Rouvrir",
+  "reviewRecapTitle": "Par rapport à l’habitude",
+  "recapShowAll": "Tout afficher",
+  "recapShowFewer": "Afficher moins",
+  "moreStatusReview": "Vérifier le mois",
+  "recapKept": "{month} est bouclé. Vous avez gardé {amount}.",
+  "@recapKept": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapKeptBest": "{month} est bouclé. Vous avez gardé {amount}, votre meilleur mois depuis {since} !",
+  "@recapKeptBest": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "recapSpentMore": "{month} est bouclé. Vous avez dépensé {amount} de plus que ce qui est entré.",
+  "@recapSpentMore": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapAboutUsual": "Dans l’habitude",
+  "recapBestThisYear": "Meilleur de l’année",
+  "recapNewThisMonth": "Nouveau ce mois-ci",
+  "recapMoreThanUsual": "{percent} % de plus que d’habitude",
+  "@recapMoreThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapLessThanUsual": "{percent} % de moins que d’habitude",
+  "@recapLessThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapEarlierMonth": "Mois précédent",
+  "recapLaterMonth": "Mois suivant",
+  "recapSwipeHint": "Glissez pour les mois précédents"
 }

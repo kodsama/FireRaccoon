@@ -2867,5 +2867,157 @@
   "currencyEffectFell": "本期{currency}对{primary}下跌了{percent}%。",
   "currencyEffectRose": "本期{currency}对{primary}上涨了{percent}%。",
   "currencyEffectSteady": "本期{currency}对{primary}基本持平。",
-  "currencyEffectUnavailable": "本期没有汇率数据，因此隐藏汇率影响。"
+  "currencyEffectUnavailable": "本期没有汇率数据，因此隐藏汇率影响。",
+  "navReview": "回顾",
+  "reviewBankTitle": "账户与银行一致",
+  "reviewBankClear": "所有账户一致",
+  "reviewBankPending": "还有 {count} 个待核对",
+  "@reviewBankPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBankAttention": "{count} 个与银行不符",
+  "@reviewBankAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUncategorisedTitle": "没有分类的交易",
+  "reviewUncategorisedClear": "所有交易都有分类",
+  "reviewUncategorisedCount": "{count} 个待分类",
+  "@reviewUncategorisedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewShowTransactions": "查看交易",
+  "reviewUnusualTitle": "异常支出",
+  "reviewUnusualClear": "没有异常",
+  "reviewUnusualCount": "{count} 笔远高于平时",
+  "@reviewUnusualCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUnusualLine": "{payee}花了{amount}，通常为{usual}",
+  "@reviewUnusualLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "payee": {
+        "type": "String"
+      },
+      "usual": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewBudgetsTitle": "预算的结果",
+  "reviewBudgetsSummary": "{counted} 个中有 {onTrack} 个在轨道内",
+  "@reviewBudgetsSummary": {
+    "placeholders": {
+      "onTrack": {
+        "type": "int"
+      },
+      "counted": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBudgetsNone": "没有设置上限的预算",
+  "reviewLoading": "正在加载…",
+  "reviewNetWorthTitle": "净资产",
+  "reviewNetWorthChange": "本月变化 {change}",
+  "@reviewNetWorthChange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCloseMonth": "结算本月",
+  "reviewClosedOn": "{month}已于{date}结算",
+  "@reviewClosedOn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewReopen": "重新打开",
+  "reviewRecapTitle": "与平时相比",
+  "recapShowAll": "显示全部",
+  "recapShowFewer": "收起",
+  "moreStatusReview": "核对本月",
+  "recapKept": "{month}已结束。你存下了{amount}。",
+  "@recapKept": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapKeptBest": "{month}已结束。你存下了{amount}，是{since}以来最好的一个月！",
+  "@recapKeptBest": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "recapSpentMore": "{month}已结束。你的支出比收入多了{amount}。",
+  "@recapSpentMore": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapAboutUsual": "与平时相当",
+  "recapBestThisYear": "今年最高",
+  "recapNewThisMonth": "本月新出现",
+  "recapMoreThanUsual": "比平时多{percent}%",
+  "@recapMoreThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapLessThanUsual": "比平时少{percent}%",
+  "@recapLessThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapEarlierMonth": "上一个月",
+  "recapLaterMonth": "下一个月",
+  "recapSwipeHint": "左右滑动查看之前的月份"
 }

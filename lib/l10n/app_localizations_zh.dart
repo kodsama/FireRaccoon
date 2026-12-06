@@ -5817,4 +5817,141 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get currencyEffectUnavailable => '本期没有汇率数据，因此隐藏汇率影响。';
+
+  @override
+  String get navReview => '回顾';
+
+  @override
+  String get reviewBankTitle => '账户与银行一致';
+
+  @override
+  String get reviewBankClear => '所有账户一致';
+
+  @override
+  String reviewBankPending(int count) {
+    return '还有 $count 个待核对';
+  }
+
+  @override
+  String reviewBankAttention(int count) {
+    return '$count 个与银行不符';
+  }
+
+  @override
+  String get reviewUncategorisedTitle => '没有分类的交易';
+
+  @override
+  String get reviewUncategorisedClear => '所有交易都有分类';
+
+  @override
+  String reviewUncategorisedCount(int count) {
+    return '$count 个待分类';
+  }
+
+  @override
+  String get reviewShowTransactions => '查看交易';
+
+  @override
+  String get reviewUnusualTitle => '异常支出';
+
+  @override
+  String get reviewUnusualClear => '没有异常';
+
+  @override
+  String reviewUnusualCount(int count) {
+    return '$count 笔远高于平时';
+  }
+
+  @override
+  String reviewUnusualLine(String amount, String payee, String usual) {
+    return '$payee花了$amount，通常为$usual';
+  }
+
+  @override
+  String get reviewBudgetsTitle => '预算的结果';
+
+  @override
+  String reviewBudgetsSummary(int onTrack, int counted) {
+    return '$counted 个中有 $onTrack 个在轨道内';
+  }
+
+  @override
+  String get reviewBudgetsNone => '没有设置上限的预算';
+
+  @override
+  String get reviewLoading => '正在加载…';
+
+  @override
+  String get reviewNetWorthTitle => '净资产';
+
+  @override
+  String reviewNetWorthChange(String change) {
+    return '本月变化 $change';
+  }
+
+  @override
+  String get reviewCloseMonth => '结算本月';
+
+  @override
+  String reviewClosedOn(String month, String date) {
+    return '$month已于$date结算';
+  }
+
+  @override
+  String get reviewReopen => '重新打开';
+
+  @override
+  String get reviewRecapTitle => '与平时相比';
+
+  @override
+  String get recapShowAll => '显示全部';
+
+  @override
+  String get recapShowFewer => '收起';
+
+  @override
+  String get moreStatusReview => '核对本月';
+
+  @override
+  String recapKept(String month, String amount) {
+    return '$month已结束。你存下了$amount。';
+  }
+
+  @override
+  String recapKeptBest(String month, String amount, String since) {
+    return '$month已结束。你存下了$amount，是$since以来最好的一个月！';
+  }
+
+  @override
+  String recapSpentMore(String month, String amount) {
+    return '$month已结束。你的支出比收入多了$amount。';
+  }
+
+  @override
+  String get recapAboutUsual => '与平时相当';
+
+  @override
+  String get recapBestThisYear => '今年最高';
+
+  @override
+  String get recapNewThisMonth => '本月新出现';
+
+  @override
+  String recapMoreThanUsual(int percent) {
+    return '比平时多$percent%';
+  }
+
+  @override
+  String recapLessThanUsual(int percent) {
+    return '比平时少$percent%';
+  }
+
+  @override
+  String get recapEarlierMonth => '上一个月';
+
+  @override
+  String get recapLaterMonth => '下一个月';
+
+  @override
+  String get recapSwipeHint => '左右滑动查看之前的月份';
 }

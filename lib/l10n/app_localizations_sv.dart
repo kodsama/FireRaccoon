@@ -6054,4 +6054,141 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get currencyEffectUnavailable =>
       'Inga växelkurser för perioden, så valutaeffekten är dold.';
+
+  @override
+  String get navReview => 'Granskning';
+
+  @override
+  String get reviewBankTitle => 'Kontona stämmer med banken';
+
+  @override
+  String get reviewBankClear => 'Alla konton stämmer';
+
+  @override
+  String reviewBankPending(int count) {
+    return '$count kvar att kontrollera';
+  }
+
+  @override
+  String reviewBankAttention(int count) {
+    return '$count skiljer sig från banken';
+  }
+
+  @override
+  String get reviewUncategorisedTitle => 'Transaktioner utan kategori';
+
+  @override
+  String get reviewUncategorisedClear => 'Allt har en kategori';
+
+  @override
+  String reviewUncategorisedCount(int count) {
+    return '$count att kategorisera';
+  }
+
+  @override
+  String get reviewShowTransactions => 'Visa transaktioner';
+
+  @override
+  String get reviewUnusualTitle => 'Ovanliga utgifter';
+
+  @override
+  String get reviewUnusualClear => 'Inget ovanligt';
+
+  @override
+  String reviewUnusualCount(int count) {
+    return '$count klart över det vanliga';
+  }
+
+  @override
+  String reviewUnusualLine(String amount, String payee, String usual) {
+    return '$amount hos $payee, normalt $usual';
+  }
+
+  @override
+  String get reviewBudgetsTitle => 'Så gick budgetarna';
+
+  @override
+  String reviewBudgetsSummary(int onTrack, int counted) {
+    return '$onTrack av $counted på rätt spår';
+  }
+
+  @override
+  String get reviewBudgetsNone => 'Inga budgetar hade någon gräns';
+
+  @override
+  String get reviewLoading => 'Laddar…';
+
+  @override
+  String get reviewNetWorthTitle => 'Nettoförmögenhet';
+
+  @override
+  String reviewNetWorthChange(String change) {
+    return '$change under månaden';
+  }
+
+  @override
+  String get reviewCloseMonth => 'Avsluta månaden';
+
+  @override
+  String reviewClosedOn(String month, String date) {
+    return '$month avslutad $date';
+  }
+
+  @override
+  String get reviewReopen => 'Öppna igen';
+
+  @override
+  String get reviewRecapTitle => 'Jämfört med vanligt';
+
+  @override
+  String get recapShowAll => 'Visa alla';
+
+  @override
+  String get recapShowFewer => 'Visa färre';
+
+  @override
+  String get moreStatusReview => 'Granska månaden';
+
+  @override
+  String recapKept(String month, String amount) {
+    return '$month är avslutad. Du sparade $amount.';
+  }
+
+  @override
+  String recapKeptBest(String month, String amount, String since) {
+    return '$month är avslutad. Du sparade $amount, din bästa månad sedan $since!';
+  }
+
+  @override
+  String recapSpentMore(String month, String amount) {
+    return '$month är avslutad. Du spenderade $amount mer än det som kom in.';
+  }
+
+  @override
+  String get recapAboutUsual => 'Ungefär som vanligt';
+
+  @override
+  String get recapBestThisYear => 'Bäst i år';
+
+  @override
+  String get recapNewThisMonth => 'Nytt den här månaden';
+
+  @override
+  String recapMoreThanUsual(int percent) {
+    return '$percent % mer än vanligt';
+  }
+
+  @override
+  String recapLessThanUsual(int percent) {
+    return '$percent % mindre än vanligt';
+  }
+
+  @override
+  String get recapEarlierMonth => 'Tidigare månad';
+
+  @override
+  String get recapLaterMonth => 'Senare månad';
+
+  @override
+  String get recapSwipeHint => 'Svep för tidigare månader';
 }

@@ -5836,4 +5836,141 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get currencyEffectUnavailable => 'この期間の為替レートがないため、為替の影響は非表示です。';
+
+  @override
+  String get navReview => 'レビュー';
+
+  @override
+  String get reviewBankTitle => '口座が銀行と一致';
+
+  @override
+  String get reviewBankClear => 'すべての口座が一致';
+
+  @override
+  String reviewBankPending(int count) {
+    return '未確認 $count 件';
+  }
+
+  @override
+  String reviewBankAttention(int count) {
+    return '銀行と違うものが $count 件';
+  }
+
+  @override
+  String get reviewUncategorisedTitle => 'カテゴリーのない取引';
+
+  @override
+  String get reviewUncategorisedClear => 'すべてにカテゴリーがあります';
+
+  @override
+  String reviewUncategorisedCount(int count) {
+    return 'カテゴリー未設定 $count 件';
+  }
+
+  @override
+  String get reviewShowTransactions => '取引を表示';
+
+  @override
+  String get reviewUnusualTitle => 'いつもと違う支出';
+
+  @override
+  String get reviewUnusualClear => 'いつもと違う支出はありません';
+
+  @override
+  String reviewUnusualCount(int count) {
+    return 'いつもより大幅に多い支出 $count 件';
+  }
+
+  @override
+  String reviewUnusualLine(String amount, String payee, String usual) {
+    return '$payeeで$amount、いつもは$usual';
+  }
+
+  @override
+  String get reviewBudgetsTitle => '予算の結果';
+
+  @override
+  String reviewBudgetsSummary(int onTrack, int counted) {
+    return '$counted件中$onTrack件が予算内';
+  }
+
+  @override
+  String get reviewBudgetsNone => '上限が設定された予算はありません';
+
+  @override
+  String get reviewLoading => '読み込み中…';
+
+  @override
+  String get reviewNetWorthTitle => '純資産';
+
+  @override
+  String reviewNetWorthChange(String change) {
+    return '今月で$change';
+  }
+
+  @override
+  String get reviewCloseMonth => '今月を締める';
+
+  @override
+  String reviewClosedOn(String month, String date) {
+    return '$monthは$dateに締めました';
+  }
+
+  @override
+  String get reviewReopen => '締めを取り消す';
+
+  @override
+  String get reviewRecapTitle => 'いつもと比べて';
+
+  @override
+  String get recapShowAll => 'すべて表示';
+
+  @override
+  String get recapShowFewer => '一部だけ表示';
+
+  @override
+  String get moreStatusReview => '今月を確認';
+
+  @override
+  String recapKept(String month, String amount) {
+    return '$monthが締まりました。$amountを残せました。';
+  }
+
+  @override
+  String recapKeptBest(String month, String amount, String since) {
+    return '$monthが締まりました。$amountを残せました。$since以来で最高の月です！';
+  }
+
+  @override
+  String recapSpentMore(String month, String amount) {
+    return '$monthが締まりました。入ってきたお金より$amount多く使いました。';
+  }
+
+  @override
+  String get recapAboutUsual => 'いつも通り';
+
+  @override
+  String get recapBestThisYear => '今年の最高';
+
+  @override
+  String get recapNewThisMonth => '今月が初めて';
+
+  @override
+  String recapMoreThanUsual(int percent) {
+    return 'いつもより$percent%多い';
+  }
+
+  @override
+  String recapLessThanUsual(int percent) {
+    return 'いつもより$percent%少ない';
+  }
+
+  @override
+  String get recapEarlierMonth => '前の月';
+
+  @override
+  String get recapLaterMonth => '次の月';
+
+  @override
+  String get recapSwipeHint => 'スワイプで前の月へ';
 }

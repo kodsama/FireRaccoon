@@ -2942,5 +2942,157 @@
   "currencyEffectFell": "この期間、{currency}は{primary}に対して{percent}%下落しました。",
   "currencyEffectRose": "この期間、{currency}は{primary}に対して{percent}%上昇しました。",
   "currencyEffectSteady": "この期間、{currency}は{primary}に対してほぼ横ばいでした。",
-  "currencyEffectUnavailable": "この期間の為替レートがないため、為替の影響は非表示です。"
+  "currencyEffectUnavailable": "この期間の為替レートがないため、為替の影響は非表示です。",
+  "navReview": "レビュー",
+  "reviewBankTitle": "口座が銀行と一致",
+  "reviewBankClear": "すべての口座が一致",
+  "reviewBankPending": "未確認 {count} 件",
+  "@reviewBankPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBankAttention": "銀行と違うものが {count} 件",
+  "@reviewBankAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUncategorisedTitle": "カテゴリーのない取引",
+  "reviewUncategorisedClear": "すべてにカテゴリーがあります",
+  "reviewUncategorisedCount": "カテゴリー未設定 {count} 件",
+  "@reviewUncategorisedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewShowTransactions": "取引を表示",
+  "reviewUnusualTitle": "いつもと違う支出",
+  "reviewUnusualClear": "いつもと違う支出はありません",
+  "reviewUnusualCount": "いつもより大幅に多い支出 {count} 件",
+  "@reviewUnusualCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUnusualLine": "{payee}で{amount}、いつもは{usual}",
+  "@reviewUnusualLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "payee": {
+        "type": "String"
+      },
+      "usual": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewBudgetsTitle": "予算の結果",
+  "reviewBudgetsSummary": "{counted}件中{onTrack}件が予算内",
+  "@reviewBudgetsSummary": {
+    "placeholders": {
+      "onTrack": {
+        "type": "int"
+      },
+      "counted": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBudgetsNone": "上限が設定された予算はありません",
+  "reviewLoading": "読み込み中…",
+  "reviewNetWorthTitle": "純資産",
+  "reviewNetWorthChange": "今月で{change}",
+  "@reviewNetWorthChange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCloseMonth": "今月を締める",
+  "reviewClosedOn": "{month}は{date}に締めました",
+  "@reviewClosedOn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewReopen": "締めを取り消す",
+  "reviewRecapTitle": "いつもと比べて",
+  "recapShowAll": "すべて表示",
+  "recapShowFewer": "一部だけ表示",
+  "moreStatusReview": "今月を確認",
+  "recapKept": "{month}が締まりました。{amount}を残せました。",
+  "@recapKept": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapKeptBest": "{month}が締まりました。{amount}を残せました。{since}以来で最高の月です！",
+  "@recapKeptBest": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "recapSpentMore": "{month}が締まりました。入ってきたお金より{amount}多く使いました。",
+  "@recapSpentMore": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapAboutUsual": "いつも通り",
+  "recapBestThisYear": "今年の最高",
+  "recapNewThisMonth": "今月が初めて",
+  "recapMoreThanUsual": "いつもより{percent}%多い",
+  "@recapMoreThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapLessThanUsual": "いつもより{percent}%少ない",
+  "@recapLessThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapEarlierMonth": "前の月",
+  "recapLaterMonth": "次の月",
+  "recapSwipeHint": "スワイプで前の月へ"
 }

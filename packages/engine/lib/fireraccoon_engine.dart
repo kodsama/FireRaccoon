@@ -74,6 +74,7 @@ export 'utils/card_payment_streak.dart';
 export 'utils/card_payment_projection.dart';
 export 'utils/month_recap.dart';
 export 'utils/income_end.dart';
+export 'utils/month_review.dart';
 export 'services/reconciliation_service.dart';
 export 'services/revaluation_service.dart';
 export 'services/tag_merge_service.dart';

@@ -20,6 +20,8 @@ import '../screens/projection_screen.dart';
 import '../screens/settings_screen.dart';
 import '../screens/stats_screen.dart';
 import '../screens/history_screen.dart';
+import '../screens/review_screen.dart';
+import 'review_route.dart';
 import '../screens/categories_tags_screen.dart';
 import '../screens/category_detail_screen.dart';
 import '../screens/payees_screen.dart';
@@ -191,6 +193,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/history',
             builder: (context, state) => const HistoryScreen(),
+          ),
+          GoRoute(
+            path: ReviewRoute.path,
+            builder: (context, state) =>
+                ReviewScreen(month: ReviewRoute.monthFrom(state.uri)),
           ),
           GoRoute(
             path: MoreScreen.path,
