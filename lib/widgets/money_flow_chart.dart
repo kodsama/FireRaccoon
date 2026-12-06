@@ -26,11 +26,20 @@ class MoneyFlowHit {
 
   final bool fromSource;
   final int index;
+
+  @override
+  bool operator ==(Object other) =>
+      other is MoneyFlowHit &&
+      other.fromSource == fromSource &&
+      other.index == index;
+
+  @override
+  int get hashCode => Object.hash(fromSource, index);
 }
 
 /// Sources on the left feed one bar in the middle, which splits into uses on
 /// the right; a stream's width is its share of the money.
-class MoneyFlowChart extends StatelessWidget {
+class MoneyFlowChart extends StatefulWidget {
   const MoneyFlowChart({
     super.key,
     required this.sources,
@@ -53,32 +62,44 @@ class MoneyFlowChart extends StatelessWidget {
   final ValueChanged<MoneyFlowHit>? onSelect;
 
   @override
+  State<MoneyFlowChart> createState() => _MoneyFlowChartState();
+}
+
+class _MoneyFlowChartState extends State<MoneyFlowChart> {
+  MoneyFlowHit? _hover;
+
+  void _hoverAt(MoneyFlowHit? hit) {
+    if (hit != _hover) setState(() => _hover = hit);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final height = widget.height;
     final painter = MoneyFlowPainter(
-      sources: sources,
-      uses: uses,
+      sources: widget.sources,
+      uses: widget.uses,
+      highlight: _hover,
       hub: colors.text,
       labelColor: colors.text,
       leaderColor: colors.trackStrong,
       textScaler: MediaQuery.textScalerOf(context),
-      showLabels: showLabels,
+      showLabels: widget.showLabels,
     );
     return Semantics(
-      label: semanticLabel,
+      label: widget.semanticLabel,
       image: true,
       excludeSemantics: true,
       child: LayoutBuilder(
         builder: (context, constraints) {
           final size = Size(constraints.maxWidth, height);
-          final select = onSelect;
-          return GestureDetector(
+          final select = widget.onSelect;
+          MoneyFlowHit? hitAt(Offset p) => painter.layout(size)?.hitTest(p);
+          final chart = GestureDetector(
             onTapUp: select == null
                 ? null
                 : (details) {
-                    final hit = painter
-                        .layout(size)
-                        ?.hitTest(details.localPosition);
+                    final hit = hitAt(details.localPosition);
                     if (hit != null) select(hit);
                   },
             child: SizedBox(
@@ -86,6 +107,14 @@ class MoneyFlowChart extends StatelessWidget {
               width: double.infinity,
               child: CustomPaint(painter: painter),
             ),
+          );
+          return MouseRegion(
+            cursor: _hover != null && select != null
+                ? SystemMouseCursors.click
+                : MouseCursor.defer,
+            onHover: (event) => _hoverAt(hitAt(event.localPosition)),
+            onExit: (_) => _hoverAt(null),
+            child: chart,
           );
         },
       ),
@@ -156,7 +185,11 @@ class MoneyFlowPainter extends CustomPainter {
     required this.leaderColor,
     required this.textScaler,
     required this.showLabels,
+    this.highlight,
   });
+
+  /// The stream under the pointer. It stays bright while the rest fade back.
+  final MoneyFlowHit? highlight;
 
   final List<MoneyFlowEntry> sources;
   final List<MoneyFlowEntry> uses;
@@ -303,17 +336,31 @@ class MoneyFlowPainter extends CustomPainter {
     final layout = this.layout(size);
     if (layout == null) return;
 
+    final lit = highlight;
+    bool isLit(bool fromSource, int i) =>
+        lit != null && lit.fromSource == fromSource && lit.index == i;
+    double ribbonAlpha(bool fromSource, int i, double rest) =>
+        lit == null ? rest : (isLit(fromSource, i) ? 0.6 : 0.12);
+    Color nodeColor(bool fromSource, int i, Color c) =>
+        lit == null || isLit(fromSource, i) ? c : c.withValues(alpha: 0.35);
+
     final fill = Paint()..style = PaintingStyle.fill;
     for (var i = 0; i < sources.length; i++) {
       canvas.drawPath(
         layout.sourceRibbons[i],
-        fill..color = sources[i].color.withValues(alpha: 0.3),
+        fill
+          ..color = sources[i].color.withValues(
+            alpha: ribbonAlpha(true, i, 0.3),
+          ),
       );
     }
     for (var i = 0; i < uses.length; i++) {
       canvas.drawPath(
         layout.useRibbons[i],
-        fill..color = uses[i].color.withValues(alpha: 0.32),
+        fill
+          ..color = uses[i].color.withValues(
+            alpha: ribbonAlpha(false, i, 0.32),
+          ),
       );
     }
 
@@ -321,13 +368,13 @@ class MoneyFlowPainter extends CustomPainter {
     for (var i = 0; i < sources.length; i++) {
       canvas.drawRRect(
         RRect.fromRectAndRadius(layout.sourceNodes[i], round),
-        fill..color = sources[i].color,
+        fill..color = nodeColor(true, i, sources[i].color),
       );
     }
     for (var i = 0; i < uses.length; i++) {
       canvas.drawRRect(
         RRect.fromRectAndRadius(layout.useNodes[i], round),
-        fill..color = uses[i].color,
+        fill..color = nodeColor(false, i, uses[i].color),
       );
     }
     canvas.drawRRect(
@@ -407,5 +454,6 @@ class MoneyFlowPainter extends CustomPainter {
       old.uses != uses ||
       old.hub != hub ||
       old.textScaler != textScaler ||
-      old.showLabels != showLabels;
+      old.showLabels != showLabels ||
+      old.highlight != highlight;
 }

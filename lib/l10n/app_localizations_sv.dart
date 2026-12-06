@@ -1410,9 +1410,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get categoriesSortIt => 'Sortera';
 
   @override
-  String get raccoonNoteAvatarLabel => 'En lapp från tvättbjörnen';
-
-  @override
   String get raccoonNoteTagTidy => 'Städa upp';
 
   @override

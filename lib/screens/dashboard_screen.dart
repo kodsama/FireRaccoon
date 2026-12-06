@@ -137,6 +137,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       _ => l10n.greetingEvening,
     };
     return EntityScreenHeader(
+      leading: const FunLogo(width: 56, height: 56),
       title: greeting,
       subtitle:
           '${format.formatWeekdayName(now.weekday)}, ${format.formatDayMonth(now)}',

@@ -1411,9 +1411,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get categoriesSortIt => 'Resolver';
 
   @override
-  String get raccoonNoteAvatarLabel => 'Um recado do guaxinim';
-
-  @override
   String get raccoonNoteTagTidy => 'Arrumação';
 
   @override

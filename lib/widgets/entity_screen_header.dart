@@ -10,6 +10,7 @@ class EntityScreenHeader extends StatelessWidget {
   final String? createLabel;
   final VoidCallback? onCreate;
   final List<Widget> trailing;
+  final Widget? leading;
 
   const EntityScreenHeader({
     super.key,
@@ -18,13 +19,14 @@ class EntityScreenHeader extends StatelessWidget {
     this.createLabel,
     this.onCreate,
     this.trailing = const [],
+    this.leading,
   });
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final narrow = MediaQuery.sizeOf(context).width < 600;
-    final titleBlock = Column(
+    final heading = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
@@ -41,6 +43,15 @@ class EntityScreenHeader extends StatelessWidget {
         ],
       ],
     );
+    final titleBlock = leading == null
+        ? heading
+        : Row(
+            children: [
+              leading!,
+              const SizedBox(width: 14),
+              Flexible(child: heading),
+            ],
+          );
     final createButton = onCreate != null && createLabel != null
         ? Tooltip(
             message: createLabel!,

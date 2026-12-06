@@ -1375,9 +1375,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get categoriesSortIt => '去整理';
 
   @override
-  String get raccoonNoteAvatarLabel => '浣熊留的便签';
-
-  @override
   String get raccoonNoteTagTidy => '整理一下';
 
   @override
