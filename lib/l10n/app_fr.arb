@@ -3047,5 +3047,19 @@
   "householdSplitSettledSnack": "{amount} réglé.",
   "householdSplitNoSettleAccount": "Aucun des deux n'a de compte courant pour régler.",
   "householdSplitSettleFailed": "Impossible d'enregistrer le règlement.",
-  "householdSplitNeedsTwo": "Ajoutez une deuxième personne pour partager les frais."
+  "householdSplitNeedsTwo": "Ajoutez une deuxième personne pour partager les frais.",
+  "importStatement": "Importer un relevé",
+  "importStatementChooseFile": "Choisir un export bancaire",
+  "importStatementAccount": "Compte",
+  "importStatementNotRecognised": "FireRaccoon ne reconnaît pas ce fichier. Il lit les exports de Handelsbanken, Revolut, Bank Norwegian et Avanza.",
+  "importStatementAlreadyInFirefly": "Déjà dans Firefly",
+  "importStatementNew": "Nouveau",
+  "importStatementLikePayee": "Comme {payee}",
+  "importStatementNoSuggestion": "Aucun paiement similaire. Le texte de la banque est utilisé.",
+  "importStatementCounts": "{existing} déjà dans Firefly, {fresh} nouvelles",
+  "importStatementSkipped": "{count} lignes écartées : en attente, autre devise ou illisibles",
+  "importStatementAddNew": "Ajouter {count}",
+  "importStatementAdded": "{count} transactions ajoutées.",
+  "importStatementStopped": "Arrêté après {added} transactions : {error}",
+  "importStatementNothingNew": "Chaque ligne de ce relevé est déjà dans Firefly."
 }

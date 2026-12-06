@@ -3047,5 +3047,19 @@
   "householdSplitSettledSnack": "{amount} uppgjort.",
   "householdSplitNoSettleAccount": "Ingen av er har ett tillgångskonto att göra upp från.",
   "householdSplitSettleFailed": "Det gick inte att registrera uppgörelsen.",
-  "householdSplitNeedsTwo": "Lägg till en andra person för att dela kostnader."
+  "householdSplitNeedsTwo": "Lägg till en andra person för att dela kostnader.",
+  "importStatement": "Importera kontoutdrag",
+  "importStatementChooseFile": "Välj bankexport",
+  "importStatementAccount": "Konto",
+  "importStatementNotRecognised": "FireRaccoon känner inte igen filen. Den läser export från Handelsbanken, Revolut, Bank Norwegian och Avanza.",
+  "importStatementAlreadyInFirefly": "Finns redan i Firefly",
+  "importStatementNew": "Ny",
+  "importStatementLikePayee": "Som {payee}",
+  "importStatementNoSuggestion": "Ingen liknande betalning. Bankens text används.",
+  "importStatementCounts": "{existing} finns redan i Firefly, {fresh} nya",
+  "importStatementSkipped": "{count} rader utelämnade: väntande, annan valuta eller oläsliga",
+  "importStatementAddNew": "Lägg till {count} nya",
+  "importStatementAdded": "{count} transaktioner tillagda.",
+  "importStatementStopped": "Avbröts efter {added} transaktioner: {error}",
+  "importStatementNothingNew": "Alla rader i kontoutdraget finns redan i Firefly."
 }

@@ -556,7 +556,7 @@ List<_Candidate> _exactCandidates(
           rowIndex: rowIndex,
           legIndex: legIndex,
           fit: fit,
-          alike: _textAlike(row.text, leg.split.description),
+          alike: textNamesSameParty(row.text, leg.split.description),
           amountDeltaPct: _deltaPct(row.amount, leg.signedAmount),
         ),
       );
@@ -590,7 +590,7 @@ List<_Candidate> _nearCandidates(
           rowIndex: rowIndex,
           legIndex: legIndex,
           fit: fit,
-          alike: _textAlike(row.text, leg.split.description),
+          alike: textNamesSameParty(row.text, leg.split.description),
           amountDeltaPct: pct,
         ),
       );
@@ -722,7 +722,7 @@ int _textRank(bool? alike) => alike == true ? 0 : (alike == null ? 1 : 2);
 /// Whether the bank's payee text and the recorded description name the same
 /// party. Only ever a tie-break: the bank routinely prints the acquirer where
 /// the ledger names the shop.
-bool? _textAlike(String? rowText, String description) {
+bool? textNamesSameParty(String? rowText, String description) {
   final row = foldAccountName(rowText ?? '');
   final recorded = foldAccountName(description);
   if (row.isEmpty || recorded.isEmpty) return null;

@@ -30,6 +30,7 @@ import '../widgets/entity_screen_header.dart';
 import '../widgets/not_connected_view.dart';
 import '../widgets/small_loading_indicator.dart';
 import '../widgets/selection_check_control.dart';
+import '../widgets/statement_import_dialog.dart';
 import '../widgets/transaction_edit_panel.dart';
 import '../widgets/transaction_entity_card.dart';
 import '../widgets/transaction_list_collapse.dart';
@@ -949,6 +950,14 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
           },
         ),
       ],
+      OutlinedButton.icon(
+        onPressed: () => showStatementImportDialog(
+          context: context,
+          account: filteredAccount,
+        ),
+        icon: const Icon(LucideIcons.fileUp, size: 16),
+        label: Text(l10n.importStatement),
+      ),
       _AccountFilterButton(
         routeFilters: routeFilters,
         currentFilter: filterAccount,

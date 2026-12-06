@@ -6083,4 +6083,59 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get householdSplitNeedsTwo => '費用を分けるには2人目を追加してください。';
+
+  @override
+  String get importStatement => '明細を取り込む';
+
+  @override
+  String get importStatementChooseFile => '銀行の書き出しファイルを選ぶ';
+
+  @override
+  String get importStatementAccount => '口座';
+
+  @override
+  String get importStatementNotRecognised =>
+      'このファイルは認識できません。Handelsbanken、Revolut、Bank Norwegian、Avanza の書き出しに対応しています。';
+
+  @override
+  String get importStatementAlreadyInFirefly => 'Firefly に登録済み';
+
+  @override
+  String get importStatementNew => '新規';
+
+  @override
+  String importStatementLikePayee(String payee) {
+    return '$payee と同様';
+  }
+
+  @override
+  String get importStatementNoSuggestion => '似た支払いはありません。銀行の文字列を使います。';
+
+  @override
+  String importStatementCounts(int existing, int fresh) {
+    return 'Firefly に $existing 件登録済み、新規 $fresh 件';
+  }
+
+  @override
+  String importStatementSkipped(int count) {
+    return '$count 行を除外（保留中、別通貨、読み取り不可）';
+  }
+
+  @override
+  String importStatementAddNew(int count) {
+    return '$count 件を追加';
+  }
+
+  @override
+  String importStatementAdded(int count) {
+    return '$count 件の取引を追加しました。';
+  }
+
+  @override
+  String importStatementStopped(int added, String error) {
+    return '$added 件の後で中断: $error';
+  }
+
+  @override
+  String get importStatementNothingNew => 'この明細の行はすべて Firefly に登録済みです。';
 }

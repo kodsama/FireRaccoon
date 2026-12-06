@@ -3047,5 +3047,19 @@
   "householdSplitSettledSnack": "{amount} acertado.",
   "householdSplitNoSettleAccount": "Nenhum dos dois tem uma conta de ativos para acertar.",
   "householdSplitSettleFailed": "Não foi possível registar o acerto.",
-  "householdSplitNeedsTwo": "Adicione uma segunda pessoa para dividir custos."
+  "householdSplitNeedsTwo": "Adicione uma segunda pessoa para dividir custos.",
+  "importStatement": "Importar extrato",
+  "importStatementChooseFile": "Escolher exportação do banco",
+  "importStatementAccount": "Conta",
+  "importStatementNotRecognised": "O FireRaccoon não reconhece este arquivo. Ele lê exportações da Handelsbanken, Revolut, Bank Norwegian e Avanza.",
+  "importStatementAlreadyInFirefly": "Já no Firefly",
+  "importStatementNew": "Novo",
+  "importStatementLikePayee": "Como {payee}",
+  "importStatementNoSuggestion": "Nenhum pagamento parecido. Usa o texto do banco.",
+  "importStatementCounts": "{existing} já no Firefly, {fresh} novas",
+  "importStatementSkipped": "{count} linhas deixadas de fora: pendentes, outra moeda ou ilegíveis",
+  "importStatementAddNew": "Adicionar {count} novas",
+  "importStatementAdded": "{count} transações adicionadas.",
+  "importStatementStopped": "Interrompido após {added} transações: {error}",
+  "importStatementNothingNew": "Todas as linhas deste extrato já estão no Firefly."
 }

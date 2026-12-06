@@ -10704,6 +10704,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a second person to split costs.'**
   String get householdSplitNeedsTwo;
+
+  /// No description provided for @importStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Import statement'**
+  String get importStatement;
+
+  /// No description provided for @importStatementChooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose bank export'**
+  String get importStatementChooseFile;
+
+  /// No description provided for @importStatementAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get importStatementAccount;
+
+  /// No description provided for @importStatementNotRecognised.
+  ///
+  /// In en, this message translates to:
+  /// **'FireRaccoon does not recognise this file. It reads Handelsbanken, Revolut, Bank Norwegian and Avanza exports.'**
+  String get importStatementNotRecognised;
+
+  /// No description provided for @importStatementAlreadyInFirefly.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in Firefly'**
+  String get importStatementAlreadyInFirefly;
+
+  /// No description provided for @importStatementNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get importStatementNew;
+
+  /// No description provided for @importStatementLikePayee.
+  ///
+  /// In en, this message translates to:
+  /// **'Like {payee}'**
+  String importStatementLikePayee(String payee);
+
+  /// No description provided for @importStatementNoSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'No similar payment. The bank text is used.'**
+  String get importStatementNoSuggestion;
+
+  /// No description provided for @importStatementCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{existing} already in Firefly, {fresh} new'**
+  String importStatementCounts(int existing, int fresh);
+
+  /// No description provided for @importStatementSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} lines left out: pending, another currency or unreadable'**
+  String importStatementSkipped(int count);
+
+  /// No description provided for @importStatementAddNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {count} new'**
+  String importStatementAddNew(int count);
+
+  /// No description provided for @importStatementAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {count} transactions.'**
+  String importStatementAdded(int count);
+
+  /// No description provided for @importStatementStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped after {added} transactions: {error}'**
+  String importStatementStopped(int added, String error);
+
+  /// No description provided for @importStatementNothingNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Every line of this statement is already in Firefly.'**
+  String get importStatementNothingNew;
 }
 
 class _AppLocalizationsDelegate

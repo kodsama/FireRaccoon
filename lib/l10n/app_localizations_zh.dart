@@ -6064,4 +6064,59 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get householdSplitNeedsTwo => '添加第二个人即可分摊费用。';
+
+  @override
+  String get importStatement => '导入对账单';
+
+  @override
+  String get importStatementChooseFile => '选择银行导出文件';
+
+  @override
+  String get importStatementAccount => '账户';
+
+  @override
+  String get importStatementNotRecognised =>
+      'FireRaccoon 无法识别此文件。支持 Handelsbanken、Revolut、Bank Norwegian 和 Avanza 的导出文件。';
+
+  @override
+  String get importStatementAlreadyInFirefly => 'Firefly 中已有';
+
+  @override
+  String get importStatementNew => '新增';
+
+  @override
+  String importStatementLikePayee(String payee) {
+    return '与 $payee 相似';
+  }
+
+  @override
+  String get importStatementNoSuggestion => '没有相似的付款，使用银行的文字。';
+
+  @override
+  String importStatementCounts(int existing, int fresh) {
+    return '$existing 笔已在 Firefly 中，$fresh 笔新增';
+  }
+
+  @override
+  String importStatementSkipped(int count) {
+    return '已略过 $count 行：待处理、其他币种或无法读取';
+  }
+
+  @override
+  String importStatementAddNew(int count) {
+    return '添加 $count 笔';
+  }
+
+  @override
+  String importStatementAdded(int count) {
+    return '已添加 $count 笔交易。';
+  }
+
+  @override
+  String importStatementStopped(int added, String error) {
+    return '在 $added 笔之后停止：$error';
+  }
+
+  @override
+  String get importStatementNothingNew => '此对账单的每一行都已在 Firefly 中。';
 }

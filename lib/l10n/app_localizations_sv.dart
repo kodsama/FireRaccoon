@@ -6307,4 +6307,61 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get householdSplitNeedsTwo =>
       'Lägg till en andra person för att dela kostnader.';
+
+  @override
+  String get importStatement => 'Importera kontoutdrag';
+
+  @override
+  String get importStatementChooseFile => 'Välj bankexport';
+
+  @override
+  String get importStatementAccount => 'Konto';
+
+  @override
+  String get importStatementNotRecognised =>
+      'FireRaccoon känner inte igen filen. Den läser export från Handelsbanken, Revolut, Bank Norwegian och Avanza.';
+
+  @override
+  String get importStatementAlreadyInFirefly => 'Finns redan i Firefly';
+
+  @override
+  String get importStatementNew => 'Ny';
+
+  @override
+  String importStatementLikePayee(String payee) {
+    return 'Som $payee';
+  }
+
+  @override
+  String get importStatementNoSuggestion =>
+      'Ingen liknande betalning. Bankens text används.';
+
+  @override
+  String importStatementCounts(int existing, int fresh) {
+    return '$existing finns redan i Firefly, $fresh nya';
+  }
+
+  @override
+  String importStatementSkipped(int count) {
+    return '$count rader utelämnade: väntande, annan valuta eller oläsliga';
+  }
+
+  @override
+  String importStatementAddNew(int count) {
+    return 'Lägg till $count nya';
+  }
+
+  @override
+  String importStatementAdded(int count) {
+    return '$count transaktioner tillagda.';
+  }
+
+  @override
+  String importStatementStopped(int added, String error) {
+    return 'Avbröts efter $added transaktioner: $error';
+  }
+
+  @override
+  String get importStatementNothingNew =>
+      'Alla rader i kontoutdraget finns redan i Firefly.';
 }

@@ -4392,5 +4392,67 @@
   },
   "householdSplitNoSettleAccount": "Neither side has an asset account to settle from.",
   "householdSplitSettleFailed": "Could not record the settlement.",
-  "householdSplitNeedsTwo": "Add a second person to split costs."
+  "householdSplitNeedsTwo": "Add a second person to split costs.",
+  "importStatement": "Import statement",
+  "importStatementChooseFile": "Choose bank export",
+  "importStatementAccount": "Account",
+  "importStatementNotRecognised": "FireRaccoon does not recognise this file. It reads Handelsbanken, Revolut, Bank Norwegian and Avanza exports.",
+  "importStatementAlreadyInFirefly": "Already in Firefly",
+  "importStatementNew": "New",
+  "importStatementLikePayee": "Like {payee}",
+  "@importStatementLikePayee": {
+    "placeholders": {
+      "payee": {
+        "type": "String"
+      }
+    }
+  },
+  "importStatementNoSuggestion": "No similar payment. The bank text is used.",
+  "importStatementCounts": "{existing} already in Firefly, {fresh} new",
+  "@importStatementCounts": {
+    "placeholders": {
+      "existing": {
+        "type": "int"
+      },
+      "fresh": {
+        "type": "int"
+      }
+    }
+  },
+  "importStatementSkipped": "{count} lines left out: pending, another currency or unreadable",
+  "@importStatementSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importStatementAddNew": "Add {count} new",
+  "@importStatementAddNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importStatementAdded": "Added {count} transactions.",
+  "@importStatementAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importStatementStopped": "Stopped after {added} transactions: {error}",
+  "@importStatementStopped": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "importStatementNothingNew": "Every line of this statement is already in Firefly."
 }

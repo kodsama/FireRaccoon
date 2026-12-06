@@ -3122,5 +3122,19 @@
   "householdSplitSettledSnack": "{amount}を精算しました。",
   "householdSplitNoSettleAccount": "精算に使える資産口座が両方にありません。",
   "householdSplitSettleFailed": "精算を記録できませんでした。",
-  "householdSplitNeedsTwo": "費用を分けるには2人目を追加してください。"
+  "householdSplitNeedsTwo": "費用を分けるには2人目を追加してください。",
+  "importStatement": "明細を取り込む",
+  "importStatementChooseFile": "銀行の書き出しファイルを選ぶ",
+  "importStatementAccount": "口座",
+  "importStatementNotRecognised": "このファイルは認識できません。Handelsbanken、Revolut、Bank Norwegian、Avanza の書き出しに対応しています。",
+  "importStatementAlreadyInFirefly": "Firefly に登録済み",
+  "importStatementNew": "新規",
+  "importStatementLikePayee": "{payee} と同様",
+  "importStatementNoSuggestion": "似た支払いはありません。銀行の文字列を使います。",
+  "importStatementCounts": "Firefly に {existing} 件登録済み、新規 {fresh} 件",
+  "importStatementSkipped": "{count} 行を除外（保留中、別通貨、読み取り不可）",
+  "importStatementAddNew": "{count} 件を追加",
+  "importStatementAdded": "{count} 件の取引を追加しました。",
+  "importStatementStopped": "{added} 件の後で中断: {error}",
+  "importStatementNothingNew": "この明細の行はすべて Firefly に登録済みです。"
 }

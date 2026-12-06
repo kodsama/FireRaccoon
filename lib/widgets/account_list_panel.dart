@@ -26,6 +26,7 @@ import '../router/transactions_route.dart';
 import 'account_edit_dialog.dart';
 import 'accounts_detail_panel.dart';
 import '../providers/account_classification_provider.dart';
+import 'statement_import_dialog.dart';
 
 Widget _inactiveAccountBadge(BuildContext context) {
   final colors = context.colors;
@@ -279,6 +280,41 @@ class AccountListPanel extends ConsumerWidget {
   }
 }
 
+/// The reconcile tile with the statement import beneath it, shown at the top of
+/// an asset account's expanded panel.
+class _AccountPanelActions extends StatelessWidget {
+  const _AccountPanelActions({
+    required this.account,
+    required this.currentBalance,
+    required this.format,
+  });
+
+  final Account account;
+  final double currentBalance;
+  final LocaleFormatting format;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _AccountReconcileTile(
+          account: account,
+          currentBalance: currentBalance,
+          format: format,
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: () =>
+              showStatementImportDialog(context: context, account: account),
+          icon: const Icon(LucideIcons.fileUp, size: 16),
+          label: Text(context.l10n.importStatement),
+        ),
+      ],
+    );
+  }
+}
+
 /// Tappable reconcile entry shown in an expanded asset-account row. Displays
 /// today's ledger balance for context and jumps to the account's transactions
 /// in reconcile mode — the amount you check against there is the balance of
@@ -437,7 +473,7 @@ class _AccountEntityCardState extends ConsumerState<AccountEntityCard>
         onTransactionMutated: loadTransactions,
         onTransactionPatched: patchTransaction,
         headerWidget: (acc.type == 'asset' && acc.active)
-            ? _AccountReconcileTile(
+            ? _AccountPanelActions(
                 account: acc,
                 currentBalance: currentBalance,
                 format: widget.format,
@@ -734,7 +770,7 @@ class _AccountEntityCompactRowState
         onTransactionMutated: loadTransactions,
         onTransactionPatched: patchTransaction,
         headerWidget: (acc.type == 'asset' && acc.active)
-            ? _AccountReconcileTile(
+            ? _AccountPanelActions(
                 account: acc,
                 currentBalance: currentBalance,
                 format: widget.format,
@@ -1092,7 +1128,7 @@ class _AccountEntityTightRowState extends ConsumerState<AccountEntityTightRow>
         onTransactionMutated: loadTransactions,
         onTransactionPatched: patchTransaction,
         headerWidget: (acc.type == 'asset' && acc.active)
-            ? _AccountReconcileTile(
+            ? _AccountPanelActions(
                 account: acc,
                 currentBalance: currentBalance,
                 format: widget.format,

@@ -6296,4 +6296,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get householdSplitNeedsTwo => 'Add a second person to split costs.';
+
+  @override
+  String get importStatement => 'Import statement';
+
+  @override
+  String get importStatementChooseFile => 'Choose bank export';
+
+  @override
+  String get importStatementAccount => 'Account';
+
+  @override
+  String get importStatementNotRecognised =>
+      'FireRaccoon does not recognise this file. It reads Handelsbanken, Revolut, Bank Norwegian and Avanza exports.';
+
+  @override
+  String get importStatementAlreadyInFirefly => 'Already in Firefly';
+
+  @override
+  String get importStatementNew => 'New';
+
+  @override
+  String importStatementLikePayee(String payee) {
+    return 'Like $payee';
+  }
+
+  @override
+  String get importStatementNoSuggestion =>
+      'No similar payment. The bank text is used.';
+
+  @override
+  String importStatementCounts(int existing, int fresh) {
+    return '$existing already in Firefly, $fresh new';
+  }
+
+  @override
+  String importStatementSkipped(int count) {
+    return '$count lines left out: pending, another currency or unreadable';
+  }
+
+  @override
+  String importStatementAddNew(int count) {
+    return 'Add $count new';
+  }
+
+  @override
+  String importStatementAdded(int count) {
+    return 'Added $count transactions.';
+  }
+
+  @override
+  String importStatementStopped(int added, String error) {
+    return 'Stopped after $added transactions: $error';
+  }
+
+  @override
+  String get importStatementNothingNew =>
+      'Every line of this statement is already in Firefly.';
 }

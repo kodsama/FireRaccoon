@@ -3047,5 +3047,19 @@
   "householdSplitSettledSnack": "已结算 {amount}。",
   "householdSplitNoSettleAccount": "双方都没有可用于结算的资产账户。",
   "householdSplitSettleFailed": "无法记录结算。",
-  "householdSplitNeedsTwo": "添加第二个人即可分摊费用。"
+  "householdSplitNeedsTwo": "添加第二个人即可分摊费用。",
+  "importStatement": "导入对账单",
+  "importStatementChooseFile": "选择银行导出文件",
+  "importStatementAccount": "账户",
+  "importStatementNotRecognised": "FireRaccoon 无法识别此文件。支持 Handelsbanken、Revolut、Bank Norwegian 和 Avanza 的导出文件。",
+  "importStatementAlreadyInFirefly": "Firefly 中已有",
+  "importStatementNew": "新增",
+  "importStatementLikePayee": "与 {payee} 相似",
+  "importStatementNoSuggestion": "没有相似的付款，使用银行的文字。",
+  "importStatementCounts": "{existing} 笔已在 Firefly 中，{fresh} 笔新增",
+  "importStatementSkipped": "已略过 {count} 行：待处理、其他币种或无法读取",
+  "importStatementAddNew": "添加 {count} 笔",
+  "importStatementAdded": "已添加 {count} 笔交易。",
+  "importStatementStopped": "在 {added} 笔之后停止：{error}",
+  "importStatementNothingNew": "此对账单的每一行都已在 Firefly 中。"
 }

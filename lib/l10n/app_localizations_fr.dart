@@ -6346,4 +6346,61 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get householdSplitNeedsTwo =>
       'Ajoutez une deuxième personne pour partager les frais.';
+
+  @override
+  String get importStatement => 'Importer un relevé';
+
+  @override
+  String get importStatementChooseFile => 'Choisir un export bancaire';
+
+  @override
+  String get importStatementAccount => 'Compte';
+
+  @override
+  String get importStatementNotRecognised =>
+      'FireRaccoon ne reconnaît pas ce fichier. Il lit les exports de Handelsbanken, Revolut, Bank Norwegian et Avanza.';
+
+  @override
+  String get importStatementAlreadyInFirefly => 'Déjà dans Firefly';
+
+  @override
+  String get importStatementNew => 'Nouveau';
+
+  @override
+  String importStatementLikePayee(String payee) {
+    return 'Comme $payee';
+  }
+
+  @override
+  String get importStatementNoSuggestion =>
+      'Aucun paiement similaire. Le texte de la banque est utilisé.';
+
+  @override
+  String importStatementCounts(int existing, int fresh) {
+    return '$existing déjà dans Firefly, $fresh nouvelles';
+  }
+
+  @override
+  String importStatementSkipped(int count) {
+    return '$count lignes écartées : en attente, autre devise ou illisibles';
+  }
+
+  @override
+  String importStatementAddNew(int count) {
+    return 'Ajouter $count';
+  }
+
+  @override
+  String importStatementAdded(int count) {
+    return '$count transactions ajoutées.';
+  }
+
+  @override
+  String importStatementStopped(int added, String error) {
+    return 'Arrêté après $added transactions : $error';
+  }
+
+  @override
+  String get importStatementNothingNew =>
+      'Chaque ligne de ce relevé est déjà dans Firefly.';
 }

@@ -6329,4 +6329,61 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get householdSplitNeedsTwo =>
       'Adicione uma segunda pessoa para dividir custos.';
+
+  @override
+  String get importStatement => 'Importar extrato';
+
+  @override
+  String get importStatementChooseFile => 'Escolher exportação do banco';
+
+  @override
+  String get importStatementAccount => 'Conta';
+
+  @override
+  String get importStatementNotRecognised =>
+      'O FireRaccoon não reconhece este arquivo. Ele lê exportações da Handelsbanken, Revolut, Bank Norwegian e Avanza.';
+
+  @override
+  String get importStatementAlreadyInFirefly => 'Já no Firefly';
+
+  @override
+  String get importStatementNew => 'Novo';
+
+  @override
+  String importStatementLikePayee(String payee) {
+    return 'Como $payee';
+  }
+
+  @override
+  String get importStatementNoSuggestion =>
+      'Nenhum pagamento parecido. Usa o texto do banco.';
+
+  @override
+  String importStatementCounts(int existing, int fresh) {
+    return '$existing já no Firefly, $fresh novas';
+  }
+
+  @override
+  String importStatementSkipped(int count) {
+    return '$count linhas deixadas de fora: pendentes, outra moeda ou ilegíveis';
+  }
+
+  @override
+  String importStatementAddNew(int count) {
+    return 'Adicionar $count novas';
+  }
+
+  @override
+  String importStatementAdded(int count) {
+    return '$count transações adicionadas.';
+  }
+
+  @override
+  String importStatementStopped(int added, String error) {
+    return 'Interrompido após $added transações: $error';
+  }
+
+  @override
+  String get importStatementNothingNew =>
+      'Todas as linhas deste extrato já estão no Firefly.';
 }
