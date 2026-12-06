@@ -2799,5 +2799,65 @@
   "wealthWaterfallMarket": "Marknad",
   "wealthWaterfallNow": "Nu",
   "wealthNoHistory": "Ännu inte tillräckligt med saldohistorik för perioden.",
-  "wealthNoMonthMove": "Behöver föregående månad för att dela upp förändringen."
+  "wealthNoMonthMove": "Behöver föregående månad för att dela upp förändringen.",
+  "investmentValues": "Investeringsvärden",
+  "investmentPaidIn": "Insatt {amount}",
+  "@investmentPaidIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentHoldingColumn": "Innehav",
+  "investmentValueColumn": "Värde",
+  "investmentReturnColumn": "Mot insatt",
+  "investmentImportAvanza": "Importera Avanza-export",
+  "investmentUpdateValue": "Uppdatera värde",
+  "investmentImportTitle": "Importera innehav",
+  "investmentImportMessage": "{count} innehav värda {value}. En värdeförändring på {delta} bokförs så att saldot stämmer.",
+  "@investmentImportMessage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentPostChange": "Bokför förändring",
+  "investmentImportFailed": "Den här filen är inte en Avanza-export av innehav: {reason}",
+  "@investmentImportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentNoHoldings": "Inga innehav importerade än. Importera en Avanza-export eller uppdatera värdet.",
+  "investmentValueUpdated": "Värdet uppdaterat",
+  "investmentAlreadyAtValue": "Kontot har redan det värdet",
+  "investmentNewValue": "Nytt värde",
+  "homeEquity": "Eget kapital i bostaden",
+  "homeTrack": "Följ som bostad",
+  "homeStopTracking": "Sluta följa",
+  "homeSettings": "Bostadsinställningar",
+  "homeMortgage": "Bolån",
+  "homeNoMortgage": "Inget bolån kopplat",
+  "homeAssociationDebt": "Föreningens skuld per andel",
+  "homeEquityAmount": "Eget kapital {amount}",
+  "@homeEquityAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLoanPart": "Lån",
+  "homeAssociationPart": "Förening",
+  "homeYourPart": "Din del"
 }

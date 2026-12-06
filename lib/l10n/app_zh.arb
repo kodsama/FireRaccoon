@@ -2799,5 +2799,65 @@
   "wealthWaterfallMarket": "市场",
   "wealthWaterfallNow": "现在",
   "wealthNoHistory": "这一时期的余额历史还不够。",
-  "wealthNoMonthMove": "需要前一个月的数据才能拆分变化。"
+  "wealthNoMonthMove": "需要前一个月的数据才能拆分变化。",
+  "investmentValues": "投资价值",
+  "investmentPaidIn": "已投入 {amount}",
+  "@investmentPaidIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentHoldingColumn": "持仓",
+  "investmentValueColumn": "价值",
+  "investmentReturnColumn": "相对投入",
+  "investmentImportAvanza": "导入 Avanza 导出文件",
+  "investmentUpdateValue": "更新价值",
+  "investmentImportTitle": "导入持仓",
+  "investmentImportMessage": "{count} 项持仓，价值 {value}。将记录 {delta} 的变动，使余额与之相符。",
+  "@investmentImportMessage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentPostChange": "记录变动",
+  "investmentImportFailed": "此文件不是 Avanza 持仓导出文件：{reason}",
+  "@investmentImportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentNoHoldings": "尚未导入持仓。请导入 Avanza 导出文件或更新价值。",
+  "investmentValueUpdated": "价值已更新",
+  "investmentAlreadyAtValue": "账户已是该价值",
+  "investmentNewValue": "新价值",
+  "homeEquity": "房产净值",
+  "homeTrack": "作为房产跟踪",
+  "homeStopTracking": "停止跟踪",
+  "homeSettings": "房产设置",
+  "homeMortgage": "房贷",
+  "homeNoMortgage": "未关联房贷",
+  "homeAssociationDebt": "业主协会债务份额",
+  "homeEquityAmount": "净值 {amount}",
+  "@homeEquityAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLoanPart": "贷款",
+  "homeAssociationPart": "协会",
+  "homeYourPart": "您的份额"
 }

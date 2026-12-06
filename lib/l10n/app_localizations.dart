@@ -10110,6 +10110,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Needs the month before to split the change.'**
   String get wealthNoMonthMove;
+
+  /// No description provided for @investmentValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment values'**
+  String get investmentValues;
+
+  /// No description provided for @investmentPaidIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in {amount}'**
+  String investmentPaidIn(String amount);
+
+  /// No description provided for @investmentHoldingColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Holding'**
+  String get investmentHoldingColumn;
+
+  /// No description provided for @investmentValueColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get investmentValueColumn;
+
+  /// No description provided for @investmentReturnColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Versus paid in'**
+  String get investmentReturnColumn;
+
+  /// No description provided for @investmentImportAvanza.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Avanza export'**
+  String get investmentImportAvanza;
+
+  /// No description provided for @investmentUpdateValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Update value'**
+  String get investmentUpdateValue;
+
+  /// No description provided for @investmentImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import holdings'**
+  String get investmentImportTitle;
+
+  /// No description provided for @investmentImportMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} holdings worth {value}. This posts a change of {delta} so the account balance matches.'**
+  String investmentImportMessage(String count, String value, String delta);
+
+  /// No description provided for @investmentPostChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Post change'**
+  String get investmentPostChange;
+
+  /// No description provided for @investmentImportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not an Avanza holdings export: {reason}'**
+  String investmentImportFailed(String reason);
+
+  /// No description provided for @investmentNoHoldings.
+  ///
+  /// In en, this message translates to:
+  /// **'No holdings imported yet. Import an Avanza export or update the value.'**
+  String get investmentNoHoldings;
+
+  /// No description provided for @investmentValueUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Value updated'**
+  String get investmentValueUpdated;
+
+  /// No description provided for @investmentAlreadyAtValue.
+  ///
+  /// In en, this message translates to:
+  /// **'The account already holds that value'**
+  String get investmentAlreadyAtValue;
+
+  /// No description provided for @investmentNewValue.
+  ///
+  /// In en, this message translates to:
+  /// **'New value'**
+  String get investmentNewValue;
+
+  /// No description provided for @homeEquity.
+  ///
+  /// In en, this message translates to:
+  /// **'Home equity'**
+  String get homeEquity;
+
+  /// No description provided for @homeTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Track as home'**
+  String get homeTrack;
+
+  /// No description provided for @homeStopTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop tracking'**
+  String get homeStopTracking;
+
+  /// No description provided for @homeSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Home settings'**
+  String get homeSettings;
+
+  /// No description provided for @homeMortgage.
+  ///
+  /// In en, this message translates to:
+  /// **'Mortgage'**
+  String get homeMortgage;
+
+  /// No description provided for @homeNoMortgage.
+  ///
+  /// In en, this message translates to:
+  /// **'No mortgage linked'**
+  String get homeNoMortgage;
+
+  /// No description provided for @homeAssociationDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Association\'s share of debt'**
+  String get homeAssociationDebt;
+
+  /// No description provided for @homeEquityAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Equity {amount}'**
+  String homeEquityAmount(String amount);
+
+  /// No description provided for @homeLoanPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan'**
+  String get homeLoanPart;
+
+  /// No description provided for @homeAssociationPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Association'**
+  String get homeAssociationPart;
+
+  /// No description provided for @homeYourPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours'**
+  String get homeYourPart;
 }
 
 class _AppLocalizationsDelegate

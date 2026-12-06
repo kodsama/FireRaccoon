@@ -5713,4 +5713,91 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get wealthNoMonthMove => '変化を分けるには前月のデータが必要です。';
+
+  @override
+  String get investmentValues => '投資の評価額';
+
+  @override
+  String investmentPaidIn(String amount) {
+    return '払込額 $amount';
+  }
+
+  @override
+  String get investmentHoldingColumn => '銘柄';
+
+  @override
+  String get investmentValueColumn => '評価額';
+
+  @override
+  String get investmentReturnColumn => '払込比';
+
+  @override
+  String get investmentImportAvanza => 'Avanzaのエクスポートを読み込む';
+
+  @override
+  String get investmentUpdateValue => '評価額を更新';
+
+  @override
+  String get investmentImportTitle => '銘柄を読み込む';
+
+  @override
+  String investmentImportMessage(String count, String value, String delta) {
+    return '$count件の銘柄、評価額 $value。残高に合わせて $delta の変動を記録します。';
+  }
+
+  @override
+  String get investmentPostChange => '変動を記録';
+
+  @override
+  String investmentImportFailed(String reason) {
+    return 'これはAvanzaの銘柄エクスポートではありません: $reason';
+  }
+
+  @override
+  String get investmentNoHoldings =>
+      'まだ銘柄を読み込んでいません。Avanzaのエクスポートを読み込むか、評価額を更新してください。';
+
+  @override
+  String get investmentValueUpdated => '評価額を更新しました';
+
+  @override
+  String get investmentAlreadyAtValue => '口座にはすでにその評価額が記録されています';
+
+  @override
+  String get investmentNewValue => '新しい評価額';
+
+  @override
+  String get homeEquity => '住宅の純資産';
+
+  @override
+  String get homeTrack => '住宅として追跡';
+
+  @override
+  String get homeStopTracking => '追跡をやめる';
+
+  @override
+  String get homeSettings => '住宅の設定';
+
+  @override
+  String get homeMortgage => '住宅ローン';
+
+  @override
+  String get homeNoMortgage => 'ローンは紐付けなし';
+
+  @override
+  String get homeAssociationDebt => '管理組合の負債の持ち分';
+
+  @override
+  String homeEquityAmount(String amount) {
+    return '純資産 $amount';
+  }
+
+  @override
+  String get homeLoanPart => 'ローン';
+
+  @override
+  String get homeAssociationPart => '管理組合';
+
+  @override
+  String get homeYourPart => '自分の持ち分';
 }

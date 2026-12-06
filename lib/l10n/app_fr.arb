@@ -2799,5 +2799,65 @@
   "wealthWaterfallMarket": "Marché",
   "wealthWaterfallNow": "Maintenant",
   "wealthNoHistory": "Pas encore assez d'historique de soldes pour cette période.",
-  "wealthNoMonthMove": "Il faut le mois précédent pour répartir la variation."
+  "wealthNoMonthMove": "Il faut le mois précédent pour répartir la variation.",
+  "investmentValues": "Valeurs du portefeuille",
+  "investmentPaidIn": "Versé {amount}",
+  "@investmentPaidIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentHoldingColumn": "Titre",
+  "investmentValueColumn": "Valeur",
+  "investmentReturnColumn": "Par rapport au versé",
+  "investmentImportAvanza": "Importer l'export Avanza",
+  "investmentUpdateValue": "Mettre à jour la valeur",
+  "investmentImportTitle": "Importer les titres",
+  "investmentImportMessage": "{count} titres valant {value}. Une variation de {delta} sera enregistrée pour que le solde corresponde.",
+  "@investmentImportMessage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentPostChange": "Enregistrer",
+  "investmentImportFailed": "Ce fichier n'est pas un export de titres Avanza : {reason}",
+  "@investmentImportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentNoHoldings": "Aucun titre importé. Importez un export Avanza ou mettez la valeur à jour.",
+  "investmentValueUpdated": "Valeur mise à jour",
+  "investmentAlreadyAtValue": "Le compte affiche déjà cette valeur",
+  "investmentNewValue": "Nouvelle valeur",
+  "homeEquity": "Valeur nette du logement",
+  "homeTrack": "Suivre comme logement",
+  "homeStopTracking": "Arrêter le suivi",
+  "homeSettings": "Paramètres du logement",
+  "homeMortgage": "Prêt immobilier",
+  "homeNoMortgage": "Aucun prêt lié",
+  "homeAssociationDebt": "Part de la dette de l'association",
+  "homeEquityAmount": "Valeur nette {amount}",
+  "@homeEquityAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLoanPart": "Prêt",
+  "homeAssociationPart": "Association",
+  "homeYourPart": "Votre part"
 }

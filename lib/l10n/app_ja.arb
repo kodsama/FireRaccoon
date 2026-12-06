@@ -2874,5 +2874,65 @@
   "wealthWaterfallMarket": "市場",
   "wealthWaterfallNow": "現在",
   "wealthNoHistory": "この期間の残高履歴はまだ十分ではありません。",
-  "wealthNoMonthMove": "変化を分けるには前月のデータが必要です。"
+  "wealthNoMonthMove": "変化を分けるには前月のデータが必要です。",
+  "investmentValues": "投資の評価額",
+  "investmentPaidIn": "払込額 {amount}",
+  "@investmentPaidIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentHoldingColumn": "銘柄",
+  "investmentValueColumn": "評価額",
+  "investmentReturnColumn": "払込比",
+  "investmentImportAvanza": "Avanzaのエクスポートを読み込む",
+  "investmentUpdateValue": "評価額を更新",
+  "investmentImportTitle": "銘柄を読み込む",
+  "investmentImportMessage": "{count}件の銘柄、評価額 {value}。残高に合わせて {delta} の変動を記録します。",
+  "@investmentImportMessage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentPostChange": "変動を記録",
+  "investmentImportFailed": "これはAvanzaの銘柄エクスポートではありません: {reason}",
+  "@investmentImportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentNoHoldings": "まだ銘柄を読み込んでいません。Avanzaのエクスポートを読み込むか、評価額を更新してください。",
+  "investmentValueUpdated": "評価額を更新しました",
+  "investmentAlreadyAtValue": "口座にはすでにその評価額が記録されています",
+  "investmentNewValue": "新しい評価額",
+  "homeEquity": "住宅の純資産",
+  "homeTrack": "住宅として追跡",
+  "homeStopTracking": "追跡をやめる",
+  "homeSettings": "住宅の設定",
+  "homeMortgage": "住宅ローン",
+  "homeNoMortgage": "ローンは紐付けなし",
+  "homeAssociationDebt": "管理組合の負債の持ち分",
+  "homeEquityAmount": "純資産 {amount}",
+  "@homeEquityAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLoanPart": "ローン",
+  "homeAssociationPart": "管理組合",
+  "homeYourPart": "自分の持ち分"
 }

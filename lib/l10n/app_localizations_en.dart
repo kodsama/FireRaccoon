@@ -5922,4 +5922,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wealthNoMonthMove => 'Needs the month before to split the change.';
+
+  @override
+  String get investmentValues => 'Investment values';
+
+  @override
+  String investmentPaidIn(String amount) {
+    return 'Paid in $amount';
+  }
+
+  @override
+  String get investmentHoldingColumn => 'Holding';
+
+  @override
+  String get investmentValueColumn => 'Value';
+
+  @override
+  String get investmentReturnColumn => 'Versus paid in';
+
+  @override
+  String get investmentImportAvanza => 'Import Avanza export';
+
+  @override
+  String get investmentUpdateValue => 'Update value';
+
+  @override
+  String get investmentImportTitle => 'Import holdings';
+
+  @override
+  String investmentImportMessage(String count, String value, String delta) {
+    return '$count holdings worth $value. This posts a change of $delta so the account balance matches.';
+  }
+
+  @override
+  String get investmentPostChange => 'Post change';
+
+  @override
+  String investmentImportFailed(String reason) {
+    return 'This file is not an Avanza holdings export: $reason';
+  }
+
+  @override
+  String get investmentNoHoldings =>
+      'No holdings imported yet. Import an Avanza export or update the value.';
+
+  @override
+  String get investmentValueUpdated => 'Value updated';
+
+  @override
+  String get investmentAlreadyAtValue => 'The account already holds that value';
+
+  @override
+  String get investmentNewValue => 'New value';
+
+  @override
+  String get homeEquity => 'Home equity';
+
+  @override
+  String get homeTrack => 'Track as home';
+
+  @override
+  String get homeStopTracking => 'Stop tracking';
+
+  @override
+  String get homeSettings => 'Home settings';
+
+  @override
+  String get homeMortgage => 'Mortgage';
+
+  @override
+  String get homeNoMortgage => 'No mortgage linked';
+
+  @override
+  String get homeAssociationDebt => 'Association\'s share of debt';
+
+  @override
+  String homeEquityAmount(String amount) {
+    return 'Equity $amount';
+  }
+
+  @override
+  String get homeLoanPart => 'Loan';
+
+  @override
+  String get homeAssociationPart => 'Association';
+
+  @override
+  String get homeYourPart => 'Yours';
 }

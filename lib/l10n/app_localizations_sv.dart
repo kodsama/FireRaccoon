@@ -5930,4 +5930,91 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get wealthNoMonthMove =>
       'Behöver föregående månad för att dela upp förändringen.';
+
+  @override
+  String get investmentValues => 'Investeringsvärden';
+
+  @override
+  String investmentPaidIn(String amount) {
+    return 'Insatt $amount';
+  }
+
+  @override
+  String get investmentHoldingColumn => 'Innehav';
+
+  @override
+  String get investmentValueColumn => 'Värde';
+
+  @override
+  String get investmentReturnColumn => 'Mot insatt';
+
+  @override
+  String get investmentImportAvanza => 'Importera Avanza-export';
+
+  @override
+  String get investmentUpdateValue => 'Uppdatera värde';
+
+  @override
+  String get investmentImportTitle => 'Importera innehav';
+
+  @override
+  String investmentImportMessage(String count, String value, String delta) {
+    return '$count innehav värda $value. En värdeförändring på $delta bokförs så att saldot stämmer.';
+  }
+
+  @override
+  String get investmentPostChange => 'Bokför förändring';
+
+  @override
+  String investmentImportFailed(String reason) {
+    return 'Den här filen är inte en Avanza-export av innehav: $reason';
+  }
+
+  @override
+  String get investmentNoHoldings =>
+      'Inga innehav importerade än. Importera en Avanza-export eller uppdatera värdet.';
+
+  @override
+  String get investmentValueUpdated => 'Värdet uppdaterat';
+
+  @override
+  String get investmentAlreadyAtValue => 'Kontot har redan det värdet';
+
+  @override
+  String get investmentNewValue => 'Nytt värde';
+
+  @override
+  String get homeEquity => 'Eget kapital i bostaden';
+
+  @override
+  String get homeTrack => 'Följ som bostad';
+
+  @override
+  String get homeStopTracking => 'Sluta följa';
+
+  @override
+  String get homeSettings => 'Bostadsinställningar';
+
+  @override
+  String get homeMortgage => 'Bolån';
+
+  @override
+  String get homeNoMortgage => 'Inget bolån kopplat';
+
+  @override
+  String get homeAssociationDebt => 'Föreningens skuld per andel';
+
+  @override
+  String homeEquityAmount(String amount) {
+    return 'Eget kapital $amount';
+  }
+
+  @override
+  String get homeLoanPart => 'Lån';
+
+  @override
+  String get homeAssociationPart => 'Förening';
+
+  @override
+  String get homeYourPart => 'Din del';
 }

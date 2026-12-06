@@ -1,6 +1,7 @@
 import '../models/budget.dart';
 import '../models/transaction.dart';
 import 'date_range.dart';
+import 'transaction_filters.dart';
 
 /// Firefly III auto-budget behavior (`auto_budget_type`).
 enum AutoBudgetType {
@@ -185,6 +186,7 @@ double sumBudgetSpentInRange(
   var total = 0.0;
   for (final transaction in transactions) {
     if (transaction.type != 'withdrawal') continue;
+    if (isRevaluation(transaction)) continue;
     if (!range.contains(transaction.date)) continue;
     for (final split in transaction.resolvedSplits()) {
       if (budgetId != null &&

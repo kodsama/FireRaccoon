@@ -12,6 +12,8 @@ import '../providers/data_providers.dart';
 import '../router/transactions_route.dart';
 import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
+import 'home_equity_section.dart';
+import 'investment_section.dart';
 import 'simple_charts.dart';
 
 /// Glyph that tells an account's kind apart on its tile.
@@ -199,6 +201,15 @@ class _AccountsDetailPanelState extends ConsumerState<AccountsDetailPanel> {
             format: format,
           ),
           const SizedBox(height: 16),
+          if (category == AccountCategory.investment) ...[
+            InvestmentSection(account: acc, balance: balance, format: format),
+            const SizedBox(height: 16),
+          ],
+          if (acc.type == 'asset' &&
+              category != AccountCategory.creditCard) ...[
+            HomeEquitySection(account: acc, balance: balance, format: format),
+            const SizedBox(height: 16),
+          ],
           Text(
             l10n.recentActivity,
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),

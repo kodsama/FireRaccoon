@@ -5695,4 +5695,90 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get wealthNoMonthMove => '需要前一个月的数据才能拆分变化。';
+
+  @override
+  String get investmentValues => '投资价值';
+
+  @override
+  String investmentPaidIn(String amount) {
+    return '已投入 $amount';
+  }
+
+  @override
+  String get investmentHoldingColumn => '持仓';
+
+  @override
+  String get investmentValueColumn => '价值';
+
+  @override
+  String get investmentReturnColumn => '相对投入';
+
+  @override
+  String get investmentImportAvanza => '导入 Avanza 导出文件';
+
+  @override
+  String get investmentUpdateValue => '更新价值';
+
+  @override
+  String get investmentImportTitle => '导入持仓';
+
+  @override
+  String investmentImportMessage(String count, String value, String delta) {
+    return '$count 项持仓，价值 $value。将记录 $delta 的变动，使余额与之相符。';
+  }
+
+  @override
+  String get investmentPostChange => '记录变动';
+
+  @override
+  String investmentImportFailed(String reason) {
+    return '此文件不是 Avanza 持仓导出文件：$reason';
+  }
+
+  @override
+  String get investmentNoHoldings => '尚未导入持仓。请导入 Avanza 导出文件或更新价值。';
+
+  @override
+  String get investmentValueUpdated => '价值已更新';
+
+  @override
+  String get investmentAlreadyAtValue => '账户已是该价值';
+
+  @override
+  String get investmentNewValue => '新价值';
+
+  @override
+  String get homeEquity => '房产净值';
+
+  @override
+  String get homeTrack => '作为房产跟踪';
+
+  @override
+  String get homeStopTracking => '停止跟踪';
+
+  @override
+  String get homeSettings => '房产设置';
+
+  @override
+  String get homeMortgage => '房贷';
+
+  @override
+  String get homeNoMortgage => '未关联房贷';
+
+  @override
+  String get homeAssociationDebt => '业主协会债务份额';
+
+  @override
+  String homeEquityAmount(String amount) {
+    return '净值 $amount';
+  }
+
+  @override
+  String get homeLoanPart => '贷款';
+
+  @override
+  String get homeAssociationPart => '协会';
+
+  @override
+  String get homeYourPart => '您的份额';
 }

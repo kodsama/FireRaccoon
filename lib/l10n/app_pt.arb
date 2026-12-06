@@ -2799,5 +2799,65 @@
   "wealthWaterfallMarket": "Mercado",
   "wealthWaterfallNow": "Agora",
   "wealthNoHistory": "Ainda não há histórico de saldos suficiente para este período.",
-  "wealthNoMonthMove": "É preciso o mês anterior para dividir a variação."
+  "wealthNoMonthMove": "É preciso o mês anterior para dividir a variação.",
+  "investmentValues": "Valores do investimento",
+  "investmentPaidIn": "Investido {amount}",
+  "@investmentPaidIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentHoldingColumn": "Ativo",
+  "investmentValueColumn": "Valor",
+  "investmentReturnColumn": "Face ao investido",
+  "investmentImportAvanza": "Importar exportação da Avanza",
+  "investmentUpdateValue": "Atualizar valor",
+  "investmentImportTitle": "Importar ativos",
+  "investmentImportMessage": "{count} ativos no valor de {value}. Será lançada uma variação de {delta} para o saldo corresponder.",
+  "@investmentImportMessage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentPostChange": "Lançar variação",
+  "investmentImportFailed": "Este ficheiro não é uma exportação de ativos da Avanza: {reason}",
+  "@investmentImportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentNoHoldings": "Ainda não há ativos importados. Importe uma exportação da Avanza ou atualize o valor.",
+  "investmentValueUpdated": "Valor atualizado",
+  "investmentAlreadyAtValue": "A conta já tem esse valor",
+  "investmentNewValue": "Novo valor",
+  "homeEquity": "Património da casa",
+  "homeTrack": "Acompanhar como casa",
+  "homeStopTracking": "Deixar de acompanhar",
+  "homeSettings": "Definições da casa",
+  "homeMortgage": "Crédito habitação",
+  "homeNoMortgage": "Sem crédito associado",
+  "homeAssociationDebt": "Parte da dívida da associação",
+  "homeEquityAmount": "Património {amount}",
+  "@homeEquityAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLoanPart": "Crédito",
+  "homeAssociationPart": "Associação",
+  "homeYourPart": "Sua parte"
 }

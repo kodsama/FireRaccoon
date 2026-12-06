@@ -5952,4 +5952,91 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get wealthNoMonthMove =>
       'É preciso o mês anterior para dividir a variação.';
+
+  @override
+  String get investmentValues => 'Valores do investimento';
+
+  @override
+  String investmentPaidIn(String amount) {
+    return 'Investido $amount';
+  }
+
+  @override
+  String get investmentHoldingColumn => 'Ativo';
+
+  @override
+  String get investmentValueColumn => 'Valor';
+
+  @override
+  String get investmentReturnColumn => 'Face ao investido';
+
+  @override
+  String get investmentImportAvanza => 'Importar exportação da Avanza';
+
+  @override
+  String get investmentUpdateValue => 'Atualizar valor';
+
+  @override
+  String get investmentImportTitle => 'Importar ativos';
+
+  @override
+  String investmentImportMessage(String count, String value, String delta) {
+    return '$count ativos no valor de $value. Será lançada uma variação de $delta para o saldo corresponder.';
+  }
+
+  @override
+  String get investmentPostChange => 'Lançar variação';
+
+  @override
+  String investmentImportFailed(String reason) {
+    return 'Este ficheiro não é uma exportação de ativos da Avanza: $reason';
+  }
+
+  @override
+  String get investmentNoHoldings =>
+      'Ainda não há ativos importados. Importe uma exportação da Avanza ou atualize o valor.';
+
+  @override
+  String get investmentValueUpdated => 'Valor atualizado';
+
+  @override
+  String get investmentAlreadyAtValue => 'A conta já tem esse valor';
+
+  @override
+  String get investmentNewValue => 'Novo valor';
+
+  @override
+  String get homeEquity => 'Património da casa';
+
+  @override
+  String get homeTrack => 'Acompanhar como casa';
+
+  @override
+  String get homeStopTracking => 'Deixar de acompanhar';
+
+  @override
+  String get homeSettings => 'Definições da casa';
+
+  @override
+  String get homeMortgage => 'Crédito habitação';
+
+  @override
+  String get homeNoMortgage => 'Sem crédito associado';
+
+  @override
+  String get homeAssociationDebt => 'Parte da dívida da associação';
+
+  @override
+  String homeEquityAmount(String amount) {
+    return 'Património $amount';
+  }
+
+  @override
+  String get homeLoanPart => 'Crédito';
+
+  @override
+  String get homeAssociationPart => 'Associação';
+
+  @override
+  String get homeYourPart => 'Sua parte';
 }

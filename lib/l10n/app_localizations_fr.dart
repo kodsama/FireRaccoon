@@ -5969,4 +5969,91 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get wealthNoMonthMove =>
       'Il faut le mois précédent pour répartir la variation.';
+
+  @override
+  String get investmentValues => 'Valeurs du portefeuille';
+
+  @override
+  String investmentPaidIn(String amount) {
+    return 'Versé $amount';
+  }
+
+  @override
+  String get investmentHoldingColumn => 'Titre';
+
+  @override
+  String get investmentValueColumn => 'Valeur';
+
+  @override
+  String get investmentReturnColumn => 'Par rapport au versé';
+
+  @override
+  String get investmentImportAvanza => 'Importer l\'export Avanza';
+
+  @override
+  String get investmentUpdateValue => 'Mettre à jour la valeur';
+
+  @override
+  String get investmentImportTitle => 'Importer les titres';
+
+  @override
+  String investmentImportMessage(String count, String value, String delta) {
+    return '$count titres valant $value. Une variation de $delta sera enregistrée pour que le solde corresponde.';
+  }
+
+  @override
+  String get investmentPostChange => 'Enregistrer';
+
+  @override
+  String investmentImportFailed(String reason) {
+    return 'Ce fichier n\'est pas un export de titres Avanza : $reason';
+  }
+
+  @override
+  String get investmentNoHoldings =>
+      'Aucun titre importé. Importez un export Avanza ou mettez la valeur à jour.';
+
+  @override
+  String get investmentValueUpdated => 'Valeur mise à jour';
+
+  @override
+  String get investmentAlreadyAtValue => 'Le compte affiche déjà cette valeur';
+
+  @override
+  String get investmentNewValue => 'Nouvelle valeur';
+
+  @override
+  String get homeEquity => 'Valeur nette du logement';
+
+  @override
+  String get homeTrack => 'Suivre comme logement';
+
+  @override
+  String get homeStopTracking => 'Arrêter le suivi';
+
+  @override
+  String get homeSettings => 'Paramètres du logement';
+
+  @override
+  String get homeMortgage => 'Prêt immobilier';
+
+  @override
+  String get homeNoMortgage => 'Aucun prêt lié';
+
+  @override
+  String get homeAssociationDebt => 'Part de la dette de l\'association';
+
+  @override
+  String homeEquityAmount(String amount) {
+    return 'Valeur nette $amount';
+  }
+
+  @override
+  String get homeLoanPart => 'Prêt';
+
+  @override
+  String get homeAssociationPart => 'Association';
+
+  @override
+  String get homeYourPart => 'Votre part';
 }
