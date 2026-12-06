@@ -5279,4 +5279,295 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardPaymentExpectedNotCounted => '预计，未计入';
+
+  @override
+  String get recurrenceEndsOn => '结束于';
+
+  @override
+  String get aheadIncomeEndsMarker => '结束';
+
+  @override
+  String aheadIncomeEndsLine(String name, String date) {
+    return '$name将于$date结束。';
+  }
+
+  @override
+  String aheadIncomeEndsRunwayLine(String name, String date, String months) {
+    return '$name将于$date结束。此后，按您通常的支出，储蓄可支撑$months个月。';
+  }
+
+  @override
+  String get periodLengthPayCycle => '工资周期';
+
+  @override
+  String get paydayDay => '发薪日';
+
+  @override
+  String get paydayDayDescription =>
+      '工资到账的日期。工资周期从发薪日开始，到下一个发薪日的前一天结束。发薪日若在周末，则周期从前一个周五开始。';
+
+  @override
+  String get jarGoalOnTrack => '进度正常';
+
+  @override
+  String get jarGoalBehind => '落后';
+
+  @override
+  String get jarGoalAhead => '领先';
+
+  @override
+  String get jarGoalPassed => '目标日期已过';
+
+  @override
+  String jarNeededPerMonth(String amount) {
+    return '每月所需：$amount';
+  }
+
+  @override
+  String jarPutInPerMonth(String amount) {
+    return '每月存入：$amount';
+  }
+
+  @override
+  String jarReachingAtPace(String month) {
+    return '按此速度达成：$month';
+  }
+
+  @override
+  String get fireTitle => 'FIRE 目标';
+
+  @override
+  String get fireHint => '靠投资收益生活所需的资产，依据最近 12 个完整月份的支出计算。';
+
+  @override
+  String get fireNumberLabel => '你的 FIRE 目标';
+
+  @override
+  String fireProgress(String percent) {
+    return '已完成 $percent%';
+  }
+
+  @override
+  String fireAssetsLine(String amount) {
+    return '已投资和储蓄 $amount';
+  }
+
+  @override
+  String get fireAssetsNote => '计入所有资产账户。账户没有按此分类，因此住房和养老金也包含在内。';
+
+  @override
+  String get fireNoSpending => '最近 12 个月没有支出记录，无法算出目标。';
+
+  @override
+  String fireYearsLine(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '还需约 $years 年',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireYearsReached => '你已达成';
+
+  @override
+  String get fireYearsOver => '按目前储蓄需要超过 60 年';
+
+  @override
+  String get fireYearsNever => '按目前储蓄无法达成';
+
+  @override
+  String fireYearsBasis(String rate) {
+    return '按最近 12 个月的储蓄和 $rate% 的实际回报计算';
+  }
+
+  @override
+  String get fireSavingsRateTitle => '储蓄率';
+
+  @override
+  String fireSavingsRateNow(String percent) {
+    return '上月 $percent%';
+  }
+
+  @override
+  String get fireSavingsRateNone => '上月没有收入';
+
+  @override
+  String get fireSavingsRateHint => '每月留存收入的比例，不含转账。';
+
+  @override
+  String get fireWithdrawalRateLabel => '提取率';
+
+  @override
+  String get fireRealReturnLabel => '实际回报';
+
+  @override
+  String get scenarioTabScenarios => '情景';
+
+  @override
+  String get scenarioTitle => '长期情景';
+
+  @override
+  String get scenarioHint => '在今天的基线上叠加变化，比较最多四条路径，时间从一年到十年。';
+
+  @override
+  String get scenarioYears => '展望年数';
+
+  @override
+  String scenarioYearsValue(int count) {
+    return '$count年';
+  }
+
+  @override
+  String get scenarioAdd => '添加情景';
+
+  @override
+  String get scenarioEmpty => '保存两到四个情景即可在此比较。每个情景都是在今天基线上的一组变化。';
+
+  @override
+  String get scenarioBaseline => '今天的基线';
+
+  @override
+  String get scenarioFull => '最多四个情景。删除一个后才能再添加。';
+
+  @override
+  String get scenarioNewTitle => '新情景';
+
+  @override
+  String get scenarioEditTitle => '编辑情景';
+
+  @override
+  String get scenarioChangesTitle => '变化';
+
+  @override
+  String get scenarioNoChanges => '还没有变化。目前与今天的基线相同。';
+
+  @override
+  String get scenarioAddChange => '添加变化';
+
+  @override
+  String get scenarioChangeTitle => '新变化';
+
+  @override
+  String get scenarioChangeKind => '类型';
+
+  @override
+  String get changeIncome => '收入变化';
+
+  @override
+  String get changeSpending => '支出变化';
+
+  @override
+  String get changeOneOff => '一次性金额';
+
+  @override
+  String get changeNewLoan => '新贷款';
+
+  @override
+  String get changeLoanRate => '贷款利率变化';
+
+  @override
+  String get changeMonthlyAmount => '每月金额';
+
+  @override
+  String get changeFromDate => '起始';
+
+  @override
+  String get changeStartDate => '开始日期';
+
+  @override
+  String get changeDate => '日期';
+
+  @override
+  String get changeMonths => '月数（留空则持续到最后）';
+
+  @override
+  String get changeIncomeHint => '减少请填负数，例如休假期间的薪资下降。';
+
+  @override
+  String get changeSpendingHint => '每月额外支出，请填正数。';
+
+  @override
+  String get changeOneOffHint => '支出请填负数，例如首付。';
+
+  @override
+  String get changePrincipal => '借款金额';
+
+  @override
+  String get changeRate => '年利率（%）';
+
+  @override
+  String get changeTerm => '期限（月）';
+
+  @override
+  String get changeLoan => '贷款';
+
+  @override
+  String get changeNewRate => '新年利率（%）';
+
+  @override
+  String get changeNoLoans => '没有可调整利率的欠款贷款。';
+
+  @override
+  String changeRecurringDetail(String amount, String from) {
+    return '每月$amount，从$from起';
+  }
+
+  @override
+  String changeRecurringDetailFor(String amount, String from, String months) {
+    return '每月$amount，从$from起，持续$months个月';
+  }
+
+  @override
+  String changeOneOffDetail(String amount, String date) {
+    return '$date，$amount';
+  }
+
+  @override
+  String changeNewLoanDetail(
+    String amount,
+    String rate,
+    String months,
+    String start,
+  ) {
+    return '$start起，$amount，年利率$rate%，$months个月还清';
+  }
+
+  @override
+  String changeLoanRateDetail(String account, String rate, String from) {
+    return '$account，从$from起改为年利率$rate%';
+  }
+
+  @override
+  String get scenarioChartTitle => '各情景的净资产';
+
+  @override
+  String get scenarioColScenario => '情景';
+
+  @override
+  String get scenarioColEnd => '期末净资产';
+
+  @override
+  String get scenarioColLowest => '主要账户最低余额';
+
+  @override
+  String get scenarioColBelow => '低于缓冲的月数';
+
+  @override
+  String get scenarioCushionMissing => '在 Ahead 中设置缓冲，即可统计低于缓冲的月数。';
+
+  @override
+  String scenarioRowChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count项变化',
+      zero: '无变化',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scenarioNeedTwo => '再添加一个情景即可比较。';
 }

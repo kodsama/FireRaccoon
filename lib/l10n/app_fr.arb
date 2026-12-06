@@ -2616,5 +2616,129 @@
     }
   },
   "cardPaymentExpectedTag": "Prévu",
-  "cardPaymentExpectedNotCounted": "Prévu, non compté"
+  "cardPaymentExpectedNotCounted": "Prévu, non compté",
+  "recurrenceEndsOn": "Se termine le",
+  "aheadIncomeEndsMarker": "Fin",
+  "aheadIncomeEndsLine": "{name} se termine le {date}.",
+  "@aheadIncomeEndsLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadIncomeEndsRunwayLine": "{name} se termine le {date}. Ensuite, votre épargne couvre {months} mois à votre rythme de dépenses habituel.",
+  "@aheadIncomeEndsRunwayLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "periodLengthPayCycle": "Cycle de paie",
+  "paydayDay": "Jour de paie",
+  "paydayDayDescription": "Le jour où votre salaire arrive. Un cycle de paie va du jour de paie à la veille du suivant. Un jour de paie tombant un week-end fait commencer le cycle le vendredi précédent.",
+  "jarGoalOnTrack": "Dans les temps",
+  "jarGoalBehind": "En retard",
+  "jarGoalAhead": "En avance",
+  "jarGoalPassed": "Date cible dépassée",
+  "jarNeededPerMonth": "Nécessaire : {amount} par mois",
+  "@jarNeededPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarPutInPerMonth": "Vous versez : {amount} par mois",
+  "@jarPutInPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarReachingAtPace": "Atteint à ce rythme : {month}",
+  "@jarReachingAtPace": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "fireTitle": "Nombre FIRE",
+  "fireHint": "Le capital à investir pour vivre des rendements, d'après vos dépenses des 12 derniers mois complets.",
+  "fireNumberLabel": "Votre nombre FIRE",
+  "fireProgress": "{percent} % du chemin",
+  "fireAssetsLine": "{amount} investis et épargnés",
+  "fireAssetsNote": "Compte tous les comptes d'actifs. Le logement et la retraite y sont inclus, car les comptes ne sont pas classés ainsi.",
+  "fireNoSpending": "Aucune dépense enregistrée sur 12 mois, donc aucun nombre à atteindre.",
+  "fireYearsLine": "{years, plural, =1{Environ 1 an restant} other{Environ {years} ans restants}}",
+  "fireYearsReached": "Vous y êtes",
+  "fireYearsOver": "Plus de 60 ans au rythme d'épargne actuel",
+  "fireYearsNever": "Hors de portée au rythme d'épargne actuel",
+  "fireYearsBasis": "Avec votre épargne des 12 derniers mois et un rendement réel de {rate} %",
+  "fireSavingsRateTitle": "Taux d'épargne",
+  "fireSavingsRateNow": "{percent} % le mois dernier",
+  "fireSavingsRateNone": "Aucun revenu le mois dernier",
+  "fireSavingsRateHint": "Part des revenus conservée chaque mois, virements exclus.",
+  "fireWithdrawalRateLabel": "Taux de retrait",
+  "fireRealReturnLabel": "Rendement réel",
+  "scenarioTabScenarios": "Scénarios",
+  "scenarioTitle": "Scénarios à long terme",
+  "scenarioHint": "Superposez des changements à la situation actuelle et comparez jusqu'à quatre trajectoires, sur un à dix ans.",
+  "scenarioYears": "Années à venir",
+  "scenarioYearsValue": "{count, plural, =1{1 an} other{{count} ans}}",
+  "scenarioAdd": "Ajouter un scénario",
+  "scenarioEmpty": "Enregistrez deux à quatre scénarios pour les comparer ici. Chacun est un ensemble de changements sur la situation actuelle.",
+  "scenarioBaseline": "Situation actuelle",
+  "scenarioFull": "Quatre scénarios au maximum. Supprimez-en un pour en ajouter un autre.",
+  "scenarioNewTitle": "Nouveau scénario",
+  "scenarioEditTitle": "Modifier le scénario",
+  "scenarioChangesTitle": "Changements",
+  "scenarioNoChanges": "Aucun changement pour l'instant. Ce scénario correspond à la situation actuelle.",
+  "scenarioAddChange": "Ajouter un changement",
+  "scenarioChangeTitle": "Nouveau changement",
+  "scenarioChangeKind": "Type",
+  "changeIncome": "Changement de revenu",
+  "changeSpending": "Changement de dépenses",
+  "changeOneOff": "Montant ponctuel",
+  "changeNewLoan": "Nouveau prêt",
+  "changeLoanRate": "Changement de taux d'un prêt",
+  "changeMonthlyAmount": "Montant par mois",
+  "changeFromDate": "À partir de",
+  "changeStartDate": "Début",
+  "changeDate": "Date",
+  "changeMonths": "Mois (vide pour jusqu'à la fin)",
+  "changeIncomeHint": "Négatif pour une baisse, comme un salaire réduit pendant un congé.",
+  "changeSpendingHint": "Dépense supplémentaire par mois. Saisissez un montant positif.",
+  "changeOneOffHint": "Négatif pour une sortie d'argent, comme un apport immobilier.",
+  "changePrincipal": "Montant emprunté",
+  "changeRate": "Taux annuel (%)",
+  "changeTerm": "Durée (mois)",
+  "changeLoan": "Prêt",
+  "changeNewRate": "Nouveau taux annuel (%)",
+  "changeNoLoans": "Aucun prêt à renégocier.",
+  "changeRecurringDetail": "{amount} par mois à partir de {from}",
+  "changeRecurringDetailFor": "{amount} par mois à partir de {from} pendant {months} mois",
+  "changeOneOffDetail": "{amount} le {date}",
+  "changeNewLoanDetail": "{amount} à {rate} % sur {months} mois à partir de {start}",
+  "changeLoanRateDetail": "{account} à {rate} % à partir de {from}",
+  "scenarioChartTitle": "Patrimoine par scénario",
+  "scenarioColScenario": "Scénario",
+  "scenarioColEnd": "Patrimoine à la fin",
+  "scenarioColLowest": "Solde principal le plus bas",
+  "scenarioColBelow": "Mois sous le coussin",
+  "scenarioCushionMissing": "Définissez un coussin dans Ahead pour compter les mois en dessous.",
+  "scenarioRowChanges": "{count, plural, =0{Aucun changement} =1{1 changement} other{{count} changements}}",
+  "scenarioNeedTwo": "Ajoutez un second scénario pour comparer."
 }

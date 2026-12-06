@@ -15,6 +15,10 @@ class PrognosisBandChart extends StatelessWidget {
   final DateTime? markerEndOfNextMonth;
   final DateTime? horizonEnd;
 
+  /// Days an income stops, each drawn as a line labelled [incomeEndLabel].
+  final List<DateTime> incomeEnds;
+  final String? incomeEndLabel;
+
   /// Safety floor drawn as a dashed line; the label sits on it.
   final double? cushion;
   final String? cushionLabel;
@@ -30,6 +34,8 @@ class PrognosisBandChart extends StatelessWidget {
     this.markerEndOfMonth,
     this.markerEndOfNextMonth,
     this.horizonEnd,
+    this.incomeEnds = const [],
+    this.incomeEndLabel,
     this.cushion,
     this.cushionLabel,
     this.whatIf,
@@ -58,6 +64,8 @@ class PrognosisBandChart extends StatelessWidget {
           markerEndOfMonth: markerEndOfMonth,
           markerEndOfNextMonth: markerEndOfNextMonth,
           horizonEnd: horizonEnd,
+          incomeEnds: incomeEnds,
+          incomeEndLabel: incomeEndLabel,
           cushion: cushion,
           cushionLabel: cushionLabel,
           whatIf: whatIf,
@@ -109,6 +117,8 @@ class _PrognosisBandPainter extends CustomPainter {
   final DateTime? markerEndOfMonth;
   final DateTime? markerEndOfNextMonth;
   final DateTime? horizonEnd;
+  final List<DateTime> incomeEnds;
+  final String? incomeEndLabel;
   final double? cushion;
   final String? cushionLabel;
   final List<PrognosisBalancePoint>? whatIf;
@@ -120,6 +130,8 @@ class _PrognosisBandPainter extends CustomPainter {
     this.markerEndOfMonth,
     this.markerEndOfNextMonth,
     this.horizonEnd,
+    this.incomeEnds = const [],
+    this.incomeEndLabel,
     this.cushion,
     this.cushionLabel,
     this.whatIf,
@@ -334,6 +346,9 @@ class _PrognosisBandPainter extends CustomPainter {
       (marker: markerEndOfMonth, color: colors.warning, label: 'EOM'),
       (marker: markerEndOfNextMonth, color: colors.text3, label: 'EOM+1'),
       (marker: horizonEnd, color: colors.accent.acc, label: 'END'),
+      if (incomeEndLabel != null)
+        for (final end in incomeEnds)
+          (marker: end, color: colors.warning, label: incomeEndLabel!),
     ];
     final markersByIndex = <int, ({Color color, List<String> labels})>{};
     for (final spec in markerSpecs) {
@@ -409,6 +424,8 @@ class _PrognosisBandPainter extends CustomPainter {
   bool shouldRepaint(covariant _PrognosisBandPainter oldDelegate) {
     return oldDelegate.timeline != timeline ||
         oldDelegate.horizonEnd != horizonEnd ||
+        oldDelegate.incomeEnds != incomeEnds ||
+        oldDelegate.incomeEndLabel != incomeEndLabel ||
         oldDelegate.markerEndOfMonth != markerEndOfMonth ||
         oldDelegate.markerEndOfNextMonth != markerEndOfNextMonth ||
         oldDelegate.cushion != cushion ||

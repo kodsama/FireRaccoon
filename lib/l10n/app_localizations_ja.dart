@@ -5296,4 +5296,296 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardPaymentExpectedNotCounted => '予定、予測に含まず';
+
+  @override
+  String get recurrenceEndsOn => '終了日';
+
+  @override
+  String get aheadIncomeEndsMarker => '終了';
+
+  @override
+  String aheadIncomeEndsLine(String name, String date) {
+    return '$nameは$dateに終了します。';
+  }
+
+  @override
+  String aheadIncomeEndsRunwayLine(String name, String date, String months) {
+    return '$nameは$dateに終了します。その後は、いつもの支出なら貯蓄で$monthsか月分まかなえます。';
+  }
+
+  @override
+  String get periodLengthPayCycle => '給与サイクル';
+
+  @override
+  String get paydayDay => '給料日';
+
+  @override
+  String get paydayDayDescription =>
+      '給料が入る日。給与サイクルは給料日から次の給料日の前日までです。給料日が週末の場合は、その前の金曜日からサイクルが始まります。';
+
+  @override
+  String get jarGoalOnTrack => '順調';
+
+  @override
+  String get jarGoalBehind => '遅れ';
+
+  @override
+  String get jarGoalAhead => '前倒し';
+
+  @override
+  String get jarGoalPassed => '目標日を過ぎました';
+
+  @override
+  String jarNeededPerMonth(String amount) {
+    return '必要額：月$amount';
+  }
+
+  @override
+  String jarPutInPerMonth(String amount) {
+    return '積立額：月$amount';
+  }
+
+  @override
+  String jarReachingAtPace(String month) {
+    return 'このペースでの達成：$month';
+  }
+
+  @override
+  String get fireTitle => 'FIRE目標額';
+
+  @override
+  String get fireHint => '運用益で暮らすために必要な資産額です。直近12か月分の支出から計算します。';
+
+  @override
+  String get fireNumberLabel => 'あなたのFIRE目標額';
+
+  @override
+  String fireProgress(String percent) {
+    return '達成率 $percent%';
+  }
+
+  @override
+  String fireAssetsLine(String amount) {
+    return '投資と貯蓄 $amount';
+  }
+
+  @override
+  String get fireAssetsNote => 'すべての資産アカウントを含みます。口座は分類されていないため、住宅と年金も含まれます。';
+
+  @override
+  String get fireNoSpending => '直近12か月に支出がないため、目標額を計算できません。';
+
+  @override
+  String fireYearsLine(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'あと約$years年',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireYearsReached => '達成しています';
+
+  @override
+  String get fireYearsOver => '今の貯蓄ペースでは60年超';
+
+  @override
+  String get fireYearsNever => '今の貯蓄ペースでは届きません';
+
+  @override
+  String fireYearsBasis(String rate) {
+    return '直近12か月の貯蓄と実質利回り$rate%で計算';
+  }
+
+  @override
+  String get fireSavingsRateTitle => '貯蓄率';
+
+  @override
+  String fireSavingsRateNow(String percent) {
+    return '先月 $percent%';
+  }
+
+  @override
+  String get fireSavingsRateNone => '先月は収入がありません';
+
+  @override
+  String get fireSavingsRateHint => '毎月の収入のうち手元に残した割合です。振替は含みません。';
+
+  @override
+  String get fireWithdrawalRateLabel => '取り崩し率';
+
+  @override
+  String get fireRealReturnLabel => '実質利回り';
+
+  @override
+  String get scenarioTabScenarios => 'シナリオ';
+
+  @override
+  String get scenarioTitle => '長期シナリオ';
+
+  @override
+  String get scenarioHint => '今の状況に変更を重ね、1年から10年先までの最大4つの道筋を比べます。';
+
+  @override
+  String get scenarioYears => '何年先まで';
+
+  @override
+  String scenarioYearsValue(int count) {
+    return '$count年';
+  }
+
+  @override
+  String get scenarioAdd => 'シナリオを追加';
+
+  @override
+  String get scenarioEmpty =>
+      '2つから4つのシナリオを保存すると、ここで比べられます。それぞれ今の状況に対する変更の組み合わせです。';
+
+  @override
+  String get scenarioBaseline => '現在の基準';
+
+  @override
+  String get scenarioFull => 'シナリオは最大4つです。追加するには1つ削除してください。';
+
+  @override
+  String get scenarioNewTitle => '新しいシナリオ';
+
+  @override
+  String get scenarioEditTitle => 'シナリオを編集';
+
+  @override
+  String get scenarioChangesTitle => '変更';
+
+  @override
+  String get scenarioNoChanges => 'まだ変更はありません。今は現在の基準と同じです。';
+
+  @override
+  String get scenarioAddChange => '変更を追加';
+
+  @override
+  String get scenarioChangeTitle => '新しい変更';
+
+  @override
+  String get scenarioChangeKind => '種類';
+
+  @override
+  String get changeIncome => '収入の変更';
+
+  @override
+  String get changeSpending => '支出の変更';
+
+  @override
+  String get changeOneOff => '一度きりの金額';
+
+  @override
+  String get changeNewLoan => '新しいローン';
+
+  @override
+  String get changeLoanRate => 'ローン金利の変更';
+
+  @override
+  String get changeMonthlyAmount => '月ごとの金額';
+
+  @override
+  String get changeFromDate => '開始月';
+
+  @override
+  String get changeStartDate => '開始日';
+
+  @override
+  String get changeDate => '日付';
+
+  @override
+  String get changeMonths => '期間の月数（空欄で最後まで）';
+
+  @override
+  String get changeIncomeHint => '減額はマイナスで入力します。例えば休業中の給与減など。';
+
+  @override
+  String get changeSpendingHint => '月ごとの追加の支出。正の金額を入力します。';
+
+  @override
+  String get changeOneOffHint => '支出はマイナスで入力します。例えば頭金など。';
+
+  @override
+  String get changePrincipal => '借入額';
+
+  @override
+  String get changeRate => '年利（%）';
+
+  @override
+  String get changeTerm => '返済期間（月）';
+
+  @override
+  String get changeLoan => 'ローン';
+
+  @override
+  String get changeNewRate => '新しい年利（%）';
+
+  @override
+  String get changeNoLoans => '金利を変更できる借入はありません。';
+
+  @override
+  String changeRecurringDetail(String amount, String from) {
+    return '毎月$amount、$fromから';
+  }
+
+  @override
+  String changeRecurringDetailFor(String amount, String from, String months) {
+    return '毎月$amount、$fromから$monthsか月間';
+  }
+
+  @override
+  String changeOneOffDetail(String amount, String date) {
+    return '$dateに$amount';
+  }
+
+  @override
+  String changeNewLoanDetail(
+    String amount,
+    String rate,
+    String months,
+    String start,
+  ) {
+    return '$startから、$amountを年利$rate%、$monthsか月で返済';
+  }
+
+  @override
+  String changeLoanRateDetail(String account, String rate, String from) {
+    return '$account、$fromから年利$rate%';
+  }
+
+  @override
+  String get scenarioChartTitle => 'シナリオ別の純資産';
+
+  @override
+  String get scenarioColScenario => 'シナリオ';
+
+  @override
+  String get scenarioColEnd => '期末の純資産';
+
+  @override
+  String get scenarioColLowest => '主要口座の最低残高';
+
+  @override
+  String get scenarioColBelow => 'クッションを下回る月数';
+
+  @override
+  String get scenarioCushionMissing => 'Ahead でクッションを設定すると、下回る月数を数えます。';
+
+  @override
+  String scenarioRowChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件の変更',
+      zero: '変更なし',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scenarioNeedTwo => '比べるには2つ目のシナリオを追加してください。';
 }

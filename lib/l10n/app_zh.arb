@@ -2616,5 +2616,129 @@
     }
   },
   "cardPaymentExpectedTag": "预计",
-  "cardPaymentExpectedNotCounted": "预计，未计入"
+  "cardPaymentExpectedNotCounted": "预计，未计入",
+  "recurrenceEndsOn": "结束于",
+  "aheadIncomeEndsMarker": "结束",
+  "aheadIncomeEndsLine": "{name}将于{date}结束。",
+  "@aheadIncomeEndsLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadIncomeEndsRunwayLine": "{name}将于{date}结束。此后，按您通常的支出，储蓄可支撑{months}个月。",
+  "@aheadIncomeEndsRunwayLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "periodLengthPayCycle": "工资周期",
+  "paydayDay": "发薪日",
+  "paydayDayDescription": "工资到账的日期。工资周期从发薪日开始，到下一个发薪日的前一天结束。发薪日若在周末，则周期从前一个周五开始。",
+  "jarGoalOnTrack": "进度正常",
+  "jarGoalBehind": "落后",
+  "jarGoalAhead": "领先",
+  "jarGoalPassed": "目标日期已过",
+  "jarNeededPerMonth": "每月所需：{amount}",
+  "@jarNeededPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarPutInPerMonth": "每月存入：{amount}",
+  "@jarPutInPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarReachingAtPace": "按此速度达成：{month}",
+  "@jarReachingAtPace": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "fireTitle": "FIRE 目标",
+  "fireHint": "靠投资收益生活所需的资产，依据最近 12 个完整月份的支出计算。",
+  "fireNumberLabel": "你的 FIRE 目标",
+  "fireProgress": "已完成 {percent}%",
+  "fireAssetsLine": "已投资和储蓄 {amount}",
+  "fireAssetsNote": "计入所有资产账户。账户没有按此分类，因此住房和养老金也包含在内。",
+  "fireNoSpending": "最近 12 个月没有支出记录，无法算出目标。",
+  "fireYearsLine": "{years, plural, other{还需约 {years} 年}}",
+  "fireYearsReached": "你已达成",
+  "fireYearsOver": "按目前储蓄需要超过 60 年",
+  "fireYearsNever": "按目前储蓄无法达成",
+  "fireYearsBasis": "按最近 12 个月的储蓄和 {rate}% 的实际回报计算",
+  "fireSavingsRateTitle": "储蓄率",
+  "fireSavingsRateNow": "上月 {percent}%",
+  "fireSavingsRateNone": "上月没有收入",
+  "fireSavingsRateHint": "每月留存收入的比例，不含转账。",
+  "fireWithdrawalRateLabel": "提取率",
+  "fireRealReturnLabel": "实际回报",
+  "scenarioTabScenarios": "情景",
+  "scenarioTitle": "长期情景",
+  "scenarioHint": "在今天的基线上叠加变化，比较最多四条路径，时间从一年到十年。",
+  "scenarioYears": "展望年数",
+  "scenarioYearsValue": "{count}年",
+  "scenarioAdd": "添加情景",
+  "scenarioEmpty": "保存两到四个情景即可在此比较。每个情景都是在今天基线上的一组变化。",
+  "scenarioBaseline": "今天的基线",
+  "scenarioFull": "最多四个情景。删除一个后才能再添加。",
+  "scenarioNewTitle": "新情景",
+  "scenarioEditTitle": "编辑情景",
+  "scenarioChangesTitle": "变化",
+  "scenarioNoChanges": "还没有变化。目前与今天的基线相同。",
+  "scenarioAddChange": "添加变化",
+  "scenarioChangeTitle": "新变化",
+  "scenarioChangeKind": "类型",
+  "changeIncome": "收入变化",
+  "changeSpending": "支出变化",
+  "changeOneOff": "一次性金额",
+  "changeNewLoan": "新贷款",
+  "changeLoanRate": "贷款利率变化",
+  "changeMonthlyAmount": "每月金额",
+  "changeFromDate": "起始",
+  "changeStartDate": "开始日期",
+  "changeDate": "日期",
+  "changeMonths": "月数（留空则持续到最后）",
+  "changeIncomeHint": "减少请填负数，例如休假期间的薪资下降。",
+  "changeSpendingHint": "每月额外支出，请填正数。",
+  "changeOneOffHint": "支出请填负数，例如首付。",
+  "changePrincipal": "借款金额",
+  "changeRate": "年利率（%）",
+  "changeTerm": "期限（月）",
+  "changeLoan": "贷款",
+  "changeNewRate": "新年利率（%）",
+  "changeNoLoans": "没有可调整利率的欠款贷款。",
+  "changeRecurringDetail": "每月{amount}，从{from}起",
+  "changeRecurringDetailFor": "每月{amount}，从{from}起，持续{months}个月",
+  "changeOneOffDetail": "{date}，{amount}",
+  "changeNewLoanDetail": "{start}起，{amount}，年利率{rate}%，{months}个月还清",
+  "changeLoanRateDetail": "{account}，从{from}起改为年利率{rate}%",
+  "scenarioChartTitle": "各情景的净资产",
+  "scenarioColScenario": "情景",
+  "scenarioColEnd": "期末净资产",
+  "scenarioColLowest": "主要账户最低余额",
+  "scenarioColBelow": "低于缓冲的月数",
+  "scenarioCushionMissing": "在 Ahead 中设置缓冲，即可统计低于缓冲的月数。",
+  "scenarioRowChanges": "{count, plural, =0{无变化} other{{count}项变化}}",
+  "scenarioNeedTwo": "再添加一个情景即可比较。"
 }

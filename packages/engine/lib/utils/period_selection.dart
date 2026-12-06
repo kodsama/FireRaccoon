@@ -1,5 +1,6 @@
 import 'dashboard_period.dart';
 import 'date_range.dart';
+import 'pay_cycle.dart';
 
 /// A whole calendar month, quarter or year.
 enum CalendarUnit {
@@ -35,22 +36,43 @@ sealed class PeriodSelection {
     return CustomPeriod._(start, end);
   }
 
+  /// The pay cycle running today, from one payday to the day before the next.
+  /// It keeps following the calendar, like the current month does. [payday] is
+  /// the day of the month, 1 to 31; see [payCycleStart] for how weekends and
+  /// short months move it.
+  factory PeriodSelection.payCycle(int payday) = PayCyclePeriod;
+
   /// Reads what [toStored] wrote. A custom range wins when both of its dates
   /// are usable, so a stale preset name cannot shadow it. Null when neither
   /// form is usable, which leaves the caller to choose its own default.
   ///
   /// A stored "last" preset from before the menu dropped them reads as the step
   /// back from its current period, so the arrows keep working from it.
+  ///
+  /// A pay cycle is stored as its own name or as its two days, and the payday
+  /// setting is what turns those back into a cycle. [payday] is that setting.
+  /// Days that are no longer a cycle of it, because the payday changed since,
+  /// stay a plain range.
   static PeriodSelection? fromStored({
     String? preset,
     String? from,
     String? to,
+    int? payday,
     DateTime? reference,
   }) {
     final start = _parseDay(from);
     final end = _parseDay(to);
     if (start != null && end != null && !end.isBefore(start)) {
+      if (payday != null) {
+        final cycle = payCycleContaining(start, payday);
+        if (cycle.start == start && _previousDay(cycle.end) == end) {
+          return PayCyclePeriod._earlier(payday, start, end);
+        }
+      }
       return PeriodSelection.custom(from: start, to: end);
+    }
+    if (preset == PayCyclePeriod.storedName && payday != null) {
+      return PeriodSelection.payCycle(payday);
     }
     final period = DashboardPeriod.values.asNameMap()[preset];
     if (period == null) return null;
@@ -78,7 +100,7 @@ sealed class PeriodSelection {
   /// All time has no neighbour, so it is the one period that cannot step.
   bool get canStep => switch (this) {
     PresetPeriod(:final period) => period != DashboardPeriod.all,
-    CustomPeriod() => true,
+    CustomPeriod() || PayCyclePeriod() => true,
   };
 
   /// Inclusive start, exclusive end. Null bounds mean open-ended, which only
@@ -92,6 +114,7 @@ sealed class PeriodSelection {
       start: from,
       end: _nextDay(to),
     ),
+    PayCyclePeriod() => _cycleWindow(this as PayCyclePeriod, reference),
   };
 
   /// The period of the same size just before this one, or null when there is
@@ -105,6 +128,14 @@ sealed class PeriodSelection {
       range(reference: reference),
       reference: reference,
     ),
+    PayCyclePeriod() => () {
+      final cycle = this as PayCyclePeriod;
+      final before = payCycleContaining(
+        _previousDay(_cycleWindow(cycle, reference).start!),
+        cycle.payday,
+      );
+      return DateRangeBounds(start: before.start, end: before.end);
+    }(),
   };
 
   /// Moves [delta] periods of this size, back when negative and forward when
@@ -132,9 +163,21 @@ sealed class PeriodSelection {
       from: _isoDay(from),
       to: _isoDay(to),
     ),
+    PayCyclePeriod(:final from, :final to) =>
+      from == null || to == null
+          ? (preset: PayCyclePeriod.storedName, from: null, to: null)
+          : (preset: null, from: _isoDay(from), to: _isoDay(to)),
   };
 
   PeriodSelection? _neighbour(int direction, DateTime now) {
+    if (this case final PayCyclePeriod cycle) {
+      final window = _cycleWindow(cycle, now);
+      final next = payCycleContaining(
+        direction < 0 ? _previousDay(window.start!) : window.end!,
+        cycle.payday,
+      );
+      return _resolveCycle(cycle.payday, next, now);
+    }
     final size = _stepSize();
     final window = _windowAt(now);
     if (size == null || window == null) return null;
@@ -169,6 +212,7 @@ sealed class PeriodSelection {
       DashboardPeriod.last5Years => (months: 60, days: 0),
       DashboardPeriod.last10Years => (months: 120, days: 0),
     },
+    PayCyclePeriod() => null,
     CustomPeriod(:final from, :final to, :final wholeUnit) =>
       wholeUnit != null
           ? (months: wholeUnit.months, days: 0)
@@ -180,6 +224,7 @@ sealed class PeriodSelection {
   ({DateTime start, DateTime end})? _windowAt(DateTime now) => switch (this) {
     PresetPeriod(:final period) => _presetWindow(period, now),
     CustomPeriod(:final from, :final to) => (start: from, end: _nextDay(to)),
+    PayCyclePeriod() => null,
   };
 }
 
@@ -258,6 +303,64 @@ final class CustomPeriod extends PeriodSelection {
   @override
   String toString() =>
       'PeriodSelection.custom(${_isoDay(from)}..${_isoDay(to)})';
+}
+
+/// A pay cycle between two paydays. Today's cycle follows the calendar, like
+/// the current month; one a step has moved away to is fixed to its days.
+final class PayCyclePeriod extends PeriodSelection {
+  /// Today's cycle for [payday], a day of the month from 1 to 31.
+  PayCyclePeriod(this.payday) : from = null, to = null {
+    if (payday < 1 || payday > 31) {
+      throw ArgumentError.value(payday, 'payday', 'is not a day of the month');
+    }
+  }
+
+  const PayCyclePeriod._earlier(this.payday, DateTime this.from, this.to);
+
+  /// What preferences hold for the cycle that follows the calendar.
+  static const storedName = 'payCycle';
+
+  final int payday;
+
+  /// First and last day, inclusive. Both null for today's cycle.
+  final DateTime? from;
+  final DateTime? to;
+
+  /// The menu marks the pay cycle by type: it is no [DashboardPeriod].
+  @override
+  DashboardPeriod? get length => null;
+
+  @override
+  bool operator ==(Object other) =>
+      other is PayCyclePeriod &&
+      other.payday == payday &&
+      other.from == from &&
+      other.to == to;
+
+  @override
+  int get hashCode => Object.hash(payday, from, to);
+
+  @override
+  String toString() => from == null
+      ? 'PeriodSelection.payCycle($payday)'
+      : 'PeriodSelection.payCycle($payday, ${_isoDay(from!)}..${_isoDay(to!)})';
+}
+
+DateRangeBounds _cycleWindow(PayCyclePeriod cycle, DateTime? reference) {
+  final from = cycle.from;
+  final to = cycle.to;
+  if (from != null && to != null) {
+    return DateRangeBounds(start: from, end: _nextDay(to));
+  }
+  final current = payCycleContaining(reference ?? DateTime.now(), cycle.payday);
+  return DateRangeBounds(start: current.start, end: current.end);
+}
+
+/// A step that lands on today's cycle goes back to following the calendar.
+PeriodSelection _resolveCycle(int payday, PayCycleRange next, DateTime now) {
+  final today = payCycleContaining(now, payday);
+  if (today == next) return PayCyclePeriod(payday);
+  return PayCyclePeriod._earlier(payday, next.start, _previousDay(next.end));
 }
 
 /// The presets a step can land on. Only the current period is kept relative:

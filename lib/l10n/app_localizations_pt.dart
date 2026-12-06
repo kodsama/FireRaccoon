@@ -5510,4 +5510,315 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get cardPaymentExpectedNotCounted => 'Previsto, não contado';
+
+  @override
+  String get recurrenceEndsOn => 'Termina em';
+
+  @override
+  String get aheadIncomeEndsMarker => 'Fim';
+
+  @override
+  String aheadIncomeEndsLine(String name, String date) {
+    return '$name termina em $date.';
+  }
+
+  @override
+  String aheadIncomeEndsRunwayLine(String name, String date, String months) {
+    return '$name termina em $date. Depois disso, as suas poupanças cobrem $months meses ao seu ritmo habitual de gastos.';
+  }
+
+  @override
+  String get periodLengthPayCycle => 'Ciclo de salário';
+
+  @override
+  String get paydayDay => 'Dia de pagamento';
+
+  @override
+  String get paydayDayDescription =>
+      'O dia em que o salário entra. Um ciclo vai do dia de pagamento até à véspera do seguinte. Se o dia cair num fim de semana, o ciclo começa na sexta-feira anterior.';
+
+  @override
+  String get jarGoalOnTrack => 'No caminho';
+
+  @override
+  String get jarGoalBehind => 'Atrasado';
+
+  @override
+  String get jarGoalAhead => 'Adiantado';
+
+  @override
+  String get jarGoalPassed => 'Data-alvo ultrapassada';
+
+  @override
+  String jarNeededPerMonth(String amount) {
+    return 'Necessário: $amount por mês';
+  }
+
+  @override
+  String jarPutInPerMonth(String amount) {
+    return 'Você deposita: $amount por mês';
+  }
+
+  @override
+  String jarReachingAtPace(String month) {
+    return 'Atingido neste ritmo: $month';
+  }
+
+  @override
+  String get fireTitle => 'Número FIRE';
+
+  @override
+  String get fireHint =>
+      'O valor que precisa de ter investido para viver dos rendimentos, com base nas suas despesas dos últimos 12 meses completos.';
+
+  @override
+  String get fireNumberLabel => 'O seu número FIRE';
+
+  @override
+  String fireProgress(String percent) {
+    return '$percent% do caminho';
+  }
+
+  @override
+  String fireAssetsLine(String amount) {
+    return '$amount investidos e poupados';
+  }
+
+  @override
+  String get fireAssetsNote =>
+      'Conta todas as contas de ativos. Casa e reforma estão incluídas, porque as contas não são classificadas assim.';
+
+  @override
+  String get fireNoSpending =>
+      'Sem despesas registadas nos últimos 12 meses, por isso não há número a atingir.';
+
+  @override
+  String fireYearsLine(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'Cerca de $years anos em falta',
+      one: 'Cerca de 1 ano em falta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireYearsReached => 'Já chegou lá';
+
+  @override
+  String get fireYearsOver => 'Mais de 60 anos com a poupança atual';
+
+  @override
+  String get fireYearsNever => 'Fora de alcance com a poupança atual';
+
+  @override
+  String fireYearsBasis(String rate) {
+    return 'Com a sua poupança dos últimos 12 meses e um retorno real de $rate%';
+  }
+
+  @override
+  String get fireSavingsRateTitle => 'Taxa de poupança';
+
+  @override
+  String fireSavingsRateNow(String percent) {
+    return '$percent% no mês passado';
+  }
+
+  @override
+  String get fireSavingsRateNone => 'Sem rendimento no mês passado';
+
+  @override
+  String get fireSavingsRateHint =>
+      'Parte do rendimento que fica de cada mês, sem transferências.';
+
+  @override
+  String get fireWithdrawalRateLabel => 'Taxa de levantamento';
+
+  @override
+  String get fireRealReturnLabel => 'Retorno real';
+
+  @override
+  String get scenarioTabScenarios => 'Cenários';
+
+  @override
+  String get scenarioTitle => 'Cenários de longo prazo';
+
+  @override
+  String get scenarioHint =>
+      'Aplique alterações à situação atual e compare até quatro caminhos, de um a dez anos.';
+
+  @override
+  String get scenarioYears => 'Anos à frente';
+
+  @override
+  String scenarioYearsValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count anos',
+      one: '1 ano',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scenarioAdd => 'Adicionar cenário';
+
+  @override
+  String get scenarioEmpty =>
+      'Guarde dois a quatro cenários para os comparar aqui. Cada um é um conjunto de alterações sobre a situação atual.';
+
+  @override
+  String get scenarioBaseline => 'Situação atual';
+
+  @override
+  String get scenarioFull =>
+      'No máximo quatro cenários. Apague um para adicionar outro.';
+
+  @override
+  String get scenarioNewTitle => 'Novo cenário';
+
+  @override
+  String get scenarioEditTitle => 'Editar cenário';
+
+  @override
+  String get scenarioChangesTitle => 'Alterações';
+
+  @override
+  String get scenarioNoChanges =>
+      'Ainda sem alterações. Por agora, é igual à situação atual.';
+
+  @override
+  String get scenarioAddChange => 'Adicionar alteração';
+
+  @override
+  String get scenarioChangeTitle => 'Nova alteração';
+
+  @override
+  String get scenarioChangeKind => 'Tipo';
+
+  @override
+  String get changeIncome => 'Alteração de rendimento';
+
+  @override
+  String get changeSpending => 'Alteração de despesas';
+
+  @override
+  String get changeOneOff => 'Montante único';
+
+  @override
+  String get changeNewLoan => 'Novo empréstimo';
+
+  @override
+  String get changeLoanRate => 'Alteração da taxa de um empréstimo';
+
+  @override
+  String get changeMonthlyAmount => 'Montante por mês';
+
+  @override
+  String get changeFromDate => 'A partir de';
+
+  @override
+  String get changeStartDate => 'Início';
+
+  @override
+  String get changeDate => 'Data';
+
+  @override
+  String get changeMonths => 'Meses (vazio até ao fim)';
+
+  @override
+  String get changeIncomeHint =>
+      'Negativo para um corte, como um salário mais baixo durante a licença.';
+
+  @override
+  String get changeSpendingHint =>
+      'Despesa extra por mês. Introduza um montante positivo.';
+
+  @override
+  String get changeOneOffHint =>
+      'Negativo para dinheiro que sai, como uma entrada para casa.';
+
+  @override
+  String get changePrincipal => 'Montante emprestado';
+
+  @override
+  String get changeRate => 'Taxa anual (%)';
+
+  @override
+  String get changeTerm => 'Prazo (meses)';
+
+  @override
+  String get changeLoan => 'Empréstimo';
+
+  @override
+  String get changeNewRate => 'Nova taxa anual (%)';
+
+  @override
+  String get changeNoLoans => 'Não há empréstimos com dívida para reajustar.';
+
+  @override
+  String changeRecurringDetail(String amount, String from) {
+    return '$amount por mês a partir de $from';
+  }
+
+  @override
+  String changeRecurringDetailFor(String amount, String from, String months) {
+    return '$amount por mês a partir de $from durante $months meses';
+  }
+
+  @override
+  String changeOneOffDetail(String amount, String date) {
+    return '$amount em $date';
+  }
+
+  @override
+  String changeNewLoanDetail(
+    String amount,
+    String rate,
+    String months,
+    String start,
+  ) {
+    return '$amount a $rate % em $months meses a partir de $start';
+  }
+
+  @override
+  String changeLoanRateDetail(String account, String rate, String from) {
+    return '$account para $rate % a partir de $from';
+  }
+
+  @override
+  String get scenarioChartTitle => 'Património líquido por cenário';
+
+  @override
+  String get scenarioColScenario => 'Cenário';
+
+  @override
+  String get scenarioColEnd => 'Património líquido no fim';
+
+  @override
+  String get scenarioColLowest => 'Saldo mais baixo das contas principais';
+
+  @override
+  String get scenarioColBelow => 'Meses abaixo da almofada';
+
+  @override
+  String get scenarioCushionMissing =>
+      'Defina uma almofada em Ahead para contar os meses abaixo dela.';
+
+  @override
+  String scenarioRowChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alterações',
+      one: '1 alteração',
+      zero: 'Sem alterações',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scenarioNeedTwo => 'Adicione um segundo cenário para comparar.';
 }

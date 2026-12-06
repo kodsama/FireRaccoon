@@ -169,6 +169,58 @@ void main() {
     });
   });
 
+  group('pay cycle', () {
+    testWidgets('reads as its first and last day', (tester) async {
+      await withClock(_clock, () async {
+        await _pump(tester, prefs: {'defaultDashboardPeriod': 'payCycle'});
+        // 25 October 2026 is a Sunday, so the cycle began on Friday 23rd.
+        expect(find.text('Oct 23 – Nov 24'), findsOneWidget);
+      });
+    });
+
+    testWidgets('the menu offers it, marks it and lands on it', (tester) async {
+      await withClock(_clock, () async {
+        final prefs = await _pump(tester);
+        await tester.tap(find.text('November 2026'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Pay cycle'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Oct 23 – Nov 24'), findsOneWidget);
+        expect(prefs.getString('defaultDashboardPeriod'), 'payCycle');
+
+        await tester.tap(find.text('Oct 23 – Nov 24'));
+        await tester.pumpAndSettle();
+        expect(
+          find.descendant(
+            of: find.widgetWithText(PopupMenuItem<Object>, 'Pay cycle'),
+            matching: find.byIcon(LucideIcons.check),
+          ),
+          findsOneWidget,
+        );
+      });
+    });
+
+    testWidgets('the arrows step one cycle at a time', (tester) async {
+      await withClock(_clock, () async {
+        await _pump(
+          tester,
+          prefs: {'defaultDashboardPeriod': 'payCycle', 'paydayDay': 15},
+        );
+        expect(find.text('Nov 13 – Dec 14'), findsOneWidget);
+
+        await tester.tap(find.byTooltip('Previous period'));
+        await tester.pumpAndSettle();
+        expect(find.text('Oct 15 – Nov 12'), findsOneWidget);
+
+        await tester.tap(find.byTooltip('Next period'));
+        await tester.tap(find.byTooltip('Next period'));
+        await tester.pumpAndSettle();
+        expect(find.text('Dec 15 – Jan 14'), findsOneWidget);
+      });
+    });
+  });
+
   group('arrows', () {
     testWidgets('the left arrow steps back a month, and the label follows', (
       tester,

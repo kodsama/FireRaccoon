@@ -2616,5 +2616,129 @@
     }
   },
   "cardPaymentExpectedTag": "Förväntad",
-  "cardPaymentExpectedNotCounted": "Förväntad, räknas inte med"
+  "cardPaymentExpectedNotCounted": "Förväntad, räknas inte med",
+  "recurrenceEndsOn": "Slutar den",
+  "aheadIncomeEndsMarker": "Slut",
+  "aheadIncomeEndsLine": "{name} upphör {date}.",
+  "@aheadIncomeEndsLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadIncomeEndsRunwayLine": "{name} upphör {date}. Efter det räcker sparandet i {months} månader med dina vanliga utgifter.",
+  "@aheadIncomeEndsRunwayLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "periodLengthPayCycle": "Löneperiod",
+  "paydayDay": "Löningsdag",
+  "paydayDayDescription": "Dagen lönen kommer. En löneperiod går från löningsdagen till dagen före nästa. Faller löningsdagen på en helg börjar perioden fredagen före.",
+  "jarGoalOnTrack": "I fas",
+  "jarGoalBehind": "Efter",
+  "jarGoalAhead": "Före",
+  "jarGoalPassed": "Måldatumet har passerat",
+  "jarNeededPerMonth": "Behövs: {amount} i månaden",
+  "@jarNeededPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarPutInPerMonth": "Du sätter in: {amount} i månaden",
+  "@jarPutInPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarReachingAtPace": "Målet nås i detta tempo: {month}",
+  "@jarReachingAtPace": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "fireTitle": "FIRE-tal",
+  "fireHint": "Vad du behöver ha investerat för att leva på avkastningen, utifrån dina utgifter de senaste 12 hela månaderna.",
+  "fireNumberLabel": "Ditt FIRE-tal",
+  "fireProgress": "{percent} % av vägen",
+  "fireAssetsLine": "{amount} investerat och sparat",
+  "fireAssetsNote": "Räknar alla tillgångskonton. Bostad och pension ingår, eftersom konton inte är klassade så.",
+  "fireNoSpending": "Inga utgifter de senaste 12 månaderna, så det finns inget tal att nå.",
+  "fireYearsLine": "{years, plural, =1{Ungefär 1 år kvar} other{Ungefär {years} år kvar}}",
+  "fireYearsReached": "Du är framme",
+  "fireYearsOver": "Mer än 60 år med ditt nuvarande sparande",
+  "fireYearsNever": "Utom räckhåll med ditt nuvarande sparande",
+  "fireYearsBasis": "Med ditt sparande de senaste 12 månaderna och en real avkastning på {rate} %",
+  "fireSavingsRateTitle": "Sparkvot",
+  "fireSavingsRateNow": "{percent} % förra månaden",
+  "fireSavingsRateNone": "Ingen inkomst förra månaden",
+  "fireSavingsRateHint": "Andel av inkomsten du behåller varje månad, utan överföringar.",
+  "fireWithdrawalRateLabel": "Uttagsnivå",
+  "fireRealReturnLabel": "Real avkastning",
+  "scenarioTabScenarios": "Scenarier",
+  "scenarioTitle": "Långsiktiga scenarier",
+  "scenarioHint": "Lägg förändringar ovanpå dagens läge och jämför upp till fyra vägar, ett till tio år fram.",
+  "scenarioYears": "År framåt",
+  "scenarioYearsValue": "{count, plural, =1{1 år} other{{count} år}}",
+  "scenarioAdd": "Lägg till scenario",
+  "scenarioEmpty": "Spara två till fyra scenarier för att jämföra dem här. Varje scenario är en uppsättning förändringar på dagens läge.",
+  "scenarioBaseline": "Dagens läge",
+  "scenarioFull": "Högst fyra scenarier. Ta bort ett för att lägga till ett nytt.",
+  "scenarioNewTitle": "Nytt scenario",
+  "scenarioEditTitle": "Redigera scenario",
+  "scenarioChangesTitle": "Förändringar",
+  "scenarioNoChanges": "Inga förändringar än. Just nu är detta samma som dagens läge.",
+  "scenarioAddChange": "Lägg till förändring",
+  "scenarioChangeTitle": "Ny förändring",
+  "scenarioChangeKind": "Typ",
+  "changeIncome": "Inkomstförändring",
+  "changeSpending": "Utgiftsförändring",
+  "changeOneOff": "Engångsbelopp",
+  "changeNewLoan": "Nytt lån",
+  "changeLoanRate": "Ränteförändring på lån",
+  "changeMonthlyAmount": "Belopp per månad",
+  "changeFromDate": "Från",
+  "changeStartDate": "Start",
+  "changeDate": "Datum",
+  "changeMonths": "Månader (tomt för hela perioden)",
+  "changeIncomeHint": "Minus för en sänkning, till exempel lägre lön under föräldraledigheten.",
+  "changeSpendingHint": "Extra utgifter per månad. Ange ett positivt belopp.",
+  "changeOneOffHint": "Minus för pengar som går ut, till exempel en kontantinsats.",
+  "changePrincipal": "Lånat belopp",
+  "changeRate": "Årsränta (%)",
+  "changeTerm": "Löptid (månader)",
+  "changeLoan": "Lån",
+  "changeNewRate": "Ny årsränta (%)",
+  "changeNoLoans": "Inga lån med skuld att räkna om.",
+  "changeRecurringDetail": "{amount} per månad från {from}",
+  "changeRecurringDetailFor": "{amount} per månad från {from} i {months} månader",
+  "changeOneOffDetail": "{amount} den {date}",
+  "changeNewLoanDetail": "{amount} till {rate} % på {months} månader från {start}",
+  "changeLoanRateDetail": "{account} till {rate} % från {from}",
+  "scenarioChartTitle": "Nettoförmögenhet per scenario",
+  "scenarioColScenario": "Scenario",
+  "scenarioColEnd": "Nettoförmögenhet i slutet",
+  "scenarioColLowest": "Lägsta saldo på huvudkonton",
+  "scenarioColBelow": "Månader under buffert",
+  "scenarioCushionMissing": "Ställ in en buffert i Ahead för att räkna månaderna under den.",
+  "scenarioRowChanges": "{count, plural, =0{Inga förändringar} =1{1 förändring} other{{count} förändringar}}",
+  "scenarioNeedTwo": "Lägg till ett andra scenario för att jämföra."
 }

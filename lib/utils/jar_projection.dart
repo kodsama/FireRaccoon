@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 /// Months of money moves that set a jar's saving pace.
@@ -82,4 +84,61 @@ double? _monthlyPace(PiggyBank jar, List<PiggyBankEvent> events, DateTime now) {
     );
   }
   return best;
+}
+
+enum JarGoalStatus { noDate, full, passed, behind, onTrack, ahead }
+
+typedef JarGoalPlan = ({
+  JarGoalStatus status,
+  double? neededMonthly,
+  double actualMonthly,
+});
+
+// Within 5% of the need still counts as on track, so a rounding gap does not
+// flip a jar to Behind; 25% over is clear enough to call Ahead.
+const _onTrackShare = 0.95;
+const _aheadShare = 1.25;
+
+/// What a jar needs per month to hit its target date against what the last
+/// [jarPaceWindowMonths] months of moves actually put in.
+///
+/// [neededMonthly] is set only for a dated, open jar whose date is still ahead.
+/// Taking money out counts against the pace, which never drops below zero.
+JarGoalPlan jarGoalPlan({
+  required PiggyBank jar,
+  required List<PiggyBankEvent> events,
+  required DateTime now,
+}) {
+  final since = DateTime(now.year, now.month - jarPaceWindowMonths, now.day);
+  var recent = 0.0;
+  for (final event in events) {
+    if (event.createdAt.isBefore(since) || event.createdAt.isAfter(now)) {
+      continue;
+    }
+    recent += event.amount;
+  }
+  final actual = recent > 0 ? recent / jarPaceWindowMonths : 0.0;
+
+  JarGoalPlan plan(JarGoalStatus status, [double? needed]) =>
+      (status: status, neededMonthly: needed, actualMonthly: actual);
+
+  final remaining = jar.targetAmount - jar.currentAmount;
+  if (jar.targetAmount > 0 && remaining <= 0) return plan(JarGoalStatus.full);
+  final target = jar.targetDate;
+  if (target == null) return plan(JarGoalStatus.noDate);
+  final today = DateTime(now.year, now.month, now.day);
+  final targetDay = DateTime(target.year, target.month, target.day);
+  if (targetDay.isBefore(today)) return plan(JarGoalStatus.passed);
+
+  final months = math.max(
+    1.0,
+    targetDay.difference(today).inDays / _daysPerMonth,
+  );
+  final needed = remaining / months;
+  final status = actual >= needed * _aheadShare
+      ? JarGoalStatus.ahead
+      : actual >= needed * _onTrackShare
+      ? JarGoalStatus.onTrack
+      : JarGoalStatus.behind;
+  return plan(status, needed);
 }

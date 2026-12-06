@@ -2691,5 +2691,129 @@
     }
   },
   "cardPaymentExpectedTag": "予定",
-  "cardPaymentExpectedNotCounted": "予定、予測に含まず"
+  "cardPaymentExpectedNotCounted": "予定、予測に含まず",
+  "recurrenceEndsOn": "終了日",
+  "aheadIncomeEndsMarker": "終了",
+  "aheadIncomeEndsLine": "{name}は{date}に終了します。",
+  "@aheadIncomeEndsLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadIncomeEndsRunwayLine": "{name}は{date}に終了します。その後は、いつもの支出なら貯蓄で{months}か月分まかなえます。",
+  "@aheadIncomeEndsRunwayLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "periodLengthPayCycle": "給与サイクル",
+  "paydayDay": "給料日",
+  "paydayDayDescription": "給料が入る日。給与サイクルは給料日から次の給料日の前日までです。給料日が週末の場合は、その前の金曜日からサイクルが始まります。",
+  "jarGoalOnTrack": "順調",
+  "jarGoalBehind": "遅れ",
+  "jarGoalAhead": "前倒し",
+  "jarGoalPassed": "目標日を過ぎました",
+  "jarNeededPerMonth": "必要額：月{amount}",
+  "@jarNeededPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarPutInPerMonth": "積立額：月{amount}",
+  "@jarPutInPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarReachingAtPace": "このペースでの達成：{month}",
+  "@jarReachingAtPace": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "fireTitle": "FIRE目標額",
+  "fireHint": "運用益で暮らすために必要な資産額です。直近12か月分の支出から計算します。",
+  "fireNumberLabel": "あなたのFIRE目標額",
+  "fireProgress": "達成率 {percent}%",
+  "fireAssetsLine": "投資と貯蓄 {amount}",
+  "fireAssetsNote": "すべての資産アカウントを含みます。口座は分類されていないため、住宅と年金も含まれます。",
+  "fireNoSpending": "直近12か月に支出がないため、目標額を計算できません。",
+  "fireYearsLine": "{years, plural, other{あと約{years}年}}",
+  "fireYearsReached": "達成しています",
+  "fireYearsOver": "今の貯蓄ペースでは60年超",
+  "fireYearsNever": "今の貯蓄ペースでは届きません",
+  "fireYearsBasis": "直近12か月の貯蓄と実質利回り{rate}%で計算",
+  "fireSavingsRateTitle": "貯蓄率",
+  "fireSavingsRateNow": "先月 {percent}%",
+  "fireSavingsRateNone": "先月は収入がありません",
+  "fireSavingsRateHint": "毎月の収入のうち手元に残した割合です。振替は含みません。",
+  "fireWithdrawalRateLabel": "取り崩し率",
+  "fireRealReturnLabel": "実質利回り",
+  "scenarioTabScenarios": "シナリオ",
+  "scenarioTitle": "長期シナリオ",
+  "scenarioHint": "今の状況に変更を重ね、1年から10年先までの最大4つの道筋を比べます。",
+  "scenarioYears": "何年先まで",
+  "scenarioYearsValue": "{count}年",
+  "scenarioAdd": "シナリオを追加",
+  "scenarioEmpty": "2つから4つのシナリオを保存すると、ここで比べられます。それぞれ今の状況に対する変更の組み合わせです。",
+  "scenarioBaseline": "現在の基準",
+  "scenarioFull": "シナリオは最大4つです。追加するには1つ削除してください。",
+  "scenarioNewTitle": "新しいシナリオ",
+  "scenarioEditTitle": "シナリオを編集",
+  "scenarioChangesTitle": "変更",
+  "scenarioNoChanges": "まだ変更はありません。今は現在の基準と同じです。",
+  "scenarioAddChange": "変更を追加",
+  "scenarioChangeTitle": "新しい変更",
+  "scenarioChangeKind": "種類",
+  "changeIncome": "収入の変更",
+  "changeSpending": "支出の変更",
+  "changeOneOff": "一度きりの金額",
+  "changeNewLoan": "新しいローン",
+  "changeLoanRate": "ローン金利の変更",
+  "changeMonthlyAmount": "月ごとの金額",
+  "changeFromDate": "開始月",
+  "changeStartDate": "開始日",
+  "changeDate": "日付",
+  "changeMonths": "期間の月数（空欄で最後まで）",
+  "changeIncomeHint": "減額はマイナスで入力します。例えば休業中の給与減など。",
+  "changeSpendingHint": "月ごとの追加の支出。正の金額を入力します。",
+  "changeOneOffHint": "支出はマイナスで入力します。例えば頭金など。",
+  "changePrincipal": "借入額",
+  "changeRate": "年利（%）",
+  "changeTerm": "返済期間（月）",
+  "changeLoan": "ローン",
+  "changeNewRate": "新しい年利（%）",
+  "changeNoLoans": "金利を変更できる借入はありません。",
+  "changeRecurringDetail": "毎月{amount}、{from}から",
+  "changeRecurringDetailFor": "毎月{amount}、{from}から{months}か月間",
+  "changeOneOffDetail": "{date}に{amount}",
+  "changeNewLoanDetail": "{start}から、{amount}を年利{rate}%、{months}か月で返済",
+  "changeLoanRateDetail": "{account}、{from}から年利{rate}%",
+  "scenarioChartTitle": "シナリオ別の純資産",
+  "scenarioColScenario": "シナリオ",
+  "scenarioColEnd": "期末の純資産",
+  "scenarioColLowest": "主要口座の最低残高",
+  "scenarioColBelow": "クッションを下回る月数",
+  "scenarioCushionMissing": "Ahead でクッションを設定すると、下回る月数を数えます。",
+  "scenarioRowChanges": "{count, plural, =0{変更なし} other{{count}件の変更}}",
+  "scenarioNeedTwo": "比べるには2つ目のシナリオを追加してください。"
 }
