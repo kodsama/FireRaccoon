@@ -4438,7 +4438,12 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get selectUserSubtitle =>
-      'Choose whose profile to use. No password needed while login is not required.';
+      'Välj vilken profil du vill använda. Personer med lösenord måste ange det för att fortsätta.';
+
+  @override
+  String enterPersonPassword(String name) {
+    return 'Lösenord för $name';
+  }
 
   @override
   String get assignPerson => 'Kopplad person';
