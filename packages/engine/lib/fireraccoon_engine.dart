@@ -59,6 +59,7 @@ export 'utils/account_balance_series.dart';
 export 'utils/money.dart';
 export 'utils/name_matching.dart';
 export 'utils/chart_balance_parser.dart';
+export 'utils/net_worth_history.dart';
 export 'utils/transaction_grouping.dart';
 export 'utils/transaction_splits.dart';
 export 'utils/reconciliation.dart';

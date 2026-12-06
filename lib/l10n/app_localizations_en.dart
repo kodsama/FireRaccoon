@@ -5861,4 +5861,65 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get emergencyEssentialCategoryHint =>
       'Counts towards essential monthly spending';
+
+  @override
+  String get navWealth => 'Wealth';
+
+  @override
+  String get navWealthRaccoon => 'Hoard Tally';
+
+  @override
+  String get wealthChartTitle => 'Net worth over time';
+
+  @override
+  String get wealthMoveTitle => 'Saved versus market';
+
+  @override
+  String wealthChangeOverPeriod(String amount) {
+    return '$amount over the period';
+  }
+
+  @override
+  String wealthMoveSentence(
+    String change,
+    String month,
+    String saved,
+    String market,
+  ) {
+    return '$change in $month: $saved you saved, $market the market.';
+  }
+
+  @override
+  String get wealthLegendCash => 'Cash';
+
+  @override
+  String get wealthLegendInvestments => 'Investments';
+
+  @override
+  String get wealthLegendHome => 'Home';
+
+  @override
+  String get wealthLegendPension => 'Pension';
+
+  @override
+  String get wealthLegendDebts => 'Debts';
+
+  @override
+  String get wealthWaterfallStart => 'Start';
+
+  @override
+  String get wealthWaterfallSaved => 'Saved';
+
+  @override
+  String get wealthWaterfallMarket => 'Market';
+
+  @override
+  String get wealthWaterfallNow => 'Now';
+
+  @override
+  String get wealthNoHistory =>
+      'Not enough balance history for this period yet.';
+
+  @override
+  String get wealthNoMonthMove => 'Needs the month before to split the change.';
 }

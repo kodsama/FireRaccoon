@@ -5635,4 +5635,64 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get emergencyEssentialCategoryHint => '计入每月必要支出';
+
+  @override
+  String get navWealth => '财富';
+
+  @override
+  String get navWealthRaccoon => '宝藏清点';
+
+  @override
+  String get wealthChartTitle => '净资产变化';
+
+  @override
+  String get wealthMoveTitle => '储蓄与市场';
+
+  @override
+  String wealthChangeOverPeriod(String amount) {
+    return '期间内 $amount';
+  }
+
+  @override
+  String wealthMoveSentence(
+    String change,
+    String month,
+    String saved,
+    String market,
+  ) {
+    return '$month净资产$change：你储蓄 $saved，市场 $market。';
+  }
+
+  @override
+  String get wealthLegendCash => '现金';
+
+  @override
+  String get wealthLegendInvestments => '投资';
+
+  @override
+  String get wealthLegendHome => '住房';
+
+  @override
+  String get wealthLegendPension => '养老金';
+
+  @override
+  String get wealthLegendDebts => '债务';
+
+  @override
+  String get wealthWaterfallStart => '起点';
+
+  @override
+  String get wealthWaterfallSaved => '储蓄';
+
+  @override
+  String get wealthWaterfallMarket => '市场';
+
+  @override
+  String get wealthWaterfallNow => '现在';
+
+  @override
+  String get wealthNoHistory => '这一时期的余额历史还不够。';
+
+  @override
+  String get wealthNoMonthMove => '需要前一个月的数据才能拆分变化。';
 }

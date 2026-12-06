@@ -2759,5 +2759,45 @@
   "emergencyTargetMonths": "Mål: {count} månader",
   "emergencyNoCategories": "Inga kategorier än",
   "emergencyEssentialCategory": "Nödvändig för bufferten",
-  "emergencyEssentialCategoryHint": "Räknas med i nödvändiga utgifter per månad"
+  "emergencyEssentialCategoryHint": "Räknas med i nödvändiga utgifter per månad",
+  "navWealth": "Förmögenhet",
+  "navWealthRaccoon": "Skattkammarräkning",
+  "wealthChartTitle": "Förmögenhet över tid",
+  "wealthMoveTitle": "Sparat mot marknaden",
+  "wealthChangeOverPeriod": "{amount} under perioden",
+  "@wealthChangeOverPeriod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthMoveSentence": "{change} i {month}: {saved} du sparade, {market} marknaden.",
+  "@wealthMoveSentence": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthLegendCash": "Kontanter",
+  "wealthLegendInvestments": "Investeringar",
+  "wealthLegendHome": "Bostad",
+  "wealthLegendPension": "Pension",
+  "wealthLegendDebts": "Skulder",
+  "wealthWaterfallStart": "Start",
+  "wealthWaterfallSaved": "Sparat",
+  "wealthWaterfallMarket": "Marknad",
+  "wealthWaterfallNow": "Nu",
+  "wealthNoHistory": "Ännu inte tillräckligt med saldohistorik för perioden.",
+  "wealthNoMonthMove": "Behöver föregående månad för att dela upp förändringen."
 }

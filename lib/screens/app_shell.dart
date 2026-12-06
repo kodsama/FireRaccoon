@@ -37,6 +37,7 @@ import '../router/budgets_route.dart';
 import '../router/dashboard_route.dart';
 import '../router/stats_route.dart';
 import '../router/transactions_route.dart';
+import '../router/wealth_route.dart';
 import '../widgets/period_selector.dart';
 import '../router/route_query.dart';
 import '../utils/layout_breakpoints.dart';
@@ -1126,6 +1127,7 @@ const _periodRoutes = {
   TransactionsRoute.path,
   BudgetsRoute.path,
   StatsRoute.path,
+  WealthRoute.path,
 };
 
 class _SidebarNetWorthLine extends StatelessWidget {
@@ -1243,6 +1245,7 @@ class _HeaderState extends ConsumerState<_Header> {
     if (location.startsWith('/subscriptions')) title = fun.navSubscriptions;
     if (location.startsWith('/piggy-banks')) title = fun.navPiggyBanks;
     if (location.startsWith('/stats')) title = fun.navStats;
+    if (location.startsWith(WealthRoute.path)) title = fun.navWealth;
     if (location.startsWith('/liabilities')) title = fun.navLiabilities;
     if (location.startsWith('/projection')) title = fun.navProjection;
     if (location.startsWith('/history')) title = fun.navHistory;

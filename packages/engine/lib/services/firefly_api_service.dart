@@ -652,32 +652,8 @@ class FireflyApiService implements FireflyService {
     return _runLogged(
       'getAccountBalanceHistories',
       () async {
-        final relevant = accounts
-            .where(
-              (account) =>
-                  account.type == 'asset' || account.type == 'liability',
-            )
-            .toList();
-        if (relevant.isEmpty) return const {};
-
-        final query = StringBuffer(
-          'start=${_formatApiDate(start)}&end=${_formatApiDate(end)}&period=$period',
-        );
-        for (final account in relevant) {
-          query.write('&accounts[]=${account.id}');
-        }
-
-        final response = await _send(
-          'GET',
-          '/api/v1/chart/balance/balance?$query',
-          maxAttempts: _readMaxAttempts,
-        );
-        if (response.statusCode != 200) {
-          throw Exception(
-            'Failed to fetch balance chart: ${response.statusCode}',
-          );
-        }
-        final body = jsonDecode(response.body);
+        final body = await _fetchBalanceChart(accounts, start, end, period);
+        if (body == null) return const {};
         return parseChartBalanceHistories(body);
       },
       context: {
@@ -687,6 +663,62 @@ class FireflyApiService implements FireflyService {
         'period': period,
       },
     );
+  }
+
+  @override
+  Future<Map<String, Map<String, double>>> getAccountBalanceSeries({
+    required List<Account> accounts,
+    required DateTime start,
+    required DateTime end,
+    String period = '1M',
+  }) async {
+    return _runLogged(
+      'getAccountBalanceSeries',
+      () async {
+        final body = await _fetchBalanceChart(accounts, start, end, period);
+        if (body == null) return const {};
+        return parseChartBalanceSeries(body);
+      },
+      context: {
+        'accountCount': accounts.length,
+        'start': start,
+        'end': end,
+        'period': period,
+      },
+    );
+  }
+
+  /// Null when none of [accounts] is an asset or liability, which the chart
+  /// endpoint would answer with nothing useful.
+  Future<Object?> _fetchBalanceChart(
+    List<Account> accounts,
+    DateTime start,
+    DateTime end,
+    String period,
+  ) async {
+    final relevant = accounts
+        .where(
+          (account) => account.type == 'asset' || account.type == 'liability',
+        )
+        .toList();
+    if (relevant.isEmpty) return null;
+
+    final query = StringBuffer(
+      'start=${_formatApiDate(start)}&end=${_formatApiDate(end)}&period=$period',
+    );
+    for (final account in relevant) {
+      query.write('&accounts[]=${account.id}');
+    }
+
+    final response = await _send(
+      'GET',
+      '/api/v1/chart/balance/balance?$query',
+      maxAttempts: _readMaxAttempts,
+    );
+    if (response.statusCode != 200) {
+      throw Exception('Failed to fetch balance chart: ${response.statusCode}');
+    }
+    return jsonDecode(response.body);
   }
 
   @override

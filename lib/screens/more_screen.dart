@@ -48,7 +48,9 @@ class MoreScreen extends ConsumerWidget {
         money(health.spent),
         money(health.budgeted),
       ),
-      'accounts' || 'stats' => l10n.moreStatusNet(money(netWorth.netWorth)),
+      'accounts' ||
+      'stats' ||
+      'wealth' => l10n.moreStatusNet(money(netWorth.netWorth)),
       'liabilities' => l10n.moreStatusOwe(money(netWorth.liabilities.abs())),
       'piggy_banks' => l10n.moreStatusPutAside(
         money(piggyBanks.fold(0.0, (sum, bank) => sum + bank.currentAmount)),

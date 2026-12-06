@@ -5653,4 +5653,64 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get emergencyEssentialCategoryHint => '毎月の必須支出に含まれます';
+
+  @override
+  String get navWealth => '資産推移';
+
+  @override
+  String get navWealthRaccoon => '宝物の集計';
+
+  @override
+  String get wealthChartTitle => '純資産の推移';
+
+  @override
+  String get wealthMoveTitle => '貯金と市場';
+
+  @override
+  String wealthChangeOverPeriod(String amount) {
+    return '期間中 $amount';
+  }
+
+  @override
+  String wealthMoveSentence(
+    String change,
+    String month,
+    String saved,
+    String market,
+  ) {
+    return '$monthは$change：貯金 $saved、市場 $market。';
+  }
+
+  @override
+  String get wealthLegendCash => '現金';
+
+  @override
+  String get wealthLegendInvestments => '投資';
+
+  @override
+  String get wealthLegendHome => '住宅';
+
+  @override
+  String get wealthLegendPension => '年金';
+
+  @override
+  String get wealthLegendDebts => '負債';
+
+  @override
+  String get wealthWaterfallStart => '開始';
+
+  @override
+  String get wealthWaterfallSaved => '貯金';
+
+  @override
+  String get wealthWaterfallMarket => '市場';
+
+  @override
+  String get wealthWaterfallNow => '現在';
+
+  @override
+  String get wealthNoHistory => 'この期間の残高履歴はまだ十分ではありません。';
+
+  @override
+  String get wealthNoMonthMove => '変化を分けるには前月のデータが必要です。';
 }

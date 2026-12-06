@@ -5907,4 +5907,66 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get emergencyEssentialCategoryHint =>
       'Comptée dans les dépenses essentielles mensuelles';
+
+  @override
+  String get navWealth => 'Patrimoine';
+
+  @override
+  String get navWealthRaccoon => 'Compte du butin';
+
+  @override
+  String get wealthChartTitle => 'Patrimoine net au fil du temps';
+
+  @override
+  String get wealthMoveTitle => 'Épargné contre marché';
+
+  @override
+  String wealthChangeOverPeriod(String amount) {
+    return '$amount sur la période';
+  }
+
+  @override
+  String wealthMoveSentence(
+    String change,
+    String month,
+    String saved,
+    String market,
+  ) {
+    return '$change en $month : $saved épargnés, $market le marché.';
+  }
+
+  @override
+  String get wealthLegendCash => 'Liquidités';
+
+  @override
+  String get wealthLegendInvestments => 'Placements';
+
+  @override
+  String get wealthLegendHome => 'Logement';
+
+  @override
+  String get wealthLegendPension => 'Retraite';
+
+  @override
+  String get wealthLegendDebts => 'Dettes';
+
+  @override
+  String get wealthWaterfallStart => 'Début';
+
+  @override
+  String get wealthWaterfallSaved => 'Épargne';
+
+  @override
+  String get wealthWaterfallMarket => 'Marché';
+
+  @override
+  String get wealthWaterfallNow => 'Maintenant';
+
+  @override
+  String get wealthNoHistory =>
+      'Pas encore assez d\'historique de soldes pour cette période.';
+
+  @override
+  String get wealthNoMonthMove =>
+      'Il faut le mois précédent pour répartir la variation.';
 }

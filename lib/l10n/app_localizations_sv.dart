@@ -5868,4 +5868,66 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get emergencyEssentialCategoryHint =>
       'Räknas med i nödvändiga utgifter per månad';
+
+  @override
+  String get navWealth => 'Förmögenhet';
+
+  @override
+  String get navWealthRaccoon => 'Skattkammarräkning';
+
+  @override
+  String get wealthChartTitle => 'Förmögenhet över tid';
+
+  @override
+  String get wealthMoveTitle => 'Sparat mot marknaden';
+
+  @override
+  String wealthChangeOverPeriod(String amount) {
+    return '$amount under perioden';
+  }
+
+  @override
+  String wealthMoveSentence(
+    String change,
+    String month,
+    String saved,
+    String market,
+  ) {
+    return '$change i $month: $saved du sparade, $market marknaden.';
+  }
+
+  @override
+  String get wealthLegendCash => 'Kontanter';
+
+  @override
+  String get wealthLegendInvestments => 'Investeringar';
+
+  @override
+  String get wealthLegendHome => 'Bostad';
+
+  @override
+  String get wealthLegendPension => 'Pension';
+
+  @override
+  String get wealthLegendDebts => 'Skulder';
+
+  @override
+  String get wealthWaterfallStart => 'Start';
+
+  @override
+  String get wealthWaterfallSaved => 'Sparat';
+
+  @override
+  String get wealthWaterfallMarket => 'Marknad';
+
+  @override
+  String get wealthWaterfallNow => 'Nu';
+
+  @override
+  String get wealthNoHistory =>
+      'Ännu inte tillräckligt med saldohistorik för perioden.';
+
+  @override
+  String get wealthNoMonthMove =>
+      'Behöver föregående månad för att dela upp förändringen.';
 }

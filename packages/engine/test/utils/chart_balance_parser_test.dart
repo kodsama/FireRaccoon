@@ -42,4 +42,34 @@ void main() {
       );
     });
   });
+
+  group('parseChartBalanceSeries', () {
+    test('keeps the date key of every point', () {
+      final series = parseChartBalanceSeries({
+        'data': [
+          {
+            'label': 'Checking',
+            'entries': {'2026-01-01': '100.5', '2026-02-01': 'x'},
+          },
+        ],
+      });
+
+      expect(series, {
+        'Checking': {'2026-01-01': 100.5, '2026-02-01': 0},
+      });
+    });
+
+    test('skips datasets without a label or entries', () {
+      expect(
+        parseChartBalanceSeries([
+          {
+            'label': '',
+            'entries': {'2026-01-01': '1'},
+          },
+          {'label': 'No entries'},
+        ]),
+        isEmpty,
+      );
+    });
+  });
 }

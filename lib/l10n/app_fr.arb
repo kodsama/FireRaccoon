@@ -2759,5 +2759,45 @@
   "emergencyTargetMonths": "Objectif : {count} mois",
   "emergencyNoCategories": "Aucune catégorie pour le moment",
   "emergencyEssentialCategory": "Essentielle pour le fonds d'urgence",
-  "emergencyEssentialCategoryHint": "Comptée dans les dépenses essentielles mensuelles"
+  "emergencyEssentialCategoryHint": "Comptée dans les dépenses essentielles mensuelles",
+  "navWealth": "Patrimoine",
+  "navWealthRaccoon": "Compte du butin",
+  "wealthChartTitle": "Patrimoine net au fil du temps",
+  "wealthMoveTitle": "Épargné contre marché",
+  "wealthChangeOverPeriod": "{amount} sur la période",
+  "@wealthChangeOverPeriod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthMoveSentence": "{change} en {month} : {saved} épargnés, {market} le marché.",
+  "@wealthMoveSentence": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthLegendCash": "Liquidités",
+  "wealthLegendInvestments": "Placements",
+  "wealthLegendHome": "Logement",
+  "wealthLegendPension": "Retraite",
+  "wealthLegendDebts": "Dettes",
+  "wealthWaterfallStart": "Début",
+  "wealthWaterfallSaved": "Épargne",
+  "wealthWaterfallMarket": "Marché",
+  "wealthWaterfallNow": "Maintenant",
+  "wealthNoHistory": "Pas encore assez d'historique de soldes pour cette période.",
+  "wealthNoMonthMove": "Il faut le mois précédent pour répartir la variation."
 }

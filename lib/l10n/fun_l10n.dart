@@ -22,6 +22,7 @@ class FunL10n {
   String get navPiggyBanks =>
       _pick(l10n.navPiggyBanks, l10n.navPiggyBanksRaccoon);
   String get navStats => _pick(l10n.navStats, l10n.navStatsRaccoon);
+  String get navWealth => _pick(l10n.navWealth, l10n.navWealthRaccoon);
   String get navLiabilities =>
       _pick(l10n.navLiabilities, l10n.navLiabilitiesRaccoon);
   String get navProjection =>

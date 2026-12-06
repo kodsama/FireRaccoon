@@ -151,6 +151,30 @@ class FakeFireflyService implements FireflyService {
   }
 
   @override
+  Future<Map<String, Map<String, double>>> getAccountBalanceSeries({
+    required List<Account> accounts,
+    required DateTime start,
+    required DateTime end,
+    String period = '1M',
+  }) async {
+    final historyError = accountBalanceHistoriesError;
+    if (historyError != null) throw historyError;
+    _maybeThrow();
+    return {
+      for (final account in accounts)
+        account.name: {
+          _monthKey(end.year, end.month - 1): account.currentBalance * 0.9,
+          _monthKey(end.year, end.month): account.currentBalance,
+        },
+    };
+  }
+
+  String _monthKey(int year, int month) {
+    final normalised = DateTime(year, month);
+    return '${normalised.year}-${normalised.month.toString().padLeft(2, '0')}-01';
+  }
+
+  @override
   Future<List<Transaction>> getTransactions({
     DateTime? start,
     DateTime? end,

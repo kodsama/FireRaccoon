@@ -2759,5 +2759,45 @@
   "emergencyTargetMonths": "Meta: {count} meses",
   "emergencyNoCategories": "Ainda sem categorias",
   "emergencyEssentialCategory": "Essencial para o fundo de emergência",
-  "emergencyEssentialCategoryHint": "Conta para as despesas essenciais mensais"
+  "emergencyEssentialCategoryHint": "Conta para as despesas essenciais mensais",
+  "navWealth": "Patrimônio",
+  "navWealthRaccoon": "Contagem do tesouro",
+  "wealthChartTitle": "Patrimônio líquido ao longo do tempo",
+  "wealthMoveTitle": "Poupado versus mercado",
+  "wealthChangeOverPeriod": "{amount} no período",
+  "@wealthChangeOverPeriod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthMoveSentence": "{change} em {month}: {saved} que você poupou, {market} o mercado.",
+  "@wealthMoveSentence": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthLegendCash": "Dinheiro",
+  "wealthLegendInvestments": "Investimentos",
+  "wealthLegendHome": "Imóvel",
+  "wealthLegendPension": "Previdência",
+  "wealthLegendDebts": "Dívidas",
+  "wealthWaterfallStart": "Início",
+  "wealthWaterfallSaved": "Poupado",
+  "wealthWaterfallMarket": "Mercado",
+  "wealthWaterfallNow": "Agora",
+  "wealthNoHistory": "Ainda não há histórico de saldos suficiente para este período.",
+  "wealthNoMonthMove": "É preciso o mês anterior para dividir a variação."
 }

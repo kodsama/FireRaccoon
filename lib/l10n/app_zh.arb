@@ -2759,5 +2759,45 @@
   "emergencyTargetMonths": "目标：{count}个月",
   "emergencyNoCategories": "暂无类别",
   "emergencyEssentialCategory": "应急资金的必要类别",
-  "emergencyEssentialCategoryHint": "计入每月必要支出"
+  "emergencyEssentialCategoryHint": "计入每月必要支出",
+  "navWealth": "财富",
+  "navWealthRaccoon": "宝藏清点",
+  "wealthChartTitle": "净资产变化",
+  "wealthMoveTitle": "储蓄与市场",
+  "wealthChangeOverPeriod": "期间内 {amount}",
+  "@wealthChangeOverPeriod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthMoveSentence": "{month}净资产{change}：你储蓄 {saved}，市场 {market}。",
+  "@wealthMoveSentence": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthLegendCash": "现金",
+  "wealthLegendInvestments": "投资",
+  "wealthLegendHome": "住房",
+  "wealthLegendPension": "养老金",
+  "wealthLegendDebts": "债务",
+  "wealthWaterfallStart": "起点",
+  "wealthWaterfallSaved": "储蓄",
+  "wealthWaterfallMarket": "市场",
+  "wealthWaterfallNow": "现在",
+  "wealthNoHistory": "这一时期的余额历史还不够。",
+  "wealthNoMonthMove": "需要前一个月的数据才能拆分变化。"
 }

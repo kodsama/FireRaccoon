@@ -3949,5 +3949,45 @@
   },
   "emergencyNoCategories": "No categories yet",
   "emergencyEssentialCategory": "Essential for the emergency fund",
-  "emergencyEssentialCategoryHint": "Counts towards essential monthly spending"
+  "emergencyEssentialCategoryHint": "Counts towards essential monthly spending",
+  "navWealth": "Wealth",
+  "navWealthRaccoon": "Hoard Tally",
+  "wealthChartTitle": "Net worth over time",
+  "wealthMoveTitle": "Saved versus market",
+  "wealthChangeOverPeriod": "{amount} over the period",
+  "@wealthChangeOverPeriod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthMoveSentence": "{change} in {month}: {saved} you saved, {market} the market.",
+  "@wealthMoveSentence": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthLegendCash": "Cash",
+  "wealthLegendInvestments": "Investments",
+  "wealthLegendHome": "Home",
+  "wealthLegendPension": "Pension",
+  "wealthLegendDebts": "Debts",
+  "wealthWaterfallStart": "Start",
+  "wealthWaterfallSaved": "Saved",
+  "wealthWaterfallMarket": "Market",
+  "wealthWaterfallNow": "Now",
+  "wealthNoHistory": "Not enough balance history for this period yet.",
+  "wealthNoMonthMove": "Needs the month before to split the change."
 }

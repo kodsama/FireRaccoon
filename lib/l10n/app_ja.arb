@@ -2834,5 +2834,45 @@
   "emergencyTargetMonths": "目標: {count}か月",
   "emergencyNoCategories": "カテゴリはまだありません",
   "emergencyEssentialCategory": "緊急資金の必須カテゴリ",
-  "emergencyEssentialCategoryHint": "毎月の必須支出に含まれます"
+  "emergencyEssentialCategoryHint": "毎月の必須支出に含まれます",
+  "navWealth": "資産推移",
+  "navWealthRaccoon": "宝物の集計",
+  "wealthChartTitle": "純資産の推移",
+  "wealthMoveTitle": "貯金と市場",
+  "wealthChangeOverPeriod": "期間中 {amount}",
+  "@wealthChangeOverPeriod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthMoveSentence": "{month}は{change}：貯金 {saved}、市場 {market}。",
+  "@wealthMoveSentence": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthLegendCash": "現金",
+  "wealthLegendInvestments": "投資",
+  "wealthLegendHome": "住宅",
+  "wealthLegendPension": "年金",
+  "wealthLegendDebts": "負債",
+  "wealthWaterfallStart": "開始",
+  "wealthWaterfallSaved": "貯金",
+  "wealthWaterfallMarket": "市場",
+  "wealthWaterfallNow": "現在",
+  "wealthNoHistory": "この期間の残高履歴はまだ十分ではありません。",
+  "wealthNoMonthMove": "変化を分けるには前月のデータが必要です。"
 }

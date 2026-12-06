@@ -10003,6 +10003,113 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Counts towards essential monthly spending'**
   String get emergencyEssentialCategoryHint;
+
+  /// No description provided for @navWealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Wealth'**
+  String get navWealth;
+
+  /// No description provided for @navWealthRaccoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoard Tally'**
+  String get navWealthRaccoon;
+
+  /// No description provided for @wealthChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth over time'**
+  String get wealthChartTitle;
+
+  /// No description provided for @wealthMoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved versus market'**
+  String get wealthMoveTitle;
+
+  /// No description provided for @wealthChangeOverPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over the period'**
+  String wealthChangeOverPeriod(String amount);
+
+  /// No description provided for @wealthMoveSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} in {month}: {saved} you saved, {market} the market.'**
+  String wealthMoveSentence(
+    String change,
+    String month,
+    String saved,
+    String market,
+  );
+
+  /// No description provided for @wealthLegendCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get wealthLegendCash;
+
+  /// No description provided for @wealthLegendInvestments.
+  ///
+  /// In en, this message translates to:
+  /// **'Investments'**
+  String get wealthLegendInvestments;
+
+  /// No description provided for @wealthLegendHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get wealthLegendHome;
+
+  /// No description provided for @wealthLegendPension.
+  ///
+  /// In en, this message translates to:
+  /// **'Pension'**
+  String get wealthLegendPension;
+
+  /// No description provided for @wealthLegendDebts.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts'**
+  String get wealthLegendDebts;
+
+  /// No description provided for @wealthWaterfallStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get wealthWaterfallStart;
+
+  /// No description provided for @wealthWaterfallSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get wealthWaterfallSaved;
+
+  /// No description provided for @wealthWaterfallMarket.
+  ///
+  /// In en, this message translates to:
+  /// **'Market'**
+  String get wealthWaterfallMarket;
+
+  /// No description provided for @wealthWaterfallNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get wealthWaterfallNow;
+
+  /// No description provided for @wealthNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough balance history for this period yet.'**
+  String get wealthNoHistory;
+
+  /// No description provided for @wealthNoMonthMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs the month before to split the change.'**
+  String get wealthNoMonthMove;
 }
 
 class _AppLocalizationsDelegate

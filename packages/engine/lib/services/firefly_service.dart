@@ -28,6 +28,16 @@ abstract class FireflyService {
     String period = '1M',
   });
 
+  /// Balance per account name, per bucket date key as Firefly labels it.
+  /// Unlike [getAccountBalanceHistories] the dates survive, so accounts can
+  /// be lined up on the same months.
+  Future<Map<String, Map<String, double>>> getAccountBalanceSeries({
+    required List<Account> accounts,
+    required DateTime start,
+    required DateTime end,
+    String period = '1M',
+  });
+
   /// Fetches all transactions in the window. [onFirstPage] fires with the
   /// newest page as soon as it arrives so callers can paint progressively.
   ///
