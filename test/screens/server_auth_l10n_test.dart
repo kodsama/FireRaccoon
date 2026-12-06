@@ -56,6 +56,11 @@ Future<void> _pump(
   await tester.pumpAndSettle();
 }
 
+const _createBodyOriginal =
+    "Aucune donnée chiffrée n'a été trouvée. Choisissez un mot de passe de stockage, puis définissez la même valeur dans DATA_PASSWORD côté Compose pour que les redémarrages déverrouillent tout seuls. Ensuite, les utilisateurs saisiront uniquement le mot de passe de leur compte.";
+const _createBodyLinked =
+    'Choisissez un mot de passe de stockage, puis définissez la même valeur dans DATA_PASSWORD côté Compose pour que les redémarrages déverrouillent tout seuls. Ensuite, les utilisateurs saisiront uniquement le mot de passe de leur compte.';
+
 void main() {
   testWidgets('setup screen renders in French', (tester) async {
     await _pump(tester, const ServerSetupScreen());
@@ -71,6 +76,8 @@ void main() {
     expect(find.text('Créer le stockage chiffré'), findsOneWidget);
     expect(find.text('Créer le stockage'), findsOneWidget);
     expect(find.text('Create storage'), findsNothing);
+    expect(find.text(_createBodyOriginal), findsOneWidget);
+    expect(find.text(_createBodyLinked), findsNothing);
   });
 
   testWidgets('unlock locked view and emergency form render in French', (
@@ -84,5 +91,35 @@ void main() {
     expect(find.text("Masquer le déverrouillage d'urgence"), findsOneWidget);
     expect(find.text('Mot de passe de stockage'), findsOneWidget);
     expect(find.text('Déverrouiller une fois'), findsOneWidget);
+  });
+
+  testWidgets('locked view switches to create form and back', (tester) async {
+    await _pump(tester, const ServerUnlockScreen(), storeExists: true);
+
+    expect(find.text('Stockage verrouillé'), findsOneWidget);
+    await tester.tap(find.text('Première fois ici ? Créer le stockage'));
+    await tester.pumpAndSettle();
+    expect(find.text('Créer le stockage chiffré'), findsOneWidget);
+    expect(find.text('Stockage verrouillé'), findsNothing);
+
+    expect(find.text(_createBodyOriginal), findsNothing);
+    expect(find.text(_createBodyLinked), findsOneWidget);
+
+    await tester.tap(find.text("J'ai déjà un stockage"));
+    await tester.pumpAndSettle();
+    expect(find.text('Stockage verrouillé'), findsOneWidget);
+    expect(find.text('Créer le stockage chiffré'), findsNothing);
+  });
+
+  testWidgets('create form without stored data offers the unlock form', (
+    tester,
+  ) async {
+    await _pump(tester, const ServerUnlockScreen());
+
+    expect(find.text('Créer le stockage chiffré'), findsOneWidget);
+    await tester.tap(find.text("J'ai déjà un stockage"));
+    await tester.pumpAndSettle();
+    expect(find.text('Stockage verrouillé'), findsOneWidget);
+    expect(find.text('Créer le stockage chiffré'), findsNothing);
   });
 }

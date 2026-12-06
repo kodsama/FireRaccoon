@@ -1386,6 +1386,16 @@ class AppLocalizationsSv extends AppLocalizations {
   String get serverUnlockCreate => 'Skapa lagring';
 
   @override
+  String get serverUnlockFirstTime => 'Första gången här? Skapa lagring';
+
+  @override
+  String get serverUnlockHaveStorage => 'Jag har redan lagring';
+
+  @override
+  String get serverUnlockCreateLinkBody =>
+      'Välj ett lagringslösenord. Ställ sedan in samma värde som DATA_PASSWORD i Compose så att omstarter låser upp automatiskt. Användare anger sedan bara sitt kontolösenord.';
+
+  @override
   String categoriesNeedCategory(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

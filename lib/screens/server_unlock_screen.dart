@@ -27,7 +27,18 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
   bool _obscure = true;
   bool _submitting = false;
   bool _showEmergencyUnlock = false;
+  bool? _createOverride;
   String? _error;
+
+  void _switchForm({required bool toCreate}) {
+    _password.clear();
+    _confirm.clear();
+    setState(() {
+      _createOverride = toCreate;
+      _error = null;
+      _showEmergencyUnlock = false;
+    });
+  }
 
   @override
   void dispose() {
@@ -75,10 +86,11 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
       ),
       data: (session) {
         final storeExists = session?.storeExists ?? false;
-        if (storeExists) {
+        final showCreate = _createOverride ?? !storeExists;
+        if (!showCreate) {
           return _buildNeedsEnvPassword(context);
         }
-        return _buildCreateForm(context);
+        return _buildCreateForm(context, fromLink: storeExists);
       },
     );
   }
@@ -168,13 +180,20 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
               ),
             ),
           ],
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: () => _switchForm(toCreate: true),
+            child: Text(l10n.serverUnlockFirstTime),
+          ),
         ],
       ),
     );
   }
 
   /// First boot with empty DATA_DIR and no DATA_PASSWORD.
-  Widget _buildCreateForm(BuildContext context) {
+  /// [fromLink] is set when a store was found and the user chose to create
+  /// one anyway, so the "no encrypted data" copy would be false.
+  Widget _buildCreateForm(BuildContext context, {required bool fromLink}) {
     final colors = context.colors;
     final l10n = context.l10n;
     return AuthCard(
@@ -185,7 +204,9 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
         children: [
           AuthHeader(
             title: l10n.serverUnlockCreateTitle,
-            subtitle: l10n.serverUnlockCreateBody,
+            subtitle: fromLink
+                ? l10n.serverUnlockCreateLinkBody
+                : l10n.serverUnlockCreateBody,
             logoSize: 88,
           ),
           const SizedBox(height: 24),
@@ -233,6 +254,11 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
                     )
                   : Text(l10n.serverUnlockCreate),
             ),
+          ),
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: () => _switchForm(toCreate: false),
+            child: Text(l10n.serverUnlockHaveStorage),
           ),
         ],
       ),

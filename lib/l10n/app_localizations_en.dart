@@ -1383,6 +1383,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get serverUnlockCreate => 'Create storage';
 
   @override
+  String get serverUnlockFirstTime => 'First time here? Create storage';
+
+  @override
+  String get serverUnlockHaveStorage => 'I already have storage';
+
+  @override
+  String get serverUnlockCreateLinkBody =>
+      'Choose a storage password. Then set the same value as DATA_PASSWORD in Compose so restarts unlock automatically. Users will only enter their account password after that.';
+
+  @override
   String categoriesNeedCategory(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

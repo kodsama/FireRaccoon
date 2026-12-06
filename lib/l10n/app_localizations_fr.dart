@@ -1391,6 +1391,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get serverUnlockCreate => 'Créer le stockage';
 
   @override
+  String get serverUnlockFirstTime => 'Première fois ici ? Créer le stockage';
+
+  @override
+  String get serverUnlockHaveStorage => 'J\'ai déjà un stockage';
+
+  @override
+  String get serverUnlockCreateLinkBody =>
+      'Choisissez un mot de passe de stockage, puis définissez la même valeur dans DATA_PASSWORD côté Compose pour que les redémarrages déverrouillent tout seuls. Ensuite, les utilisateurs saisiront uniquement le mot de passe de leur compte.';
+
+  @override
   String categoriesNeedCategory(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
