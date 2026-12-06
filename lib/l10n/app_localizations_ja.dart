@@ -5997,4 +5997,90 @@ class AppLocalizationsJa extends AppLocalizations {
   String ruleSuggestionFailed(String error) {
     return 'ルールを作成できませんでした: $error';
   }
+
+  @override
+  String get householdSplitTitle => '世帯の割り勘';
+
+  @override
+  String get householdSplitSubtitle => '共有の支出、支払った人、未精算の金額';
+
+  @override
+  String get householdSplitSettings => '割り勘の設定';
+
+  @override
+  String get householdSplitTagLabel => '共有タグ';
+
+  @override
+  String householdSplitRatioLabel(String name) {
+    return '$nameの割合';
+  }
+
+  @override
+  String get householdSplitRatioHint => '相対的な重み。60 と 40 なら 60/40 に分けます。';
+
+  @override
+  String get householdSplitMonthPrevious => '前の月';
+
+  @override
+  String get householdSplitMonthNext => '次の月';
+
+  @override
+  String householdSplitTotals(String paid, String share) {
+    return '支払い $paid · 適正な負担 $share';
+  }
+
+  @override
+  String get householdSplitEmptyMonth => '今月の共有支出はありません。';
+
+  @override
+  String householdSplitPaidBy(String name) {
+    return '支払い: $name';
+  }
+
+  @override
+  String get householdSplitNoPayer => '支払者なし: 口座に所有者がいません';
+
+  @override
+  String householdSplitOwesYou(String name, String amount) {
+    return '$nameからの未払い: $amount';
+  }
+
+  @override
+  String householdSplitYouOwe(String name, String amount) {
+    return '$nameへ $amount 支払う必要があります';
+  }
+
+  @override
+  String get householdSplitSettled => '精算済み。未払いはありません。';
+
+  @override
+  String get householdSplitSettleUp => '精算する';
+
+  @override
+  String householdSplitSettleConfirmTitle(String name) {
+    return '$nameと精算しますか？';
+  }
+
+  @override
+  String householdSplitSettleConfirmBody(
+    String amount,
+    String from,
+    String to,
+  ) {
+    return '$fromから$toへ $amount を移動し、settlement タグを付けます。';
+  }
+
+  @override
+  String householdSplitSettledSnack(String amount) {
+    return '$amountを精算しました。';
+  }
+
+  @override
+  String get householdSplitNoSettleAccount => '精算に使える資産口座が両方にありません。';
+
+  @override
+  String get householdSplitSettleFailed => '精算を記録できませんでした。';
+
+  @override
+  String get householdSplitNeedsTwo => '費用を分けるには2人目を追加してください。';
 }

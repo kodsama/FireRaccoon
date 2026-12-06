@@ -450,15 +450,59 @@ class AccountOwnership {
   }
 }
 
+/// How a household splits the expenses it shares.
+class HouseholdSplitConfig {
+  static const defaultSharedTag = 'shared';
+
+  final String sharedTag;
+
+  /// Relative weight per person id (60 and 40 split 60/40). Empty means every
+  /// person in the household pays an equal share.
+  final Map<String, double> weights;
+
+  const HouseholdSplitConfig({
+    this.sharedTag = defaultSharedTag,
+    this.weights = const {},
+  });
+
+  HouseholdSplitConfig copyWith({
+    String? sharedTag,
+    Map<String, double>? weights,
+  }) {
+    return HouseholdSplitConfig(
+      sharedTag: sharedTag ?? this.sharedTag,
+      weights: weights ?? this.weights,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {'sharedTag': sharedTag, 'weights': weights};
+
+  factory HouseholdSplitConfig.fromJson(Map<String, dynamic> json) {
+    final rawWeights = json['weights'] as Map<String, dynamic>? ?? const {};
+    final weights = <String, double>{};
+    for (final entry in rawWeights.entries) {
+      final value = entry.value;
+      if (value is num) weights[entry.key] = value.toDouble();
+    }
+    final tag = (json['sharedTag'] as String?)?.trim();
+    return HouseholdSplitConfig(
+      sharedTag: tag == null || tag.isEmpty ? defaultSharedTag : tag,
+      weights: weights,
+    );
+  }
+}
+
 class AccountOwnershipConfig {
   final int version;
   final List<Person> people;
   final Map<String, AccountOwnership> accountOwnerships;
+  final HouseholdSplitConfig household;
 
   const AccountOwnershipConfig({
     this.version = 1,
     this.people = const [],
     this.accountOwnerships = const {},
+    this.household = const HouseholdSplitConfig(),
   });
 
   /// Calculates the ownership ratio of [accountId] for a given [personId].
@@ -498,11 +542,13 @@ class AccountOwnershipConfig {
     int? version,
     List<Person>? people,
     Map<String, AccountOwnership>? accountOwnerships,
+    HouseholdSplitConfig? household,
   }) {
     return AccountOwnershipConfig(
       version: version ?? this.version,
       people: people ?? this.people,
       accountOwnerships: accountOwnerships ?? this.accountOwnerships,
+      household: household ?? this.household,
     );
   }
 
@@ -513,6 +559,7 @@ class AccountOwnershipConfig {
     'accountOwnerships': accountOwnerships.map(
       (key, value) => MapEntry(key, value.toJson()),
     ),
+    'household': household.toJson(),
   };
 
   factory AccountOwnershipConfig.fromJson(
@@ -541,10 +588,16 @@ class AccountOwnershipConfig {
       }
     }
 
+    final rawHousehold = json['household'];
+    final household = rawHousehold is Map<String, dynamic>
+        ? HouseholdSplitConfig.fromJson(rawHousehold)
+        : const HouseholdSplitConfig();
+
     return AccountOwnershipConfig(
       version: version,
       people: people,
       accountOwnerships: accountOwnerships,
+      household: household,
     );
   }
 

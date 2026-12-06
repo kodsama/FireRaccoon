@@ -4299,5 +4299,98 @@
         "type": "String"
       }
     }
-  }
+  },
+  "householdSplitTitle": "Household split",
+  "householdSplitSubtitle": "Shared expenses, who paid, and what is still owed",
+  "householdSplitSettings": "Split settings",
+  "householdSplitTagLabel": "Shared tag",
+  "householdSplitRatioLabel": "Share of {name}",
+  "@householdSplitRatioLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSplitRatioHint": "Relative weights: 60 and 40 split 60/40.",
+  "householdSplitMonthPrevious": "Previous month",
+  "householdSplitMonthNext": "Next month",
+  "householdSplitTotals": "Paid {paid} · fair share {share}",
+  "@householdSplitTotals": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSplitEmptyMonth": "No shared expenses this month.",
+  "householdSplitPaidBy": "Paid by {name}",
+  "@householdSplitPaidBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSplitNoPayer": "No payer: the account has no owner",
+  "householdSplitOwesYou": "{name} owes you {amount}",
+  "@householdSplitOwesYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSplitYouOwe": "You owe {name} {amount}",
+  "@householdSplitYouOwe": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSplitSettled": "All square. Nothing owed.",
+  "householdSplitSettleUp": "Settle up",
+  "householdSplitSettleConfirmTitle": "Settle up with {name}?",
+  "@householdSplitSettleConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSplitSettleConfirmBody": "Moves {amount} from {from} to {to}, tagged settlement.",
+  "@householdSplitSettleConfirmBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSplitSettledSnack": "Settled {amount}.",
+  "@householdSplitSettledSnack": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSplitNoSettleAccount": "Neither side has an asset account to settle from.",
+  "householdSplitSettleFailed": "Could not record the settlement.",
+  "householdSplitNeedsTwo": "Add a second person to split costs."
 }

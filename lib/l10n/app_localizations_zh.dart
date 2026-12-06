@@ -5978,4 +5978,90 @@ class AppLocalizationsZh extends AppLocalizations {
   String ruleSuggestionFailed(String error) {
     return '无法创建规则：$error';
   }
+
+  @override
+  String get householdSplitTitle => '家庭分摊';
+
+  @override
+  String get householdSplitSubtitle => '共同支出、谁付款以及尚欠金额';
+
+  @override
+  String get householdSplitSettings => '分摊设置';
+
+  @override
+  String get householdSplitTagLabel => '共享标签';
+
+  @override
+  String householdSplitRatioLabel(String name) {
+    return '$name的份额';
+  }
+
+  @override
+  String get householdSplitRatioHint => '相对权重：60 和 40 即按 60/40 分摊。';
+
+  @override
+  String get householdSplitMonthPrevious => '上个月';
+
+  @override
+  String get householdSplitMonthNext => '下个月';
+
+  @override
+  String householdSplitTotals(String paid, String share) {
+    return '已付 $paid · 应付 $share';
+  }
+
+  @override
+  String get householdSplitEmptyMonth => '本月没有共享支出。';
+
+  @override
+  String householdSplitPaidBy(String name) {
+    return '由$name支付';
+  }
+
+  @override
+  String get householdSplitNoPayer => '无付款人：该账户没有所有者';
+
+  @override
+  String householdSplitOwesYou(String name, String amount) {
+    return '$name欠你 $amount';
+  }
+
+  @override
+  String householdSplitYouOwe(String name, String amount) {
+    return '你欠$name $amount';
+  }
+
+  @override
+  String get householdSplitSettled => '已结清，没有欠款。';
+
+  @override
+  String get householdSplitSettleUp => '结算';
+
+  @override
+  String householdSplitSettleConfirmTitle(String name) {
+    return '与$name结算？';
+  }
+
+  @override
+  String householdSplitSettleConfirmBody(
+    String amount,
+    String from,
+    String to,
+  ) {
+    return '将$amount从$from转到$to，标记为 settlement。';
+  }
+
+  @override
+  String householdSplitSettledSnack(String amount) {
+    return '已结算 $amount。';
+  }
+
+  @override
+  String get householdSplitNoSettleAccount => '双方都没有可用于结算的资产账户。';
+
+  @override
+  String get householdSplitSettleFailed => '无法记录结算。';
+
+  @override
+  String get householdSplitNeedsTwo => '添加第二个人即可分摊费用。';
 }

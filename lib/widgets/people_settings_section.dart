@@ -21,6 +21,7 @@ import '../utils/locale_formatting.dart';
 import '../utils/password_policy.dart';
 import '../widgets/avatar_crop_dialog.dart';
 import '../widgets/person_avatar.dart';
+import '../widgets/household_split_section.dart';
 import '../widgets/person_password_dialog.dart';
 
 const List<int> kPresetPersonColors = [
@@ -1260,6 +1261,10 @@ class PeopleSettingsSection extends ConsumerWidget {
                   },
                 ),
               ),
+            ],
+            if (people.isNotEmpty) ...[
+              const Divider(),
+              const HouseholdSplitSection(),
             ],
           ],
         ),

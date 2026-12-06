@@ -6237,4 +6237,96 @@ class AppLocalizationsPt extends AppLocalizations {
   String ruleSuggestionFailed(String error) {
     return 'Não foi possível criar a regra: $error';
   }
+
+  @override
+  String get householdSplitTitle => 'Divisão do lar';
+
+  @override
+  String get householdSplitSubtitle =>
+      'Despesas partilhadas, quem pagou e o que ainda falta acertar';
+
+  @override
+  String get householdSplitSettings => 'Configurações da divisão';
+
+  @override
+  String get householdSplitTagLabel => 'Etiqueta partilhada';
+
+  @override
+  String householdSplitRatioLabel(String name) {
+    return 'Parte de $name';
+  }
+
+  @override
+  String get householdSplitRatioHint =>
+      'Pesos relativos: 60 e 40 dividem 60/40.';
+
+  @override
+  String get householdSplitMonthPrevious => 'Mês anterior';
+
+  @override
+  String get householdSplitMonthNext => 'Próximo mês';
+
+  @override
+  String householdSplitTotals(String paid, String share) {
+    return 'Pago $paid · parte justa $share';
+  }
+
+  @override
+  String get householdSplitEmptyMonth =>
+      'Nenhuma despesa partilhada neste mês.';
+
+  @override
+  String householdSplitPaidBy(String name) {
+    return 'Pago por $name';
+  }
+
+  @override
+  String get householdSplitNoPayer => 'Sem pagador: a conta não tem titular';
+
+  @override
+  String householdSplitOwesYou(String name, String amount) {
+    return '$name deve-lhe $amount';
+  }
+
+  @override
+  String householdSplitYouOwe(String name, String amount) {
+    return 'Deve $amount a $name';
+  }
+
+  @override
+  String get householdSplitSettled => 'Tudo certo. Nada a pagar.';
+
+  @override
+  String get householdSplitSettleUp => 'Acertar contas';
+
+  @override
+  String householdSplitSettleConfirmTitle(String name) {
+    return 'Acertar contas com $name?';
+  }
+
+  @override
+  String householdSplitSettleConfirmBody(
+    String amount,
+    String from,
+    String to,
+  ) {
+    return 'Transfere $amount de $from para $to, com a etiqueta settlement.';
+  }
+
+  @override
+  String householdSplitSettledSnack(String amount) {
+    return '$amount acertado.';
+  }
+
+  @override
+  String get householdSplitNoSettleAccount =>
+      'Nenhum dos dois tem uma conta de ativos para acertar.';
+
+  @override
+  String get householdSplitSettleFailed =>
+      'Não foi possível registar o acerto.';
+
+  @override
+  String get householdSplitNeedsTwo =>
+      'Adicione uma segunda pessoa para dividir custos.';
 }

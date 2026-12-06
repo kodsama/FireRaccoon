@@ -6207,4 +6207,93 @@ class AppLocalizationsEn extends AppLocalizations {
   String ruleSuggestionFailed(String error) {
     return 'Could not create the rule: $error';
   }
+
+  @override
+  String get householdSplitTitle => 'Household split';
+
+  @override
+  String get householdSplitSubtitle =>
+      'Shared expenses, who paid, and what is still owed';
+
+  @override
+  String get householdSplitSettings => 'Split settings';
+
+  @override
+  String get householdSplitTagLabel => 'Shared tag';
+
+  @override
+  String householdSplitRatioLabel(String name) {
+    return 'Share of $name';
+  }
+
+  @override
+  String get householdSplitRatioHint =>
+      'Relative weights: 60 and 40 split 60/40.';
+
+  @override
+  String get householdSplitMonthPrevious => 'Previous month';
+
+  @override
+  String get householdSplitMonthNext => 'Next month';
+
+  @override
+  String householdSplitTotals(String paid, String share) {
+    return 'Paid $paid · fair share $share';
+  }
+
+  @override
+  String get householdSplitEmptyMonth => 'No shared expenses this month.';
+
+  @override
+  String householdSplitPaidBy(String name) {
+    return 'Paid by $name';
+  }
+
+  @override
+  String get householdSplitNoPayer => 'No payer: the account has no owner';
+
+  @override
+  String householdSplitOwesYou(String name, String amount) {
+    return '$name owes you $amount';
+  }
+
+  @override
+  String householdSplitYouOwe(String name, String amount) {
+    return 'You owe $name $amount';
+  }
+
+  @override
+  String get householdSplitSettled => 'All square. Nothing owed.';
+
+  @override
+  String get householdSplitSettleUp => 'Settle up';
+
+  @override
+  String householdSplitSettleConfirmTitle(String name) {
+    return 'Settle up with $name?';
+  }
+
+  @override
+  String householdSplitSettleConfirmBody(
+    String amount,
+    String from,
+    String to,
+  ) {
+    return 'Moves $amount from $from to $to, tagged settlement.';
+  }
+
+  @override
+  String householdSplitSettledSnack(String amount) {
+    return 'Settled $amount.';
+  }
+
+  @override
+  String get householdSplitNoSettleAccount =>
+      'Neither side has an asset account to settle from.';
+
+  @override
+  String get householdSplitSettleFailed => 'Could not record the settlement.';
+
+  @override
+  String get householdSplitNeedsTwo => 'Add a second person to split costs.';
 }

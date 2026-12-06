@@ -10572,6 +10572,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not create the rule: {error}'**
   String ruleSuggestionFailed(String error);
+
+  /// No description provided for @householdSplitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Household split'**
+  String get householdSplitTitle;
+
+  /// No description provided for @householdSplitSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared expenses, who paid, and what is still owed'**
+  String get householdSplitSubtitle;
+
+  /// No description provided for @householdSplitSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Split settings'**
+  String get householdSplitSettings;
+
+  /// No description provided for @householdSplitTagLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared tag'**
+  String get householdSplitTagLabel;
+
+  /// No description provided for @householdSplitRatioLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Share of {name}'**
+  String householdSplitRatioLabel(String name);
+
+  /// No description provided for @householdSplitRatioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Relative weights: 60 and 40 split 60/40.'**
+  String get householdSplitRatioHint;
+
+  /// No description provided for @householdSplitMonthPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get householdSplitMonthPrevious;
+
+  /// No description provided for @householdSplitMonthNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get householdSplitMonthNext;
+
+  /// No description provided for @householdSplitTotals.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {paid} · fair share {share}'**
+  String householdSplitTotals(String paid, String share);
+
+  /// No description provided for @householdSplitEmptyMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'No shared expenses this month.'**
+  String get householdSplitEmptyMonth;
+
+  /// No description provided for @householdSplitPaidBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by {name}'**
+  String householdSplitPaidBy(String name);
+
+  /// No description provided for @householdSplitNoPayer.
+  ///
+  /// In en, this message translates to:
+  /// **'No payer: the account has no owner'**
+  String get householdSplitNoPayer;
+
+  /// No description provided for @householdSplitOwesYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} owes you {amount}'**
+  String householdSplitOwesYou(String name, String amount);
+
+  /// No description provided for @householdSplitYouOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {name} {amount}'**
+  String householdSplitYouOwe(String name, String amount);
+
+  /// No description provided for @householdSplitSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'All square. Nothing owed.'**
+  String get householdSplitSettled;
+
+  /// No description provided for @householdSplitSettleUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle up'**
+  String get householdSplitSettleUp;
+
+  /// No description provided for @householdSplitSettleConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle up with {name}?'**
+  String householdSplitSettleConfirmTitle(String name);
+
+  /// No description provided for @householdSplitSettleConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves {amount} from {from} to {to}, tagged settlement.'**
+  String householdSplitSettleConfirmBody(String amount, String from, String to);
+
+  /// No description provided for @householdSplitSettledSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled {amount}.'**
+  String householdSplitSettledSnack(String amount);
+
+  /// No description provided for @householdSplitNoSettleAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Neither side has an asset account to settle from.'**
+  String get householdSplitNoSettleAccount;
+
+  /// No description provided for @householdSplitSettleFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not record the settlement.'**
+  String get householdSplitSettleFailed;
+
+  /// No description provided for @householdSplitNeedsTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a second person to split costs.'**
+  String get householdSplitNeedsTwo;
 }
 
 class _AppLocalizationsDelegate

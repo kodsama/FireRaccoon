@@ -6215,4 +6215,96 @@ class AppLocalizationsSv extends AppLocalizations {
   String ruleSuggestionFailed(String error) {
     return 'Det gick inte att skapa regeln: $error';
   }
+
+  @override
+  String get householdSplitTitle => 'Hushållsfördelning';
+
+  @override
+  String get householdSplitSubtitle =>
+      'Gemensamma utgifter, vem som betalade och vad som återstår';
+
+  @override
+  String get householdSplitSettings => 'Fördelningsinställningar';
+
+  @override
+  String get householdSplitTagLabel => 'Delad tagg';
+
+  @override
+  String householdSplitRatioLabel(String name) {
+    return '${name}s andel';
+  }
+
+  @override
+  String get householdSplitRatioHint =>
+      'Relativa vikter: 60 och 40 delar 60/40.';
+
+  @override
+  String get householdSplitMonthPrevious => 'Föregående månad';
+
+  @override
+  String get householdSplitMonthNext => 'Nästa månad';
+
+  @override
+  String householdSplitTotals(String paid, String share) {
+    return 'Betalat $paid · rättvis andel $share';
+  }
+
+  @override
+  String get householdSplitEmptyMonth =>
+      'Inga gemensamma utgifter den här månaden.';
+
+  @override
+  String householdSplitPaidBy(String name) {
+    return 'Betald av $name';
+  }
+
+  @override
+  String get householdSplitNoPayer => 'Ingen betalare: kontot har ingen ägare';
+
+  @override
+  String householdSplitOwesYou(String name, String amount) {
+    return '$name är skyldig dig $amount';
+  }
+
+  @override
+  String householdSplitYouOwe(String name, String amount) {
+    return 'Du är skyldig $name $amount';
+  }
+
+  @override
+  String get householdSplitSettled => 'Allt jämnt. Inget att betala.';
+
+  @override
+  String get householdSplitSettleUp => 'Gör upp';
+
+  @override
+  String householdSplitSettleConfirmTitle(String name) {
+    return 'Göra upp med $name?';
+  }
+
+  @override
+  String householdSplitSettleConfirmBody(
+    String amount,
+    String from,
+    String to,
+  ) {
+    return 'Flyttar $amount från $from till $to, märkt settlement.';
+  }
+
+  @override
+  String householdSplitSettledSnack(String amount) {
+    return '$amount uppgjort.';
+  }
+
+  @override
+  String get householdSplitNoSettleAccount =>
+      'Ingen av er har ett tillgångskonto att göra upp från.';
+
+  @override
+  String get householdSplitSettleFailed =>
+      'Det gick inte att registrera uppgörelsen.';
+
+  @override
+  String get householdSplitNeedsTwo =>
+      'Lägg till en andra person för att dela kostnader.';
 }
