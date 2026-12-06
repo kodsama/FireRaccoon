@@ -39,6 +39,7 @@ import '../widgets/period_selector.dart';
 import '../providers/locale_provider.dart';
 import '../providers/dashboard_stats_providers.dart';
 import '../providers/account_classification_provider.dart';
+import '../providers/main_accounts_provider.dart';
 import '../utils/layout_breakpoints.dart';
 import '../widgets/everyday_balance_hero.dart';
 
@@ -265,7 +266,11 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           budgets: health,
         );
         final assets = ref.watch(assetAccountsProvider);
-        final everyday = everydayAccountOf(assets);
+        final mainAccounts = ref.watch(mainAccountsProvider);
+        final mainBalance = ref.watch(mainAccountsBalanceProvider);
+        final mainTitle = mainAccounts.length > 1
+            ? l10n.mainAccountsCombined(mainAccounts.length)
+            : fun.everydayAccount;
         final classifications = ref.watch(accountClassificationProvider);
         final savingsTotal = assets
             .where(
@@ -276,7 +281,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             .fold(0.0, (sum, a) => sum + a.currentBalance);
         final now = clock.now();
         final everydaySafe = computeSafeToSpend(
-          balance: everyday?.currentBalance ?? 0,
+          balance: mainBalance,
           movements: upcomingMovements(
             ref.watch(dashboardForecastProvider),
             reference: now,
@@ -299,7 +304,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             if (raccoonNoteList.isNotEmpty) const SizedBox(height: 16),
             _ResponsiveKpiGrid(
               cards: [
-                everyday == null
+                mainAccounts.isEmpty
                     ? _KPICard(
                         fun.totalBalance,
                         format.formatMoney(kpis.totalBalance, kpis.currency),
@@ -323,9 +328,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                         ],
                       )
                     : EverydayBalanceHero(
-                        title: fun.everydayAccount,
+                        title: mainTitle,
                         balance: format.formatMoney(
-                          everyday.currentBalance,
+                          mainBalance,
                           kpis.currency,
                           decimalDigits: 0,
                         ),
@@ -348,7 +353,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                               ),
                         compact: compactHero,
                         onTap: _openTransactions,
-                        tooltip: fun.everydayAccount,
+                        tooltip: mainTitle,
                       ),
                 // The rest of the row answers how things stand now, not how
                 // the period went: the money flow card below covers that.

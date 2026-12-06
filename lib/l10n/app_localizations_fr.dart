@@ -5377,4 +5377,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String sidebarUnfoldSection(String name) {
     return 'Déplier $name';
   }
+
+  @override
+  String get mainAccounts => 'Comptes principaux';
+
+  @override
+  String get mainAccountsSubtitle =>
+      'Les comptes dont partent l\'aperçu, À venir et les statistiques';
+
+  @override
+  String get mainAccountsDefaultHint =>
+      'Aucun choisi pour l\'instant, on prend votre compte par défaut';
+
+  @override
+  String mainAccountsCombined(int count) {
+    return 'Comptes principaux ($count)';
+  }
+
+  @override
+  String get mainAccountsNoneToPick =>
+      'Aucun compte d\'actif visible pour l\'instant';
+
+  @override
+  String get mainAccountsOtherPersonHint =>
+      'Seule la personne connectée ou un administrateur peut les modifier';
 }

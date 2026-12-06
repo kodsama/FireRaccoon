@@ -5152,4 +5152,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String sidebarUnfoldSection(String name) {
     return '$nameを展開';
   }
+
+  @override
+  String get mainAccounts => 'メインアカウント';
+
+  @override
+  String get mainAccountsSubtitle => '概要、先の見通し、統計が最初に表示するアカウント';
+
+  @override
+  String get mainAccountsDefaultHint => '未選択のため、デフォルトのアカウントを使います';
+
+  @override
+  String mainAccountsCombined(int count) {
+    return 'メインアカウント（$count件）';
+  }
+
+  @override
+  String get mainAccountsNoneToPick => '表示できる資産アカウントがまだありません';
+
+  @override
+  String get mainAccountsOtherPersonHint => '変更できるのはサインイン中の人か管理者だけです';
 }

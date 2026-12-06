@@ -5,12 +5,14 @@ import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../providers/data_providers.dart';
+import '../providers/main_accounts_provider.dart';
 import '../providers/prognosis_settings_provider.dart';
 import '../providers/dashboard_stats_providers.dart';
 import '../providers/theme_provider.dart';
 import '../providers/undo_history_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
+import '../utils/main_accounts.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n_extensions.dart';
 import '../widgets/ahead_cushion.dart';
@@ -112,9 +114,11 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
             .firstOrNull;
         final selectedId =
             (saved ??
-                    defaultForecastAccount(
-                      visibleAccounts,
-                      ref.watch(transactionsProvider).value ?? const [],
+                    aheadOpeningAccount(
+                      forecastable: visibleAccounts,
+                      mainAccounts: ref.watch(mainAccountsProvider),
+                      transactions:
+                          ref.watch(transactionsProvider).value ?? const [],
                     ))
                 ?.id;
         final selected = selectedId == null
@@ -1748,25 +1752,4 @@ class _JarsPanel extends StatelessWidget {
       ),
     );
   }
-}
-
-/// The account Ahead opens on before one has been picked: the Firefly default
-/// account that sees the most transactions, as the one money moves through.
-/// Without a default account, the busiest of [accounts].
-Account? defaultForecastAccount(
-  List<Account> accounts,
-  List<Transaction> transactions,
-) {
-  final defaults = accounts.where((a) => a.role == 'defaultAsset').toList();
-  final candidates = defaults.isEmpty ? accounts : defaults;
-  if (candidates.isEmpty) return null;
-  final counts = <String, int>{};
-  for (final t in transactions) {
-    for (final id in {t.sourceId, t.destinationId}) {
-      if (id != null) counts[id] = (counts[id] ?? 0) + 1;
-    }
-  }
-  return candidates.reduce(
-    (best, a) => (counts[a.id] ?? 0) > (counts[best.id] ?? 0) ? a : best,
-  );
 }

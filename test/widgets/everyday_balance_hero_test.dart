@@ -1,19 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:fireraccoon/models/account.dart';
 import 'package:fireraccoon/theme/app_colors.dart';
 import 'package:fireraccoon/theme/app_theme.dart';
 import 'package:fireraccoon/widgets/everyday_balance_hero.dart';
-
-Account _asset(String id, String role, {double balance = 0}) => Account(
-  id: id,
-  name: 'Account $id',
-  type: 'asset',
-  role: role,
-  currentBalance: balance,
-  currencySymbol: '€',
-  currencyCode: 'EUR',
-);
 
 Future<void> _pump(
   WidgetTester tester, {
@@ -45,23 +34,6 @@ EverydayBalanceHero _hero({required bool compact, VoidCallback? onTap}) =>
     );
 
 void main() {
-  group('everydayAccountOf', () {
-    test('picks the first default asset account, skipping savings', () {
-      final picked = everydayAccountOf([
-        _asset('1', 'savingAsset'),
-        _asset('2', 'defaultAsset', balance: 10),
-        _asset('3', 'defaultAsset', balance: 20),
-      ]);
-
-      expect(picked?.id, '2');
-    });
-
-    test('is null when no account is a default asset', () {
-      expect(everydayAccountOf([_asset('1', 'savingAsset')]), isNull);
-      expect(everydayAccountOf(const []), isNull);
-    });
-  });
-
   testWidgets('desktop shows the savings line and not the safe line', (
     tester,
   ) async {

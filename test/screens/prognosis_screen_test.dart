@@ -135,6 +135,53 @@ void main() {
     expect(find.text('Mid next month'), findsWidgets);
   });
 
+  testWidgets('ahead opens on the first main account when none is remembered', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    // The default account is Everyday, since it has the transactions, so
+    // opening on Holiday fund can only come from the main account pick.
+    final accounts = [
+      _account(id: '1', name: 'Everyday'),
+      _account(id: '2', name: 'Holiday fund'),
+    ];
+    final transactions = [_tx('Everyday')];
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const PrognosisScreen(),
+        fireflyService: FakeFireflyService(
+          accounts: accounts,
+          transactions: transactions,
+          transactionPages: {
+            1: TransactionPageResult(
+              transactions: transactions,
+              currentPage: 1,
+              totalPages: 1,
+              total: transactions.length,
+            ),
+          },
+        ),
+        viewMode: ViewMode.compact,
+        prefsValues: const {
+          'isRaccoonMode': false,
+          'main_account_ids': ['2'],
+        },
+      ),
+    );
+    await pumpScreen(tester);
+
+    expect(
+      tester
+          .widget<DropdownMenu<String>>(find.byType(DropdownMenu<String>))
+          .controller!
+          .text,
+      'Holiday fund',
+    );
+  });
+
   testWidgets('the account dropdown opens, filters, and selects', (
     tester,
   ) async {
@@ -202,54 +249,6 @@ void main() {
     // Remembered, so Ahead opens on it next time.
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('aheadAccount'), '2');
-  });
-
-  group('defaultForecastAccount', () {
-    Account plain(String id, {String role = 'savingAsset'}) => Account(
-      id: id,
-      name: id,
-      type: 'asset',
-      role: role,
-      currentBalance: 0,
-      currencySymbol: '€',
-      currencyCode: 'EUR',
-    );
-    Transaction from(String id) => Transaction(
-      id: 't',
-      type: 'withdrawal',
-      date: DateTime(2026, 12, 1),
-      amount: 1,
-      description: 'x',
-      sourceId: id,
-      sourceName: id,
-      destinationName: 'Store',
-      categoryName: 'Food',
-      currencySymbol: '€',
-      currencyCode: 'EUR',
-    );
-
-    test('picks the default account that moves the most money', () {
-      final quiet = plain('quiet', role: 'defaultAsset');
-      final busy = plain('busy', role: 'defaultAsset');
-      final savings = plain('savings');
-      final txs = [
-        from('busy'),
-        from('busy'),
-        from('quiet'),
-        ...List.filled(5, from('savings')),
-      ];
-      expect(defaultForecastAccount([quiet, busy, savings], txs), busy);
-    });
-
-    test('without a default account, the busiest of all', () {
-      final a = plain('a');
-      final b = plain('b');
-      expect(defaultForecastAccount([a, b], [from('b')]), b);
-    });
-
-    test('nothing to choose from gives nothing', () {
-      expect(defaultForecastAccount(const [], const []), isNull);
-    });
   });
 
   testWidgets('a tag can be left out of the forecast and put back', (

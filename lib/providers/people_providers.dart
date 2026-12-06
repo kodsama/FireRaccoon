@@ -1189,11 +1189,14 @@ class PeopleNotifier extends Notifier<PeopleState> {
     final theme = ref.read(themeProvider);
     final locale = ref.read(localeProvider);
     final personFilterId = ref.read(activePersonFilterProvider);
-    final prefs = PersonPreferences(
+    // Start from what is stored: the bag also holds settings this method does
+    // not own, such as the main accounts, and rebuilding it would drop them.
+    final prefs = person.preferences.copyWith(
       themeModeName: theme.themeMode.name,
       funModeName: theme.funMode.name,
       localeCode: locale.languageCode,
       personFilterId: personFilterId,
+      clearPersonFilterId: personFilterId == null,
     );
     if (prefs == person.preferences) return;
     unawaited(() async {

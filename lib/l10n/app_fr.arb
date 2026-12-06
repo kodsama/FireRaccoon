@@ -2531,5 +2531,11 @@
   "sidebarCustomize": "Personnaliser la barre latérale",
   "sidebarHidden": "{name} masqué",
   "sidebarFoldSection": "Replier {name}",
-  "sidebarUnfoldSection": "Déplier {name}"
+  "sidebarUnfoldSection": "Déplier {name}",
+  "mainAccounts": "Comptes principaux",
+  "mainAccountsSubtitle": "Les comptes dont partent l'aperçu, À venir et les statistiques",
+  "mainAccountsDefaultHint": "Aucun choisi pour l'instant, on prend votre compte par défaut",
+  "mainAccountsCombined": "Comptes principaux ({count})",
+  "mainAccountsNoneToPick": "Aucun compte d'actif visible pour l'instant",
+  "mainAccountsOtherPersonHint": "Seule la personne connectée ou un administrateur peut les modifier"
 }

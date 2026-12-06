@@ -57,11 +57,16 @@ class PersonPreferences {
   final String? localeCode;
   final String? personFilterId;
 
+  /// Accounts this person's overview, Ahead and Stats start from. Null or
+  /// empty means none picked, so the default account stands in.
+  final List<String>? mainAccountIds;
+
   const PersonPreferences({
     this.themeModeName,
     this.funModeName,
     this.localeCode,
     this.personFilterId,
+    this.mainAccountIds,
   });
 
   PersonPreferences copyWith({
@@ -70,6 +75,7 @@ class PersonPreferences {
     String? localeCode,
     String? personFilterId,
     bool clearPersonFilterId = false,
+    List<String>? mainAccountIds,
   }) {
     return PersonPreferences(
       themeModeName: themeModeName ?? this.themeModeName,
@@ -78,6 +84,7 @@ class PersonPreferences {
       personFilterId: clearPersonFilterId
           ? null
           : (personFilterId ?? this.personFilterId),
+      mainAccountIds: mainAccountIds ?? this.mainAccountIds,
     );
   }
 
@@ -86,14 +93,19 @@ class PersonPreferences {
     if (funModeName != null) 'funModeName': funModeName,
     if (localeCode != null) 'localeCode': localeCode,
     if (personFilterId != null) 'personFilterId': personFilterId,
+    if (mainAccountIds != null) 'mainAccountIds': mainAccountIds,
   };
 
   factory PersonPreferences.fromJson(Map<String, dynamic> json) {
+    final rawMain = json['mainAccountIds'];
     return PersonPreferences(
       themeModeName: json['themeModeName'] as String?,
       funModeName: json['funModeName'] as String?,
       localeCode: json['localeCode'] as String?,
       personFilterId: json['personFilterId'] as String?,
+      mainAccountIds: rawMain is List
+          ? rawMain.whereType<String>().toList()
+          : null,
     );
   }
 
@@ -105,11 +117,26 @@ class PersonPreferences {
           themeModeName == other.themeModeName &&
           funModeName == other.funModeName &&
           localeCode == other.localeCode &&
-          personFilterId == other.personFilterId;
+          personFilterId == other.personFilterId &&
+          _sameIds(mainAccountIds, other.mainAccountIds);
 
   @override
-  int get hashCode =>
-      Object.hash(themeModeName, funModeName, localeCode, personFilterId);
+  int get hashCode => Object.hash(
+    themeModeName,
+    funModeName,
+    localeCode,
+    personFilterId,
+    mainAccountIds == null ? null : Object.hashAll(mainAccountIds!),
+  );
+}
+
+bool _sameIds(List<String>? a, List<String>? b) {
+  if (a == null || b == null) return a == b;
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
 }
 
 /// A household member who may also sign into FireRaccoon. Everyone shares the

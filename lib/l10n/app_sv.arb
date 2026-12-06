@@ -2531,5 +2531,11 @@
   "sidebarCustomize": "Anpassa sidofältet",
   "sidebarHidden": "{name} dold",
   "sidebarFoldSection": "Fäll ihop {name}",
-  "sidebarUnfoldSection": "Fäll ut {name}"
+  "sidebarUnfoldSection": "Fäll ut {name}",
+  "mainAccounts": "Huvudkonton",
+  "mainAccountsSubtitle": "Kontona som översikt, Framöver och Statistik utgår från",
+  "mainAccountsDefaultHint": "Inga valda ännu, så standardkontot används",
+  "mainAccountsCombined": "Huvudkonton ({count})",
+  "mainAccountsNoneToPick": "Inga tillgångskonton som du kan se än",
+  "mainAccountsOtherPersonHint": "Bara den inloggade personen eller en administratör kan ändra detta"
 }

@@ -2606,5 +2606,11 @@
   "sidebarCustomize": "サイドバーをカスタマイズ",
   "sidebarHidden": "{name}を非表示にしました",
   "sidebarFoldSection": "{name}を折りたたむ",
-  "sidebarUnfoldSection": "{name}を展開"
+  "sidebarUnfoldSection": "{name}を展開",
+  "mainAccounts": "メインアカウント",
+  "mainAccountsSubtitle": "概要、先の見通し、統計が最初に表示するアカウント",
+  "mainAccountsDefaultHint": "未選択のため、デフォルトのアカウントを使います",
+  "mainAccountsCombined": "メインアカウント（{count}件）",
+  "mainAccountsNoneToPick": "表示できる資産アカウントがまだありません",
+  "mainAccountsOtherPersonHint": "変更できるのはサインイン中の人か管理者だけです"
 }

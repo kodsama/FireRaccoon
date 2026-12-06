@@ -3543,5 +3543,18 @@
         "type": "String"
       }
     }
-  }
+  },
+  "mainAccounts": "Main accounts",
+  "mainAccountsSubtitle": "The accounts the overview, Ahead and Stats start from",
+  "mainAccountsDefaultHint": "Nothing picked yet, so your default account is used",
+  "mainAccountsCombined": "Main accounts ({count})",
+  "@mainAccountsCombined": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mainAccountsNoneToPick": "No asset accounts you can see yet",
+  "mainAccountsOtherPersonHint": "Only the signed-in person or an admin can change these"
 }
