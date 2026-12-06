@@ -2902,7 +2902,15 @@
   "requireLogin": "Login with password",
   "requireLoginDescription": "When on, every launch requires a password (or biometrics). Every person must have a password before this can be enabled.",
   "switchUser": "Switch person",
-  "selectUserSubtitle": "Choose whose profile to use. No password needed while login with password is off.",
+  "selectUserSubtitle": "Choose whose profile to use. People with a password enter it to continue.",
+  "enterPersonPassword": "Password for {name}",
+  "@enterPersonPassword": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "assignPerson": "Linked person",
   "noPersonAssigned": "None",
   "myAccount": "My profile",

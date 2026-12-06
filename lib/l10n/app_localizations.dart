@@ -7621,8 +7621,14 @@ abstract class AppLocalizations {
   /// No description provided for @selectUserSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Choose whose profile to use. No password needed while login with password is off.'**
+  /// **'Choose whose profile to use. People with a password enter it to continue.'**
   String get selectUserSubtitle;
+
+  /// No description provided for @enterPersonPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password for {name}'**
+  String enterPersonPassword(String name);
 
   /// No description provided for @assignPerson.
   ///

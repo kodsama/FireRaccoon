@@ -10,6 +10,7 @@ import '../providers/server_session_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/auth_card.dart';
 import '../widgets/person_avatar.dart';
+import '../widgets/person_password_dialog.dart';
 
 /// Shown before the app shell whenever people exist and there is no active
 /// (or no longer trusted, per `requirePasswordLogin`) session.
@@ -125,6 +126,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   Future<void> _selectPerson(Person person) async {
+    if (person.hasPassword) {
+      await showPersonPasswordDialog(context, ref, person);
+      return;
+    }
     setState(() {
       _isSubmitting = true;
       _error = null;

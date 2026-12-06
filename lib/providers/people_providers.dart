@@ -852,18 +852,39 @@ class PeopleNotifier extends Notifier<PeopleState> {
   }
 
   /// Passwordless select when [PeopleState.requirePasswordLogin] is off.
+  /// Refuses anyone with a password: a password holder must go through
+  /// [selectPersonWithPassword], or a bare tap would skip the check.
   Future<Person?> selectPerson(String personId) async {
     if (state.requirePasswordLogin) return null;
-    Person? match;
-    for (final person in state.people) {
-      if (person.id == personId) {
-        match = person;
-        break;
-      }
-    }
-    if (match == null) return null;
+    final match = _findPerson(personId);
+    if (match == null || match.hasPassword) return null;
     await _activatePerson(match);
     return match;
+  }
+
+  /// Switch to a password holder once [password] verifies against their hash.
+  Future<Person?> selectPersonWithPassword(
+    String personId,
+    String password,
+  ) async {
+    final match = _findPerson(personId);
+    if (match == null || !match.hasPassword) return null;
+    if (!await verifyPassword(
+      password,
+      hash: match.passwordHash!,
+      salt: match.salt!,
+    )) {
+      return null;
+    }
+    await _activatePerson(match);
+    return match;
+  }
+
+  Person? _findPerson(String personId) {
+    for (final person in state.people) {
+      if (person.id == personId) return person;
+    }
+    return null;
   }
 
   Future<void> _activatePerson(Person person) async {

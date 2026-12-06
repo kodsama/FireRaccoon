@@ -4276,8 +4276,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get switchUser => 'Switch user';
 
   @override
-  String get selectUserSubtitle =>
-      'Choose whose profile to use. No password needed while login is not required.';
+  String get selectUserSubtitle => '选择要使用的个人资料。设有密码的人需要先输入密码。';
+
+  @override
+  String enterPersonPassword(String name) {
+    return '$name 的密码';
+  }
 
   @override
   String get assignPerson => '关联的人';

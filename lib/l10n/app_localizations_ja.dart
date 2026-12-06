@@ -4286,8 +4286,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get switchUser => 'Switch user';
 
   @override
-  String get selectUserSubtitle =>
-      'Choose whose profile to use. No password needed while login is not required.';
+  String get selectUserSubtitle => '使用するプロフィールを選んでください。パスワードのある人は入力が必要です。';
+
+  @override
+  String enterPersonPassword(String name) {
+    return '$name のパスワード';
+  }
 
   @override
   String get assignPerson => '関連付けられた人物';

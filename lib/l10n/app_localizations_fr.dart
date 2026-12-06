@@ -4472,7 +4472,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get selectUserSubtitle =>
-      'Choisissez le profil à utiliser. Aucun mot de passe tant que la connexion n\'est pas exigée.';
+      'Choisissez le profil à utiliser. Les personnes avec un mot de passe doivent le saisir.';
+
+  @override
+  String enterPersonPassword(String name) {
+    return 'Mot de passe de $name';
+  }
 
   @override
   String get assignPerson => 'Personne liée';

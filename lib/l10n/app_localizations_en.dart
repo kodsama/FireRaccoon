@@ -4437,7 +4437,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectUserSubtitle =>
-      'Choose whose profile to use. No password needed while login with password is off.';
+      'Choose whose profile to use. People with a password enter it to continue.';
+
+  @override
+  String enterPersonPassword(String name) {
+    return 'Password for $name';
+  }
 
   @override
   String get assignPerson => 'Linked person';

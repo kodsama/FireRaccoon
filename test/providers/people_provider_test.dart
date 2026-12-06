@@ -658,7 +658,7 @@ void main() {
     });
 
     test(
-      'selectPerson switches without password when password login is off',
+      'selectPerson refuses a password holder when password login is off',
       () async {
         final container = await buildContainer();
         addTearDown(container.dispose);
@@ -672,13 +672,34 @@ void main() {
               password: _kStrongPassword,
             );
 
+        expect(
+          await container.read(peopleProvider.notifier).selectPerson(other.id),
+          isNull,
+        );
+        expect(
+          container.read(peopleProvider).loggedInPersonId,
+          isNot(other.id),
+        );
+
+        expect(
+          await container
+              .read(peopleProvider.notifier)
+              .selectPersonWithPassword(other.id, 'Wrong-Horse9!'),
+          isNull,
+        );
+        expect(
+          container.read(peopleProvider).loggedInPersonId,
+          isNot(other.id),
+        );
+
         final selected = await container
             .read(peopleProvider.notifier)
-            .selectPerson(other.id);
+            .selectPersonWithPassword(other.id, _kStrongPassword);
         expect(selected?.name, 'bob');
         expect(container.read(peopleProvider).currentPerson?.id, other.id);
         expect(container.read(activePersonFilterProvider), other.id);
 
+        await container.read(peopleProvider.notifier).logout();
         final missing = await container
             .read(peopleProvider.notifier)
             .setRequirePasswordLogin(true);
@@ -687,9 +708,25 @@ void main() {
           await container.read(peopleProvider.notifier).selectPerson(admin.id),
           isNull,
         );
-        expect(container.read(peopleProvider).currentPerson?.id, other.id);
+        expect(container.read(peopleProvider).loggedInPersonId, isNull);
       },
     );
+
+    test('selectPerson logs in a person without a password when password login is off', () async {
+      final container = await buildContainer();
+      addTearDown(container.dispose);
+      await waitHydrated(container);
+      await addAdmin(container);
+      final guest = await container
+          .read(peopleProvider.notifier)
+          .addPerson(name: 'guest', colorValue: 0xFF10B981);
+
+      final selected = await container
+          .read(peopleProvider.notifier)
+          .selectPerson(guest.id);
+      expect(selected?.name, 'guest');
+      expect(container.read(peopleProvider).currentPerson?.id, guest.id);
+    });
 
     test('login falls back for unknown stored appearance names', () async {
       final container = await buildContainer();
