@@ -1209,7 +1209,8 @@ class _HeaderState extends ConsumerState<_Header> {
                       .uri
                       .queryParameters['account'],
                 ),
-                ViewModeSwitcher(showLabel: wideHeader),
+                if (pageHonoursViewMode(GoRouterState.of(context).uri.path))
+                  ViewModeSwitcher(showLabel: wideHeader),
               ],
             ),
             const SizedBox(height: 8),
@@ -1312,7 +1313,8 @@ class _HeaderState extends ConsumerState<_Header> {
                     .uri
                     .queryParameters['account'],
               ),
-              ViewModeSwitcher(showLabel: width >= 1300),
+              if (pageHonoursViewMode(GoRouterState.of(context).uri.path))
+                ViewModeSwitcher(showLabel: width >= 1300),
             ],
           ),
         );
