@@ -5663,7 +5663,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String saved,
     String market,
   ) {
-    return '$month净资产$change：你储蓄 $saved，市场 $market。';
+    return '$month净资产$change。资金进出：$saved。市场：$market。';
   }
 
   @override

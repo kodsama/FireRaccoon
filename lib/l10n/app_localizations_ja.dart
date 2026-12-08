@@ -5681,7 +5681,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String saved,
     String market,
   ) {
-    return '$monthは$change：貯金 $saved、市場 $market。';
+    return '$monthは$change。入出金：$saved。市場：$market。';
   }
 
   @override

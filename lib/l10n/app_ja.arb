@@ -2848,7 +2848,7 @@
       }
     }
   },
-  "wealthMoveSentence": "{month}は{change}：貯金 {saved}、市場 {market}。",
+  "wealthMoveSentence": "{month}は{change}。入出金：{saved}。市場：{market}。",
   "@wealthMoveSentence": {
     "placeholders": {
       "change": {

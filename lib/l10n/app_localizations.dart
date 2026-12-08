@@ -10043,7 +10043,7 @@ abstract class AppLocalizations {
   /// No description provided for @wealthMoveSentence.
   ///
   /// In en, this message translates to:
-  /// **'{change} in {month}: {saved} you saved, {market} the market.'**
+  /// **'{change} in {month}. Money in and out: {saved}. Market: {market}.'**
   String wealthMoveSentence(
     String change,
     String month,

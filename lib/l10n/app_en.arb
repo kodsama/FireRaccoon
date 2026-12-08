@@ -3963,7 +3963,7 @@
       }
     }
   },
-  "wealthMoveSentence": "{change} in {month}: {saved} you saved, {market} the market.",
+  "wealthMoveSentence": "{change} in {month}. Money in and out: {saved}. Market: {market}.",
   "@wealthMoveSentence": {
     "placeholders": {
       "change": {

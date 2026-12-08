@@ -2773,7 +2773,7 @@
       }
     }
   },
-  "wealthMoveSentence": "{change} em {month}: {saved} que você poupou, {market} o mercado.",
+  "wealthMoveSentence": "{change} em {month}. Dinheiro que entrou e saiu: {saved}. Mercado: {market}.",
   "@wealthMoveSentence": {
     "placeholders": {
       "change": {

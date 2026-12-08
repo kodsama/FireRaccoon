@@ -5935,7 +5935,7 @@ class AppLocalizationsFr extends AppLocalizations {
     String saved,
     String market,
   ) {
-    return '$change en $month : $saved épargnés, $market le marché.';
+    return '$change en $month. Entrées et sorties d\'argent : $saved. Marché : $market.';
   }
 
   @override
