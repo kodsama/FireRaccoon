@@ -7,8 +7,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-08
+
 ### Added
 
+- A Wealth page draws net worth over time, split into cash, investments and
+  home equity. Investment accounts can carry their current value, a home its
+  value against the mortgage, and an account in another currency says how much
+  of a change came from the exchange rate.
+- A monthly review page compares a month with the usual before it, checks
+  its closing balances, and marks it closed.
+- Projection shows the FIRE number and the savings rate, and compares
+  long-term scenarios side by side. It also marks when an income ends and how
+  long savings last after that.
+- Accounts count how many months the emergency fund covers and say how fast
+  each account's money can be reached.
+- Loans and cards plan a debt-free date across every loan and card, warn
+  before a mortgage's fixed rate ends, and project the next credit card
+  payment. Cards show their limit and how many months in a row they were paid
+  in full, and a selected loan lists its recent transactions.
+- A pay-cycle period runs from payday to payday. Any period length can be
+  stepped through with the arrows.
+- Shared household costs split between people, and each person picks their
+  own main accounts.
+- A bank statement (.xlsx or .csv) imports from Transactions or an account,
+  matched against what is already recorded.
+- After the same category change twice, the app offers to make it a Firefly
+  rule.
+- Budgets sum up with a pace tick, show the year as a grid and monthly bars,
+  suggest limits worth a decision, and say what each has left. Categories
+  show their monthly budget and open in their own page or a side panel.
+- Jars have a panel with their moves and a fill date, say whether they reach
+  their goal by its date, show on Ahead while being filled, and count in the
+  tally. Ahead remembers the account picked.
+- Repeating transactions are listed with pause and resume. A transaction can
+  be duplicated and shows when it was added.
+- The overview greets with an add button, leads with the everyday account,
+  and carries raccoon notes. A money flow stream lights up on hover and opens
+  to show what is inside. The raccoon dresses up for days across the year.
+- The open account is ringed and can be checked against the bank.
+- Sign in switches between profiles and password, asks for the password of
+  anyone who has one, and links unlocking and creating storage.
+- Sidebar entries fold, move and hide. On phones, More is a grid of pages.
+  Interactive cards show in the toast slot, and History explains undo and its
+  limit.
 - One period now applies to the whole app. Pick it once in the header, step
   back or forward with the arrows, or choose a month, quarter, year, a range of
   dates or a preset. The dashboard, budgets, stats and transactions all follow
