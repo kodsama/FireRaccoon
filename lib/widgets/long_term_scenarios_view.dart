@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:clock/clock.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -11,6 +13,7 @@ import '../providers/main_accounts_provider.dart';
 import '../providers/people_providers.dart';
 import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
+import 'chart_zero_line.dart';
 import 'long_term_scenario_editor.dart';
 
 /// Saved scenarios laid over today's baseline: one line each, a comparison
@@ -253,6 +256,7 @@ class _LongTermScenariosViewState extends ConsumerState<LongTermScenariosView> {
   ) {
     final colors = context.colors;
     final labelStyle = TextStyle(color: colors.text3, fontSize: 11);
+    final values = [for (final run in runs) ...run.series.netWorth];
     return LineChartData(
       minX: 0,
       maxX: years.toDouble(),
@@ -298,6 +302,13 @@ class _LongTermScenariosViewState extends ConsumerState<LongTermScenariosView> {
         getDrawingHorizontalLine: (_) =>
             FlLine(color: colors.divider, strokeWidth: 1),
       ),
+      extraLinesData: values.isEmpty
+          ? const ExtraLinesData()
+          : zeroLineData(
+              values.reduce(math.min),
+              values.reduce(math.max),
+              colors.danger.withValues(alpha: 0.6),
+            ),
       borderData: FlBorderData(show: false),
     );
   }

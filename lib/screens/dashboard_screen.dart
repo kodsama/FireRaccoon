@@ -1209,6 +1209,7 @@ class _OutlookCard extends StatelessWidget {
             SimpleSparkline(
               values: outlook.series,
               color: negative == null ? colors.accent.acc : colors.danger,
+              zeroLineColor: colors.danger.withValues(alpha: 0.6),
               width: double.infinity,
               height: 70,
             ),

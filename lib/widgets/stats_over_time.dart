@@ -12,6 +12,7 @@ import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
 import '../utils/stats_breakdown.dart';
 import '../utils/stats_colors.dart';
+import 'chart_zero_line.dart';
 import 'stats_hover_card.dart';
 
 /// Labels for the buckets of one series, short for an axis, long for a row.
@@ -373,6 +374,9 @@ class _StatsSeriesChartState extends State<StatsSeriesChart> {
     );
   }
 
+  ExtraLinesData _zeroLine(BuildContext context, double low, double high) =>
+      zeroLineData(low, high, context.colors.danger.withValues(alpha: 0.6));
+
   FlGridData _grid(BuildContext context) => FlGridData(
     drawVerticalLine: false,
     getDrawingHorizontalLine: (_) =>
@@ -450,6 +454,7 @@ class _StatsSeriesChartState extends State<StatsSeriesChart> {
               ],
               titlesData: _titles(context, labels),
               gridData: _grid(context),
+              extraLinesData: _zeroLine(context, minY, maxY),
               borderData: FlBorderData(show: false),
               barTouchData: BarTouchData(
                 handleBuiltInTouches: false,
@@ -658,6 +663,7 @@ class _StatsSeriesChartState extends State<StatsSeriesChart> {
           ],
           titlesData: _titles(context, labels),
           gridData: _grid(context),
+          extraLinesData: _zeroLine(context, minY, maxY),
           borderData: FlBorderData(show: false),
           lineTouchData: LineTouchData(
             handleBuiltInTouches: false,
