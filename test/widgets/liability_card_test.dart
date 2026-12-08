@@ -1,5 +1,6 @@
 import 'package:clock/clock.dart';
 import 'package:fireraccoon/models/account.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart' show LiabilityStats;
 import 'package:fireraccoon/utils/fixed_rate.dart';
 import 'package:fireraccoon/utils/locale_formatting.dart';
 import 'package:fireraccoon/widgets/liability_card.dart';
@@ -30,6 +31,7 @@ void main() {
     Account a, {
     int paidInFullMonths = 0,
     FixedRateTerms? fixedRate,
+    LiabilityStats? stats,
   }) async {
     tester.view.physicalSize = const Size(600, 2000);
     tester.view.devicePixelRatio = 1;
@@ -46,6 +48,7 @@ void main() {
             onOpenTransactions: () => opens++,
             paidInFullMonths: paidInFullMonths,
             fixedRate: fixedRate,
+            stats: stats,
           ),
         ),
       ),
@@ -106,11 +109,40 @@ void main() {
   });
 
   testWidgets('shows owed, paid back and progress', (tester) async {
-    await pump(tester, _loan());
+    await pump(
+      tester,
+      _loan(),
+      stats: const LiabilityStats(
+        owed: 98400,
+        borrowed: 160000,
+        paidBack: 61600,
+      ),
+    );
     expect(find.text('kr 98,400'), findsOneWidget);
     expect(find.text('kr 61,600'), findsOneWidget);
     expect(find.text('38% of kr 160,000 paid back'), findsOneWidget);
     expect(find.text('About 1.5% interest'), findsOneWidget);
+  });
+
+  testWidgets('shows progress for a loan with no opening balance', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      _loan(opening: null),
+      stats: const LiabilityStats(owed: 700, borrowed: 1200, paidBack: 500),
+    );
+    expect(find.text('Paid back'), findsOneWidget);
+    expect(find.text('41% of kr 1,200 paid back'), findsOneWidget);
+  });
+
+  testWidgets('hides progress when nothing was paid back', (tester) async {
+    await pump(
+      tester,
+      _loan(),
+      stats: const LiabilityStats(owed: 700, borrowed: 700, paidBack: 0),
+    );
+    expect(find.text('Paid back'), findsNothing);
   });
 
   testWidgets('dragging the slider adds an extra and saves time', (

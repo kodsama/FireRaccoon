@@ -127,6 +127,13 @@ class LiabilitiesScreen extends ConsumerWidget {
                                 account: account,
                                 format: format,
                                 fixedRate: fixedRates[account.id],
+                                stats: isCreditCardAccount(account)
+                                    ? null
+                                    : ref
+                                          .watch(
+                                            liabilityStatsProvider(account.id),
+                                          )
+                                          .value,
                                 paidInFullMonths:
                                     paidInFullMonths[account.id] ?? 0,
                                 paymentSection: isCreditCardAccount(account)
