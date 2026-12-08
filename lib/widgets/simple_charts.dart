@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import 'chart_zero_line.dart';
 
 import 'dart:math';
 
@@ -177,12 +178,17 @@ class SimpleSparkline extends StatelessWidget {
   final double height;
   final double width;
 
+  /// Colour of the dashed zero line, drawn when the values cross zero.
+  /// Defaults to a faded [color].
+  final Color? zeroLineColor;
+
   const SimpleSparkline({
     super.key,
     required this.values,
     required this.color,
     this.height = 40,
     this.width = 100,
+    this.zeroLineColor,
   });
 
   @override
@@ -192,7 +198,11 @@ class SimpleSparkline extends StatelessWidget {
         width: width,
         height: height,
         child: CustomPaint(
-          painter: _SparklinePainter(values: values, color: color),
+          painter: _SparklinePainter(
+            values: values,
+            color: color,
+            zeroLineColor: zeroLineColor ?? color.withValues(alpha: 0.5),
+          ),
         ),
       ),
     );
@@ -202,8 +212,13 @@ class SimpleSparkline extends StatelessWidget {
 class _SparklinePainter extends CustomPainter {
   final List<double> values;
   final Color color;
+  final Color zeroLineColor;
 
-  _SparklinePainter({required this.values, required this.color});
+  _SparklinePainter({
+    required this.values,
+    required this.color,
+    required this.zeroLineColor,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -212,13 +227,25 @@ class _SparklinePainter extends CustomPainter {
     final maxVal = values.reduce(max);
     final minVal = values.reduce(min);
     final range = maxVal - minVal == 0 ? 1 : maxVal - minVal;
+    double yFor(double value) =>
+        size.height - ((value - minVal) / range) * size.height;
+
+    paintZeroLine(
+      canvas,
+      low: minVal,
+      high: maxVal,
+      yFor: yFor,
+      left: 0,
+      right: size.width,
+      color: zeroLineColor,
+    );
 
     final path = Path();
     final stepX = size.width / (values.length - 1);
 
     for (int i = 0; i < values.length; i++) {
       final x = i * stepX;
-      final y = size.height - ((values[i] - minVal) / range) * size.height;
+      final y = yFor(values[i]);
       if (i == 0) {
         path.moveTo(x, y);
       } else {
@@ -238,6 +265,7 @@ class _SparklinePainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _SparklinePainter oldDelegate) {
     return color != oldDelegate.color ||
+        zeroLineColor != oldDelegate.zeroLineColor ||
         !listEquals(values, oldDelegate.values);
   }
 }

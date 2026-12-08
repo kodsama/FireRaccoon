@@ -6,6 +6,7 @@ import '../models/projection.dart';
 import '../theme/app_colors.dart';
 import '../l10n/l10n_extensions.dart';
 import '../theme/app_theme.dart';
+import 'chart_zero_line.dart';
 
 /// Stock-market-style fan chart: historical line + worst/expected/best projection.
 class ProjectionFanChart extends StatelessWidget {
@@ -112,6 +113,16 @@ class _FanChartPainter extends CustomPainter {
       )..layout();
       tp.paint(canvas, Offset(padL + 2, yy - tp.height - 2));
     }
+
+    paintZeroLine(
+      canvas,
+      low: minV,
+      high: maxV,
+      yFor: yFor,
+      left: padL,
+      right: size.width - padR,
+      color: colors.danger.withValues(alpha: 0.6),
+    );
 
     if (style == ProjectionChartStyle.fan ||
         style == ProjectionChartStyle.lines) {
