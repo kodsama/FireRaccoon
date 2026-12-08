@@ -437,7 +437,7 @@ class AccountOwnership {
   };
 
   factory AccountOwnership.fromJson(Map<String, dynamic> json) {
-    final rawShares = json['personShares'] as Map<String, dynamic>? ?? {};
+    final rawShares = _mapOrEmpty(json['personShares']);
     final parsedShares = <String, double>{};
     for (final entry in rawShares.entries) {
       parsedShares[entry.key] =
@@ -478,7 +478,7 @@ class HouseholdSplitConfig {
   Map<String, dynamic> toJson() => {'sharedTag': sharedTag, 'weights': weights};
 
   factory HouseholdSplitConfig.fromJson(Map<String, dynamic> json) {
-    final rawWeights = json['weights'] as Map<String, dynamic>? ?? const {};
+    final rawWeights = _mapOrEmpty(json['weights']);
     final weights = <String, double>{};
     for (final entry in rawWeights.entries) {
       final value = entry.value;
@@ -577,8 +577,7 @@ class AccountOwnershipConfig {
       );
     }).toList();
 
-    final rawOwnerships =
-        json['accountOwnerships'] as Map<String, dynamic>? ?? {};
+    final rawOwnerships = _mapOrEmpty(json['accountOwnerships']);
     final accountOwnerships = <String, AccountOwnership>{};
     for (final entry in rawOwnerships.entries) {
       if (entry.value is Map<String, dynamic>) {
@@ -615,3 +614,8 @@ class AccountOwnershipConfig {
     }
   }
 }
+
+/// Firefly keeps preferences as PHP arrays, so an object stored empty as {}
+/// is read back as [].
+Map<String, dynamic> _mapOrEmpty(Object? raw) =>
+    raw is Map<String, dynamic> ? raw : const {};

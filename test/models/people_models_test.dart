@@ -299,6 +299,31 @@ void main() {
       expect(decoded.people, isEmpty);
       expect(decoded.accountOwnerships, isEmpty);
     });
+
+    test('reads an empty map that Firefly sent back as a list', () {
+      // Firefly keeps preferences as PHP arrays, so an empty object written
+      // as {} comes back as [].
+      final config = AccountOwnershipConfig.fromJson({
+        'version': 2,
+        'people': [
+          {'id': 'p1', 'name': 'Alex'},
+        ],
+        'accountOwnerships': {
+          'a1': {'accountId': 'a1', 'personShares': <Object>[]},
+        },
+        'household': {'sharedTag': 'Shared', 'weights': <Object>[]},
+      });
+
+      expect(config.people.single.name, 'Alex');
+      expect(config.accountOwnerships['a1']!.personShares, isEmpty);
+      expect(config.household.sharedTag, 'Shared');
+      expect(config.household.weights, isEmpty);
+      expect(
+        AccountOwnershipConfig.fromJson({'accountOwnerships': <Object>[]})
+            .accountOwnerships,
+        isEmpty,
+      );
+    });
   });
 
   group('PeopleAuthStorage', () {
