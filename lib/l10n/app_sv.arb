@@ -2122,6 +2122,7 @@
   "numberFormat": "Talformat",
   "dateFormat": "Datumformat",
   "followsLanguage": "Följer språket",
+  "followsSystem": "Följer systemet",
   "formattingDescription": "Hur belopp och datum skrivs, vilket är ett separat val från språket appen visas på.",
   "selectNumberFormat": "Talformat",
   "selectDateFormat": "Datumformat",

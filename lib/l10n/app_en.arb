@@ -2880,6 +2880,7 @@
   "numberFormat": "Number format",
   "dateFormat": "Date format",
   "followsLanguage": "Follows the language",
+  "followsSystem": "Follows the system",
   "formattingDescription": "How amounts and dates are written, which is a separate choice from the language the app is in.",
   "selectNumberFormat": "Number format",
   "selectDateFormat": "Date format",

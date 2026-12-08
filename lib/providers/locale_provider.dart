@@ -84,9 +84,8 @@ const List<Locale> kFormattingLocales = [
 
 /// Reads and writes one formatting preference.
 ///
-/// Null means "whatever the interface language uses", which is what everybody
-/// gets until they say otherwise, so nothing changes for anyone who never opens
-/// the setting.
+/// Null means "no choice made": dates then follow the interface language and
+/// numbers follow the system region.
 class FormattingLocaleNotifier extends Notifier<Locale?> {
   FormattingLocaleNotifier(this._key);
 
@@ -134,9 +133,43 @@ final dateLocaleProvider = NotifierProvider<FormattingLocaleNotifier, Locale?>(
   () => FormattingLocaleNotifier('dateLocale'),
 );
 
+/// The operating system's region as an ISO country code, or null when unknown.
+///
+/// Resolved once in `main` because Apple platforms only expose it through a
+/// native call. Null in tests and wherever the platform reports nothing.
+final systemRegionProvider = Provider<String?>((ref) => null);
+
+/// The offered locale for [region], preferring one in [language].
+///
+/// Null when nothing offered carries that region, so the caller keeps the
+/// interface language rather than formatting against data that is not there.
+Locale? formattingLocaleForRegion(String? region, String language) {
+  final code = region?.toUpperCase();
+  if (code == null || code.isEmpty) return null;
+  final matches = kFormattingLocales.where((l) => l.countryCode == code);
+  for (final match in matches) {
+    if (match.languageCode == language) return match;
+  }
+  return matches.isEmpty ? null : matches.first;
+}
+
+/// What numbers use while no format has been chosen: the system's region, so
+/// an English interface on a Swedish-region machine still groups the Swedish
+/// way. Dates are left on the language, because a region locale would also
+/// pull in its month names, which the operating system itself does not do.
+final automaticNumberLocaleProvider = Provider<Locale>((ref) {
+  final interface = ref.watch(localeProvider).locale;
+  return formattingLocaleForRegion(
+        ref.watch(systemRegionProvider),
+        interface.languageCode,
+      ) ??
+      interface;
+});
+
 /// The locale numbers are actually written in.
 final effectiveNumberLocaleProvider = Provider<Locale>((ref) {
-  return ref.watch(numberLocaleProvider) ?? ref.watch(localeProvider).locale;
+  return ref.watch(numberLocaleProvider) ??
+      ref.watch(automaticNumberLocaleProvider);
 });
 
 /// The locale dates are actually written in.

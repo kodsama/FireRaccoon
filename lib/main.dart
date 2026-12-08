@@ -21,6 +21,7 @@ import 'router/app_router.dart';
 import 'providers/backup_providers.dart';
 import 'services/mcp_service.dart';
 import 'utils/backup_directory.dart';
+import 'utils/system_region.dart';
 import 'store/legacy_rename_migration.dart';
 import 'store/legacy_support_directory.dart';
 import 'store/secure_storage.dart';
@@ -44,6 +45,7 @@ Future<void> main() async {
   // Resolved here rather than lazily: the path comes from a platform channel,
   // and the MCP server hands it to its isolate at spawn, which cannot wait.
   final backupsDirectory = await resolveBackupsDirectory();
+  final systemRegion = await resolveSystemRegion();
 
   runApp(
     ProviderScope(
@@ -51,6 +53,7 @@ Future<void> main() async {
         sharedPreferencesProvider.overrideWithValue(prefs),
         deploymentConfigProvider.overrideWithValue(deployment),
         backupsDirectoryProvider.overrideWithValue(backupsDirectory),
+        systemRegionProvider.overrideWithValue(systemRegion),
       ],
       child: const FireRaccoonApp(),
     ),

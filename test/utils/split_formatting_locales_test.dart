@@ -7,11 +7,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-Future<ProviderContainer> containerWith(Map<String, Object> prefs) async {
+Future<ProviderContainer> containerWith(
+  Map<String, Object> prefs, {
+  String? region,
+}) async {
   SharedPreferences.setMockInitialValues(prefs);
   final instance = await SharedPreferences.getInstance();
   final container = ProviderContainer(
-    overrides: [sharedPreferencesProvider.overrideWithValue(instance)],
+    overrides: [
+      sharedPreferencesProvider.overrideWithValue(instance),
+      systemRegionProvider.overrideWithValue(region),
+    ],
   );
   addTearDown(container.dispose);
   return container;
@@ -94,5 +100,38 @@ void main() {
     expect(parseLocaleTag('fr-FR').toString(), 'fr_FR');
     expect(parseLocaleTag('sv_SE').toString(), 'sv_SE');
     expect(formatLocaleTag(const Locale('en', 'GB')), 'en_GB');
+  });
+
+  test('unchosen numbers follow the system region, not the language', () async {
+    final container = await containerWith({'locale': 'en'}, region: 'SE');
+
+    expect(container.read(effectiveNumberLocaleProvider).toString(), 'sv_SE');
+    expect(
+      container.read(localeFormattingProvider).formatNumber(1234.56),
+      '1\u00A0234,56',
+    );
+    // Dates keep the language: sv_SE would write Swedish month names.
+    expect(container.read(effectiveDateLocaleProvider).languageCode, 'en');
+  });
+
+  test('a region with no offered locale falls back to the language', () async {
+    final container = await containerWith({'locale': 'fr'}, region: 'ZZ');
+
+    expect(container.read(effectiveNumberLocaleProvider).languageCode, 'fr');
+  });
+
+  test('a region prefers the offered locale in the interface language', () {
+    expect(formattingLocaleForRegion('CA', 'fr').toString(), 'fr_CA');
+    expect(formattingLocaleForRegion('se', 'en').toString(), 'sv_SE');
+    expect(formattingLocaleForRegion(null, 'en'), isNull);
+  });
+
+  test('an explicit number format beats the system region', () async {
+    final container = await containerWith({
+      'locale': 'en',
+      'numberLocale': 'en_US',
+    }, region: 'SE');
+
+    expect(container.read(effectiveNumberLocaleProvider).toString(), 'en_US');
   });
 }

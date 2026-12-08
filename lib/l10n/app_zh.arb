@@ -2122,6 +2122,7 @@
   "numberFormat": "数字格式",
   "dateFormat": "日期格式",
   "followsLanguage": "跟随语言",
+  "followsSystem": "跟随系统",
   "formattingDescription": "金额和日期的书写方式，与应用所用的语言分开设置。",
   "selectNumberFormat": "数字格式",
   "selectDateFormat": "日期格式",

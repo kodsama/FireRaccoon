@@ -4356,6 +4356,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get followsLanguage => 'Följer språket';
 
   @override
+  String get followsSystem => 'Följer systemet';
+
+  @override
   String get formattingDescription =>
       'Hur belopp och datum skrivs, vilket är ett separat val från språket appen visas på.';
 

@@ -4206,6 +4206,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get followsLanguage => '言語に合わせる';
 
   @override
+  String get followsSystem => 'システムに合わせる';
+
+  @override
   String get formattingDescription => '金額と日付の表記です。アプリの言語とは別に選べます。';
 
   @override

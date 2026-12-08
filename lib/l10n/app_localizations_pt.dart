@@ -4372,6 +4372,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get followsLanguage => 'Segue o idioma';
 
   @override
+  String get followsSystem => 'Segue o sistema';
+
+  @override
   String get formattingDescription =>
       'Como os montantes e as datas são escritos, uma escolha separada do idioma da aplicação.';
 

@@ -2122,6 +2122,7 @@
   "numberFormat": "Formato de números",
   "dateFormat": "Formato de datas",
   "followsLanguage": "Segue o idioma",
+  "followsSystem": "Segue o sistema",
   "formattingDescription": "Como os montantes e as datas são escritos, uma escolha separada do idioma da aplicação.",
   "selectNumberFormat": "Formato de números",
   "selectDateFormat": "Formato de datas",

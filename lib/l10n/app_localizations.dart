@@ -7468,6 +7468,12 @@ abstract class AppLocalizations {
   /// **'Follows the language'**
   String get followsLanguage;
 
+  /// No description provided for @followsSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows the system'**
+  String get followsSystem;
+
   /// No description provided for @formattingDescription.
   ///
   /// In en, this message translates to:
