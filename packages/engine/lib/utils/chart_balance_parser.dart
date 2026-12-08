@@ -1,4 +1,4 @@
-/// Parses Firefly III `GET /api/v1/chart/balance/balance` responses.
+/// Parses Firefly III `GET /api/v1/chart/account/overview` responses.
 Map<String, List<double>> parseChartBalanceHistories(Object? body) {
   final datasets = _datasetsFromBody(body);
   final histories = <String, List<double>>{};

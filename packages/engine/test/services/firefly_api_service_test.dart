@@ -492,7 +492,7 @@ void main() {
 
     test('getAccountBalanceHistories parses chart response', () async {
       final client = MockClient((request) async {
-        expect(request.url.path, '/api/v1/chart/balance/balance');
+        expect(request.url.path, '/api/v1/chart/account/overview');
         expect(request.url.queryParameters['start'], '2026-01-01');
         expect(request.url.queryParameters['end'], '2026-07-01');
         expect(request.url.queryParametersAll['accounts[]'], ['3']);
