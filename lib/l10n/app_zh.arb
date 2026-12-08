@@ -2772,7 +2772,7 @@
       }
     }
   },
-  "wealthMoveSentence": "{month}净资产{change}：你储蓄 {saved}，市场 {market}。",
+  "wealthMoveSentence": "{month}净资产{change}。资金进出：{saved}。市场：{market}。",
   "@wealthMoveSentence": {
     "placeholders": {
       "change": {

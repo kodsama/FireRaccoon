@@ -2772,7 +2772,7 @@
       }
     }
   },
-  "wealthMoveSentence": "{change} en {month} : {saved} épargnés, {market} le marché.",
+  "wealthMoveSentence": "{change} en {month}. Entrées et sorties d'argent : {saved}. Marché : {market}.",
   "@wealthMoveSentence": {
     "placeholders": {
       "change": {

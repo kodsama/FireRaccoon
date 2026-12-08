@@ -5893,7 +5893,7 @@ class AppLocalizationsSv extends AppLocalizations {
     String saved,
     String market,
   ) {
-    return '$change i $month: $saved du sparade, $market marknaden.';
+    return '$change i $month. Insättningar och uttag: $saved. Marknad: $market.';
   }
 
   @override

@@ -5886,7 +5886,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String saved,
     String market,
   ) {
-    return '$change in $month: $saved you saved, $market the market.';
+    return '$change in $month. Money in and out: $saved. Market: $market.';
   }
 
   @override

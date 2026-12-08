@@ -5915,7 +5915,7 @@ class AppLocalizationsPt extends AppLocalizations {
     String saved,
     String market,
   ) {
-    return '$change em $month: $saved que você poupou, $market o mercado.';
+    return '$change em $month. Dinheiro que entrou e saiu: $saved. Mercado: $market.';
   }
 
   @override
