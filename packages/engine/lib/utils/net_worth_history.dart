@@ -16,15 +16,20 @@ class WealthSeries {
         for (final entry in balances.entries) monthOf(entry.key): entry.value,
       };
 
-  /// Firefly labels each bucket by its date. A key that does not parse as a
-  /// date is dropped rather than guessed at.
+  /// Firefly labels each bucket by its date in the server's zone, as in
+  /// 2026-11-01T00:00:00+01:00. Only the calendar date is read: converting the
+  /// stamp would move the first of a month east of UTC into the month before.
+  /// A key that does not parse as a date is dropped rather than guessed at.
   factory WealthSeries.fromChartKeys({
     required WealthBucket bucket,
     required Map<String, double> byKey,
   }) {
     final parsed = <DateTime, double>{};
     for (final entry in byKey.entries) {
-      final date = DateTime.tryParse(entry.key);
+      final key = entry.key;
+      final date = DateTime.tryParse(
+        key.length > 10 ? key.substring(0, 10) : key,
+      );
       if (date == null) continue;
       parsed[monthOf(date)] = entry.value;
     }

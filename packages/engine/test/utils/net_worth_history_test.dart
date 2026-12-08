@@ -36,6 +36,18 @@ void main() {
     });
   });
 
+  test('reads the first of a month east of UTC as that month', () {
+    final series = WealthSeries.fromChartKeys(
+      bucket: WealthBucket.cash,
+      byKey: {
+        '2026-10-01T00:00:00+01:00': 100,
+        '2026-11-01T00:00:00+01:00': 200,
+      },
+    );
+
+    expect(series.balances, {DateTime(2026, 10): 100, DateTime(2026, 11): 200});
+  });
+
   group('buildWealthHistory', () {
     final jan = DateTime(2026, 1);
     final feb = DateTime(2026, 2);
