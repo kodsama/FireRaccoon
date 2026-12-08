@@ -2,7 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../l10n/l10n_extensions.dart';
 import '../providers/server_session_provider.dart';
+import '../theme/app_theme.dart';
+import '../widgets/auth_card.dart';
 
 /// Server-mode storage gate.
 ///
@@ -24,7 +27,18 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
   bool _obscure = true;
   bool _submitting = false;
   bool _showEmergencyUnlock = false;
+  bool? _createOverride;
   String? _error;
+
+  void _switchForm({required bool toCreate}) {
+    _password.clear();
+    _confirm.clear();
+    setState(() {
+      _createOverride = toCreate;
+      _error = null;
+      _showEmergencyUnlock = false;
+    });
+  }
 
   @override
   void dispose() {
@@ -60,196 +74,193 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final async = ref.watch(serverSessionProvider);
 
     return async.when(
       loading: () =>
           const Scaffold(body: Center(child: CircularProgressIndicator())),
-      error: (error, _) =>
-          Scaffold(body: Center(child: Text('Could not reach server: $error'))),
+      error: (error, _) => Scaffold(
+        body: Center(
+          child: Text(context.l10n.serverUnlockUnreachable('$error')),
+        ),
+      ),
       data: (session) {
         final storeExists = session?.storeExists ?? false;
-        if (storeExists) {
-          return _buildNeedsEnvPassword(theme);
+        final showCreate = _createOverride ?? !storeExists;
+        if (!showCreate) {
+          return _buildNeedsEnvPassword(context);
         }
-        return _buildCreateForm(theme);
+        return _buildCreateForm(context, fromLink: storeExists);
       },
     );
   }
 
   /// Existing encrypted volume: unlock via DATA_PASSWORD on boot.
-  Widget _buildNeedsEnvPassword(ThemeData theme) {
-    return Scaffold(
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 520),
-          child: Card(
-            margin: const EdgeInsets.all(24),
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: ListView(
-                shrinkWrap: true,
-                children: [
-                  Text('Storage locked', style: theme.textTheme.headlineSmall),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Encrypted data was found on this server. Set '
-                    'DATA_PASSWORD in your Docker Compose (or secrets) to '
-                    'the storage password and restart the container. After '
-                    'that, users only sign in with their own account password.',
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                  const SizedBox(height: 16),
-                  SelectableText(
-                    'environment:\n'
-                    '  DATA_PASSWORD: your-storage-password',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      fontFamily: 'monospace',
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  TextButton(
-                    onPressed: () => setState(
-                      () => _showEmergencyUnlock = !_showEmergencyUnlock,
-                    ),
-                    child: Text(
-                      _showEmergencyUnlock
-                          ? 'Hide emergency unlock'
-                          : 'Emergency unlock (operator)',
-                    ),
-                  ),
-                  if (_showEmergencyUnlock) ...[
-                    const SizedBox(height: 12),
-                    Text(
-                      'Unlocks this process only. Prefer DATA_PASSWORD '
-                      'so the next restart does not need this again.',
-                      style: theme.textTheme.bodySmall,
-                    ),
-                    const SizedBox(height: 12),
-                    TextField(
-                      controller: _password,
-                      obscureText: _obscure,
-                      decoration: InputDecoration(
-                        labelText: 'Storage password',
-                        suffixIcon: IconButton(
-                          onPressed: () => setState(() => _obscure = !_obscure),
-                          icon: Icon(
-                            _obscure ? Icons.visibility : Icons.visibility_off,
-                          ),
-                        ),
-                      ),
-                      onSubmitted: (_) => _submit(creating: false),
-                    ),
-                    if (_error != null) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        _error!,
-                        style: TextStyle(color: theme.colorScheme.error),
-                      ),
-                    ],
-                    const SizedBox(height: 12),
-                    FilledButton(
-                      onPressed: _submitting
-                          ? null
-                          : () => _submit(creating: false),
-                      child: _submitting
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Text('Unlock once'),
-                    ),
-                  ],
-                ],
+  Widget _buildNeedsEnvPassword(BuildContext context) {
+    final colors = context.colors;
+    final l10n = context.l10n;
+    return AuthCard(
+      maxWidth: 520,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AuthHeader(
+            title: l10n.serverUnlockLockedTitle,
+            subtitle: l10n.serverUnlockLockedBody,
+            logoSize: 88,
+          ),
+          const SizedBox(height: 20),
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: colors.pageBg,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: colors.border, width: 1.5),
+            ),
+            child: SelectableText(
+              'environment:\n'
+              '  DATA_PASSWORD: your-storage-password',
+              style: TextStyle(fontFamily: 'monospace', color: colors.text),
+            ),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            height: 48,
+            child: OutlinedButton(
+              onPressed: () =>
+                  setState(() => _showEmergencyUnlock = !_showEmergencyUnlock),
+              child: Text(
+                _showEmergencyUnlock
+                    ? l10n.serverUnlockHideEmergency
+                    : l10n.serverUnlockShowEmergency,
               ),
             ),
           ),
-        ),
+          if (_showEmergencyUnlock) ...[
+            const SizedBox(height: 16),
+            Text(
+              l10n.serverUnlockEmergencyHint,
+              style: TextStyle(fontSize: 14, color: colors.text2),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _password,
+              obscureText: _obscure,
+              decoration: InputDecoration(
+                labelText: l10n.serverUnlockStoragePassword,
+                suffixIcon: IconButton(
+                  tooltip: _obscure
+                      ? l10n.serverShowPassword
+                      : l10n.serverHidePassword,
+                  onPressed: () => setState(() => _obscure = !_obscure),
+                  icon: Icon(
+                    _obscure ? Icons.visibility : Icons.visibility_off,
+                  ),
+                ),
+              ),
+              onSubmitted: (_) => _submit(creating: false),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: 8),
+              Text(_error!, style: TextStyle(color: colors.danger)),
+            ],
+            const SizedBox(height: 16),
+            SizedBox(
+              height: 52,
+              child: FilledButton(
+                onPressed: _submitting ? null : () => _submit(creating: false),
+                child: _submitting
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(l10n.serverUnlockOnce),
+              ),
+            ),
+          ],
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: () => _switchForm(toCreate: true),
+            child: Text(l10n.serverUnlockFirstTime),
+          ),
+        ],
       ),
     );
   }
 
   /// First boot with empty DATA_DIR and no DATA_PASSWORD.
-  Widget _buildCreateForm(ThemeData theme) {
-    return Scaffold(
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 480),
-          child: Card(
-            margin: const EdgeInsets.all(24),
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: ListView(
-                shrinkWrap: true,
-                children: [
-                  Text(
-                    'Create encrypted storage',
-                    style: theme.textTheme.headlineSmall,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'No encrypted data was found. Choose a storage password, '
-                    'then set the same value as DATA_PASSWORD in Compose '
-                    'so restarts unlock automatically. Users will only enter '
-                    'their account password after that.',
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                  const SizedBox(height: 24),
-                  TextField(
-                    controller: _password,
-                    obscureText: _obscure,
-                    autofocus: true,
-                    decoration: InputDecoration(
-                      labelText: 'New storage password',
-                      helperText: 'At least 10 characters',
-                      suffixIcon: IconButton(
-                        onPressed: () => setState(() => _obscure = !_obscure),
-                        icon: Icon(
-                          _obscure ? Icons.visibility : Icons.visibility_off,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  TextField(
-                    controller: _confirm,
-                    obscureText: _obscure,
-                    decoration: const InputDecoration(
-                      labelText: 'Confirm password',
-                    ),
-                    onSubmitted: (_) =>
-                        _submit(creating: true, confirmPassword: _confirm.text),
-                  ),
-                  if (_error != null) ...[
-                    const SizedBox(height: 8),
-                    Text(
-                      _error!,
-                      style: TextStyle(color: theme.colorScheme.error),
-                    ),
-                  ],
-                  const SizedBox(height: 16),
-                  FilledButton(
-                    onPressed: _submitting
-                        ? null
-                        : () => _submit(
-                            creating: true,
-                            confirmPassword: _confirm.text,
-                          ),
-                    child: _submitting
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Text('Create storage'),
-                  ),
-                ],
+  /// [fromLink] is set when a store was found and the user chose to create
+  /// one anyway, so the "no encrypted data" copy would be false.
+  Widget _buildCreateForm(BuildContext context, {required bool fromLink}) {
+    final colors = context.colors;
+    final l10n = context.l10n;
+    return AuthCard(
+      maxWidth: 480,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AuthHeader(
+            title: l10n.serverUnlockCreateTitle,
+            subtitle: fromLink
+                ? l10n.serverUnlockCreateLinkBody
+                : l10n.serverUnlockCreateBody,
+            logoSize: 88,
+          ),
+          const SizedBox(height: 24),
+          TextField(
+            controller: _password,
+            obscureText: _obscure,
+            autofocus: true,
+            decoration: InputDecoration(
+              labelText: l10n.serverUnlockNewPassword,
+              helperText: l10n.serverUnlockNewPasswordHint,
+              suffixIcon: IconButton(
+                tooltip: _obscure
+                    ? l10n.serverShowPassword
+                    : l10n.serverHidePassword,
+                onPressed: () => setState(() => _obscure = !_obscure),
+                icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
               ),
             ),
           ),
-        ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _confirm,
+            obscureText: _obscure,
+            decoration: InputDecoration(labelText: l10n.serverUnlockConfirm),
+            onSubmitted: (_) =>
+                _submit(creating: true, confirmPassword: _confirm.text),
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: 8),
+            Text(_error!, style: TextStyle(color: colors.danger)),
+          ],
+          const SizedBox(height: 20),
+          SizedBox(
+            height: 52,
+            child: FilledButton(
+              onPressed: _submitting
+                  ? null
+                  : () =>
+                        _submit(creating: true, confirmPassword: _confirm.text),
+              child: _submitting
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text(l10n.serverUnlockCreate),
+            ),
+          ),
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: () => _switchForm(toCreate: false),
+            child: Text(l10n.serverUnlockHaveStorage),
+          ),
+        ],
       ),
     );
   }

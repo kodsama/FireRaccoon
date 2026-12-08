@@ -25,6 +25,7 @@ import 'store/legacy_rename_migration.dart';
 import 'store/legacy_support_directory.dart';
 import 'store/secure_storage.dart';
 import 'theme/app_theme.dart';
+import 'widgets/app_text_scale.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -151,6 +152,10 @@ class FireRaccoonApp extends ConsumerWidget {
       ),
       routerConfig: router,
       debugShowCheckedModeBanner: false,
+      builder: (context, child) => AppTextScale(
+        size: themeSettings.textSize,
+        child: child ?? const SizedBox.shrink(),
+      ),
     );
   }
 }

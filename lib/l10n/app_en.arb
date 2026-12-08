@@ -9,6 +9,8 @@
   "navAccounts": "Accounts",
   "navTransactions": "Transactions",
   "navBudgets": "Budgets",
+  "navPayees": "Payees",
+  "navCategoriesTags": "Categories and tags",
   "navSubscriptions": "Subscriptions & Recurring",
   "navPiggyBanks": "Piggy banks",
   "navLiabilities": "Liabilities",
@@ -23,6 +25,10 @@
   "fireflyDisconnected": "Firefly III · disconnected",
   "fireflyConnectionChecking": "Firefly III · checking…",
   "settingsTitle": "Settings",
+  "settingsSubtitle": "Make it yours, and keep it running",
+  "makeItYours": "Make it yours",
+  "languageAndFormats": "Language and formats",
+  "historySection": "History",
   "appVersion": "Version {version}",
   "@appVersion": {
     "placeholders": {
@@ -77,6 +83,95 @@
   "appearance": "Appearance",
   "raccoonMode": "Raccoon Mode",
   "themeStyle": "Theme Style",
+  "navGroupMoney": "Your money",
+  "navGroupPlaces": "Where it lives",
+  "navGroupTidy": "Keep it tidy",
+  "navTabHome": "Home",
+  "navTabActivity": "Activity",
+  "navTabMore": "More",
+  "moreNote": "Everything else lives here. Hold any tile to pin it to the tab bar.",
+  "moreStatusLowPoint": "Low point {amount}",
+  "@moreStatusLowPoint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moreStatusNet": "Net {amount}",
+  "@moreStatusNet": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moreStatusOwe": "Owe {amount}",
+  "@moreStatusOwe": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moreStatusPutAside": "{amount} put aside",
+  "@moreStatusPutAside": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moreStatusBudgets": "{spent} of {budgeted}",
+  "@moreStatusBudgets": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budgeted": {
+        "type": "String"
+      }
+    }
+  },
+  "moreStatusSubscriptions": "{count, plural, =1{1 subscription} other{{count} subscriptions}}",
+  "@moreStatusSubscriptions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreStatusPayees": "{count, plural, =1{1 payee} other{{count} payees}}",
+  "@moreStatusPayees": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreStatusCategories": "{categories} categories, {tags} tags",
+  "@moreStatusCategories": {
+    "placeholders": {
+      "categories": {
+        "type": "int"
+      },
+      "tags": {
+        "type": "int"
+      }
+    }
+  },
+  "moreStatusHistory": "Undo and redo",
+  "moreStatusSettings": "Formats, server, backups",
+  "navTabAdd": "Add a transaction",
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "addButton": "Add",
+  "textSize": "Text size",
+  "textSizeSubtitle": "Bigger text everywhere. Layouts reflow to fit.",
+  "textSizeStandard": "Standard",
+  "textSizeLarge": "Large",
+  "textSizeLarger": "Larger",
   "themeStyleSubtitle": "Pick a palette, accent colour, and brightness. Changes apply instantly.",
   "systemDefault": "System Default",
   "themeBrightness": "Brightness",
@@ -169,8 +264,6 @@
       }
     }
   },
-  "snatchedFunds": "Snatched Funds",
-  "burntCash": "Burnt Cash",
   "stash": "Stash",
   "snatched": "Snatched",
   "burnt": "Burnt",
@@ -273,6 +366,200 @@
   "saved": "Saved",
   "cashFlow": "Cash flow",
   "whereMoneyGoes": "Where money goes",
+  "moneyFlowTitle": "Where it came from, where it went",
+  "pulseSafeToSpend": "Safe to spend",
+  "pulsePerDay": "{amount} a day",
+  "@pulsePerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pulseUntil": "until {date}, {days, plural, =1{1 day away} other{{days} days away}}",
+  "@pulseUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "pulseEverydayAccount": "Everyday account",
+  "pulseSavedInJar": "{amount} saved in the jar",
+  "pulseSafeHero": "{amount} a day is safe to spend until {date}",
+  "@pulseSavedInJar": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@pulseSafeHero": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pulseNextDays": "{days, plural, =1{for the next day} other{for the next {days} days}}",
+  "@pulseNextDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "pulseBudgets": "Budgets this month",
+  "pulseBudgetsOnTrack": "{within} of {total} on track",
+  "@pulseBudgetsOnTrack": {
+    "placeholders": {
+      "within": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pulseBudgetsOver": "{count, plural, =1{1 past its limit} other{{count} past their limit}}",
+  "@pulseBudgetsOver": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pulseBudgetsAllWithin": "all within their limits",
+  "pulseLowestPoint": "Lowest point ahead",
+  "pulseLowestOn": "on {date}",
+  "@pulseLowestOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pulseBelowZeroOn": "below zero from {date}",
+  "@pulseBelowZeroOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyFlowCameIn": "Came in",
+  "moneyFlowWentOut": "Went out",
+  "moneyFlowKept": "Kept",
+  "moneyFlowFromReserves": "From savings",
+  "moneyFlowEverythingElse": "Everything else",
+  "moneyFlowCameInFrom": "Came in from",
+  "moneyFlowWentOutTo": "Went out to",
+  "moneyFlowEmpty": "Nothing came in or went out in this period.",
+  "moneyFlowSummary": "{cameIn} came in and {wentOut} went out.",
+  "@moneyFlowSummary": {
+    "placeholders": {
+      "cameIn": {
+        "type": "String"
+      },
+      "wentOut": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyFlowEverything": "Everything",
+  "moneyFlowShareIn": "{percent}% of everything that came in",
+  "@moneyFlowShareIn": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowShareOut": "{percent}% of everything that went out",
+  "@moneyFlowShareOut": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowShareKept": "{percent}% of what came in stayed with you",
+  "@moneyFlowShareKept": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowLastSixMonths": "Last six months",
+  "moneyFlowWhatIsInside": "What is inside",
+  "moneyFlowSeeTransactions": "{count, plural, =1{See 1 transaction} other{See {count} transactions}}",
+  "@moneyFlowSeeTransactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowSortTransactions": "{count, plural, =1{Sort 1 transaction} other{Sort {count} transactions}}",
+  "@moneyFlowSortTransactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowAverageNote": "{count, plural, =1{1 transaction, {average} on average} other{{count} transactions, {average} on average}}",
+  "@moneyFlowAverageNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "average": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyFlowVsUsualSame": "About usual",
+  "moneyFlowVsUsualUp": "{percent}% more than usual",
+  "@moneyFlowVsUsualUp": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowVsUsualDown": "{percent}% less than usual",
+  "@moneyFlowVsUsualDown": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowVsPreviousSame": "About the same as before",
+  "moneyFlowVsPreviousUp": "{percent}% more than before",
+  "@moneyFlowVsPreviousUp": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyFlowVsPreviousDown": "{percent}% less than before",
+  "@moneyFlowVsPreviousDown": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "noSpendingThisMonth": "No spending this month yet",
   "recentActivity": "Recent activity",
   "viewAll": "View all",
@@ -422,6 +709,63 @@
     }
   },
   "prognosisCurrentBalance": "Current balance",
+  "aheadTitle": "Ahead",
+  "aheadCushionTitle": "Your cushion",
+  "aheadCushionHint": "The balance you never want to dip under.",
+  "aheadCushionBelow": "Dips below your cushion",
+  "aheadCushionAbove": "Stays above your cushion",
+  "aheadCushionLine": "Your cushion, {amount}",
+  "@aheadCushionLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadWhatIfTitle": "What if?",
+  "aheadWhatIfHint": "Add an amount to see how the line changes. Nothing is saved.",
+  "aheadWhatIfAmount": "Amount",
+  "aheadWhatIfSignHint": "Use a minus for money going out.",
+  "aheadWhatIfOnce": "One-off",
+  "aheadWhatIfMonthly": "Every month",
+  "aheadWhatIfResult": "Lowest point would be {low}, not {base}. You would end at {end}.",
+  "@aheadWhatIfResult": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "base": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadWhatIfClear": "Clear",
+  "aheadJarsTitle": "Jars you are filling",
+  "aheadJarProgress": "{saved} of {target}",
+  "@aheadJarProgress": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadJarReadyBy": "Ready by {date}",
+  "@aheadJarReadyBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadCushionField": "Cushion",
+  "prognosisLowestPoint": "Lowest point",
+  "prognosisWhereItEnds": "Where it ends",
   "prognosisPredictedBalances": "Predicted balances",
   "noChangeVsLastMonth": "No change vs last month",
   "newActivityThisMonth": "New activity this month",
@@ -485,6 +829,154 @@
   },
   "name": "Name",
   "transactionsTitle": "Transactions",
+  "activityTitle": "Activity",
+  "comingUpCount": "Coming up: {count}",
+  "@comingUpCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "needsCategoryChip": "Needs a category",
+  "serverSetupTitle": "Hello! Let's set things up",
+  "serverSetupSubtitle": "Three things and FireRaccoon is ready.",
+  "serverSetupStepFirefly": "1. Firefly III",
+  "serverSetupStepYou": "2. You",
+  "serverSetupStepLock": "3. Lock it",
+  "serverSetupFireflyUrl": "Firefly III URL",
+  "serverSetupTokenLabel": "Firefly personal access token",
+  "serverSetupTokenHint": "Paste it from Firefly, Options, Profile",
+  "serverSetupAdminName": "Admin name",
+  "serverSetupAdminPassword": "Admin password",
+  "serverSetupAdminPasswordHint": "Min 10 characters",
+  "serverSetupDataPassword": "Data password",
+  "serverSetupDataPasswordHint": "Seals your data on this device. Write it down, it cannot be recovered.",
+  "serverSetupSubmit": "Create admin and connect",
+  "serverSetupInsecureTitle": "Allow insecure HTTP",
+  "serverSetupInsecureHint": "Only for a server on your own network",
+  "serverShowPassword": "Show password",
+  "serverHidePassword": "Hide password",
+  "serverUnlockUnreachable": "Could not reach server: {error}",
+  "@serverUnlockUnreachable": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "serverUnlockLockedTitle": "Storage locked",
+  "serverUnlockLockedBody": "Encrypted data was found on this server. Set DATA_PASSWORD in your Docker Compose (or secrets) to the storage password and restart the container. After that, users only sign in with their own account password.",
+  "serverUnlockShowEmergency": "Emergency unlock (operator)",
+  "serverUnlockHideEmergency": "Hide emergency unlock",
+  "serverUnlockEmergencyHint": "Unlocks this process only. Prefer DATA_PASSWORD so the next restart does not need this again.",
+  "serverUnlockStoragePassword": "Storage password",
+  "serverUnlockOnce": "Unlock once",
+  "serverUnlockCreateTitle": "Create encrypted storage",
+  "serverUnlockCreateBody": "No encrypted data was found. Choose a storage password, then set the same value as DATA_PASSWORD in Compose so restarts unlock automatically. Users will only enter their account password after that.",
+  "serverUnlockNewPassword": "New storage password",
+  "serverUnlockNewPasswordHint": "At least 10 characters",
+  "serverUnlockConfirm": "Confirm password",
+  "serverUnlockCreate": "Create storage",
+  "serverUnlockFirstTime": "First time here? Create storage",
+  "serverUnlockHaveStorage": "I already have storage",
+  "serverUnlockCreateLinkBody": "Choose a storage password. Then set the same value as DATA_PASSWORD in Compose so restarts unlock automatically. Users will only enter their account password after that.",
+  "categoriesNeedCategory": "{count, plural, =1{1 transaction needs a category.} other{{count} transactions need a category.}}",
+  "@categoriesNeedCategory": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesSortIt": "Sort it",
+  "raccoonNoteTagTidy": "Tidy up",
+  "raccoonNoteTagPace": "Watch the pace",
+  "raccoonNoteTagJar": "Almost there",
+  "raccoonNoteTidyBody": "Sorting them makes every figure here sharper.",
+  "raccoonNoteSortNow": "Sort them now",
+  "raccoonNoteJarTitle": "{percent}% of {name} saved",
+  "@raccoonNoteJarTitle": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "raccoonNoteJarBody": "{amount} left to reach the target.",
+  "@raccoonNoteJarBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "raccoonNoteJarCta": "Look inside the jar",
+  "raccoonNotePaceTitle": "Spending runs ahead of the month",
+  "raccoonNotePaceBody": "{amount} more is spent than the month has earned so far.",
+  "@raccoonNotePaceBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "raccoonNotePaceCta": "Open budgets",
+  "raccoonNoteCounter": "Next note, {index} of {total}",
+  "@raccoonNoteCounter": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesMoneyOut": "Money out",
+  "categoriesMoneyIn": "Money in",
+  "categoriesUsual": "usual {amount}",
+  "@categoriesUsual": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryDetailThisMonth": "This month",
+  "categoryDetailUsualMonth": "Usual month",
+  "categoryDetailSixMonths": "Last six months",
+  "categoryDetailWhere": "Where it went",
+  "categoryDetailLatest": "Latest",
+  "categoryDetailTrips": "{count, plural, =1{1 trip} other{{count} trips}}",
+  "@categoryDetailTrips": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryDetailSeeAll": "See all {count}",
+  "@categoryDetailSeeAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryDetailEmpty": "Nothing filed here yet.",
+  "categoriesBudgetMonthly": "Budget {amount} a month",
+  "@categoriesBudgetMonthly": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "filtersTooltip": "Filters",
   "filteredBy": "Filtered by: {account}",
   "@filteredBy": {
     "placeholders": {
@@ -498,6 +990,8 @@
   "balanceCheckExpected": "Expected balance",
   "balanceCheckStatement": "Your balance",
   "balanceCheckStatementHint": "Enter balance from your statement",
+  "accountsBankCheckTitle": "Check against your bank",
+  "accountsBankCheckHint": "Type what your bank app says. FireRaccoon compares it with what it has.",
   "balanceCheckMatch": "Balances match",
   "balanceCheckDifference": "Difference: {amount}",
   "@balanceCheckDifference": {
@@ -737,6 +1231,53 @@
   "minimumAmount": "Minimum amount",
   "maximumAmount": "Maximum amount",
   "startDate": "Start date",
+  "nextPayment": "Next payment",
+  "payeeSortLabel": "Sort",
+  "payeeSortSpent": "Most spent",
+  "payeeSortRecent": "Recent",
+  "payeeSortName": "A to Z",
+  "payeePayments": "{count, plural, =1{1 payment} other{{count} payments}}",
+  "@payeePayments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payeeLastPaid": "Last paid {date}",
+  "@payeeLastPaid": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "payeeEachTime": "Each time",
+  "payeeUsualCategory": "Usually filed under",
+  "payeeNeedsCategory": "Needs a category",
+  "payeeRecent": "Recent payments",
+  "payeeNoPayments": "No payments yet",
+  "payeeSeeTransactions": "See transactions",
+  "payeeMonthly": "Month by month",
+  "subscriptionsEveryMonth": "Every month",
+  "subscriptionsEveryYear": "Every year",
+  "subscriptionsActiveCount": "{count, plural, =1{1 subscription} other{{count} subscriptions}}",
+  "@subscriptionsActiveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionsCalendarTitle": "{month}, day by day",
+  "@subscriptionsCalendarTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionsCalendarLegend": "Money out",
   "repeats": "Repeats",
   "skip": "Skip",
   "skipHelp": "Use skip to create bi-monthly (skip = 1) or other custom intervals.",
@@ -766,6 +1307,37 @@
   "tabRecurringTransactions": "Recurring transactions",
   "badgeSubscription": "Subscription",
   "badgeRecurringTransaction": "Recurring transaction",
+  "subscriptionsShowLabel": "Show",
+  "subscriptionsFilterSubscriptions": "Subscriptions",
+  "subscriptionsFilterRepeating": "Repeating transactions",
+  "subscriptionsWriteAheadFootnote": "Repeating transactions are written into the ledger {count} days ahead. Change that in Settings.",
+  "@subscriptionsWriteAheadFootnote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionsWriteAheadOffFootnote": "Repeating transactions are not written ahead. Change that in Settings.",
+  "recurringTransactionPause": "Pause",
+  "recurringTransactionResume": "Resume",
+  "recurringTransactionPaused": "Paused",
+  "recurringTransactionPausedMessage": "Recurring transaction \"{name}\" paused.",
+  "@recurringTransactionPausedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringTransactionResumedMessage": "Recurring transaction \"{name}\" resumed.",
+  "@recurringTransactionResumedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "addSubscription": "Subscription",
   "addRecurringTransaction": "Recurring",
   "noSubscriptionsOrRecurrencesFound": "No subscriptions or recurring transactions found.",
@@ -911,6 +1483,98 @@
   "accountGroupLiabilities": "Liabilities",
   "selectAtLeastOneAccount": "Select at least one account.",
   "piggyBankProgress": "{current} / {target}",
+  "jarsSummary": "{saved} put aside of {target}, in {count, plural, =1{1 jar} other{{count} jars}}",
+  "@jarsSummary": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "jarFull": "Full",
+  "jarAddMoney": "Add money",
+  "jarTakeOut": "Take some out",
+  "jarUpdated": "Jar updated.",
+  "jarUpdateFailed": "Could not update the jar: {error}",
+  "@jarUpdateFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "jarFilledIn": "Filled in {month}",
+  "@jarFilledIn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "jarNoPace": "No saving pace yet",
+  "jarPace": "Pace",
+  "jarGoal": "Goal",
+  "jarSavedSoFar": "Saved",
+  "jarLeftToSave": "Left to save",
+  "jarMonthlyAmount": "{amount} a month",
+  "@jarMonthlyAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarMovesTitle": "Moves",
+  "jarNoMoves": "No moves yet.",
+  "jarMoveIn": "Into the jar",
+  "jarMoveOut": "Taken out",
+  "jarShowTransactions": "Show transactions",
+  "jarHistoryUnavailable": "Could not load the moves: {error}",
+  "@jarHistoryUnavailable": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "jarChartLabel": "{name}: {saved} saved of {target}",
+  "@jarChartLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "jarClosePanel": "Close",
+  "jarRaccoonNote": "{name} is {percent}% full. {months, plural, =1{One more month} other{{months} more months}} of {amount} and it is done.",
+  "@jarRaccoonNote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "@piggyBankProgress": {
     "placeholders": {
       "current": {
@@ -941,6 +1605,64 @@
       }
     }
   },
+  "budgetSuggestionsTitle": "Worth a decision",
+  "budgetSuggestionsSubtitle": "The raccoon spotted these patterns. One tap to act, or leave them be.",
+  "budgetSuggestionRaiseTitle": "Over the limit in {months} of the last {window} months",
+  "@budgetSuggestionRaiseTitle": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionRaiseBody": "You average {average} against a {limit} limit. A limit you can keep is more useful than one you always break.",
+  "@budgetSuggestionRaiseBody": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerTitle": "Never above {percent} of the limit in the last {window} months",
+  "@budgetSuggestionLowerTitle": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerBody": "The highest month was {peak} against a {limit} limit. A smaller limit frees {freed} a month without much risk.",
+  "@budgetSuggestionLowerBody": {
+    "placeholders": {
+      "peak": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "freed": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionAccept": "Set it to {amount}",
+  "@budgetSuggestionAccept": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLeave": "Leave it",
   "failedToDeleteBudget": "Failed to delete budget: {error}",
   "@failedToDeleteBudget": {
     "placeholders": {
@@ -967,6 +1689,111 @@
     }
   },
   "leftInBudget": "{amount} left",
+  "budgetPaceAhead": "Ahead of pace",
+  "budgetLandsNear": "Lands near {amount}",
+  "@budgetLandsNear": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetPerDayLeft": "{amount} a day left",
+  "@budgetPerDayLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetTodayMark": "Where today falls in the period",
+  "budgetYearTitle": "The year so far",
+  "budgetYearSummary": "Inside the limit {within} times out of {total} this year",
+  "@budgetYearSummary": {
+    "placeholders": {
+      "within": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetYearLegendUnder": "Under 90%",
+  "budgetYearLegendNear": "90 to 100%",
+  "budgetYearLegendOver": "Over the limit",
+  "budgetYearBudgetColumn": "Budget",
+  "budgetYearTotalColumn": "Year",
+  "budgetYearCurrentMonthNote": "The outlined month has not finished, so it is not counted.",
+  "budgetOverInMonths": "Over in {over} of {total} months",
+  "@budgetOverInMonths": {
+    "placeholders": {
+      "over": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetNeverOverThisYear": "Never over this year",
+  "budgetMonthBarsTitle": "Every month this year, against its limit",
+  "budgetMonthBarsLimitNote": "The tick on each bar is that month’s limit.",
+  "budgetMonthBarTooltip": "{month}: {spent} of {limit}",
+  "@budgetMonthBarTooltip": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetYearCellLabel": "{name}, {month}: {percent}% used",
+  "@budgetYearCellLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetSummaryTitle": "Used so far, {period}",
+  "@budgetSummaryTitle": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSummaryUsed": "{spent} of {limit}",
+  "@budgetSummaryUsed": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSummaryPerDay": "You can still spend {amount} a day across every budget",
+  "@budgetSummaryPerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "@leftInBudget": {
     "placeholders": {
       "amount": {
@@ -1002,7 +1829,6 @@
   "budgetCadenceQuarterly": "quarter",
   "budgetCadenceHalfYear": "half-year",
   "budgetCadenceYearly": "year",
-  "viewPeriod": "View period",
   "budgetAmount": "Budget amount",
   "editBudget": "Edit Budget",
   "createBudget": "Create Budget",
@@ -1040,13 +1866,6 @@
   "allTypes": "All Types",
   "expensesFilter": "Expenses",
   "transfers": "Transfers",
-  "expensePeriodWeek": "This Week",
-  "expensePeriodMonth": "This Month",
-  "expensePeriodQuarter": "This Quarter",
-  "expensePeriodSemester": "This Semester",
-  "expensePeriodYear": "This Year",
-  "expensePeriodLastYear": "Last Year",
-  "expensePeriodLast3Years": "Last 3 Years",
   "expensePeriodAll": "All Time",
   "dashboardPeriodThisWeek": "This week",
   "dashboardPeriodLastWeek": "Last week",
@@ -1060,6 +1879,24 @@
   "dashboardPeriodLast5Years": "Last 5 years",
   "dashboardPeriodLast10Years": "Last 10 years",
   "dashboardPeriodAll": "All",
+  "periodPrevious": "Previous period",
+  "periodNext": "Next period",
+  "periodChoose": "Choose period",
+  "periodLengthWeek": "Week",
+  "periodLengthMonth": "Month",
+  "periodLengthQuarter": "Quarter",
+  "periodLengthYear": "Year",
+  "periodWeekLabel": "Week {week}, {year}",
+  "@periodWeekLabel": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
   "deltaComparisonPreviousWeek": "previous week",
   "deltaComparisonPreviousMonth": "previous month",
   "deltaComparisonPreviousQuarter": "previous quarter",
@@ -1250,6 +2087,23 @@
   "assetAccount": "Asset account",
   "expenseAccount": "Expense account",
   "expenseLabel": "Expense",
+  "tallyIntoJars": "Into the jars",
+  "tallyPaymentCount": "{count, plural, =1{1 payment} other{{count} payments}}",
+  "tallyJarMoveCount": "{count, plural, =1{1 move} other{{count} moves}}",
+  "@tallyPaymentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@tallyJarMoveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "transactionTypeDeposit": "Deposit",
   "transactionTypeWithdrawal": "Withdrawal",
   "transactionTypeTransfer": "Transfer",
@@ -1264,8 +2118,6 @@
       }
     }
   },
-  "defaultPeriod": "Default period",
-  "defaultPeriodDescription": "Applied when opening the dashboard, expenses, income, transfers, and transactions.",
   "customDateRange": "Custom Range",
   "pickDates": "Pick Dates",
   "budgetStatusOnTrack": "On track",
@@ -1414,6 +2266,53 @@
   "moreOptions": "More",
   "foreignAmountLabel": "Foreign amount",
   "budgetLabel": "Budget",
+  "addedAt": "Added {time}",
+  "budgetLeftHelper": "{budget}, {amount} left",
+  "budgetOverHelper": "{budget}, {amount} over",
+  "budgetLeftHint": "{budget} has {amount} left for {days, plural, =1{1 day} other{{days} days}}. That is about {perDay} a day.",
+  "@addedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@budgetLeftHelper": {
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@budgetOverHelper": {
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@budgetLeftHint": {
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "perDay": {
+        "type": "String"
+      }
+    }
+  },
   "piggyBank": "Piggy bank",
   "noPiggyBank": "(no piggy bank)",
   "tags": "Tags",
@@ -1561,6 +2460,67 @@
     }
   },
   "noLiabilitiesFound": "No liabilities found.",
+  "liabilityOwe": "You owe",
+  "liabilityPaidBack": "Paid back",
+  "liabilityLimit": "Limit",
+  "liabilityPaidInFullStreak": "{count, plural, =1{Paid in full 1 month in a row} other{Paid in full {count} months in a row}}",
+  "@liabilityPaidInFullStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "liabilityPaidBackOf": "{percent}% of {total} paid back",
+  "@liabilityPaidBackOf": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "liabilityInterestAbout": "About {rate} interest",
+  "@liabilityInterestAbout": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "liabilityExtraTitle": "Pay a little extra each month",
+  "liabilityBaselineNote": "Worked out as {amount} a month over ten years",
+  "@liabilityBaselineNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "liabilityPaidOff": "Paid off",
+  "liabilityInterestLeft": "Interest still to pay",
+  "liabilitySoonerBy": "Sooner by",
+  "liabilityNeverPaidOff": "Not at this payment",
+  "liabilityYears": "{count, plural, =1{1 year} other{{count} years}}",
+  "@liabilityYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "liabilityMonths": "{count, plural, =1{1 month} other{{count} months}}",
+  "@liabilityMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "liabilityYearByYear": "What is left, year by year",
+  "liabilityNoRate": "Add an interest rate to see a payoff plan.",
   "liabilityType": "Liability type",
   "liabilityTypeDebt": "Debt",
   "liabilityTypeLoan": "Loan",
@@ -1838,6 +2798,9 @@
   "historySectionToday": "Today",
   "historySectionYesterday": "Yesterday",
   "historySectionOlder": "Older",
+  "historyStateUndone": "Undone",
+  "historyStateLatest": "Latest",
+  "historyYouAreHere": "You are here",
   "historyEntriesCount": "{count} / {limit}",
   "@historyEntriesCount": {
     "placeholders": {
@@ -1849,6 +2812,24 @@
       }
     }
   },
+  "historyUndoExplainer": "Changed your mind? Undo walks back one step at a time, even after a restart. Redo walks forward again.",
+  "historyKeepLimitTitle": "Keeping the last {count} changes",
+  "@historyKeepLimitTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyKeepLimitStored": "{count} stored right now. Change the limit in Settings.",
+  "@historyKeepLimitStored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyOpenSettings": "Open Settings",
   "undoActionTypeThemeMode": "Theme mode",
   "undoActionTypeThemePalette": "Theme palette",
   "undoActionTypeThemeAccent": "Theme accent",
@@ -1935,7 +2916,15 @@
   "requireLogin": "Login with password",
   "requireLoginDescription": "When on, every launch requires a password (or biometrics). Every person must have a password before this can be enabled.",
   "switchUser": "Switch person",
-  "selectUserSubtitle": "Choose whose profile to use. No password needed while login with password is off.",
+  "selectUserSubtitle": "Choose whose profile to use. People with a password enter it to continue.",
+  "enterPersonPassword": "Password for {name}",
+  "@enterPersonPassword": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "assignPerson": "Linked person",
   "noPersonAssigned": "None",
   "myAccount": "My profile",
@@ -1953,6 +2942,8 @@
   "loginSubtitle": "Sign in to continue to FireRaccoon.",
   "loginMissingFields": "Enter your name and password.",
   "loginInvalidCredentials": "Incorrect name or password.",
+  "signInWithPassword": "Sign in with a password instead",
+  "backToProfiles": "Back to profiles",
   "passwordTooWeak": "Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.",
   "passwordRequirements": "At least 10 characters, with uppercase, lowercase, a digit, and a special character.",
   "passwordMissingRequirements": "Password is missing {requirements}.",
@@ -2499,9 +3490,24 @@
   "statsTableTotal": "Total",
   "statsTablePeriod": "Period",
   "statsQuarterLabel": "Q{quarter} {year}",
-  "@statsQuarterLabel": {"placeholders": {"quarter": {"type": "int"}, "year": {"type": "int", "format": "decimalPattern"}}},
+  "@statsQuarterLabel": {
+    "placeholders": {
+      "quarter": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
   "statsWeekOf": "Week of {date}",
-  "@statsWeekOf": {"placeholders": {"date": {"type": "String"}}},
+  "@statsWeekOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "statsByTag": "By tag",
   "statsByBudget": "By budget",
   "statsByAccount": "By account",
@@ -2512,11 +3518,941 @@
   "statsChartDonut": "Donut",
   "statsOtherSplit": "Other",
   "statsStackOrder": "Bars, left to right: {types}",
-  "@statsStackOrder": {"placeholders": {"types": {"type": "String"}}},
+  "@statsStackOrder": {
+    "placeholders": {
+      "types": {
+        "type": "String"
+      }
+    }
+  },
   "statsLevelTypes": "Types",
   "statsLevelTypesHint": "Expenses, income and transfers as a whole",
   "statsLevelGroups": "In detail",
   "statsLevelGroupsHint": "What each type is made of: categories, tags and so on",
   "statsSeparated": "Separated",
-  "statsMerged": "Merged"
+  "statsMerged": "Merged",
+  "sidebarMoveUp": "Move up",
+  "sidebarMoveDown": "Move down",
+  "sidebarHide": "Hide",
+  "sidebarCustomize": "Customize sidebar",
+  "sidebarHidden": "{name} hidden",
+  "@sidebarHidden": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sidebarFoldSection": "Fold {name}",
+  "@sidebarFoldSection": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sidebarUnfoldSection": "Unfold {name}",
+  "@sidebarUnfoldSection": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mainAccounts": "Main accounts",
+  "mainAccountsSubtitle": "The accounts the overview, Ahead and Stats start from",
+  "mainAccountsDefaultHint": "Nothing picked yet, so your default account is used",
+  "mainAccountsCombined": "Main accounts ({count})",
+  "@mainAccountsCombined": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mainAccountsNoneToPick": "No asset accounts you can see yet",
+  "mainAccountsOtherPersonHint": "Only the signed-in person or an admin can change these",
+  "debtFreeTitle": "Debt-free date across all debts",
+  "debtFreeBudgetLabel": "Monthly debt budget",
+  "debtFreeBudgetHint": "Suggested {amount} a month: the usual payments of the last 3 months",
+  "@debtFreeBudgetHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtFreeBudgetReset": "Use suggested",
+  "debtFreeAvalanche": "Highest interest first",
+  "debtFreeSnowball": "Smallest balance first",
+  "debtFreeAvalancheShort": "Interest first",
+  "debtFreeSnowballShort": "Balance first",
+  "debtFreeRecommended": "Recommended",
+  "debtFreeBy": "Debt-free by",
+  "debtFreeInterest": "Total interest",
+  "debtFreeDebtsTitle": "Debts",
+  "debtFreeAddRate": "Add an interest rate",
+  "debtFreeBelowMinimums": "This budget does not cover every minimum payment, so the debts are never cleared.",
+  "liabilityFixedRateEnds": "Fixed rate ends {date}",
+  "@liabilityFixedRateEnds": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "liabilityFixedRatePayment": "Now {now} a month. At {rate} after that: {after} ({change} a month).",
+  "@liabilityFixedRatePayment": {
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "liabilityFixedRateEndsLabel": "Fixed rate ends",
+  "liabilityFixedRateAfterLabel": "Rate after it (%)",
+  "liabilityFixedRateNotSet": "Not set",
+  "liabilityFixedRateClear": "Clear",
+  "cardPaymentExpected": "Expected payment {amount} on {date} from {account}",
+  "@cardPaymentExpected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentNothingYet": "Nothing to pay yet from {account}",
+  "@cardPaymentNothingYet": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentChoose": "Choose the account that pays this card",
+  "cardPaymentChange": "Change",
+  "cardPaymentCount": "Count in forecast",
+  "cardPaymentPickTitle": "Pays this card from",
+  "cardPaymentMonthEnd": "No payment day is set, so it falls on month end",
+  "cardPaymentUpcomingRow": "Expected payment to {card}",
+  "@cardPaymentUpcomingRow": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentExpectedTag": "Expected",
+  "cardPaymentExpectedNotCounted": "Expected, not counted",
+  "recurrenceEndsOn": "Ends on",
+  "aheadIncomeEndsMarker": "Ends",
+  "aheadIncomeEndsLine": "{name} ends {date}.",
+  "@aheadIncomeEndsLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadIncomeEndsRunwayLine": "{name} ends {date}. After that, savings cover {months} months at your usual spending.",
+  "@aheadIncomeEndsRunwayLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "periodLengthPayCycle": "Pay cycle",
+  "paydayDay": "Payday",
+  "paydayDayDescription": "The day your salary arrives. A pay cycle runs from payday to the day before the next one. A payday on a weekend starts the cycle on the Friday before.",
+  "jarGoalOnTrack": "On track",
+  "jarGoalBehind": "Behind",
+  "jarGoalAhead": "Ahead",
+  "jarGoalPassed": "Target date passed",
+  "jarNeededPerMonth": "Needed: {amount} a month",
+  "@jarNeededPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarPutInPerMonth": "You put in: {amount} a month",
+  "@jarPutInPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarReachingAtPace": "Reaching it at this pace: {month}",
+  "@jarReachingAtPace": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "fireTitle": "FIRE number",
+  "fireHint": "What you would need invested to live off the returns, from your spending over the last 12 complete months.",
+  "fireNumberLabel": "Your FIRE number",
+  "fireProgress": "{percent}% of the way",
+  "@fireProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "fireAssetsLine": "{amount} invested and saved",
+  "@fireAssetsLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fireAssetsNote": "Counts every asset account. Home and pension are included, because accounts are not classified that way.",
+  "fireNoSpending": "No spending recorded in the last 12 months, so there is no number to reach.",
+  "fireYearsLine": "{years, plural, =1{About 1 year to go} other{About {years} years to go}}",
+  "@fireYearsLine": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "fireYearsReached": "You are there",
+  "fireYearsOver": "More than 60 years at your current savings",
+  "fireYearsNever": "Out of reach at your current savings",
+  "fireYearsBasis": "At your savings over the last 12 months and a real return of {rate}%",
+  "@fireYearsBasis": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "fireSavingsRateTitle": "Savings rate",
+  "fireSavingsRateNow": "{percent}% last month",
+  "@fireSavingsRateNow": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "fireSavingsRateNone": "No income last month",
+  "fireSavingsRateHint": "Share of income kept each month, transfers left out.",
+  "fireWithdrawalRateLabel": "Withdrawal rate",
+  "fireRealReturnLabel": "Real return",
+  "scenarioTabScenarios": "Scenarios",
+  "scenarioTitle": "Long-term scenarios",
+  "scenarioHint": "Lay changes over today's baseline and compare up to four paths, one to ten years out.",
+  "scenarioYears": "Years ahead",
+  "scenarioYearsValue": "{count, plural, =1{1 year} other{{count} years}}",
+  "@scenarioYearsValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scenarioAdd": "Add scenario",
+  "scenarioEmpty": "Save two to four scenarios to compare them here. Each one is a set of changes over today's baseline.",
+  "scenarioBaseline": "Today's baseline",
+  "scenarioFull": "Four scenarios at most. Delete one to add another.",
+  "scenarioNewTitle": "New scenario",
+  "scenarioEditTitle": "Edit scenario",
+  "scenarioChangesTitle": "Changes",
+  "scenarioNoChanges": "No changes yet. For now this is today's baseline.",
+  "scenarioAddChange": "Add change",
+  "scenarioChangeTitle": "New change",
+  "scenarioChangeKind": "Kind",
+  "changeIncome": "Income change",
+  "changeSpending": "Spending change",
+  "changeOneOff": "One-off amount",
+  "changeNewLoan": "New loan",
+  "changeLoanRate": "Loan rate change",
+  "changeMonthlyAmount": "Amount per month",
+  "changeFromDate": "From",
+  "changeStartDate": "Start",
+  "changeDate": "Date",
+  "changeMonths": "Months (blank runs to the end)",
+  "changeIncomeHint": "Negative for a cut, such as a lower salary during leave.",
+  "changeSpendingHint": "Extra spending per month. Enter a positive amount.",
+  "changeOneOffHint": "Negative for money out, such as a down payment.",
+  "changePrincipal": "Amount borrowed",
+  "changeRate": "Annual rate (%)",
+  "changeTerm": "Term (months)",
+  "changeLoan": "Loan",
+  "changeNewRate": "New annual rate (%)",
+  "changeNoLoans": "No loan with money owed to re-price.",
+  "changeRecurringDetail": "{amount} a month from {from}",
+  "@changeRecurringDetail": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "changeRecurringDetailFor": "{amount} a month from {from} for {months} months",
+  "@changeRecurringDetailFor": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "changeOneOffDetail": "{amount} on {date}",
+  "@changeOneOffDetail": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "changeNewLoanDetail": "{amount} at {rate}% over {months} months from {start}",
+  "@changeNewLoanDetail": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      }
+    }
+  },
+  "changeLoanRateDetail": "{account} to {rate}% from {from}",
+  "@changeLoanRateDetail": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "scenarioChartTitle": "Net worth by scenario",
+  "scenarioColScenario": "Scenario",
+  "scenarioColEnd": "Net worth at end",
+  "scenarioColLowest": "Lowest main balance",
+  "scenarioColBelow": "Months below cushion",
+  "scenarioCushionMissing": "Set a cushion on Ahead to count the months below it.",
+  "scenarioRowChanges": "{count, plural, =0{No changes} =1{1 change} other{{count} changes}}",
+  "@scenarioRowChanges": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scenarioNeedTwo": "Add a second scenario to compare.",
+  "accessNow": "Now",
+  "accessWithinDays": "Within days",
+  "accessLocked": "Locked",
+  "accessNowHint": "Checking, savings and cash",
+  "accessWithinDaysHint": "Funds and investments",
+  "accessLockedHint": "Pension and property",
+  "accessSpeedTitle": "How quickly money can be reached",
+  "accessSpeedField": "How quickly it can be reached",
+  "accessSpeedAuto": "Automatic",
+  "emergencyFundTitle": "Emergency fund",
+  "emergencyFundProgress": "{months} of {target} months",
+  "@emergencyFundProgress": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencyFundSaveAside": "Put {amount} a month aside to reach {target} months by {month}",
+  "@emergencyFundSaveAside": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "target": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyFundReached": "You can cover {target} months of essential spending.",
+  "@emergencyFundReached": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencyFundSetUp": "Mark essential categories in Settings to see how many months your money covers.",
+  "emergencySettingsSubtitle": "Essential categories and the months to aim for",
+  "emergencyTargetMonths": "Target: {count} months",
+  "@emergencyTargetMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencyNoCategories": "No categories yet",
+  "emergencyEssentialCategory": "Essential for the emergency fund",
+  "emergencyEssentialCategoryHint": "Counts towards essential monthly spending",
+  "navWealth": "Wealth",
+  "navWealthRaccoon": "Hoard Tally",
+  "wealthChartTitle": "Net worth over time",
+  "wealthMoveTitle": "Saved versus market",
+  "wealthChangeOverPeriod": "{amount} over the period",
+  "@wealthChangeOverPeriod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthMoveSentence": "{change} in {month}: {saved} you saved, {market} the market.",
+  "@wealthMoveSentence": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthLegendCash": "Cash",
+  "wealthLegendInvestments": "Investments",
+  "wealthLegendHome": "Home",
+  "wealthLegendPension": "Pension",
+  "wealthLegendDebts": "Debts",
+  "wealthWaterfallStart": "Start",
+  "wealthWaterfallSaved": "Saved",
+  "wealthWaterfallMarket": "Market",
+  "wealthWaterfallNow": "Now",
+  "wealthNoHistory": "Not enough balance history for this period yet.",
+  "wealthNoMonthMove": "Needs the month before to split the change.",
+  "investmentValues": "Investment values",
+  "investmentPaidIn": "Paid in {amount}",
+  "@investmentPaidIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentHoldingColumn": "Holding",
+  "investmentValueColumn": "Value",
+  "investmentReturnColumn": "Versus paid in",
+  "investmentImportAvanza": "Import Avanza export",
+  "investmentUpdateValue": "Update value",
+  "investmentImportTitle": "Import holdings",
+  "investmentImportMessage": "{count} holdings worth {value}. This posts a change of {delta} so the account balance matches.",
+  "@investmentImportMessage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentPostChange": "Post change",
+  "investmentImportFailed": "This file is not an Avanza holdings export: {reason}",
+  "@investmentImportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentNoHoldings": "No holdings imported yet. Import an Avanza export or update the value.",
+  "investmentValueUpdated": "Value updated",
+  "investmentAlreadyAtValue": "The account already holds that value",
+  "investmentNewValue": "New value",
+  "homeEquity": "Home equity",
+  "homeTrack": "Track as home",
+  "homeStopTracking": "Stop tracking",
+  "homeSettings": "Home settings",
+  "homeMortgage": "Mortgage",
+  "homeNoMortgage": "No mortgage linked",
+  "homeAssociationDebt": "Association's share of debt",
+  "homeEquityAmount": "Equity {amount}",
+  "@homeEquityAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLoanPart": "Loan",
+  "homeAssociationPart": "Association",
+  "homeYourPart": "Yours",
+  "currencyEffectTitle": "Currency effect",
+  "currencyEffectSpent": "Spent {amount}",
+  "@currencyEffectSpent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyEffectReceived": "Received {amount}",
+  "@currencyEffectReceived": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyEffectRate": "Exchange rate {amount}",
+  "@currencyEffectRate": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyEffectFell": "The {currency} fell {percent}% against the {primary} this period.",
+  "@currencyEffectFell": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "primary": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyEffectRose": "The {currency} rose {percent}% against the {primary} this period.",
+  "@currencyEffectRose": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "primary": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyEffectSteady": "The {currency} held steady against the {primary} this period.",
+  "@currencyEffectSteady": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "primary": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyEffectUnavailable": "No exchange rates for this period, so the currency effect is hidden.",
+  "navReview": "Review",
+  "reviewBankTitle": "Accounts match the bank",
+  "reviewBankClear": "All accounts match",
+  "reviewBankPending": "{count} still to check",
+  "@reviewBankPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBankAttention": "{count} differ from the bank",
+  "@reviewBankAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUncategorisedTitle": "Transactions without a category",
+  "reviewUncategorisedClear": "Everything has a category",
+  "reviewUncategorisedCount": "{count} to categorise",
+  "@reviewUncategorisedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewShowTransactions": "Show transactions",
+  "reviewUnusualTitle": "Unusual spending",
+  "reviewUnusualClear": "Nothing unusual",
+  "reviewUnusualCount": "{count} well above the usual",
+  "@reviewUnusualCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUnusualLine": "{amount} at {payee}, usually {usual}",
+  "@reviewUnusualLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "payee": {
+        "type": "String"
+      },
+      "usual": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewBudgetsTitle": "How budgets ended",
+  "reviewBudgetsSummary": "{onTrack} of {counted} on track",
+  "@reviewBudgetsSummary": {
+    "placeholders": {
+      "onTrack": {
+        "type": "int"
+      },
+      "counted": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBudgetsNone": "No budgets had a limit",
+  "reviewLoading": "Loading…",
+  "reviewNetWorthTitle": "Net worth",
+  "reviewNetWorthChange": "{change} over the month",
+  "@reviewNetWorthChange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCloseMonth": "Close the month",
+  "reviewClosedOn": "{month} closed on {date}",
+  "@reviewClosedOn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewReopen": "Reopen",
+  "reviewRecapTitle": "Compared to usual",
+  "recapShowAll": "Show all",
+  "recapShowFewer": "Show fewer",
+  "moreStatusReview": "Check the month",
+  "recapKept": "{month} is wrapped up. You kept {amount}.",
+  "@recapKept": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapKeptBest": "{month} is wrapped up. You kept {amount}, your best month since {since}!",
+  "@recapKeptBest": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "recapSpentMore": "{month} is wrapped up. You spent {amount} more than came in.",
+  "@recapSpentMore": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapAboutUsual": "About usual",
+  "recapBestThisYear": "Best this year",
+  "recapNewThisMonth": "New this month",
+  "recapMoreThanUsual": "{percent}% more than usual",
+  "@recapMoreThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapLessThanUsual": "{percent}% less than usual",
+  "@recapLessThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapEarlierMonth": "Earlier month",
+  "recapLaterMonth": "Later month",
+  "recapSwipeHint": "Swipe for earlier months",
+  "ruleSuggestionPrompt": "You put {payee} under {category} twice. Do that every time?",
+  "@ruleSuggestionPrompt": {
+    "placeholders": {
+      "payee": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleSuggestionMake": "Make it a rule",
+  "ruleSuggestionNotNow": "Not now",
+  "ruleSuggestionStemLabel": "Name contains",
+  "ruleSuggestionCreated": "Rule created: {payee} now goes under {category}.",
+  "@ruleSuggestionCreated": {
+    "placeholders": {
+      "payee": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleSuggestionFailed": "Could not create the rule: {error}",
+  "@ruleSuggestionFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSplitTitle": "Household split",
+  "householdSplitSubtitle": "Shared expenses, who paid, and what is still owed",
+  "householdSplitSettings": "Split settings",
+  "householdSplitTagLabel": "Shared tag",
+  "householdSplitRatioLabel": "Share of {name}",
+  "@householdSplitRatioLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSplitRatioHint": "Relative weights: 60 and 40 split 60/40.",
+  "householdSplitMonthPrevious": "Previous month",
+  "householdSplitMonthNext": "Next month",
+  "householdSplitTotals": "Paid {paid} · fair share {share}",
+  "@householdSplitTotals": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSplitEmptyMonth": "No shared expenses this month.",
+  "householdSplitPaidBy": "Paid by {name}",
+  "@householdSplitPaidBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSplitNoPayer": "No payer: the account has no owner",
+  "householdSplitOwesYou": "{name} owes you {amount}",
+  "@householdSplitOwesYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSplitYouOwe": "You owe {name} {amount}",
+  "@householdSplitYouOwe": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSplitSettled": "All square. Nothing owed.",
+  "householdSplitSettleUp": "Settle up",
+  "householdSplitSettleConfirmTitle": "Settle up with {name}?",
+  "@householdSplitSettleConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSplitSettleConfirmBody": "Moves {amount} from {from} to {to}, tagged settlement.",
+  "@householdSplitSettleConfirmBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSplitSettledSnack": "Settled {amount}.",
+  "@householdSplitSettledSnack": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSplitNoSettleAccount": "Neither side has an asset account to settle from.",
+  "householdSplitSettleFailed": "Could not record the settlement.",
+  "householdSplitNeedsTwo": "Add a second person to split costs.",
+  "importStatement": "Import statement",
+  "importStatementChooseFile": "Choose bank export",
+  "importStatementAccount": "Account",
+  "importStatementNotRecognised": "FireRaccoon does not recognise this file. It reads Handelsbanken, Revolut, Bank Norwegian and Avanza exports.",
+  "importStatementAlreadyInFirefly": "Already in Firefly",
+  "importStatementNew": "New",
+  "importStatementLikePayee": "Like {payee}",
+  "@importStatementLikePayee": {
+    "placeholders": {
+      "payee": {
+        "type": "String"
+      }
+    }
+  },
+  "importStatementNoSuggestion": "No similar payment. The bank text is used.",
+  "importStatementCounts": "{existing} already in Firefly, {fresh} new",
+  "@importStatementCounts": {
+    "placeholders": {
+      "existing": {
+        "type": "int"
+      },
+      "fresh": {
+        "type": "int"
+      }
+    }
+  },
+  "importStatementSkipped": "{count} lines left out: pending, another currency or unreadable",
+  "@importStatementSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importStatementAddNew": "Add {count} new",
+  "@importStatementAddNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importStatementAdded": "Added {count} transactions.",
+  "@importStatementAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importStatementStopped": "Stopped after {added} transactions: {error}",
+  "@importStatementStopped": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "importStatementNothingNew": "Every line of this statement is already in Firefly."
 }

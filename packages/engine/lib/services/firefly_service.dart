@@ -1,6 +1,7 @@
 import '../models/account.dart';
 import '../models/bill.dart';
 import '../models/recurrence.dart';
+import '../models/rule_input.dart';
 import '../models/budget.dart';
 import '../models/category.dart';
 import '../models/currency.dart';
@@ -15,6 +16,10 @@ import '../models/transaction_page.dart';
 abstract class FireflyService {
   Future<FireflyCurrency> getPrimaryCurrency();
   Future<void> setPrimaryCurrency(String code);
+
+  /// Units of [to] per one unit of [from] on [date], or null when the server
+  /// holds no such rate (or predates Firefly's exchange-rate API).
+  Future<double?> getExchangeRate(String from, String to, DateTime date);
   Future<FireflyUser> getCurrentUser();
   Future<List<Account>> getAccounts({
     List<String> types = const ['asset', 'liability'],
@@ -22,6 +27,16 @@ abstract class FireflyService {
   Future<Account> getAccount(String accountId, {DateTime? date});
   Future<double> getAccountBalanceAtDate(String accountId, DateTime date);
   Future<Map<String, List<double>>> getAccountBalanceHistories({
+    required List<Account> accounts,
+    required DateTime start,
+    required DateTime end,
+    String period = '1M',
+  });
+
+  /// Balance per account name, per bucket date key as Firefly labels it.
+  /// Unlike [getAccountBalanceHistories] the dates survive, so accounts can
+  /// be lined up on the same months.
+  Future<Map<String, Map<String, double>>> getAccountBalanceSeries({
     required List<Account> accounts,
     required DateTime start,
     required DateTime end,
@@ -160,12 +175,19 @@ abstract class FireflyService {
   });
   Future<void> deleteRecurrence(String recurrenceId);
   Future<List<PiggyBank>> getPiggyBanks();
+  Future<List<PiggyBankEvent>> getPiggyBankEvents(String piggyBankId);
   Future<PiggyBank> createPiggyBank(PiggyBankInput input);
   Future<PiggyBank> updatePiggyBank(String piggyBankId, PiggyBankInput input);
   Future<void> deletePiggyBank(String piggyBankId);
   Future<Transaction> createTransaction(Transaction transaction);
   Future<Transaction> updateTransaction(Transaction transaction);
   Future<void> deleteTransaction(String transactionId);
+
+  /// The id of the rule group titled [title], created when none exists.
+  Future<String> ensureRuleGroup(String title);
+
+  /// Creates [input] in the rule group [ruleGroupId] and returns its id.
+  Future<String> createRule(RuleInput input, {required String ruleGroupId});
   Future<dynamic> getPreference(String name);
   Future<void> setPreference(String name, dynamic data);
 

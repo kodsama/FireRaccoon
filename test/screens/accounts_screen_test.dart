@@ -6,6 +6,7 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/view_mode_provider.dart';
 import 'package:fireraccoon/screens/accounts_screen.dart';
+import 'package:fireraccoon/widgets/expandable_entity_shell.dart';
 import 'package:fireraccoon/widgets/view_mode_switch.dart';
 import 'package:fireraccoon/utils/locale_formatting.dart';
 
@@ -66,7 +67,9 @@ void main() {
   testWidgets('account reconcile tile jumps to the reconcile view', (
     tester,
   ) async {
-    configureLargeScreen(tester);
+    // Below the side-panel width the expanded card carries the tile.
+    tester.view.physicalSize = const Size(1000, 1200);
+    tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
     await tester.pumpWidget(
       await buildScreenTestApp(
@@ -229,7 +232,8 @@ void main() {
   testWidgets('an expanded account keeps its history out of its future', (
     tester,
   ) async {
-    configureLargeScreen(tester);
+    tester.view.physicalSize = const Size(1000, 1200);
+    tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
 
     // Firefly returns newest first, and a ledger that materialises its
@@ -291,6 +295,108 @@ void main() {
       expect(window.start, isNotNull);
       expect(window.end, isNotNull);
     }
+  });
+
+  testWidgets('a selected account opens its side panel on a wide screen', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const AccountsScreen(),
+        initialLocation: '/accounts?account=Checking',
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final panel = find.byKey(const ValueKey('accounts-detail-panel'));
+    expect(panel, findsOneWidget);
+    expect(
+      find.descendant(of: panel, matching: find.text('Checking')),
+      findsOneWidget,
+    );
+    expect(find.text('Click to reconcile'), findsNothing);
+    expect(find.text('View all'), findsOneWidget);
+  });
+
+  testWidgets('the card whose side panel is open carries the accent ring', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const AccountsScreen(),
+        initialLocation: '/accounts?account=Checking',
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final checkingCard = tester.widget<ExpandableEntityCard>(
+      find
+          .ancestor(
+            of: find.text('Checking').first,
+            matching: find.byType(ExpandableEntityCard),
+          )
+          .first,
+    );
+    expect(checkingCard.highlighted, isTrue);
+    final highlighted = tester
+        .widgetList<ExpandableEntityCard>(find.byType(ExpandableEntityCard))
+        .where((card) => card.highlighted);
+    expect(highlighted, hasLength(1));
+  });
+
+  testWidgets('the bank check shows the difference from the account balance', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const AccountsScreen(),
+        initialLocation: '/accounts?account=Checking',
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final panel = find.byKey(const ValueKey('accounts-detail-panel'));
+    final field = find.descendant(of: panel, matching: find.byType(TextField));
+    expect(field, findsOneWidget);
+    expect(find.text('Enter a balance to compare'), findsOneWidget);
+
+    await tester.enterText(field, '2400');
+    await tester.pump();
+    expect(find.textContaining('Difference: '), findsOneWidget);
+    expect(find.text('Balances match'), findsNothing);
+
+    await tester.enterText(field, '2500');
+    await tester.pump();
+    expect(find.text('Balances match'), findsOneWidget);
+    expect(find.textContaining('Difference: '), findsNothing);
+  });
+
+  testWidgets('no side panel without a selection or on a narrow screen', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(
+      await buildScreenTestApp(child: const AccountsScreen()),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('accounts-detail-panel')), findsNothing);
+
+    tester.view.physicalSize = const Size(1000, 1200);
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const AccountsScreen(),
+        initialLocation: '/accounts?account=Checking',
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('accounts-detail-panel')), findsNothing);
   });
 
   testWidgets('AccountsScreen hides inactive accounts by default', (

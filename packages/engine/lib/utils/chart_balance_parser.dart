@@ -1,4 +1,4 @@
-/// Parses Firefly III `GET /api/v1/chart/balance/balance` responses.
+/// Parses Firefly III `GET /api/v1/chart/account/overview` responses.
 Map<String, List<double>> parseChartBalanceHistories(Object? body) {
   final datasets = _datasetsFromBody(body);
   final histories = <String, List<double>>{};
@@ -24,6 +24,25 @@ Map<String, List<double>> parseChartBalanceHistories(Object? body) {
   }
 
   return histories;
+}
+
+/// Like [parseChartBalanceHistories], but keeps each point's date key so the
+/// series of different accounts can be lined up on the same buckets.
+Map<String, Map<String, double>> parseChartBalanceSeries(Object? body) {
+  final series = <String, Map<String, double>>{};
+
+  for (final dataset in _datasetsFromBody(body)) {
+    final label = dataset['label'] as String?;
+    final entries = dataset['entries'];
+    if (label == null || label.isEmpty || entries is! Map) continue;
+
+    series[label] = {
+      for (final entry in entries.entries)
+        entry.key.toString(): double.tryParse(entry.value.toString()) ?? 0,
+    };
+  }
+
+  return series;
 }
 
 List<Map<String, dynamic>> _datasetsFromBody(Object? body) {

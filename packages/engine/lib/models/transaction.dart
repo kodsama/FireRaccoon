@@ -20,6 +20,12 @@ class Transaction {
   final double? foreignAmount;
   final String? foreignCurrencySymbol;
   final String? foreignCurrencyCode;
+
+  /// [amount] converted by Firefly into the primary currency, at the rate it
+  /// holds for the day. Only sent when the server converts to a native
+  /// currency, so null means unknown rather than equal.
+  final double? nativeAmount;
+  final String? nativeCurrencyCode;
   final String? sourceId;
   final String? destinationId;
   final String? categoryId;
@@ -35,6 +41,9 @@ class Transaction {
   final String? groupTitle;
   final List<Transaction> splits;
   final bool reconciled;
+
+  /// When Firefly recorded the journal. Null on a transaction not yet saved.
+  final DateTime? createdAt;
 
   /// Fields the caller means to erase, by their API name.
   ///
@@ -59,6 +68,8 @@ class Transaction {
     this.foreignAmount,
     this.foreignCurrencySymbol,
     this.foreignCurrencyCode,
+    this.nativeAmount,
+    this.nativeCurrencyCode,
     this.sourceId,
     this.destinationId,
     this.categoryId,
@@ -74,6 +85,7 @@ class Transaction {
     this.groupTitle,
     this.splits = const [],
     this.reconciled = false,
+    this.createdAt,
     this.clearedFields = const {},
   });
 
@@ -221,6 +233,10 @@ class Transaction {
           : null,
       foreignCurrencySymbol: tx['foreign_currency_symbol'] as String?,
       foreignCurrencyCode: tx['foreign_currency_code'] as String?,
+      nativeAmount: tx['native_amount'] != null
+          ? double.tryParse(tx['native_amount'].toString())
+          : null,
+      nativeCurrencyCode: tx['native_currency_code'] as String?,
       sourceId: tx['source_id']?.toString(),
       destinationId: tx['destination_id']?.toString(),
       categoryId: tx['category_id']?.toString(),
@@ -235,6 +251,7 @@ class Transaction {
       interestDate: parseFireflyDate(tx['interest_date']),
       groupTitle: groupTitle,
       reconciled: _parseBool(tx['reconciled']),
+      createdAt: parseFireflyDate(tx['created_at']),
     );
   }
 
@@ -263,6 +280,8 @@ class Transaction {
     double? foreignAmount,
     String? foreignCurrencySymbol,
     String? foreignCurrencyCode,
+    double? nativeAmount,
+    String? nativeCurrencyCode,
     String? sourceId,
     String? destinationId,
     String? categoryId,
@@ -278,6 +297,7 @@ class Transaction {
     String? groupTitle,
     List<Transaction>? splits,
     bool? reconciled,
+    DateTime? createdAt,
     Set<String>? clearedFields,
     bool clearForeignAmount = false,
     bool clearBudget = false,
@@ -306,6 +326,8 @@ class Transaction {
       foreignCurrencyCode: clearForeignAmount
           ? null
           : (foreignCurrencyCode ?? this.foreignCurrencyCode),
+      nativeAmount: nativeAmount ?? this.nativeAmount,
+      nativeCurrencyCode: nativeCurrencyCode ?? this.nativeCurrencyCode,
       sourceId: sourceId ?? this.sourceId,
       destinationId: destinationId ?? this.destinationId,
       categoryId: categoryId ?? this.categoryId,
@@ -325,6 +347,7 @@ class Transaction {
       groupTitle: groupTitle ?? this.groupTitle,
       splits: splits ?? this.splits,
       reconciled: reconciled ?? this.reconciled,
+      createdAt: createdAt ?? this.createdAt,
       clearedFields: clearedFields ?? this.clearedFields,
     );
   }

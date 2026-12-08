@@ -20,9 +20,16 @@ import '../screens/projection_screen.dart';
 import '../screens/settings_screen.dart';
 import '../screens/stats_screen.dart';
 import '../screens/history_screen.dart';
+import '../screens/review_screen.dart';
+import 'review_route.dart';
 import '../screens/categories_tags_screen.dart';
+import '../screens/category_detail_screen.dart';
 import '../screens/payees_screen.dart';
+import '../screens/wealth_screen.dart';
+import 'category_detail_route.dart';
+import '../screens/more_screen.dart';
 import 'stats_route.dart';
+import 'wealth_route.dart';
 
 /// Decides whether a navigation to [matchedLocation] must be redirected
 /// because of the people login gate. Returns the target location, or
@@ -132,6 +139,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => const CategoriesTagsScreen(),
           ),
           GoRoute(
+            path: CategoryDetailRoute.path,
+            builder: (context, state) => CategoryDetailScreen(
+              name: CategoryDetailRoute.nameFrom(state) ?? '',
+            ),
+          ),
+          GoRoute(
             path: '/payees',
             builder: (context, state) => const PayeesScreen(),
           ),
@@ -150,6 +163,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/stats',
             builder: (context, state) => const StatsScreen(),
+          ),
+          GoRoute(
+            path: WealthRoute.path,
+            builder: (context, state) => const WealthScreen(),
           ),
           GoRoute(
             path: '/liabilities',
@@ -176,6 +193,15 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/history',
             builder: (context, state) => const HistoryScreen(),
+          ),
+          GoRoute(
+            path: ReviewRoute.path,
+            builder: (context, state) =>
+                ReviewScreen(month: ReviewRoute.monthFrom(state.uri)),
+          ),
+          GoRoute(
+            path: MoreScreen.path,
+            builder: (context, state) => const MoreScreen(),
           ),
         ],
       ),

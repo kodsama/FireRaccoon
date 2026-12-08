@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
@@ -65,9 +66,46 @@ void main() {
     expect(find.textContaining('\u20ac'), findsNothing);
   });
 
-  testWidgets('the period menu offers the year spans before all time', (
+  testWidgets('summary shows the used total and what is left per day', (
     tester,
   ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final fake = FakeFireflyService(
+      budgets: [
+        Budget(
+          id: '1',
+          name: 'Housing',
+          active: true,
+          spent: 16880,
+          autoBudgetAmount: 20000,
+        ),
+      ],
+      primaryCurrency: const FireflyCurrency(
+        id: '2',
+        code: 'SEK',
+        name: 'Swedish krona',
+        symbol: 'kr',
+      ),
+    );
+
+    await withClock(Clock.fixed(DateTime(2026, 12, 5, 12)), () async {
+      await tester.pumpWidget(
+        await buildScreenTestApp(
+          child: const BudgetsScreen(),
+          fireflyService: fake,
+        ),
+      );
+      await tester.pumpAndSettle();
+    });
+
+    expect(find.textContaining('Used so far'), findsOneWidget);
+    expect(find.textContaining('20,000.00'), findsWidgets);
+    expect(find.textContaining('a day across every budget'), findsOneWidget);
+  });
+
+  testWidgets('BudgetsScreen has no period menu of its own', (tester) async {
     configureLargeScreen(tester);
     addTearDown(tester.view.resetPhysicalSize);
 
@@ -76,19 +114,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('View period'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Last Year'), findsOneWidget);
-    expect(find.text('Last 3 Years'), findsOneWidget);
-
-    // Widening order, so each option covers everything above it and All Time
-    // stays last.
-    final lastYear = tester.getTopLeft(find.text('Last Year')).dy;
-    final three = tester.getTopLeft(find.text('Last 3 Years')).dy;
-    final allTime = tester.getTopLeft(find.text('All Time')).dy;
-    expect(lastYear, lessThan(three));
-    expect(three, lessThan(allTime));
+    // The period is the shared one, chosen in the header.
+    expect(find.byTooltip('View period'), findsNothing);
   });
 
   testWidgets('BudgetsScreen shows expanded budget transactions', (
@@ -223,7 +250,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Food'), findsOneWidget);
+    // The budget row and its name in the year grid below it.
+    expect(find.text('Food'), findsNWidgets(2));
     expect(find.byType(ListView), findsWidgets);
   });
 

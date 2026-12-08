@@ -3,6 +3,49 @@ import 'package:test/test.dart';
 
 void main() {
   group('Account.fromJson', () {
+    test('reads a credit card limit from virtual_balance', () {
+      final card = Account.fromJson({
+        'id': '7',
+        'attributes': {
+          'name': 'Visa',
+          'type': 'asset',
+          'account_role': 'ccAsset',
+          'current_balance': '-3120',
+          'virtual_balance': '25000',
+        },
+      });
+
+      expect(card.role, 'ccAsset');
+      expect(card.virtualBalance, 25000);
+    });
+
+    test('reads the card payment day from monthly_payment_date', () {
+      final card = Account.fromJson({
+        'id': '7',
+        'attributes': {
+          'name': 'Visa',
+          'type': 'asset',
+          'account_role': 'ccAsset',
+          'monthly_payment_date': '2026-11-28T00:00:00+01:00',
+        },
+      });
+
+      expect(card.monthlyPaymentDate?.day, 28);
+    });
+
+    test('leaves the payment day unset when the card has none', () {
+      final card = Account.fromJson({
+        'id': '7',
+        'attributes': {
+          'name': 'Visa',
+          'type': 'asset',
+          'account_role': 'ccAsset',
+        },
+      });
+
+      expect(card.monthlyPaymentDate, isNull);
+    });
+
     test('parses full account payload', () {
       final account = Account.fromJson({
         'id': '5',
@@ -448,6 +491,20 @@ void main() {
       expect(piggy.accounts.first.name, 'Savings');
     });
 
+    test('PiggyBankEvent parses signed amount and date', () {
+      final event = PiggyBankEvent.fromJson({
+        'id': '9',
+        'type': 'piggy_bank_events',
+        'attributes': {
+          'amount': '-150.00',
+          'created_at': '2026-11-03T00:00:00+00:00',
+        },
+      });
+
+      expect(event.amount, -150);
+      expect(event.createdAt, DateTime(2026, 11, 3));
+    });
+
     test('PiggyBankInput serializes create and update payloads', () {
       final input = PiggyBankInput(
         name: 'Vacation',
@@ -468,6 +525,22 @@ void main() {
 
       final update = input.toUpdateJson();
       expect(update.containsKey('transaction_currency_code'), isFalse);
+    });
+
+    test('carries the amount held per account when given', () {
+      final input = PiggyBankInput(
+        name: 'Trip',
+        targetAmount: 100,
+        currencyCode: 'EUR',
+        accountIds: const ['1', '2'],
+        startDate: DateTime(2026, 1, 1),
+        currentAmounts: const {'1': 25.5},
+      );
+
+      expect(input.toUpdateJson()['accounts'], [
+        {'account_id': '1', 'current_amount': '25.50'},
+        {'account_id': '2'},
+      ]);
     });
   });
 

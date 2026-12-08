@@ -13,38 +13,17 @@ import 'package:go_router/go_router.dart';
 
 void main() {
   group('DashboardRoute', () {
-    test('defaults to insights tab and this month period', () {
+    test('defaults to insights tab', () {
       expect(DashboardRoute.location(), '/');
       expect(DashboardRoute.tabFromUri(Uri.parse('/')), DashboardTab.insights);
-      expect(
-        DashboardRoute.filtersFromUri(Uri.parse('/')).period,
-        DashboardPeriod.thisMonth,
-      );
     });
 
-    test('encodes tab and period query parameters', () {
+    test('encodes the tab and reads it back', () {
       expect(DashboardRoute.location(tab: DashboardTab.focus), '/?tab=focus');
       expect(
-        DashboardRoute.location(period: DashboardPeriod.lastMonth),
-        '/?period=lastMonth',
+        DashboardRoute.tabFromUri(Uri.parse('/?tab=focus')),
+        DashboardTab.focus,
       );
-      expect(
-        DashboardRoute.filtersFromUri(Uri.parse('/?period=lastQuarter')).period,
-        DashboardPeriod.lastQuarter,
-      );
-    });
-
-    test('encodes custom date range', () {
-      expect(
-        DashboardRoute.location(from: '2026-01-01', to: '2026-03-31'),
-        '/?from=2026-01-01&to=2026-03-31',
-      );
-      final filters = DashboardRoute.filtersFromUri(
-        Uri.parse('/?from=2026-01-01&to=2026-03-31'),
-      );
-      expect(filters.from, DateTime(2026, 1, 1));
-      expect(filters.to, DateTime(2026, 3, 31));
-      expect(filters.hasCustomDateRange, isTrue);
     });
 
     test('tabFrom reads tab from router state wrapper', () {
@@ -111,7 +90,7 @@ void main() {
     test('location with account encodes query parameter', () {
       expect(
         TransactionsRoute.location(account: 'Test account'),
-        '/transactions?account=Test+account&period=all',
+        '/transactions?account=Test+account',
       );
     });
 

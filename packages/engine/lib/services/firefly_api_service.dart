@@ -15,6 +15,7 @@ import '../models/firefly_user.dart';
 import '../models/liability.dart';
 import '../models/piggy_bank.dart';
 import '../models/recurrence.dart';
+import '../models/rule_input.dart';
 import '../models/tag.dart';
 import '../models/transaction.dart';
 import '../models/transaction_page.dart';
@@ -525,6 +526,24 @@ class FireflyApiService implements FireflyService {
   }
 
   @override
+  Future<double?> getExchangeRate(String from, String to, DateTime date) async {
+    return _runLogged('getExchangeRate', () async {
+      final response = await _send(
+        'GET',
+        '/api/v1/exchange-rates/$from/$to/${_formatApiDate(date)}',
+        maxAttempts: _readMaxAttempts,
+      );
+      // 404 covers both an older server and a pair with no rate; the caller
+      // treats either as "no split to show".
+      if (response.statusCode != 200) return null;
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+      final attributes = (data['data'] as Map<String, dynamic>?)?['attributes'];
+      final rate = attributes is Map ? attributes['rate'] : null;
+      return double.tryParse(rate?.toString() ?? '');
+    }, context: {'from': from, 'to': to, 'date': date});
+  }
+
+  @override
   Future<void> setPrimaryCurrency(String code) async {
     return _runLogged('setPrimaryCurrency', () async {
       // Firefly answers 415 without a content type, even though this POST
@@ -652,32 +671,8 @@ class FireflyApiService implements FireflyService {
     return _runLogged(
       'getAccountBalanceHistories',
       () async {
-        final relevant = accounts
-            .where(
-              (account) =>
-                  account.type == 'asset' || account.type == 'liability',
-            )
-            .toList();
-        if (relevant.isEmpty) return const {};
-
-        final query = StringBuffer(
-          'start=${_formatApiDate(start)}&end=${_formatApiDate(end)}&period=$period',
-        );
-        for (final account in relevant) {
-          query.write('&accounts[]=${account.id}');
-        }
-
-        final response = await _send(
-          'GET',
-          '/api/v1/chart/balance/balance?$query',
-          maxAttempts: _readMaxAttempts,
-        );
-        if (response.statusCode != 200) {
-          throw Exception(
-            'Failed to fetch balance chart: ${response.statusCode}',
-          );
-        }
-        final body = jsonDecode(response.body);
+        final body = await _fetchBalanceChart(accounts, start, end, period);
+        if (body == null) return const {};
         return parseChartBalanceHistories(body);
       },
       context: {
@@ -687,6 +682,62 @@ class FireflyApiService implements FireflyService {
         'period': period,
       },
     );
+  }
+
+  @override
+  Future<Map<String, Map<String, double>>> getAccountBalanceSeries({
+    required List<Account> accounts,
+    required DateTime start,
+    required DateTime end,
+    String period = '1M',
+  }) async {
+    return _runLogged(
+      'getAccountBalanceSeries',
+      () async {
+        final body = await _fetchBalanceChart(accounts, start, end, period);
+        if (body == null) return const {};
+        return parseChartBalanceSeries(body);
+      },
+      context: {
+        'accountCount': accounts.length,
+        'start': start,
+        'end': end,
+        'period': period,
+      },
+    );
+  }
+
+  /// Null when none of [accounts] is an asset or liability, which the chart
+  /// endpoint would answer with nothing useful.
+  Future<Object?> _fetchBalanceChart(
+    List<Account> accounts,
+    DateTime start,
+    DateTime end,
+    String period,
+  ) async {
+    final relevant = accounts
+        .where(
+          (account) => account.type == 'asset' || account.type == 'liability',
+        )
+        .toList();
+    if (relevant.isEmpty) return null;
+
+    final query = StringBuffer(
+      'start=${_formatApiDate(start)}&end=${_formatApiDate(end)}&period=$period',
+    );
+    for (final account in relevant) {
+      query.write('&accounts[]=${account.id}');
+    }
+
+    final response = await _send(
+      'GET',
+      '/api/v1/chart/account/overview?$query',
+      maxAttempts: _readMaxAttempts,
+    );
+    if (response.statusCode != 200) {
+      throw Exception('Failed to fetch balance chart: ${response.statusCode}');
+    }
+    return jsonDecode(response.body);
   }
 
   @override
@@ -1233,6 +1284,62 @@ class FireflyApiService implements FireflyService {
   }
 
   @override
+  Future<String> ensureRuleGroup(String title) async {
+    try {
+      final groups = await _fetchList<Map<String, dynamic>>(
+        '/api/v1/rule-groups',
+        (json) => json,
+      );
+      for (final group in groups) {
+        final attrs = group['attributes'] as Map<String, dynamic>? ?? {};
+        if ((attrs['title'] as String?)?.trim().toLowerCase() ==
+            title.trim().toLowerCase()) {
+          return group['id'] as String;
+        }
+      }
+      final response = await _send(
+        'POST',
+        '/api/v1/rule-groups',
+        headers: {..._headers, 'Content-Type': 'application/json'},
+        body: jsonEncode({'title': title, 'active': true}),
+      );
+      if (response.statusCode != 200 && response.statusCode != 201) {
+        throw _refusedWrite(response, 'create rule group');
+      }
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+      return (data['data'] as Map<String, dynamic>)['id'] as String;
+    } on FireflyApiException {
+      rethrow;
+    } catch (e) {
+      throw FireflyApiException('$e', cause: e);
+    }
+  }
+
+  @override
+  Future<String> createRule(
+    RuleInput input, {
+    required String ruleGroupId,
+  }) async {
+    try {
+      final response = await _send(
+        'POST',
+        '/api/v1/rules',
+        headers: {..._headers, 'Content-Type': 'application/json'},
+        body: jsonEncode(input.toJson(ruleGroupId)),
+      );
+      if (response.statusCode != 200 && response.statusCode != 201) {
+        throw _refusedWrite(response, 'create rule');
+      }
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+      return (data['data'] as Map<String, dynamic>)['id'] as String;
+    } on FireflyApiException {
+      rethrow;
+    } catch (e) {
+      throw FireflyApiException('$e', cause: e);
+    }
+  }
+
+  @override
   Future<Category> updateCategory(
     String categoryId,
     String name, {
@@ -1557,6 +1664,18 @@ class FireflyApiService implements FireflyService {
   Future<List<PiggyBank>> getPiggyBanks() async {
     try {
       return await _fetchList('/api/v1/piggy-banks', PiggyBank.fromJson);
+    } catch (e) {
+      throw FireflyApiException('$e', cause: e);
+    }
+  }
+
+  @override
+  Future<List<PiggyBankEvent>> getPiggyBankEvents(String piggyBankId) async {
+    try {
+      return await _fetchList(
+        '/api/v1/piggy-banks/$piggyBankId/events',
+        PiggyBankEvent.fromJson,
+      );
     } catch (e) {
       throw FireflyApiException('$e', cause: e);
     }

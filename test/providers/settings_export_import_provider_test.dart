@@ -3,13 +3,13 @@ import 'dart:io';
 
 import 'package:fireraccoon/deployment/deployment_providers.dart';
 import 'package:fireraccoon/deployment/fireraccoon_mode.dart';
-import 'package:fireraccoon/models/account_prognosis.dart';
 import 'package:fireraccoon/models/people_models.dart';
 import 'package:fireraccoon/models/settings_bundle.dart';
 import 'package:fireraccoon/providers/account_classification_provider.dart';
 import 'package:fireraccoon/providers/agent_keys_provider.dart';
 import 'package:fireraccoon/providers/auth_provider.dart';
-import 'package:fireraccoon/providers/default_period_provider.dart';
+import 'package:fireraccoon/providers/payday_provider.dart';
+import 'package:fireraccoon/providers/selected_period_provider.dart';
 import 'package:fireraccoon/providers/locale_provider.dart';
 import 'package:fireraccoon/providers/people_providers.dart';
 import 'package:fireraccoon/providers/prognosis_settings_provider.dart';
@@ -24,7 +24,7 @@ import 'package:fireraccoon/providers/write_ahead_provider.dart';
 import 'package:fireraccoon/store/remote_server_client.dart';
 import 'package:fireraccoon/theme/app_colors.dart';
 import 'package:fireraccoon/theme/theme_palette.dart';
-import 'package:fireraccoon_engine/utils/dashboard_period.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -136,8 +136,8 @@ void main() {
         .read(dateLocaleProvider.notifier)
         .set(const Locale('en', 'US'));
     await container
-        .read(defaultDashboardPeriodProvider.notifier)
-        .setPeriod(DashboardPeriod.thisYear);
+        .read(selectedPeriodProvider.notifier)
+        .select(PeriodSelection.preset(DashboardPeriod.thisYear));
     await container.read(transactionPageSizeProvider.notifier).setPageSize(50);
     await container.read(writeAheadDaysProvider.notifier).setDays(14);
     await container.read(undoHistoryProvider.notifier).setLimit(20);
@@ -237,6 +237,7 @@ void main() {
         'paletteType': 'classic',
         'accentType': 'blue',
         'funMode': 'none',
+        'textSize': 'large',
         'defaultDashboardPeriod': 'thisMonth',
         'transactionPageSize': 25,
         'recurrenceWriteAheadDays': 7,
@@ -293,6 +294,7 @@ void main() {
     expect(container.read(numberLocaleProvider), isNull);
     expect(container.read(dateLocaleProvider), isNull);
     expect(container.read(themeProvider).themeMode, ThemeMode.dark);
+    expect(container.read(themeProvider).textSize, AppTextSize.large);
     expect(container.read(transactionPageSizeProvider), isA<int>());
     expect(container.read(writeAheadDaysProvider), isA<int>());
     expect(container.read(undoHistoryProvider).limit, isA<int>());
@@ -390,6 +392,62 @@ void main() {
       expect(auth.apiToken, 'keep-token');
     },
   );
+
+  test('a custom period is exported as its dates and imported back', () async {
+    final container = await buildContainer();
+    addTearDown(container.dispose);
+    await waitHydrated(container);
+    container
+        .read(selectedPeriodProvider.notifier)
+        .select(
+          PeriodSelection.custom(
+            from: DateTime(2026, 10, 3),
+            to: DateTime(2026, 10, 9),
+          ),
+        );
+
+    final bundle = await container
+        .read(settingsExportImportProvider)
+        .buildBundle();
+    expect(bundle.device['periodFrom'], '2026-10-03');
+    expect(bundle.device['periodTo'], '2026-10-09');
+    expect(bundle.device.containsKey('defaultDashboardPeriod'), isFalse);
+
+    final other = await buildContainer();
+    addTearDown(other.dispose);
+    await waitHydrated(other);
+    await other.read(settingsExportImportProvider).applyBundle(bundle);
+    expect(
+      other.read(selectedPeriodProvider),
+      PeriodSelection.custom(
+        from: DateTime(2026, 10, 3),
+        to: DateTime(2026, 10, 9),
+      ),
+    );
+  });
+
+  test('the payday and a pay cycle round-trip through a bundle', () async {
+    final container = await buildContainer();
+    addTearDown(container.dispose);
+    await waitHydrated(container);
+    await container.read(paydayProvider.notifier).setDay(20);
+    await container
+        .read(selectedPeriodProvider.notifier)
+        .select(PeriodSelection.payCycle(20));
+
+    final bundle = await container
+        .read(settingsExportImportProvider)
+        .buildBundle();
+    expect(bundle.device['paydayDay'], 20);
+    expect(bundle.device['defaultDashboardPeriod'], 'payCycle');
+
+    final other = await buildContainer();
+    addTearDown(other.dispose);
+    await waitHydrated(other);
+    await other.read(settingsExportImportProvider).applyBundle(bundle);
+    expect(other.read(paydayProvider), 20);
+    expect(other.read(selectedPeriodProvider), PeriodSelection.payCycle(20));
+  });
 
   test('applyBundle ignores unknown enum names with fallbacks', () async {
     final container = await buildContainer();

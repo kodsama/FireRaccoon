@@ -8,27 +8,56 @@ import '../l10n/l10n_extensions.dart';
 import '../providers/data_providers.dart';
 import '../providers/undo_history_provider.dart';
 import '../providers/theme_provider.dart';
+import '../providers/view_mode_provider.dart';
 import '../router/route_query.dart';
 import '../router/transactions_route.dart';
 import '../theme/app_theme.dart';
 import '../utils/app_feedback.dart';
 import '../utils/create_flows.dart';
+import '../utils/jar_projection.dart';
 import '../utils/locale_formatting.dart';
 import '../widgets/confirmation_dialog.dart';
 import '../widgets/entity_header_actions.dart';
 import '../widgets/entity_list_layout.dart';
 import '../widgets/entity_screen_header.dart';
+import '../widgets/jar_amount_dialog.dart';
+import '../widgets/jar_card.dart';
+import '../widgets/jar_detail_panel.dart';
 import '../widgets/piggy_bank_form_dialog.dart';
 
-class PiggyBanksScreen extends ConsumerWidget {
+class PiggyBanksScreen extends ConsumerStatefulWidget {
   const PiggyBanksScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PiggyBanksScreen> createState() => _PiggyBanksScreenState();
+}
+
+class _PiggyBanksScreenState extends ConsumerState<PiggyBanksScreen> {
+  String? _selectedId;
+
+  /// Phone has no room for a side panel, so the same panel opens as a sheet.
+  void _open(PiggyBank jar, int index, {required bool wide}) {
+    if (wide) {
+      setState(() => _selectedId = jar.id);
+      return;
+    }
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => _JarSheet(jarId: jar.id, index: index),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final colors = context.colors;
     final l10n = context.l10n;
     final fun = context.funL10n(ref.watch(themeProvider).isRaccoonMode);
     final piggyBanksAsync = ref.watch(piggyBanksProvider);
+    final width = MediaQuery.sizeOf(context).width;
+    final wide =
+        ref.watch(viewModeProvider) == ViewMode.standard && width >= 900;
 
     final searchQuery =
         RouteQuery.searchFrom(GoRouterState.of(context).uri) ?? '';
@@ -50,6 +79,30 @@ class PiggyBanksScreen extends ConsumerWidget {
                     ),
               )
               .toList();
+          final selectedIndex = filtered.indexWhere((p) => p.id == _selectedId);
+          final selected = selectedIndex < 0 ? null : filtered[selectedIndex];
+
+          final list = EntityListLayout(
+            gridItems: [
+              JarGrid(
+                children: [
+                  for (final (i, p) in filtered.indexed)
+                    _PiggyBankCard(
+                      piggyBank: p,
+                      index: i,
+                      onOpen: () => _open(p, i, wide: wide),
+                    ),
+                ],
+              ),
+            ],
+            compactItems: [
+              for (final (i, p) in filtered.indexed)
+                _PiggyBankCompactRow(
+                  piggyBank: p,
+                  onOpen: () => _open(p, i, wide: wide),
+                ),
+            ],
+          );
 
           return SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -68,6 +121,12 @@ class PiggyBanksScreen extends ConsumerWidget {
                     ),
                   ],
                 ),
+                if (piggyBanks.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  _JarsSummary(piggyBanks: piggyBanks),
+                  const SizedBox(height: 16),
+                  const _RaccoonNote(),
+                ],
                 const SizedBox(height: 24),
                 if (filtered.isEmpty)
                   Center(
@@ -81,15 +140,26 @@ class PiggyBanksScreen extends ConsumerWidget {
                       ),
                     ),
                   )
+                else if (wide && selected != null)
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: list),
+                      const SizedBox(width: 24),
+                      SizedBox(
+                        width: 360,
+                        child: jarDetailFor(
+                          context,
+                          ref,
+                          selected,
+                          selectedIndex,
+                          onClose: () => setState(() => _selectedId = null),
+                        ),
+                      ),
+                    ],
+                  )
                 else
-                  EntityListLayout(
-                    gridItems: filtered
-                        .map((p) => _PiggyBankCard(piggyBank: p))
-                        .toList(),
-                    compactItems: filtered
-                        .map((p) => _PiggyBankCompactRow(piggyBank: p))
-                        .toList(),
-                  ),
+                  list,
               ],
             ),
           );
@@ -99,179 +169,292 @@ class PiggyBanksScreen extends ConsumerWidget {
   }
 }
 
-class _PiggyBankCard extends ConsumerWidget {
-  final PiggyBank piggyBank;
+/// The jar panel with the screen's add, take out, edit, delete and transaction
+/// flows wired in, shared by the side panel and the phone sheet.
+JarDetailPanel jarDetailFor(
+  BuildContext context,
+  WidgetRef ref,
+  PiggyBank jar,
+  int index, {
+  VoidCallback? onClose,
+}) {
+  return JarDetailPanel(
+    key: ValueKey(jar.id),
+    piggyBank: jar,
+    index: index,
+    onAddMoney: () => moveJarMoney(context, ref, jar, adding: true),
+    onTakeOut: () => moveJarMoney(context, ref, jar, adding: false),
+    onEdit: () => editJar(context, ref, jar),
+    onDelete: () => deleteJar(context, ref, jar),
+    onShowTransactions: () => openJarTransactions(context, jar),
+    onClose: onClose,
+  );
+}
 
-  const _PiggyBankCard({required this.piggyBank});
+class _JarSheet extends ConsumerWidget {
+  final String jarId;
+  final int index;
 
-  Future<void> _delete(BuildContext context, WidgetRef ref) async {
-    final l10n = context.l10n;
-    final confirmed = await showConfirmationDialog(
-      context: context,
-      title: l10n.deletePiggyBank,
-      message: l10n.deletePiggyBankConfirmBody(piggyBank.name),
-      confirmLabel: l10n.delete,
-    );
-    if (confirmed != true) return;
-
-    try {
-      final service = ref.read(apiServiceProvider);
-      await service?.deletePiggyBank(piggyBank.id);
-      ref
-          .read(undoHistoryProvider.notifier)
-          .record(
-            title: 'Piggy bank deleted',
-            details: 'Deleted piggy bank "${piggyBank.name}"',
-            type: UndoActionType.piggyBankDelete,
-            undoPayload: {
-              'name': piggyBank.name,
-              'targetAmount': piggyBank.targetAmount,
-              'currencyCode': piggyBank.currencyCode,
-              'accountIds': piggyBank.accounts.map((a) => a.accountId).toList(),
-              'startDate': piggyBank.startDate.toIso8601String(),
-              'targetDate': piggyBank.targetDate?.toIso8601String(),
-              'notes': piggyBank.notes,
-              'objectGroupTitle': piggyBank.objectGroupTitle,
-            },
-            redoPayload: {'piggyBankId': piggyBank.id},
-          );
-      ref.invalidate(piggyBanksProvider);
-      if (context.mounted) {
-        showInfoToast(context, l10n.piggyBankDeleted(piggyBank.name));
-      }
-    } catch (e) {
-      if (context.mounted) {
-        reportError(
-          context,
-          l10n.failedToDeletePiggyBank(readableError(e)),
-          error: e,
-        );
-      }
-    }
-  }
-
-  void _edit(BuildContext context, WidgetRef ref) {
-    showPiggyBankFormDialog(context: context, ref: ref, piggyBank: piggyBank);
-  }
-
-  void _openTransactions(BuildContext context) {
-    final linkedAccountNames = piggyBank.accounts.map((a) => a.name).toList();
-    if (linkedAccountNames.isEmpty) {
-      context.go(TransactionsRoute.location());
-      return;
-    }
-    context.go(TransactionsRoute.location(accounts: linkedAccountNames));
-  }
+  const _JarSheet({required this.jarId, required this.index});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = context.colors;
-    final l10n = context.l10n;
-    final format = ref.watch(localeFormattingProvider);
-    final progress = piggyBank.targetAmount > 0
-        ? piggyBank.currentAmount / piggyBank.targetAmount
-        : 0.0;
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: () => _openTransactions(context),
-        child: Container(
-          decoration: BoxDecoration(
-            color: colors.surface,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: colors.border),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Icon(
-                      LucideIcons.piggyBank,
-                      size: 18,
-                      color: colors.accent.acc,
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        piggyBank.name,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
-                        ),
-                      ),
-                    ),
-                    EntityHeaderActions(
-                      onEdit: () => _edit(context, ref),
-                      onDelete: () => _delete(context, ref),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  l10n.piggyBankProgress(
-                    format.formatMoney(
-                      piggyBank.currentAmount,
-                      piggyBank.currencySymbol,
-                    ),
-                    format.formatMoney(
-                      piggyBank.targetAmount,
-                      piggyBank.currencySymbol,
-                    ),
-                  ),
-                  style: const TextStyle(
-                    fontFamily: 'Roboto Slab',
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(
-                    value: progress.clamp(0.0, 1.0),
-                    minHeight: 8,
-                    backgroundColor: colors.surface2,
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      colors.accent.acc,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                if (piggyBank.percentage != null)
-                  Text(
-                    '${piggyBank.percentage}%',
-                    style: TextStyle(color: colors.text2, fontSize: 12),
-                  ),
-                if (piggyBank.accounts.isNotEmpty) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    piggyBank.accounts.map((a) => a.name).join(', '),
-                    style: TextStyle(color: colors.text3, fontSize: 12),
-                  ),
-                ],
-                if (piggyBank.targetDate != null) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    '${l10n.targetDate}: ${format.formatMediumDate(piggyBank.targetDate!)}',
-                    style: TextStyle(color: colors.text3, fontSize: 12),
-                  ),
-                ],
-              ],
-            ),
-          ),
+    final jars = ref.watch(piggyBanksProvider).value ?? const <PiggyBank>[];
+    final at = jars.indexWhere((p) => p.id == jarId);
+    if (at < 0) {
+      // Deleted from inside the sheet: nothing left to show.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) Navigator.of(context).pop();
+      });
+      return const SizedBox.shrink();
+    }
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: jarDetailFor(
+          context,
+          ref,
+          jars[at],
+          index,
+          onClose: () => Navigator.of(context).pop(),
         ),
       ),
     );
   }
 }
 
-class _PiggyBankCompactRow extends _PiggyBankCard {
-  const _PiggyBankCompactRow({required super.piggyBank});
+Future<void> moveJarMoney(
+  BuildContext context,
+  WidgetRef ref,
+  PiggyBank piggyBank, {
+  required bool adding,
+}) async {
+  final l10n = context.l10n;
+  final amount = await showJarAmountDialog(
+    context,
+    title: adding ? l10n.jarAddMoney : l10n.jarTakeOut,
+    max: adding ? null : piggyBank.currentAmount,
+  );
+  if (amount == null) return;
+  try {
+    final after = jarAmountsAfter(piggyBank, adding ? amount : -amount);
+    final input = PiggyBankInput(
+      name: piggyBank.name,
+      targetAmount: piggyBank.targetAmount,
+      currencyCode: piggyBank.currencyCode,
+      accountIds: piggyBank.accounts.map((a) => a.accountId).toList(),
+      startDate: piggyBank.startDate,
+      targetDate: piggyBank.targetDate,
+      notes: piggyBank.notes,
+      objectGroupTitle: piggyBank.objectGroupTitle,
+      currentAmounts: after,
+    );
+    await ref.read(apiServiceProvider)?.updatePiggyBank(piggyBank.id, input);
+    final payload = {
+      'piggyBankId': piggyBank.id,
+      'name': piggyBank.name,
+      'targetAmount': piggyBank.targetAmount,
+      'currencyCode': piggyBank.currencyCode,
+      'accountIds': input.accountIds,
+      'startDate': piggyBank.startDate.toIso8601String(),
+      'targetDate': piggyBank.targetDate?.toIso8601String(),
+      'notes': piggyBank.notes,
+      'objectGroupTitle': piggyBank.objectGroupTitle,
+    };
+    ref
+        .read(undoHistoryProvider.notifier)
+        .record(
+          title: 'Piggy bank updated',
+          details: 'Updated piggy bank "${piggyBank.name}"',
+          type: UndoActionType.piggyBankUpdate,
+          undoPayload: {
+            ...payload,
+            'currentAmounts': jarAmountsAfter(piggyBank, 0),
+          },
+          redoPayload: {...payload, 'currentAmounts': after},
+        );
+    ref.invalidate(piggyBanksProvider);
+    ref.invalidate(piggyBankEventsProvider);
+    if (context.mounted) showInfoToast(context, l10n.jarUpdated);
+  } catch (e) {
+    if (context.mounted) {
+      reportError(context, l10n.jarUpdateFailed(readableError(e)), error: e);
+    }
+  }
+}
+
+Future<void> deleteJar(
+  BuildContext context,
+  WidgetRef ref,
+  PiggyBank piggyBank,
+) async {
+  final l10n = context.l10n;
+  final confirmed = await showConfirmationDialog(
+    context: context,
+    title: l10n.deletePiggyBank,
+    message: l10n.deletePiggyBankConfirmBody(piggyBank.name),
+    confirmLabel: l10n.delete,
+  );
+  if (confirmed != true) return;
+
+  try {
+    final service = ref.read(apiServiceProvider);
+    await service?.deletePiggyBank(piggyBank.id);
+    ref
+        .read(undoHistoryProvider.notifier)
+        .record(
+          title: 'Piggy bank deleted',
+          details: 'Deleted piggy bank "${piggyBank.name}"',
+          type: UndoActionType.piggyBankDelete,
+          undoPayload: {
+            'name': piggyBank.name,
+            'targetAmount': piggyBank.targetAmount,
+            'currencyCode': piggyBank.currencyCode,
+            'accountIds': piggyBank.accounts.map((a) => a.accountId).toList(),
+            'startDate': piggyBank.startDate.toIso8601String(),
+            'targetDate': piggyBank.targetDate?.toIso8601String(),
+            'notes': piggyBank.notes,
+            'objectGroupTitle': piggyBank.objectGroupTitle,
+          },
+          redoPayload: {'piggyBankId': piggyBank.id},
+        );
+    ref.invalidate(piggyBanksProvider);
+    if (context.mounted) {
+      showInfoToast(context, l10n.piggyBankDeleted(piggyBank.name));
+    }
+  } catch (e) {
+    if (context.mounted) {
+      reportError(
+        context,
+        l10n.failedToDeletePiggyBank(readableError(e)),
+        error: e,
+      );
+    }
+  }
+}
+
+void editJar(BuildContext context, WidgetRef ref, PiggyBank piggyBank) {
+  showPiggyBankFormDialog(context: context, ref: ref, piggyBank: piggyBank);
+}
+
+void openJarTransactions(BuildContext context, PiggyBank piggyBank) {
+  final linkedAccountNames = piggyBank.accounts.map((a) => a.name).toList();
+  if (linkedAccountNames.isEmpty) {
+    context.go(TransactionsRoute.location());
+    return;
+  }
+  context.go(TransactionsRoute.location(accounts: linkedAccountNames));
+}
+
+class _RaccoonNote extends ConsumerWidget {
+  const _RaccoonNote();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final piggyBanks = ref.watch(piggyBanksProvider).value ?? const [];
+    final nearest = jarNearestFull(piggyBanks, DateTime.now());
+    if (nearest == null) return const SizedBox.shrink();
+
+    final colors = context.colors;
+    final l10n = context.l10n;
+    final format = ref.watch(localeFormattingProvider);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Image.asset(
+          'assets/fireraccoon_logo.png',
+          width: 64,
+          height: 64,
+          excludeFromSemantics: true,
+        ),
+        const SizedBox(width: 10),
+        Flexible(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            decoration: BoxDecoration(
+              color: colors.surface,
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(22),
+                topRight: Radius.circular(22),
+                bottomRight: Radius.circular(22),
+                bottomLeft: Radius.circular(6),
+              ),
+              border: Border.all(color: colors.border, width: 1.5),
+            ),
+            child: Text(
+              l10n.jarRaccoonNote(
+                nearest.jar.name,
+                nearest.percent,
+                nearest.months,
+                format.formatMoney(
+                  nearest.monthlyPace,
+                  nearest.jar.currencySymbol,
+                  decimalDigits: 0,
+                ),
+              ),
+              style: TextStyle(color: colors.text, fontSize: 15),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _JarsSummary extends ConsumerWidget {
+  final List<PiggyBank> piggyBanks;
+
+  const _JarsSummary({required this.piggyBanks});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final format = ref.watch(localeFormattingProvider);
+    final l10n = context.l10n;
+    final lines = [
+      for (final t in jarTotals(piggyBanks).values)
+        l10n.jarsSummary(
+          format.formatMoney(t.saved, t.symbol),
+          format.formatMoney(t.target, t.symbol),
+          piggyBanks.length,
+        ),
+    ];
+    return Text(
+      lines.join('\n'),
+      style: TextStyle(color: context.colors.text2, fontSize: 15),
+    );
+  }
+}
+
+class _PiggyBankCard extends ConsumerWidget {
+  final PiggyBank piggyBank;
+  final int index;
+  final VoidCallback onOpen;
+
+  const _PiggyBankCard({
+    required this.piggyBank,
+    required this.index,
+    required this.onOpen,
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return JarCard(
+      piggyBank: piggyBank,
+      index: index,
+      onAddMoney: () => moveJarMoney(context, ref, piggyBank, adding: true),
+      onTakeOut: () => moveJarMoney(context, ref, piggyBank, adding: false),
+      onTap: onOpen,
+      onEdit: () => editJar(context, ref, piggyBank),
+      onDelete: () => deleteJar(context, ref, piggyBank),
+    );
+  }
+}
+
+class _PiggyBankCompactRow extends ConsumerWidget {
+  final PiggyBank piggyBank;
+  final VoidCallback onOpen;
+
+  const _PiggyBankCompactRow({required this.piggyBank, required this.onOpen});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -283,7 +466,7 @@ class _PiggyBankCompactRow extends _PiggyBankCard {
       color: Colors.transparent,
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: () => _openTransactions(context),
+        onTap: onOpen,
         child: Container(
           decoration: BoxDecoration(
             color: colors.surface,
@@ -321,8 +504,8 @@ class _PiggyBankCompactRow extends _PiggyBankCard {
                 ),
               ),
               EntityHeaderActions(
-                onEdit: () => _edit(context, ref),
-                onDelete: () => _delete(context, ref),
+                onEdit: () => editJar(context, ref, piggyBank),
+                onDelete: () => deleteJar(context, ref, piggyBank),
               ),
             ],
           ),

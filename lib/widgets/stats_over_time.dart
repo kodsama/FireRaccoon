@@ -743,7 +743,7 @@ class StatsSeriesTable extends StatelessWidget {
       if (showNet) (l10n.netFlow, kStatsNetColor, (bucket) => bucket.net),
     ];
     const money = TextStyle(
-      fontFamily: 'Roboto Slab',
+      fontFamily: AppTypography.figureFont,
       fontWeight: FontWeight.w600,
     );
     String amount(double value) => format.formatMoney(value, currency);

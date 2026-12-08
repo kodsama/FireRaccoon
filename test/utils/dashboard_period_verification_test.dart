@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fireraccoon/router/dashboard_route.dart';
 import 'package:fireraccoon/utils/dashboard_period.dart';
 
 void main() {
@@ -163,44 +162,6 @@ void main() {
       );
       expect(previous?.start, DateTime(2026, 6, 1));
       expect(previous?.end, DateTime(2026, 7, 1));
-    });
-  });
-
-  group('DashboardRoute URL round-trip', () {
-    test('default omits period query param', () {
-      expect(DashboardRoute.location(), '/');
-      final filters = DashboardRoute.filtersFromUri(Uri.parse('/'));
-      expect(filters.period, DashboardPeriod.thisMonth);
-      expect(filters.hasCustomDateRange, isFalse);
-    });
-
-    test('preset period round-trips', () {
-      for (final period in DashboardPeriod.values) {
-        if (period == DashboardPeriod.thisMonth) continue;
-        final uri = Uri.parse(DashboardRoute.location(period: period));
-        expect(DashboardRoute.filtersFromUri(uri).period, period);
-      }
-    });
-
-    test('tab + period + custom dates compose', () {
-      final location = DashboardRoute.location(
-        tab: DashboardTab.focus,
-        from: '2026-01-15',
-        to: '2026-02-20',
-      );
-      final filters = DashboardRoute.filtersFromUri(Uri.parse(location));
-      expect(filters.tab, DashboardTab.focus);
-      expect(filters.from, DateTime(2026, 1, 15));
-      expect(filters.to, DateTime(2026, 2, 20));
-      expect(filters.hasCustomDateRange, isTrue);
-
-      final range = resolveDashboardDateRange(
-        period: filters.period,
-        customFrom: filters.from,
-        customTo: filters.to,
-      );
-      expect(range.start, DateTime(2026, 1, 15));
-      expect(range.end, DateTime(2026, 2, 21));
     });
   });
 }

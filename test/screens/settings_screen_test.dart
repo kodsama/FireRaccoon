@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_secure_storage/test/test_flutter_secure_storage_platform.dart';
 import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage_platform_interface.dart';
 import 'package:fireraccoon/providers/auth_provider.dart';
+import 'package:fireraccoon/providers/theme_provider.dart';
 import 'package:fireraccoon/screens/settings_screen.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -52,6 +53,64 @@ void main() {
 
     switchWidget = tester.widget(switchFinder);
     expect(switchWidget.value, true);
+  });
+
+  testWidgets('SettingsScreen puts cards in two columns when wide only', (
+    tester,
+  ) async {
+    addTearDown(tester.view.resetPhysicalSize);
+    tester.view.devicePixelRatio = 1.0;
+
+    Future<List<double>> lefts() async {
+      await tester.pumpWidget(
+        await buildScreenTestApp(child: const SettingsScreen()),
+      );
+      await tester.pumpAndSettle();
+      return [
+        tester.getTopLeft(find.text('Make it yours')).dx,
+        tester.getTopLeft(find.text('Language and formats')).dx,
+      ];
+    }
+
+    tester.view.physicalSize = const Size(1500, 1800);
+    final wide = await lefts();
+    expect(wide[1], greaterThan(wide[0] + 300));
+
+    tester.view.physicalSize = const Size(700, 1800);
+    final narrow = await lefts();
+    expect(narrow[1], narrow[0]);
+  });
+
+  testWidgets('SettingsScreen names each section once', (tester) async {
+    addTearDown(tester.view.resetPhysicalSize);
+    tester.view.devicePixelRatio = 1.0;
+    tester.view.physicalSize = const Size(700, 6000);
+    await tester.pumpWidget(
+      await buildScreenTestApp(child: const SettingsScreen()),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Data & loading'), findsOneWidget);
+    expect(find.text('Advanced'), findsNothing);
+  });
+
+  testWidgets('SettingsScreen enlarges text across the app', (tester) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(child: const SettingsScreen()),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Larger'));
+    await tester.tap(find.text('Larger'));
+    await tester.pumpAndSettle();
+
+    final selector = tester.widget<SegmentedButton<AppTextSize>>(
+      find.byType(SegmentedButton<AppTextSize>),
+    );
+    expect(selector.selected, {AppTextSize.larger});
   });
 
   testWidgets('SettingsScreen opens theme style picker', (tester) async {

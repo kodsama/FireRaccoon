@@ -1,14 +1,13 @@
+import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
-import '../router/stats_route.dart';
 import 'data_providers.dart';
 import 'people_providers.dart';
+import '../router/stats_route.dart';
 
 typedef TransactionAnalyticsKey = ({
-  ExpensePeriod period,
-  DateTime? from,
-  DateTime? to,
+  PeriodSelection period,
   TransactionTypeFilter type,
   String? account,
 });
@@ -53,45 +52,26 @@ class TransactionListFilterKey {
 /// only narrow what was fetched. Accounts are one of those, since the fetch
 /// narrows to an account on the device anyway.
 class StatsScope {
-  final ExpensePeriod period;
-  final DateTime? from;
-  final DateTime? to;
+  final PeriodSelection period;
   final Set<TransactionTypeFilter> types;
 
-  const StatsScope({
-    required this.period,
-    required this.from,
-    required this.to,
-    required this.types,
-  });
+  const StatsScope({required this.period, required this.types});
 
   TransactionAnalyticsKey keyFor(TransactionTypeFilter type) =>
-      (period: period, from: from, to: to, type: type, account: null);
+      (period: period, type: type, account: null);
 
   @override
   bool operator ==(Object other) =>
       other is StatsScope &&
       other.period == period &&
-      other.from == from &&
-      other.to == to &&
       _sameSet(other.types, types);
 
   @override
-  int get hashCode =>
-      Object.hash(period, from, to, Object.hashAllUnordered(types));
-}
-
-extension StatsRouteFiltersScope on StatsRouteFilters {
-  StatsScope get scope =>
-      StatsScope(period: period, from: from, to: to, types: types);
+  int get hashCode => Object.hash(period, Object.hashAllUnordered(types));
 }
 
 DateRangeBounds _dateRangeForKey(TransactionAnalyticsKey key) =>
-    resolveExpenseDateRange(
-      period: key.period,
-      customFrom: key.from,
-      customTo: key.to,
-    );
+    key.period.range(reference: clock.now());
 
 /// Fetches only the transactions needed for the active analytics filters.
 final scopedTransactionsProvider =

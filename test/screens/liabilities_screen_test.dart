@@ -1,9 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fireraccoon/models/account.dart';
+import 'package:fireraccoon/router/liabilities_route.dart';
 import 'package:fireraccoon/screens/liabilities_screen.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 import '../helpers/mock_firefly_service.dart';
 import '../helpers/screen_test_app.dart';
+import '../helpers/test_data.dart';
 
 void main() {
   testWidgets('LiabilitiesScreen hides inactive liabilities by default', (
@@ -90,5 +92,118 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Amex Credit Card'), findsWidgets);
+  });
+
+  testWidgets('LiabilitiesScreen shows a payoff planner on a loan card', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final loan = Account(
+      id: '4',
+      name: 'Student loan',
+      type: 'liability',
+      role: 'defaultAsset',
+      liabilityType: 'loan',
+      currentBalance: -98400,
+      currencySymbol: 'kr',
+      currencyCode: 'SEK',
+      openingBalance: -160000,
+      interest: 1.5,
+      interestPeriod: 'yearly',
+    );
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const LiabilitiesScreen(),
+        fireflyService: FakeFireflyService(accounts: [loan]),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pay a little extra each month'), findsOneWidget);
+    expect(find.text('You owe'), findsOneWidget);
+  });
+
+  testWidgets('LiabilitiesScreen lists recent rows for the selected loan', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final loan = Account(
+      id: '4',
+      name: 'Student loan',
+      type: 'liability',
+      role: 'defaultAsset',
+      liabilityType: 'loan',
+      currentBalance: -98400,
+      currencySymbol: 'kr',
+      currencyCode: 'SEK',
+    );
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const LiabilitiesScreen(),
+        initialLocation: LiabilitiesRoute.location(account: 'Student loan'),
+        fireflyService: FakeFireflyService(
+          accounts: [loan],
+          accountTransactionPages: {
+            '4': {
+              1: TransactionPageResult(
+                transactions: [sampleTransactions.first],
+                currentPage: 1,
+                totalPages: 1,
+                total: 1,
+              ),
+            },
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Salary'), findsOneWidget);
+  });
+
+  testWidgets('LiabilitiesScreen keeps rows hidden until a loan is selected', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final loan = Account(
+      id: '4',
+      name: 'Student loan',
+      type: 'liability',
+      role: 'defaultAsset',
+      liabilityType: 'loan',
+      currentBalance: -98400,
+      currencySymbol: 'kr',
+      currencyCode: 'SEK',
+    );
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const LiabilitiesScreen(),
+        fireflyService: FakeFireflyService(
+          accounts: [loan],
+          accountTransactionPages: {
+            '4': {
+              1: TransactionPageResult(
+                transactions: [sampleTransactions.first],
+                currentPage: 1,
+                totalPages: 1,
+                total: 1,
+              ),
+            },
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Salary'), findsNothing);
   });
 }

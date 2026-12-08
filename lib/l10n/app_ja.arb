@@ -9,6 +9,8 @@
   "navAccounts": "口座",
   "navTransactions": "取引",
   "navBudgets": "予算",
+  "navPayees": "支払先",
+  "navCategoriesTags": "カテゴリとタグ",
   "navSubscriptions": "サブスクリプションと定期取引",
   "navPiggyBanks": "貯金箱",
   "navLiabilities": "負債",
@@ -23,6 +25,10 @@
   "fireflyDisconnected": "Firefly III · 未接続",
   "fireflyConnectionChecking": "Firefly III · 確認中…",
   "settingsTitle": "設定",
+  "settingsSubtitle": "自分好みに整えて、快適に使い続けましょう",
+  "makeItYours": "自分好みにする",
+  "languageAndFormats": "言語と表示形式",
+  "historySection": "履歴",
   "appVersion": "バージョン {version}",
   "language": "言語",
   "selectLanguage": "言語を選択",
@@ -70,6 +76,33 @@
   "appearance": "外観",
   "raccoonMode": "アライグマモード",
   "themeStyle": "テーマスタイル",
+  "navGroupMoney": "あなたのお金",
+  "navGroupPlaces": "お金の置き場所",
+  "navGroupTidy": "整理整頓",
+  "navTabHome": "ホーム",
+  "navTabActivity": "アクティビティ",
+  "navTabMore": "その他",
+  "moreNote": "そのほかはここにあります。タイルを長押しすると、タブバーに固定できます。",
+  "moreStatusLowPoint": "最低残高 {amount}",
+  "moreStatusNet": "純資産 {amount}",
+  "moreStatusOwe": "残債 {amount}",
+  "moreStatusPutAside": "{amount} を積立中",
+  "moreStatusBudgets": "{spent} / {budgeted}",
+  "moreStatusSubscriptions": "{count, plural, =1{1件のサブスクリプション} other{{count}件のサブスクリプション}}",
+  "moreStatusPayees": "{count, plural, =1{1件の支払先} other{{count}件の支払先}}",
+  "moreStatusCategories": "カテゴリ{categories}件、タグ{tags}件",
+  "moreStatusHistory": "元に戻す・やり直し",
+  "moreStatusSettings": "形式、サーバー、バックアップ",
+  "navTabAdd": "取引を追加",
+  "greetingMorning": "おはようございます",
+  "greetingAfternoon": "こんにちは",
+  "greetingEvening": "こんばんは",
+  "addButton": "追加",
+  "textSize": "文字サイズ",
+  "textSizeSubtitle": "すべての文字を大きくします。レイアウトは自動で調整されます。",
+  "textSizeStandard": "標準",
+  "textSizeLarge": "大",
+  "textSizeLarger": "特大",
   "themeStyleSubtitle": "パレット、アクセントカラー、明るさを選択します。変更はすぐに反映されます。",
   "systemDefault": "システムのデフォルト",
   "themeBrightness": "明るさ",
@@ -162,8 +195,6 @@
       }
     }
   },
-  "snatchedFunds": "ゲットした資金",
-  "burntCash": "使い切った現金",
   "stash": "隠し場所",
   "snatched": "ゲット",
   "burnt": "消費",
@@ -266,6 +297,45 @@
   "saved": "貯蓄",
   "cashFlow": "キャッシュフロー",
   "whereMoneyGoes": "お金の行き先",
+  "moneyFlowTitle": "お金の出どころと行き先",
+  "pulseSafeToSpend": "使える金額",
+  "pulsePerDay": "1日 {amount}",
+  "pulseUntil": "{date} まで、{days, plural, other{あと {days} 日}}",
+  "pulseEverydayAccount": "普段使いの口座",
+  "pulseSavedInJar": "貯金箱に {amount} 貯まっています",
+  "pulseSafeHero": "{date} まで 1日 {amount} 使えます",
+  "pulseNextDays": "{days, plural, other{今後 {days} 日間}}",
+  "pulseBudgets": "今月の予算",
+  "pulseBudgetsOnTrack": "{total} 件中 {within} 件が順調",
+  "pulseBudgetsOver": "{count, plural, other{{count} 件が上限超え}}",
+  "pulseBudgetsAllWithin": "すべて上限内",
+  "pulseLowestPoint": "今後の最低残高",
+  "pulseLowestOn": "{date}",
+  "pulseBelowZeroOn": "{date} からマイナス",
+  "moneyFlowCameIn": "入ったお金",
+  "moneyFlowWentOut": "出たお金",
+  "moneyFlowKept": "残したお金",
+  "moneyFlowFromReserves": "貯金から",
+  "moneyFlowEverythingElse": "その他",
+  "moneyFlowCameInFrom": "入ってきた先",
+  "moneyFlowWentOutTo": "出ていった先",
+  "moneyFlowEmpty": "この期間の入出金はありません。",
+  "moneyFlowSummary": "{cameIn} が入り、{wentOut} が出ました。",
+  "moneyFlowEverything": "すべて",
+  "moneyFlowShareIn": "入ってきたお金の{percent}%",
+  "moneyFlowShareOut": "使ったお金の{percent}%",
+  "moneyFlowShareKept": "入ってきたお金のうち{percent}%が手元に残りました",
+  "moneyFlowLastSixMonths": "直近6か月",
+  "moneyFlowWhatIsInside": "内訳",
+  "moneyFlowSeeTransactions": "{count}件の取引を見る",
+  "moneyFlowSortTransactions": "{count}件の取引を分類する",
+  "moneyFlowAverageNote": "{count}件・平均{average}",
+  "moneyFlowVsUsualSame": "いつも通り",
+  "moneyFlowVsUsualUp": "いつもより{percent}%多い",
+  "moneyFlowVsUsualDown": "いつもより{percent}%少ない",
+  "moneyFlowVsPreviousSame": "前と同じくらい",
+  "moneyFlowVsPreviousUp": "前より{percent}%多い",
+  "moneyFlowVsPreviousDown": "前より{percent}%少ない",
   "noSpendingThisMonth": "今月はまだ支出がありません",
   "recentActivity": "最近のアクティビティ",
   "viewAll": "すべて表示",
@@ -415,6 +485,26 @@
     }
   },
   "prognosisCurrentBalance": "現在残高",
+  "aheadTitle": "今後の見通し",
+  "aheadCushionTitle": "クッション",
+  "aheadCushionHint": "これ以下にしたくない残高です。",
+  "aheadCushionBelow": "クッションを下回ります",
+  "aheadCushionAbove": "クッションを上回ったままです",
+  "aheadCushionLine": "クッション、{amount}",
+  "aheadWhatIfTitle": "もしも?",
+  "aheadWhatIfHint": "金額を入れると線がどう変わるか見られます。保存はされません。",
+  "aheadWhatIfAmount": "金額",
+  "aheadWhatIfSignHint": "出ていくお金はマイナスで入力します。",
+  "aheadWhatIfOnce": "1回だけ",
+  "aheadWhatIfMonthly": "毎月",
+  "aheadWhatIfResult": "最低点は{base}ではなく{low}になります。最終残高は{end}です。",
+  "aheadWhatIfClear": "クリア",
+  "aheadJarsTitle": "いま貯めている貯金箱",
+  "aheadJarProgress": "{target}のうち{saved}",
+  "aheadJarReadyBy": "{date}までに完了",
+  "aheadCushionField": "クッション",
+  "prognosisLowestPoint": "最低残高",
+  "prognosisWhereItEnds": "期末の残高",
   "prognosisPredictedBalances": "予測残高",
   "noChangeVsLastMonth": "先月と変化なし",
   "newActivityThisMonth": "今月の新しいアクティビティ",
@@ -478,6 +568,71 @@
   },
   "name": "名前",
   "transactionsTitle": "取引",
+  "activityTitle": "アクティビティ",
+  "comingUpCount": "今後: {count}",
+  "needsCategoryChip": "カテゴリーが未設定",
+  "serverSetupTitle": "こんにちは！セットアップを始めましょう",
+  "serverSetupSubtitle": "3つの手順で FireRaccoon が使えるようになります。",
+  "serverSetupStepFirefly": "1. Firefly III",
+  "serverSetupStepYou": "2. あなた",
+  "serverSetupStepLock": "3. ロック",
+  "serverSetupFireflyUrl": "Firefly III の URL",
+  "serverSetupTokenLabel": "Firefly のパーソナルアクセストークン",
+  "serverSetupTokenHint": "Firefly の「オプション」「プロフィール」から貼り付けます",
+  "serverSetupAdminName": "管理者名",
+  "serverSetupAdminPassword": "管理者パスワード",
+  "serverSetupAdminPasswordHint": "10文字以上",
+  "serverSetupDataPassword": "データパスワード",
+  "serverSetupDataPasswordHint": "この端末上のデータを保護します。控えておいてください。復元はできません。",
+  "serverSetupSubmit": "管理者を作成して接続",
+  "serverSetupInsecureTitle": "安全でない HTTP を許可",
+  "serverSetupInsecureHint": "自分のネットワーク上のサーバーにのみ使用してください",
+  "serverShowPassword": "パスワードを表示",
+  "serverHidePassword": "パスワードを隠す",
+  "serverUnlockUnreachable": "サーバーに接続できませんでした: {error}",
+  "serverUnlockLockedTitle": "ストレージはロックされています",
+  "serverUnlockLockedBody": "このサーバーで暗号化されたデータが見つかりました。Docker Compose（またはシークレット）の DATA_PASSWORD にストレージパスワードを設定し、コンテナを再起動してください。その後は、各ユーザーは自分のアカウントのパスワードだけでサインインできます。",
+  "serverUnlockShowEmergency": "緊急アンロック（管理者用）",
+  "serverUnlockHideEmergency": "緊急アンロックを隠す",
+  "serverUnlockEmergencyHint": "このプロセスだけをアンロックします。次回の再起動で再び必要にならないよう、DATA_PASSWORD の設定をおすすめします。",
+  "serverUnlockStoragePassword": "ストレージパスワード",
+  "serverUnlockOnce": "一度だけアンロック",
+  "serverUnlockCreateTitle": "暗号化ストレージを作成",
+  "serverUnlockCreateBody": "暗号化されたデータは見つかりませんでした。ストレージパスワードを決め、Compose の DATA_PASSWORD に同じ値を設定すると、再起動時に自動でアンロックされます。以降、ユーザーが入力するのはアカウントのパスワードだけです。",
+  "serverUnlockNewPassword": "新しいストレージパスワード",
+  "serverUnlockNewPasswordHint": "10文字以上",
+  "serverUnlockConfirm": "パスワードを確認",
+  "serverUnlockCreate": "ストレージを作成",
+  "serverUnlockFirstTime": "初めてですか？ストレージを作成",
+  "serverUnlockHaveStorage": "ストレージは既にあります",
+  "serverUnlockCreateLinkBody": "ストレージのパスワードを選んでください。次に Compose で同じ値を DATA_PASSWORD に設定すると、再起動時に自動でロックが解除されます。その後、ユーザーはアカウントのパスワードだけを入力します。",
+  "categoriesNeedCategory": "{count, plural, other{カテゴリーが必要な取引が{count}件あります。}}",
+  "categoriesSortIt": "整理する",
+  "raccoonNoteTagTidy": "整理しよう",
+  "raccoonNoteTagPace": "ペースに注意",
+  "raccoonNoteTagJar": "もう少し",
+  "raccoonNoteTidyBody": "整理すると、ここのすべての数字がより正確になります。",
+  "raccoonNoteSortNow": "今すぐ整理",
+  "raccoonNoteJarTitle": "{name}の{percent}%が貯まりました",
+  "raccoonNoteJarBody": "目標まであと{amount}です。",
+  "raccoonNoteJarCta": "貯金箱を見る",
+  "raccoonNotePaceTitle": "支出が月のペースを超えています",
+  "raccoonNotePaceBody": "これまでの月の進み具合より{amount}多く使っています。",
+  "raccoonNotePaceCta": "予算を開く",
+  "raccoonNoteCounter": "次のメモ、{index}件目（全{total}件）",
+  "categoriesMoneyOut": "出ていくお金",
+  "categoriesMoneyIn": "入ってくるお金",
+  "categoriesUsual": "いつもは{amount}",
+  "categoryDetailThisMonth": "今月",
+  "categoryDetailUsualMonth": "いつもの月",
+  "categoryDetailSixMonths": "直近6か月",
+  "categoryDetailWhere": "使い道",
+  "categoryDetailLatest": "最近",
+  "categoryDetailTrips": "{count, plural, =1{1回} other{{count}回}}",
+  "categoryDetailSeeAll": "すべて見る（{count}）",
+  "categoryDetailEmpty": "ここにはまだ何もありません。",
+  "categoriesBudgetMonthly": "予算 {amount}/月",
+  "filtersTooltip": "フィルター",
   "filteredBy": "絞り込み: {account}",
   "@filteredBy": {
     "placeholders": {
@@ -491,6 +646,8 @@
   "balanceCheckExpected": "想定残高",
   "balanceCheckStatement": "あなたの残高",
   "balanceCheckStatementHint": "明細書の残高を入力",
+  "accountsBankCheckTitle": "銀行の残高と照合",
+  "accountsBankCheckHint": "銀行アプリに表示されている残高を入力してください。FireRaccoon が記録と比較します。",
   "balanceCheckMatch": "残高が一致しました",
   "balanceCheckDifference": "差額: {amount}",
   "@balanceCheckDifference": {
@@ -723,6 +880,25 @@
   "minimumAmount": "最小金額",
   "maximumAmount": "最大金額",
   "startDate": "開始日",
+  "nextPayment": "次の支払い",
+  "payeeSortLabel": "並べ替え",
+  "payeeSortSpent": "支出が多い順",
+  "payeeSortRecent": "新しい順",
+  "payeeSortName": "五十音順",
+  "payeePayments": "{count, plural, other{{count}件の支払い}}",
+  "payeeLastPaid": "最後の支払い {date}",
+  "payeeEachTime": "1回あたり",
+  "payeeUsualCategory": "よく使う分類",
+  "payeeNeedsCategory": "分類が必要です",
+  "payeeRecent": "最近の支払い",
+  "payeeNoPayments": "まだ支払いはありません",
+  "payeeSeeTransactions": "取引を見る",
+  "payeeMonthly": "月ごとの支出",
+  "subscriptionsEveryMonth": "毎月",
+  "subscriptionsEveryYear": "毎年",
+  "subscriptionsActiveCount": "{count, plural, other{{count}件のサブスクリプション}}",
+  "subscriptionsCalendarTitle": "{month}、日ごと",
+  "subscriptionsCalendarLegend": "支出",
   "repeats": "繰り返し",
   "skip": "スキップ",
   "skipHelp": "スキップを使って隔月（スキップ = 1）などの間隔を設定できます。",
@@ -752,6 +928,16 @@
   "tabRecurringTransactions": "定期取引",
   "badgeSubscription": "サブスクリプション",
   "badgeRecurringTransaction": "定期取引",
+  "subscriptionsShowLabel": "表示",
+  "subscriptionsFilterSubscriptions": "サブスクリプション",
+  "subscriptionsFilterRepeating": "定期取引",
+  "subscriptionsWriteAheadFootnote": "定期取引は{count}日先まで台帳に書き込まれます。設定で変更できます。",
+  "subscriptionsWriteAheadOffFootnote": "定期取引は先行して書き込まれていません。設定で変更できます。",
+  "recurringTransactionPause": "一時停止",
+  "recurringTransactionResume": "再開",
+  "recurringTransactionPaused": "一時停止中",
+  "recurringTransactionPausedMessage": "定期取引「{name}」を一時停止しました。",
+  "recurringTransactionResumedMessage": "定期取引「{name}」を再開しました。",
   "addSubscription": "サブスクリプション",
   "addRecurringTransaction": "定期",
   "noSubscriptionsOrRecurrencesFound": "サブスクリプションまたは定期取引が見つかりません。",
@@ -897,6 +1083,28 @@
   "accountGroupLiabilities": "負債",
   "selectAtLeastOneAccount": "少なくとも 1 つの口座を選択してください。",
   "piggyBankProgress": "{current} / {target}",
+  "jarsSummary": "{target}のうち{saved}を貯金中、{count}個の貯金箱",
+  "jarFull": "満タン",
+  "jarAddMoney": "お金を入れる",
+  "jarTakeOut": "お金を出す",
+  "jarUpdated": "貯金箱を更新しました。",
+  "jarUpdateFailed": "貯金箱を更新できませんでした: {error}",
+  "jarFilledIn": "{month}に満額",
+  "jarNoPace": "まだ貯めるペースがありません",
+  "jarPace": "ペース",
+  "jarGoal": "目標",
+  "jarSavedSoFar": "貯金額",
+  "jarLeftToSave": "あと必要な額",
+  "jarMonthlyAmount": "月{amount}",
+  "jarMovesTitle": "入出金",
+  "jarNoMoves": "まだ入出金はありません。",
+  "jarMoveIn": "貯金箱に入れた",
+  "jarMoveOut": "取り出した",
+  "jarShowTransactions": "取引を表示",
+  "jarHistoryUnavailable": "入出金を読み込めませんでした: {error}",
+  "jarChartLabel": "{name}: {target}のうち{saved}",
+  "jarClosePanel": "閉じる",
+  "jarRaccoonNote": "{name}は{percent}%たまりました。{months, plural, =1{あと1か月} other{あと{months}か月}}で{amount}ずつ、それで完了です。",
   "@piggyBankProgress": {
     "placeholders": {
       "current": {
@@ -927,6 +1135,64 @@
       }
     }
   },
+  "budgetSuggestionsTitle": "判断が必要な項目",
+  "budgetSuggestionsSubtitle": "アライグマが見つけたパターンです。ワンタップで対応するか、そのままにできます。",
+  "budgetSuggestionRaiseTitle": "直近{window}か月のうち{months}か月で上限を超過",
+  "@budgetSuggestionRaiseTitle": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionRaiseBody": "平均支出は{average}で、上限は{limit}です。守れる上限のほうが、いつも超える上限より役に立ちます。",
+  "@budgetSuggestionRaiseBody": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerTitle": "直近{window}か月、上限の{percent}を超えたことはありません",
+  "@budgetSuggestionLowerTitle": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerBody": "最も多かった月は{peak}で、上限は{limit}です。上限を下げれば、リスクはほとんどなく毎月{freed}浮きます。",
+  "@budgetSuggestionLowerBody": {
+    "placeholders": {
+      "peak": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "freed": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionAccept": "{amount}に設定",
+  "@budgetSuggestionAccept": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLeave": "そのままにする",
   "failedToDeleteBudget": "予算の削除に失敗しました: {error}",
   "@failedToDeleteBudget": {
     "placeholders": {
@@ -953,6 +1219,73 @@
     }
   },
   "leftInBudget": "残り {amount}",
+  "budgetPaceAhead": "ペースが速い",
+  "budgetLandsNear": "{amount} 前後になりそう",
+  "budgetPerDayLeft": "1日あたり残り {amount}",
+  "budgetTodayMark": "期間の中での今日の位置",
+  "budgetYearTitle": "今年これまで",
+  "budgetYearSummary": "今年は{total}回中{within}回が上限内",
+  "@budgetYearSummary": {
+    "placeholders": {
+      "within": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetYearLegendUnder": "90%未満",
+  "budgetYearLegendNear": "90〜100%",
+  "budgetYearLegendOver": "上限超過",
+  "budgetYearBudgetColumn": "予算",
+  "budgetYearTotalColumn": "年間",
+  "budgetYearCurrentMonthNote": "枠で囲んだ月はまだ終わっていないため、集計に含めていません。",
+  "budgetOverInMonths": "{total}か月中{over}か月で超過",
+  "@budgetOverInMonths": {
+    "placeholders": {
+      "over": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetNeverOverThisYear": "今年は一度も超過していません",
+  "budgetMonthBarsTitle": "今年の毎月、上限との比較",
+  "budgetMonthBarsLimitNote": "各バーの目盛りはその月の上限です。",
+  "budgetMonthBarTooltip": "{month}: {limit}中{spent}",
+  "@budgetMonthBarTooltip": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetYearCellLabel": "{name}、{month}: {percent}%使用",
+  "@budgetYearCellLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetSummaryTitle": "ここまでの使用額、{period}",
+  "budgetSummaryUsed": "{spent} / {limit}",
+  "budgetSummaryPerDay": "全予算で、1日あたり {amount} まで使えます",
   "@leftInBudget": {
     "placeholders": {
       "amount": {
@@ -988,7 +1321,6 @@
   "budgetCadenceQuarterly": "四半期",
   "budgetCadenceHalfYear": "半年",
   "budgetCadenceYearly": "年",
-  "viewPeriod": "表示期間",
   "budgetAmount": "予算額",
   "editBudget": "予算を編集",
   "createBudget": "予算を作成",
@@ -1026,13 +1358,6 @@
   "allTypes": "すべての種類",
   "expensesFilter": "支出",
   "transfers": "振替",
-  "expensePeriodWeek": "今週",
-  "expensePeriodMonth": "今月",
-  "expensePeriodQuarter": "今四半期",
-  "expensePeriodSemester": "今半期",
-  "expensePeriodYear": "今年",
-  "expensePeriodLastYear": "昨年",
-  "expensePeriodLast3Years": "過去3年",
   "expensePeriodAll": "全期間",
   "dashboardPeriodThisWeek": "今週",
   "dashboardPeriodLastWeek": "先週",
@@ -1046,6 +1371,24 @@
   "dashboardPeriodLast5Years": "過去 5 年",
   "dashboardPeriodLast10Years": "過去 10 年",
   "dashboardPeriodAll": "すべて",
+  "periodPrevious": "前の期間",
+  "periodNext": "次の期間",
+  "periodChoose": "期間を選ぶ",
+  "periodLengthWeek": "週",
+  "periodLengthMonth": "月",
+  "periodLengthQuarter": "四半期",
+  "periodLengthYear": "年",
+  "periodWeekLabel": "{year}年 第{week}週",
+  "@periodWeekLabel": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
   "deltaComparisonPreviousWeek": "前週",
   "deltaComparisonPreviousMonth": "前月",
   "deltaComparisonPreviousQuarter": "前四半期",
@@ -1236,6 +1579,9 @@
   "assetAccount": "資産口座",
   "expenseAccount": "支出口座",
   "expenseLabel": "支出",
+  "tallyIntoJars": "貯金箱へ",
+  "tallyPaymentCount": "{count}件の支払い",
+  "tallyJarMoveCount": "{count}件の入金",
   "transactionTypeDeposit": "入金",
   "transactionTypeWithdrawal": "出金",
   "transactionTypeTransfer": "振替",
@@ -1250,8 +1596,6 @@
       }
     }
   },
-  "defaultPeriod": "デフォルト期間",
-  "defaultPeriodDescription": "ダッシュボード、支出、収入、振替、取引を開いたときに適用されます。",
   "customDateRange": "カスタム範囲",
   "pickDates": "日付を選択",
   "budgetStatusOnTrack": "順調",
@@ -1326,10 +1670,46 @@
     }
   },
   "mcpStatusStarting": "起動中…",
+  "mcpStatusNoKeys": "エージェントキーがまだないため、サーバーは待機中です",
+  "mcpAgentKeys": "エージェントキー",
+  "mcpAgentKeysHint": "エージェントは Firefly III のトークンではなく FireRaccoon のキーで認証します。各キーは作成した人物として動作します。",
+  "mcpNoAgentKeys": "エージェントキーはまだありません",
+  "mcpCreateKey": "キーを作成",
+  "mcpKeyLabel": "ラベル",
+  "mcpKeyLabelHint": "Claude Desktop",
+  "mcpKeyIssuedTitle": "エージェントキーをコピー",
+  "mcpForgetKey": "このキーを忘れる",
+  "mcpPickKeyTitle": "どのキーを使いますか？",
+  "mcpWithoutKey": "キーなし",
+  "mcpShowKey": "キーを表示",
+  "mcpKeyNotRecoverable": "このキーは、キーを読み戻せるようになる前に作成されました。取り消して新しく作成してください。",
+  "mcpKeyIssuedBody": "MCP クライアントの initialize.params.apiKey に貼り付けるか、FIRERACCOON_API_KEY に設定します。この一覧から後でもう一度開けます。",
+  "mcpCopyKey": "コピー",
+  "mcpKeyCopied": "エージェントキーをコピーしました",
+  "mcpRevokeKey": "取り消す",
+  "mcpRevokeKeyTitle": "エージェントキーを取り消しますか？",
+  "mcpRevokeKeyBody": "{label} はすぐに使えなくなり、開いている接続も切断されます。",
+  "mcpKeyCreatedAt": "作成日 {date}",
+  "mcpKeyRevokedAt": "取り消し日 {date}",
+  "mcpServerCredentials": "MCP サーバーの認証情報",
+  "mcpAddress": "アドレス",
+  "mcpNotRunning": "停止中",
+  "mcpAuthParameter": "認証パラメーター",
+  "mcpTransportLabel": "トランスポート",
+  "mcpTransportTcp": "TCP（ローカルホストのみ）",
+  "mcpCopyConnection": "接続情報をコピー",
+  "mcpConnectionCopied": "接続情報をコピーしました",
+  "mcpKeyLastUsedAt": "最終使用日 {date}",
+  "mcpKeyNeverUsed": "未使用",
+  "mcpKeyOwner": "{name}（{role}）として動作",
   "transactionDate": "日付",
   "moreOptions": "その他",
   "foreignAmountLabel": "外貨金額",
   "budgetLabel": "予算",
+  "addedAt": "{time} に追加",
+  "budgetLeftHelper": "{budget}、残り {amount}",
+  "budgetOverHelper": "{budget}、{amount} 超過",
+  "budgetLeftHint": "{budget} の残りは {amount}、残り {days, plural, =1{1日} other{{days}日}}。1日あたり約 {perDay} です。",
   "piggyBank": "貯金箱",
   "noPiggyBank": "（貯金箱なし）",
   "tags": "タグ",
@@ -1470,6 +1850,29 @@
     }
   },
   "noLiabilitiesFound": "負債が見つかりません。",
+  "liabilityOwe": "残りの返済額",
+  "liabilityPaidBack": "返済済み",
+  "liabilityLimit": "利用限度額",
+  "liabilityPaidInFullStreak": "{count, plural, other{{count}か月連続で全額返済}}",
+  "@liabilityPaidInFullStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "liabilityPaidBackOf": "{total}のうち{percent}%を返済済み",
+  "liabilityInterestAbout": "利息は約{rate}",
+  "liabilityExtraTitle": "毎月少し多めに払う",
+  "liabilityBaselineNote": "10年で月{amount}として計算",
+  "liabilityPaidOff": "完済",
+  "liabilityInterestLeft": "これから払う利息",
+  "liabilitySoonerBy": "短縮",
+  "liabilityNeverPaidOff": "この額では完済しません",
+  "liabilityYears": "{count}年",
+  "liabilityMonths": "{count}か月",
+  "liabilityYearByYear": "年ごとの残高",
+  "liabilityNoRate": "利率を入力すると返済計画が表示されます。",
   "liabilityType": "負債の種類",
   "liabilityTypeDebt": "借金",
   "liabilityTypeLoan": "ローン",
@@ -1733,7 +2136,14 @@
   "historySectionToday": "今日",
   "historySectionYesterday": "昨日",
   "historySectionOlder": "それ以前",
+  "historyStateUndone": "取り消し済み",
+  "historyStateLatest": "最新",
+  "historyYouAreHere": "現在の位置",
   "historyEntriesCount": "{count} / {limit}",
+  "historyUndoExplainer": "気が変わりましたか？元に戻すと一度に一つずつ戻り、アプリを再起動した後も有効です。やり直すと再び進みます。",
+  "historyKeepLimitTitle": "直近 {count} 件の変更を保持中",
+  "historyKeepLimitStored": "現在 {count} 件を保存しています。上限は設定で変更できます。",
+  "historyOpenSettings": "設定を開く",
   "@historyEntriesCount": {
     "placeholders": {
       "count": {
@@ -1784,6 +2194,19 @@
   "missingInformation": "未入力の項目",
   "missingDescription": "説明を入力してください。",
   "missingAmount": "金額を入力してください。",
+  "numberFormat": "数値の形式",
+  "dateFormat": "日付の形式",
+  "followsLanguage": "言語に合わせる",
+  "formattingDescription": "金額と日付の表記です。アプリの言語とは別に選べます。",
+  "selectNumberFormat": "数値の形式",
+  "selectDateFormat": "日付の形式",
+  "recentProblems": "最近の問題",
+  "recentProblemsDescription": "アプリの起動後に失敗したものを、新しい順に下へ並べます。コピーするまで、ここの内容が端末の外に出ることはありません。",
+  "noRecentProblems": "アプリの起動後に失敗したものはありません。",
+  "copyProblems": "コピー",
+  "clearProblems": "消去",
+  "problemsCopied": "{count} 行をコピーしました。",
+  "missingForeignAmount": "外貨の金額を入力してください。",
   "missingAccounts": "送金元口座と送金先口座の両方を選択してください。",
   "appUsers": "アプリユーザー",
   "enableAppUsers": "アプリユーザーを有効にする",
@@ -1803,11 +2226,15 @@
   "requireLogin": "起動のたびにログインを要求する",
   "requireLoginDescription": "When off, signed-in users stay signed in between launches.",
   "switchUser": "Switch user",
-  "selectUserSubtitle": "Choose whose profile to use. No password needed while login is not required.",
+  "selectUserSubtitle": "使用するプロフィールを選んでください。パスワードのある人は入力が必要です。",
+  "enterPersonPassword": "{name} のパスワード",
   "assignPerson": "関連付けられた人物",
   "noPersonAssigned": "なし",
   "myAccount": "マイアカウント",
   "changePassword": "パスワードを変更",
+  "setPassword": "パスワードを設定",
+  "clearPassword": "パスワードを削除",
+  "passwordOptionalHint": "任意です。空欄なら設定しません。パスワードでのログインを有効にする場合のみ必須です。",
   "currentPassword": "現在のパスワード",
   "newPassword": "新しいパスワード",
   "confirmNewPassword": "新しいパスワードの確認",
@@ -1818,6 +2245,8 @@
   "loginSubtitle": "続行するにはログインしてください。",
   "loginMissingFields": "ユーザー名とパスワードを入力してください。",
   "loginInvalidCredentials": "ユーザー名またはパスワードが正しくありません。",
+  "signInWithPassword": "パスワードでログインする",
+  "backToProfiles": "プロフィール一覧に戻る",
   "passwordTooWeak": "Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.",
   "passwordRequirements": "At least 10 characters, with uppercase, lowercase, a digit, and a special character.",
   "passwordMissingRequirements": "Password is missing {requirements}.",
@@ -1841,6 +2270,7 @@
   "userUpdated": "ユーザーを更新しました。",
   "userDeleted": "ユーザーを削除しました。",
   "passwordChanged": "パスワードを更新しました。",
+  "passwordCleared": "パスワードを削除しました。",
   "deleteUserConfirmTitle": "ユーザーを削除",
   "deleteUserConfirmMessage": "This removes {username}'s app profile. Their Firefly III data is not affected.",
   "@deleteUserConfirmMessage": {
@@ -1864,6 +2294,57 @@
   "biometricUnlockReason": "FireRaccoon のロックを解除",
   "biometricEnableReason": "生体認証のロック解除を有効にするには確認してください",
   "biometricUnlockFailed": "生体認証によるロック解除がキャンセルされたか失敗しました。",
+  "peopleMissingPasswordsTitle": "パスワードが必要です",
+  "peopleMissingPasswordsMessage": "パスワードでのログインを有効にする前に、次の人物のパスワードを設定してください: {names}。",
+  "hasPassword": "パスワード設定済み",
+  "noPasswordSet": "パスワードなし",
+  "cropAvatarTitle": "写真を調整",
+  "saveAvatar": "写真を保存",
+  "chooseAvatar": "プロフィール写真",
+  "uploadAvatar": "写真をアップロード",
+  "avatarPresets": "アライグマのプリセット",
+  "avatarTooSmall": "画像が小さすぎます（最小 10 KB）。",
+  "avatarTooLarge": "画像が大きすぎます（最大 5 MB）。",
+  "avatarInvalidFormat": "画像を読み込めませんでした。JPG または PNG ファイルを使ってください。",
+  "personAppearance": "外観",
+  "personLanguage": "言語",
+  "allPeople": "全員",
+  "filterByPersonTooltip": "人物で絞り込む",
+  "peopleAndOwnership": "人物",
+  "peopleAndOwnershipSubtitle": "プロフィール、役割、パスワード、口座の所有者",
+  "addPerson": "人物を追加",
+  "editPerson": "人物を編集",
+  "deletePerson": "人物を削除",
+  "cannotDeleteOnlyAdmin": "唯一の管理者は削除できません。先に別の人を管理者にしてください。",
+  "cannotDemoteOnlyAdmin": "唯一の管理者は降格できません。先に別の人を管理者にしてください。",
+  "personName": "人物名",
+  "selectOwners": "所有者を割り当て",
+  "customSplit": "割合を指定して分割",
+  "accountAssignments": "口座の割り当てと分割比率",
+  "colorBadge": "カラーバッジ",
+  "settingsBackup": "バックアップと復元",
+  "exportSettingsDisclosureTitle": "ファイルに含まれるもの",
+  "exportSettingsDisclosure": "含まれるもの:\n• 人物、その役割、口座の割り当て\n• 口座の分類、レイアウト、各種設定\n• 予測の設定と Firefly の URL\n\n含まれないもの:\n• MCP エージェントキー。キーはこの端末から出ないため、エージェントには実行する場所で発行したキーが必要です。\n• Firefly のデータ本体（口座、取引、予算）。これは Firefly III に残ります。\n• カスタムのプロフィール写真と生体認証によるロック解除\n• Firefly の API トークンとパスワードのハッシュ。次の画面でバックアップ用パスフレーズを設定した場合のみ、暗号化してファイルに含めます",
+  "exportSettingsContinue": "エクスポート",
+  "exportSettings": "設定をエクスポート",
+  "exportSettingsDescription": "人物とその役割、口座の割り当てと分類、レイアウト、各種設定、予測の設定、Firefly の URL を JSON ファイルに保存します。\n\n除外されるもの: この端末から出ない MCP エージェントキー、Firefly III に残る Firefly のデータ本体（口座、取引、予算）、カスタムのプロフィール写真、生体認証によるロック解除。Firefly の API トークンとパスワードのハッシュは、バックアップ用パスフレーズを設定して暗号化した場合のみ含まれます。",
+  "importSettings": "設定をインポート",
+  "importSettingsDescription": "この端末の内容を、以前にエクスポートしたファイルで置き換えます。対象は人物とその役割、口座の割り当てと分類、レイアウト、各種設定、予測の設定、ファイルに含まれていれば Firefly の接続です。\n\n実行後、所有者がいなくなった MCP エージェントキーは削除されます。人物を設定する前に作成したキーは「この端末」のものなので、人物をインポートすると削除され、そのキーを使うエージェントは動かなくなります。\n\nカスタムのプロフィール写真と生体認証によるロック解除は復元されません。ファイルに持ち運べるパスワードのハッシュがあり、そのパスフレーズを入力しない限り、パスワードログインはオフのままです。",
+  "importSettingsConfirmTitle": "設定を上書きしますか？",
+  "importSettingsConfirmMessage": "この端末で置き換えられるもの:\n• 人物、その役割、口座の割り当て\n• 口座の分類\n• レイアウト: サイドメニュー、列、表示モード、行の密度\n• テーマ、言語、ダッシュボードの期間、ページサイズ、先行入力の日数、元に戻す上限\n• 予測の設定\n• ファイルにあれば Firefly の接続\n\n削除されるもの:\n• 実行後に所有者がいなくなる MCP エージェントキー。人物を設定する前に作成したキーは「この端末」のものなので削除され、そのキーを使うエージェントは動かなくなり、新しいキーが必要です。\n\n復元されないもの:\n• カスタムのプロフィール写真と生体認証によるロック解除\n• パスワードログイン。ファイルに持ち運べるパスワードのハッシュがあり、そのパスフレーズを入力した場合を除きます",
+  "backupPassphraseExportTitle": "バックアップを保護",
+  "backupPassphraseExportMessage": "このファイル内の Firefly API トークンとパスワードのハッシュを暗号化するパスフレーズを決めてください。インポート時にも同じパスフレーズが必要です。",
+  "backupPassphraseImportTitle": "バックアップのロックを解除",
+  "backupPassphraseImportMessage": "この設定ファイルをエクスポートしたときのパスフレーズを入力してください。",
+  "backupPassphrase": "バックアップ用パスフレーズ",
+  "backupPassphraseRequired": "バックアップ用パスフレーズを入力してください。",
+  "backupPassphraseShow": "パスフレーズを表示",
+  "backupPassphraseHide": "パスフレーズを隠す",
+  "settingsExportedTo": "設定を {path} にエクスポートしました",
+  "settingsImported": "設定をインポートしました。",
+  "settingsImportFailed": "設定をインポートできませんでした: {error}",
+  "settingsExportSubject": "FireRaccoon の設定",
+  "settingsExportText": "FireRaccoon の設定バックアップ",
   "recordedBalance": "記録済み",
   "upcoming": "今後",
   "fireflyBackups": "Firefly のバックアップ",
@@ -2133,5 +2614,527 @@
   "statsLevelGroups": "詳細",
   "statsLevelGroupsHint": "各種類の内訳：カテゴリやタグなど",
   "statsSeparated": "分けて表示",
-  "statsMerged": "まとめて表示"
+  "statsMerged": "まとめて表示",
+  "sidebarMoveUp": "上へ移動",
+  "sidebarMoveDown": "下へ移動",
+  "sidebarHide": "非表示",
+  "sidebarCustomize": "サイドバーをカスタマイズ",
+  "sidebarHidden": "{name}を非表示にしました",
+  "sidebarFoldSection": "{name}を折りたたむ",
+  "sidebarUnfoldSection": "{name}を展開",
+  "mainAccounts": "メインアカウント",
+  "mainAccountsSubtitle": "概要、先の見通し、統計が最初に表示するアカウント",
+  "mainAccountsDefaultHint": "未選択のため、デフォルトのアカウントを使います",
+  "mainAccountsCombined": "メインアカウント（{count}件）",
+  "mainAccountsNoneToPick": "表示できる資産アカウントがまだありません",
+  "mainAccountsOtherPersonHint": "変更できるのはサインイン中の人か管理者だけです",
+  "debtFreeTitle": "全ての借入の完済予定日",
+  "debtFreeBudgetLabel": "月間の返済予算",
+  "debtFreeBudgetHint": "推奨額 月 {amount}：直近3か月の通常の返済額",
+  "@debtFreeBudgetHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtFreeBudgetReset": "推奨額に戻す",
+  "debtFreeAvalanche": "利率の高い順",
+  "debtFreeSnowball": "残高の少ない順",
+  "debtFreeAvalancheShort": "利率順",
+  "debtFreeSnowballShort": "残高順",
+  "debtFreeRecommended": "おすすめ",
+  "debtFreeBy": "完済予定",
+  "debtFreeInterest": "利息の合計",
+  "debtFreeDebtsTitle": "借入",
+  "debtFreeAddRate": "利率を入力してください",
+  "debtFreeBelowMinimums": "この予算では最低返済額をまかなえないため、完済できません。",
+  "liabilityFixedRateEnds": "固定金利は{date}に終了",
+  "liabilityFixedRatePayment": "現在は月{now}。その後{rate}なら月{after}({change})。",
+  "liabilityFixedRateEndsLabel": "固定金利の終了日",
+  "liabilityFixedRateAfterLabel": "終了後の金利(%)",
+  "liabilityFixedRateNotSet": "未設定",
+  "liabilityFixedRateClear": "クリア",
+  "cardPaymentExpected": "{date}に{account}から{amount}を支払う予定",
+  "@cardPaymentExpected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentNothingYet": "{account}からの支払いはまだありません",
+  "@cardPaymentNothingYet": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentChoose": "このカードを支払う口座を選んでください",
+  "cardPaymentChange": "変更",
+  "cardPaymentCount": "予測に含める",
+  "cardPaymentPickTitle": "このカードの支払い元",
+  "cardPaymentMonthEnd": "支払日が未設定のため月末扱いです",
+  "cardPaymentUpcomingRow": "{card}への支払い予定",
+  "@cardPaymentUpcomingRow": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentExpectedTag": "予定",
+  "cardPaymentExpectedNotCounted": "予定、予測に含まず",
+  "recurrenceEndsOn": "終了日",
+  "aheadIncomeEndsMarker": "終了",
+  "aheadIncomeEndsLine": "{name}は{date}に終了します。",
+  "@aheadIncomeEndsLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadIncomeEndsRunwayLine": "{name}は{date}に終了します。その後は、いつもの支出なら貯蓄で{months}か月分まかなえます。",
+  "@aheadIncomeEndsRunwayLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "periodLengthPayCycle": "給与サイクル",
+  "paydayDay": "給料日",
+  "paydayDayDescription": "給料が入る日。給与サイクルは給料日から次の給料日の前日までです。給料日が週末の場合は、その前の金曜日からサイクルが始まります。",
+  "jarGoalOnTrack": "順調",
+  "jarGoalBehind": "遅れ",
+  "jarGoalAhead": "前倒し",
+  "jarGoalPassed": "目標日を過ぎました",
+  "jarNeededPerMonth": "必要額：月{amount}",
+  "@jarNeededPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarPutInPerMonth": "積立額：月{amount}",
+  "@jarPutInPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarReachingAtPace": "このペースでの達成：{month}",
+  "@jarReachingAtPace": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "fireTitle": "FIRE目標額",
+  "fireHint": "運用益で暮らすために必要な資産額です。直近12か月分の支出から計算します。",
+  "fireNumberLabel": "あなたのFIRE目標額",
+  "fireProgress": "達成率 {percent}%",
+  "fireAssetsLine": "投資と貯蓄 {amount}",
+  "fireAssetsNote": "すべての資産アカウントを含みます。口座は分類されていないため、住宅と年金も含まれます。",
+  "fireNoSpending": "直近12か月に支出がないため、目標額を計算できません。",
+  "fireYearsLine": "{years, plural, other{あと約{years}年}}",
+  "fireYearsReached": "達成しています",
+  "fireYearsOver": "今の貯蓄ペースでは60年超",
+  "fireYearsNever": "今の貯蓄ペースでは届きません",
+  "fireYearsBasis": "直近12か月の貯蓄と実質利回り{rate}%で計算",
+  "fireSavingsRateTitle": "貯蓄率",
+  "fireSavingsRateNow": "先月 {percent}%",
+  "fireSavingsRateNone": "先月は収入がありません",
+  "fireSavingsRateHint": "毎月の収入のうち手元に残した割合です。振替は含みません。",
+  "fireWithdrawalRateLabel": "取り崩し率",
+  "fireRealReturnLabel": "実質利回り",
+  "scenarioTabScenarios": "シナリオ",
+  "scenarioTitle": "長期シナリオ",
+  "scenarioHint": "今の状況に変更を重ね、1年から10年先までの最大4つの道筋を比べます。",
+  "scenarioYears": "何年先まで",
+  "scenarioYearsValue": "{count}年",
+  "scenarioAdd": "シナリオを追加",
+  "scenarioEmpty": "2つから4つのシナリオを保存すると、ここで比べられます。それぞれ今の状況に対する変更の組み合わせです。",
+  "scenarioBaseline": "現在の基準",
+  "scenarioFull": "シナリオは最大4つです。追加するには1つ削除してください。",
+  "scenarioNewTitle": "新しいシナリオ",
+  "scenarioEditTitle": "シナリオを編集",
+  "scenarioChangesTitle": "変更",
+  "scenarioNoChanges": "まだ変更はありません。今は現在の基準と同じです。",
+  "scenarioAddChange": "変更を追加",
+  "scenarioChangeTitle": "新しい変更",
+  "scenarioChangeKind": "種類",
+  "changeIncome": "収入の変更",
+  "changeSpending": "支出の変更",
+  "changeOneOff": "一度きりの金額",
+  "changeNewLoan": "新しいローン",
+  "changeLoanRate": "ローン金利の変更",
+  "changeMonthlyAmount": "月ごとの金額",
+  "changeFromDate": "開始月",
+  "changeStartDate": "開始日",
+  "changeDate": "日付",
+  "changeMonths": "期間の月数（空欄で最後まで）",
+  "changeIncomeHint": "減額はマイナスで入力します。例えば休業中の給与減など。",
+  "changeSpendingHint": "月ごとの追加の支出。正の金額を入力します。",
+  "changeOneOffHint": "支出はマイナスで入力します。例えば頭金など。",
+  "changePrincipal": "借入額",
+  "changeRate": "年利（%）",
+  "changeTerm": "返済期間（月）",
+  "changeLoan": "ローン",
+  "changeNewRate": "新しい年利（%）",
+  "changeNoLoans": "金利を変更できる借入はありません。",
+  "changeRecurringDetail": "毎月{amount}、{from}から",
+  "changeRecurringDetailFor": "毎月{amount}、{from}から{months}か月間",
+  "changeOneOffDetail": "{date}に{amount}",
+  "changeNewLoanDetail": "{start}から、{amount}を年利{rate}%、{months}か月で返済",
+  "changeLoanRateDetail": "{account}、{from}から年利{rate}%",
+  "scenarioChartTitle": "シナリオ別の純資産",
+  "scenarioColScenario": "シナリオ",
+  "scenarioColEnd": "期末の純資産",
+  "scenarioColLowest": "主要口座の最低残高",
+  "scenarioColBelow": "クッションを下回る月数",
+  "scenarioCushionMissing": "Ahead でクッションを設定すると、下回る月数を数えます。",
+  "scenarioRowChanges": "{count, plural, =0{変更なし} other{{count}件の変更}}",
+  "scenarioNeedTwo": "比べるには2つ目のシナリオを追加してください。",
+  "accessNow": "すぐ",
+  "accessWithinDays": "数日以内",
+  "accessLocked": "拘束中",
+  "accessNowHint": "普通預金、貯蓄、現金",
+  "accessWithinDaysHint": "投資信託や投資口座",
+  "accessLockedHint": "年金や不動産",
+  "accessSpeedTitle": "お金に手が届くまでの早さ",
+  "accessSpeedField": "手が届くまでの早さ",
+  "accessSpeedAuto": "自動",
+  "emergencyFundTitle": "緊急資金",
+  "emergencyFundProgress": "{target}か月のうち{months}か月",
+  "emergencyFundSaveAside": "{month}までに{target}か月分に届くには、毎月{amount}を取り分けましょう",
+  "emergencyFundReached": "必要な支出の{target}か月分をまかなえます。",
+  "emergencyFundSetUp": "設定で必須カテゴリを選ぶと、手元のお金が何か月分かわかります。",
+  "emergencySettingsSubtitle": "必須カテゴリと目標の月数",
+  "emergencyTargetMonths": "目標: {count}か月",
+  "emergencyNoCategories": "カテゴリはまだありません",
+  "emergencyEssentialCategory": "緊急資金の必須カテゴリ",
+  "emergencyEssentialCategoryHint": "毎月の必須支出に含まれます",
+  "navWealth": "資産推移",
+  "navWealthRaccoon": "宝物の集計",
+  "wealthChartTitle": "純資産の推移",
+  "wealthMoveTitle": "貯金と市場",
+  "wealthChangeOverPeriod": "期間中 {amount}",
+  "@wealthChangeOverPeriod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthMoveSentence": "{month}は{change}：貯金 {saved}、市場 {market}。",
+  "@wealthMoveSentence": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthLegendCash": "現金",
+  "wealthLegendInvestments": "投資",
+  "wealthLegendHome": "住宅",
+  "wealthLegendPension": "年金",
+  "wealthLegendDebts": "負債",
+  "wealthWaterfallStart": "開始",
+  "wealthWaterfallSaved": "貯金",
+  "wealthWaterfallMarket": "市場",
+  "wealthWaterfallNow": "現在",
+  "wealthNoHistory": "この期間の残高履歴はまだ十分ではありません。",
+  "wealthNoMonthMove": "変化を分けるには前月のデータが必要です。",
+  "investmentValues": "投資の評価額",
+  "investmentPaidIn": "払込額 {amount}",
+  "@investmentPaidIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentHoldingColumn": "銘柄",
+  "investmentValueColumn": "評価額",
+  "investmentReturnColumn": "払込比",
+  "investmentImportAvanza": "Avanzaのエクスポートを読み込む",
+  "investmentUpdateValue": "評価額を更新",
+  "investmentImportTitle": "銘柄を読み込む",
+  "investmentImportMessage": "{count}件の銘柄、評価額 {value}。残高に合わせて {delta} の変動を記録します。",
+  "@investmentImportMessage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentPostChange": "変動を記録",
+  "investmentImportFailed": "これはAvanzaの銘柄エクスポートではありません: {reason}",
+  "@investmentImportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentNoHoldings": "まだ銘柄を読み込んでいません。Avanzaのエクスポートを読み込むか、評価額を更新してください。",
+  "investmentValueUpdated": "評価額を更新しました",
+  "investmentAlreadyAtValue": "口座にはすでにその評価額が記録されています",
+  "investmentNewValue": "新しい評価額",
+  "homeEquity": "住宅の純資産",
+  "homeTrack": "住宅として追跡",
+  "homeStopTracking": "追跡をやめる",
+  "homeSettings": "住宅の設定",
+  "homeMortgage": "住宅ローン",
+  "homeNoMortgage": "ローンは紐付けなし",
+  "homeAssociationDebt": "管理組合の負債の持ち分",
+  "homeEquityAmount": "純資産 {amount}",
+  "@homeEquityAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLoanPart": "ローン",
+  "homeAssociationPart": "管理組合",
+  "homeYourPart": "自分の持ち分",
+  "currencyEffectTitle": "為替の影響",
+  "currencyEffectSpent": "支出 {amount}",
+  "currencyEffectReceived": "受取 {amount}",
+  "currencyEffectRate": "為替レート {amount}",
+  "currencyEffectFell": "この期間、{currency}は{primary}に対して{percent}%下落しました。",
+  "currencyEffectRose": "この期間、{currency}は{primary}に対して{percent}%上昇しました。",
+  "currencyEffectSteady": "この期間、{currency}は{primary}に対してほぼ横ばいでした。",
+  "currencyEffectUnavailable": "この期間の為替レートがないため、為替の影響は非表示です。",
+  "navReview": "レビュー",
+  "reviewBankTitle": "口座が銀行と一致",
+  "reviewBankClear": "すべての口座が一致",
+  "reviewBankPending": "未確認 {count} 件",
+  "@reviewBankPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBankAttention": "銀行と違うものが {count} 件",
+  "@reviewBankAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUncategorisedTitle": "カテゴリーのない取引",
+  "reviewUncategorisedClear": "すべてにカテゴリーがあります",
+  "reviewUncategorisedCount": "カテゴリー未設定 {count} 件",
+  "@reviewUncategorisedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewShowTransactions": "取引を表示",
+  "reviewUnusualTitle": "いつもと違う支出",
+  "reviewUnusualClear": "いつもと違う支出はありません",
+  "reviewUnusualCount": "いつもより大幅に多い支出 {count} 件",
+  "@reviewUnusualCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUnusualLine": "{payee}で{amount}、いつもは{usual}",
+  "@reviewUnusualLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "payee": {
+        "type": "String"
+      },
+      "usual": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewBudgetsTitle": "予算の結果",
+  "reviewBudgetsSummary": "{counted}件中{onTrack}件が予算内",
+  "@reviewBudgetsSummary": {
+    "placeholders": {
+      "onTrack": {
+        "type": "int"
+      },
+      "counted": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBudgetsNone": "上限が設定された予算はありません",
+  "reviewLoading": "読み込み中…",
+  "reviewNetWorthTitle": "純資産",
+  "reviewNetWorthChange": "今月で{change}",
+  "@reviewNetWorthChange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCloseMonth": "今月を締める",
+  "reviewClosedOn": "{month}は{date}に締めました",
+  "@reviewClosedOn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewReopen": "締めを取り消す",
+  "reviewRecapTitle": "いつもと比べて",
+  "recapShowAll": "すべて表示",
+  "recapShowFewer": "一部だけ表示",
+  "moreStatusReview": "今月を確認",
+  "recapKept": "{month}が締まりました。{amount}を残せました。",
+  "@recapKept": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapKeptBest": "{month}が締まりました。{amount}を残せました。{since}以来で最高の月です！",
+  "@recapKeptBest": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "recapSpentMore": "{month}が締まりました。入ってきたお金より{amount}多く使いました。",
+  "@recapSpentMore": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapAboutUsual": "いつも通り",
+  "recapBestThisYear": "今年の最高",
+  "recapNewThisMonth": "今月が初めて",
+  "recapMoreThanUsual": "いつもより{percent}%多い",
+  "@recapMoreThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapLessThanUsual": "いつもより{percent}%少ない",
+  "@recapLessThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapEarlierMonth": "前の月",
+  "recapLaterMonth": "次の月",
+  "recapSwipeHint": "スワイプで前の月へ",
+  "ruleSuggestionPrompt": "{payee} を {category} に2回分類しました。毎回そうしますか？",
+  "ruleSuggestionMake": "ルールにする",
+  "ruleSuggestionNotNow": "今はしない",
+  "ruleSuggestionStemLabel": "名前に含む文字",
+  "ruleSuggestionCreated": "ルールを作成しました: {payee} は今後 {category} に分類されます。",
+  "ruleSuggestionFailed": "ルールを作成できませんでした: {error}",
+  "householdSplitTitle": "世帯の割り勘",
+  "householdSplitSubtitle": "共有の支出、支払った人、未精算の金額",
+  "householdSplitSettings": "割り勘の設定",
+  "householdSplitTagLabel": "共有タグ",
+  "householdSplitRatioLabel": "{name}の割合",
+  "householdSplitRatioHint": "相対的な重み。60 と 40 なら 60/40 に分けます。",
+  "householdSplitMonthPrevious": "前の月",
+  "householdSplitMonthNext": "次の月",
+  "householdSplitTotals": "支払い {paid} · 適正な負担 {share}",
+  "householdSplitEmptyMonth": "今月の共有支出はありません。",
+  "householdSplitPaidBy": "支払い: {name}",
+  "householdSplitNoPayer": "支払者なし: 口座に所有者がいません",
+  "householdSplitOwesYou": "{name}からの未払い: {amount}",
+  "householdSplitYouOwe": "{name}へ {amount} 支払う必要があります",
+  "householdSplitSettled": "精算済み。未払いはありません。",
+  "householdSplitSettleUp": "精算する",
+  "householdSplitSettleConfirmTitle": "{name}と精算しますか？",
+  "householdSplitSettleConfirmBody": "{from}から{to}へ {amount} を移動し、settlement タグを付けます。",
+  "householdSplitSettledSnack": "{amount}を精算しました。",
+  "householdSplitNoSettleAccount": "精算に使える資産口座が両方にありません。",
+  "householdSplitSettleFailed": "精算を記録できませんでした。",
+  "householdSplitNeedsTwo": "費用を分けるには2人目を追加してください。",
+  "importStatement": "明細を取り込む",
+  "importStatementChooseFile": "銀行の書き出しファイルを選ぶ",
+  "importStatementAccount": "口座",
+  "importStatementNotRecognised": "このファイルは認識できません。Handelsbanken、Revolut、Bank Norwegian、Avanza の書き出しに対応しています。",
+  "importStatementAlreadyInFirefly": "Firefly に登録済み",
+  "importStatementNew": "新規",
+  "importStatementLikePayee": "{payee} と同様",
+  "importStatementNoSuggestion": "似た支払いはありません。銀行の文字列を使います。",
+  "importStatementCounts": "Firefly に {existing} 件登録済み、新規 {fresh} 件",
+  "importStatementSkipped": "{count} 行を除外（保留中、別通貨、読み取り不可）",
+  "importStatementAddNew": "{count} 件を追加",
+  "importStatementAdded": "{count} 件の取引を追加しました。",
+  "importStatementStopped": "{added} 件の後で中断: {error}",
+  "importStatementNothingNew": "この明細の行はすべて Firefly に登録済みです。"
 }

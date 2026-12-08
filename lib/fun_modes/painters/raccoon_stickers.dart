@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../fun_sticker.dart';
+import '../../theme/app_theme.dart';
 
 final Map<FunStickerId, FunStickerPainterBuilder> raccoonStickerPainters = {
   FunStickerId.raccoonTail: RaccoonTailPainter.new,
@@ -121,7 +122,7 @@ class GoldCoinPainter extends CustomPainter {
           color: const Color(0xFF333333),
           fontSize: size.width * 0.5,
           fontWeight: FontWeight.w800,
-          fontFamily: 'Roboto Slab',
+          fontFamily: AppTypography.figureFont,
         ),
       ),
       textDirection: TextDirection.ltr,

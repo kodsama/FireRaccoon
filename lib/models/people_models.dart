@@ -57,11 +57,24 @@ class PersonPreferences {
   final String? localeCode;
   final String? personFilterId;
 
+  /// Accounts this person's overview, Ahead and Stats start from. Null or
+  /// empty means none picked, so the default account stands in.
+  final List<String>? mainAccountIds;
+
+  /// Categories this person counts as essential for the emergency fund.
+  final List<String>? essentialCategories;
+
+  /// Months of essential spending this person wants within reach.
+  final int? emergencyTargetMonths;
+
   const PersonPreferences({
     this.themeModeName,
     this.funModeName,
     this.localeCode,
     this.personFilterId,
+    this.mainAccountIds,
+    this.essentialCategories,
+    this.emergencyTargetMonths,
   });
 
   PersonPreferences copyWith({
@@ -70,6 +83,9 @@ class PersonPreferences {
     String? localeCode,
     String? personFilterId,
     bool clearPersonFilterId = false,
+    List<String>? mainAccountIds,
+    List<String>? essentialCategories,
+    int? emergencyTargetMonths,
   }) {
     return PersonPreferences(
       themeModeName: themeModeName ?? this.themeModeName,
@@ -78,6 +94,10 @@ class PersonPreferences {
       personFilterId: clearPersonFilterId
           ? null
           : (personFilterId ?? this.personFilterId),
+      mainAccountIds: mainAccountIds ?? this.mainAccountIds,
+      essentialCategories: essentialCategories ?? this.essentialCategories,
+      emergencyTargetMonths:
+          emergencyTargetMonths ?? this.emergencyTargetMonths,
     );
   }
 
@@ -86,14 +106,27 @@ class PersonPreferences {
     if (funModeName != null) 'funModeName': funModeName,
     if (localeCode != null) 'localeCode': localeCode,
     if (personFilterId != null) 'personFilterId': personFilterId,
+    if (mainAccountIds != null) 'mainAccountIds': mainAccountIds,
+    if (essentialCategories != null) 'essentialCategories': essentialCategories,
+    if (emergencyTargetMonths != null)
+      'emergencyTargetMonths': emergencyTargetMonths,
   };
 
   factory PersonPreferences.fromJson(Map<String, dynamic> json) {
+    final rawMain = json['mainAccountIds'];
+    final rawEssential = json['essentialCategories'];
     return PersonPreferences(
       themeModeName: json['themeModeName'] as String?,
       funModeName: json['funModeName'] as String?,
       localeCode: json['localeCode'] as String?,
       personFilterId: json['personFilterId'] as String?,
+      mainAccountIds: rawMain is List
+          ? rawMain.whereType<String>().toList()
+          : null,
+      essentialCategories: rawEssential is List
+          ? rawEssential.whereType<String>().toList()
+          : null,
+      emergencyTargetMonths: (json['emergencyTargetMonths'] as num?)?.toInt(),
     );
   }
 
@@ -105,11 +138,30 @@ class PersonPreferences {
           themeModeName == other.themeModeName &&
           funModeName == other.funModeName &&
           localeCode == other.localeCode &&
-          personFilterId == other.personFilterId;
+          personFilterId == other.personFilterId &&
+          _sameIds(mainAccountIds, other.mainAccountIds) &&
+          _sameIds(essentialCategories, other.essentialCategories) &&
+          emergencyTargetMonths == other.emergencyTargetMonths;
 
   @override
-  int get hashCode =>
-      Object.hash(themeModeName, funModeName, localeCode, personFilterId);
+  int get hashCode => Object.hash(
+    themeModeName,
+    funModeName,
+    localeCode,
+    personFilterId,
+    mainAccountIds == null ? null : Object.hashAll(mainAccountIds!),
+    essentialCategories == null ? null : Object.hashAll(essentialCategories!),
+    emergencyTargetMonths,
+  );
+}
+
+bool _sameIds(List<String>? a, List<String>? b) {
+  if (a == null || b == null) return a == b;
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
 }
 
 /// A household member who may also sign into FireRaccoon. Everyone shares the
@@ -398,15 +450,59 @@ class AccountOwnership {
   }
 }
 
+/// How a household splits the expenses it shares.
+class HouseholdSplitConfig {
+  static const defaultSharedTag = 'shared';
+
+  final String sharedTag;
+
+  /// Relative weight per person id (60 and 40 split 60/40). Empty means every
+  /// person in the household pays an equal share.
+  final Map<String, double> weights;
+
+  const HouseholdSplitConfig({
+    this.sharedTag = defaultSharedTag,
+    this.weights = const {},
+  });
+
+  HouseholdSplitConfig copyWith({
+    String? sharedTag,
+    Map<String, double>? weights,
+  }) {
+    return HouseholdSplitConfig(
+      sharedTag: sharedTag ?? this.sharedTag,
+      weights: weights ?? this.weights,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {'sharedTag': sharedTag, 'weights': weights};
+
+  factory HouseholdSplitConfig.fromJson(Map<String, dynamic> json) {
+    final rawWeights = json['weights'] as Map<String, dynamic>? ?? const {};
+    final weights = <String, double>{};
+    for (final entry in rawWeights.entries) {
+      final value = entry.value;
+      if (value is num) weights[entry.key] = value.toDouble();
+    }
+    final tag = (json['sharedTag'] as String?)?.trim();
+    return HouseholdSplitConfig(
+      sharedTag: tag == null || tag.isEmpty ? defaultSharedTag : tag,
+      weights: weights,
+    );
+  }
+}
+
 class AccountOwnershipConfig {
   final int version;
   final List<Person> people;
   final Map<String, AccountOwnership> accountOwnerships;
+  final HouseholdSplitConfig household;
 
   const AccountOwnershipConfig({
     this.version = 1,
     this.people = const [],
     this.accountOwnerships = const {},
+    this.household = const HouseholdSplitConfig(),
   });
 
   /// Calculates the ownership ratio of [accountId] for a given [personId].
@@ -446,11 +542,13 @@ class AccountOwnershipConfig {
     int? version,
     List<Person>? people,
     Map<String, AccountOwnership>? accountOwnerships,
+    HouseholdSplitConfig? household,
   }) {
     return AccountOwnershipConfig(
       version: version ?? this.version,
       people: people ?? this.people,
       accountOwnerships: accountOwnerships ?? this.accountOwnerships,
+      household: household ?? this.household,
     );
   }
 
@@ -461,6 +559,7 @@ class AccountOwnershipConfig {
     'accountOwnerships': accountOwnerships.map(
       (key, value) => MapEntry(key, value.toJson()),
     ),
+    'household': household.toJson(),
   };
 
   factory AccountOwnershipConfig.fromJson(
@@ -489,10 +588,16 @@ class AccountOwnershipConfig {
       }
     }
 
+    final rawHousehold = json['household'];
+    final household = rawHousehold is Map<String, dynamic>
+        ? HouseholdSplitConfig.fromJson(rawHousehold)
+        : const HouseholdSplitConfig();
+
     return AccountOwnershipConfig(
       version: version,
       people: people,
       accountOwnerships: accountOwnerships,
+      household: household,
     );
   }
 

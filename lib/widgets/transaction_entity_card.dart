@@ -25,7 +25,9 @@ import '../widgets/resize_handle.dart';
 import '../widgets/selection_check_control.dart';
 import '../widgets/split_transaction_rows.dart';
 import '../widgets/tight_rows_table_shell.dart';
+import '../widgets/transaction_category_glyph.dart';
 import '../widgets/transaction_edit_panel.dart';
+import '../widgets/rule_suggestion_card.dart';
 
 export '../providers/transaction_list_refresh.dart'
     show refreshTransactionLists;
@@ -86,6 +88,34 @@ Map<String, Object?> transactionUndoPayload(Transaction transaction) {
   };
 }
 
+/// Saves a transaction entered in the add dialog: creates it, records the
+/// undo entry and patches the lists that show it.
+Future<void> createTransactionFromDialog(
+  WidgetRef ref,
+  Transaction transaction, {
+  required String? filterAccount,
+  required bool invalidateTransactions,
+}) async {
+  final service = ref.read(apiServiceProvider);
+  final created = await service?.createTransaction(transaction);
+  if (created != null) {
+    ref
+        .read(undoHistoryProvider.notifier)
+        .record(
+          title: 'Transaction created',
+          details: 'Created transaction "${created.description}"',
+          type: UndoActionType.transactionCreate,
+          undoPayload: {'transactionId': created.id},
+          redoPayload: transactionUndoPayload(created),
+        );
+  }
+  if (invalidateTransactions) {
+    await refreshTransactionLists(ref, filterAccount, upsert: created);
+  }
+}
+
+/// Opens the add dialog filled from [transaction], dated today. Nothing is
+/// written until the dialog is saved.
 Future<void> duplicateTransactionEntity(
   BuildContext context,
   WidgetRef ref,
@@ -95,25 +125,23 @@ Future<void> duplicateTransactionEntity(
 }) async {
   final l10n = context.l10n;
   try {
-    final service = ref.read(apiServiceProvider);
-    final duplicated = await service?.createTransaction(
-      transactionForDuplicate(transaction),
+    final created = await showNewTransactionDialog(
+      context: context,
+      ref: ref,
+      initial: transactionForDuplicate(transaction),
+      lockedType: transaction.type,
+      onCreate: (duplicate) => createTransactionFromDialog(
+        ref,
+        duplicate,
+        filterAccount: filterAccount,
+        invalidateTransactions: true,
+      ),
     );
-    if (duplicated != null) {
-      ref
-          .read(undoHistoryProvider.notifier)
-          .record(
-            title: 'Transaction duplicated',
-            details: 'Duplicated transaction "${transaction.description}"',
-            type: UndoActionType.transactionCreate,
-            undoPayload: {'transactionId': duplicated.id},
-            redoPayload: transactionUndoPayload(duplicated),
-          );
-    }
-    await refreshTransactionLists(ref, filterAccount, upsert: duplicated);
-    await onMutated?.call();
-    if (context.mounted) {
-      showInfoToast(context, l10n.transactionDuplicated);
+    if (created == true) {
+      await onMutated?.call();
+      if (context.mounted) {
+        showInfoToast(context, l10n.transactionDuplicated);
+      }
     }
   } catch (e) {
     if (context.mounted) {
@@ -224,6 +252,9 @@ Future<void> saveTransactionEntity(
     await refreshTransactionLists(ref, filterAccount, upsert: saved);
     if (context.mounted) {
       showInfoToast(context, l10n.transactionSaved);
+      offerRuleSuggestion(context, ref, [
+        (previous: previous, updated: saved ?? updated),
+      ]);
     }
   } catch (e, stackTrace) {
     if (context.mounted) {
@@ -457,6 +488,7 @@ class _TransactionEntityCardState extends ConsumerState<TransactionEntityCard> {
                 child: TransactionEditPanel(
                   key: ValueKey('edit-${t.id}'),
                   transaction: t,
+                  onDuplicate: _duplicate,
                   onCancel: () => setState(() => _expanded = false),
                   onSave: (updated) async {
                     await saveTransactionEntity(
@@ -541,7 +573,7 @@ class _TransactionEntityCardState extends ConsumerState<TransactionEntityCard> {
                             t.currencySymbol,
                           ),
                           style: TextStyle(
-                            fontFamily: 'Roboto Slab',
+                            fontFamily: AppTypography.figureFont,
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
                             color: isIncome ? colors.success : colors.text,
@@ -612,6 +644,11 @@ class TransactionEntityCompactRow extends ConsumerStatefulWidget {
   final void Function(Transaction updated)? onTransactionPatched;
   final BalanceCheckSelection? balanceCheckSelection;
 
+  /// The phone list's row: an icon tile, the payee over its category, and the
+  /// amount on the right. Edit, duplicate and delete move under the row, where
+  /// a narrow screen has room for them.
+  final bool phoneLayout;
+
   const TransactionEntityCompactRow({
     super.key,
     required this.transaction,
@@ -619,6 +656,7 @@ class TransactionEntityCompactRow extends ConsumerStatefulWidget {
     this.onTransactionMutated,
     this.onTransactionPatched,
     this.balanceCheckSelection,
+    this.phoneLayout = false,
   });
 
   @override
@@ -678,6 +716,105 @@ class _TransactionEntityCompactRowState
     );
   }
 
+  /// The phone row header. The amount sits beside the payee so both stay on
+  /// one line at 390 logical pixels, and the category line takes what is left.
+  Widget _phoneHeader(
+    BuildContext context,
+    Transaction t,
+    double signedAmount,
+  ) {
+    final colors = context.colors;
+    final l10n = context.l10n;
+    final format = context.format;
+    final isIncome = signedAmount >= 0;
+    final displayAmount = signedAmount.abs();
+    final checked = t.isReconciled;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: isIncome ? colors.moneyInSoft : colors.iconBg,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(
+              categoryGlyph(t.categoryName) ??
+                  (isIncome
+                      ? LucideIcons.arrowDownLeft
+                      : LucideIcons.arrowUpRight),
+              size: 20,
+              color: isIncome ? colors.moneyInText : colors.iconFg,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  t.displayTitle(),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 15,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  t.displayCategorySummary(l10n),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 14, color: colors.text2),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                format.formatSignedMoney(
+                  isIncome ? displayAmount : -displayAmount,
+                  t.currencySymbol,
+                ),
+                style: TextStyle(
+                  fontFamily: AppTypography.figureFont,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 15,
+                  color: isIncome ? colors.moneyInText : colors.moneyOutText,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+              Text(
+                checked
+                    ? l10n.transactionReconciled
+                    : l10n.reconciliationUnreconciled,
+                style: TextStyle(fontSize: 12, color: colors.text3),
+              ),
+            ],
+          ),
+          _TransactionReconciledToggle(
+            transaction: t,
+            filterAccount: widget.filterAccount,
+            onPatched: widget.onTransactionPatched,
+            balanceCheckSelection: widget.balanceCheckSelection,
+          ),
+          ExpandChevron(
+            expanded: t.isSplitGroup ? _splitsExpanded : _expanded,
+            size: 16,
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -698,6 +835,19 @@ class _TransactionEntityCompactRowState
         expandedChild: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (widget.phoneLayout)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: EntityHeaderActions(
+                    iconSize: 18,
+                    onEdit: _openEdit,
+                    onDuplicate: _duplicate,
+                    onDelete: _delete,
+                  ),
+                ),
+              ),
             if (t.isSplitGroup && _splitsExpanded)
               SplitTransactionChildList(transaction: t, compact: true),
             if (_expanded)
@@ -705,6 +855,7 @@ class _TransactionEntityCompactRowState
                 child: TransactionEditPanel(
                   key: ValueKey('edit-${t.id}'),
                   transaction: t,
+                  onDuplicate: _duplicate,
                   onCancel: () => setState(() => _expanded = false),
                   onSave: (updated) async {
                     await saveTransactionEntity(
@@ -720,116 +871,132 @@ class _TransactionEntityCompactRowState
               ),
           ],
         ),
-        header: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              // The row's fixed children need close to 390 logical pixels, and
-              // an expanded account card in the grid gives the panel about 270,
-              // where it overflowed by more than a hundred. Below the threshold
-              // the amount moves to the second line, which has slack. Hiding
-              // the edit cluster instead took the duplicate action away from
-              // the subscriptions view, which is narrower than it looks.
-              final amountFitsInline = constraints.maxWidth >= 390;
-              return Column(
-                children: [
-                  Row(
-                    children: [
-                      _TransactionTypeIcon(
-                        isIncome: isIncome,
-                        size: 24,
-                        iconSize: 12,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          t.displayTitle(),
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 13,
-                          ),
-                          overflow: TextOverflow.ellipsis,
+        header: widget.phoneLayout
+            ? _phoneHeader(context, t, signedAmount)
+            : Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 12,
+                ),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    // The row's fixed children need close to 390 logical pixels, and
+                    // an expanded account card in the grid gives the panel about 270,
+                    // where it overflowed by more than a hundred. Below the threshold
+                    // the amount moves to the second line, which has slack. Hiding
+                    // the edit cluster instead took the duplicate action away from
+                    // the subscriptions view, which is narrower than it looks.
+                    final amountFitsInline = constraints.maxWidth >= 390;
+                    return Column(
+                      children: [
+                        Row(
+                          children: [
+                            _TransactionTypeIcon(
+                              isIncome: isIncome,
+                              size: 24,
+                              iconSize: 12,
+                              glyph: categoryGlyph(t.categoryName),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                t.displayTitle(),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 13,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            if (t.isSplitGroup) ...[
+                              const SizedBox(width: 6),
+                              SplitCountBadge(count: t.splits.length),
+                            ],
+                            if (amountFitsInline) ...[
+                              const SizedBox(width: 6),
+                              Text(
+                                format.formatSignedMoney(
+                                  isIncome ? displayAmount : -displayAmount,
+                                  t.currencySymbol,
+                                ),
+                                style: TextStyle(
+                                  fontFamily: AppTypography.figureFont,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14,
+                                  color: isIncome
+                                      ? colors.success
+                                      : colors.text,
+                                ),
+                              ),
+                            ],
+                            const SizedBox(width: 4),
+                            EntityHeaderActions(
+                              iconSize: 16,
+                              onEdit: _openEdit,
+                              onDuplicate: _duplicate,
+                              onDelete: _delete,
+                            ),
+                            const SizedBox(width: 4),
+                            // Selection only via this control — row tap keeps expand/collapse
+                            // so browsing does not accidentally exclude reconciled journals.
+                            _TransactionReconciledToggle(
+                              transaction: t,
+                              filterAccount: widget.filterAccount,
+                              onPatched: widget.onTransactionPatched,
+                              balanceCheckSelection:
+                                  widget.balanceCheckSelection,
+                            ),
+                            const SizedBox(width: 4),
+                            ExpandChevron(
+                              expanded: t.isSplitGroup
+                                  ? _splitsExpanded
+                                  : _expanded,
+                              size: 16,
+                            ),
+                          ],
                         ),
-                      ),
-                      if (t.isSplitGroup) ...[
-                        const SizedBox(width: 6),
-                        SplitCountBadge(count: t.splits.length),
+                        const SizedBox(height: 6),
+                        Row(
+                          children: [
+                            const SizedBox(width: 36),
+                            Expanded(
+                              child: Text(
+                                l10n.transactionDateCategory(
+                                  t.displayCategorySummary(l10n),
+                                  format.formatMediumDate(t.date),
+                                ),
+                                style: TextStyle(
+                                  color: colors.text3,
+                                  fontSize: 11,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            // The amount steps down here when the first line has no
+                            // room for it. Truncating money would be worse than
+                            // moving it.
+                            if (!amountFitsInline)
+                              Text(
+                                format.formatSignedMoney(
+                                  isIncome ? displayAmount : -displayAmount,
+                                  t.currencySymbol,
+                                ),
+                                style: TextStyle(
+                                  fontFamily: AppTypography.figureFont,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 13,
+                                  color: isIncome
+                                      ? colors.success
+                                      : colors.text,
+                                ),
+                              ),
+                          ],
+                        ),
                       ],
-                      if (amountFitsInline) ...[
-                        const SizedBox(width: 6),
-                        Text(
-                          format.formatSignedMoney(
-                            isIncome ? displayAmount : -displayAmount,
-                            t.currencySymbol,
-                          ),
-                          style: TextStyle(
-                            fontFamily: 'Roboto Slab',
-                            fontWeight: FontWeight.w600,
-                            fontSize: 14,
-                            color: isIncome ? colors.success : colors.text,
-                          ),
-                        ),
-                      ],
-                      const SizedBox(width: 4),
-                      EntityHeaderActions(
-                        iconSize: 16,
-                        onEdit: _openEdit,
-                        onDuplicate: _duplicate,
-                        onDelete: _delete,
-                      ),
-                      const SizedBox(width: 4),
-                      // Selection only via this control — row tap keeps expand/collapse
-                      // so browsing does not accidentally exclude reconciled journals.
-                      _TransactionReconciledToggle(
-                        transaction: t,
-                        filterAccount: widget.filterAccount,
-                        onPatched: widget.onTransactionPatched,
-                        balanceCheckSelection: widget.balanceCheckSelection,
-                      ),
-                      const SizedBox(width: 4),
-                      ExpandChevron(
-                        expanded: t.isSplitGroup ? _splitsExpanded : _expanded,
-                        size: 16,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Row(
-                    children: [
-                      const SizedBox(width: 36),
-                      Expanded(
-                        child: Text(
-                          l10n.transactionDateCategory(
-                            t.displayCategorySummary(l10n),
-                            format.formatMediumDate(t.date),
-                          ),
-                          style: TextStyle(color: colors.text3, fontSize: 11),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      // The amount steps down here when the first line has no
-                      // room for it. Truncating money would be worse than
-                      // moving it.
-                      if (!amountFitsInline)
-                        Text(
-                          format.formatSignedMoney(
-                            isIncome ? displayAmount : -displayAmount,
-                            t.currencySymbol,
-                          ),
-                          style: TextStyle(
-                            fontFamily: 'Roboto Slab',
-                            fontWeight: FontWeight.w600,
-                            fontSize: 13,
-                            color: isIncome ? colors.success : colors.text,
-                          ),
-                        ),
-                    ],
-                  ),
-                ],
-              );
-            },
-          ),
-        ),
+                    );
+                  },
+                ),
+              ),
       ),
     );
   }
@@ -958,11 +1125,13 @@ class _TransactionTypeIcon extends StatelessWidget {
   final bool isIncome;
   final double size;
   final double iconSize;
+  final IconData? glyph;
 
   const _TransactionTypeIcon({
     required this.isIncome,
     this.size = 28,
     this.iconSize = 14,
+    this.glyph,
   });
 
   @override
@@ -979,7 +1148,8 @@ class _TransactionTypeIcon extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
       ),
       child: Icon(
-        isIncome ? LucideIcons.arrowDownLeft : LucideIcons.arrowUpRight,
+        glyph ??
+            (isIncome ? LucideIcons.arrowDownLeft : LucideIcons.arrowUpRight),
         size: iconSize,
         color: isIncome ? colors.success : colors.text2,
       ),
@@ -1473,6 +1643,7 @@ class _TransactionEntityTightRowState
                 child: TransactionEditPanel(
                   key: ValueKey('edit-${t.id}'),
                   transaction: t,
+                  onDuplicate: _duplicate,
                   onCancel: () => setState(() => _expanded = false),
                   onSave: (updated) async {
                     await saveTransactionEntity(
@@ -1636,7 +1807,7 @@ class _TransactionEntityTightRowState
                 format.formatSignedMoney(signedAmount, t.currencySymbol),
                 textAlign: TextAlign.right,
                 style: TextStyle(
-                  fontFamily: 'Roboto Slab',
+                  fontFamily: AppTypography.figureFont,
                   fontWeight: FontWeight.w600,
                   fontSize: 12,
                   color: isIncoming ? colors.success : colors.text,
@@ -1666,7 +1837,7 @@ class _TransactionEntityTightRowState
                 bal != null ? format.formatMoney(bal, t.currencySymbol) : '-',
                 textAlign: TextAlign.right,
                 style: TextStyle(
-                  fontFamily: 'Roboto Slab',
+                  fontFamily: AppTypography.figureFont,
                   fontSize: 12,
                   color: bal != null && bal < 0 ? colors.danger : colors.text2,
                 ),

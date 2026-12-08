@@ -1,9 +1,11 @@
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,12 +34,15 @@ class _StaticFireflyConnectionNotifier extends FireflyConnectionNotifier {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  Future<Widget> buildTestApp([Map<String, Object> stored = const {}]) async {
+  Future<Widget> buildTestApp([
+    Map<String, Object> stored = const {},
+    String location = '/',
+  ]) async {
     SharedPreferences.setMockInitialValues(stored);
     final prefs = await SharedPreferences.getInstance();
 
     final router = GoRouter(
-      initialLocation: '/',
+      initialLocation: location,
       routes: [
         ShellRoute(
           builder: (context, state, child) => AppShell(child: child),
@@ -57,6 +62,22 @@ void main() {
             GoRoute(
               path: '/stats',
               builder: (context, state) => const Text('Stats Content'),
+            ),
+            GoRoute(
+              path: '/transactions',
+              builder: (context, state) => const Text('Transactions Content'),
+            ),
+            GoRoute(
+              path: '/budgets',
+              builder: (context, state) => const Text('Budgets Content'),
+            ),
+            GoRoute(
+              path: '/projection',
+              builder: (context, state) => const Text('Projection Content'),
+            ),
+            GoRoute(
+              path: '/more',
+              builder: (context, state) => const Text('More Content'),
             ),
           ],
         ),
@@ -98,6 +119,58 @@ void main() {
       ),
     );
   }
+
+  void expectHeaderTitleWhole(WidgetTester tester) {
+    final title = find.byWidgetPredicate(
+      (w) =>
+          w is Text &&
+          w.data == 'Dashboard' &&
+          w.maxLines == 1 &&
+          w.overflow == TextOverflow.ellipsis &&
+          (w.style?.fontSize ?? 0) >= 20,
+    );
+    expect(title, findsOneWidget);
+    final paragraph = tester.renderObject<RenderParagraph>(
+      find.descendant(of: title, matching: find.byType(RichText)),
+    );
+    expect(paragraph.didExceedMaxLines, isFalse);
+  }
+
+  testWidgets(
+    'a narrow header keeps the title whole and folds search to an icon',
+    (tester) async {
+      tester.view.physicalSize = const Size(834, 1000);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      await tester.pumpWidget(await buildTestApp());
+      await tester.pumpAndSettle();
+
+      expectHeaderTitleWhole(tester);
+      expect(find.byType(TextField), findsNothing);
+      expect(find.byIcon(LucideIcons.search), findsOneWidget);
+
+      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.pumpAndSettle();
+      expect(find.byType(TextField), findsOneWidget);
+
+      await tester.tap(find.byIcon(LucideIcons.x));
+      await tester.pumpAndSettle();
+      expect(find.byType(TextField), findsNothing);
+    },
+  );
+
+  testWidgets('a wide header keeps the full search field', (tester) async {
+    tester.view.physicalSize = const Size(1440, 1000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpAndSettle();
+
+    expectHeaderTitleWhole(tester);
+    expect(find.byType(TextField), findsOneWidget);
+  });
 
   testWidgets('AppShell renders sidebar and header', (tester) async {
     tester.view.physicalSize = const Size(1200, 1000);
@@ -142,12 +215,99 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
 
-    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpWidget(await buildTestApp(const {}, '/transactions'));
     await tester.pumpAndSettle();
 
     final refresh = tester.getTopLeft(find.byType(FireflyRefreshButton));
     final viewMode = tester.getTopLeft(find.byType(ViewModeSwitcher));
     expect(refresh.dx, lessThan(viewMode.dx));
+  });
+
+  testWidgets('a sidebar section folds by its heading and stays folded', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 1000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Open Liabilities.'), findsOneWidget);
+
+    await tester.tap(find.text('Where it lives'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Open Liabilities.'), findsNothing);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getStringList('foldedSidebarSections'), ['group_places']);
+
+    await tester.tap(find.text('Where it lives'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Open Liabilities.'), findsOneWidget);
+  });
+
+  testWidgets('a right click hides a sidebar entry, with an undo', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 1000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(
+      find.byTooltip('Open Liabilities.'),
+      buttons: kSecondaryButton,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hide'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Open Liabilities.'), findsNothing);
+    expect(find.text('Liabilities hidden'), findsOneWidget);
+
+    await tester.tap(find.text('Undo'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Open Liabilities.'), findsOneWidget);
+  });
+
+  testWidgets('a right click moves a sidebar entry down past its neighbour', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 1000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpAndSettle();
+
+    double top(String label) =>
+        tester.getTopLeft(find.byTooltip('Open $label.')).dy;
+    expect(top('Liabilities'), lessThan(top('Piggy banks')));
+
+    await tester.tap(
+      find.byTooltip('Open Liabilities.'),
+      buttons: kSecondaryButton,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Move down'));
+    await tester.pumpAndSettle();
+    expect(top('Liabilities'), greaterThan(top('Piggy banks')));
+  });
+
+  testWidgets('the view-mode control shows only where it changes a list', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 1000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpAndSettle();
+    expect(find.byType(ViewModeSwitcher), findsNothing);
+
+    await tester.pumpWidget(await buildTestApp(const {}, '/transactions'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ViewModeSwitcher), findsOneWidget);
   });
 
   testWidgets('the header refresh takes its account from the route', (
@@ -323,7 +483,7 @@ void main() {
     expect(GoRouterState.of(context).uri.queryParameters['q'], 'savings');
   });
 
-  testWidgets('AppShell hides the sidebar behind a drawer on small screens', (
+  testWidgets('More opens the More page instead of the drawer on phones', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(500, 900);
@@ -333,20 +493,83 @@ void main() {
     await tester.pumpWidget(await buildTestApp());
     await tester.pumpAndSettle();
 
-    // Hamburger is shown and the destinations are not visible inline.
-    expect(find.byIcon(LucideIcons.menu), findsOneWidget);
     expect(find.text('Accounts'), findsNothing);
 
-    // Opening the drawer reveals the destinations.
     await tester.tap(find.byIcon(LucideIcons.menu));
     await tester.pumpAndSettle();
-    expect(find.text('Accounts'), findsWidgets);
-
-    // Tapping Accounts child item navigates and closes the drawer.
-    await tester.tap(find.text('Accounts').last);
-    await tester.pumpAndSettle();
-    expect(find.text('Accounts Content'), findsOneWidget);
+    expect(find.text('More Content'), findsOneWidget);
     expect(find.text('Accounts'), findsNothing);
+  });
+
+  testWidgets('a page pinned to the tab bar takes the free slot', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(await buildTestApp({'phoneTabPin': 'projection'}));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Budgets'), findsNothing);
+    await tester.tap(find.text('Projection'));
+    await tester.pumpAndSettle();
+    expect(find.text('Projection Content'), findsOneWidget);
+  });
+
+  testWidgets('the sidebar groups pages into three named sections', (
+    tester,
+  ) async {
+    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpAndSettle();
+
+    final money = tester.getTopLeft(find.text('Your money'));
+    final places = tester.getTopLeft(find.text('Where it lives'));
+    final tidy = tester.getTopLeft(find.text('Keep it tidy'));
+    expect(money.dy, lessThan(places.dy));
+    expect(places.dy, lessThan(tidy.dy));
+    // Sections stay open: their pages show without a tap.
+    expect(find.text('Payees'), findsOneWidget);
+  });
+
+  testWidgets('a phone gets a bottom bar under the thumb', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpAndSettle();
+
+    for (final label in ['Home', 'Activity', 'Budgets', 'More']) {
+      expect(find.text(label), findsOneWidget);
+    }
+    expect(find.byTooltip('Add a transaction'), findsOneWidget);
+
+    await tester.tap(find.text('Activity'));
+    await tester.pumpAndSettle();
+    expect(find.text('Transactions Content'), findsOneWidget);
+
+    await tester.tap(find.text('Budgets'));
+    await tester.pumpAndSettle();
+    expect(find.text('Budgets Content'), findsOneWidget);
+
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    expect(find.text('Dashboard Content'), findsOneWidget);
+  });
+
+  testWidgets('wide screens keep the sidebar and no bottom bar', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpAndSettle();
+
+    expect(find.byTooltip('Add a transaction'), findsNothing);
+    expect(find.text('Your money'), findsOneWidget);
   });
 
   testWidgets('the header clears the status bar', (tester) async {

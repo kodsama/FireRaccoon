@@ -47,15 +47,15 @@ class FilterPill extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.fromLTRB(
           16,
-          8,
+          10,
           active && onClear != null ? 6 : 16,
-          8,
+          10,
         ),
         decoration: BoxDecoration(
           color: active
               ? colors.accent.acc.withValues(alpha: 0.16)
               : colors.surface2,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(999),
           border: Border.all(
             color: active ? colors.accent.acc : colors.border,
             width: active ? 1.5 : 1,

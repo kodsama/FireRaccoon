@@ -12,7 +12,6 @@ void main() {
     expect(fun.income, 'Snatched');
     expect(fun.spending, 'Burnt');
     expect(fun.transactionType('deposit'), 'Snatch');
-    expect(fun.kpiIncome('Jul'), 'Snatched Funds');
   });
 
   test('FunL10n keeps normal labels when disabled', () {

@@ -89,6 +89,23 @@ class PiggyBank {
   }
 }
 
+/// One money move into or out of a piggy bank. A negative [amount] is money
+/// taken back out.
+class PiggyBankEvent {
+  final DateTime createdAt;
+  final double amount;
+
+  const PiggyBankEvent({required this.createdAt, required this.amount});
+
+  factory PiggyBankEvent.fromJson(Map<String, dynamic> json) {
+    final attrs = json['attributes'] as Map<String, dynamic>? ?? {};
+    return PiggyBankEvent(
+      createdAt: parseFireflyDate(attrs['created_at']) ?? DateTime.now(),
+      amount: double.tryParse(attrs['amount']?.toString() ?? '0') ?? 0.0,
+    );
+  }
+}
+
 class PiggyBankInput {
   final String name;
   final double targetAmount;
@@ -99,6 +116,10 @@ class PiggyBankInput {
   final String? notes;
   final String? objectGroupTitle;
 
+  /// Amount held per account id. Firefly only moves money in or out of a
+  /// piggy bank through the account links, so a deposit rewrites them.
+  final Map<String, double>? currentAmounts;
+
   const PiggyBankInput({
     required this.name,
     required this.targetAmount,
@@ -108,6 +129,7 @@ class PiggyBankInput {
     this.targetDate,
     this.notes,
     this.objectGroupTitle,
+    this.currentAmounts,
   });
 
   Map<String, dynamic> toCreateJson() => _toJson(includeCurrency: true);
@@ -119,7 +141,13 @@ class PiggyBankInput {
       'name': name,
       'target_amount': targetAmount.toStringAsFixed(2),
       'start_date': _formatDate(startDate),
-      'accounts': accountIds.map((id) => {'account_id': id}).toList(),
+      'accounts': accountIds.map((id) {
+        final held = currentAmounts?[id];
+        return {
+          'account_id': id,
+          if (held != null) 'current_amount': held.toStringAsFixed(2),
+        };
+      }).toList(),
     };
 
     if (includeCurrency) {

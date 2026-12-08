@@ -213,13 +213,10 @@ class SideMenuConfigNotifier extends Notifier<SideMenuConfig> {
       }
     }
 
+    // Every default page is always present, so other pages remain once the
+    // dragged one is taken out.
     final tempConfig = SideMenuConfig(nodes: nodesWithoutItem);
     final tempFlat = getFlatNodes(tempConfig);
-
-    if (tempFlat.isEmpty) {
-      _save(SideMenuConfig(nodes: [SideMenuNode.item(targetItem)]));
-      return;
-    }
 
     int adjustedTargetIndex = targetIndex.clamp(0, tempFlat.length);
 

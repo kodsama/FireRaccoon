@@ -736,7 +736,7 @@ MockClient fireflyMockClient({
         transactionsPageBody(items: [transactions['1']!]),
       );
     }
-    if (path == '/api/v1/chart/balance/balance') {
+    if (path == '/api/v1/chart/account/overview') {
       return jsonHttpResponse([
         {
           'label': 'Checking',

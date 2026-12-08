@@ -129,6 +129,10 @@ class LocaleFormatting {
     ).format(date);
   }
 
+  String formatClockTime(DateTime date) {
+    return _date('Hm', () => DateFormat.Hm(_dateTag)).format(date);
+  }
+
   String formatIsoDate(DateTime date) {
     return _date(
       'yyyy-MM-dd',

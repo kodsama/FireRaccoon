@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,12 +8,19 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import '../l10n/l10n_extensions.dart';
 import '../providers/data_providers.dart';
 import '../providers/theme_provider.dart';
+import '../providers/view_mode_provider.dart';
 import '../router/categories_tags_route.dart';
+import '../router/category_detail_route.dart';
 import '../router/route_query.dart';
 import '../router/transactions_route.dart';
 import '../theme/app_theme.dart';
 import '../utils/app_feedback.dart';
+import '../utils/locale_formatting.dart';
+import '../widgets/category_detail_panel.dart';
+import '../widgets/emergency_settings_section.dart';
 import '../widgets/category_form_dialog.dart';
+import '../widgets/category_stats.dart';
+import '../widgets/category_table.dart';
 import '../widgets/tag_form_dialog.dart';
 import '../widgets/confirmation_dialog.dart';
 import '../widgets/entity_header_actions.dart';
@@ -66,39 +74,45 @@ class CategoriesTagsScreen extends ConsumerWidget {
             // Tab Selector
             Row(
               children: [
-                SegmentedButton<CategoriesTagsTab>(
-                  segments: const [
-                    ButtonSegment(
-                      value: CategoriesTagsTab.categories,
-                      label: Text('Categories'),
-                      icon: Icon(LucideIcons.folder, size: 16),
-                    ),
-                    ButtonSegment(
-                      value: CategoriesTagsTab.tags,
-                      label: Text('Tags'),
-                      icon: Icon(LucideIcons.tag, size: 16),
-                    ),
-                  ],
-                  selected: {activeTab},
-                  onSelectionChanged: (newSelection) {
-                    final tab = newSelection.first;
-                    context.go(
-                      CategoriesTagsRoute.location(
-                        tab: tab,
-                        search: searchQuery.isNotEmpty ? searchQuery : null,
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: SegmentedButton<CategoriesTagsTab>(
+                      segments: const [
+                        ButtonSegment(
+                          value: CategoriesTagsTab.categories,
+                          label: Text('Categories'),
+                          icon: Icon(LucideIcons.folder, size: 16),
+                        ),
+                        ButtonSegment(
+                          value: CategoriesTagsTab.tags,
+                          label: Text('Tags'),
+                          icon: Icon(LucideIcons.tag, size: 16),
+                        ),
+                      ],
+                      selected: {activeTab},
+                      onSelectionChanged: (newSelection) {
+                        final tab = newSelection.first;
+                        context.go(
+                          CategoriesTagsRoute.location(
+                            tab: tab,
+                            search: searchQuery.isNotEmpty ? searchQuery : null,
+                          ),
+                        );
+                      },
+                      style: ButtonStyle(
+                        backgroundColor: WidgetStateProperty.resolveWith(
+                          (states) => states.contains(WidgetState.selected)
+                              ? colors.accent.acc
+                              : colors.surface,
+                        ),
+                        foregroundColor: WidgetStateProperty.resolveWith(
+                          (states) => states.contains(WidgetState.selected)
+                              ? Colors.white
+                              : colors.text2,
+                        ),
                       ),
-                    );
-                  },
-                  style: ButtonStyle(
-                    backgroundColor: WidgetStateProperty.resolveWith(
-                      (states) => states.contains(WidgetState.selected)
-                          ? colors.accent.acc
-                          : colors.surface,
-                    ),
-                    foregroundColor: WidgetStateProperty.resolveWith(
-                      (states) => states.contains(WidgetState.selected)
-                          ? Colors.white
-                          : colors.text2,
                     ),
                   ),
                 ),
@@ -134,13 +148,34 @@ class CategoriesTagsScreen extends ConsumerWidget {
                       ),
                     );
                   }
-                  return EntityListLayout(
-                    gridItems: filtered
-                        .map((c) => _CategoryCard(category: c))
-                        .toList(),
-                    compactItems: filtered
-                        .map((c) => _CategoryRow(category: c))
-                        .toList(),
+                  final all = ref.watch(transactionsProvider).value ?? const [];
+                  final budgets = ref.watch(budgetsProvider).value ?? const [];
+                  final missing = uncategorisedCount(all);
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (missing > 0 && searchQuery.isEmpty) ...[
+                        UncategorisedBanner(
+                          count: missing,
+                          onSort: () => context.go(
+                            TransactionsRoute.location(
+                              missingFields: const {TransactionField.category},
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                      ],
+                      _CategoryMaster(
+                        categories: filtered,
+                        monthlyBudgets: categoryMonthlyBudgetsFor(all, budgets),
+                        transactions: all,
+                        currencySymbol:
+                            ref.watch(primaryCurrencyProvider).value?.symbol ??
+                            '',
+                        format: ref.watch(localeFormattingProvider),
+                        actionsFor: (c) => _CategoryActions(category: c),
+                      ),
+                    ],
                   );
                 },
               )
@@ -186,114 +221,103 @@ class CategoriesTagsScreen extends ConsumerWidget {
   }
 }
 
-class _CategoryCard extends ConsumerWidget {
-  final Category category;
-  const _CategoryCard({required this.category});
+/// The categories table, with the chosen category's detail beside it on wide
+/// windows and a page per category on phone.
+class _CategoryMaster extends ConsumerStatefulWidget {
+  final List<Category> categories;
+  final List<Transaction> transactions;
+  final Map<String, double> monthlyBudgets;
+  final String currencySymbol;
+  final LocaleFormatting format;
+  final Widget Function(Category category) actionsFor;
 
-  Future<void> _delete(BuildContext context, WidgetRef ref) async {
-    final confirmed = await showConfirmationDialog(
-      context: context,
-      title: 'Delete Category',
-      message:
-          'Are you sure you want to delete the category "${category.name}"? It will be removed from all transactions.',
-      confirmLabel: 'Delete Category',
-    );
-    if (confirmed == true) {
-      final service = ref.read(apiServiceProvider);
-      if (service != null) {
-        try {
-          await service.deleteCategory(category.id);
-          ref.invalidate(categoriesProvider);
-        } catch (e) {
-          if (context.mounted) {
-            reportError(context, 'Failed to delete category: $e');
-          }
-        }
-      }
-    }
-  }
+  const _CategoryMaster({
+    required this.categories,
+    required this.transactions,
+    required this.monthlyBudgets,
+    required this.currencySymbol,
+    required this.format,
+    required this.actionsFor,
+  });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final colors = context.colors;
+  ConsumerState<_CategoryMaster> createState() => _CategoryMasterState();
+}
 
-    return Card(
-      color: colors.surface,
-      elevation: 0,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: colors.border),
-      ),
-      child: InkWell(
-        onTap: () =>
-            context.go(TransactionsRoute.location(categories: [category.name])),
-        child: Padding(
-          padding: const EdgeInsets.all(20),
+class _CategoryMasterState extends ConsumerState<_CategoryMaster> {
+  String? _selectedName;
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    final roomy = ref.watch(viewModeProvider) == ViewMode.standard;
+    final wide = roomy && width >= 900;
+    final now = clock.now();
+    final flows = categoryFlowsFor(widget.transactions, now);
+    final table = CategoryTable(
+      categories: widget.categories,
+      flows: flows,
+      monthlyBudgets: widget.monthlyBudgets,
+      currencySymbol: widget.currencySymbol,
+      format: widget.format,
+      onOpen: (c) {
+        if (wide) {
+          setState(() => _selectedName = c.name);
+        } else {
+          context.push(CategoryDetailRoute.location(name: c.name));
+        }
+      },
+      actionsFor: widget.actionsFor,
+    );
+    if (!wide) return table;
+
+    final selected = _selectedCategory(flows);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: table),
+        const SizedBox(width: 24),
+        SizedBox(
+          width: 360,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: colors.accent.acc.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Icon(
-                      LucideIcons.folder,
-                      color: colors.accent.acc,
-                      size: 20,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      category.name,
-                      style: TextStyle(
-                        fontFamily: 'Comfortaa',
-                        fontWeight: FontWeight.w700,
-                        fontSize: 16,
-                        color: colors.text,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  EntityHeaderActions(
-                    onLink: () => showEntityLinkingDialog(
-                      context: context,
-                      ref: ref,
-                      sourceType: EntityLinkingSourceType.category,
-                      sourceName: category.name,
-                    ),
-                    onEdit: () => showCategoryFormDialog(
-                      context: context,
-                      ref: ref,
-                      category: category,
-                    ),
-                    onDelete: () => _delete(context, ref),
-                  ),
-                ],
+              EssentialCategorySwitch(name: selected.name),
+              const SizedBox(height: 8),
+              CategoryDetailPanel(
+                key: ValueKey(selected.name),
+                stats: CategoryStats.of(
+                  selected.name,
+                  transactions: widget.transactions,
+                  now: now,
+                ),
+                currencySymbol: widget.currencySymbol,
               ),
             ],
           ),
         ),
-      ),
+      ],
     );
+  }
+
+  /// The chosen category while it is still listed, else the one with the most
+  /// spent this month, as the first thing a reader looks for.
+  Category _selectedCategory(Map<String, CategoryFlow> flows) {
+    for (final c in widget.categories) {
+      if (c.name == _selectedName) return c;
+    }
+    var best = widget.categories.first;
+    for (final c in widget.categories) {
+      final spent = flows[c.name]?.spentMonth ?? 0;
+      if (spent > (flows[best.name]?.spentMonth ?? 0)) best = c;
+    }
+    return best;
   }
 }
 
-class _CategoryRow extends ConsumerWidget {
+class _CategoryActions extends ConsumerWidget {
   final Category category;
-  const _CategoryRow({required this.category});
+  const _CategoryActions({required this.category});
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
     final confirmed = await showConfirmationDialog(
@@ -320,54 +344,19 @@ class _CategoryRow extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = context.colors;
-
-    return Material(
-      color: colors.surface,
-      borderRadius: BorderRadius.circular(12),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () =>
-            context.go(TransactionsRoute.location(categories: [category.name])),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: colors.border),
-          ),
-          child: Row(
-            children: [
-              Icon(LucideIcons.folder, color: colors.accent.acc, size: 18),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  category.name,
-                  style: TextStyle(
-                    fontFamily: 'Comfortaa',
-                    fontWeight: FontWeight.w600,
-                    fontSize: 14,
-                    color: colors.text,
-                  ),
-                ),
-              ),
-              EntityHeaderActions(
-                onLink: () => showEntityLinkingDialog(
-                  context: context,
-                  ref: ref,
-                  sourceType: EntityLinkingSourceType.category,
-                  sourceName: category.name,
-                ),
-                onEdit: () => showCategoryFormDialog(
-                  context: context,
-                  ref: ref,
-                  category: category,
-                ),
-                onDelete: () => _delete(context, ref),
-              ),
-            ],
-          ),
-        ),
+    return EntityHeaderActions(
+      onLink: () => showEntityLinkingDialog(
+        context: context,
+        ref: ref,
+        sourceType: EntityLinkingSourceType.category,
+        sourceName: category.name,
       ),
+      onEdit: () => showCategoryFormDialog(
+        context: context,
+        ref: ref,
+        category: category,
+      ),
+      onDelete: () => _delete(context, ref),
     );
   }
 }
@@ -408,8 +397,8 @@ class _TagCard extends ConsumerWidget {
       elevation: 0,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: colors.border),
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(color: colors.border, width: 1.5),
       ),
       child: InkWell(
         onTap: () => context.go(TransactionsRoute.location(tags: [tag.name])),
@@ -422,10 +411,12 @@ class _TagCard extends ConsumerWidget {
               Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(10),
+                    width: 44,
+                    height: 44,
+                    alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: colors.accent.hi.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                     child: Icon(
                       LucideIcons.tag,
@@ -438,7 +429,7 @@ class _TagCard extends ConsumerWidget {
                     child: Text(
                       '#${tag.name}',
                       style: TextStyle(
-                        fontFamily: 'Comfortaa',
+                        fontFamily: AppTypography.headingFont,
                         fontWeight: FontWeight.w700,
                         fontSize: 16,
                         color: colors.text,
@@ -524,7 +515,7 @@ class _TagRow extends ConsumerWidget {
                 child: Text(
                   '#${tag.name}',
                   style: TextStyle(
-                    fontFamily: 'Comfortaa',
+                    fontFamily: AppTypography.headingFont,
                     fontWeight: FontWeight.w600,
                     fontSize: 14,
                     color: colors.text,

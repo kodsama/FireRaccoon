@@ -417,7 +417,7 @@ void main() {
         end: DateTime(2026, 6, 30),
       );
 
-      expect(uri.path, '/api/v1/chart/balance/balance');
+      expect(uri.path, '/api/v1/chart/account/overview');
       expect(histories['Checking'], [10.0, 11.5]);
     });
 

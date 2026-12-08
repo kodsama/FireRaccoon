@@ -59,6 +59,8 @@ IconData getLucideIcon(String iconName) {
       return LucideIcons.globe;
     case 'grid':
       return LucideIcons.grid;
+    case 'clipboardCheck':
+      return LucideIcons.clipboardCheck;
     default:
       return LucideIcons.folder;
   }
@@ -336,6 +338,13 @@ class SideMenuConfig {
       defaultTitle: 'Stats',
       iconName: 'pieChart',
     ),
+    'wealth': SideMenuItem(
+      id: 'wealth',
+      routePath: '/wealth',
+      defaultTitleKey: 'navWealth',
+      defaultTitle: 'Wealth',
+      iconName: 'coins',
+    ),
     'payees': SideMenuItem(
       id: 'payees',
       routePath: '/payees',
@@ -364,43 +373,64 @@ class SideMenuConfig {
       defaultTitle: 'History',
       iconName: 'history',
     ),
+    'review': SideMenuItem(
+      id: 'review',
+      routePath: '/review',
+      defaultTitleKey: 'navReview',
+      defaultTitle: 'Review',
+      iconName: 'clipboardCheck',
+    ),
   };
 
+  /// Three sections that answer three questions: how the money is doing,
+  /// where it is kept, and the upkeep. They start open, so every page is one
+  /// tap away until someone folds a section by its heading.
   static SideMenuConfig get defaultConfig => SideMenuConfig(
     nodes: [
-      SideMenuNode.item(defaultItems['dashboard']!),
       SideMenuNode.group(
         SideMenuGroup(
-          id: 'group_accounts',
-          title: 'Accounts',
+          id: 'group_money',
+          title: 'Your money',
           iconName: 'wallet',
-          isCollapsible: true,
-          items: [defaultItems['accounts']!, defaultItems['liabilities']!],
+          isCollapsible: false,
+          items: [
+            defaultItems['dashboard']!,
+            defaultItems['transactions']!,
+            defaultItems['budgets']!,
+            defaultItems['projection']!,
+            defaultItems['stats']!,
+            defaultItems['wealth']!,
+          ],
         ),
       ),
-      SideMenuNode.item(defaultItems['transactions']!),
       SideMenuNode.group(
         SideMenuGroup(
-          id: 'group_budgets',
-          title: 'Budgets',
-          iconName: 'target',
-          isCollapsible: true,
-          items: [defaultItems['budgets']!, defaultItems['piggy_banks']!],
+          id: 'group_places',
+          title: 'Where it lives',
+          iconName: 'landmark',
+          isCollapsible: false,
+          items: [
+            defaultItems['accounts']!,
+            defaultItems['liabilities']!,
+            defaultItems['piggy_banks']!,
+            defaultItems['subscriptions']!,
+          ],
         ),
       ),
-      SideMenuNode.item(defaultItems['subscriptions']!),
-      SideMenuNode.item(defaultItems['stats']!),
       SideMenuNode.group(
         SideMenuGroup(
-          id: 'group_details',
-          title: 'Details',
+          id: 'group_tidy',
+          title: 'Keep it tidy',
           iconName: 'tags',
-          isCollapsible: true,
-          items: [defaultItems['payees']!, defaultItems['categories_tags']!],
+          isCollapsible: false,
+          items: [
+            defaultItems['payees']!,
+            defaultItems['categories_tags']!,
+            defaultItems['history']!,
+            defaultItems['review']!,
+          ],
         ),
       ),
-      SideMenuNode.item(defaultItems['projection']!),
-      SideMenuNode.item(defaultItems['history']!),
     ],
   );
 }

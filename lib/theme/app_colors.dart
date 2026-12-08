@@ -228,6 +228,20 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color confidenceBandFill;
   final List<Color> categoryRamp;
 
+  // Money that came in, went out or was put aside keeps these colours whatever
+  // the accent, so the meaning never moves. Every use also carries an icon or
+  // a word. The `*Text` shades pass 4.5:1 on the surface; the others are for
+  // bars and marks.
+  final Color moneyIn;
+  final Color moneyOut;
+  final Color moneyKept;
+  final Color moneyInText;
+  final Color moneyOutText;
+  final Color moneyKeptText;
+  final Color moneyInSoft;
+  final Color moneyOutSoft;
+  final Color moneyKeptSoft;
+
   AppColors({
     required this.isDark,
     required this.pageBg,
@@ -275,7 +289,24 @@ class AppColors extends ThemeExtension<AppColors> {
        confidenceBandFill = isDark
            ? accent.acc.withAlpha(61)
            : Color.lerp(accent.acc, Colors.white, 0.74)!,
-       categoryRamp = categoryRamp ?? _defaultCategoryRamp(accent);
+       categoryRamp = categoryRamp ?? _defaultCategoryRamp(accent),
+       moneyIn = isDark ? const Color(0xFF7FA8F0) : const Color(0xFF2A6FDB),
+       moneyOut = isDark ? const Color(0xFFF0A060) : const Color(0xFFE07B29),
+       moneyKept = isDark ? const Color(0xFF5CC28F) : const Color(0xFF1F8A5B),
+       moneyInText = isDark ? const Color(0xFFA9C4F5) : const Color(0xFF1D4FA3),
+       moneyOutText = isDark
+           ? const Color(0xFFF5BC8A)
+           : const Color(0xFF9A4A12),
+       moneyKeptText = isDark
+           ? const Color(0xFF8AD6AE)
+           : const Color(0xFF135C3B),
+       moneyInSoft = isDark ? const Color(0x337FA8F0) : const Color(0xFFE8F0FC),
+       moneyOutSoft = isDark
+           ? const Color(0x33F0A060)
+           : const Color(0xFFFDEEDF),
+       moneyKeptSoft = isDark
+           ? const Color(0x335CC28F)
+           : const Color(0xFFE1F2E8);
 
   static List<Color> _defaultCategoryRamp(AppAccent accent) => [
     accent.acc,
@@ -289,19 +320,19 @@ class AppColors extends ThemeExtension<AppColors> {
   factory AppColors.light(AppAccent accent) {
     return AppColors(
       isDark: false,
-      pageBg: const Color(0xFFECF0F0),
+      pageBg: const Color(0xFFFBF7F1),
       surface: const Color(0xFFFFFFFF),
-      surface2: const Color(0xFFECF0F0),
-      sunken: const Color(0xFFF6F8F8),
-      border: const Color(0xFFDCE3E3),
-      divider: const Color(0xFFECF0F0),
-      text: const Color(0xFF14201F),
-      text2: const Color(0xFF3F4C4B),
-      text3: const Color(0xFF8A9797),
-      headerBg: const Color(0xD8F6F8F8),
-      track: const Color(0xFFECF0F0),
-      trackStrong: const Color(0xFFC2CCCC),
-      overlay: const Color(0x80061414),
+      surface2: const Color(0xFFF5EEE4),
+      sunken: const Color(0xFFF8F2EA),
+      border: const Color(0xFFEADFD0),
+      divider: const Color(0xFFF1E9DE),
+      text: const Color(0xFF2A211B),
+      text2: const Color(0xFF5A4A3F),
+      text3: const Color(0xFF6E5E52),
+      headerBg: const Color(0xE6FBF7F1),
+      track: const Color(0xFFEFE6DA),
+      trackStrong: const Color(0xFFDCCFBE),
+      overlay: const Color(0x802A211B),
       accent: accent,
     );
   }
@@ -309,18 +340,18 @@ class AppColors extends ThemeExtension<AppColors> {
   factory AppColors.dark(AppAccent accent) {
     return AppColors(
       isDark: true,
-      pageBg: const Color(0xFF0E1516),
-      surface: const Color(0xFF161E1D),
-      surface2: const Color(0xFF0B1211),
-      sunken: const Color(0xFF121A19),
-      border: const Color(0xFF2A3432),
-      divider: const Color(0xFF222B29),
-      text: const Color(0xFFEAF1EF),
-      text2: const Color(0xFFAEBCB9),
-      text3: const Color(0xFF7C8A87),
-      headerBg: const Color(0xD10E1516),
-      track: const Color(0xFF232D2B),
-      trackStrong: const Color(0xFF3A4644),
+      pageBg: const Color(0xFF1B1612),
+      surface: const Color(0xFF241E19),
+      surface2: const Color(0xFF17120F),
+      sunken: const Color(0xFF201A16),
+      border: const Color(0xFF3A3029),
+      divider: const Color(0xFF2E2621),
+      text: const Color(0xFFF5EEE6),
+      text2: const Color(0xFFD3C5B6),
+      text3: const Color(0xFFAE9F90),
+      headerBg: const Color(0xD11B1612),
+      track: const Color(0xFF332A23),
+      trackStrong: const Color(0xFF4A3E35),
       overlay: const Color(0x99000000),
       accent: accent,
     );

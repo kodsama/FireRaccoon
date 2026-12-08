@@ -10,6 +10,7 @@ class FakeFireflyService implements FireflyService {
     this.bills = const [],
     this.recurrences = const [],
     this.piggyBanks = const [],
+    this.piggyBankEvents = const {},
     this.currencies = const [],
     this.categories = const [],
     this.tags = const [],
@@ -35,6 +36,7 @@ class FakeFireflyService implements FireflyService {
   final List<Bill> bills;
   final List<Recurrence> recurrences;
   final List<PiggyBank> piggyBanks;
+  final Map<String, List<PiggyBankEvent>> piggyBankEvents;
   final List<FireflyCurrency> currencies;
   final Map<int, TransactionPageResult> transactionPages;
   final Map<String, Map<int, TransactionPageResult>> accountTransactionPages;
@@ -56,6 +58,9 @@ class FakeFireflyService implements FireflyService {
   /// Firefly returns nothing for a range with only one bound, which a fake that
   /// treats a missing bound as unbounded will happily hide.
   final List<({DateTime? start, DateTime? end})> accountPageWindows = [];
+
+  /// Windows [getTransactionsPage] was asked for, in call order.
+  final List<({DateTime? start, DateTime? end})> pageWindows = [];
   final List<String> searchQueries = [];
   int getTransactionsCalls = 0;
   final List<Transaction> updatedTransactions = [];
@@ -64,6 +69,16 @@ class FakeFireflyService implements FireflyService {
   Future<void> _maybeDelay() async {
     final delay = responseDelay;
     if (delay != null) await Future<void>.delayed(delay);
+  }
+
+  /// Rate per `FROM>TO` pair, applied to every date. Empty means the server
+  /// has no exchange-rate API.
+  final Map<String, double> exchangeRates = {};
+
+  @override
+  Future<double?> getExchangeRate(String from, String to, DateTime date) async {
+    _maybeThrow();
+    return exchangeRates['$from>$to'];
   }
 
   @override
@@ -146,6 +161,30 @@ class FakeFireflyService implements FireflyService {
   }
 
   @override
+  Future<Map<String, Map<String, double>>> getAccountBalanceSeries({
+    required List<Account> accounts,
+    required DateTime start,
+    required DateTime end,
+    String period = '1M',
+  }) async {
+    final historyError = accountBalanceHistoriesError;
+    if (historyError != null) throw historyError;
+    _maybeThrow();
+    return {
+      for (final account in accounts)
+        account.name: {
+          _monthKey(end.year, end.month - 1): account.currentBalance * 0.9,
+          _monthKey(end.year, end.month): account.currentBalance,
+        },
+    };
+  }
+
+  String _monthKey(int year, int month) {
+    final normalised = DateTime(year, month);
+    return '${normalised.year}-${normalised.month.toString().padLeft(2, '0')}-01';
+  }
+
+  @override
   Future<List<Transaction>> getTransactions({
     DateTime? start,
     DateTime? end,
@@ -181,6 +220,7 @@ class FakeFireflyService implements FireflyService {
   }) async {
     _maybeThrow();
     await _maybeDelay();
+    pageWindows.add((start: start, end: end));
     return transactionPages[page] ??
         TransactionPageResult(
           transactions: transactions,
@@ -485,6 +525,28 @@ class FakeFireflyService implements FireflyService {
     return Category(id: 'cat-${categories.length + 1}', name: name);
   }
 
+  /// Titles passed to [ensureRuleGroup] and the rules written through
+  /// [createRule], with the group each went into.
+  final List<String> ensuredRuleGroups = [];
+  final List<({RuleInput input, String ruleGroupId})> createdRules = [];
+
+  @override
+  Future<String> ensureRuleGroup(String title) async {
+    _maybeThrow();
+    ensuredRuleGroups.add(title);
+    return 'group-1';
+  }
+
+  @override
+  Future<String> createRule(
+    RuleInput input, {
+    required String ruleGroupId,
+  }) async {
+    _maybeThrow();
+    createdRules.add((input: input, ruleGroupId: ruleGroupId));
+    return 'rule-${createdRules.length}';
+  }
+
   @override
   Future<Category> updateCategory(
     String categoryId,
@@ -681,6 +743,12 @@ class FakeFireflyService implements FireflyService {
   Future<List<PiggyBank>> getPiggyBanks() async {
     _maybeThrow();
     return piggyBanks;
+  }
+
+  @override
+  Future<List<PiggyBankEvent>> getPiggyBankEvents(String piggyBankId) async {
+    _maybeThrow();
+    return piggyBankEvents[piggyBankId] ?? const [];
   }
 
   @override

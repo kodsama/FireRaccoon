@@ -595,184 +595,190 @@ class _ConfirmationDialogState extends State<_ConfirmationDialog>
           constraints: const BoxConstraints(maxWidth: 440),
           child: Padding(
             padding: const EdgeInsets.all(28),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Header row with icon
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: dangerColor.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Icon(
-                        Icons.warning_amber_rounded,
-                        color: dangerColor,
-                        size: 22,
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Text(
-                        widget.title,
-                        style: context.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-
-                // Message
-                Text(
-                  widget.message,
-                  style: TextStyle(
-                    color: colors.text2,
-                    fontSize: 14,
-                    height: 1.5,
-                  ),
-                ),
-                const SizedBox(height: 20),
-
-                // Challenge instruction
-                RichText(
-                  text: TextSpan(
-                    style: TextStyle(
-                      fontFamily: 'Comfortaa',
-                      color: colors.text2,
-                      fontSize: 13,
-                      height: 1.5,
-                    ),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Header row with icon
+                  Row(
                     children: [
-                      TextSpan(text: l10n.confirmTypeWord),
-                      TextSpan(
-                        text: widget.challengeWord,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w800,
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: dangerColor.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Icon(
+                          Icons.warning_amber_rounded,
                           color: dangerColor,
-                          letterSpacing: 0.5,
+                          size: 22,
                         ),
                       ),
-                      TextSpan(text: l10n.confirmToConfirm),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Text(
+                          widget.title,
+                          style: context.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
                     ],
                   ),
-                ),
-                const SizedBox(height: 10),
+                  const SizedBox(height: 20),
 
-                // Input field
-                withTooltip(
-                  l10n.tooltipConfirmChallenge,
-                  AutocompleteTextField(
-                    controller: _controller,
-                    autofocus: true,
-                    showOnFocus: false,
-                    hideOnEmpty: true,
-                    suggestions: [widget.challengeWord],
+                  // Message
+                  Text(
+                    widget.message,
                     style: TextStyle(
-                      fontFamily: 'Comfortaa',
-                      color: colors.text,
+                      color: colors.text2,
                       fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                      height: 1.5,
                     ),
-                    decoration: InputDecoration(
-                      hintText: l10n.confirmHint,
-                      hintStyle: TextStyle(
-                        color: colors.text3,
-                        fontWeight: FontWeight.w400,
-                      ),
-                      filled: true,
-                      fillColor: colors.surface2,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 14,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(color: colors.border),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(color: colors.border),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(
-                          color: _isMatch ? dangerColor : colors.accent.acc,
-                          width: 2,
-                        ),
-                      ),
-                      suffixIcon: _isMatch
-                          ? Icon(
-                              Icons.check_circle,
-                              color: dangerColor,
-                              size: 20,
-                            )
-                          : null,
-                    ),
-                    onSubmitted: (_) {
-                      if (_isMatch) Navigator.of(context).pop(true);
-                    },
                   ),
-                ),
-                const SizedBox(height: 24),
+                  const SizedBox(height: 20),
 
-                // Action buttons
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    withTooltip(
-                      l10n.tooltipCancel,
-                      TextButton(
-                        onPressed: () => Navigator.of(context).pop(false),
-                        style: TextButton.styleFrom(
-                          foregroundColor: colors.text2,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 20,
-                            vertical: 12,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
+                  // Challenge instruction
+                  RichText(
+                    text: TextSpan(
+                      style: TextStyle(
+                        fontFamily: AppTypography.headingFont,
+                        color: colors.text2,
+                        fontSize: 13,
+                        height: 1.5,
+                      ),
+                      children: [
+                        TextSpan(text: l10n.confirmTypeWord),
+                        TextSpan(
+                          text: widget.challengeWord,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w800,
+                            color: dangerColor,
+                            letterSpacing: 0.5,
                           ),
                         ),
-                        child: Text(l10n.cancel),
-                      ),
+                        TextSpan(text: l10n.confirmToConfirm),
+                      ],
                     ),
-                    const SizedBox(width: 10),
-                    AnimatedOpacity(
-                      opacity: _isMatch ? 1.0 : 0.4,
-                      duration: const Duration(milliseconds: 200),
-                      child: withTooltip(
-                        l10n.tooltipConfirmDelete,
-                        ElevatedButton(
-                          onPressed: _isMatch
-                              ? () => Navigator.of(context).pop(true)
-                              : null,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: dangerColor,
-                            foregroundColor: Colors.white,
-                            disabledBackgroundColor: dangerColor.withValues(
-                              alpha: 0.3,
-                            ),
-                            disabledForegroundColor: Colors.white54,
+                  ),
+                  const SizedBox(height: 10),
+
+                  // Input field
+                  withTooltip(
+                    l10n.tooltipConfirmChallenge,
+                    AutocompleteTextField(
+                      controller: _controller,
+                      autofocus: true,
+                      showOnFocus: false,
+                      hideOnEmpty: true,
+                      suggestions: [widget.challengeWord],
+                      style: TextStyle(
+                        fontFamily: AppTypography.headingFont,
+                        color: colors.text,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      decoration: InputDecoration(
+                        hintText: l10n.confirmHint,
+                        hintStyle: TextStyle(
+                          color: colors.text3,
+                          fontWeight: FontWeight.w400,
+                        ),
+                        filled: true,
+                        fillColor: colors.surface2,
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 14,
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide(color: colors.border),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide(color: colors.border),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide(
+                            color: _isMatch ? dangerColor : colors.accent.acc,
+                            width: 2,
+                          ),
+                        ),
+                        suffixIcon: _isMatch
+                            ? Icon(
+                                Icons.check_circle,
+                                color: dangerColor,
+                                size: 20,
+                              )
+                            : null,
+                      ),
+                      onSubmitted: (_) {
+                        if (_isMatch) Navigator.of(context).pop(true);
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+
+                  // Action buttons
+                  // Wraps so long translated labels drop to a second line on a
+                  // phone instead of overflowing.
+                  Wrap(
+                    alignment: WrapAlignment.end,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 10,
+                    runSpacing: 8,
+                    children: [
+                      withTooltip(
+                        l10n.tooltipCancel,
+                        TextButton(
+                          onPressed: () => Navigator.of(context).pop(false),
+                          style: TextButton.styleFrom(
+                            foregroundColor: colors.text2,
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 24,
+                              horizontal: 20,
                               vertical: 12,
                             ),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
                             ),
                           ),
-                          child: Text(widget.confirmLabel),
+                          child: Text(l10n.cancel),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                      AnimatedOpacity(
+                        opacity: _isMatch ? 1.0 : 0.4,
+                        duration: const Duration(milliseconds: 200),
+                        child: withTooltip(
+                          l10n.tooltipConfirmDelete,
+                          ElevatedButton(
+                            onPressed: _isMatch
+                                ? () => Navigator.of(context).pop(true)
+                                : null,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: dangerColor,
+                              foregroundColor: Colors.white,
+                              disabledBackgroundColor: dangerColor.withValues(
+                                alpha: 0.3,
+                              ),
+                              disabledForegroundColor: Colors.white54,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 24,
+                                vertical: 12,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            child: Text(widget.confirmLabel),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),

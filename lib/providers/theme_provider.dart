@@ -9,17 +9,37 @@ import '../fun_modes/fun_mode_resolver.dart';
 import '../theme/app_colors.dart';
 import '../theme/theme_palette.dart';
 
+/// The text sizes Settings offers, on top of the system's own scale.
+enum AppTextSize {
+  standard(1.0),
+  large(1.15),
+  larger(1.3);
+
+  const AppTextSize(this.factor);
+  final double factor;
+
+  /// A saved or imported name; anything unknown is the standard size.
+  static AppTextSize fromName(String? name) {
+    for (final size in values) {
+      if (size.name == name) return size;
+    }
+    return standard;
+  }
+}
+
 class ThemeSettings {
   final ThemeMode themeMode;
   final ThemePaletteType paletteType;
   final AccentColorType accentType;
   final FunMode funMode;
+  final AppTextSize textSize;
 
   const ThemeSettings({
     required this.themeMode,
     required this.paletteType,
     required this.accentType,
     required this.funMode,
+    this.textSize = AppTextSize.standard,
   });
 
   bool get isRaccoonMode => funMode == FunMode.raccoon;
@@ -35,11 +55,13 @@ class ThemeSettings {
     AccentColorType? accentType,
     FunMode? funMode,
     bool? isRaccoonMode,
+    AppTextSize? textSize,
   }) {
     return ThemeSettings(
       themeMode: themeMode ?? this.themeMode,
       paletteType: paletteType ?? this.paletteType,
       accentType: accentType ?? this.accentType,
+      textSize: textSize ?? this.textSize,
       funMode:
           funMode ??
           (isRaccoonMode != null
@@ -74,7 +96,13 @@ class ThemeNotifier extends Notifier<ThemeSettings> {
       paletteType: palette,
       accentType: _loadAccentType(_prefs, palette),
       funMode: _loadFunMode(_prefs),
+      textSize: AppTextSize.fromName(_prefs.getString('textSize')),
     );
+  }
+
+  void setTextSize(AppTextSize size) {
+    state = state.copyWith(textSize: size);
+    _prefs.setString('textSize', size.name);
   }
 
   static ThemeMode _loadThemeMode(SharedPreferences prefs) {

@@ -384,4 +384,53 @@ void main() {
       );
     });
   });
+
+  group('created_at', () {
+    test('a leg carries the moment Firefly recorded it', () {
+      final tx = Transaction.fromJson({
+        'id': '9',
+        'attributes': {
+          'transactions': [
+            {
+              'type': 'withdrawal',
+              'date': '2026-12-03T10:42:00+01:00',
+              'amount': '412.00',
+              'description': 'Weekly shop',
+              'created_at': '2026-12-03T10:42:17+01:00',
+            },
+          ],
+        },
+      });
+      expect(tx.createdAt, DateTime(2026, 12, 3, 10, 42, 17));
+    });
+
+    test('a transaction without created_at has none', () {
+      final tx = Transaction.fromJson({
+        'id': '9',
+        'attributes': {
+          'transactions': [
+            {'type': 'withdrawal', 'date': '2026-12-03', 'amount': '1'},
+          ],
+        },
+      });
+      expect(tx.createdAt, isNull);
+    });
+
+    test('copyWith keeps createdAt unless given a new one', () {
+      final tx = Transaction(
+        id: '9',
+        type: 'withdrawal',
+        date: DateTime(2026, 12, 3),
+        amount: 1,
+        description: 'Coffee',
+        sourceName: 'Wallet',
+        destinationName: 'Cafe',
+        categoryName: '',
+        currencySymbol: 'kr',
+        currencyCode: 'SEK',
+        createdAt: DateTime(2026, 12, 3, 8, 20),
+      );
+      expect(tx.copyWith(description: 'Latte').createdAt, tx.createdAt);
+    });
+  });
 }

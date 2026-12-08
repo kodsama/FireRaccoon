@@ -845,6 +845,20 @@ void main() {
       {'piggyBankId': 'p1', ..._piggyPayload(name: 'Trip++')},
     );
     await apply(
+      UndoActionType.piggyBankUpdate,
+      {
+        'piggyBankId': 'p1',
+        ..._piggyPayload(),
+        'currentAmounts': {'1': 10},
+      },
+      {
+        'piggyBankId': 'p1',
+        ..._piggyPayload(),
+        'currentAmounts': {'1': 35.5},
+      },
+    );
+    expect(fake.lastPiggyInput?.currentAmounts, {'1': 35.5});
+    await apply(
       UndoActionType.piggyBankDelete,
       _piggyPayload(name: 'Recreate'),
       {'piggyBankId': 'p1'},
@@ -1132,6 +1146,7 @@ class _RecordingFireflyService extends FakeFireflyService {
   int deleteRecurrenceCalls = 0;
   int createPiggyBankCalls = 0;
   int updatePiggyBankCalls = 0;
+  PiggyBankInput? lastPiggyInput;
   int deletePiggyBankCalls = 0;
   int createLiabilityCalls = 0;
 
@@ -1288,6 +1303,7 @@ class _RecordingFireflyService extends FakeFireflyService {
     PiggyBankInput input,
   ) async {
     updatePiggyBankCalls++;
+    lastPiggyInput = input;
     return super.updatePiggyBank(piggyBankId, input);
   }
 

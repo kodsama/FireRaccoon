@@ -1,8 +1,13 @@
 import '../services/recurrence_scheduler.dart';
 
-enum PrognosisEventSource { scheduledTransaction, recurrence, bill }
+enum PrognosisEventSource {
+  scheduledTransaction,
+  recurrence,
+  bill,
+  cardPayment,
+}
 
-enum ScheduledFlowSource { transaction, recurrence, bill }
+enum ScheduledFlowSource { transaction, recurrence, bill, cardPayment }
 
 class PrognosisBalanceSnapshot {
   final double expected;
@@ -46,6 +51,10 @@ class PrognosisEvent {
   final PrognosisEventSource source;
   final bool isCreditCardRelated;
 
+  /// False for a projection the user chose not to count: it stays listed, but
+  /// the balances the forecast and safe-to-spend read leave it out.
+  final bool counted;
+
   const PrognosisEvent({
     required this.date,
     required this.accountId,
@@ -55,7 +64,10 @@ class PrognosisEvent {
     required this.description,
     required this.source,
     this.isCreditCardRelated = false,
+    this.counted = true,
   });
+
+  bool get isProjected => source == PrognosisEventSource.cardPayment;
 
   double deltaForScenario(PrognosisScenario scenario) => switch (scenario) {
     PrognosisScenario.expected => expectedDelta,

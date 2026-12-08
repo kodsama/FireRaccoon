@@ -1,0 +1,215 @@
+import '../models/transaction.dart';
+import 'liability_payoff.dart';
+
+/// Longest plan read, so a budget that never clears the debts ends here.
+const int kDebtPlanCapMonths = 600;
+
+/// How many completed months of payments feed the usual monthly payment.
+const int kDebtHistoryMonths = 3;
+
+const double _settled = 0.005;
+
+/// One loan or card as the plan sees it.
+class DebtPlanDebt {
+  const DebtPlanDebt({
+    required this.id,
+    required this.balance,
+    required this.monthlyRate,
+    required this.minimumPayment,
+  });
+
+  final String id;
+  final double balance;
+
+  /// Interest per month as a fraction, so 0.01 is 1%.
+  final double monthlyRate;
+
+  /// Paid every month before any extra goes to a debt.
+  final double minimumPayment;
+}
+
+/// Which debt gets the money left over after every minimum is paid.
+enum DebtStrategy {
+  /// Highest interest rate first: the cheapest order in interest.
+  avalanche,
+
+  /// Smallest balance first: clears debts sooner, one by one.
+  snowball,
+}
+
+class DebtFreePlan {
+  const DebtFreePlan({
+    required this.months,
+    required this.totalInterest,
+    required this.payoffMonths,
+  });
+
+  /// Payments until the last debt clears. Null when it never does.
+  final int? months;
+
+  /// Null whenever [months] is null.
+  final double? totalInterest;
+
+  /// Payment count at which each debt clears, keyed by [DebtPlanDebt.id].
+  /// Null for a debt that never clears.
+  final Map<String, int?> payoffMonths;
+
+  bool get isDebtFree => months != null;
+}
+
+/// Pays every debt month by month within [budget].
+///
+/// Interest accrues on each open debt, then every minimum comes off, then the
+/// rest of [budget] goes to the debts in [strategy] order. A budget below the
+/// sum of the minimums reports never, since the plan would miss a payment.
+DebtFreePlan planDebtFree({
+  required List<DebtPlanDebt> debts,
+  required double budget,
+  required DebtStrategy strategy,
+  int capMonths = kDebtPlanCapMonths,
+}) {
+  final open = [
+    for (var i = 0; i < debts.length; i++)
+      if (debts[i].balance > _settled) i,
+  ];
+  final payoffMonths = <String, int?>{
+    for (final debt in debts) debt.id: debt.balance > _settled ? null : 0,
+  };
+  if (open.isEmpty) {
+    return DebtFreePlan(
+      months: 0,
+      totalInterest: 0,
+      payoffMonths: payoffMonths,
+    );
+  }
+
+  final minimumsDue = open.fold(0.0, (sum, i) => sum + debts[i].minimumPayment);
+  if (budget < minimumsDue) {
+    return DebtFreePlan(
+      months: null,
+      totalInterest: null,
+      payoffMonths: payoffMonths,
+    );
+  }
+
+  final balance = [for (final debt in debts) debt.balance];
+  var interest = 0.0;
+  var stillOpen = open;
+
+  for (var month = 1; month <= capMonths; month++) {
+    for (final i in stillOpen) {
+      final charge = balance[i] * debts[i].monthlyRate;
+      balance[i] += charge;
+      interest += charge;
+    }
+
+    var remaining = budget;
+    for (final i in stillOpen) {
+      final payment = _min(debts[i].minimumPayment, balance[i]);
+      balance[i] -= payment;
+      remaining -= payment;
+    }
+
+    final order = _ordered(stillOpen, debts, balance, strategy);
+    for (final i in order) {
+      if (remaining <= 0) break;
+      final extra = _min(remaining, balance[i]);
+      balance[i] -= extra;
+      remaining -= extra;
+    }
+
+    for (final i in stillOpen) {
+      if (balance[i] <= _settled) {
+        balance[i] = 0;
+        payoffMonths[debts[i].id] = month;
+      }
+    }
+    stillOpen = [
+      for (final i in stillOpen)
+        if (balance[i] > 0) i,
+    ];
+    if (stillOpen.isEmpty) {
+      return DebtFreePlan(
+        months: month,
+        totalInterest: interest,
+        payoffMonths: payoffMonths,
+      );
+    }
+  }
+
+  return DebtFreePlan(
+    months: null,
+    totalInterest: null,
+    payoffMonths: payoffMonths,
+  );
+}
+
+/// The strategy that costs less interest. Null when neither plan clears the
+/// debts. Avalanche wins a tie, since it is never dearer in interest.
+DebtStrategy? recommendedStrategy({
+  required DebtFreePlan avalanche,
+  required DebtFreePlan snowball,
+}) {
+  final a = avalanche.totalInterest;
+  final s = snowball.totalInterest;
+  if (a == null && s == null) return null;
+  if (a == null) return DebtStrategy.snowball;
+  if (s == null) return DebtStrategy.avalanche;
+  return s < a ? DebtStrategy.snowball : DebtStrategy.avalanche;
+}
+
+/// Payment a debt needs each month. Its usual payment when there is one,
+/// otherwise the steady payment that clears it in ten years.
+double minimumPaymentFor({
+  required double usualPayment,
+  required double balance,
+  required double monthlyRate,
+}) => usualPayment > 0 ? usualPayment : baselinePayment(balance, monthlyRate);
+
+/// Median of the payments made to [accountId] in the last
+/// [kDebtHistoryMonths] completed months before [today]'s month. A month
+/// without a payment counts as zero, so one missed month does not hide the
+/// usual amount.
+double usualMonthlyPayment({
+  required Iterable<Transaction> transactions,
+  required String accountId,
+  required DateTime today,
+}) {
+  final totals = List<double>.filled(kDebtHistoryMonths, 0);
+  for (final transaction in transactions) {
+    if (transaction.type != 'transfer' ||
+        transaction.destinationId != accountId) {
+      continue;
+    }
+    for (var i = 0; i < kDebtHistoryMonths; i++) {
+      final start = DateTime(today.year, today.month - 1 - i);
+      final end = DateTime(today.year, today.month - i);
+      if (!transaction.date.isBefore(start) && transaction.date.isBefore(end)) {
+        totals[i] += transaction.amount.abs();
+        break;
+      }
+    }
+  }
+  totals.sort();
+  return totals[kDebtHistoryMonths ~/ 2];
+}
+
+List<int> _ordered(
+  List<int> open,
+  List<DebtPlanDebt> debts,
+  List<double> balance,
+  DebtStrategy strategy,
+) {
+  final order = [...open];
+  order.sort((x, y) {
+    final byRate = debts[y].monthlyRate.compareTo(debts[x].monthlyRate);
+    final byBalance = balance[x].compareTo(balance[y]);
+    return switch (strategy) {
+      DebtStrategy.avalanche => byRate != 0 ? byRate : byBalance,
+      DebtStrategy.snowball => byBalance != 0 ? byBalance : byRate,
+    };
+  });
+  return order;
+}
+
+double _min(double a, double b) => a < b ? a : b;

@@ -37,6 +37,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get navBudgets => '予算';
 
   @override
+  String get navPayees => '支払先';
+
+  @override
+  String get navCategoriesTags => 'カテゴリとタグ';
+
+  @override
   String get navSubscriptions => 'サブスクリプションと定期取引';
 
   @override
@@ -77,6 +83,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsTitle => '設定';
+
+  @override
+  String get settingsSubtitle => '自分好みに整えて、快適に使い続けましょう';
+
+  @override
+  String get makeItYours => '自分好みにする';
+
+  @override
+  String get languageAndFormats => '言語と表示形式';
+
+  @override
+  String get historySection => '履歴';
 
   @override
   String appVersion(String version) {
@@ -155,6 +173,115 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get themeStyle => 'テーマスタイル';
+
+  @override
+  String get navGroupMoney => 'あなたのお金';
+
+  @override
+  String get navGroupPlaces => 'お金の置き場所';
+
+  @override
+  String get navGroupTidy => '整理整頓';
+
+  @override
+  String get navTabHome => 'ホーム';
+
+  @override
+  String get navTabActivity => 'アクティビティ';
+
+  @override
+  String get navTabMore => 'その他';
+
+  @override
+  String get moreNote => 'そのほかはここにあります。タイルを長押しすると、タブバーに固定できます。';
+
+  @override
+  String moreStatusLowPoint(String amount) {
+    return '最低残高 $amount';
+  }
+
+  @override
+  String moreStatusNet(String amount) {
+    return '純資産 $amount';
+  }
+
+  @override
+  String moreStatusOwe(String amount) {
+    return '残債 $amount';
+  }
+
+  @override
+  String moreStatusPutAside(String amount) {
+    return '$amount を積立中';
+  }
+
+  @override
+  String moreStatusBudgets(String spent, String budgeted) {
+    return '$spent / $budgeted';
+  }
+
+  @override
+  String moreStatusSubscriptions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件のサブスクリプション',
+      one: '1件のサブスクリプション',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusPayees(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件の支払先',
+      one: '1件の支払先',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusCategories(int categories, int tags) {
+    return 'カテゴリ$categories件、タグ$tags件';
+  }
+
+  @override
+  String get moreStatusHistory => '元に戻す・やり直し';
+
+  @override
+  String get moreStatusSettings => '形式、サーバー、バックアップ';
+
+  @override
+  String get navTabAdd => '取引を追加';
+
+  @override
+  String get greetingMorning => 'おはようございます';
+
+  @override
+  String get greetingAfternoon => 'こんにちは';
+
+  @override
+  String get greetingEvening => 'こんばんは';
+
+  @override
+  String get addButton => '追加';
+
+  @override
+  String get textSize => '文字サイズ';
+
+  @override
+  String get textSizeSubtitle => 'すべての文字を大きくします。レイアウトは自動で調整されます。';
+
+  @override
+  String get textSizeStandard => '標準';
+
+  @override
+  String get textSizeLarge => '大';
+
+  @override
+  String get textSizeLarger => '特大';
 
   @override
   String get themeStyleSubtitle => 'パレット、アクセントカラー、明るさを選択します。変更はすぐに反映されます。';
@@ -336,12 +463,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String savedMonth(String month) {
     return '貯蓄 · $month';
   }
-
-  @override
-  String get snatchedFunds => 'ゲットした資金';
-
-  @override
-  String get burntCash => '使い切った現金';
 
   @override
   String get stash => '隠し場所';
@@ -574,6 +695,178 @@ class AppLocalizationsJa extends AppLocalizations {
   String get whereMoneyGoes => 'お金の行き先';
 
   @override
+  String get moneyFlowTitle => 'お金の出どころと行き先';
+
+  @override
+  String get pulseSafeToSpend => '使える金額';
+
+  @override
+  String pulsePerDay(String amount) {
+    return '1日 $amount';
+  }
+
+  @override
+  String pulseUntil(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'あと $days 日',
+    );
+    return '$date まで、$_temp0';
+  }
+
+  @override
+  String get pulseEverydayAccount => '普段使いの口座';
+
+  @override
+  String pulseSavedInJar(String amount) {
+    return '貯金箱に $amount 貯まっています';
+  }
+
+  @override
+  String pulseSafeHero(String amount, String date) {
+    return '$date まで 1日 $amount 使えます';
+  }
+
+  @override
+  String pulseNextDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '今後 $days 日間',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgets => '今月の予算';
+
+  @override
+  String pulseBudgetsOnTrack(int within, int total) {
+    return '$total 件中 $within 件が順調';
+  }
+
+  @override
+  String pulseBudgetsOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件が上限超え',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgetsAllWithin => 'すべて上限内';
+
+  @override
+  String get pulseLowestPoint => '今後の最低残高';
+
+  @override
+  String pulseLowestOn(String date) {
+    return '$date';
+  }
+
+  @override
+  String pulseBelowZeroOn(String date) {
+    return '$date からマイナス';
+  }
+
+  @override
+  String get moneyFlowCameIn => '入ったお金';
+
+  @override
+  String get moneyFlowWentOut => '出たお金';
+
+  @override
+  String get moneyFlowKept => '残したお金';
+
+  @override
+  String get moneyFlowFromReserves => '貯金から';
+
+  @override
+  String get moneyFlowEverythingElse => 'その他';
+
+  @override
+  String get moneyFlowCameInFrom => '入ってきた先';
+
+  @override
+  String get moneyFlowWentOutTo => '出ていった先';
+
+  @override
+  String get moneyFlowEmpty => 'この期間の入出金はありません。';
+
+  @override
+  String moneyFlowSummary(String cameIn, String wentOut) {
+    return '$cameIn が入り、$wentOut が出ました。';
+  }
+
+  @override
+  String get moneyFlowEverything => 'すべて';
+
+  @override
+  String moneyFlowShareIn(int percent) {
+    return '入ってきたお金の$percent%';
+  }
+
+  @override
+  String moneyFlowShareOut(int percent) {
+    return '使ったお金の$percent%';
+  }
+
+  @override
+  String moneyFlowShareKept(int percent) {
+    return '入ってきたお金のうち$percent%が手元に残りました';
+  }
+
+  @override
+  String get moneyFlowLastSixMonths => '直近6か月';
+
+  @override
+  String get moneyFlowWhatIsInside => '内訳';
+
+  @override
+  String moneyFlowSeeTransactions(int count) {
+    return '$count件の取引を見る';
+  }
+
+  @override
+  String moneyFlowSortTransactions(int count) {
+    return '$count件の取引を分類する';
+  }
+
+  @override
+  String moneyFlowAverageNote(int count, String average) {
+    return '$count件・平均$average';
+  }
+
+  @override
+  String get moneyFlowVsUsualSame => 'いつも通り';
+
+  @override
+  String moneyFlowVsUsualUp(int percent) {
+    return 'いつもより$percent%多い';
+  }
+
+  @override
+  String moneyFlowVsUsualDown(int percent) {
+    return 'いつもより$percent%少ない';
+  }
+
+  @override
+  String get moneyFlowVsPreviousSame => '前と同じくらい';
+
+  @override
+  String moneyFlowVsPreviousUp(int percent) {
+    return '前より$percent%多い';
+  }
+
+  @override
+  String moneyFlowVsPreviousDown(int percent) {
+    return '前より$percent%少ない';
+  }
+
+  @override
   String get noSpendingThisMonth => '今月はまだ支出がありません';
 
   @override
@@ -794,6 +1087,74 @@ class AppLocalizationsJa extends AppLocalizations {
   String get prognosisCurrentBalance => '現在残高';
 
   @override
+  String get aheadTitle => '今後の見通し';
+
+  @override
+  String get aheadCushionTitle => 'クッション';
+
+  @override
+  String get aheadCushionHint => 'これ以下にしたくない残高です。';
+
+  @override
+  String get aheadCushionBelow => 'クッションを下回ります';
+
+  @override
+  String get aheadCushionAbove => 'クッションを上回ったままです';
+
+  @override
+  String aheadCushionLine(String amount) {
+    return 'クッション、$amount';
+  }
+
+  @override
+  String get aheadWhatIfTitle => 'もしも?';
+
+  @override
+  String get aheadWhatIfHint => '金額を入れると線がどう変わるか見られます。保存はされません。';
+
+  @override
+  String get aheadWhatIfAmount => '金額';
+
+  @override
+  String get aheadWhatIfSignHint => '出ていくお金はマイナスで入力します。';
+
+  @override
+  String get aheadWhatIfOnce => '1回だけ';
+
+  @override
+  String get aheadWhatIfMonthly => '毎月';
+
+  @override
+  String aheadWhatIfResult(String low, String base, String end) {
+    return '最低点は$baseではなく$lowになります。最終残高は$endです。';
+  }
+
+  @override
+  String get aheadWhatIfClear => 'クリア';
+
+  @override
+  String get aheadJarsTitle => 'いま貯めている貯金箱';
+
+  @override
+  String aheadJarProgress(String saved, String target) {
+    return '$targetのうち$saved';
+  }
+
+  @override
+  String aheadJarReadyBy(String date) {
+    return '$dateまでに完了';
+  }
+
+  @override
+  String get aheadCushionField => 'クッション';
+
+  @override
+  String get prognosisLowestPoint => '最低残高';
+
+  @override
+  String get prognosisWhereItEnds => '期末の残高';
+
+  @override
   String get prognosisPredictedBalances => '予測残高';
 
   @override
@@ -879,6 +1240,239 @@ class AppLocalizationsJa extends AppLocalizations {
   String get transactionsTitle => '取引';
 
   @override
+  String get activityTitle => 'アクティビティ';
+
+  @override
+  String comingUpCount(int count) {
+    return '今後: $count';
+  }
+
+  @override
+  String get needsCategoryChip => 'カテゴリーが未設定';
+
+  @override
+  String get serverSetupTitle => 'こんにちは！セットアップを始めましょう';
+
+  @override
+  String get serverSetupSubtitle => '3つの手順で FireRaccoon が使えるようになります。';
+
+  @override
+  String get serverSetupStepFirefly => '1. Firefly III';
+
+  @override
+  String get serverSetupStepYou => '2. あなた';
+
+  @override
+  String get serverSetupStepLock => '3. ロック';
+
+  @override
+  String get serverSetupFireflyUrl => 'Firefly III の URL';
+
+  @override
+  String get serverSetupTokenLabel => 'Firefly のパーソナルアクセストークン';
+
+  @override
+  String get serverSetupTokenHint => 'Firefly の「オプション」「プロフィール」から貼り付けます';
+
+  @override
+  String get serverSetupAdminName => '管理者名';
+
+  @override
+  String get serverSetupAdminPassword => '管理者パスワード';
+
+  @override
+  String get serverSetupAdminPasswordHint => '10文字以上';
+
+  @override
+  String get serverSetupDataPassword => 'データパスワード';
+
+  @override
+  String get serverSetupDataPasswordHint =>
+      'この端末上のデータを保護します。控えておいてください。復元はできません。';
+
+  @override
+  String get serverSetupSubmit => '管理者を作成して接続';
+
+  @override
+  String get serverSetupInsecureTitle => '安全でない HTTP を許可';
+
+  @override
+  String get serverSetupInsecureHint => '自分のネットワーク上のサーバーにのみ使用してください';
+
+  @override
+  String get serverShowPassword => 'パスワードを表示';
+
+  @override
+  String get serverHidePassword => 'パスワードを隠す';
+
+  @override
+  String serverUnlockUnreachable(String error) {
+    return 'サーバーに接続できませんでした: $error';
+  }
+
+  @override
+  String get serverUnlockLockedTitle => 'ストレージはロックされています';
+
+  @override
+  String get serverUnlockLockedBody =>
+      'このサーバーで暗号化されたデータが見つかりました。Docker Compose（またはシークレット）の DATA_PASSWORD にストレージパスワードを設定し、コンテナを再起動してください。その後は、各ユーザーは自分のアカウントのパスワードだけでサインインできます。';
+
+  @override
+  String get serverUnlockShowEmergency => '緊急アンロック（管理者用）';
+
+  @override
+  String get serverUnlockHideEmergency => '緊急アンロックを隠す';
+
+  @override
+  String get serverUnlockEmergencyHint =>
+      'このプロセスだけをアンロックします。次回の再起動で再び必要にならないよう、DATA_PASSWORD の設定をおすすめします。';
+
+  @override
+  String get serverUnlockStoragePassword => 'ストレージパスワード';
+
+  @override
+  String get serverUnlockOnce => '一度だけアンロック';
+
+  @override
+  String get serverUnlockCreateTitle => '暗号化ストレージを作成';
+
+  @override
+  String get serverUnlockCreateBody =>
+      '暗号化されたデータは見つかりませんでした。ストレージパスワードを決め、Compose の DATA_PASSWORD に同じ値を設定すると、再起動時に自動でアンロックされます。以降、ユーザーが入力するのはアカウントのパスワードだけです。';
+
+  @override
+  String get serverUnlockNewPassword => '新しいストレージパスワード';
+
+  @override
+  String get serverUnlockNewPasswordHint => '10文字以上';
+
+  @override
+  String get serverUnlockConfirm => 'パスワードを確認';
+
+  @override
+  String get serverUnlockCreate => 'ストレージを作成';
+
+  @override
+  String get serverUnlockFirstTime => '初めてですか？ストレージを作成';
+
+  @override
+  String get serverUnlockHaveStorage => 'ストレージは既にあります';
+
+  @override
+  String get serverUnlockCreateLinkBody =>
+      'ストレージのパスワードを選んでください。次に Compose で同じ値を DATA_PASSWORD に設定すると、再起動時に自動でロックが解除されます。その後、ユーザーはアカウントのパスワードだけを入力します。';
+
+  @override
+  String categoriesNeedCategory(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'カテゴリーが必要な取引が$count件あります。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoriesSortIt => '整理する';
+
+  @override
+  String get raccoonNoteTagTidy => '整理しよう';
+
+  @override
+  String get raccoonNoteTagPace => 'ペースに注意';
+
+  @override
+  String get raccoonNoteTagJar => 'もう少し';
+
+  @override
+  String get raccoonNoteTidyBody => '整理すると、ここのすべての数字がより正確になります。';
+
+  @override
+  String get raccoonNoteSortNow => '今すぐ整理';
+
+  @override
+  String raccoonNoteJarTitle(int percent, String name) {
+    return '$nameの$percent%が貯まりました';
+  }
+
+  @override
+  String raccoonNoteJarBody(String amount) {
+    return '目標まであと$amountです。';
+  }
+
+  @override
+  String get raccoonNoteJarCta => '貯金箱を見る';
+
+  @override
+  String get raccoonNotePaceTitle => '支出が月のペースを超えています';
+
+  @override
+  String raccoonNotePaceBody(String amount) {
+    return 'これまでの月の進み具合より$amount多く使っています。';
+  }
+
+  @override
+  String get raccoonNotePaceCta => '予算を開く';
+
+  @override
+  String raccoonNoteCounter(int index, int total) {
+    return '次のメモ、$index件目（全$total件）';
+  }
+
+  @override
+  String get categoriesMoneyOut => '出ていくお金';
+
+  @override
+  String get categoriesMoneyIn => '入ってくるお金';
+
+  @override
+  String categoriesUsual(String amount) {
+    return 'いつもは$amount';
+  }
+
+  @override
+  String get categoryDetailThisMonth => '今月';
+
+  @override
+  String get categoryDetailUsualMonth => 'いつもの月';
+
+  @override
+  String get categoryDetailSixMonths => '直近6か月';
+
+  @override
+  String get categoryDetailWhere => '使い道';
+
+  @override
+  String get categoryDetailLatest => '最近';
+
+  @override
+  String categoryDetailTrips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count回',
+      one: '1回',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoryDetailSeeAll(int count) {
+    return 'すべて見る（$count）';
+  }
+
+  @override
+  String get categoryDetailEmpty => 'ここにはまだ何もありません。';
+
+  @override
+  String categoriesBudgetMonthly(String amount) {
+    return '予算 $amount/月';
+  }
+
+  @override
+  String get filtersTooltip => 'フィルター';
+
+  @override
   String filteredBy(String account) {
     return '絞り込み: $account';
   }
@@ -897,6 +1491,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get balanceCheckStatementHint => '明細書の残高を入力';
+
+  @override
+  String get accountsBankCheckTitle => '銀行の残高と照合';
+
+  @override
+  String get accountsBankCheckHint =>
+      '銀行アプリに表示されている残高を入力してください。FireRaccoon が記録と比較します。';
 
   @override
   String get balanceCheckMatch => '残高が一致しました';
@@ -1252,6 +1853,81 @@ class AppLocalizationsJa extends AppLocalizations {
   String get startDate => '開始日';
 
   @override
+  String get nextPayment => '次の支払い';
+
+  @override
+  String get payeeSortLabel => '並べ替え';
+
+  @override
+  String get payeeSortSpent => '支出が多い順';
+
+  @override
+  String get payeeSortRecent => '新しい順';
+
+  @override
+  String get payeeSortName => '五十音順';
+
+  @override
+  String payeePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件の支払い',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payeeLastPaid(String date) {
+    return '最後の支払い $date';
+  }
+
+  @override
+  String get payeeEachTime => '1回あたり';
+
+  @override
+  String get payeeUsualCategory => 'よく使う分類';
+
+  @override
+  String get payeeNeedsCategory => '分類が必要です';
+
+  @override
+  String get payeeRecent => '最近の支払い';
+
+  @override
+  String get payeeNoPayments => 'まだ支払いはありません';
+
+  @override
+  String get payeeSeeTransactions => '取引を見る';
+
+  @override
+  String get payeeMonthly => '月ごとの支出';
+
+  @override
+  String get subscriptionsEveryMonth => '毎月';
+
+  @override
+  String get subscriptionsEveryYear => '毎年';
+
+  @override
+  String subscriptionsActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件のサブスクリプション',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subscriptionsCalendarTitle(String month) {
+    return '$month、日ごと';
+  }
+
+  @override
+  String get subscriptionsCalendarLegend => '支出';
+
+  @override
   String get repeats => '繰り返し';
 
   @override
@@ -1309,6 +1985,43 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get badgeRecurringTransaction => '定期取引';
+
+  @override
+  String get subscriptionsShowLabel => '表示';
+
+  @override
+  String get subscriptionsFilterSubscriptions => 'サブスクリプション';
+
+  @override
+  String get subscriptionsFilterRepeating => '定期取引';
+
+  @override
+  String subscriptionsWriteAheadFootnote(int count) {
+    return '定期取引は$count日先まで台帳に書き込まれます。設定で変更できます。';
+  }
+
+  @override
+  String get subscriptionsWriteAheadOffFootnote =>
+      '定期取引は先行して書き込まれていません。設定で変更できます。';
+
+  @override
+  String get recurringTransactionPause => '一時停止';
+
+  @override
+  String get recurringTransactionResume => '再開';
+
+  @override
+  String get recurringTransactionPaused => '一時停止中';
+
+  @override
+  String recurringTransactionPausedMessage(String name) {
+    return '定期取引「$name」を一時停止しました。';
+  }
+
+  @override
+  String recurringTransactionResumedMessage(String name) {
+    return '定期取引「$name」を再開しました。';
+  }
 
   @override
   String get addSubscription => 'サブスクリプション';
@@ -1539,6 +2252,92 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String jarsSummary(String saved, String target, int count) {
+    return '$targetのうち$savedを貯金中、$count個の貯金箱';
+  }
+
+  @override
+  String get jarFull => '満タン';
+
+  @override
+  String get jarAddMoney => 'お金を入れる';
+
+  @override
+  String get jarTakeOut => 'お金を出す';
+
+  @override
+  String get jarUpdated => '貯金箱を更新しました。';
+
+  @override
+  String jarUpdateFailed(String error) {
+    return '貯金箱を更新できませんでした: $error';
+  }
+
+  @override
+  String jarFilledIn(String month) {
+    return '$monthに満額';
+  }
+
+  @override
+  String get jarNoPace => 'まだ貯めるペースがありません';
+
+  @override
+  String get jarPace => 'ペース';
+
+  @override
+  String get jarGoal => '目標';
+
+  @override
+  String get jarSavedSoFar => '貯金額';
+
+  @override
+  String get jarLeftToSave => 'あと必要な額';
+
+  @override
+  String jarMonthlyAmount(String amount) {
+    return '月$amount';
+  }
+
+  @override
+  String get jarMovesTitle => '入出金';
+
+  @override
+  String get jarNoMoves => 'まだ入出金はありません。';
+
+  @override
+  String get jarMoveIn => '貯金箱に入れた';
+
+  @override
+  String get jarMoveOut => '取り出した';
+
+  @override
+  String get jarShowTransactions => '取引を表示';
+
+  @override
+  String jarHistoryUnavailable(String error) {
+    return '入出金を読み込めませんでした: $error';
+  }
+
+  @override
+  String jarChartLabel(String name, String saved, String target) {
+    return '$name: $targetのうち$saved';
+  }
+
+  @override
+  String get jarClosePanel => '閉じる';
+
+  @override
+  String jarRaccoonNote(String name, int percent, int months, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'あと$monthsか月',
+      one: 'あと1か月',
+    );
+    return '$nameは$percent%たまりました。$_temp0で$amountずつ、それで完了です。';
+  }
+
+  @override
   String get piggyBanksTitleRaccoon => 'ミニ隠し場所';
 
   @override
@@ -1561,6 +2360,41 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get budgetSuggestionsTitle => '判断が必要な項目';
+
+  @override
+  String get budgetSuggestionsSubtitle =>
+      'アライグマが見つけたパターンです。ワンタップで対応するか、そのままにできます。';
+
+  @override
+  String budgetSuggestionRaiseTitle(String months, String window) {
+    return '直近$windowか月のうち$monthsか月で上限を超過';
+  }
+
+  @override
+  String budgetSuggestionRaiseBody(String average, String limit) {
+    return '平均支出は$averageで、上限は$limitです。守れる上限のほうが、いつも超える上限より役に立ちます。';
+  }
+
+  @override
+  String budgetSuggestionLowerTitle(String percent, String window) {
+    return '直近$windowか月、上限の$percentを超えたことはありません';
+  }
+
+  @override
+  String budgetSuggestionLowerBody(String peak, String limit, String freed) {
+    return '最も多かった月は$peakで、上限は$limitです。上限を下げれば、リスクはほとんどなく毎月$freed浮きます。';
+  }
+
+  @override
+  String budgetSuggestionAccept(String amount) {
+    return '$amountに設定';
+  }
+
+  @override
+  String get budgetSuggestionLeave => 'そのままにする';
+
+  @override
   String failedToDeleteBudget(String error) {
     return '予算の削除に失敗しました: $error';
   }
@@ -1581,6 +2415,87 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String leftInBudget(String amount) {
     return '残り $amount';
+  }
+
+  @override
+  String get budgetPaceAhead => 'ペースが速い';
+
+  @override
+  String budgetLandsNear(String amount) {
+    return '$amount 前後になりそう';
+  }
+
+  @override
+  String budgetPerDayLeft(String amount) {
+    return '1日あたり残り $amount';
+  }
+
+  @override
+  String get budgetTodayMark => '期間の中での今日の位置';
+
+  @override
+  String get budgetYearTitle => '今年これまで';
+
+  @override
+  String budgetYearSummary(int within, int total) {
+    return '今年は$total回中$within回が上限内';
+  }
+
+  @override
+  String get budgetYearLegendUnder => '90%未満';
+
+  @override
+  String get budgetYearLegendNear => '90〜100%';
+
+  @override
+  String get budgetYearLegendOver => '上限超過';
+
+  @override
+  String get budgetYearBudgetColumn => '予算';
+
+  @override
+  String get budgetYearTotalColumn => '年間';
+
+  @override
+  String get budgetYearCurrentMonthNote => '枠で囲んだ月はまだ終わっていないため、集計に含めていません。';
+
+  @override
+  String budgetOverInMonths(int over, int total) {
+    return '$totalか月中$overか月で超過';
+  }
+
+  @override
+  String get budgetNeverOverThisYear => '今年は一度も超過していません';
+
+  @override
+  String get budgetMonthBarsTitle => '今年の毎月、上限との比較';
+
+  @override
+  String get budgetMonthBarsLimitNote => '各バーの目盛りはその月の上限です。';
+
+  @override
+  String budgetMonthBarTooltip(String month, String spent, String limit) {
+    return '$month: $limit中$spent';
+  }
+
+  @override
+  String budgetYearCellLabel(String name, String month, int percent) {
+    return '$name、$month: $percent%使用';
+  }
+
+  @override
+  String budgetSummaryTitle(String period) {
+    return 'ここまでの使用額、$period';
+  }
+
+  @override
+  String budgetSummaryUsed(String spent, String limit) {
+    return '$spent / $limit';
+  }
+
+  @override
+  String budgetSummaryPerDay(String amount) {
+    return '全予算で、1日あたり $amount まで使えます';
   }
 
   @override
@@ -1610,9 +2525,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get budgetCadenceYearly => '年';
-
-  @override
-  String get viewPeriod => '表示期間';
 
   @override
   String get budgetAmount => '予算額';
@@ -1726,27 +2638,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get transfers => '振替';
 
   @override
-  String get expensePeriodWeek => '今週';
-
-  @override
-  String get expensePeriodMonth => '今月';
-
-  @override
-  String get expensePeriodQuarter => '今四半期';
-
-  @override
-  String get expensePeriodSemester => '今半期';
-
-  @override
-  String get expensePeriodYear => '今年';
-
-  @override
-  String get expensePeriodLastYear => '昨年';
-
-  @override
-  String get expensePeriodLast3Years => '過去3年';
-
-  @override
   String get expensePeriodAll => '全期間';
 
   @override
@@ -1784,6 +2675,32 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dashboardPeriodAll => 'すべて';
+
+  @override
+  String get periodPrevious => '前の期間';
+
+  @override
+  String get periodNext => '次の期間';
+
+  @override
+  String get periodChoose => '期間を選ぶ';
+
+  @override
+  String get periodLengthWeek => '週';
+
+  @override
+  String get periodLengthMonth => '月';
+
+  @override
+  String get periodLengthQuarter => '四半期';
+
+  @override
+  String get periodLengthYear => '年';
+
+  @override
+  String periodWeekLabel(int week, int year) {
+    return '$year年 第$week週';
+  }
 
   @override
   String get deltaComparisonPreviousWeek => '前週';
@@ -2069,6 +2986,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get expenseLabel => '支出';
 
   @override
+  String get tallyIntoJars => '貯金箱へ';
+
+  @override
+  String tallyPaymentCount(int count) {
+    return '$count件の支払い';
+  }
+
+  @override
+  String tallyJarMoveCount(int count) {
+    return '$count件の入金';
+  }
+
+  @override
   String get transactionTypeDeposit => '入金';
 
   @override
@@ -2090,12 +3020,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String transactionPageSizeValue(int count) {
     return '1 ページ $count 件';
   }
-
-  @override
-  String get defaultPeriod => 'デフォルト期間';
-
-  @override
-  String get defaultPeriodDescription => 'ダッシュボード、支出、収入、振替、取引を開いたときに適用されます。';
 
   @override
   String get customDateRange => 'カスタム範囲';
@@ -2187,112 +3111,112 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mcpStatusStarting => '起動中…';
 
   @override
-  String get mcpStatusNoKeys => 'No agent keys yet, so the server is idle';
+  String get mcpStatusNoKeys => 'エージェントキーがまだないため、サーバーは待機中です';
 
   @override
-  String get mcpAgentKeys => 'Agent keys';
+  String get mcpAgentKeys => 'エージェントキー';
 
   @override
   String get mcpAgentKeysHint =>
-      'Agents authenticate with a FireRaccoon key, not your Firefly III token. Each key acts as the person who created it.';
+      'エージェントは Firefly III のトークンではなく FireRaccoon のキーで認証します。各キーは作成した人物として動作します。';
 
   @override
-  String get mcpNoAgentKeys => 'No agent keys yet';
+  String get mcpNoAgentKeys => 'エージェントキーはまだありません';
 
   @override
-  String get mcpCreateKey => 'Create key';
+  String get mcpCreateKey => 'キーを作成';
 
   @override
-  String get mcpKeyLabel => 'Label';
+  String get mcpKeyLabel => 'ラベル';
 
   @override
   String get mcpKeyLabelHint => 'Claude Desktop';
 
   @override
-  String get mcpKeyIssuedTitle => 'Copy your agent key';
+  String get mcpKeyIssuedTitle => 'エージェントキーをコピー';
 
   @override
-  String get mcpForgetKey => 'Forget this key';
+  String get mcpForgetKey => 'このキーを忘れる';
 
   @override
-  String get mcpPickKeyTitle => 'Which key should it use?';
+  String get mcpPickKeyTitle => 'どのキーを使いますか？';
 
   @override
-  String get mcpWithoutKey => 'Without a key';
+  String get mcpWithoutKey => 'キーなし';
 
   @override
-  String get mcpShowKey => 'Show key';
+  String get mcpShowKey => 'キーを表示';
 
   @override
   String get mcpKeyNotRecoverable =>
-      'This key was created before keys could be read back. Revoke it and create a new one.';
+      'このキーは、キーを読み戻せるようになる前に作成されました。取り消して新しく作成してください。';
 
   @override
   String get mcpKeyIssuedBody =>
-      'Paste this into your MCP client as initialize.params.apiKey, or set FIRERACCOON_API_KEY. You can reopen it later from this list.';
+      'MCP クライアントの initialize.params.apiKey に貼り付けるか、FIRERACCOON_API_KEY に設定します。この一覧から後でもう一度開けます。';
 
   @override
-  String get mcpCopyKey => 'Copy';
+  String get mcpCopyKey => 'コピー';
 
   @override
-  String get mcpKeyCopied => 'Agent key copied';
+  String get mcpKeyCopied => 'エージェントキーをコピーしました';
 
   @override
-  String get mcpRevokeKey => 'Revoke';
+  String get mcpRevokeKey => '取り消す';
 
   @override
-  String get mcpRevokeKeyTitle => 'Revoke agent key?';
+  String get mcpRevokeKeyTitle => 'エージェントキーを取り消しますか？';
 
   @override
   String mcpRevokeKeyBody(String label) {
-    return '$label stops working immediately and its open connections drop.';
+    return '$label はすぐに使えなくなり、開いている接続も切断されます。';
   }
 
   @override
   String mcpKeyCreatedAt(String date) {
-    return 'Created $date';
+    return '作成日 $date';
   }
 
   @override
   String mcpKeyRevokedAt(String date) {
-    return 'Revoked $date';
+    return '取り消し日 $date';
   }
 
   @override
-  String get mcpServerCredentials => 'MCP server credentials';
+  String get mcpServerCredentials => 'MCP サーバーの認証情報';
 
   @override
-  String get mcpAddress => 'Address';
+  String get mcpAddress => 'アドレス';
 
   @override
-  String get mcpNotRunning => 'Not running';
+  String get mcpNotRunning => '停止中';
 
   @override
-  String get mcpAuthParameter => 'Auth parameter';
+  String get mcpAuthParameter => '認証パラメーター';
 
   @override
-  String get mcpTransportLabel => 'Transport';
+  String get mcpTransportLabel => 'トランスポート';
 
   @override
-  String get mcpTransportTcp => 'TCP (localhost only)';
+  String get mcpTransportTcp => 'TCP（ローカルホストのみ）';
 
   @override
-  String get mcpCopyConnection => 'Copy connection details';
+  String get mcpCopyConnection => '接続情報をコピー';
 
   @override
-  String get mcpConnectionCopied => 'Connection details copied';
+  String get mcpConnectionCopied => '接続情報をコピーしました';
 
   @override
   String mcpKeyLastUsedAt(String date) {
-    return 'Last used $date';
+    return '最終使用日 $date';
   }
 
   @override
-  String get mcpKeyNeverUsed => 'Never used';
+  String get mcpKeyNeverUsed => '未使用';
 
   @override
   String mcpKeyOwner(String name, String role) {
-    return 'Acts as $name ($role)';
+    return '$name（$role）として動作';
   }
 
   @override
@@ -2306,6 +3230,32 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get budgetLabel => '予算';
+
+  @override
+  String addedAt(String time) {
+    return '$time に追加';
+  }
+
+  @override
+  String budgetLeftHelper(String budget, String amount) {
+    return '$budget、残り $amount';
+  }
+
+  @override
+  String budgetOverHelper(String budget, String amount) {
+    return '$budget、$amount 超過';
+  }
+
+  @override
+  String budgetLeftHint(String budget, String amount, int days, String perDay) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days日',
+      one: '1日',
+    );
+    return '$budget の残りは $amount、残り $_temp0。1日あたり約 $perDay です。';
+  }
 
   @override
   String get piggyBank => '貯金箱';
@@ -2482,6 +3432,71 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get noLiabilitiesFound => '負債が見つかりません。';
+
+  @override
+  String get liabilityOwe => '残りの返済額';
+
+  @override
+  String get liabilityPaidBack => '返済済み';
+
+  @override
+  String get liabilityLimit => '利用限度額';
+
+  @override
+  String liabilityPaidInFullStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countか月連続で全額返済',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String liabilityPaidBackOf(String percent, String total) {
+    return '$totalのうち$percent%を返済済み';
+  }
+
+  @override
+  String liabilityInterestAbout(String rate) {
+    return '利息は約$rate';
+  }
+
+  @override
+  String get liabilityExtraTitle => '毎月少し多めに払う';
+
+  @override
+  String liabilityBaselineNote(String amount) {
+    return '10年で月$amountとして計算';
+  }
+
+  @override
+  String get liabilityPaidOff => '完済';
+
+  @override
+  String get liabilityInterestLeft => 'これから払う利息';
+
+  @override
+  String get liabilitySoonerBy => '短縮';
+
+  @override
+  String get liabilityNeverPaidOff => 'この額では完済しません';
+
+  @override
+  String liabilityYears(int count) {
+    return '$count年';
+  }
+
+  @override
+  String liabilityMonths(int count) {
+    return '$countか月';
+  }
+
+  @override
+  String get liabilityYearByYear => '年ごとの残高';
+
+  @override
+  String get liabilityNoRate => '利率を入力すると返済計画が表示されます。';
 
   @override
   String get liabilityType => '負債の種類';
@@ -3028,9 +4043,35 @@ class AppLocalizationsJa extends AppLocalizations {
   String get historySectionOlder => 'それ以前';
 
   @override
+  String get historyStateUndone => '取り消し済み';
+
+  @override
+  String get historyStateLatest => '最新';
+
+  @override
+  String get historyYouAreHere => '現在の位置';
+
+  @override
   String historyEntriesCount(int count, int limit) {
     return '$count / $limit';
   }
+
+  @override
+  String get historyUndoExplainer =>
+      '気が変わりましたか？元に戻すと一度に一つずつ戻り、アプリを再起動した後も有効です。やり直すと再び進みます。';
+
+  @override
+  String historyKeepLimitTitle(int count) {
+    return '直近 $count 件の変更を保持中';
+  }
+
+  @override
+  String historyKeepLimitStored(int count) {
+    return '現在 $count 件を保存しています。上限は設定で変更できます。';
+  }
+
+  @override
+  String get historyOpenSettings => '設定を開く';
 
   @override
   String get undoActionTypeThemeMode => 'テーマモード';
@@ -3156,47 +4197,46 @@ class AppLocalizationsJa extends AppLocalizations {
   String get missingAmount => '金額を入力してください。';
 
   @override
-  String get numberFormat => 'Number format';
+  String get numberFormat => '数値の形式';
 
   @override
-  String get dateFormat => 'Date format';
+  String get dateFormat => '日付の形式';
 
   @override
-  String get followsLanguage => 'Follows the language';
+  String get followsLanguage => '言語に合わせる';
 
   @override
-  String get formattingDescription =>
-      'How amounts and dates are written, which is a separate choice from the language the app is in.';
+  String get formattingDescription => '金額と日付の表記です。アプリの言語とは別に選べます。';
 
   @override
-  String get selectNumberFormat => 'Number format';
+  String get selectNumberFormat => '数値の形式';
 
   @override
-  String get selectDateFormat => 'Date format';
+  String get selectDateFormat => '日付の形式';
 
   @override
-  String get recentProblems => 'Recent problems';
+  String get recentProblems => '最近の問題';
 
   @override
   String get recentProblemsDescription =>
-      'What has failed since this app started, newest last. Nothing here leaves the device until you copy it.';
+      'アプリの起動後に失敗したものを、新しい順に下へ並べます。コピーするまで、ここの内容が端末の外に出ることはありません。';
 
   @override
-  String get noRecentProblems => 'Nothing has failed since this app started.';
+  String get noRecentProblems => 'アプリの起動後に失敗したものはありません。';
 
   @override
-  String get copyProblems => 'Copy';
+  String get copyProblems => 'コピー';
 
   @override
-  String get clearProblems => 'Clear';
+  String get clearProblems => '消去';
 
   @override
   String problemsCopied(int count) {
-    return 'Copied $count lines.';
+    return '$count 行をコピーしました。';
   }
 
   @override
-  String get missingForeignAmount => 'Please enter the foreign amount.';
+  String get missingForeignAmount => '外貨の金額を入力してください。';
 
   @override
   String get missingAccounts => '送金元口座と送金先口座の両方を選択してください。';
@@ -3260,8 +4300,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get switchUser => 'Switch user';
 
   @override
-  String get selectUserSubtitle =>
-      'Choose whose profile to use. No password needed while login is not required.';
+  String get selectUserSubtitle => '使用するプロフィールを選んでください。パスワードのある人は入力が必要です。';
+
+  @override
+  String enterPersonPassword(String name) {
+    return '$name のパスワード';
+  }
 
   @override
   String get assignPerson => '関連付けられた人物';
@@ -3276,14 +4320,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get changePassword => 'パスワードを変更';
 
   @override
-  String get setPassword => 'Set password';
+  String get setPassword => 'パスワードを設定';
 
   @override
-  String get clearPassword => 'Remove password';
+  String get clearPassword => 'パスワードを削除';
 
   @override
   String get passwordOptionalHint =>
-      'Optional. Leave blank to skip. Required only if login with password is enabled.';
+      '任意です。空欄なら設定しません。パスワードでのログインを有効にする場合のみ必須です。';
 
   @override
   String get currentPassword => '現在のパスワード';
@@ -3314,6 +4358,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get loginInvalidCredentials => 'ユーザー名またはパスワードが正しくありません。';
+
+  @override
+  String get signInWithPassword => 'パスワードでログインする';
+
+  @override
+  String get backToProfiles => 'プロフィール一覧に戻る';
 
   @override
   String get passwordTooWeak =>
@@ -3369,7 +4419,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get passwordChanged => 'パスワードを更新しました。';
 
   @override
-  String get passwordCleared => 'Password removed.';
+  String get passwordCleared => 'パスワードを削除しました。';
 
   @override
   String get deleteUserConfirmTitle => 'ユーザーを削除';
@@ -3404,173 +4454,169 @@ class AppLocalizationsJa extends AppLocalizations {
   String get biometricUnlockFailed => '生体認証によるロック解除がキャンセルされたか失敗しました。';
 
   @override
-  String get peopleMissingPasswordsTitle => 'Passwords required';
+  String get peopleMissingPasswordsTitle => 'パスワードが必要です';
 
   @override
   String peopleMissingPasswordsMessage(String names) {
-    return 'Set a password for these people before enabling login with password: $names.';
+    return 'パスワードでのログインを有効にする前に、次の人物のパスワードを設定してください: $names。';
   }
 
   @override
-  String get hasPassword => 'Password set';
+  String get hasPassword => 'パスワード設定済み';
 
   @override
-  String get noPasswordSet => 'No password';
+  String get noPasswordSet => 'パスワードなし';
 
   @override
-  String get cropAvatarTitle => 'Adjust photo';
+  String get cropAvatarTitle => '写真を調整';
 
   @override
-  String get saveAvatar => 'Save photo';
+  String get saveAvatar => '写真を保存';
 
   @override
-  String get chooseAvatar => 'Profile picture';
+  String get chooseAvatar => 'プロフィール写真';
 
   @override
-  String get uploadAvatar => 'Upload photo';
+  String get uploadAvatar => '写真をアップロード';
 
   @override
-  String get avatarPresets => 'Raccoon presets';
+  String get avatarPresets => 'アライグマのプリセット';
 
   @override
-  String get avatarTooSmall => 'Image is too small (minimum 10 KB).';
+  String get avatarTooSmall => '画像が小さすぎます（最小 10 KB）。';
 
   @override
-  String get avatarTooLarge => 'Image is too large (maximum 5 MB).';
+  String get avatarTooLarge => '画像が大きすぎます（最大 5 MB）。';
 
   @override
-  String get avatarInvalidFormat =>
-      'Could not read image. Use a JPG or PNG file.';
+  String get avatarInvalidFormat => '画像を読み込めませんでした。JPG または PNG ファイルを使ってください。';
 
   @override
-  String get personAppearance => 'Appearance';
+  String get personAppearance => '外観';
 
   @override
-  String get personLanguage => 'Language';
+  String get personLanguage => '言語';
 
   @override
-  String get allPeople => 'All People';
+  String get allPeople => '全員';
 
   @override
-  String get filterByPersonTooltip => 'Filter by Person';
+  String get filterByPersonTooltip => '人物で絞り込む';
 
   @override
-  String get peopleAndOwnership => 'People';
+  String get peopleAndOwnership => '人物';
 
   @override
-  String get peopleAndOwnershipSubtitle =>
-      'Profiles, roles, passwords, and account ownership';
+  String get peopleAndOwnershipSubtitle => 'プロフィール、役割、パスワード、口座の所有者';
 
   @override
-  String get addPerson => 'Add Person';
+  String get addPerson => '人物を追加';
 
   @override
-  String get editPerson => 'Edit Person';
+  String get editPerson => '人物を編集';
 
   @override
-  String get deletePerson => 'Delete Person';
+  String get deletePerson => '人物を削除';
 
   @override
-  String get cannotDeleteOnlyAdmin =>
-      'Cannot delete the only admin. Promote someone else first.';
+  String get cannotDeleteOnlyAdmin => '唯一の管理者は削除できません。先に別の人を管理者にしてください。';
 
   @override
-  String get cannotDemoteOnlyAdmin =>
-      'Cannot demote the only admin. Promote someone else first.';
+  String get cannotDemoteOnlyAdmin => '唯一の管理者は降格できません。先に別の人を管理者にしてください。';
 
   @override
-  String get personName => 'Person Name';
+  String get personName => '人物名';
 
   @override
-  String get selectOwners => 'Assign Owners';
+  String get selectOwners => '所有者を割り当て';
 
   @override
-  String get customSplit => 'Custom Percentage Split';
+  String get customSplit => '割合を指定して分割';
 
   @override
-  String get accountAssignments => 'Account Assignments & Split Ratios';
+  String get accountAssignments => '口座の割り当てと分割比率';
 
   @override
-  String get colorBadge => 'Color Badge';
+  String get colorBadge => 'カラーバッジ';
 
   @override
-  String get settingsBackup => 'Backup & restore';
+  String get settingsBackup => 'バックアップと復元';
 
   @override
-  String get exportSettingsDisclosureTitle => 'What goes into the file?';
+  String get exportSettingsDisclosureTitle => 'ファイルに含まれるもの';
 
   @override
   String get exportSettingsDisclosure =>
-      'INCLUDED:\n• People, their roles, and account assignments\n• Account classifications, layout, and preferences\n• Prognosis settings and the Firefly URL\n\nNOT INCLUDED:\n• MCP agent keys. They never leave this device, so an agent needs a key issued where it will run.\n• Your Firefly data itself: accounts, transactions, budgets. That stays in Firefly III.\n• Custom profile photos and biometric unlock\n• The Firefly API token and password hashes, unless you set a backup passphrase on the next screen, which seals them into the file';
+      '含まれるもの:\n• 人物、その役割、口座の割り当て\n• 口座の分類、レイアウト、各種設定\n• 予測の設定と Firefly の URL\n\n含まれないもの:\n• MCP エージェントキー。キーはこの端末から出ないため、エージェントには実行する場所で発行したキーが必要です。\n• Firefly のデータ本体（口座、取引、予算）。これは Firefly III に残ります。\n• カスタムのプロフィール写真と生体認証によるロック解除\n• Firefly の API トークンとパスワードのハッシュ。次の画面でバックアップ用パスフレーズを設定した場合のみ、暗号化してファイルに含めます';
 
   @override
-  String get exportSettingsContinue => 'Export';
+  String get exportSettingsContinue => 'エクスポート';
 
   @override
-  String get exportSettings => 'Export settings';
+  String get exportSettings => '設定をエクスポート';
 
   @override
   String get exportSettingsDescription =>
-      'Saves people and their roles, account assignments and classifications, layout, preferences, prognosis settings, and the Firefly URL to a JSON file.\n\nLeft out: MCP agent keys, which never leave this device; your Firefly data itself (accounts, transactions, budgets), which stays in Firefly III; custom profile photos; and biometric unlock. The Firefly API token and password hashes are only included if you set a backup passphrase, which encrypts them.';
+      '人物とその役割、口座の割り当てと分類、レイアウト、各種設定、予測の設定、Firefly の URL を JSON ファイルに保存します。\n\n除外されるもの: この端末から出ない MCP エージェントキー、Firefly III に残る Firefly のデータ本体（口座、取引、予算）、カスタムのプロフィール写真、生体認証によるロック解除。Firefly の API トークンとパスワードのハッシュは、バックアップ用パスフレーズを設定して暗号化した場合のみ含まれます。';
 
   @override
-  String get importSettings => 'Import settings';
+  String get importSettings => '設定をインポート';
 
   @override
   String get importSettingsDescription =>
-      'Replaces what is on this device with a previously exported file: people and their roles, account assignments and classifications, layout, preferences, prognosis settings, and the Firefly connection if the file has one.\n\nDeletes MCP agent keys whose owner no longer exists afterwards. A key created before People were set up belongs to \"this device\", so importing people removes it and any agent using it stops working.\n\nDoes not restore custom profile photos or biometric unlock. Password login stays off unless the file carries portable password hashes and you enter its passphrase.';
+      'この端末の内容を、以前にエクスポートしたファイルで置き換えます。対象は人物とその役割、口座の割り当てと分類、レイアウト、各種設定、予測の設定、ファイルに含まれていれば Firefly の接続です。\n\n実行後、所有者がいなくなった MCP エージェントキーは削除されます。人物を設定する前に作成したキーは「この端末」のものなので、人物をインポートすると削除され、そのキーを使うエージェントは動かなくなります。\n\nカスタムのプロフィール写真と生体認証によるロック解除は復元されません。ファイルに持ち運べるパスワードのハッシュがあり、そのパスフレーズを入力しない限り、パスワードログインはオフのままです。';
 
   @override
-  String get importSettingsConfirmTitle => 'Overwrite settings?';
+  String get importSettingsConfirmTitle => '設定を上書きしますか？';
 
   @override
   String get importSettingsConfirmMessage =>
-      'REPLACED on this device:\n• People, their roles, and account assignments\n• Account classifications\n• Layout: side menu, columns, view mode, row density\n• Theme, language, dashboard period, page size, write-ahead days, undo limit\n• Prognosis settings\n• The Firefly connection, if the file carries one\n\nDELETED:\n• MCP agent keys whose owner no longer exists afterwards. A key created before People were set up belongs to \"this device\" and will be removed, so any agent using it stops working and needs a new key.\n\nNOT RESTORED:\n• Custom profile photos and biometric unlock\n• Password login, unless the file carries portable password hashes and you enter its passphrase';
+      'この端末で置き換えられるもの:\n• 人物、その役割、口座の割り当て\n• 口座の分類\n• レイアウト: サイドメニュー、列、表示モード、行の密度\n• テーマ、言語、ダッシュボードの期間、ページサイズ、先行入力の日数、元に戻す上限\n• 予測の設定\n• ファイルにあれば Firefly の接続\n\n削除されるもの:\n• 実行後に所有者がいなくなる MCP エージェントキー。人物を設定する前に作成したキーは「この端末」のものなので削除され、そのキーを使うエージェントは動かなくなり、新しいキーが必要です。\n\n復元されないもの:\n• カスタムのプロフィール写真と生体認証によるロック解除\n• パスワードログイン。ファイルに持ち運べるパスワードのハッシュがあり、そのパスフレーズを入力した場合を除きます';
 
   @override
-  String get backupPassphraseExportTitle => 'Protect backup';
+  String get backupPassphraseExportTitle => 'バックアップを保護';
 
   @override
   String get backupPassphraseExportMessage =>
-      'Choose a passphrase to encrypt the Firefly API token and password hashes in this file. You will need the same passphrase to import.';
+      'このファイル内の Firefly API トークンとパスワードのハッシュを暗号化するパスフレーズを決めてください。インポート時にも同じパスフレーズが必要です。';
 
   @override
-  String get backupPassphraseImportTitle => 'Unlock backup';
+  String get backupPassphraseImportTitle => 'バックアップのロックを解除';
 
   @override
   String get backupPassphraseImportMessage =>
-      'Enter the passphrase used when this settings file was exported.';
+      'この設定ファイルをエクスポートしたときのパスフレーズを入力してください。';
 
   @override
-  String get backupPassphrase => 'Backup passphrase';
+  String get backupPassphrase => 'バックアップ用パスフレーズ';
 
   @override
-  String get backupPassphraseRequired => 'Enter the backup passphrase.';
+  String get backupPassphraseRequired => 'バックアップ用パスフレーズを入力してください。';
 
   @override
-  String get backupPassphraseShow => 'Show passphrase';
+  String get backupPassphraseShow => 'パスフレーズを表示';
 
   @override
-  String get backupPassphraseHide => 'Hide passphrase';
+  String get backupPassphraseHide => 'パスフレーズを隠す';
 
   @override
   String settingsExportedTo(String path) {
-    return 'Settings exported to $path';
+    return '設定を $path にエクスポートしました';
   }
 
   @override
-  String get settingsImported => 'Settings imported.';
+  String get settingsImported => '設定をインポートしました。';
 
   @override
   String settingsImportFailed(String error) {
-    return 'Could not import settings: $error';
+    return '設定をインポートできませんでした: $error';
   }
 
   @override
-  String get settingsExportSubject => 'FireRaccoon settings';
+  String get settingsExportSubject => 'FireRaccoon の設定';
 
   @override
-  String get settingsExportText => 'FireRaccoon settings backup';
+  String get settingsExportText => 'FireRaccoon の設定バックアップ';
 
   @override
   String get recordedBalance => '記録済み';
@@ -4039,12 +5085,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String statsQuarterLabel(int quarter, int year) {
-    final intl.NumberFormat yearNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String yearString = yearNumberFormat.format(year);
-
-    return '$yearString年 第$quarter四半期';
+    return '$year年 第$quarter四半期';
   }
 
   @override
@@ -4101,4 +5142,1000 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get statsMerged => 'まとめて表示';
+
+  @override
+  String get sidebarMoveUp => '上へ移動';
+
+  @override
+  String get sidebarMoveDown => '下へ移動';
+
+  @override
+  String get sidebarHide => '非表示';
+
+  @override
+  String get sidebarCustomize => 'サイドバーをカスタマイズ';
+
+  @override
+  String sidebarHidden(String name) {
+    return '$nameを非表示にしました';
+  }
+
+  @override
+  String sidebarFoldSection(String name) {
+    return '$nameを折りたたむ';
+  }
+
+  @override
+  String sidebarUnfoldSection(String name) {
+    return '$nameを展開';
+  }
+
+  @override
+  String get mainAccounts => 'メインアカウント';
+
+  @override
+  String get mainAccountsSubtitle => '概要、先の見通し、統計が最初に表示するアカウント';
+
+  @override
+  String get mainAccountsDefaultHint => '未選択のため、デフォルトのアカウントを使います';
+
+  @override
+  String mainAccountsCombined(int count) {
+    return 'メインアカウント（$count件）';
+  }
+
+  @override
+  String get mainAccountsNoneToPick => '表示できる資産アカウントがまだありません';
+
+  @override
+  String get mainAccountsOtherPersonHint => '変更できるのはサインイン中の人か管理者だけです';
+
+  @override
+  String get debtFreeTitle => '全ての借入の完済予定日';
+
+  @override
+  String get debtFreeBudgetLabel => '月間の返済予算';
+
+  @override
+  String debtFreeBudgetHint(String amount) {
+    return '推奨額 月 $amount：直近3か月の通常の返済額';
+  }
+
+  @override
+  String get debtFreeBudgetReset => '推奨額に戻す';
+
+  @override
+  String get debtFreeAvalanche => '利率の高い順';
+
+  @override
+  String get debtFreeSnowball => '残高の少ない順';
+
+  @override
+  String get debtFreeAvalancheShort => '利率順';
+
+  @override
+  String get debtFreeSnowballShort => '残高順';
+
+  @override
+  String get debtFreeRecommended => 'おすすめ';
+
+  @override
+  String get debtFreeBy => '完済予定';
+
+  @override
+  String get debtFreeInterest => '利息の合計';
+
+  @override
+  String get debtFreeDebtsTitle => '借入';
+
+  @override
+  String get debtFreeAddRate => '利率を入力してください';
+
+  @override
+  String get debtFreeBelowMinimums => 'この予算では最低返済額をまかなえないため、完済できません。';
+
+  @override
+  String liabilityFixedRateEnds(String date) {
+    return '固定金利は$dateに終了';
+  }
+
+  @override
+  String liabilityFixedRatePayment(
+    String now,
+    String rate,
+    String after,
+    String change,
+  ) {
+    return '現在は月$now。その後$rateなら月$after($change)。';
+  }
+
+  @override
+  String get liabilityFixedRateEndsLabel => '固定金利の終了日';
+
+  @override
+  String get liabilityFixedRateAfterLabel => '終了後の金利(%)';
+
+  @override
+  String get liabilityFixedRateNotSet => '未設定';
+
+  @override
+  String get liabilityFixedRateClear => 'クリア';
+
+  @override
+  String cardPaymentExpected(String amount, String date, String account) {
+    return '$dateに$accountから$amountを支払う予定';
+  }
+
+  @override
+  String cardPaymentNothingYet(String account) {
+    return '$accountからの支払いはまだありません';
+  }
+
+  @override
+  String get cardPaymentChoose => 'このカードを支払う口座を選んでください';
+
+  @override
+  String get cardPaymentChange => '変更';
+
+  @override
+  String get cardPaymentCount => '予測に含める';
+
+  @override
+  String get cardPaymentPickTitle => 'このカードの支払い元';
+
+  @override
+  String get cardPaymentMonthEnd => '支払日が未設定のため月末扱いです';
+
+  @override
+  String cardPaymentUpcomingRow(String card) {
+    return '$cardへの支払い予定';
+  }
+
+  @override
+  String get cardPaymentExpectedTag => '予定';
+
+  @override
+  String get cardPaymentExpectedNotCounted => '予定、予測に含まず';
+
+  @override
+  String get recurrenceEndsOn => '終了日';
+
+  @override
+  String get aheadIncomeEndsMarker => '終了';
+
+  @override
+  String aheadIncomeEndsLine(String name, String date) {
+    return '$nameは$dateに終了します。';
+  }
+
+  @override
+  String aheadIncomeEndsRunwayLine(String name, String date, String months) {
+    return '$nameは$dateに終了します。その後は、いつもの支出なら貯蓄で$monthsか月分まかなえます。';
+  }
+
+  @override
+  String get periodLengthPayCycle => '給与サイクル';
+
+  @override
+  String get paydayDay => '給料日';
+
+  @override
+  String get paydayDayDescription =>
+      '給料が入る日。給与サイクルは給料日から次の給料日の前日までです。給料日が週末の場合は、その前の金曜日からサイクルが始まります。';
+
+  @override
+  String get jarGoalOnTrack => '順調';
+
+  @override
+  String get jarGoalBehind => '遅れ';
+
+  @override
+  String get jarGoalAhead => '前倒し';
+
+  @override
+  String get jarGoalPassed => '目標日を過ぎました';
+
+  @override
+  String jarNeededPerMonth(String amount) {
+    return '必要額：月$amount';
+  }
+
+  @override
+  String jarPutInPerMonth(String amount) {
+    return '積立額：月$amount';
+  }
+
+  @override
+  String jarReachingAtPace(String month) {
+    return 'このペースでの達成：$month';
+  }
+
+  @override
+  String get fireTitle => 'FIRE目標額';
+
+  @override
+  String get fireHint => '運用益で暮らすために必要な資産額です。直近12か月分の支出から計算します。';
+
+  @override
+  String get fireNumberLabel => 'あなたのFIRE目標額';
+
+  @override
+  String fireProgress(String percent) {
+    return '達成率 $percent%';
+  }
+
+  @override
+  String fireAssetsLine(String amount) {
+    return '投資と貯蓄 $amount';
+  }
+
+  @override
+  String get fireAssetsNote => 'すべての資産アカウントを含みます。口座は分類されていないため、住宅と年金も含まれます。';
+
+  @override
+  String get fireNoSpending => '直近12か月に支出がないため、目標額を計算できません。';
+
+  @override
+  String fireYearsLine(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'あと約$years年',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireYearsReached => '達成しています';
+
+  @override
+  String get fireYearsOver => '今の貯蓄ペースでは60年超';
+
+  @override
+  String get fireYearsNever => '今の貯蓄ペースでは届きません';
+
+  @override
+  String fireYearsBasis(String rate) {
+    return '直近12か月の貯蓄と実質利回り$rate%で計算';
+  }
+
+  @override
+  String get fireSavingsRateTitle => '貯蓄率';
+
+  @override
+  String fireSavingsRateNow(String percent) {
+    return '先月 $percent%';
+  }
+
+  @override
+  String get fireSavingsRateNone => '先月は収入がありません';
+
+  @override
+  String get fireSavingsRateHint => '毎月の収入のうち手元に残した割合です。振替は含みません。';
+
+  @override
+  String get fireWithdrawalRateLabel => '取り崩し率';
+
+  @override
+  String get fireRealReturnLabel => '実質利回り';
+
+  @override
+  String get scenarioTabScenarios => 'シナリオ';
+
+  @override
+  String get scenarioTitle => '長期シナリオ';
+
+  @override
+  String get scenarioHint => '今の状況に変更を重ね、1年から10年先までの最大4つの道筋を比べます。';
+
+  @override
+  String get scenarioYears => '何年先まで';
+
+  @override
+  String scenarioYearsValue(int count) {
+    return '$count年';
+  }
+
+  @override
+  String get scenarioAdd => 'シナリオを追加';
+
+  @override
+  String get scenarioEmpty =>
+      '2つから4つのシナリオを保存すると、ここで比べられます。それぞれ今の状況に対する変更の組み合わせです。';
+
+  @override
+  String get scenarioBaseline => '現在の基準';
+
+  @override
+  String get scenarioFull => 'シナリオは最大4つです。追加するには1つ削除してください。';
+
+  @override
+  String get scenarioNewTitle => '新しいシナリオ';
+
+  @override
+  String get scenarioEditTitle => 'シナリオを編集';
+
+  @override
+  String get scenarioChangesTitle => '変更';
+
+  @override
+  String get scenarioNoChanges => 'まだ変更はありません。今は現在の基準と同じです。';
+
+  @override
+  String get scenarioAddChange => '変更を追加';
+
+  @override
+  String get scenarioChangeTitle => '新しい変更';
+
+  @override
+  String get scenarioChangeKind => '種類';
+
+  @override
+  String get changeIncome => '収入の変更';
+
+  @override
+  String get changeSpending => '支出の変更';
+
+  @override
+  String get changeOneOff => '一度きりの金額';
+
+  @override
+  String get changeNewLoan => '新しいローン';
+
+  @override
+  String get changeLoanRate => 'ローン金利の変更';
+
+  @override
+  String get changeMonthlyAmount => '月ごとの金額';
+
+  @override
+  String get changeFromDate => '開始月';
+
+  @override
+  String get changeStartDate => '開始日';
+
+  @override
+  String get changeDate => '日付';
+
+  @override
+  String get changeMonths => '期間の月数（空欄で最後まで）';
+
+  @override
+  String get changeIncomeHint => '減額はマイナスで入力します。例えば休業中の給与減など。';
+
+  @override
+  String get changeSpendingHint => '月ごとの追加の支出。正の金額を入力します。';
+
+  @override
+  String get changeOneOffHint => '支出はマイナスで入力します。例えば頭金など。';
+
+  @override
+  String get changePrincipal => '借入額';
+
+  @override
+  String get changeRate => '年利（%）';
+
+  @override
+  String get changeTerm => '返済期間（月）';
+
+  @override
+  String get changeLoan => 'ローン';
+
+  @override
+  String get changeNewRate => '新しい年利（%）';
+
+  @override
+  String get changeNoLoans => '金利を変更できる借入はありません。';
+
+  @override
+  String changeRecurringDetail(String amount, String from) {
+    return '毎月$amount、$fromから';
+  }
+
+  @override
+  String changeRecurringDetailFor(String amount, String from, String months) {
+    return '毎月$amount、$fromから$monthsか月間';
+  }
+
+  @override
+  String changeOneOffDetail(String amount, String date) {
+    return '$dateに$amount';
+  }
+
+  @override
+  String changeNewLoanDetail(
+    String amount,
+    String rate,
+    String months,
+    String start,
+  ) {
+    return '$startから、$amountを年利$rate%、$monthsか月で返済';
+  }
+
+  @override
+  String changeLoanRateDetail(String account, String rate, String from) {
+    return '$account、$fromから年利$rate%';
+  }
+
+  @override
+  String get scenarioChartTitle => 'シナリオ別の純資産';
+
+  @override
+  String get scenarioColScenario => 'シナリオ';
+
+  @override
+  String get scenarioColEnd => '期末の純資産';
+
+  @override
+  String get scenarioColLowest => '主要口座の最低残高';
+
+  @override
+  String get scenarioColBelow => 'クッションを下回る月数';
+
+  @override
+  String get scenarioCushionMissing => 'Ahead でクッションを設定すると、下回る月数を数えます。';
+
+  @override
+  String scenarioRowChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件の変更',
+      zero: '変更なし',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scenarioNeedTwo => '比べるには2つ目のシナリオを追加してください。';
+
+  @override
+  String get accessNow => 'すぐ';
+
+  @override
+  String get accessWithinDays => '数日以内';
+
+  @override
+  String get accessLocked => '拘束中';
+
+  @override
+  String get accessNowHint => '普通預金、貯蓄、現金';
+
+  @override
+  String get accessWithinDaysHint => '投資信託や投資口座';
+
+  @override
+  String get accessLockedHint => '年金や不動産';
+
+  @override
+  String get accessSpeedTitle => 'お金に手が届くまでの早さ';
+
+  @override
+  String get accessSpeedField => '手が届くまでの早さ';
+
+  @override
+  String get accessSpeedAuto => '自動';
+
+  @override
+  String get emergencyFundTitle => '緊急資金';
+
+  @override
+  String emergencyFundProgress(String months, int target) {
+    return '$targetか月のうち$monthsか月';
+  }
+
+  @override
+  String emergencyFundSaveAside(String amount, int target, String month) {
+    return '$monthまでに$targetか月分に届くには、毎月$amountを取り分けましょう';
+  }
+
+  @override
+  String emergencyFundReached(int target) {
+    return '必要な支出の$targetか月分をまかなえます。';
+  }
+
+  @override
+  String get emergencyFundSetUp => '設定で必須カテゴリを選ぶと、手元のお金が何か月分かわかります。';
+
+  @override
+  String get emergencySettingsSubtitle => '必須カテゴリと目標の月数';
+
+  @override
+  String emergencyTargetMonths(int count) {
+    return '目標: $countか月';
+  }
+
+  @override
+  String get emergencyNoCategories => 'カテゴリはまだありません';
+
+  @override
+  String get emergencyEssentialCategory => '緊急資金の必須カテゴリ';
+
+  @override
+  String get emergencyEssentialCategoryHint => '毎月の必須支出に含まれます';
+
+  @override
+  String get navWealth => '資産推移';
+
+  @override
+  String get navWealthRaccoon => '宝物の集計';
+
+  @override
+  String get wealthChartTitle => '純資産の推移';
+
+  @override
+  String get wealthMoveTitle => '貯金と市場';
+
+  @override
+  String wealthChangeOverPeriod(String amount) {
+    return '期間中 $amount';
+  }
+
+  @override
+  String wealthMoveSentence(
+    String change,
+    String month,
+    String saved,
+    String market,
+  ) {
+    return '$monthは$change：貯金 $saved、市場 $market。';
+  }
+
+  @override
+  String get wealthLegendCash => '現金';
+
+  @override
+  String get wealthLegendInvestments => '投資';
+
+  @override
+  String get wealthLegendHome => '住宅';
+
+  @override
+  String get wealthLegendPension => '年金';
+
+  @override
+  String get wealthLegendDebts => '負債';
+
+  @override
+  String get wealthWaterfallStart => '開始';
+
+  @override
+  String get wealthWaterfallSaved => '貯金';
+
+  @override
+  String get wealthWaterfallMarket => '市場';
+
+  @override
+  String get wealthWaterfallNow => '現在';
+
+  @override
+  String get wealthNoHistory => 'この期間の残高履歴はまだ十分ではありません。';
+
+  @override
+  String get wealthNoMonthMove => '変化を分けるには前月のデータが必要です。';
+
+  @override
+  String get investmentValues => '投資の評価額';
+
+  @override
+  String investmentPaidIn(String amount) {
+    return '払込額 $amount';
+  }
+
+  @override
+  String get investmentHoldingColumn => '銘柄';
+
+  @override
+  String get investmentValueColumn => '評価額';
+
+  @override
+  String get investmentReturnColumn => '払込比';
+
+  @override
+  String get investmentImportAvanza => 'Avanzaのエクスポートを読み込む';
+
+  @override
+  String get investmentUpdateValue => '評価額を更新';
+
+  @override
+  String get investmentImportTitle => '銘柄を読み込む';
+
+  @override
+  String investmentImportMessage(String count, String value, String delta) {
+    return '$count件の銘柄、評価額 $value。残高に合わせて $delta の変動を記録します。';
+  }
+
+  @override
+  String get investmentPostChange => '変動を記録';
+
+  @override
+  String investmentImportFailed(String reason) {
+    return 'これはAvanzaの銘柄エクスポートではありません: $reason';
+  }
+
+  @override
+  String get investmentNoHoldings =>
+      'まだ銘柄を読み込んでいません。Avanzaのエクスポートを読み込むか、評価額を更新してください。';
+
+  @override
+  String get investmentValueUpdated => '評価額を更新しました';
+
+  @override
+  String get investmentAlreadyAtValue => '口座にはすでにその評価額が記録されています';
+
+  @override
+  String get investmentNewValue => '新しい評価額';
+
+  @override
+  String get homeEquity => '住宅の純資産';
+
+  @override
+  String get homeTrack => '住宅として追跡';
+
+  @override
+  String get homeStopTracking => '追跡をやめる';
+
+  @override
+  String get homeSettings => '住宅の設定';
+
+  @override
+  String get homeMortgage => '住宅ローン';
+
+  @override
+  String get homeNoMortgage => 'ローンは紐付けなし';
+
+  @override
+  String get homeAssociationDebt => '管理組合の負債の持ち分';
+
+  @override
+  String homeEquityAmount(String amount) {
+    return '純資産 $amount';
+  }
+
+  @override
+  String get homeLoanPart => 'ローン';
+
+  @override
+  String get homeAssociationPart => '管理組合';
+
+  @override
+  String get homeYourPart => '自分の持ち分';
+
+  @override
+  String get currencyEffectTitle => '為替の影響';
+
+  @override
+  String currencyEffectSpent(String amount) {
+    return '支出 $amount';
+  }
+
+  @override
+  String currencyEffectReceived(String amount) {
+    return '受取 $amount';
+  }
+
+  @override
+  String currencyEffectRate(String amount) {
+    return '為替レート $amount';
+  }
+
+  @override
+  String currencyEffectFell(String currency, String percent, String primary) {
+    return 'この期間、$currencyは$primaryに対して$percent%下落しました。';
+  }
+
+  @override
+  String currencyEffectRose(String currency, String percent, String primary) {
+    return 'この期間、$currencyは$primaryに対して$percent%上昇しました。';
+  }
+
+  @override
+  String currencyEffectSteady(String currency, String primary) {
+    return 'この期間、$currencyは$primaryに対してほぼ横ばいでした。';
+  }
+
+  @override
+  String get currencyEffectUnavailable => 'この期間の為替レートがないため、為替の影響は非表示です。';
+
+  @override
+  String get navReview => 'レビュー';
+
+  @override
+  String get reviewBankTitle => '口座が銀行と一致';
+
+  @override
+  String get reviewBankClear => 'すべての口座が一致';
+
+  @override
+  String reviewBankPending(int count) {
+    return '未確認 $count 件';
+  }
+
+  @override
+  String reviewBankAttention(int count) {
+    return '銀行と違うものが $count 件';
+  }
+
+  @override
+  String get reviewUncategorisedTitle => 'カテゴリーのない取引';
+
+  @override
+  String get reviewUncategorisedClear => 'すべてにカテゴリーがあります';
+
+  @override
+  String reviewUncategorisedCount(int count) {
+    return 'カテゴリー未設定 $count 件';
+  }
+
+  @override
+  String get reviewShowTransactions => '取引を表示';
+
+  @override
+  String get reviewUnusualTitle => 'いつもと違う支出';
+
+  @override
+  String get reviewUnusualClear => 'いつもと違う支出はありません';
+
+  @override
+  String reviewUnusualCount(int count) {
+    return 'いつもより大幅に多い支出 $count 件';
+  }
+
+  @override
+  String reviewUnusualLine(String amount, String payee, String usual) {
+    return '$payeeで$amount、いつもは$usual';
+  }
+
+  @override
+  String get reviewBudgetsTitle => '予算の結果';
+
+  @override
+  String reviewBudgetsSummary(int onTrack, int counted) {
+    return '$counted件中$onTrack件が予算内';
+  }
+
+  @override
+  String get reviewBudgetsNone => '上限が設定された予算はありません';
+
+  @override
+  String get reviewLoading => '読み込み中…';
+
+  @override
+  String get reviewNetWorthTitle => '純資産';
+
+  @override
+  String reviewNetWorthChange(String change) {
+    return '今月で$change';
+  }
+
+  @override
+  String get reviewCloseMonth => '今月を締める';
+
+  @override
+  String reviewClosedOn(String month, String date) {
+    return '$monthは$dateに締めました';
+  }
+
+  @override
+  String get reviewReopen => '締めを取り消す';
+
+  @override
+  String get reviewRecapTitle => 'いつもと比べて';
+
+  @override
+  String get recapShowAll => 'すべて表示';
+
+  @override
+  String get recapShowFewer => '一部だけ表示';
+
+  @override
+  String get moreStatusReview => '今月を確認';
+
+  @override
+  String recapKept(String month, String amount) {
+    return '$monthが締まりました。$amountを残せました。';
+  }
+
+  @override
+  String recapKeptBest(String month, String amount, String since) {
+    return '$monthが締まりました。$amountを残せました。$since以来で最高の月です！';
+  }
+
+  @override
+  String recapSpentMore(String month, String amount) {
+    return '$monthが締まりました。入ってきたお金より$amount多く使いました。';
+  }
+
+  @override
+  String get recapAboutUsual => 'いつも通り';
+
+  @override
+  String get recapBestThisYear => '今年の最高';
+
+  @override
+  String get recapNewThisMonth => '今月が初めて';
+
+  @override
+  String recapMoreThanUsual(int percent) {
+    return 'いつもより$percent%多い';
+  }
+
+  @override
+  String recapLessThanUsual(int percent) {
+    return 'いつもより$percent%少ない';
+  }
+
+  @override
+  String get recapEarlierMonth => '前の月';
+
+  @override
+  String get recapLaterMonth => '次の月';
+
+  @override
+  String get recapSwipeHint => 'スワイプで前の月へ';
+
+  @override
+  String ruleSuggestionPrompt(String payee, String category) {
+    return '$payee を $category に2回分類しました。毎回そうしますか？';
+  }
+
+  @override
+  String get ruleSuggestionMake => 'ルールにする';
+
+  @override
+  String get ruleSuggestionNotNow => '今はしない';
+
+  @override
+  String get ruleSuggestionStemLabel => '名前に含む文字';
+
+  @override
+  String ruleSuggestionCreated(String payee, String category) {
+    return 'ルールを作成しました: $payee は今後 $category に分類されます。';
+  }
+
+  @override
+  String ruleSuggestionFailed(String error) {
+    return 'ルールを作成できませんでした: $error';
+  }
+
+  @override
+  String get householdSplitTitle => '世帯の割り勘';
+
+  @override
+  String get householdSplitSubtitle => '共有の支出、支払った人、未精算の金額';
+
+  @override
+  String get householdSplitSettings => '割り勘の設定';
+
+  @override
+  String get householdSplitTagLabel => '共有タグ';
+
+  @override
+  String householdSplitRatioLabel(String name) {
+    return '$nameの割合';
+  }
+
+  @override
+  String get householdSplitRatioHint => '相対的な重み。60 と 40 なら 60/40 に分けます。';
+
+  @override
+  String get householdSplitMonthPrevious => '前の月';
+
+  @override
+  String get householdSplitMonthNext => '次の月';
+
+  @override
+  String householdSplitTotals(String paid, String share) {
+    return '支払い $paid · 適正な負担 $share';
+  }
+
+  @override
+  String get householdSplitEmptyMonth => '今月の共有支出はありません。';
+
+  @override
+  String householdSplitPaidBy(String name) {
+    return '支払い: $name';
+  }
+
+  @override
+  String get householdSplitNoPayer => '支払者なし: 口座に所有者がいません';
+
+  @override
+  String householdSplitOwesYou(String name, String amount) {
+    return '$nameからの未払い: $amount';
+  }
+
+  @override
+  String householdSplitYouOwe(String name, String amount) {
+    return '$nameへ $amount 支払う必要があります';
+  }
+
+  @override
+  String get householdSplitSettled => '精算済み。未払いはありません。';
+
+  @override
+  String get householdSplitSettleUp => '精算する';
+
+  @override
+  String householdSplitSettleConfirmTitle(String name) {
+    return '$nameと精算しますか？';
+  }
+
+  @override
+  String householdSplitSettleConfirmBody(
+    String amount,
+    String from,
+    String to,
+  ) {
+    return '$fromから$toへ $amount を移動し、settlement タグを付けます。';
+  }
+
+  @override
+  String householdSplitSettledSnack(String amount) {
+    return '$amountを精算しました。';
+  }
+
+  @override
+  String get householdSplitNoSettleAccount => '精算に使える資産口座が両方にありません。';
+
+  @override
+  String get householdSplitSettleFailed => '精算を記録できませんでした。';
+
+  @override
+  String get householdSplitNeedsTwo => '費用を分けるには2人目を追加してください。';
+
+  @override
+  String get importStatement => '明細を取り込む';
+
+  @override
+  String get importStatementChooseFile => '銀行の書き出しファイルを選ぶ';
+
+  @override
+  String get importStatementAccount => '口座';
+
+  @override
+  String get importStatementNotRecognised =>
+      'このファイルは認識できません。Handelsbanken、Revolut、Bank Norwegian、Avanza の書き出しに対応しています。';
+
+  @override
+  String get importStatementAlreadyInFirefly => 'Firefly に登録済み';
+
+  @override
+  String get importStatementNew => '新規';
+
+  @override
+  String importStatementLikePayee(String payee) {
+    return '$payee と同様';
+  }
+
+  @override
+  String get importStatementNoSuggestion => '似た支払いはありません。銀行の文字列を使います。';
+
+  @override
+  String importStatementCounts(int existing, int fresh) {
+    return 'Firefly に $existing 件登録済み、新規 $fresh 件';
+  }
+
+  @override
+  String importStatementSkipped(int count) {
+    return '$count 行を除外（保留中、別通貨、読み取り不可）';
+  }
+
+  @override
+  String importStatementAddNew(int count) {
+    return '$count 件を追加';
+  }
+
+  @override
+  String importStatementAdded(int count) {
+    return '$count 件の取引を追加しました。';
+  }
+
+  @override
+  String importStatementStopped(int added, String error) {
+    return '$added 件の後で中断: $error';
+  }
+
+  @override
+  String get importStatementNothingNew => 'この明細の行はすべて Firefly に登録済みです。';
 }

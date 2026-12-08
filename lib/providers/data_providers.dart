@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:http/http.dart' as http;
@@ -324,6 +325,55 @@ final accountBalanceAtDateProvider =
       return service.getAccountBalanceAtDate(key.accountId, key.date);
     });
 
+/// How many past months the paid-in-full streak reads, which caps the streak.
+const int kCardStreakLookbackMonths = 12;
+
+/// Consecutive past months a card was paid in full on its payment day.
+final cardPaidInFullStreakProvider = FutureProvider.family<int, String>((
+  ref,
+  accountId,
+) async {
+  final accounts = await ref.watch(accountsProvider.future);
+  final matches = accounts.where((a) => a.id == accountId);
+  final days = cardPaymentDaysBefore(
+    clock.now(),
+    months: kCardStreakLookbackMonths,
+    paymentDay: matches.isEmpty ? null : matches.first.monthlyPaymentDate?.day,
+  );
+  final balances = await Future.wait([
+    for (final day in days)
+      ref.watch(
+        accountBalanceAtDateProvider(
+          AccountBalanceDateKey(accountId: accountId, date: day),
+        ).future,
+      ),
+  ]);
+  return paidInFullStreak([for (final balance in balances) -balance]);
+});
+
+/// The payment a loan or card usually gets each month, from the last
+/// [kDebtHistoryMonths] completed months. Zero when nothing was paid.
+final usualMonthlyPaymentProvider = FutureProvider.family<double, String>((
+  ref,
+  accountId,
+) async {
+  final service = await requireFireflyService(
+    ref,
+    'usualMonthlyPaymentProvider',
+  );
+  final today = clock.now();
+  final transactions = await service.getAccountTransactions(
+    accountId,
+    start: DateTime(today.year, today.month - kDebtHistoryMonths, 1),
+    end: DateTime(today.year, today.month, 1),
+  );
+  return usualMonthlyPayment(
+    transactions: transactions,
+    accountId: accountId,
+    today: today,
+  );
+});
+
 final budgetsProvider = FutureProvider<List<Budget>>((ref) async {
   final service = await requireFireflyService(ref, 'budgetsProvider');
   _log.fine('Loading budgets');
@@ -365,6 +415,19 @@ final piggyBanksProvider = FutureProvider<List<PiggyBank>>((ref) async {
   _log.fine('Loading piggy banks');
   return service.getPiggyBanks();
 });
+
+final piggyBankEventsProvider =
+    FutureProvider.family<List<PiggyBankEvent>, String>((
+      ref,
+      piggyBankId,
+    ) async {
+      final service = await requireFireflyService(
+        ref,
+        'piggyBankEventsProvider',
+      );
+      _log.fine('Loading piggy bank events for $piggyBankId');
+      return service.getPiggyBankEvents(piggyBankId);
+    });
 
 /// End of the month [date] falls in, at the last moment of its last day.
 DateTime endOfMonthFor(DateTime date) =>

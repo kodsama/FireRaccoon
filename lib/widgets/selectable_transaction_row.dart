@@ -77,7 +77,7 @@ class SelectableTransactionRow extends StatelessWidget {
               Text(
                 amountLabel,
                 style: TextStyle(
-                  fontFamily: 'Roboto Slab',
+                  fontFamily: AppTypography.figureFont,
                   fontWeight: FontWeight.w700,
                   fontSize: 13,
                   color: amountColor,

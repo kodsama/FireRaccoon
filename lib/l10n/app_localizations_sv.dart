@@ -37,6 +37,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get navBudgets => 'Budgetar';
 
   @override
+  String get navPayees => 'Betalningsmottagare';
+
+  @override
+  String get navCategoriesTags => 'Kategorier och taggar';
+
+  @override
   String get navSubscriptions => 'Subscriptions & Recurring';
 
   @override
@@ -77,6 +83,18 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settingsTitle => 'Inställningar';
+
+  @override
+  String get settingsSubtitle => 'Gör den till din egen och håll igång';
+
+  @override
+  String get makeItYours => 'Gör den till din egen';
+
+  @override
+  String get languageAndFormats => 'Språk och format';
+
+  @override
+  String get historySection => 'Historik';
 
   @override
   String appVersion(String version) {
@@ -155,6 +173,116 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get themeStyle => 'Temastil';
+
+  @override
+  String get navGroupMoney => 'Dina pengar';
+
+  @override
+  String get navGroupPlaces => 'Var de finns';
+
+  @override
+  String get navGroupTidy => 'Håll ordning';
+
+  @override
+  String get navTabHome => 'Hem';
+
+  @override
+  String get navTabActivity => 'Aktivitet';
+
+  @override
+  String get navTabMore => 'Mer';
+
+  @override
+  String get moreNote =>
+      'Resten finns här. Håll in en ruta för att fästa den i menyraden.';
+
+  @override
+  String moreStatusLowPoint(String amount) {
+    return 'Lägsta saldo $amount';
+  }
+
+  @override
+  String moreStatusNet(String amount) {
+    return 'Netto $amount';
+  }
+
+  @override
+  String moreStatusOwe(String amount) {
+    return 'Skuld $amount';
+  }
+
+  @override
+  String moreStatusPutAside(String amount) {
+    return '$amount sparat';
+  }
+
+  @override
+  String moreStatusBudgets(String spent, String budgeted) {
+    return '$spent av $budgeted';
+  }
+
+  @override
+  String moreStatusSubscriptions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prenumerationer',
+      one: '1 prenumeration',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusPayees(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mottagare',
+      one: '1 mottagare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusCategories(int categories, int tags) {
+    return '$categories kategorier, $tags taggar';
+  }
+
+  @override
+  String get moreStatusHistory => 'Ångra och gör om';
+
+  @override
+  String get moreStatusSettings => 'Format, server, säkerhetskopior';
+
+  @override
+  String get navTabAdd => 'Lägg till en transaktion';
+
+  @override
+  String get greetingMorning => 'God morgon';
+
+  @override
+  String get greetingAfternoon => 'God eftermiddag';
+
+  @override
+  String get greetingEvening => 'God kväll';
+
+  @override
+  String get addButton => 'Lägg till';
+
+  @override
+  String get textSize => 'Textstorlek';
+
+  @override
+  String get textSizeSubtitle => 'Större text överallt. Layouten anpassar sig.';
+
+  @override
+  String get textSizeStandard => 'Standard';
+
+  @override
+  String get textSizeLarge => 'Stor';
+
+  @override
+  String get textSizeLarger => 'Större';
 
   @override
   String get themeStyleSubtitle =>
@@ -339,12 +467,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String savedMonth(String month) {
     return 'Sparat · $month';
   }
-
-  @override
-  String get snatchedFunds => 'Snodda medel';
-
-  @override
-  String get burntCash => 'Brändt kontant';
 
   @override
   String get stash => 'Gömma';
@@ -577,6 +699,199 @@ class AppLocalizationsSv extends AppLocalizations {
   String get whereMoneyGoes => 'Vart pengarna går';
 
   @override
+  String get moneyFlowTitle => 'Varifrån pengarna kom, vart de tog vägen';
+
+  @override
+  String get pulseSafeToSpend => 'Kvar att spendera';
+
+  @override
+  String pulsePerDay(String amount) {
+    return '$amount per dag';
+  }
+
+  @override
+  String pulseUntil(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'om $days dagar',
+      one: 'om 1 dag',
+    );
+    return 'till $date, $_temp0';
+  }
+
+  @override
+  String get pulseEverydayAccount => 'Vardagskonto';
+
+  @override
+  String pulseSavedInJar(String amount) {
+    return '$amount sparade i burken';
+  }
+
+  @override
+  String pulseSafeHero(String amount, String date) {
+    return '$amount per dag är kvar att spendera till $date';
+  }
+
+  @override
+  String pulseNextDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'de kommande $days dagarna',
+      one: 'nästa dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgets => 'Budgetar denna månad';
+
+  @override
+  String pulseBudgetsOnTrack(int within, int total) {
+    return '$within av $total i fas';
+  }
+
+  @override
+  String pulseBudgetsOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count över sin gräns',
+      one: '1 över sin gräns',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgetsAllWithin => 'alla inom sina gränser';
+
+  @override
+  String get pulseLowestPoint => 'Lägsta punkt framåt';
+
+  @override
+  String pulseLowestOn(String date) {
+    return 'den $date';
+  }
+
+  @override
+  String pulseBelowZeroOn(String date) {
+    return 'under noll från $date';
+  }
+
+  @override
+  String get moneyFlowCameIn => 'In';
+
+  @override
+  String get moneyFlowWentOut => 'Ut';
+
+  @override
+  String get moneyFlowKept => 'Sparat';
+
+  @override
+  String get moneyFlowFromReserves => 'Från sparpengar';
+
+  @override
+  String get moneyFlowEverythingElse => 'Allt annat';
+
+  @override
+  String get moneyFlowCameInFrom => 'Kom in från';
+
+  @override
+  String get moneyFlowWentOutTo => 'Gick till';
+
+  @override
+  String get moneyFlowEmpty => 'Inget kom in eller gick ut under perioden.';
+
+  @override
+  String moneyFlowSummary(String cameIn, String wentOut) {
+    return '$cameIn kom in och $wentOut gick ut.';
+  }
+
+  @override
+  String get moneyFlowEverything => 'Allt';
+
+  @override
+  String moneyFlowShareIn(int percent) {
+    return '$percent % av allt som kom in';
+  }
+
+  @override
+  String moneyFlowShareOut(int percent) {
+    return '$percent % av allt som gick ut';
+  }
+
+  @override
+  String moneyFlowShareKept(int percent) {
+    return '$percent % av det som kom in fick du behålla';
+  }
+
+  @override
+  String get moneyFlowLastSixMonths => 'Senaste sex månaderna';
+
+  @override
+  String get moneyFlowWhatIsInside => 'Det här ingår';
+
+  @override
+  String moneyFlowSeeTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Visa $count transaktioner',
+      one: 'Visa 1 transaktion',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moneyFlowSortTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sortera $count transaktioner',
+      one: 'Sortera 1 transaktion',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moneyFlowAverageNote(int count, String average) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transaktioner, $average i snitt',
+      one: '1 transaktion, $average i snitt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moneyFlowVsUsualSame => 'Som vanligt';
+
+  @override
+  String moneyFlowVsUsualUp(int percent) {
+    return '$percent % mer än vanligt';
+  }
+
+  @override
+  String moneyFlowVsUsualDown(int percent) {
+    return '$percent % mindre än vanligt';
+  }
+
+  @override
+  String get moneyFlowVsPreviousSame => 'Ungefär som förut';
+
+  @override
+  String moneyFlowVsPreviousUp(int percent) {
+    return '$percent % mer än förut';
+  }
+
+  @override
+  String moneyFlowVsPreviousDown(int percent) {
+    return '$percent % mindre än förut';
+  }
+
+  @override
   String get noSpendingThisMonth => 'Inga utgifter denna månad än';
 
   @override
@@ -801,6 +1116,75 @@ class AppLocalizationsSv extends AppLocalizations {
   String get prognosisCurrentBalance => 'Current balance';
 
   @override
+  String get aheadTitle => 'Framöver';
+
+  @override
+  String get aheadCushionTitle => 'Din buffert';
+
+  @override
+  String get aheadCushionHint => 'Saldot du aldrig vill hamna under.';
+
+  @override
+  String get aheadCushionBelow => 'Går under din buffert';
+
+  @override
+  String get aheadCushionAbove => 'Håller sig över din buffert';
+
+  @override
+  String aheadCushionLine(String amount) {
+    return 'Din buffert, $amount';
+  }
+
+  @override
+  String get aheadWhatIfTitle => 'Tänk om?';
+
+  @override
+  String get aheadWhatIfHint =>
+      'Lägg till ett belopp för att se hur linjen ändras. Inget sparas.';
+
+  @override
+  String get aheadWhatIfAmount => 'Belopp';
+
+  @override
+  String get aheadWhatIfSignHint => 'Använd minus för pengar som går ut.';
+
+  @override
+  String get aheadWhatIfOnce => 'En gång';
+
+  @override
+  String get aheadWhatIfMonthly => 'Varje månad';
+
+  @override
+  String aheadWhatIfResult(String low, String base, String end) {
+    return 'Lägsta punkten blir $low i stället för $base. Du slutar på $end.';
+  }
+
+  @override
+  String get aheadWhatIfClear => 'Rensa';
+
+  @override
+  String get aheadJarsTitle => 'Burkar du fyller';
+
+  @override
+  String aheadJarProgress(String saved, String target) {
+    return '$saved av $target';
+  }
+
+  @override
+  String aheadJarReadyBy(String date) {
+    return 'Klar senast $date';
+  }
+
+  @override
+  String get aheadCushionField => 'Buffert';
+
+  @override
+  String get prognosisLowestPoint => 'Lägsta punkt';
+
+  @override
+  String get prognosisWhereItEnds => 'Slutsaldo';
+
+  @override
   String get prognosisPredictedBalances => 'Predicted balances';
 
   @override
@@ -887,6 +1271,243 @@ class AppLocalizationsSv extends AppLocalizations {
   String get transactionsTitle => 'Transaktioner';
 
   @override
+  String get activityTitle => 'Aktivitet';
+
+  @override
+  String comingUpCount(int count) {
+    return 'Kommande: $count';
+  }
+
+  @override
+  String get needsCategoryChip => 'Behöver kategori';
+
+  @override
+  String get serverSetupTitle => 'Hej! Låt oss sätta upp allt';
+
+  @override
+  String get serverSetupSubtitle => 'Tre steg så är FireRaccoon redo.';
+
+  @override
+  String get serverSetupStepFirefly => '1. Firefly III';
+
+  @override
+  String get serverSetupStepYou => '2. Du';
+
+  @override
+  String get serverSetupStepLock => '3. Lås';
+
+  @override
+  String get serverSetupFireflyUrl => 'Firefly III-adress';
+
+  @override
+  String get serverSetupTokenLabel => 'Firefly personlig åtkomsttoken';
+
+  @override
+  String get serverSetupTokenHint =>
+      'Klistra in den från Firefly, Alternativ, Profil';
+
+  @override
+  String get serverSetupAdminName => 'Administratörens namn';
+
+  @override
+  String get serverSetupAdminPassword => 'Administratörens lösenord';
+
+  @override
+  String get serverSetupAdminPasswordHint => 'Minst 10 tecken';
+
+  @override
+  String get serverSetupDataPassword => 'Datalösenord';
+
+  @override
+  String get serverSetupDataPasswordHint =>
+      'Skyddar dina data på den här enheten. Skriv ner det, det går inte att återställa.';
+
+  @override
+  String get serverSetupSubmit => 'Skapa administratör och anslut';
+
+  @override
+  String get serverSetupInsecureTitle => 'Tillåt osäker HTTP';
+
+  @override
+  String get serverSetupInsecureHint =>
+      'Endast för en server på ditt eget nätverk';
+
+  @override
+  String get serverShowPassword => 'Visa lösenord';
+
+  @override
+  String get serverHidePassword => 'Dölj lösenord';
+
+  @override
+  String serverUnlockUnreachable(String error) {
+    return 'Kunde inte nå servern: $error';
+  }
+
+  @override
+  String get serverUnlockLockedTitle => 'Lagringen är låst';
+
+  @override
+  String get serverUnlockLockedBody =>
+      'Krypterade data hittades på den här servern. Sätt DATA_PASSWORD i din Docker Compose (eller dina secrets) till lagringslösenordet och starta om containern. Därefter loggar användarna bara in med sitt eget kontolösenord.';
+
+  @override
+  String get serverUnlockShowEmergency => 'Nödupplåsning (operatör)';
+
+  @override
+  String get serverUnlockHideEmergency => 'Dölj nödupplåsning';
+
+  @override
+  String get serverUnlockEmergencyHint =>
+      'Låser bara upp den här processen. Använd hellre DATA_PASSWORD så behövs inte detta vid nästa omstart.';
+
+  @override
+  String get serverUnlockStoragePassword => 'Lagringslösenord';
+
+  @override
+  String get serverUnlockOnce => 'Lås upp en gång';
+
+  @override
+  String get serverUnlockCreateTitle => 'Skapa krypterad lagring';
+
+  @override
+  String get serverUnlockCreateBody =>
+      'Inga krypterade data hittades. Välj ett lagringslösenord och sätt samma värde som DATA_PASSWORD i Compose så att omstarter låser upp automatiskt. Därefter anger användarna bara sitt kontolösenord.';
+
+  @override
+  String get serverUnlockNewPassword => 'Nytt lagringslösenord';
+
+  @override
+  String get serverUnlockNewPasswordHint => 'Minst 10 tecken';
+
+  @override
+  String get serverUnlockConfirm => 'Bekräfta lösenord';
+
+  @override
+  String get serverUnlockCreate => 'Skapa lagring';
+
+  @override
+  String get serverUnlockFirstTime => 'Första gången här? Skapa lagring';
+
+  @override
+  String get serverUnlockHaveStorage => 'Jag har redan lagring';
+
+  @override
+  String get serverUnlockCreateLinkBody =>
+      'Välj ett lagringslösenord. Ställ sedan in samma värde som DATA_PASSWORD i Compose så att omstarter låser upp automatiskt. Användare anger sedan bara sitt kontolösenord.';
+
+  @override
+  String categoriesNeedCategory(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transaktioner behöver en kategori.',
+      one: '1 transaktion behöver en kategori.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoriesSortIt => 'Sortera';
+
+  @override
+  String get raccoonNoteTagTidy => 'Städa upp';
+
+  @override
+  String get raccoonNoteTagPace => 'Håll takten';
+
+  @override
+  String get raccoonNoteTagJar => 'Nästan där';
+
+  @override
+  String get raccoonNoteTidyBody =>
+      'Sorterar du dem blir alla siffror här tydligare.';
+
+  @override
+  String get raccoonNoteSortNow => 'Sortera nu';
+
+  @override
+  String raccoonNoteJarTitle(int percent, String name) {
+    return '$percent % av $name sparat';
+  }
+
+  @override
+  String raccoonNoteJarBody(String amount) {
+    return '$amount kvar till målet.';
+  }
+
+  @override
+  String get raccoonNoteJarCta => 'Titta i burken';
+
+  @override
+  String get raccoonNotePaceTitle => 'Utgifterna går fortare än månaden';
+
+  @override
+  String raccoonNotePaceBody(String amount) {
+    return 'Du har spenderat $amount mer än månaden hittills motiverar.';
+  }
+
+  @override
+  String get raccoonNotePaceCta => 'Öppna budgetar';
+
+  @override
+  String raccoonNoteCounter(int index, int total) {
+    return 'Nästa lapp, $index av $total';
+  }
+
+  @override
+  String get categoriesMoneyOut => 'Pengar ut';
+
+  @override
+  String get categoriesMoneyIn => 'Pengar in';
+
+  @override
+  String categoriesUsual(String amount) {
+    return 'vanligt $amount';
+  }
+
+  @override
+  String get categoryDetailThisMonth => 'Denna månad';
+
+  @override
+  String get categoryDetailUsualMonth => 'Vanlig månad';
+
+  @override
+  String get categoryDetailSixMonths => 'Senaste sex månaderna';
+
+  @override
+  String get categoryDetailWhere => 'Vart pengarna gick';
+
+  @override
+  String get categoryDetailLatest => 'Senaste';
+
+  @override
+  String categoryDetailTrips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count besök',
+      one: '1 besök',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoryDetailSeeAll(int count) {
+    return 'Visa alla $count';
+  }
+
+  @override
+  String get categoryDetailEmpty => 'Inget här än.';
+
+  @override
+  String categoriesBudgetMonthly(String amount) {
+    return 'Budget $amount per månad';
+  }
+
+  @override
+  String get filtersTooltip => 'Filter';
+
+  @override
   String filteredBy(String account) {
     return 'Filtrerat på: $account';
   }
@@ -905,6 +1526,13 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get balanceCheckStatementHint => 'Ange saldo från kontoutdrag';
+
+  @override
+  String get accountsBankCheckTitle => 'Stäm av mot din bank';
+
+  @override
+  String get accountsBankCheckHint =>
+      'Skriv in saldot i din bankapp. FireRaccoon jämför det med det som finns registrerat.';
 
   @override
   String get balanceCheckMatch => 'Saldona stämmer';
@@ -1269,6 +1897,83 @@ class AppLocalizationsSv extends AppLocalizations {
   String get startDate => 'Start date';
 
   @override
+  String get nextPayment => 'Nästa betalning';
+
+  @override
+  String get payeeSortLabel => 'Sortera';
+
+  @override
+  String get payeeSortSpent => 'Mest spenderat';
+
+  @override
+  String get payeeSortRecent => 'Senaste';
+
+  @override
+  String get payeeSortName => 'A till Ö';
+
+  @override
+  String payeePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count betalningar',
+      one: '1 betalning',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payeeLastPaid(String date) {
+    return 'Senast betald $date';
+  }
+
+  @override
+  String get payeeEachTime => 'Varje gång';
+
+  @override
+  String get payeeUsualCategory => 'Brukar hamna under';
+
+  @override
+  String get payeeNeedsCategory => 'Behöver en kategori';
+
+  @override
+  String get payeeRecent => 'Senaste betalningar';
+
+  @override
+  String get payeeNoPayments => 'Inga betalningar ännu';
+
+  @override
+  String get payeeSeeTransactions => 'Visa transaktioner';
+
+  @override
+  String get payeeMonthly => 'Månad för månad';
+
+  @override
+  String get subscriptionsEveryMonth => 'Varje månad';
+
+  @override
+  String get subscriptionsEveryYear => 'Varje år';
+
+  @override
+  String subscriptionsActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prenumerationer',
+      one: '1 prenumeration',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subscriptionsCalendarTitle(String month) {
+    return '$month, dag för dag';
+  }
+
+  @override
+  String get subscriptionsCalendarLegend => 'Pengar ut';
+
+  @override
   String get repeats => 'Repeats';
 
   @override
@@ -1329,6 +2034,43 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get badgeRecurringTransaction => 'Recurring transaction';
+
+  @override
+  String get subscriptionsShowLabel => 'Visa';
+
+  @override
+  String get subscriptionsFilterSubscriptions => 'Prenumerationer';
+
+  @override
+  String get subscriptionsFilterRepeating => 'Återkommande transaktioner';
+
+  @override
+  String subscriptionsWriteAheadFootnote(int count) {
+    return 'Återkommande transaktioner skrivs in i liggaren $count dagar i förväg. Ändra det i inställningarna.';
+  }
+
+  @override
+  String get subscriptionsWriteAheadOffFootnote =>
+      'Återkommande transaktioner skrivs inte in i förväg. Ändra det i inställningarna.';
+
+  @override
+  String get recurringTransactionPause => 'Pausa';
+
+  @override
+  String get recurringTransactionResume => 'Återuppta';
+
+  @override
+  String get recurringTransactionPaused => 'Pausad';
+
+  @override
+  String recurringTransactionPausedMessage(String name) {
+    return 'Återkommande transaktionen \"$name\" pausad.';
+  }
+
+  @override
+  String recurringTransactionResumedMessage(String name) {
+    return 'Återkommande transaktionen \"$name\" återupptagen.';
+  }
 
   @override
   String get addSubscription => 'Subscription';
@@ -1567,6 +2309,98 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String jarsSummary(String saved, String target, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count burkar',
+      one: '1 burk',
+    );
+    return '$saved undan av $target, i $_temp0';
+  }
+
+  @override
+  String get jarFull => 'Full';
+
+  @override
+  String get jarAddMoney => 'Lägg till pengar';
+
+  @override
+  String get jarTakeOut => 'Ta ut lite';
+
+  @override
+  String get jarUpdated => 'Burken uppdaterad.';
+
+  @override
+  String jarUpdateFailed(String error) {
+    return 'Kunde inte uppdatera burken: $error';
+  }
+
+  @override
+  String jarFilledIn(String month) {
+    return 'Full i $month';
+  }
+
+  @override
+  String get jarNoPace => 'Ingen spartakt än';
+
+  @override
+  String get jarPace => 'Takt';
+
+  @override
+  String get jarGoal => 'Mål';
+
+  @override
+  String get jarSavedSoFar => 'Sparat';
+
+  @override
+  String get jarLeftToSave => 'Kvar att spara';
+
+  @override
+  String jarMonthlyAmount(String amount) {
+    return '$amount i månaden';
+  }
+
+  @override
+  String get jarMovesTitle => 'Rörelser';
+
+  @override
+  String get jarNoMoves => 'Inga rörelser än.';
+
+  @override
+  String get jarMoveIn => 'Till burken';
+
+  @override
+  String get jarMoveOut => 'Uttaget';
+
+  @override
+  String get jarShowTransactions => 'Visa transaktioner';
+
+  @override
+  String jarHistoryUnavailable(String error) {
+    return 'Kunde inte läsa in rörelserna: $error';
+  }
+
+  @override
+  String jarChartLabel(String name, String saved, String target) {
+    return '$name: $saved sparat av $target';
+  }
+
+  @override
+  String get jarClosePanel => 'Stäng';
+
+  @override
+  String jarRaccoonNote(String name, int percent, int months, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months månader till',
+      one: 'En månad till',
+    );
+    return '$name är $percent % full. $_temp0 på $amount så är den klar.';
+  }
+
+  @override
   String get piggyBanksTitleRaccoon => 'Mini Stashes';
 
   @override
@@ -1589,6 +2423,41 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get budgetSuggestionsTitle => 'Värt ett beslut';
+
+  @override
+  String get budgetSuggestionsSubtitle =>
+      'Tvättbjörnen har sett dessa mönster. Ett tryck för att agera, eller låt dem vara.';
+
+  @override
+  String budgetSuggestionRaiseTitle(String months, String window) {
+    return 'Över gränsen $months av de senaste $window månaderna';
+  }
+
+  @override
+  String budgetSuggestionRaiseBody(String average, String limit) {
+    return 'Du spenderar i snitt $average mot en gräns på $limit. En gräns du klarar av är mer användbar än en du alltid bryter.';
+  }
+
+  @override
+  String budgetSuggestionLowerTitle(String percent, String window) {
+    return 'Aldrig över $percent av gränsen de senaste $window månaderna';
+  }
+
+  @override
+  String budgetSuggestionLowerBody(String peak, String limit, String freed) {
+    return 'Högsta månaden var $peak mot en gräns på $limit. En lägre gräns frigör $freed per månad utan större risk.';
+  }
+
+  @override
+  String budgetSuggestionAccept(String amount) {
+    return 'Sätt till $amount';
+  }
+
+  @override
+  String get budgetSuggestionLeave => 'Låt bli';
+
+  @override
   String failedToDeleteBudget(String error) {
     return 'Kunde inte radera budget: $error';
   }
@@ -1609,6 +2478,89 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String leftInBudget(String amount) {
     return '$amount kvar';
+  }
+
+  @override
+  String get budgetPaceAhead => 'Före takten';
+
+  @override
+  String budgetLandsNear(String amount) {
+    return 'Landar runt $amount';
+  }
+
+  @override
+  String budgetPerDayLeft(String amount) {
+    return '$amount per dag kvar';
+  }
+
+  @override
+  String get budgetTodayMark => 'Var dagens datum hamnar i perioden';
+
+  @override
+  String get budgetYearTitle => 'Året hittills';
+
+  @override
+  String budgetYearSummary(int within, int total) {
+    return 'Inom gränsen $within gånger av $total i år';
+  }
+
+  @override
+  String get budgetYearLegendUnder => 'Under 90 %';
+
+  @override
+  String get budgetYearLegendNear => '90 till 100 %';
+
+  @override
+  String get budgetYearLegendOver => 'Över gränsen';
+
+  @override
+  String get budgetYearBudgetColumn => 'Budget';
+
+  @override
+  String get budgetYearTotalColumn => 'År';
+
+  @override
+  String get budgetYearCurrentMonthNote =>
+      'Månaden med ram är inte slut än, så den räknas inte.';
+
+  @override
+  String budgetOverInMonths(int over, int total) {
+    return 'Över i $over av $total månader';
+  }
+
+  @override
+  String get budgetNeverOverThisYear => 'Aldrig över i år';
+
+  @override
+  String get budgetMonthBarsTitle => 'Varje månad i år, mot gränsen';
+
+  @override
+  String get budgetMonthBarsLimitNote =>
+      'Strecket på varje stapel är månadens gräns.';
+
+  @override
+  String budgetMonthBarTooltip(String month, String spent, String limit) {
+    return '$month: $spent av $limit';
+  }
+
+  @override
+  String budgetYearCellLabel(String name, String month, int percent) {
+    return '$name, $month: $percent % använt';
+  }
+
+  @override
+  String budgetSummaryTitle(String period) {
+    return 'Använt hittills, $period';
+  }
+
+  @override
+  String budgetSummaryUsed(String spent, String limit) {
+    return '$spent av $limit';
+  }
+
+  @override
+  String budgetSummaryPerDay(String amount) {
+    return 'Du kan fortfarande spendera $amount per dag över alla budgetar';
   }
 
   @override
@@ -1638,9 +2590,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get budgetCadenceYearly => 'år';
-
-  @override
-  String get viewPeriod => 'Visningsperiod';
 
   @override
   String get budgetAmount => 'Budgetbelopp';
@@ -1758,27 +2707,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get transfers => 'Överföringar';
 
   @override
-  String get expensePeriodWeek => 'Denna vecka';
-
-  @override
-  String get expensePeriodMonth => 'Denna månad';
-
-  @override
-  String get expensePeriodQuarter => 'Detta kvartal';
-
-  @override
-  String get expensePeriodSemester => 'Detta halvår';
-
-  @override
-  String get expensePeriodYear => 'Detta år';
-
-  @override
-  String get expensePeriodLastYear => 'Förra året';
-
-  @override
-  String get expensePeriodLast3Years => 'Senaste 3 åren';
-
-  @override
   String get expensePeriodAll => 'All tid';
 
   @override
@@ -1816,6 +2744,32 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get dashboardPeriodAll => 'Allt';
+
+  @override
+  String get periodPrevious => 'Föregående period';
+
+  @override
+  String get periodNext => 'Nästa period';
+
+  @override
+  String get periodChoose => 'Välj period';
+
+  @override
+  String get periodLengthWeek => 'Vecka';
+
+  @override
+  String get periodLengthMonth => 'Månad';
+
+  @override
+  String get periodLengthQuarter => 'Kvartal';
+
+  @override
+  String get periodLengthYear => 'År';
+
+  @override
+  String periodWeekLabel(int week, int year) {
+    return 'Vecka $week, $year';
+  }
 
   @override
   String get deltaComparisonPreviousWeek => 'föregående vecka';
@@ -2109,6 +3063,31 @@ class AppLocalizationsSv extends AppLocalizations {
   String get expenseLabel => 'Utgift';
 
   @override
+  String get tallyIntoJars => 'Till burkarna';
+
+  @override
+  String tallyPaymentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count betalningar',
+      one: '1 betalning',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tallyJarMoveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count flyttar',
+      one: '1 flytt',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get transactionTypeDeposit => 'Insättning';
 
   @override
@@ -2131,13 +3110,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String transactionPageSizeValue(int count) {
     return '$count per sida';
   }
-
-  @override
-  String get defaultPeriod => 'Default period';
-
-  @override
-  String get defaultPeriodDescription =>
-      'Applied when opening the dashboard, expenses, income, transfers, and transactions.';
 
   @override
   String get customDateRange => 'Anpassat intervall';
@@ -2231,112 +3203,112 @@ class AppLocalizationsSv extends AppLocalizations {
   String get mcpStatusStarting => 'Startar…';
 
   @override
-  String get mcpStatusNoKeys => 'No agent keys yet, so the server is idle';
+  String get mcpStatusNoKeys => 'Inga agentnycklar än, så servern är vilande';
 
   @override
-  String get mcpAgentKeys => 'Agent keys';
+  String get mcpAgentKeys => 'Agentnycklar';
 
   @override
   String get mcpAgentKeysHint =>
-      'Agents authenticate with a FireRaccoon key, not your Firefly III token. Each key acts as the person who created it.';
+      'Agenter autentiserar sig med en FireRaccoon-nyckel, inte med din Firefly III-token. Varje nyckel agerar som personen som skapade den.';
 
   @override
-  String get mcpNoAgentKeys => 'No agent keys yet';
+  String get mcpNoAgentKeys => 'Inga agentnycklar än';
 
   @override
-  String get mcpCreateKey => 'Create key';
+  String get mcpCreateKey => 'Skapa nyckel';
 
   @override
-  String get mcpKeyLabel => 'Label';
+  String get mcpKeyLabel => 'Etikett';
 
   @override
   String get mcpKeyLabelHint => 'Claude Desktop';
 
   @override
-  String get mcpKeyIssuedTitle => 'Copy your agent key';
+  String get mcpKeyIssuedTitle => 'Kopiera din agentnyckel';
 
   @override
-  String get mcpForgetKey => 'Forget this key';
+  String get mcpForgetKey => 'Glöm den här nyckeln';
 
   @override
-  String get mcpPickKeyTitle => 'Which key should it use?';
+  String get mcpPickKeyTitle => 'Vilken nyckel ska användas?';
 
   @override
-  String get mcpWithoutKey => 'Without a key';
+  String get mcpWithoutKey => 'Utan nyckel';
 
   @override
-  String get mcpShowKey => 'Show key';
+  String get mcpShowKey => 'Visa nyckel';
 
   @override
   String get mcpKeyNotRecoverable =>
-      'This key was created before keys could be read back. Revoke it and create a new one.';
+      'Den här nyckeln skapades innan nycklar kunde läsas upp igen. Återkalla den och skapa en ny.';
 
   @override
   String get mcpKeyIssuedBody =>
-      'Paste this into your MCP client as initialize.params.apiKey, or set FIRERACCOON_API_KEY. You can reopen it later from this list.';
+      'Klistra in detta i din MCP-klient som initialize.params.apiKey, eller ange FIRERACCOON_API_KEY. Du kan öppna den igen senare från den här listan.';
 
   @override
-  String get mcpCopyKey => 'Copy';
+  String get mcpCopyKey => 'Kopiera';
 
   @override
-  String get mcpKeyCopied => 'Agent key copied';
+  String get mcpKeyCopied => 'Agentnyckeln kopierad';
 
   @override
-  String get mcpRevokeKey => 'Revoke';
+  String get mcpRevokeKey => 'Återkalla';
 
   @override
-  String get mcpRevokeKeyTitle => 'Revoke agent key?';
+  String get mcpRevokeKeyTitle => 'Återkalla agentnyckeln?';
 
   @override
   String mcpRevokeKeyBody(String label) {
-    return '$label stops working immediately and its open connections drop.';
+    return '$label slutar fungera direkt och dess öppna anslutningar bryts.';
   }
 
   @override
   String mcpKeyCreatedAt(String date) {
-    return 'Created $date';
+    return 'Skapad $date';
   }
 
   @override
   String mcpKeyRevokedAt(String date) {
-    return 'Revoked $date';
+    return 'Återkallad $date';
   }
 
   @override
-  String get mcpServerCredentials => 'MCP server credentials';
+  String get mcpServerCredentials => 'Inloggningsuppgifter för MCP-servern';
 
   @override
-  String get mcpAddress => 'Address';
+  String get mcpAddress => 'Adress';
 
   @override
-  String get mcpNotRunning => 'Not running';
+  String get mcpNotRunning => 'Körs inte';
 
   @override
-  String get mcpAuthParameter => 'Auth parameter';
+  String get mcpAuthParameter => 'Autentiseringsparameter';
 
   @override
   String get mcpTransportLabel => 'Transport';
 
   @override
-  String get mcpTransportTcp => 'TCP (localhost only)';
+  String get mcpTransportTcp => 'TCP (endast localhost)';
 
   @override
-  String get mcpCopyConnection => 'Copy connection details';
+  String get mcpCopyConnection => 'Kopiera anslutningsuppgifter';
 
   @override
-  String get mcpConnectionCopied => 'Connection details copied';
+  String get mcpConnectionCopied => 'Anslutningsuppgifter kopierade';
 
   @override
   String mcpKeyLastUsedAt(String date) {
-    return 'Last used $date';
+    return 'Senast använd $date';
   }
 
   @override
-  String get mcpKeyNeverUsed => 'Never used';
+  String get mcpKeyNeverUsed => 'Aldrig använd';
 
   @override
   String mcpKeyOwner(String name, String role) {
-    return 'Acts as $name ($role)';
+    return 'Agerar som $name ($role)';
   }
 
   @override
@@ -2350,6 +3322,32 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get budgetLabel => 'Budget';
+
+  @override
+  String addedAt(String time) {
+    return 'Tillagd $time';
+  }
+
+  @override
+  String budgetLeftHelper(String budget, String amount) {
+    return '$budget, $amount kvar';
+  }
+
+  @override
+  String budgetOverHelper(String budget, String amount) {
+    return '$budget, $amount över';
+  }
+
+  @override
+  String budgetLeftHint(String budget, String amount, int days, String perDay) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dagar',
+      one: '1 dag',
+    );
+    return '$budget har $amount kvar för $_temp0. Det blir ungefär $perDay per dag.';
+  }
 
   @override
   String get piggyBank => 'Piggy bank';
@@ -2529,6 +3527,85 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get noLiabilitiesFound => 'No liabilities found.';
+
+  @override
+  String get liabilityOwe => 'Du är skyldig';
+
+  @override
+  String get liabilityPaidBack => 'Betalt tillbaka';
+
+  @override
+  String get liabilityLimit => 'Kreditgräns';
+
+  @override
+  String liabilityPaidInFullStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Betald i sin helhet $count månader i rad',
+      one: 'Betald i sin helhet 1 månad i rad',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String liabilityPaidBackOf(String percent, String total) {
+    return '$percent % av $total betalt';
+  }
+
+  @override
+  String liabilityInterestAbout(String rate) {
+    return 'Cirka $rate ränta';
+  }
+
+  @override
+  String get liabilityExtraTitle => 'Betala lite extra varje månad';
+
+  @override
+  String liabilityBaselineNote(String amount) {
+    return 'Räknat som $amount i månaden under tio år';
+  }
+
+  @override
+  String get liabilityPaidOff => 'Skuldfri';
+
+  @override
+  String get liabilityInterestLeft => 'Ränta kvar att betala';
+
+  @override
+  String get liabilitySoonerBy => 'Snabbare med';
+
+  @override
+  String get liabilityNeverPaidOff => 'Går inte med den här summan';
+
+  @override
+  String liabilityYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count år',
+      one: '1 år',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String liabilityMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count månader',
+      one: '1 månad',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get liabilityYearByYear => 'Vad som är kvar, år för år';
+
+  @override
+  String get liabilityNoRate =>
+      'Lägg till en ränta för att se en avbetalningsplan.';
 
   @override
   String get liabilityType => 'Liability type';
@@ -3110,9 +4187,35 @@ class AppLocalizationsSv extends AppLocalizations {
   String get historySectionOlder => 'Äldre';
 
   @override
+  String get historyStateUndone => 'Ångrad';
+
+  @override
+  String get historyStateLatest => 'Senaste';
+
+  @override
+  String get historyYouAreHere => 'Du är här';
+
+  @override
   String historyEntriesCount(int count, int limit) {
     return '$count / $limit';
   }
+
+  @override
+  String get historyUndoExplainer =>
+      'Ångrat dig? Ångra går tillbaka ett steg i taget, även efter en omstart. Gör om går framåt igen.';
+
+  @override
+  String historyKeepLimitTitle(int count) {
+    return 'Behåller de senaste $count ändringarna';
+  }
+
+  @override
+  String historyKeepLimitStored(int count) {
+    return '$count sparade just nu. Ändra gränsen under Inställningar.';
+  }
+
+  @override
+  String get historyOpenSettings => 'Öppna inställningar';
 
   @override
   String get undoActionTypeThemeMode => 'Temaläge';
@@ -3244,47 +4347,47 @@ class AppLocalizationsSv extends AppLocalizations {
   String get missingAmount => 'Ange ett belopp.';
 
   @override
-  String get numberFormat => 'Number format';
+  String get numberFormat => 'Talformat';
 
   @override
-  String get dateFormat => 'Date format';
+  String get dateFormat => 'Datumformat';
 
   @override
-  String get followsLanguage => 'Follows the language';
+  String get followsLanguage => 'Följer språket';
 
   @override
   String get formattingDescription =>
-      'How amounts and dates are written, which is a separate choice from the language the app is in.';
+      'Hur belopp och datum skrivs, vilket är ett separat val från språket appen visas på.';
 
   @override
-  String get selectNumberFormat => 'Number format';
+  String get selectNumberFormat => 'Talformat';
 
   @override
-  String get selectDateFormat => 'Date format';
+  String get selectDateFormat => 'Datumformat';
 
   @override
-  String get recentProblems => 'Recent problems';
+  String get recentProblems => 'Senaste problem';
 
   @override
   String get recentProblemsDescription =>
-      'What has failed since this app started, newest last. Nothing here leaves the device until you copy it.';
+      'Vad som har misslyckats sedan appen startade, det senaste sist. Inget lämnar enheten förrän du kopierar det.';
 
   @override
-  String get noRecentProblems => 'Nothing has failed since this app started.';
+  String get noRecentProblems => 'Inget har misslyckats sedan appen startade.';
 
   @override
-  String get copyProblems => 'Copy';
+  String get copyProblems => 'Kopiera';
 
   @override
-  String get clearProblems => 'Clear';
+  String get clearProblems => 'Rensa';
 
   @override
   String problemsCopied(int count) {
-    return 'Copied $count lines.';
+    return 'Kopierade $count rader.';
   }
 
   @override
-  String get missingForeignAmount => 'Please enter the foreign amount.';
+  String get missingForeignAmount => 'Ange beloppet i utländsk valuta.';
 
   @override
   String get missingAccounts => 'Välj både käll- och destinationskonto.';
@@ -3349,7 +4452,12 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get selectUserSubtitle =>
-      'Choose whose profile to use. No password needed while login is not required.';
+      'Välj vilken profil du vill använda. Personer med lösenord måste ange det för att fortsätta.';
+
+  @override
+  String enterPersonPassword(String name) {
+    return 'Lösenord för $name';
+  }
 
   @override
   String get assignPerson => 'Kopplad person';
@@ -3364,14 +4472,14 @@ class AppLocalizationsSv extends AppLocalizations {
   String get changePassword => 'Byt lösenord';
 
   @override
-  String get setPassword => 'Set password';
+  String get setPassword => 'Ange lösenord';
 
   @override
-  String get clearPassword => 'Remove password';
+  String get clearPassword => 'Ta bort lösenord';
 
   @override
   String get passwordOptionalHint =>
-      'Optional. Leave blank to skip. Required only if login with password is enabled.';
+      'Valfritt. Lämna tomt för att hoppa över. Krävs bara om inloggning med lösenord är aktiverad.';
 
   @override
   String get currentPassword => 'Nuvarande lösenord';
@@ -3402,6 +4510,12 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get loginInvalidCredentials => 'Fel användarnamn eller lösenord.';
+
+  @override
+  String get signInWithPassword => 'Logga in med ett lösenord';
+
+  @override
+  String get backToProfiles => 'Tillbaka till profilerna';
 
   @override
   String get passwordTooWeak =>
@@ -3457,7 +4571,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get passwordChanged => 'Lösenord uppdaterat.';
 
   @override
-  String get passwordCleared => 'Password removed.';
+  String get passwordCleared => 'Lösenordet har tagits bort.';
 
   @override
   String get deleteUserConfirmTitle => 'Ta bort användare';
@@ -3494,173 +4608,175 @@ class AppLocalizationsSv extends AppLocalizations {
       'Biometrisk upplåsning avbröts eller misslyckades.';
 
   @override
-  String get peopleMissingPasswordsTitle => 'Passwords required';
+  String get peopleMissingPasswordsTitle => 'Lösenord krävs';
 
   @override
   String peopleMissingPasswordsMessage(String names) {
-    return 'Set a password for these people before enabling login with password: $names.';
+    return 'Ange ett lösenord för dessa personer innan du aktiverar inloggning med lösenord: $names.';
   }
 
   @override
-  String get hasPassword => 'Password set';
+  String get hasPassword => 'Lösenord angivet';
 
   @override
-  String get noPasswordSet => 'No password';
+  String get noPasswordSet => 'Inget lösenord';
 
   @override
-  String get cropAvatarTitle => 'Adjust photo';
+  String get cropAvatarTitle => 'Justera foto';
 
   @override
-  String get saveAvatar => 'Save photo';
+  String get saveAvatar => 'Spara foto';
 
   @override
-  String get chooseAvatar => 'Profile picture';
+  String get chooseAvatar => 'Profilbild';
 
   @override
-  String get uploadAvatar => 'Upload photo';
+  String get uploadAvatar => 'Ladda upp foto';
 
   @override
-  String get avatarPresets => 'Raccoon presets';
+  String get avatarPresets => 'Tvättbjörnsförval';
 
   @override
-  String get avatarTooSmall => 'Image is too small (minimum 10 KB).';
+  String get avatarTooSmall => 'Bilden är för liten (minst 10 KB).';
 
   @override
-  String get avatarTooLarge => 'Image is too large (maximum 5 MB).';
+  String get avatarTooLarge => 'Bilden är för stor (högst 5 MB).';
 
   @override
   String get avatarInvalidFormat =>
-      'Could not read image. Use a JPG or PNG file.';
+      'Det gick inte att läsa bilden. Använd en JPG- eller PNG-fil.';
 
   @override
-  String get personAppearance => 'Appearance';
+  String get personAppearance => 'Utseende';
 
   @override
-  String get personLanguage => 'Language';
+  String get personLanguage => 'Språk';
 
   @override
-  String get allPeople => 'All People';
+  String get allPeople => 'Alla personer';
 
   @override
-  String get filterByPersonTooltip => 'Filter by Person';
+  String get filterByPersonTooltip => 'Filtrera efter person';
 
   @override
-  String get peopleAndOwnership => 'People';
+  String get peopleAndOwnership => 'Personer';
 
   @override
   String get peopleAndOwnershipSubtitle =>
-      'Profiles, roles, passwords, and account ownership';
+      'Profiler, roller, lösenord och kontoägande';
 
   @override
-  String get addPerson => 'Add Person';
+  String get addPerson => 'Lägg till person';
 
   @override
-  String get editPerson => 'Edit Person';
+  String get editPerson => 'Redigera person';
 
   @override
-  String get deletePerson => 'Delete Person';
+  String get deletePerson => 'Radera person';
 
   @override
   String get cannotDeleteOnlyAdmin =>
-      'Cannot delete the only admin. Promote someone else first.';
+      'Den enda administratören kan inte raderas. Befordra någon annan först.';
 
   @override
   String get cannotDemoteOnlyAdmin =>
-      'Cannot demote the only admin. Promote someone else first.';
+      'Den enda administratören kan inte degraderas. Befordra någon annan först.';
 
   @override
-  String get personName => 'Person Name';
+  String get personName => 'Personens namn';
 
   @override
-  String get selectOwners => 'Assign Owners';
+  String get selectOwners => 'Tilldela ägare';
 
   @override
-  String get customSplit => 'Custom Percentage Split';
+  String get customSplit => 'Anpassad procentuell fördelning';
 
   @override
-  String get accountAssignments => 'Account Assignments & Split Ratios';
+  String get accountAssignments => 'Kontotilldelningar och fördelningsandelar';
 
   @override
-  String get colorBadge => 'Color Badge';
+  String get colorBadge => 'Färgmärke';
 
   @override
-  String get settingsBackup => 'Backup & restore';
+  String get settingsBackup => 'Säkerhetskopiering och återställning';
 
   @override
-  String get exportSettingsDisclosureTitle => 'What goes into the file?';
+  String get exportSettingsDisclosureTitle => 'Vad ingår i filen?';
 
   @override
   String get exportSettingsDisclosure =>
-      'INCLUDED:\n• People, their roles, and account assignments\n• Account classifications, layout, and preferences\n• Prognosis settings and the Firefly URL\n\nNOT INCLUDED:\n• MCP agent keys. They never leave this device, so an agent needs a key issued where it will run.\n• Your Firefly data itself: accounts, transactions, budgets. That stays in Firefly III.\n• Custom profile photos and biometric unlock\n• The Firefly API token and password hashes, unless you set a backup passphrase on the next screen, which seals them into the file';
+      'INGÅR:\n• Personer, deras roller och kontotilldelningar\n• Kontoklassificeringar, layout och inställningar\n• Prognosinställningar och Firefly-adressen\n\nINGÅR INTE:\n• MCP-agentnycklar. De lämnar aldrig den här enheten, så en agent behöver en nyckel utfärdad där den körs.\n• Själva Firefly-datan: konton, transaktioner, budgetar. Den stannar i Firefly III.\n• Egna profilbilder och biometrisk upplåsning\n• Firefly API-token och lösenordshashar, om du inte anger en lösenfras för säkerhetskopian på nästa skärm, som förseglar dem i filen';
 
   @override
-  String get exportSettingsContinue => 'Export';
+  String get exportSettingsContinue => 'Exportera';
 
   @override
-  String get exportSettings => 'Export settings';
+  String get exportSettings => 'Exportera inställningar';
 
   @override
   String get exportSettingsDescription =>
-      'Saves people and their roles, account assignments and classifications, layout, preferences, prognosis settings, and the Firefly URL to a JSON file.\n\nLeft out: MCP agent keys, which never leave this device; your Firefly data itself (accounts, transactions, budgets), which stays in Firefly III; custom profile photos; and biometric unlock. The Firefly API token and password hashes are only included if you set a backup passphrase, which encrypts them.';
+      'Sparar personer och deras roller, kontotilldelningar och klassificeringar, layout, inställningar, prognosinställningar och Firefly-adressen till en JSON-fil.\n\nUtelämnas: MCP-agentnycklar, som aldrig lämnar den här enheten; själva Firefly-datan (konton, transaktioner, budgetar), som stannar i Firefly III; egna profilbilder; och biometrisk upplåsning. Firefly API-token och lösenordshashar ingår bara om du anger en lösenfras för säkerhetskopian, som krypterar dem.';
 
   @override
-  String get importSettings => 'Import settings';
+  String get importSettings => 'Importera inställningar';
 
   @override
   String get importSettingsDescription =>
-      'Replaces what is on this device with a previously exported file: people and their roles, account assignments and classifications, layout, preferences, prognosis settings, and the Firefly connection if the file has one.\n\nDeletes MCP agent keys whose owner no longer exists afterwards. A key created before People were set up belongs to \"this device\", so importing people removes it and any agent using it stops working.\n\nDoes not restore custom profile photos or biometric unlock. Password login stays off unless the file carries portable password hashes and you enter its passphrase.';
+      'Ersätter det som finns på den här enheten med en tidigare exporterad fil: personer och deras roller, kontotilldelningar och klassificeringar, layout, inställningar, prognosinställningar och Firefly-anslutningen om filen har någon.\n\nTar efteråt bort MCP-agentnycklar vars ägare inte längre finns. En nyckel som skapades innan Personer ställdes in tillhör \"den här enheten\", så import av personer tar bort den och alla agenter som använder den slutar fungera.\n\nÅterställer inte egna profilbilder eller biometrisk upplåsning. Inloggning med lösenord förblir avstängd om inte filen innehåller portabla lösenordshashar och du anger dess lösenfras.';
 
   @override
-  String get importSettingsConfirmTitle => 'Overwrite settings?';
+  String get importSettingsConfirmTitle => 'Skriva över inställningar?';
 
   @override
   String get importSettingsConfirmMessage =>
-      'REPLACED on this device:\n• People, their roles, and account assignments\n• Account classifications\n• Layout: side menu, columns, view mode, row density\n• Theme, language, dashboard period, page size, write-ahead days, undo limit\n• Prognosis settings\n• The Firefly connection, if the file carries one\n\nDELETED:\n• MCP agent keys whose owner no longer exists afterwards. A key created before People were set up belongs to \"this device\" and will be removed, so any agent using it stops working and needs a new key.\n\nNOT RESTORED:\n• Custom profile photos and biometric unlock\n• Password login, unless the file carries portable password hashes and you enter its passphrase';
+      'ERSÄTTS på den här enheten:\n• Personer, deras roller och kontotilldelningar\n• Kontoklassificeringar\n• Layout: sidomeny, kolumner, visningsläge, radtäthet\n• Tema, språk, instrumentpanelens period, sidstorlek, dagar framåt, ångragräns\n• Prognosinställningar\n• Firefly-anslutningen, om filen innehåller en\n\nRADERAS:\n• MCP-agentnycklar vars ägare inte längre finns efteråt. En nyckel som skapades innan Personer ställdes in tillhör \"den här enheten\" och tas bort, så alla agenter som använder den slutar fungera och behöver en ny nyckel.\n\nÅTERSTÄLLS INTE:\n• Egna profilbilder och biometrisk upplåsning\n• Inloggning med lösenord, om inte filen innehåller portabla lösenordshashar och du anger dess lösenfras';
 
   @override
-  String get backupPassphraseExportTitle => 'Protect backup';
+  String get backupPassphraseExportTitle => 'Skydda säkerhetskopian';
 
   @override
   String get backupPassphraseExportMessage =>
-      'Choose a passphrase to encrypt the Firefly API token and password hashes in this file. You will need the same passphrase to import.';
+      'Välj en lösenfras som krypterar Firefly API-token och lösenordshashar i den här filen. Du behöver samma lösenfras vid import.';
 
   @override
-  String get backupPassphraseImportTitle => 'Unlock backup';
+  String get backupPassphraseImportTitle => 'Lås upp säkerhetskopian';
 
   @override
   String get backupPassphraseImportMessage =>
-      'Enter the passphrase used when this settings file was exported.';
+      'Ange lösenfrasen som användes när inställningsfilen exporterades.';
 
   @override
-  String get backupPassphrase => 'Backup passphrase';
+  String get backupPassphrase => 'Lösenfras för säkerhetskopia';
 
   @override
-  String get backupPassphraseRequired => 'Enter the backup passphrase.';
+  String get backupPassphraseRequired =>
+      'Ange lösenfrasen för säkerhetskopian.';
 
   @override
-  String get backupPassphraseShow => 'Show passphrase';
+  String get backupPassphraseShow => 'Visa lösenfras';
 
   @override
-  String get backupPassphraseHide => 'Hide passphrase';
+  String get backupPassphraseHide => 'Dölj lösenfras';
 
   @override
   String settingsExportedTo(String path) {
-    return 'Settings exported to $path';
+    return 'Inställningar exporterade till $path';
   }
 
   @override
-  String get settingsImported => 'Settings imported.';
+  String get settingsImported => 'Inställningar importerade.';
 
   @override
   String settingsImportFailed(String error) {
-    return 'Could not import settings: $error';
+    return 'Det gick inte att importera inställningar: $error';
   }
 
   @override
-  String get settingsExportSubject => 'FireRaccoon settings';
+  String get settingsExportSubject => 'FireRaccoon-inställningar';
 
   @override
-  String get settingsExportText => 'FireRaccoon settings backup';
+  String get settingsExportText =>
+      'Säkerhetskopia av FireRaccoon-inställningar';
 
   @override
   String get recordedBalance => 'Bokfört';
@@ -4155,12 +5271,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String statsQuarterLabel(int quarter, int year) {
-    final intl.NumberFormat yearNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String yearString = yearNumberFormat.format(year);
-
-    return 'K$quarter $yearString';
+    return 'K$quarter $year';
   }
 
   @override
@@ -4219,4 +5330,1038 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get statsMerged => 'Sammanslagna';
+
+  @override
+  String get sidebarMoveUp => 'Flytta upp';
+
+  @override
+  String get sidebarMoveDown => 'Flytta ner';
+
+  @override
+  String get sidebarHide => 'Dölj';
+
+  @override
+  String get sidebarCustomize => 'Anpassa sidofältet';
+
+  @override
+  String sidebarHidden(String name) {
+    return '$name dold';
+  }
+
+  @override
+  String sidebarFoldSection(String name) {
+    return 'Fäll ihop $name';
+  }
+
+  @override
+  String sidebarUnfoldSection(String name) {
+    return 'Fäll ut $name';
+  }
+
+  @override
+  String get mainAccounts => 'Huvudkonton';
+
+  @override
+  String get mainAccountsSubtitle =>
+      'Kontona som översikt, Framöver och Statistik utgår från';
+
+  @override
+  String get mainAccountsDefaultHint =>
+      'Inga valda ännu, så standardkontot används';
+
+  @override
+  String mainAccountsCombined(int count) {
+    return 'Huvudkonton ($count)';
+  }
+
+  @override
+  String get mainAccountsNoneToPick => 'Inga tillgångskonton som du kan se än';
+
+  @override
+  String get mainAccountsOtherPersonHint =>
+      'Bara den inloggade personen eller en administratör kan ändra detta';
+
+  @override
+  String get debtFreeTitle => 'Skuldfri datum för alla skulder';
+
+  @override
+  String get debtFreeBudgetLabel => 'Månadsbudget för skulder';
+
+  @override
+  String debtFreeBudgetHint(String amount) {
+    return 'Förslag $amount i månaden: de vanliga betalningarna under de senaste 3 månaderna';
+  }
+
+  @override
+  String get debtFreeBudgetReset => 'Använd förslaget';
+
+  @override
+  String get debtFreeAvalanche => 'Högst ränta först';
+
+  @override
+  String get debtFreeSnowball => 'Lägst saldo först';
+
+  @override
+  String get debtFreeAvalancheShort => 'Ränta först';
+
+  @override
+  String get debtFreeSnowballShort => 'Saldo först';
+
+  @override
+  String get debtFreeRecommended => 'Rekommenderas';
+
+  @override
+  String get debtFreeBy => 'Skuldfri i';
+
+  @override
+  String get debtFreeInterest => 'Total ränta';
+
+  @override
+  String get debtFreeDebtsTitle => 'Skulder';
+
+  @override
+  String get debtFreeAddRate => 'Lägg till en ränta';
+
+  @override
+  String get debtFreeBelowMinimums =>
+      'Budgeten räcker inte till alla minimibetalningar, så skulderna blir aldrig betalda.';
+
+  @override
+  String liabilityFixedRateEnds(String date) {
+    return 'Bunden ränta slutar $date';
+  }
+
+  @override
+  String liabilityFixedRatePayment(
+    String now,
+    String rate,
+    String after,
+    String change,
+  ) {
+    return 'Nu $now i månaden. Med $rate efteråt: $after ($change i månaden).';
+  }
+
+  @override
+  String get liabilityFixedRateEndsLabel => 'Bunden ränta slutar';
+
+  @override
+  String get liabilityFixedRateAfterLabel => 'Ränta efteråt (%)';
+
+  @override
+  String get liabilityFixedRateNotSet => 'Inte angiven';
+
+  @override
+  String get liabilityFixedRateClear => 'Rensa';
+
+  @override
+  String cardPaymentExpected(String amount, String date, String account) {
+    return 'Förväntad betalning $amount $date från $account';
+  }
+
+  @override
+  String cardPaymentNothingYet(String account) {
+    return 'Inget att betala än från $account';
+  }
+
+  @override
+  String get cardPaymentChoose => 'Välj kontot som betalar det här kortet';
+
+  @override
+  String get cardPaymentChange => 'Ändra';
+
+  @override
+  String get cardPaymentCount => 'Räkna med i prognosen';
+
+  @override
+  String get cardPaymentPickTitle => 'Betalas från';
+
+  @override
+  String get cardPaymentMonthEnd =>
+      'Ingen betaldag är satt, så den infaller sista dagen i månaden';
+
+  @override
+  String cardPaymentUpcomingRow(String card) {
+    return 'Förväntad betalning till $card';
+  }
+
+  @override
+  String get cardPaymentExpectedTag => 'Förväntad';
+
+  @override
+  String get cardPaymentExpectedNotCounted => 'Förväntad, räknas inte med';
+
+  @override
+  String get recurrenceEndsOn => 'Slutar den';
+
+  @override
+  String get aheadIncomeEndsMarker => 'Slut';
+
+  @override
+  String aheadIncomeEndsLine(String name, String date) {
+    return '$name upphör $date.';
+  }
+
+  @override
+  String aheadIncomeEndsRunwayLine(String name, String date, String months) {
+    return '$name upphör $date. Efter det räcker sparandet i $months månader med dina vanliga utgifter.';
+  }
+
+  @override
+  String get periodLengthPayCycle => 'Löneperiod';
+
+  @override
+  String get paydayDay => 'Löningsdag';
+
+  @override
+  String get paydayDayDescription =>
+      'Dagen lönen kommer. En löneperiod går från löningsdagen till dagen före nästa. Faller löningsdagen på en helg börjar perioden fredagen före.';
+
+  @override
+  String get jarGoalOnTrack => 'I fas';
+
+  @override
+  String get jarGoalBehind => 'Efter';
+
+  @override
+  String get jarGoalAhead => 'Före';
+
+  @override
+  String get jarGoalPassed => 'Måldatumet har passerat';
+
+  @override
+  String jarNeededPerMonth(String amount) {
+    return 'Behövs: $amount i månaden';
+  }
+
+  @override
+  String jarPutInPerMonth(String amount) {
+    return 'Du sätter in: $amount i månaden';
+  }
+
+  @override
+  String jarReachingAtPace(String month) {
+    return 'Målet nås i detta tempo: $month';
+  }
+
+  @override
+  String get fireTitle => 'FIRE-tal';
+
+  @override
+  String get fireHint =>
+      'Vad du behöver ha investerat för att leva på avkastningen, utifrån dina utgifter de senaste 12 hela månaderna.';
+
+  @override
+  String get fireNumberLabel => 'Ditt FIRE-tal';
+
+  @override
+  String fireProgress(String percent) {
+    return '$percent % av vägen';
+  }
+
+  @override
+  String fireAssetsLine(String amount) {
+    return '$amount investerat och sparat';
+  }
+
+  @override
+  String get fireAssetsNote =>
+      'Räknar alla tillgångskonton. Bostad och pension ingår, eftersom konton inte är klassade så.';
+
+  @override
+  String get fireNoSpending =>
+      'Inga utgifter de senaste 12 månaderna, så det finns inget tal att nå.';
+
+  @override
+  String fireYearsLine(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'Ungefär $years år kvar',
+      one: 'Ungefär 1 år kvar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireYearsReached => 'Du är framme';
+
+  @override
+  String get fireYearsOver => 'Mer än 60 år med ditt nuvarande sparande';
+
+  @override
+  String get fireYearsNever => 'Utom räckhåll med ditt nuvarande sparande';
+
+  @override
+  String fireYearsBasis(String rate) {
+    return 'Med ditt sparande de senaste 12 månaderna och en real avkastning på $rate %';
+  }
+
+  @override
+  String get fireSavingsRateTitle => 'Sparkvot';
+
+  @override
+  String fireSavingsRateNow(String percent) {
+    return '$percent % förra månaden';
+  }
+
+  @override
+  String get fireSavingsRateNone => 'Ingen inkomst förra månaden';
+
+  @override
+  String get fireSavingsRateHint =>
+      'Andel av inkomsten du behåller varje månad, utan överföringar.';
+
+  @override
+  String get fireWithdrawalRateLabel => 'Uttagsnivå';
+
+  @override
+  String get fireRealReturnLabel => 'Real avkastning';
+
+  @override
+  String get scenarioTabScenarios => 'Scenarier';
+
+  @override
+  String get scenarioTitle => 'Långsiktiga scenarier';
+
+  @override
+  String get scenarioHint =>
+      'Lägg förändringar ovanpå dagens läge och jämför upp till fyra vägar, ett till tio år fram.';
+
+  @override
+  String get scenarioYears => 'År framåt';
+
+  @override
+  String scenarioYearsValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count år',
+      one: '1 år',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scenarioAdd => 'Lägg till scenario';
+
+  @override
+  String get scenarioEmpty =>
+      'Spara två till fyra scenarier för att jämföra dem här. Varje scenario är en uppsättning förändringar på dagens läge.';
+
+  @override
+  String get scenarioBaseline => 'Dagens läge';
+
+  @override
+  String get scenarioFull =>
+      'Högst fyra scenarier. Ta bort ett för att lägga till ett nytt.';
+
+  @override
+  String get scenarioNewTitle => 'Nytt scenario';
+
+  @override
+  String get scenarioEditTitle => 'Redigera scenario';
+
+  @override
+  String get scenarioChangesTitle => 'Förändringar';
+
+  @override
+  String get scenarioNoChanges =>
+      'Inga förändringar än. Just nu är detta samma som dagens läge.';
+
+  @override
+  String get scenarioAddChange => 'Lägg till förändring';
+
+  @override
+  String get scenarioChangeTitle => 'Ny förändring';
+
+  @override
+  String get scenarioChangeKind => 'Typ';
+
+  @override
+  String get changeIncome => 'Inkomstförändring';
+
+  @override
+  String get changeSpending => 'Utgiftsförändring';
+
+  @override
+  String get changeOneOff => 'Engångsbelopp';
+
+  @override
+  String get changeNewLoan => 'Nytt lån';
+
+  @override
+  String get changeLoanRate => 'Ränteförändring på lån';
+
+  @override
+  String get changeMonthlyAmount => 'Belopp per månad';
+
+  @override
+  String get changeFromDate => 'Från';
+
+  @override
+  String get changeStartDate => 'Start';
+
+  @override
+  String get changeDate => 'Datum';
+
+  @override
+  String get changeMonths => 'Månader (tomt för hela perioden)';
+
+  @override
+  String get changeIncomeHint =>
+      'Minus för en sänkning, till exempel lägre lön under föräldraledigheten.';
+
+  @override
+  String get changeSpendingHint =>
+      'Extra utgifter per månad. Ange ett positivt belopp.';
+
+  @override
+  String get changeOneOffHint =>
+      'Minus för pengar som går ut, till exempel en kontantinsats.';
+
+  @override
+  String get changePrincipal => 'Lånat belopp';
+
+  @override
+  String get changeRate => 'Årsränta (%)';
+
+  @override
+  String get changeTerm => 'Löptid (månader)';
+
+  @override
+  String get changeLoan => 'Lån';
+
+  @override
+  String get changeNewRate => 'Ny årsränta (%)';
+
+  @override
+  String get changeNoLoans => 'Inga lån med skuld att räkna om.';
+
+  @override
+  String changeRecurringDetail(String amount, String from) {
+    return '$amount per månad från $from';
+  }
+
+  @override
+  String changeRecurringDetailFor(String amount, String from, String months) {
+    return '$amount per månad från $from i $months månader';
+  }
+
+  @override
+  String changeOneOffDetail(String amount, String date) {
+    return '$amount den $date';
+  }
+
+  @override
+  String changeNewLoanDetail(
+    String amount,
+    String rate,
+    String months,
+    String start,
+  ) {
+    return '$amount till $rate % på $months månader från $start';
+  }
+
+  @override
+  String changeLoanRateDetail(String account, String rate, String from) {
+    return '$account till $rate % från $from';
+  }
+
+  @override
+  String get scenarioChartTitle => 'Nettoförmögenhet per scenario';
+
+  @override
+  String get scenarioColScenario => 'Scenario';
+
+  @override
+  String get scenarioColEnd => 'Nettoförmögenhet i slutet';
+
+  @override
+  String get scenarioColLowest => 'Lägsta saldo på huvudkonton';
+
+  @override
+  String get scenarioColBelow => 'Månader under buffert';
+
+  @override
+  String get scenarioCushionMissing =>
+      'Ställ in en buffert i Ahead för att räkna månaderna under den.';
+
+  @override
+  String scenarioRowChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count förändringar',
+      one: '1 förändring',
+      zero: 'Inga förändringar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scenarioNeedTwo => 'Lägg till ett andra scenario för att jämföra.';
+
+  @override
+  String get accessNow => 'Nu';
+
+  @override
+  String get accessWithinDays => 'Inom dagar';
+
+  @override
+  String get accessLocked => 'Låst';
+
+  @override
+  String get accessNowHint => 'Lönekonto, sparkonto och kontanter';
+
+  @override
+  String get accessWithinDaysHint => 'Fonder och investeringar';
+
+  @override
+  String get accessLockedHint => 'Pension och bostad';
+
+  @override
+  String get accessSpeedTitle => 'Hur snabbt pengarna går att nå';
+
+  @override
+  String get accessSpeedField => 'Hur snabbt det går att nå';
+
+  @override
+  String get accessSpeedAuto => 'Automatiskt';
+
+  @override
+  String get emergencyFundTitle => 'Buffert';
+
+  @override
+  String emergencyFundProgress(String months, int target) {
+    return '$months av $target månader';
+  }
+
+  @override
+  String emergencyFundSaveAside(String amount, int target, String month) {
+    return 'Lägg undan $amount i månaden för att nå $target månader till $month';
+  }
+
+  @override
+  String emergencyFundReached(int target) {
+    return 'Du klarar $target månaders nödvändiga utgifter.';
+  }
+
+  @override
+  String get emergencyFundSetUp =>
+      'Markera nödvändiga kategorier i Inställningar för att se hur många månader pengarna räcker.';
+
+  @override
+  String get emergencySettingsSubtitle =>
+      'Nödvändiga kategorier och målet i månader';
+
+  @override
+  String emergencyTargetMonths(int count) {
+    return 'Mål: $count månader';
+  }
+
+  @override
+  String get emergencyNoCategories => 'Inga kategorier än';
+
+  @override
+  String get emergencyEssentialCategory => 'Nödvändig för bufferten';
+
+  @override
+  String get emergencyEssentialCategoryHint =>
+      'Räknas med i nödvändiga utgifter per månad';
+
+  @override
+  String get navWealth => 'Förmögenhet';
+
+  @override
+  String get navWealthRaccoon => 'Skattkammarräkning';
+
+  @override
+  String get wealthChartTitle => 'Förmögenhet över tid';
+
+  @override
+  String get wealthMoveTitle => 'Sparat mot marknaden';
+
+  @override
+  String wealthChangeOverPeriod(String amount) {
+    return '$amount under perioden';
+  }
+
+  @override
+  String wealthMoveSentence(
+    String change,
+    String month,
+    String saved,
+    String market,
+  ) {
+    return '$change i $month: $saved du sparade, $market marknaden.';
+  }
+
+  @override
+  String get wealthLegendCash => 'Kontanter';
+
+  @override
+  String get wealthLegendInvestments => 'Investeringar';
+
+  @override
+  String get wealthLegendHome => 'Bostad';
+
+  @override
+  String get wealthLegendPension => 'Pension';
+
+  @override
+  String get wealthLegendDebts => 'Skulder';
+
+  @override
+  String get wealthWaterfallStart => 'Start';
+
+  @override
+  String get wealthWaterfallSaved => 'Sparat';
+
+  @override
+  String get wealthWaterfallMarket => 'Marknad';
+
+  @override
+  String get wealthWaterfallNow => 'Nu';
+
+  @override
+  String get wealthNoHistory =>
+      'Ännu inte tillräckligt med saldohistorik för perioden.';
+
+  @override
+  String get wealthNoMonthMove =>
+      'Behöver föregående månad för att dela upp förändringen.';
+
+  @override
+  String get investmentValues => 'Investeringsvärden';
+
+  @override
+  String investmentPaidIn(String amount) {
+    return 'Insatt $amount';
+  }
+
+  @override
+  String get investmentHoldingColumn => 'Innehav';
+
+  @override
+  String get investmentValueColumn => 'Värde';
+
+  @override
+  String get investmentReturnColumn => 'Mot insatt';
+
+  @override
+  String get investmentImportAvanza => 'Importera Avanza-export';
+
+  @override
+  String get investmentUpdateValue => 'Uppdatera värde';
+
+  @override
+  String get investmentImportTitle => 'Importera innehav';
+
+  @override
+  String investmentImportMessage(String count, String value, String delta) {
+    return '$count innehav värda $value. En värdeförändring på $delta bokförs så att saldot stämmer.';
+  }
+
+  @override
+  String get investmentPostChange => 'Bokför förändring';
+
+  @override
+  String investmentImportFailed(String reason) {
+    return 'Den här filen är inte en Avanza-export av innehav: $reason';
+  }
+
+  @override
+  String get investmentNoHoldings =>
+      'Inga innehav importerade än. Importera en Avanza-export eller uppdatera värdet.';
+
+  @override
+  String get investmentValueUpdated => 'Värdet uppdaterat';
+
+  @override
+  String get investmentAlreadyAtValue => 'Kontot har redan det värdet';
+
+  @override
+  String get investmentNewValue => 'Nytt värde';
+
+  @override
+  String get homeEquity => 'Eget kapital i bostaden';
+
+  @override
+  String get homeTrack => 'Följ som bostad';
+
+  @override
+  String get homeStopTracking => 'Sluta följa';
+
+  @override
+  String get homeSettings => 'Bostadsinställningar';
+
+  @override
+  String get homeMortgage => 'Bolån';
+
+  @override
+  String get homeNoMortgage => 'Inget bolån kopplat';
+
+  @override
+  String get homeAssociationDebt => 'Föreningens skuld per andel';
+
+  @override
+  String homeEquityAmount(String amount) {
+    return 'Eget kapital $amount';
+  }
+
+  @override
+  String get homeLoanPart => 'Lån';
+
+  @override
+  String get homeAssociationPart => 'Förening';
+
+  @override
+  String get homeYourPart => 'Din del';
+
+  @override
+  String get currencyEffectTitle => 'Valutaeffekt';
+
+  @override
+  String currencyEffectSpent(String amount) {
+    return 'Spenderat $amount';
+  }
+
+  @override
+  String currencyEffectReceived(String amount) {
+    return 'Mottaget $amount';
+  }
+
+  @override
+  String currencyEffectRate(String amount) {
+    return 'Växelkurs $amount';
+  }
+
+  @override
+  String currencyEffectFell(String currency, String percent, String primary) {
+    return '$currency föll $percent % mot $primary under perioden.';
+  }
+
+  @override
+  String currencyEffectRose(String currency, String percent, String primary) {
+    return '$currency steg $percent % mot $primary under perioden.';
+  }
+
+  @override
+  String currencyEffectSteady(String currency, String primary) {
+    return '$currency låg stilla mot $primary under perioden.';
+  }
+
+  @override
+  String get currencyEffectUnavailable =>
+      'Inga växelkurser för perioden, så valutaeffekten är dold.';
+
+  @override
+  String get navReview => 'Granskning';
+
+  @override
+  String get reviewBankTitle => 'Kontona stämmer med banken';
+
+  @override
+  String get reviewBankClear => 'Alla konton stämmer';
+
+  @override
+  String reviewBankPending(int count) {
+    return '$count kvar att kontrollera';
+  }
+
+  @override
+  String reviewBankAttention(int count) {
+    return '$count skiljer sig från banken';
+  }
+
+  @override
+  String get reviewUncategorisedTitle => 'Transaktioner utan kategori';
+
+  @override
+  String get reviewUncategorisedClear => 'Allt har en kategori';
+
+  @override
+  String reviewUncategorisedCount(int count) {
+    return '$count att kategorisera';
+  }
+
+  @override
+  String get reviewShowTransactions => 'Visa transaktioner';
+
+  @override
+  String get reviewUnusualTitle => 'Ovanliga utgifter';
+
+  @override
+  String get reviewUnusualClear => 'Inget ovanligt';
+
+  @override
+  String reviewUnusualCount(int count) {
+    return '$count klart över det vanliga';
+  }
+
+  @override
+  String reviewUnusualLine(String amount, String payee, String usual) {
+    return '$amount hos $payee, normalt $usual';
+  }
+
+  @override
+  String get reviewBudgetsTitle => 'Så gick budgetarna';
+
+  @override
+  String reviewBudgetsSummary(int onTrack, int counted) {
+    return '$onTrack av $counted på rätt spår';
+  }
+
+  @override
+  String get reviewBudgetsNone => 'Inga budgetar hade någon gräns';
+
+  @override
+  String get reviewLoading => 'Laddar…';
+
+  @override
+  String get reviewNetWorthTitle => 'Nettoförmögenhet';
+
+  @override
+  String reviewNetWorthChange(String change) {
+    return '$change under månaden';
+  }
+
+  @override
+  String get reviewCloseMonth => 'Avsluta månaden';
+
+  @override
+  String reviewClosedOn(String month, String date) {
+    return '$month avslutad $date';
+  }
+
+  @override
+  String get reviewReopen => 'Öppna igen';
+
+  @override
+  String get reviewRecapTitle => 'Jämfört med vanligt';
+
+  @override
+  String get recapShowAll => 'Visa alla';
+
+  @override
+  String get recapShowFewer => 'Visa färre';
+
+  @override
+  String get moreStatusReview => 'Granska månaden';
+
+  @override
+  String recapKept(String month, String amount) {
+    return '$month är avslutad. Du sparade $amount.';
+  }
+
+  @override
+  String recapKeptBest(String month, String amount, String since) {
+    return '$month är avslutad. Du sparade $amount, din bästa månad sedan $since!';
+  }
+
+  @override
+  String recapSpentMore(String month, String amount) {
+    return '$month är avslutad. Du spenderade $amount mer än det som kom in.';
+  }
+
+  @override
+  String get recapAboutUsual => 'Ungefär som vanligt';
+
+  @override
+  String get recapBestThisYear => 'Bäst i år';
+
+  @override
+  String get recapNewThisMonth => 'Nytt den här månaden';
+
+  @override
+  String recapMoreThanUsual(int percent) {
+    return '$percent % mer än vanligt';
+  }
+
+  @override
+  String recapLessThanUsual(int percent) {
+    return '$percent % mindre än vanligt';
+  }
+
+  @override
+  String get recapEarlierMonth => 'Tidigare månad';
+
+  @override
+  String get recapLaterMonth => 'Senare månad';
+
+  @override
+  String get recapSwipeHint => 'Svep för tidigare månader';
+
+  @override
+  String ruleSuggestionPrompt(String payee, String category) {
+    return 'Du har lagt $payee under $category två gånger. Göra så varje gång?';
+  }
+
+  @override
+  String get ruleSuggestionMake => 'Gör en regel';
+
+  @override
+  String get ruleSuggestionNotNow => 'Inte nu';
+
+  @override
+  String get ruleSuggestionStemLabel => 'Namnet innehåller';
+
+  @override
+  String ruleSuggestionCreated(String payee, String category) {
+    return 'Regel skapad: $payee hamnar nu under $category.';
+  }
+
+  @override
+  String ruleSuggestionFailed(String error) {
+    return 'Det gick inte att skapa regeln: $error';
+  }
+
+  @override
+  String get householdSplitTitle => 'Hushållsfördelning';
+
+  @override
+  String get householdSplitSubtitle =>
+      'Gemensamma utgifter, vem som betalade och vad som återstår';
+
+  @override
+  String get householdSplitSettings => 'Fördelningsinställningar';
+
+  @override
+  String get householdSplitTagLabel => 'Delad tagg';
+
+  @override
+  String householdSplitRatioLabel(String name) {
+    return '${name}s andel';
+  }
+
+  @override
+  String get householdSplitRatioHint =>
+      'Relativa vikter: 60 och 40 delar 60/40.';
+
+  @override
+  String get householdSplitMonthPrevious => 'Föregående månad';
+
+  @override
+  String get householdSplitMonthNext => 'Nästa månad';
+
+  @override
+  String householdSplitTotals(String paid, String share) {
+    return 'Betalat $paid · rättvis andel $share';
+  }
+
+  @override
+  String get householdSplitEmptyMonth =>
+      'Inga gemensamma utgifter den här månaden.';
+
+  @override
+  String householdSplitPaidBy(String name) {
+    return 'Betald av $name';
+  }
+
+  @override
+  String get householdSplitNoPayer => 'Ingen betalare: kontot har ingen ägare';
+
+  @override
+  String householdSplitOwesYou(String name, String amount) {
+    return '$name är skyldig dig $amount';
+  }
+
+  @override
+  String householdSplitYouOwe(String name, String amount) {
+    return 'Du är skyldig $name $amount';
+  }
+
+  @override
+  String get householdSplitSettled => 'Allt jämnt. Inget att betala.';
+
+  @override
+  String get householdSplitSettleUp => 'Gör upp';
+
+  @override
+  String householdSplitSettleConfirmTitle(String name) {
+    return 'Göra upp med $name?';
+  }
+
+  @override
+  String householdSplitSettleConfirmBody(
+    String amount,
+    String from,
+    String to,
+  ) {
+    return 'Flyttar $amount från $from till $to, märkt settlement.';
+  }
+
+  @override
+  String householdSplitSettledSnack(String amount) {
+    return '$amount uppgjort.';
+  }
+
+  @override
+  String get householdSplitNoSettleAccount =>
+      'Ingen av er har ett tillgångskonto att göra upp från.';
+
+  @override
+  String get householdSplitSettleFailed =>
+      'Det gick inte att registrera uppgörelsen.';
+
+  @override
+  String get householdSplitNeedsTwo =>
+      'Lägg till en andra person för att dela kostnader.';
+
+  @override
+  String get importStatement => 'Importera kontoutdrag';
+
+  @override
+  String get importStatementChooseFile => 'Välj bankexport';
+
+  @override
+  String get importStatementAccount => 'Konto';
+
+  @override
+  String get importStatementNotRecognised =>
+      'FireRaccoon känner inte igen filen. Den läser export från Handelsbanken, Revolut, Bank Norwegian och Avanza.';
+
+  @override
+  String get importStatementAlreadyInFirefly => 'Finns redan i Firefly';
+
+  @override
+  String get importStatementNew => 'Ny';
+
+  @override
+  String importStatementLikePayee(String payee) {
+    return 'Som $payee';
+  }
+
+  @override
+  String get importStatementNoSuggestion =>
+      'Ingen liknande betalning. Bankens text används.';
+
+  @override
+  String importStatementCounts(int existing, int fresh) {
+    return '$existing finns redan i Firefly, $fresh nya';
+  }
+
+  @override
+  String importStatementSkipped(int count) {
+    return '$count rader utelämnade: väntande, annan valuta eller oläsliga';
+  }
+
+  @override
+  String importStatementAddNew(int count) {
+    return 'Lägg till $count nya';
+  }
+
+  @override
+  String importStatementAdded(int count) {
+    return '$count transaktioner tillagda.';
+  }
+
+  @override
+  String importStatementStopped(int added, String error) {
+    return 'Avbröts efter $added transaktioner: $error';
+  }
+
+  @override
+  String get importStatementNothingNew =>
+      'Alla rader i kontoutdraget finns redan i Firefly.';
 }

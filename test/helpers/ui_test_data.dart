@@ -81,6 +81,7 @@ FakeFireflyService buildDialogFireflyService({
   List<Transaction>? transactions,
   List<Recurrence>? recurrences,
   List<PiggyBank>? piggyBanks,
+  Map<String, List<PiggyBankEvent>>? piggyBankEvents,
 }) {
   return FakeFireflyService(
     accounts: accounts ?? dialogAccounts,
@@ -89,6 +90,7 @@ FakeFireflyService buildDialogFireflyService({
     bills: sampleBills,
     recurrences: recurrences ?? const [],
     piggyBanks: piggyBanks ?? const [],
+    piggyBankEvents: piggyBankEvents ?? const {},
     categories: dialogCategories,
     tags: dialogTags,
     currencies: const [sampleCurrency],

@@ -1,22 +1,28 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 import '../theme/app_theme.dart';
 import '../providers/budget_period_providers.dart';
 import '../providers/data_providers.dart';
-import '../providers/default_period_provider.dart';
 import '../providers/undo_history_provider.dart';
 import '../providers/theme_provider.dart';
 import '../router/budgets_route.dart';
 import '../router/route_navigation.dart';
 import '../router/route_query.dart';
 import '../utils/app_feedback.dart';
+import '../utils/budget_summary.dart';
 import '../utils/search_filter.dart';
 import '../utils/create_flows.dart';
 import '../widgets/budget_form_dialog.dart';
+import '../widgets/budget_month_bars.dart';
+import '../widgets/budget_over_line.dart';
+import '../widgets/budget_pace.dart';
+import '../widgets/budget_summary_cards.dart';
+import '../widgets/budget_year_grid.dart';
+import '../widgets/budget_suggestions_section.dart';
 import '../widgets/confirmation_dialog.dart';
 import '../widgets/entity_header_actions.dart';
 import '../widgets/entity_list_layout.dart';
@@ -26,6 +32,8 @@ import '../widgets/transactions_expanded_panel.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n_extensions.dart';
 import '../utils/locale_formatting.dart';
+import '../providers/selected_period_provider.dart';
+import '../widgets/period_selector.dart';
 
 class BudgetsScreen extends ConsumerWidget {
   const BudgetsScreen({super.key});
@@ -35,20 +43,12 @@ class BudgetsScreen extends ConsumerWidget {
     final colors = context.colors;
     final l10n = context.l10n;
     final fun = context.funL10n(ref.watch(themeProvider).isRaccoonMode);
-    final defaultPeriod = ref.watch(defaultDashboardPeriodProvider);
-    final routeFilters = BudgetsRoute.filtersFrom(
-      GoRouterState.of(context),
-      defaultDashboardPeriod: defaultPeriod,
-    );
+    final period = ref.watch(selectedPeriodProvider);
+    final format = ref.watch(localeFormattingProvider);
     final expandedBudget = BudgetsRoute.budgetFrom(GoRouterState.of(context));
     final searchQuery = RouteQuery.searchFrom(GoRouterState.of(context).uri);
     final budgetsAsync = ref.watch(budgetsProvider);
-    final metricsKey = (
-      routeFilters.period,
-      routeFilters.from,
-      routeFilters.to,
-    );
-    final metricsAsync = ref.watch(budgetPeriodMetricsProvider(metricsKey));
+    final metricsAsync = ref.watch(budgetPeriodMetricsProvider(period));
 
     return Scaffold(
       backgroundColor: colors.pageBg,
@@ -72,18 +72,35 @@ class BudgetsScreen extends ConsumerWidget {
                   createLabel: fun.newBudget,
                   onCreate: () => openCreateBudgetDialog(context, ref),
                 ),
-                const SizedBox(height: 16),
-                _BudgetPeriodFilterBar(
-                  filters: routeFilters,
-                  defaultDashboardPeriod: defaultPeriod,
-                ),
                 const SizedBox(height: 24),
+                if (metrics != null && budgets.isNotEmpty) ...[
+                  BudgetSummaryCards(
+                    summary: summarizeBudgets(
+                      metrics: budgets.map(
+                        (b) => metrics[b.id] ?? _fallbackMetrics(b, period),
+                      ),
+                      range: period.range(reference: clock.now()),
+                      now: clock.now(),
+                    ),
+                    periodLabel: periodSelectionLabel(period, l10n, format),
+                    currencySymbol:
+                        ref
+                            .watch(primaryCurrencyProvider)
+                            .asData
+                            ?.value
+                            .symbol ??
+                        '',
+                    format: format,
+                  ),
+                  const SizedBox(height: 24),
+                ],
+                const BudgetSuggestionsSection(),
                 EntityListLayout(
                   gridItems: visibleBudgets
                       .map(
                         (b) => _BudgetCard(
                           budget: b,
-                          filters: routeFilters,
+                          period: period,
                           metrics: metrics?[b.id],
                           metricsLoading:
                               metricsAsync.isLoading && metrics == null,
@@ -95,7 +112,7 @@ class BudgetsScreen extends ConsumerWidget {
                       .map(
                         (b) => _BudgetCompactRow(
                           budget: b,
-                          filters: routeFilters,
+                          period: period,
                           metrics: metrics?[b.id],
                           metricsLoading:
                               metricsAsync.isLoading && metrics == null,
@@ -104,184 +121,12 @@ class BudgetsScreen extends ConsumerWidget {
                       )
                       .toList(),
                 ),
+                const SizedBox(height: 32),
+                BudgetYearGrid(budgets: visibleBudgets),
               ],
             ),
           );
         },
-      ),
-    );
-  }
-}
-
-class _BudgetPeriodFilterBar extends StatelessWidget {
-  final BudgetRouteFilters filters;
-  final DashboardPeriod defaultDashboardPeriod;
-
-  const _BudgetPeriodFilterBar({
-    required this.filters,
-    required this.defaultDashboardPeriod,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        _BudgetPeriodFilterButton(
-          filters: filters,
-          defaultDashboardPeriod: defaultDashboardPeriod,
-        ),
-        _BudgetDateRangeFilterButton(
-          filters: filters,
-          defaultDashboardPeriod: defaultDashboardPeriod,
-        ),
-      ],
-    );
-  }
-}
-
-class _BudgetPeriodFilterButton extends StatelessWidget {
-  final BudgetRouteFilters filters;
-  final DashboardPeriod defaultDashboardPeriod;
-
-  const _BudgetPeriodFilterButton({
-    required this.filters,
-    required this.defaultDashboardPeriod,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final format = context.format;
-    return PopupMenuButton<ExpensePeriod>(
-      onSelected: (period) {
-        context.goPreservingSearch(
-          BudgetsRoute.location(
-            budget: BudgetsRoute.budgetFrom(GoRouterState.of(context)),
-            period: period,
-            defaultDashboardPeriod: defaultDashboardPeriod,
-          ),
-        );
-      },
-      itemBuilder: (context) => ExpensePeriod.values
-          .map(
-            (period) => PopupMenuItem(
-              value: period,
-              child: Text(period.localizedLabel(l10n)),
-            ),
-          )
-          .toList(),
-      child: _BudgetFilterChip(
-        icon: LucideIcons.calendar,
-        label: filters.localizedPeriodLabel(l10n, format),
-        tooltip: l10n.viewPeriod,
-      ),
-    );
-  }
-}
-
-class _BudgetDateRangeFilterButton extends StatelessWidget {
-  final BudgetRouteFilters filters;
-  final DashboardPeriod defaultDashboardPeriod;
-
-  const _BudgetDateRangeFilterButton({
-    required this.filters,
-    required this.defaultDashboardPeriod,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-
-    return Tooltip(
-      message: context.l10n.pickDates,
-      child: Material(
-        color: colors.surface2,
-        borderRadius: BorderRadius.circular(12),
-        child: InkWell(
-          onTap: () async {
-            final now = DateTime.now();
-            final initialRange = filters.from != null && filters.to != null
-                ? DateTimeRange(start: filters.from!, end: filters.to!)
-                : DateTimeRange(
-                    start: DateTime(now.year, now.month, 1),
-                    end: now,
-                  );
-
-            final range = await showDateRangePicker(
-              context: context,
-              firstDate: DateTime(2000),
-              lastDate: now,
-              initialDateRange: initialRange,
-            );
-
-            if (!context.mounted || range == null) return;
-
-            context.goPreservingSearch(
-              BudgetsRoute.location(
-                budget: BudgetsRoute.budgetFrom(GoRouterState.of(context)),
-                from: BudgetRouteFilters.formatDate(range.start),
-                to: BudgetRouteFilters.formatDate(range.end),
-                defaultDashboardPeriod: defaultDashboardPeriod,
-              ),
-            );
-          },
-          borderRadius: BorderRadius.circular(12),
-          child: Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: colors.border),
-            ),
-            child: Icon(
-              LucideIcons.calendarRange,
-              size: 16,
-              color: colors.text,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _BudgetFilterChip extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String? tooltip;
-
-  const _BudgetFilterChip({
-    required this.icon,
-    required this.label,
-    this.tooltip,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Tooltip(
-      message: tooltip ?? label,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        decoration: BoxDecoration(
-          color: colors.surface2,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: colors.border),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 16, color: colors.text),
-            const SizedBox(width: 8),
-            Text(
-              label,
-              style: TextStyle(color: colors.text, fontWeight: FontWeight.w500),
-            ),
-            const SizedBox(width: 4),
-            Icon(LucideIcons.chevronDown, size: 14, color: colors.text3),
-          ],
-        ),
       ),
     );
   }
@@ -293,20 +138,17 @@ String? _budgetCadenceLabel(Budget budget, AppLocalizations l10n) {
   return period.localizedCadence(l10n);
 }
 
-BudgetPeriodMetrics _fallbackMetrics(
-  Budget budget,
-  BudgetRouteFilters filters,
-) {
+BudgetPeriodMetrics _fallbackMetrics(Budget budget, PeriodSelection period) {
   return resolveBudgetPeriodMetrics(
     budget: budget,
-    viewingRange: filters.dateRange,
+    viewingRange: period.range(reference: clock.now()),
     transactions: const [],
   );
 }
 
 String _budgetInfoLine({
   required Budget budget,
-  required BudgetRouteFilters filters,
+  required PeriodSelection period,
   required BudgetPeriodMetrics metrics,
   required AppLocalizations l10n,
   required LocaleFormatting format,
@@ -326,13 +168,13 @@ String _budgetInfoLine({
 
 String _budgetLimitLine({
   required Budget budget,
-  required BudgetRouteFilters filters,
+  required PeriodSelection period,
   required BudgetPeriodMetrics metrics,
   required AppLocalizations l10n,
   required LocaleFormatting format,
   required String currencySymbol,
 }) {
-  final viewPeriod = filters.localizedPeriodLabel(l10n, format);
+  final viewPeriod = periodSelectionLabel(period, l10n, format);
   final limitText = format.formatMoney(metrics.periodLimit, currencySymbol);
 
   if (metrics.periodLimit != budget.autoBudgetAmount) {
@@ -344,14 +186,14 @@ String _budgetLimitLine({
 
 class _BudgetCard extends ConsumerStatefulWidget {
   final Budget budget;
-  final BudgetRouteFilters filters;
+  final PeriodSelection period;
   final BudgetPeriodMetrics? metrics;
   final bool metricsLoading;
   final bool isExpandedFromRoute;
 
   const _BudgetCard({
     required this.budget,
-    required this.filters,
+    required this.period,
     required this.metrics,
     required this.metricsLoading,
     required this.isExpandedFromRoute,
@@ -378,10 +220,7 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
     super.didUpdateWidget(oldWidget);
     // The fetch is range-scoped, so a period/date change invalidates any
     // previously loaded rows.
-    final filtersChanged =
-        oldWidget.filters.period != widget.filters.period ||
-        oldWidget.filters.from != widget.filters.from ||
-        oldWidget.filters.to != widget.filters.to;
+    final filtersChanged = oldWidget.period != widget.period;
     if (!_expanded) {
       _transactions = null;
       _loadingTx = false;
@@ -396,7 +235,7 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
     try {
       final service = ref.read(apiServiceProvider);
       if (service != null) {
-        final range = widget.filters.dateRange;
+        final range = widget.period.range(reference: clock.now());
         final txs = await service.getBudgetTransactions(
           widget.budget.id,
           start: range.start,
@@ -420,20 +259,8 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
   }
 
   void _toggleExpand() {
-    final defaultPeriod = ref.read(defaultDashboardPeriodProvider);
-    final filters = widget.filters;
     context.goPreservingSearch(
-      BudgetsRoute.location(
-        budget: _expanded ? null : widget.budget.name,
-        period: filters.period,
-        from: filters.from != null
-            ? BudgetRouteFilters.formatDate(filters.from!)
-            : null,
-        to: filters.to != null
-            ? BudgetRouteFilters.formatDate(filters.to!)
-            : null,
-        defaultDashboardPeriod: defaultPeriod,
-      ),
+      BudgetsRoute.location(budget: _expanded ? null : widget.budget.name),
     );
   }
 
@@ -441,7 +268,7 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
     if (_transactions == null) return null;
     return filterByDateRange(
       _transactions!,
-      widget.filters.dateRange,
+      widget.period.range(reference: clock.now()),
       (transaction) => transaction.date,
     );
   }
@@ -511,15 +338,21 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
         b.currencySymbol ??
         ref.watch(primaryCurrencyProvider).asData?.value.symbol ??
         '';
-    final metrics = widget.metrics ?? _fallbackMetrics(b, widget.filters);
+    final metrics = widget.metrics ?? _fallbackMetrics(b, widget.period);
     final spent = widget.metricsLoading ? b.spent : metrics.spent;
     final periodLimit = metrics.periodLimit;
     final progress = periodLimit > 0 ? spent / periodLimit : 0.0;
     final isOver = periodLimit > 0 && spent > periodLimit;
     final remaining = periodLimit - spent;
+    final pace = budgetPace(
+      spent: spent,
+      limit: periodLimit,
+      range: widget.period.range(reference: clock.now()),
+      now: clock.now(),
+    );
     final budgetInfo = _budgetInfoLine(
       budget: b,
-      filters: widget.filters,
+      period: widget.period,
       metrics: metrics,
       l10n: l10n,
       format: format,
@@ -527,7 +360,7 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
     );
     final limitLine = _budgetLimitLine(
       budget: b,
-      filters: widget.filters,
+      period: widget.period,
       metrics: metrics,
       l10n: l10n,
       format: format,
@@ -537,11 +370,18 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
     return ExpandableEntityCard(
       expanded: _expanded,
       onToggleExpand: _toggleExpand,
-      expandedChild: TransactionsExpandedPanel(
-        loading: _loadingTx,
-        transactions: _visibleTransactions,
-        emptyLabel: l10n.noTransactionsForBudget,
-        onTransactionMutated: _loadTransactions,
+      expandedChild: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          BudgetMonthBars(budgetId: b.id, currencySymbol: currencySymbol),
+          const SizedBox(height: 16),
+          TransactionsExpandedPanel(
+            loading: _loadingTx,
+            transactions: _visibleTransactions,
+            emptyLabel: l10n.noTransactionsForBudget,
+            onTransactionMutated: _loadTransactions,
+          ),
+        ],
       ),
       header: Padding(
         padding: const EdgeInsets.all(24),
@@ -594,6 +434,8 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
               budgetInfo,
               style: TextStyle(color: colors.text2, fontSize: 13),
             ),
+            const SizedBox(height: 4),
+            BudgetOverLine(budgetId: b.id),
             const SizedBox(height: 16),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -615,15 +457,15 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
                               '…',
                               style: TextStyle(
                                 color: colors.text3,
-                                fontFamily: 'Roboto Slab',
+                                fontFamily: AppTypography.figureFont,
                                 fontSize: 20,
                                 fontWeight: FontWeight.w700,
                               ),
                             )
                           : Text(
                               format.formatMoney(spent, currencySymbol),
-                              style: const TextStyle(
-                                fontFamily: 'Roboto Slab',
+                              style: TextStyle(
+                                fontFamily: AppTypography.figureFont,
                                 fontSize: 20,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -644,16 +486,10 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
               ],
             ),
             const SizedBox(height: 16),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: LinearProgressIndicator(
-                value: progress.clamp(0.0, 1.0),
-                minHeight: 8,
-                backgroundColor: colors.surface2,
-                valueColor: AlwaysStoppedAnimation<Color>(
-                  isOver ? colors.danger : colors.accent.acc,
-                ),
-              ),
+            BudgetPaceBar(
+              progress: progress,
+              pace: pace,
+              todayLabel: l10n.budgetTodayMark,
             ),
             const SizedBox(height: 16),
             Row(
@@ -672,6 +508,15 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
                     fontSize: 13,
                   ),
                 ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: BudgetPaceNote(
+                    pace: pace,
+                    isOver: isOver,
+                    remaining: remaining,
+                    format: (v) => format.formatMoney(v, currencySymbol),
+                  ),
+                ),
                 ExpandChevron(expanded: _expanded),
               ],
             ),
@@ -684,14 +529,14 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
 
 class _BudgetCompactRow extends ConsumerStatefulWidget {
   final Budget budget;
-  final BudgetRouteFilters filters;
+  final PeriodSelection period;
   final BudgetPeriodMetrics? metrics;
   final bool metricsLoading;
   final bool isExpandedFromRoute;
 
   const _BudgetCompactRow({
     required this.budget,
-    required this.filters,
+    required this.period,
     required this.metrics,
     required this.metricsLoading,
     required this.isExpandedFromRoute,
@@ -718,10 +563,7 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
     super.didUpdateWidget(oldWidget);
     // The fetch is range-scoped, so a period/date change invalidates any
     // previously loaded rows.
-    final filtersChanged =
-        oldWidget.filters.period != widget.filters.period ||
-        oldWidget.filters.from != widget.filters.from ||
-        oldWidget.filters.to != widget.filters.to;
+    final filtersChanged = oldWidget.period != widget.period;
     if (!_expanded) {
       _transactions = null;
       _loadingTx = false;
@@ -736,7 +578,7 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
     try {
       final service = ref.read(apiServiceProvider);
       if (service != null) {
-        final range = widget.filters.dateRange;
+        final range = widget.period.range(reference: clock.now());
         final txs = await service.getBudgetTransactions(
           widget.budget.id,
           start: range.start,
@@ -760,20 +602,8 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
   }
 
   void _toggleExpand() {
-    final defaultPeriod = ref.read(defaultDashboardPeriodProvider);
-    final filters = widget.filters;
     context.goPreservingSearch(
-      BudgetsRoute.location(
-        budget: _expanded ? null : widget.budget.name,
-        period: filters.period,
-        from: filters.from != null
-            ? BudgetRouteFilters.formatDate(filters.from!)
-            : null,
-        to: filters.to != null
-            ? BudgetRouteFilters.formatDate(filters.to!)
-            : null,
-        defaultDashboardPeriod: defaultPeriod,
-      ),
+      BudgetsRoute.location(budget: _expanded ? null : widget.budget.name),
     );
   }
 
@@ -781,7 +611,7 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
     if (_transactions == null) return null;
     return filterByDateRange(
       _transactions!,
-      widget.filters.dateRange,
+      widget.period.range(reference: clock.now()),
       (transaction) => transaction.date,
     );
   }
@@ -850,7 +680,7 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
         b.currencySymbol ??
         ref.watch(primaryCurrencyProvider).asData?.value.symbol ??
         '';
-    final metrics = widget.metrics ?? _fallbackMetrics(b, widget.filters);
+    final metrics = widget.metrics ?? _fallbackMetrics(b, widget.period);
     final spent = widget.metricsLoading ? b.spent : metrics.spent;
     final periodLimit = metrics.periodLimit;
     final progress = periodLimit > 0 ? spent / periodLimit : 0.0;
@@ -858,7 +688,7 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
     final remaining = periodLimit - spent;
     final budgetInfo = _budgetInfoLine(
       budget: b,
-      filters: widget.filters,
+      period: widget.period,
       metrics: metrics,
       l10n: l10n,
       format: format,
@@ -868,11 +698,18 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
     return ExpandableEntityCompactRow(
       expanded: _expanded,
       onToggleExpand: _toggleExpand,
-      expandedChild: TransactionsExpandedPanel(
-        loading: _loadingTx,
-        transactions: _visibleTransactions,
-        emptyLabel: l10n.noTransactionsForBudget,
-        onTransactionMutated: _loadTransactions,
+      expandedChild: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          BudgetMonthBars(budgetId: b.id, currencySymbol: currencySymbol),
+          const SizedBox(height: 16),
+          TransactionsExpandedPanel(
+            loading: _loadingTx,
+            transactions: _visibleTransactions,
+            emptyLabel: l10n.noTransactionsForBudget,
+            onTransactionMutated: _loadTransactions,
+          ),
+        ],
       ),
       header: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
@@ -892,7 +729,7 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
                         '…',
                         style: TextStyle(
                           color: colors.text3,
-                          fontFamily: 'Roboto Slab',
+                          fontFamily: AppTypography.figureFont,
                           fontWeight: FontWeight.w600,
                         ),
                       )
@@ -901,8 +738,8 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
                           format.formatMoney(spent, currencySymbol),
                           format.formatMoney(periodLimit, currencySymbol),
                         ),
-                        style: const TextStyle(
-                          fontFamily: 'Roboto Slab',
+                        style: TextStyle(
+                          fontFamily: AppTypography.figureFont,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -923,6 +760,10 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
                 budgetInfo,
                 style: TextStyle(color: colors.text3, fontSize: 12),
               ),
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: BudgetOverLine(budgetId: b.id),
             ),
             const SizedBox(height: 8),
             ClipRRect(

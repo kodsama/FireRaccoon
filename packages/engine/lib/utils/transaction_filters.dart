@@ -3,17 +3,19 @@ import 'date_range.dart';
 
 String categoryGroupKey(String? name) => (name ?? '').trim();
 
-enum ExpensePeriod {
-  week,
-  month,
-  lastMonth,
-  quarter,
-  semester,
-  year,
-  lastYear,
-  last3Years,
-  all,
-}
+/// Tag on a journal that moves no money: it records a change in what an
+/// investment or property is worth. Net worth counts it through the account
+/// balance; every flow figure leaves it out.
+const kRevaluationTag = 'revaluation';
+
+bool isRevaluation(Transaction transaction) => transaction.resolvedSplits().any(
+  (split) => split.tags.contains(kRevaluationTag),
+);
+
+List<Transaction> withoutRevaluations(Iterable<Transaction> transactions) => [
+  for (final transaction in transactions)
+    if (!isRevaluation(transaction)) transaction,
+];
 
 enum TransactionTypeFilter { all, expense, income, transfer }
 
@@ -33,85 +35,6 @@ bool matchesReconciledFilter(Transaction transaction, ReconciledFilter filter) {
     ReconciledFilter.reconciled => transaction.isReconciled,
     ReconciledFilter.unreconciled => transaction.hasUnreconciledSplits,
   };
-}
-
-DateRangeBounds resolveExpenseDateRange({
-  required ExpensePeriod period,
-  DateTime? customFrom,
-  DateTime? customTo,
-  DateTime? reference,
-}) {
-  if (customFrom != null || customTo != null) {
-    final end = customTo != null
-        ? DateTime(
-            customTo.year,
-            customTo.month,
-            customTo.day,
-          ).add(const Duration(days: 1))
-        : null;
-    final start = customFrom != null
-        ? DateTime(customFrom.year, customFrom.month, customFrom.day)
-        : null;
-    return DateRangeBounds(start: start, end: end);
-  }
-
-  if (period == ExpensePeriod.all) {
-    return const DateRangeBounds();
-  }
-
-  final now = reference ?? DateTime.now();
-  final today = DateTime(now.year, now.month, now.day);
-
-  switch (period) {
-    case ExpensePeriod.week:
-      final start = today.subtract(Duration(days: today.weekday - 1));
-      return DateRangeBounds(
-        start: start,
-        end: today.add(const Duration(days: 1)),
-      );
-    case ExpensePeriod.month:
-      return DateRangeBounds(
-        start: DateTime(today.year, today.month, 1),
-        end: DateTime(today.year, today.month + 1, 1),
-      );
-    case ExpensePeriod.lastMonth:
-      return DateRangeBounds(
-        start: DateTime(today.year, today.month - 1, 1),
-        end: DateTime(today.year, today.month, 1),
-      );
-    case ExpensePeriod.quarter:
-      final quarterStartMonth = ((today.month - 1) ~/ 3) * 3 + 1;
-      return DateRangeBounds(
-        start: DateTime(today.year, quarterStartMonth, 1),
-        end: DateTime(today.year, quarterStartMonth + 3, 1),
-      );
-    case ExpensePeriod.semester:
-      final semesterStartMonth = today.month <= 6 ? 1 : 7;
-      return DateRangeBounds(
-        start: DateTime(today.year, semesterStartMonth, 1),
-        end: DateTime(today.year, semesterStartMonth + 6, 1),
-      );
-    case ExpensePeriod.year:
-      return DateRangeBounds(
-        start: DateTime(today.year, 1, 1),
-        end: DateTime(today.year + 1, 1, 1),
-      );
-    case ExpensePeriod.lastYear:
-      return DateRangeBounds(
-        start: DateTime(today.year - 1, 1, 1),
-        end: DateTime(today.year, 1, 1),
-      );
-    case ExpensePeriod.last3Years:
-      // This year and the two before it, so each step down the menu covers
-      // everything the step above did. Read as the three finished years
-      // instead, it would leave out the year being spent in.
-      return DateRangeBounds(
-        start: DateTime(today.year - 2, 1, 1),
-        end: DateTime(today.year + 1, 1, 1),
-      );
-    case ExpensePeriod.all:
-      return const DateRangeBounds();
-  }
 }
 
 String? transactionTypeForFilter(TransactionTypeFilter filter) {
@@ -138,6 +61,7 @@ List<Transaction> filterTransactions(
   final categoryKeys = categories.map(categoryGroupKey).toSet();
 
   return transactions.where((transaction) {
+    if (isRevaluation(transaction)) return false;
     if (typeValue != null && transaction.type != typeValue) return false;
     final splits = transaction.resolvedSplits();
     if (categoryKeys.isNotEmpty &&

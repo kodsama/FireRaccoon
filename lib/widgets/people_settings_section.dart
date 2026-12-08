@@ -21,6 +21,8 @@ import '../utils/locale_formatting.dart';
 import '../utils/password_policy.dart';
 import '../widgets/avatar_crop_dialog.dart';
 import '../widgets/person_avatar.dart';
+import '../widgets/household_split_section.dart';
+import '../widgets/person_password_dialog.dart';
 
 const List<int> kPresetPersonColors = [
   0xFF3B82F6,
@@ -646,10 +648,11 @@ void _showSwitchPersonDialog(BuildContext context, WidgetRef ref) {
               onTap: isCurrent
                   ? () => Navigator.of(ctx).pop()
                   : () async {
-                      await ref
-                          .read(peopleProvider.notifier)
-                          .selectPerson(person.id);
-                      if (ctx.mounted) Navigator.of(ctx).pop();
+                      final notifier = ref.read(peopleProvider.notifier);
+                      final switched = person.hasPassword
+                          ? await showPersonPasswordDialog(ctx, ref, person)
+                          : await notifier.selectPerson(person.id) != null;
+                      if (switched && ctx.mounted) Navigator.of(ctx).pop();
                     },
             );
           },
@@ -1258,6 +1261,10 @@ class PeopleSettingsSection extends ConsumerWidget {
                   },
                 ),
               ),
+            ],
+            if (people.isNotEmpty) ...[
+              const Divider(),
+              const HouseholdSplitSection(),
             ],
           ],
         ),

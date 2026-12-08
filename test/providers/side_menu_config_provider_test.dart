@@ -21,7 +21,21 @@ void main() {
   }
 
   test('getFlatNodes expands groups and standalone items', () {
-    final flat = getFlatNodes(SideMenuConfig.defaultConfig);
+    final flat = getFlatNodes(
+      SideMenuConfig(
+        nodes: [
+          SideMenuNode.item(SideMenuConfig.defaultItems['dashboard']!),
+          SideMenuNode.group(
+            SideMenuGroup(
+              id: 'g',
+              title: 'Group',
+              iconName: 'folder',
+              items: [SideMenuConfig.defaultItems['accounts']!],
+            ),
+          ),
+        ],
+      ),
+    );
     expect(flat.any((n) => n.type == FlatNodeType.groupHeader), isTrue);
     expect(flat.any((n) => n.type == FlatNodeType.groupChild), isTrue);
     expect(flat.any((n) => n.type == FlatNodeType.standaloneItem), isTrue);
@@ -283,7 +297,7 @@ void main() {
       final container = await readyContainer();
       final notifier = container.read(sideMenuConfigProvider.notifier);
 
-      notifier.moveItemToGroup('dashboard', 'group_accounts');
+      notifier.moveItemToGroup('dashboard', 'group_places');
       notifier.moveItemToGroup('dashboard', null);
       expect(
         container
@@ -293,11 +307,7 @@ void main() {
         isTrue,
       );
 
-      for (final groupId in [
-        'group_accounts',
-        'group_budgets',
-        'group_details',
-      ]) {
+      for (final groupId in ['group_money', 'group_places', 'group_tidy']) {
         notifier.deleteGroup(groupId);
       }
 
@@ -314,6 +324,9 @@ void main() {
       SharedPreferences.setMockInitialValues({});
       final container = await readyContainer();
       final notifier = container.read(sideMenuConfigProvider.notifier);
+      // Every default page sits in a section; ungroup one so the last move
+      // below has a standalone target.
+      notifier.deleteGroup('group_tidy');
       notifier.addGroup(
         title: 'Custom',
         iconName: 'folder',
@@ -385,4 +398,63 @@ void main() {
       );
     },
   );
+
+  group('a menu with standalone pages', () {
+    final dashboard = SideMenuConfig.defaultItems['dashboard']!;
+    final accounts = SideMenuConfig.defaultItems['accounts']!;
+    final mixed = SideMenuConfig(
+      nodes: [
+        SideMenuNode.item(dashboard),
+        SideMenuNode.group(
+          SideMenuGroup(
+            id: 'g',
+            title: 'G',
+            iconName: 'folder',
+            items: [accounts],
+          ),
+        ),
+      ],
+    );
+
+    test('moving a standalone page into a group', () async {
+      SharedPreferences.setMockInitialValues({});
+      final container = await readyContainer();
+      final notifier = container.read(sideMenuConfigProvider.notifier);
+      notifier.replaceConfig(mixed);
+
+      notifier.moveItemToGroup('dashboard', 'g');
+
+      final nodes = container.read(sideMenuConfigProvider).nodes;
+      expect(nodes.any((n) => n.item?.id == 'dashboard'), isFalse);
+      final g = nodes.firstWhere((n) => n.group?.id == 'g').group!;
+      expect(g.items.map((i) => i.id), ['accounts', 'dashboard']);
+    });
+
+    test(
+      'dropping a page on a group header makes it the first child',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        final container = await readyContainer();
+        final notifier = container.read(sideMenuConfigProvider.notifier);
+        // Group first, so the page is dragged up onto its header.
+        notifier.replaceConfig(
+          SideMenuConfig(nodes: [mixed.nodes[1], mixed.nodes[0]]),
+        );
+
+        final flat = getFlatNodes(container.read(sideMenuConfigProvider));
+        final from = flat.indexWhere((n) => n.item?.id == 'dashboard');
+        final header = flat.indexWhere(
+          (n) => n.type == FlatNodeType.groupHeader && n.group?.id == 'g',
+        );
+        notifier.reorderFlat(from, header);
+
+        final group = container
+            .read(sideMenuConfigProvider)
+            .nodes
+            .firstWhere((n) => n.group?.id == 'g')
+            .group!;
+        expect(group.items.first.id, 'dashboard');
+      },
+    );
+  });
 }

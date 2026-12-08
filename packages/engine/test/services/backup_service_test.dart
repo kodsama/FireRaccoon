@@ -1,3 +1,9 @@
+// Sealing and opening derive the key with the full 210 000 PBKDF2 rounds, the
+// same as a real backup, and a test does that up to three times. Alone that is
+// over a minute; next to the rest of the gate it outruns the default limit.
+@Timeout.factor(4)
+library;
+
 import 'dart:convert';
 
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';

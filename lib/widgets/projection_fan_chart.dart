@@ -105,7 +105,7 @@ class _FanChartPainter extends CustomPainter {
           style: TextStyle(
             fontSize: 9.5,
             color: colors.text3,
-            fontFamily: 'Comfortaa',
+            fontFamily: AppTypography.headingFont,
           ),
         ),
         textDirection: TextDirection.ltr,
@@ -151,7 +151,7 @@ class _FanChartPainter extends CustomPainter {
         style: TextStyle(
           fontSize: 9.5,
           color: colors.text3,
-          fontFamily: 'Comfortaa',
+          fontFamily: AppTypography.headingFont,
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -186,7 +186,7 @@ class _FanChartPainter extends CustomPainter {
           fontSize: 11,
           fontWeight: FontWeight.w700,
           color: colors.text,
-          fontFamily: 'Roboto Slab',
+          fontFamily: AppTypography.figureFont,
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -488,8 +488,8 @@ class _ScenarioCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             value,
-            style: const TextStyle(
-              fontFamily: 'Roboto Slab',
+            style: TextStyle(
+              fontFamily: AppTypography.figureFont,
               fontSize: 20,
               fontWeight: FontWeight.w700,
             ),

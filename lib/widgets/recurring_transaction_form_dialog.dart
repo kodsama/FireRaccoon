@@ -984,7 +984,7 @@ class _RecurringTransactionFormDialogState
         if (_endMode == RecurrenceEndMode.untilDate) ...[
           const SizedBox(height: 16),
           _dateField(
-            label: l10n.endDate,
+            label: l10n.recurrenceEndsOn,
             value: _repeatUntil,
             fallback: _firstDate,
             tooltip: l10n.tooltipSubscriptionEndDate,

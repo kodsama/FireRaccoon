@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../l10n/app_localizations.dart';
 import '../l10n/l10n_extensions.dart';
 import '../providers/theme_provider.dart';
 import '../providers/undo_history_provider.dart';
@@ -76,18 +77,7 @@ class _ThemeStylePickerSheetState extends ConsumerState<ThemeStylePickerSheet> {
             redoPayload: {'palette': next.paletteType.name},
           );
     }
-    if (previous.accentType != next.accentType) {
-      ref
-          .read(undoHistoryProvider.notifier)
-          .record(
-            title: 'Theme accent changed',
-            details:
-                'Theme accent: ${previous.accentType.name} -> ${next.accentType.name}',
-            type: UndoActionType.themeAccent,
-            undoPayload: {'accent': previous.accentType.name},
-            redoPayload: {'accent': next.accentType.name},
-          );
-    }
+    recordAccentChange(ref, previous.accentType, next.accentType);
   }
 
   void _setPalette(ThemePaletteType palette) {
@@ -222,27 +212,28 @@ class _ThemeStylePickerSheetState extends ConsumerState<ThemeStylePickerSheet> {
     );
   }
 
-  String _accentLabel(AccentColorType type) {
-    final l10n = context.l10n;
-    return switch (type) {
-      AccentColorType.green => l10n.accentGreen,
-      AccentColorType.teal => l10n.accentTeal,
-      AccentColorType.blue => l10n.accentBlue,
-      AccentColorType.orange => l10n.accentOrange,
-      AccentColorType.red => l10n.accentRed,
-      AccentColorType.violet => l10n.accentViolet,
-      AccentColorType.lime => l10n.accentLime,
-      AccentColorType.sky => l10n.accentSky,
-      AccentColorType.charcoal => l10n.accentCharcoal,
-      AccentColorType.silver => l10n.accentSilver,
-      AccentColorType.tan => l10n.accentTan,
-      AccentColorType.amber => l10n.accentAmber,
-      AccentColorType.slate => l10n.accentSlate,
-      AccentColorType.midnight => l10n.accentMidnight,
-      AccentColorType.smoke => l10n.accentSmoke,
-      AccentColorType.pearl => l10n.accentPearl,
-    };
-  }
+  String _accentLabel(AccentColorType type) => accentLabel(context.l10n, type);
+}
+
+String accentLabel(AppLocalizations l10n, AccentColorType type) {
+  return switch (type) {
+    AccentColorType.green => l10n.accentGreen,
+    AccentColorType.teal => l10n.accentTeal,
+    AccentColorType.blue => l10n.accentBlue,
+    AccentColorType.orange => l10n.accentOrange,
+    AccentColorType.red => l10n.accentRed,
+    AccentColorType.violet => l10n.accentViolet,
+    AccentColorType.lime => l10n.accentLime,
+    AccentColorType.sky => l10n.accentSky,
+    AccentColorType.charcoal => l10n.accentCharcoal,
+    AccentColorType.silver => l10n.accentSilver,
+    AccentColorType.tan => l10n.accentTan,
+    AccentColorType.amber => l10n.accentAmber,
+    AccentColorType.slate => l10n.accentSlate,
+    AccentColorType.midnight => l10n.accentMidnight,
+    AccentColorType.smoke => l10n.accentSmoke,
+    AccentColorType.pearl => l10n.accentPearl,
+  };
 }
 
 class _SectionLabel extends StatelessWidget {
@@ -503,6 +494,50 @@ class _PaletteCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Accent swatches on their own, for a page that offers the quick switch
+/// without opening the full style sheet.
+class AccentQuickSwitch extends ConsumerWidget {
+  const AccentQuickSwitch({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final settings = ref.watch(themeProvider);
+    return withTooltip(
+      l10n.tooltipThemeAccent,
+      _AccentSelector(
+        palette: settings.paletteType,
+        selected: settings.accentType,
+        onSelected: (type) {
+          final previous = settings.accentType;
+          ref.read(themeProvider.notifier).applyStyle(accentType: type);
+          recordAccentChange(ref, previous, type);
+        },
+        labelFor: (type) => accentLabel(l10n, type),
+        tooltipFor: (type) =>
+            l10n.tooltipThemeAccentOption(accentLabel(l10n, type)),
+      ),
+    );
+  }
+}
+
+void recordAccentChange(
+  WidgetRef ref,
+  AccentColorType previous,
+  AccentColorType next,
+) {
+  if (previous == next) return;
+  ref
+      .read(undoHistoryProvider.notifier)
+      .record(
+        title: 'Theme accent changed',
+        details: 'Theme accent: ${previous.name} -> ${next.name}',
+        type: UndoActionType.themeAccent,
+        undoPayload: {'accent': previous.name},
+        redoPayload: {'accent': next.name},
+      );
 }
 
 class _AccentSelector extends StatelessWidget {
@@ -774,7 +809,7 @@ class _PreviewKpi extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              fontFamily: 'Roboto Slab',
+              fontFamily: AppTypography.figureFont,
               fontSize: 12,
               fontWeight: FontWeight.w700,
               color: colors.text,

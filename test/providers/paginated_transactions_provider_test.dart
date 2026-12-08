@@ -5,6 +5,7 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:fireraccoon/providers/auth_provider.dart';
 import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/paginated_transactions_provider.dart';
+import 'package:fireraccoon/providers/selected_period_provider.dart';
 import 'package:fireraccoon/providers/transaction_page_size_provider.dart';
 import 'package:fireraccoon/providers/theme_provider.dart';
 
@@ -28,7 +29,10 @@ Transaction _tx(String id, DateTime date, {String description = 'tx'}) =>
     );
 
 Future<ProviderContainer> _readyContainer(FakeFireflyService fake) async {
-  SharedPreferences.setMockInitialValues({'transactionPageSize': 50});
+  SharedPreferences.setMockInitialValues({
+    'transactionPageSize': 50,
+    'defaultDashboardPeriod': 'all',
+  });
   final prefs = await SharedPreferences.getInstance();
   return ProviderContainer(
     overrides: [
@@ -45,6 +49,36 @@ Future<ProviderContainer> _readyContainer(FakeFireflyService fake) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(
+    'the list pages within the shared period, and a new period starts again',
+    () async {
+      final fake = FakeFireflyService(
+        accounts: sampleAccounts,
+        transactions: [_tx('1', DateTime(2026, 8, 10))],
+      );
+      final container = await _readyContainer(fake);
+      container.read(paginatedTransactionsProvider(null));
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(fake.pageWindows.last.start, isNull);
+
+      container
+          .read(selectedPeriodProvider.notifier)
+          .select(
+            PeriodSelection.custom(
+              from: DateTime(2026, 8, 1),
+              to: DateTime(2026, 8, 31),
+            ),
+          );
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+
+      expect(fake.pageWindows.last.start, DateTime(2026, 8, 1));
+      expect(fake.pageWindows.last.end, DateTime(2026, 9, 1));
+      expect(container.read(paginatedTransactionsProvider(null)).loadedPages, {
+        1,
+      });
+    },
+  );
 
   test('a container disposed mid-fetch is left alone, not written to', () async {
     // The generation counter lives on the notifier, which outlives disposal, so
@@ -250,7 +284,10 @@ void main() {
         },
       );
 
-      SharedPreferences.setMockInitialValues({'transactionPageSize': 50});
+      SharedPreferences.setMockInitialValues({
+        'transactionPageSize': 50,
+        'defaultDashboardPeriod': 'all',
+      });
       final prefs = await SharedPreferences.getInstance();
       final container = ProviderContainer(
         overrides: [
@@ -275,7 +312,10 @@ void main() {
   test(
     'stays loading while auth hydrates instead of showing not connected',
     () async {
-      SharedPreferences.setMockInitialValues({'transactionPageSize': 50});
+      SharedPreferences.setMockInitialValues({
+        'transactionPageSize': 50,
+        'defaultDashboardPeriod': 'all',
+      });
       final prefs = await SharedPreferences.getInstance();
       final container = ProviderContainer(
         overrides: [
@@ -300,7 +340,10 @@ void main() {
   );
 
   test('surfaces error when Firefly service is unavailable', () async {
-    SharedPreferences.setMockInitialValues({'transactionPageSize': 50});
+    SharedPreferences.setMockInitialValues({
+      'transactionPageSize': 50,
+      'defaultDashboardPeriod': 'all',
+    });
     final prefs = await SharedPreferences.getInstance();
     final container = ProviderContainer(
       overrides: [

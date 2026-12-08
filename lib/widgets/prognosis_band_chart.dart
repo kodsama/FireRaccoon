@@ -15,6 +15,17 @@ class PrognosisBandChart extends StatelessWidget {
   final DateTime? markerEndOfNextMonth;
   final DateTime? horizonEnd;
 
+  /// Days an income stops, each drawn as a line labelled [incomeEndLabel].
+  final List<DateTime> incomeEnds;
+  final String? incomeEndLabel;
+
+  /// Safety floor drawn as a dashed line; the label sits on it.
+  final double? cushion;
+  final String? cushionLabel;
+
+  /// A not-yet-real version of [timeline], drawn as a dashed line.
+  final List<PrognosisBalancePoint>? whatIf;
+
   const PrognosisBandChart({
     super.key,
     required this.timeline,
@@ -23,6 +34,11 @@ class PrognosisBandChart extends StatelessWidget {
     this.markerEndOfMonth,
     this.markerEndOfNextMonth,
     this.horizonEnd,
+    this.incomeEnds = const [],
+    this.incomeEndLabel,
+    this.cushion,
+    this.cushionLabel,
+    this.whatIf,
   });
 
   @override
@@ -48,6 +64,11 @@ class PrognosisBandChart extends StatelessWidget {
           markerEndOfMonth: markerEndOfMonth,
           markerEndOfNextMonth: markerEndOfNextMonth,
           horizonEnd: horizonEnd,
+          incomeEnds: incomeEnds,
+          incomeEndLabel: incomeEndLabel,
+          cushion: cushion,
+          cushionLabel: cushionLabel,
+          whatIf: whatIf,
         ),
       ),
     );
@@ -56,9 +77,11 @@ class PrognosisBandChart extends StatelessWidget {
 
 @visibleForTesting
 ({double min, double max}) computePrognosisChartBounds(
-  List<PrognosisBalancePoint> timeline,
-) {
+  List<PrognosisBalancePoint> timeline, {
+  Iterable<double> extra = const [],
+}) {
   final allValues = <double>[
+    ...extra,
     for (final point in timeline) ...[
       point.expected,
       point.pessimistic,
@@ -94,6 +117,11 @@ class _PrognosisBandPainter extends CustomPainter {
   final DateTime? markerEndOfMonth;
   final DateTime? markerEndOfNextMonth;
   final DateTime? horizonEnd;
+  final List<DateTime> incomeEnds;
+  final String? incomeEndLabel;
+  final double? cushion;
+  final String? cushionLabel;
+  final List<PrognosisBalancePoint>? whatIf;
 
   _PrognosisBandPainter({
     required this.timeline,
@@ -102,6 +130,11 @@ class _PrognosisBandPainter extends CustomPainter {
     this.markerEndOfMonth,
     this.markerEndOfNextMonth,
     this.horizonEnd,
+    this.incomeEnds = const [],
+    this.incomeEndLabel,
+    this.cushion,
+    this.cushionLabel,
+    this.whatIf,
   });
 
   @override
@@ -113,7 +146,10 @@ class _PrognosisBandPainter extends CustomPainter {
     final iw = size.width - padL - padR;
     final ih = size.height - padT - padB;
 
-    final bounds = computePrognosisChartBounds(timeline);
+    final bounds = computePrognosisChartBounds(
+      timeline,
+      extra: [?cushion, ...?whatIf?.map((p) => p.expected)],
+    );
     final minV = bounds.min;
     final maxV = bounds.max;
     final rng = maxV - minV;
@@ -192,6 +228,55 @@ class _PrognosisBandPainter extends CustomPainter {
     }
     canvas.drawPath(expectedPath, expectedPaint);
 
+    final whatIfLine = whatIf;
+    if (whatIfLine != null && whatIfLine.length == n) {
+      final path = Path();
+      for (var i = 0; i < n; i++) {
+        final x = xFor(i);
+        final y = yFor(whatIfLine[i].expected);
+        i == 0 ? path.moveTo(x, y) : path.lineTo(x, y);
+      }
+      _dashed(
+        canvas,
+        path,
+        Paint()
+          ..color = colors.text
+          ..strokeWidth = 2
+          ..style = PaintingStyle.stroke,
+      );
+    }
+
+    final floor = cushion;
+    if (floor != null) {
+      final y = yFor(floor);
+      final line = Path()
+        ..moveTo(padL, y)
+        ..lineTo(size.width - padR, y);
+      _dashed(
+        canvas,
+        line,
+        Paint()
+          ..color = colors.warning
+          ..strokeWidth = 1.6
+          ..style = PaintingStyle.stroke,
+      );
+      if (cushionLabel != null) {
+        final tp = TextPainter(
+          text: TextSpan(
+            text: cushionLabel,
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              color: colors.warning,
+              fontFamily: AppTypography.bodyFont,
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout(maxWidth: iw);
+        tp.paint(canvas, Offset(padL + 6, y - tp.height - 3));
+      }
+    }
+
     final startX = xFor(0);
     final startY = yFor(timeline.first.expected);
     canvas.drawCircle(
@@ -261,6 +346,9 @@ class _PrognosisBandPainter extends CustomPainter {
       (marker: markerEndOfMonth, color: colors.warning, label: 'EOM'),
       (marker: markerEndOfNextMonth, color: colors.text3, label: 'EOM+1'),
       (marker: horizonEnd, color: colors.accent.acc, label: 'END'),
+      if (incomeEndLabel != null)
+        for (final end in incomeEnds)
+          (marker: end, color: colors.warning, label: incomeEndLabel!),
     ];
     final markersByIndex = <int, ({Color color, List<String> labels})>{};
     for (final spec in markerSpecs) {
@@ -309,6 +397,14 @@ class _PrognosisBandPainter extends CustomPainter {
     }
   }
 
+  void _dashed(Canvas canvas, Path path, Paint paint) {
+    for (final metric in path.computeMetrics()) {
+      for (var d = 0.0; d < metric.length; d += 10) {
+        canvas.drawPath(metric.extractPath(d, d + 5), paint);
+      }
+    }
+  }
+
   int _indexOnOrBefore(DateTime marker) {
     final target = DateTime(marker.year, marker.month, marker.day);
     var bestIndex = 0;
@@ -328,7 +424,12 @@ class _PrognosisBandPainter extends CustomPainter {
   bool shouldRepaint(covariant _PrognosisBandPainter oldDelegate) {
     return oldDelegate.timeline != timeline ||
         oldDelegate.horizonEnd != horizonEnd ||
+        oldDelegate.incomeEnds != incomeEnds ||
+        oldDelegate.incomeEndLabel != incomeEndLabel ||
         oldDelegate.markerEndOfMonth != markerEndOfMonth ||
-        oldDelegate.markerEndOfNextMonth != markerEndOfNextMonth;
+        oldDelegate.markerEndOfNextMonth != markerEndOfNextMonth ||
+        oldDelegate.cushion != cushion ||
+        oldDelegate.cushionLabel != cushionLabel ||
+        oldDelegate.whatIf != whatIf;
   }
 }

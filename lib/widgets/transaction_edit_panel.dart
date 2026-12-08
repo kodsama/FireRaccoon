@@ -1,16 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n_extensions.dart';
-import '../models/account.dart';
-import '../models/bill.dart';
-import '../models/budget.dart';
-import '../models/category.dart';
-import '../models/currency.dart';
-import '../models/piggy_bank.dart';
-import '../models/transaction.dart';
+
+import 'package:clock/clock.dart';
+
+import '../providers/budget_period_providers.dart';
 import '../providers/people_providers.dart';
 import '../providers/data_providers.dart';
 import '../providers/suggestion_providers.dart';
@@ -33,6 +31,9 @@ class TransactionEditPanel extends ConsumerStatefulWidget {
   final bool embedded;
   final String? lockedType;
 
+  /// Shown on a saved transaction only. Opens a copy in the add dialog.
+  final VoidCallback? onDuplicate;
+
   const TransactionEditPanel({
     super.key,
     required this.transaction,
@@ -41,6 +42,7 @@ class TransactionEditPanel extends ConsumerStatefulWidget {
     this.isCreating = false,
     this.embedded = true,
     this.lockedType,
+    this.onDuplicate,
   });
 
   @override
@@ -171,6 +173,29 @@ class _TransactionEditPanelState extends ConsumerState<TransactionEditPanel> {
       }
       _type = _type == 'withdrawal' ? 'deposit' : 'withdrawal';
     });
+  }
+
+  /// The month a budget's left-over is read against, the one the hint card
+  /// counts the remaining days of.
+  static final _budgetPeriod = PeriodSelection.preset(
+    DashboardPeriod.thisMonth,
+  );
+
+  /// The budget a split names, with what is left of it this period. Null when
+  /// the name matches no budget or the figures have not loaded.
+  ({Budget budget, double left})? _budgetLeft(
+    String name,
+    List<Budget> budgets,
+    BudgetMetricsMap metrics,
+  ) {
+    final wanted = name.trim().toLowerCase();
+    if (wanted.isEmpty) return null;
+    final budget = budgets
+        .where((b) => b.name.toLowerCase() == wanted)
+        .firstOrNull;
+    final figures = budget == null ? null : metrics[budget.id];
+    if (budget == null || figures == null) return null;
+    return (budget: budget, left: figures.remaining);
   }
 
   late String _type;
@@ -1004,24 +1029,48 @@ class _TransactionEditPanelState extends ConsumerState<TransactionEditPanel> {
       }
     }
 
+    final budgetMetrics =
+        ref.watch(budgetPeriodMetricsProvider(_budgetPeriod)).value ?? const {};
+    final primarySymbol = ref.watch(primaryCurrencyProvider).value?.symbol;
     final budgetField = _withTooltip(
       l10n.tooltipFieldBudget,
-      AutocompleteTextField(
-        controller: split.budgetController,
-        suggestions: AutocompleteSuggestions.budgetNames(budgets),
-        decoration: _fieldDecoration(l10n, l10n.budgetLabel),
-        onCreateNew: (typed) async {
-          final created = await showBudgetCreateDialog(
-            context: context,
-            ref: ref,
-            initialName: typed,
+      ListenableBuilder(
+        listenable: split.budgetController,
+        builder: (context, _) {
+          final found = _budgetLeft(
+            split.budgetController.text,
+            budgets,
+            budgetMetrics,
           );
-          if (created == true && mounted) {
-            split.budgetController.text = typed;
-            setState(() {});
-          }
+          return AutocompleteTextField(
+            controller: split.budgetController,
+            suggestions: AutocompleteSuggestions.budgetNames(budgets),
+            decoration: _fieldDecoration(l10n, l10n.budgetLabel).copyWith(
+              helperText: found == null
+                  ? null
+                  : _budgetLeftHelper(
+                      l10n,
+                      context.format,
+                      found,
+                      found.budget.currencySymbol ??
+                          primarySymbol ??
+                          widget.transaction.currencySymbol,
+                    ),
+            ),
+            onCreateNew: (typed) async {
+              final created = await showBudgetCreateDialog(
+                context: context,
+                ref: ref,
+                initialName: typed,
+              );
+              if (created == true && mounted) {
+                split.budgetController.text = typed;
+                setState(() {});
+              }
+            },
+            createLabel: l10n.createBudget,
+          );
         },
-        createLabel: l10n.createBudget,
       ),
     );
 
@@ -1355,6 +1404,10 @@ class _TransactionEditPanelState extends ConsumerState<TransactionEditPanel> {
     final notesSuggestions = ref.watch(notesSuggestionsProvider);
     final groupTitleSuggestions = ref.watch(groupTitleSuggestionsProvider);
     final decimalSuggestions = ref.watch(decimalSuggestionsProvider);
+    final budgetMetrics =
+        ref.watch(budgetPeriodMetricsProvider(_budgetPeriod)).value ?? const {};
+    final primarySymbol = ref.watch(primaryCurrencyProvider).value?.symbol;
+    final firstSplit = _splits.first;
 
     final form = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1402,6 +1455,15 @@ class _TransactionEditPanelState extends ConsumerState<TransactionEditPanel> {
               ),
             ],
           ),
+        if (!widget.isCreating && widget.transaction.createdAt != null) ...[
+          const SizedBox(height: 4),
+          Text(
+            l10n.addedAt(
+              _addedWhen(widget.transaction.createdAt!, context.format),
+            ),
+            style: TextStyle(color: colors.text3, fontSize: 12),
+          ),
+        ],
         const SizedBox(height: 16),
         Text(
           l10n.transactionInformation,
@@ -1491,10 +1553,44 @@ class _TransactionEditPanelState extends ConsumerState<TransactionEditPanel> {
             ),
           ),
         ),
+        ListenableBuilder(
+          listenable: firstSplit.budgetController,
+          builder: (context, _) {
+            final found = _budgetLeft(
+              firstSplit.budgetController.text,
+              budgets,
+              budgetMetrics,
+            );
+            if (found == null || found.left <= 0) {
+              return const SizedBox.shrink();
+            }
+            return Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: _budgetHintCard(
+                context,
+                found,
+                found.budget.currencySymbol ??
+                    primarySymbol ??
+                    widget.transaction.currencySymbol,
+              ),
+            );
+          },
+        ),
         const SizedBox(height: 16),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.end,
+        // Wraps under itself on a phone, where Duplicate, Cancel and Save
+        // together are wider than the row.
+        OverflowBar(
+          alignment: MainAxisAlignment.end,
+          overflowAlignment: OverflowBarAlignment.end,
+          spacing: 8,
+          overflowSpacing: 8,
           children: [
+            if (!widget.isCreating && widget.onDuplicate != null)
+              TextButton.icon(
+                onPressed: _saving ? null : widget.onDuplicate,
+                icon: const Icon(LucideIcons.copy, size: 16),
+                label: Text(l10n.duplicate),
+              ),
             _withTooltip(
               l10n.tooltipCancelTransaction,
               TextButton(
@@ -1502,7 +1598,6 @@ class _TransactionEditPanelState extends ConsumerState<TransactionEditPanel> {
                 child: Text(l10n.cancel),
               ),
             ),
-            const SizedBox(width: 8),
             _withTooltip(
               l10n.tooltipSaveTransaction,
               ElevatedButton(
@@ -1547,6 +1642,72 @@ class _TransactionEditPanelState extends ConsumerState<TransactionEditPanel> {
       child: form,
     );
   }
+}
+
+/// Today when [created] is today, the full date otherwise.
+String _addedWhen(DateTime created, LocaleFormatting format) {
+  final now = clock.now();
+  final today =
+      created.year == now.year &&
+      created.month == now.month &&
+      created.day == now.day;
+  return today
+      ? format.formatClockTime(created)
+      : format.formatDateTime(created);
+}
+
+/// What is left of a budget and what that is per day, counting today.
+Widget _budgetHintCard(
+  BuildContext context,
+  ({Budget budget, double left}) found,
+  String symbol,
+) {
+  final l10n = context.l10n;
+  final format = context.format;
+  final colors = context.colors;
+  final now = clock.now();
+  final daysLeft = DateTime(now.year, now.month + 1, 0).day - now.day + 1;
+  return Container(
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: colors.accent.acc.withValues(alpha: 0.10),
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(LucideIcons.info, size: 16, color: colors.accent.acc),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            l10n.budgetLeftHint(
+              found.budget.name,
+              format.formatMoney(found.left, symbol, decimalDigits: 0),
+              daysLeft,
+              format.formatMoney(
+                found.left / daysLeft,
+                symbol,
+                decimalDigits: 0,
+              ),
+            ),
+            style: TextStyle(color: colors.text, fontSize: 13),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+String _budgetLeftHelper(
+  AppLocalizations l10n,
+  LocaleFormatting format,
+  ({Budget budget, double left}) found,
+  String symbol,
+) {
+  final amount = format.formatMoney(found.left.abs(), symbol, decimalDigits: 0);
+  return found.left < 0
+      ? l10n.budgetOverHelper(found.budget.name, amount)
+      : l10n.budgetLeftHelper(found.budget.name, amount);
 }
 
 Transaction newTransactionTemplate({

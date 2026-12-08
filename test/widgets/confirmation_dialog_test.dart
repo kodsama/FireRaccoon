@@ -102,4 +102,34 @@ void main() {
       isNotNull,
     );
   });
+
+  testWidgets('showConfirmationDialog fits a 390 wide phone with long labels', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(
+      buildLocalizedTestApp(
+        child: Builder(
+          builder: (context) => ElevatedButton(
+            onPressed: () {
+              showConfirmationDialog(
+                context: context,
+                title: 'Delete the account Savings and everything',
+                message: 'Are you sure you want to delete this?',
+                confirmLabel: 'Delete permanently',
+              );
+            },
+            child: const Text('Open'),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+  });
 }

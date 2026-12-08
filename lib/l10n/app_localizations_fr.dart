@@ -37,6 +37,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navBudgets => 'Budgets';
 
   @override
+  String get navPayees => 'Bénéficiaires';
+
+  @override
+  String get navCategoriesTags => 'Catégories et étiquettes';
+
+  @override
   String get navSubscriptions => 'Subscriptions & Recurring';
 
   @override
@@ -77,6 +83,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsTitle => 'Paramètres';
+
+  @override
+  String get settingsSubtitle => 'Personnalisez-le et gardez-le en marche';
+
+  @override
+  String get makeItYours => 'Personnalisez-le';
+
+  @override
+  String get languageAndFormats => 'Langue et formats';
+
+  @override
+  String get historySection => 'Historique';
 
   @override
   String appVersion(String version) {
@@ -155,6 +173,117 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get themeStyle => 'Style du thème';
+
+  @override
+  String get navGroupMoney => 'Votre argent';
+
+  @override
+  String get navGroupPlaces => 'Où il se trouve';
+
+  @override
+  String get navGroupTidy => 'Garder en ordre';
+
+  @override
+  String get navTabHome => 'Accueil';
+
+  @override
+  String get navTabActivity => 'Activité';
+
+  @override
+  String get navTabMore => 'Plus';
+
+  @override
+  String get moreNote =>
+      'Le reste est ici. Maintenez une tuile pour l\'épingler à la barre d\'onglets.';
+
+  @override
+  String moreStatusLowPoint(String amount) {
+    return 'Point bas $amount';
+  }
+
+  @override
+  String moreStatusNet(String amount) {
+    return 'Net $amount';
+  }
+
+  @override
+  String moreStatusOwe(String amount) {
+    return 'Doit $amount';
+  }
+
+  @override
+  String moreStatusPutAside(String amount) {
+    return '$amount mis de côté';
+  }
+
+  @override
+  String moreStatusBudgets(String spent, String budgeted) {
+    return '$spent sur $budgeted';
+  }
+
+  @override
+  String moreStatusSubscriptions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count abonnements',
+      one: '1 abonnement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusPayees(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bénéficiaires',
+      one: '1 bénéficiaire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusCategories(int categories, int tags) {
+    return '$categories catégories, $tags étiquettes';
+  }
+
+  @override
+  String get moreStatusHistory => 'Annuler et rétablir';
+
+  @override
+  String get moreStatusSettings => 'Formats, serveur, sauvegardes';
+
+  @override
+  String get navTabAdd => 'Ajouter une transaction';
+
+  @override
+  String get greetingMorning => 'Bonjour';
+
+  @override
+  String get greetingAfternoon => 'Bon après-midi';
+
+  @override
+  String get greetingEvening => 'Bonsoir';
+
+  @override
+  String get addButton => 'Ajouter';
+
+  @override
+  String get textSize => 'Taille du texte';
+
+  @override
+  String get textSizeSubtitle =>
+      'Texte plus grand partout. La mise en page s’adapte.';
+
+  @override
+  String get textSizeStandard => 'Standard';
+
+  @override
+  String get textSizeLarge => 'Grand';
+
+  @override
+  String get textSizeLarger => 'Très grand';
 
   @override
   String get themeStyleSubtitle =>
@@ -339,12 +468,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String savedMonth(String month) {
     return 'Épargne · $month';
   }
-
-  @override
-  String get snatchedFunds => 'Fonds chapardés';
-
-  @override
-  String get burntCash => 'Cash cramé';
 
   @override
   String get stash => 'Planque';
@@ -577,6 +700,199 @@ class AppLocalizationsFr extends AppLocalizations {
   String get whereMoneyGoes => 'Où va l\'argent';
 
   @override
+  String get moneyFlowTitle => 'D’où il vient, où il va';
+
+  @override
+  String get pulseSafeToSpend => 'Dépensable';
+
+  @override
+  String pulsePerDay(String amount) {
+    return '$amount par jour';
+  }
+
+  @override
+  String pulseUntil(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'dans $days jours',
+      one: 'dans 1 jour',
+    );
+    return 'jusqu’au $date, $_temp0';
+  }
+
+  @override
+  String get pulseEverydayAccount => 'Compte courant';
+
+  @override
+  String pulseSavedInJar(String amount) {
+    return '$amount épargnés dans la cagnotte';
+  }
+
+  @override
+  String pulseSafeHero(String amount, String date) {
+    return '$amount par jour est dépensable jusqu’au $date';
+  }
+
+  @override
+  String pulseNextDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'pour les $days prochains jours',
+      one: 'pour le prochain jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgets => 'Budgets ce mois-ci';
+
+  @override
+  String pulseBudgetsOnTrack(int within, int total) {
+    return '$within sur $total dans les temps';
+  }
+
+  @override
+  String pulseBudgetsOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ont dépassé leur limite',
+      one: '1 a dépassé sa limite',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgetsAllWithin => 'tous dans leurs limites';
+
+  @override
+  String get pulseLowestPoint => 'Point le plus bas à venir';
+
+  @override
+  String pulseLowestOn(String date) {
+    return 'le $date';
+  }
+
+  @override
+  String pulseBelowZeroOn(String date) {
+    return 'sous zéro à partir du $date';
+  }
+
+  @override
+  String get moneyFlowCameIn => 'Entrées';
+
+  @override
+  String get moneyFlowWentOut => 'Sorties';
+
+  @override
+  String get moneyFlowKept => 'Gardé';
+
+  @override
+  String get moneyFlowFromReserves => 'Pris sur l’épargne';
+
+  @override
+  String get moneyFlowEverythingElse => 'Tout le reste';
+
+  @override
+  String get moneyFlowCameInFrom => 'Provenance';
+
+  @override
+  String get moneyFlowWentOutTo => 'Destination';
+
+  @override
+  String get moneyFlowEmpty => 'Rien n’est entré ni sorti sur cette période.';
+
+  @override
+  String moneyFlowSummary(String cameIn, String wentOut) {
+    return '$cameIn sont entrés et $wentOut sont sortis.';
+  }
+
+  @override
+  String get moneyFlowEverything => 'Tout';
+
+  @override
+  String moneyFlowShareIn(int percent) {
+    return '$percent % de tout ce qui est entré';
+  }
+
+  @override
+  String moneyFlowShareOut(int percent) {
+    return '$percent % de toutes les dépenses';
+  }
+
+  @override
+  String moneyFlowShareKept(int percent) {
+    return '$percent % de ce qui est entré vous est resté';
+  }
+
+  @override
+  String get moneyFlowLastSixMonths => 'Les six derniers mois';
+
+  @override
+  String get moneyFlowWhatIsInside => 'Détail';
+
+  @override
+  String moneyFlowSeeTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Voir $count transactions',
+      one: 'Voir 1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moneyFlowSortTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Trier $count transactions',
+      one: 'Trier 1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moneyFlowAverageNote(int count, String average) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions, $average en moyenne',
+      one: '1 transaction, $average en moyenne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moneyFlowVsUsualSame => 'Habituel';
+
+  @override
+  String moneyFlowVsUsualUp(int percent) {
+    return '$percent % de plus que d’habitude';
+  }
+
+  @override
+  String moneyFlowVsUsualDown(int percent) {
+    return '$percent % de moins que d’habitude';
+  }
+
+  @override
+  String get moneyFlowVsPreviousSame => 'Environ comme avant';
+
+  @override
+  String moneyFlowVsPreviousUp(int percent) {
+    return '$percent % de plus qu’avant';
+  }
+
+  @override
+  String moneyFlowVsPreviousDown(int percent) {
+    return '$percent % de moins qu’avant';
+  }
+
+  @override
   String get noSpendingThisMonth => 'Aucune dépense ce mois-ci';
 
   @override
@@ -802,6 +1118,77 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prognosisCurrentBalance => 'Current balance';
 
   @override
+  String get aheadTitle => 'À venir';
+
+  @override
+  String get aheadCushionTitle => 'Votre coussin';
+
+  @override
+  String get aheadCushionHint =>
+      'Le solde sous lequel vous ne voulez jamais descendre.';
+
+  @override
+  String get aheadCushionBelow => 'Passe sous votre coussin';
+
+  @override
+  String get aheadCushionAbove => 'Reste au-dessus de votre coussin';
+
+  @override
+  String aheadCushionLine(String amount) {
+    return 'Votre coussin, $amount';
+  }
+
+  @override
+  String get aheadWhatIfTitle => 'Et si ?';
+
+  @override
+  String get aheadWhatIfHint =>
+      'Ajoutez un montant pour voir la courbe changer. Rien n\'est enregistré.';
+
+  @override
+  String get aheadWhatIfAmount => 'Montant';
+
+  @override
+  String get aheadWhatIfSignHint =>
+      'Mettez un moins pour une sortie d\'argent.';
+
+  @override
+  String get aheadWhatIfOnce => 'Une fois';
+
+  @override
+  String get aheadWhatIfMonthly => 'Chaque mois';
+
+  @override
+  String aheadWhatIfResult(String low, String base, String end) {
+    return 'Le point le plus bas serait $low, au lieu de $base. Vous finiriez à $end.';
+  }
+
+  @override
+  String get aheadWhatIfClear => 'Effacer';
+
+  @override
+  String get aheadJarsTitle => 'Tirelires que vous remplissez';
+
+  @override
+  String aheadJarProgress(String saved, String target) {
+    return '$saved sur $target';
+  }
+
+  @override
+  String aheadJarReadyBy(String date) {
+    return 'Prêt d\'ici le $date';
+  }
+
+  @override
+  String get aheadCushionField => 'Coussin';
+
+  @override
+  String get prognosisLowestPoint => 'Point le plus bas';
+
+  @override
+  String get prognosisWhereItEnds => 'Solde de fin';
+
+  @override
   String get prognosisPredictedBalances => 'Predicted balances';
 
   @override
@@ -887,6 +1274,245 @@ class AppLocalizationsFr extends AppLocalizations {
   String get transactionsTitle => 'Transactions';
 
   @override
+  String get activityTitle => 'Activité';
+
+  @override
+  String comingUpCount(int count) {
+    return 'À venir : $count';
+  }
+
+  @override
+  String get needsCategoryChip => 'Catégorie manquante';
+
+  @override
+  String get serverSetupTitle => 'Bonjour ! Configurons tout ça';
+
+  @override
+  String get serverSetupSubtitle => 'Trois étapes et FireRaccoon est prêt.';
+
+  @override
+  String get serverSetupStepFirefly => '1. Firefly III';
+
+  @override
+  String get serverSetupStepYou => '2. Vous';
+
+  @override
+  String get serverSetupStepLock => '3. Verrouiller';
+
+  @override
+  String get serverSetupFireflyUrl => 'URL de Firefly III';
+
+  @override
+  String get serverSetupTokenLabel => 'Jeton d\'accès personnel Firefly';
+
+  @override
+  String get serverSetupTokenHint =>
+      'Collez-le depuis Firefly, Options, Profil';
+
+  @override
+  String get serverSetupAdminName => 'Nom de l\'administrateur';
+
+  @override
+  String get serverSetupAdminPassword => 'Mot de passe administrateur';
+
+  @override
+  String get serverSetupAdminPasswordHint => '10 caractères minimum';
+
+  @override
+  String get serverSetupDataPassword => 'Mot de passe des données';
+
+  @override
+  String get serverSetupDataPasswordHint =>
+      'Protège vos données sur cet appareil. Notez-le, il est impossible de le récupérer.';
+
+  @override
+  String get serverSetupSubmit => 'Créer l\'administrateur et se connecter';
+
+  @override
+  String get serverSetupInsecureTitle => 'Autoriser le HTTP non sécurisé';
+
+  @override
+  String get serverSetupInsecureHint =>
+      'Uniquement pour un serveur sur votre propre réseau';
+
+  @override
+  String get serverShowPassword => 'Afficher le mot de passe';
+
+  @override
+  String get serverHidePassword => 'Masquer le mot de passe';
+
+  @override
+  String serverUnlockUnreachable(String error) {
+    return 'Impossible de joindre le serveur : $error';
+  }
+
+  @override
+  String get serverUnlockLockedTitle => 'Stockage verrouillé';
+
+  @override
+  String get serverUnlockLockedBody =>
+      'Des données chiffrées ont été trouvées sur ce serveur. Définissez DATA_PASSWORD dans votre Docker Compose (ou vos secrets) avec le mot de passe de stockage, puis redémarrez le conteneur. Ensuite, chaque utilisateur se connecte uniquement avec le mot de passe de son compte.';
+
+  @override
+  String get serverUnlockShowEmergency =>
+      'Déverrouillage d\'urgence (opérateur)';
+
+  @override
+  String get serverUnlockHideEmergency =>
+      'Masquer le déverrouillage d\'urgence';
+
+  @override
+  String get serverUnlockEmergencyHint =>
+      'Ne déverrouille que ce processus. Préférez DATA_PASSWORD pour ne pas avoir à recommencer au prochain redémarrage.';
+
+  @override
+  String get serverUnlockStoragePassword => 'Mot de passe de stockage';
+
+  @override
+  String get serverUnlockOnce => 'Déverrouiller une fois';
+
+  @override
+  String get serverUnlockCreateTitle => 'Créer le stockage chiffré';
+
+  @override
+  String get serverUnlockCreateBody =>
+      'Aucune donnée chiffrée n\'a été trouvée. Choisissez un mot de passe de stockage, puis définissez la même valeur dans DATA_PASSWORD côté Compose pour que les redémarrages déverrouillent tout seuls. Ensuite, les utilisateurs saisiront uniquement le mot de passe de leur compte.';
+
+  @override
+  String get serverUnlockNewPassword => 'Nouveau mot de passe de stockage';
+
+  @override
+  String get serverUnlockNewPasswordHint => '10 caractères minimum';
+
+  @override
+  String get serverUnlockConfirm => 'Confirmer le mot de passe';
+
+  @override
+  String get serverUnlockCreate => 'Créer le stockage';
+
+  @override
+  String get serverUnlockFirstTime => 'Première fois ici ? Créer le stockage';
+
+  @override
+  String get serverUnlockHaveStorage => 'J\'ai déjà un stockage';
+
+  @override
+  String get serverUnlockCreateLinkBody =>
+      'Choisissez un mot de passe de stockage, puis définissez la même valeur dans DATA_PASSWORD côté Compose pour que les redémarrages déverrouillent tout seuls. Ensuite, les utilisateurs saisiront uniquement le mot de passe de leur compte.';
+
+  @override
+  String categoriesNeedCategory(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions ont besoin d\'une catégorie.',
+      one: '1 transaction a besoin d\'une catégorie.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoriesSortIt => 'Les trier';
+
+  @override
+  String get raccoonNoteTagTidy => 'Petit rangement';
+
+  @override
+  String get raccoonNoteTagPace => 'Garder le rythme';
+
+  @override
+  String get raccoonNoteTagJar => 'Presque là';
+
+  @override
+  String get raccoonNoteTidyBody =>
+      'Les trier rend tous les chiffres d\'ici plus justes.';
+
+  @override
+  String get raccoonNoteSortNow => 'Les trier maintenant';
+
+  @override
+  String raccoonNoteJarTitle(int percent, String name) {
+    return '$percent % de $name épargnés';
+  }
+
+  @override
+  String raccoonNoteJarBody(String amount) {
+    return 'Il reste $amount pour atteindre l\'objectif.';
+  }
+
+  @override
+  String get raccoonNoteJarCta => 'Regarder dans la tirelire';
+
+  @override
+  String get raccoonNotePaceTitle => 'Les dépenses vont plus vite que le mois';
+
+  @override
+  String raccoonNotePaceBody(String amount) {
+    return '$amount de plus sont dépensés que ce que le mois a permis jusqu\'ici.';
+  }
+
+  @override
+  String get raccoonNotePaceCta => 'Ouvrir les budgets';
+
+  @override
+  String raccoonNoteCounter(int index, int total) {
+    return 'Note suivante, $index sur $total';
+  }
+
+  @override
+  String get categoriesMoneyOut => 'Argent sorti';
+
+  @override
+  String get categoriesMoneyIn => 'Argent entré';
+
+  @override
+  String categoriesUsual(String amount) {
+    return 'habituel $amount';
+  }
+
+  @override
+  String get categoryDetailThisMonth => 'Ce mois-ci';
+
+  @override
+  String get categoryDetailUsualMonth => 'Mois habituel';
+
+  @override
+  String get categoryDetailSixMonths => 'Six derniers mois';
+
+  @override
+  String get categoryDetailWhere => 'Où ça est parti';
+
+  @override
+  String get categoryDetailLatest => 'Dernières';
+
+  @override
+  String categoryDetailTrips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count passages',
+      one: '1 passage',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoryDetailSeeAll(int count) {
+    return 'Tout voir ($count)';
+  }
+
+  @override
+  String get categoryDetailEmpty => 'Rien classé ici pour le moment.';
+
+  @override
+  String categoriesBudgetMonthly(String amount) {
+    return 'Budget $amount par mois';
+  }
+
+  @override
+  String get filtersTooltip => 'Filtres';
+
+  @override
   String filteredBy(String account) {
     return 'Filtré par : $account';
   }
@@ -905,6 +1531,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get balanceCheckStatementHint => 'Saisissez le solde de votre relevé';
+
+  @override
+  String get accountsBankCheckTitle => 'Vérifier avec votre banque';
+
+  @override
+  String get accountsBankCheckHint =>
+      'Saisissez le solde affiché dans votre application bancaire. FireRaccoon le compare à ce qu\'il a enregistré.';
 
   @override
   String get balanceCheckMatch => 'Les soldes correspondent';
@@ -1279,6 +1912,83 @@ class AppLocalizationsFr extends AppLocalizations {
   String get startDate => 'Start date';
 
   @override
+  String get nextPayment => 'Prochain paiement';
+
+  @override
+  String get payeeSortLabel => 'Trier';
+
+  @override
+  String get payeeSortSpent => 'Plus dépensé';
+
+  @override
+  String get payeeSortRecent => 'Récent';
+
+  @override
+  String get payeeSortName => 'A à Z';
+
+  @override
+  String payeePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count paiements',
+      one: '1 paiement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payeeLastPaid(String date) {
+    return 'Dernier paiement le $date';
+  }
+
+  @override
+  String get payeeEachTime => 'Chaque fois';
+
+  @override
+  String get payeeUsualCategory => 'Souvent classé dans';
+
+  @override
+  String get payeeNeedsCategory => 'À classer';
+
+  @override
+  String get payeeRecent => 'Paiements récents';
+
+  @override
+  String get payeeNoPayments => 'Aucun paiement pour l\'instant';
+
+  @override
+  String get payeeSeeTransactions => 'Voir les transactions';
+
+  @override
+  String get payeeMonthly => 'Mois par mois';
+
+  @override
+  String get subscriptionsEveryMonth => 'Chaque mois';
+
+  @override
+  String get subscriptionsEveryYear => 'Chaque année';
+
+  @override
+  String subscriptionsActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count abonnements',
+      one: '1 abonnement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subscriptionsCalendarTitle(String month) {
+    return '$month, jour par jour';
+  }
+
+  @override
+  String get subscriptionsCalendarLegend => 'Argent sorti';
+
+  @override
   String get repeats => 'Repeats';
 
   @override
@@ -1339,6 +2049,43 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get badgeRecurringTransaction => 'Recurring transaction';
+
+  @override
+  String get subscriptionsShowLabel => 'Afficher';
+
+  @override
+  String get subscriptionsFilterSubscriptions => 'Abonnements';
+
+  @override
+  String get subscriptionsFilterRepeating => 'Transactions récurrentes';
+
+  @override
+  String subscriptionsWriteAheadFootnote(int count) {
+    return 'Les transactions récurrentes sont écrites dans le registre $count jours à l\'avance. Modifiez cela dans les paramètres.';
+  }
+
+  @override
+  String get subscriptionsWriteAheadOffFootnote =>
+      'Les transactions récurrentes ne sont pas écrites à l\'avance. Modifiez cela dans les paramètres.';
+
+  @override
+  String get recurringTransactionPause => 'Suspendre';
+
+  @override
+  String get recurringTransactionResume => 'Reprendre';
+
+  @override
+  String get recurringTransactionPaused => 'Suspendue';
+
+  @override
+  String recurringTransactionPausedMessage(String name) {
+    return 'Transaction récurrente « $name » suspendue.';
+  }
+
+  @override
+  String recurringTransactionResumedMessage(String name) {
+    return 'Transaction récurrente « $name » reprise.';
+  }
 
   @override
   String get addSubscription => 'Subscription';
@@ -1577,6 +2324,98 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String jarsSummary(String saved, String target, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tirelires',
+      one: '1 tirelire',
+    );
+    return '$saved mis de côté sur $target, dans $_temp0';
+  }
+
+  @override
+  String get jarFull => 'Pleine';
+
+  @override
+  String get jarAddMoney => 'Ajouter de l\'argent';
+
+  @override
+  String get jarTakeOut => 'En retirer';
+
+  @override
+  String get jarUpdated => 'Tirelire mise à jour.';
+
+  @override
+  String jarUpdateFailed(String error) {
+    return 'Impossible de mettre la tirelire à jour : $error';
+  }
+
+  @override
+  String jarFilledIn(String month) {
+    return 'Remplie en $month';
+  }
+
+  @override
+  String get jarNoPace => 'Pas encore de rythme d\'épargne';
+
+  @override
+  String get jarPace => 'Rythme';
+
+  @override
+  String get jarGoal => 'Objectif';
+
+  @override
+  String get jarSavedSoFar => 'Épargné';
+
+  @override
+  String get jarLeftToSave => 'Reste à épargner';
+
+  @override
+  String jarMonthlyAmount(String amount) {
+    return '$amount par mois';
+  }
+
+  @override
+  String get jarMovesTitle => 'Mouvements';
+
+  @override
+  String get jarNoMoves => 'Aucun mouvement pour le moment.';
+
+  @override
+  String get jarMoveIn => 'Dans la cagnotte';
+
+  @override
+  String get jarMoveOut => 'Retiré';
+
+  @override
+  String get jarShowTransactions => 'Voir les transactions';
+
+  @override
+  String jarHistoryUnavailable(String error) {
+    return 'Impossible de charger les mouvements : $error';
+  }
+
+  @override
+  String jarChartLabel(String name, String saved, String target) {
+    return '$name : $saved épargnés sur $target';
+  }
+
+  @override
+  String get jarClosePanel => 'Fermer';
+
+  @override
+  String jarRaccoonNote(String name, int percent, int months, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months mois de plus',
+      one: 'Un mois de plus',
+    );
+    return '$name est remplie à $percent %. $_temp0 à $amount et c\'est fini.';
+  }
+
+  @override
   String get piggyBanksTitleRaccoon => 'Mini Stashes';
 
   @override
@@ -1599,6 +2438,41 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get budgetSuggestionsTitle => 'À trancher';
+
+  @override
+  String get budgetSuggestionsSubtitle =>
+      'Le raton a repéré ces tendances. Un geste pour agir, ou laissez-les de côté.';
+
+  @override
+  String budgetSuggestionRaiseTitle(String months, String window) {
+    return 'Au-dessus de la limite $months fois sur les $window derniers mois';
+  }
+
+  @override
+  String budgetSuggestionRaiseBody(String average, String limit) {
+    return 'Vous dépensez en moyenne $average pour une limite de $limit. Une limite que vous tenez sert mieux qu\'une limite toujours dépassée.';
+  }
+
+  @override
+  String budgetSuggestionLowerTitle(String percent, String window) {
+    return 'Jamais au-delà de $percent de la limite sur les $window derniers mois';
+  }
+
+  @override
+  String budgetSuggestionLowerBody(String peak, String limit, String freed) {
+    return 'Le mois le plus chargé a atteint $peak pour une limite de $limit. Une limite plus basse libère $freed par mois sans grand risque.';
+  }
+
+  @override
+  String budgetSuggestionAccept(String amount) {
+    return 'La fixer à $amount';
+  }
+
+  @override
+  String get budgetSuggestionLeave => 'Laisser';
+
+  @override
   String failedToDeleteBudget(String error) {
     return 'Échec de la suppression : $error';
   }
@@ -1619,6 +2493,89 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String leftInBudget(String amount) {
     return '$amount restants';
+  }
+
+  @override
+  String get budgetPaceAhead => 'En avance sur le rythme';
+
+  @override
+  String budgetLandsNear(String amount) {
+    return 'Devrait finir vers $amount';
+  }
+
+  @override
+  String budgetPerDayLeft(String amount) {
+    return '$amount par jour restant';
+  }
+
+  @override
+  String get budgetTodayMark => 'Où se situe aujourd’hui dans la période';
+
+  @override
+  String get budgetYearTitle => 'L’année jusqu’ici';
+
+  @override
+  String budgetYearSummary(int within, int total) {
+    return 'Dans la limite $within fois sur $total cette année';
+  }
+
+  @override
+  String get budgetYearLegendUnder => 'Moins de 90 %';
+
+  @override
+  String get budgetYearLegendNear => '90 à 100 %';
+
+  @override
+  String get budgetYearLegendOver => 'Au-dessus de la limite';
+
+  @override
+  String get budgetYearBudgetColumn => 'Budget';
+
+  @override
+  String get budgetYearTotalColumn => 'Année';
+
+  @override
+  String get budgetYearCurrentMonthNote =>
+      'Le mois encadré n’est pas terminé, il n’est donc pas compté.';
+
+  @override
+  String budgetOverInMonths(int over, int total) {
+    return 'Dépassé dans $over mois sur $total';
+  }
+
+  @override
+  String get budgetNeverOverThisYear => 'Jamais dépassé cette année';
+
+  @override
+  String get budgetMonthBarsTitle => 'Chaque mois de l’année, face à la limite';
+
+  @override
+  String get budgetMonthBarsLimitNote =>
+      'Le trait sur chaque barre est la limite du mois.';
+
+  @override
+  String budgetMonthBarTooltip(String month, String spent, String limit) {
+    return '$month : $spent sur $limit';
+  }
+
+  @override
+  String budgetYearCellLabel(String name, String month, int percent) {
+    return '$name, $month : $percent % utilisé';
+  }
+
+  @override
+  String budgetSummaryTitle(String period) {
+    return 'Utilisé jusqu’ici, $period';
+  }
+
+  @override
+  String budgetSummaryUsed(String spent, String limit) {
+    return '$spent sur $limit';
+  }
+
+  @override
+  String budgetSummaryPerDay(String amount) {
+    return 'Il vous reste $amount par jour à dépenser sur tous les budgets';
   }
 
   @override
@@ -1648,9 +2605,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get budgetCadenceYearly => 'an';
-
-  @override
-  String get viewPeriod => 'Période affichée';
 
   @override
   String get budgetAmount => 'Montant du budget';
@@ -1766,27 +2720,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get transfers => 'Virements';
 
   @override
-  String get expensePeriodWeek => 'Cette semaine';
-
-  @override
-  String get expensePeriodMonth => 'Ce mois-ci';
-
-  @override
-  String get expensePeriodQuarter => 'Ce trimestre';
-
-  @override
-  String get expensePeriodSemester => 'Ce semestre';
-
-  @override
-  String get expensePeriodYear => 'Cette année';
-
-  @override
-  String get expensePeriodLastYear => 'Année dernière';
-
-  @override
-  String get expensePeriodLast3Years => '3 dernières années';
-
-  @override
   String get expensePeriodAll => 'Tout';
 
   @override
@@ -1824,6 +2757,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get dashboardPeriodAll => 'Tout';
+
+  @override
+  String get periodPrevious => 'Période précédente';
+
+  @override
+  String get periodNext => 'Période suivante';
+
+  @override
+  String get periodChoose => 'Choisir la période';
+
+  @override
+  String get periodLengthWeek => 'Semaine';
+
+  @override
+  String get periodLengthMonth => 'Mois';
+
+  @override
+  String get periodLengthQuarter => 'Trimestre';
+
+  @override
+  String get periodLengthYear => 'Année';
+
+  @override
+  String periodWeekLabel(int week, int year) {
+    return 'Semaine $week, $year';
+  }
 
   @override
   String get deltaComparisonPreviousWeek => 'semaine précédente';
@@ -2117,6 +3076,31 @@ class AppLocalizationsFr extends AppLocalizations {
   String get expenseLabel => 'Dépense';
 
   @override
+  String get tallyIntoJars => 'Dans les tirelires';
+
+  @override
+  String tallyPaymentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count paiements',
+      one: '1 paiement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tallyJarMoveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mouvements',
+      one: '1 mouvement',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get transactionTypeDeposit => 'Dépôt';
 
   @override
@@ -2139,13 +3123,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String transactionPageSizeValue(int count) {
     return '$count par page';
   }
-
-  @override
-  String get defaultPeriod => 'Default period';
-
-  @override
-  String get defaultPeriodDescription =>
-      'Applied when opening the dashboard, expenses, income, transfers, and transactions.';
 
   @override
   String get customDateRange => 'Plage personnalisée';
@@ -2239,112 +3216,113 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mcpStatusStarting => 'Démarrage…';
 
   @override
-  String get mcpStatusNoKeys => 'No agent keys yet, so the server is idle';
+  String get mcpStatusNoKeys =>
+      'Aucune clé d\'agent pour l\'instant, le serveur est inactif';
 
   @override
-  String get mcpAgentKeys => 'Agent keys';
+  String get mcpAgentKeys => 'Clés d\'agent';
 
   @override
   String get mcpAgentKeysHint =>
-      'Agents authenticate with a FireRaccoon key, not your Firefly III token. Each key acts as the person who created it.';
+      'Les agents s\'authentifient avec une clé FireRaccoon, pas avec votre jeton Firefly III. Chaque clé agit au nom de la personne qui l\'a créée.';
 
   @override
-  String get mcpNoAgentKeys => 'No agent keys yet';
+  String get mcpNoAgentKeys => 'Aucune clé d\'agent';
 
   @override
-  String get mcpCreateKey => 'Create key';
+  String get mcpCreateKey => 'Créer une clé';
 
   @override
-  String get mcpKeyLabel => 'Label';
+  String get mcpKeyLabel => 'Libellé';
 
   @override
   String get mcpKeyLabelHint => 'Claude Desktop';
 
   @override
-  String get mcpKeyIssuedTitle => 'Copy your agent key';
+  String get mcpKeyIssuedTitle => 'Copiez votre clé d\'agent';
 
   @override
-  String get mcpForgetKey => 'Forget this key';
+  String get mcpForgetKey => 'Oublier cette clé';
 
   @override
-  String get mcpPickKeyTitle => 'Which key should it use?';
+  String get mcpPickKeyTitle => 'Quelle clé utiliser ?';
 
   @override
-  String get mcpWithoutKey => 'Without a key';
+  String get mcpWithoutKey => 'Sans clé';
 
   @override
-  String get mcpShowKey => 'Show key';
+  String get mcpShowKey => 'Afficher la clé';
 
   @override
   String get mcpKeyNotRecoverable =>
-      'This key was created before keys could be read back. Revoke it and create a new one.';
+      'Cette clé a été créée avant que les clés puissent être relues. Révoquez-la et créez-en une nouvelle.';
 
   @override
   String get mcpKeyIssuedBody =>
-      'Paste this into your MCP client as initialize.params.apiKey, or set FIRERACCOON_API_KEY. You can reopen it later from this list.';
+      'Collez ceci dans votre client MCP comme initialize.params.apiKey, ou définissez FIRERACCOON_API_KEY. Vous pourrez la rouvrir plus tard depuis cette liste.';
 
   @override
-  String get mcpCopyKey => 'Copy';
+  String get mcpCopyKey => 'Copier';
 
   @override
-  String get mcpKeyCopied => 'Agent key copied';
+  String get mcpKeyCopied => 'Clé d\'agent copiée';
 
   @override
-  String get mcpRevokeKey => 'Revoke';
+  String get mcpRevokeKey => 'Révoquer';
 
   @override
-  String get mcpRevokeKeyTitle => 'Revoke agent key?';
+  String get mcpRevokeKeyTitle => 'Révoquer la clé d\'agent ?';
 
   @override
   String mcpRevokeKeyBody(String label) {
-    return '$label stops working immediately and its open connections drop.';
+    return '$label cesse de fonctionner immédiatement et ses connexions ouvertes sont coupées.';
   }
 
   @override
   String mcpKeyCreatedAt(String date) {
-    return 'Created $date';
+    return 'Créée le $date';
   }
 
   @override
   String mcpKeyRevokedAt(String date) {
-    return 'Revoked $date';
+    return 'Révoquée le $date';
   }
 
   @override
-  String get mcpServerCredentials => 'MCP server credentials';
+  String get mcpServerCredentials => 'Identifiants du serveur MCP';
 
   @override
-  String get mcpAddress => 'Address';
+  String get mcpAddress => 'Adresse';
 
   @override
-  String get mcpNotRunning => 'Not running';
+  String get mcpNotRunning => 'Arrêté';
 
   @override
-  String get mcpAuthParameter => 'Auth parameter';
+  String get mcpAuthParameter => 'Paramètre d\'authentification';
 
   @override
   String get mcpTransportLabel => 'Transport';
 
   @override
-  String get mcpTransportTcp => 'TCP (localhost only)';
+  String get mcpTransportTcp => 'TCP (localhost uniquement)';
 
   @override
-  String get mcpCopyConnection => 'Copy connection details';
+  String get mcpCopyConnection => 'Copier les détails de connexion';
 
   @override
-  String get mcpConnectionCopied => 'Connection details copied';
+  String get mcpConnectionCopied => 'Détails de connexion copiés';
 
   @override
   String mcpKeyLastUsedAt(String date) {
-    return 'Last used $date';
+    return 'Dernière utilisation le $date';
   }
 
   @override
-  String get mcpKeyNeverUsed => 'Never used';
+  String get mcpKeyNeverUsed => 'Jamais utilisée';
 
   @override
   String mcpKeyOwner(String name, String role) {
-    return 'Acts as $name ($role)';
+    return 'Agit comme $name ($role)';
   }
 
   @override
@@ -2358,6 +3336,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get budgetLabel => 'Budget';
+
+  @override
+  String addedAt(String time) {
+    return 'Ajouté $time';
+  }
+
+  @override
+  String budgetLeftHelper(String budget, String amount) {
+    return '$budget, reste $amount';
+  }
+
+  @override
+  String budgetOverHelper(String budget, String amount) {
+    return '$budget, dépassé de $amount';
+  }
+
+  @override
+  String budgetLeftHint(String budget, String amount, int days, String perDay) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '1 jour',
+    );
+    return 'Il reste $amount sur $budget pour $_temp0. Soit environ $perDay par jour.';
+  }
 
   @override
   String get piggyBank => 'Piggy bank';
@@ -2537,6 +3541,85 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noLiabilitiesFound => 'No liabilities found.';
+
+  @override
+  String get liabilityOwe => 'Vous devez';
+
+  @override
+  String get liabilityPaidBack => 'Déjà remboursé';
+
+  @override
+  String get liabilityLimit => 'Plafond';
+
+  @override
+  String liabilityPaidInFullStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Intégralement payé $count mois de suite',
+      one: 'Intégralement payé 1 mois de suite',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String liabilityPaidBackOf(String percent, String total) {
+    return '$percent % de $total remboursés';
+  }
+
+  @override
+  String liabilityInterestAbout(String rate) {
+    return 'Environ $rate d\'intérêts';
+  }
+
+  @override
+  String get liabilityExtraTitle => 'Payer un peu plus chaque mois';
+
+  @override
+  String liabilityBaselineNote(String amount) {
+    return 'Calculé à $amount par mois sur dix ans';
+  }
+
+  @override
+  String get liabilityPaidOff => 'Remboursé en';
+
+  @override
+  String get liabilityInterestLeft => 'Intérêts restant à payer';
+
+  @override
+  String get liabilitySoonerBy => 'Plus tôt de';
+
+  @override
+  String get liabilityNeverPaidOff => 'Pas à ce rythme';
+
+  @override
+  String liabilityYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ans',
+      one: '1 an',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String liabilityMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mois',
+      one: '1 mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get liabilityYearByYear => 'Ce qui reste, année par année';
+
+  @override
+  String get liabilityNoRate =>
+      'Ajoutez un taux d\'intérêt pour voir un plan de remboursement.';
 
   @override
   String get liabilityType => 'Liability type';
@@ -3136,9 +4219,35 @@ class AppLocalizationsFr extends AppLocalizations {
   String get historySectionOlder => 'Plus ancien';
 
   @override
+  String get historyStateUndone => 'Annulé';
+
+  @override
+  String get historyStateLatest => 'Dernier';
+
+  @override
+  String get historyYouAreHere => 'Vous êtes ici';
+
+  @override
   String historyEntriesCount(int count, int limit) {
     return '$count / $limit';
   }
+
+  @override
+  String get historyUndoExplainer =>
+      'Vous avez changé d\'avis ? Annuler revient en arrière pas à pas, même après un redémarrage. Rétablir avance à nouveau.';
+
+  @override
+  String historyKeepLimitTitle(int count) {
+    return 'Conservation des $count dernières modifications';
+  }
+
+  @override
+  String historyKeepLimitStored(int count) {
+    return '$count enregistrées pour l\'instant. Modifiez la limite dans Paramètres.';
+  }
+
+  @override
+  String get historyOpenSettings => 'Ouvrir les paramètres';
 
   @override
   String get undoActionTypeThemeMode => 'Mode du thème';
@@ -3269,47 +4378,49 @@ class AppLocalizationsFr extends AppLocalizations {
   String get missingAmount => 'Veuillez saisir un montant.';
 
   @override
-  String get numberFormat => 'Number format';
+  String get numberFormat => 'Format des nombres';
 
   @override
-  String get dateFormat => 'Date format';
+  String get dateFormat => 'Format des dates';
 
   @override
-  String get followsLanguage => 'Follows the language';
+  String get followsLanguage => 'Suit la langue';
 
   @override
   String get formattingDescription =>
-      'How amounts and dates are written, which is a separate choice from the language the app is in.';
+      'Comment les montants et les dates s\'écrivent, indépendamment de la langue de l\'application.';
 
   @override
-  String get selectNumberFormat => 'Number format';
+  String get selectNumberFormat => 'Format des nombres';
 
   @override
-  String get selectDateFormat => 'Date format';
+  String get selectDateFormat => 'Format des dates';
 
   @override
-  String get recentProblems => 'Recent problems';
+  String get recentProblems => 'Problèmes récents';
 
   @override
   String get recentProblemsDescription =>
-      'What has failed since this app started, newest last. Nothing here leaves the device until you copy it.';
+      'Ce qui a échoué depuis le lancement de l\'application, le plus récent en dernier. Rien ne quitte l\'appareil tant que vous ne le copiez pas.';
 
   @override
-  String get noRecentProblems => 'Nothing has failed since this app started.';
+  String get noRecentProblems =>
+      'Rien n\'a échoué depuis le lancement de l\'application.';
 
   @override
-  String get copyProblems => 'Copy';
+  String get copyProblems => 'Copier';
 
   @override
-  String get clearProblems => 'Clear';
+  String get clearProblems => 'Effacer';
 
   @override
   String problemsCopied(int count) {
-    return 'Copied $count lines.';
+    return '$count lignes copiées.';
   }
 
   @override
-  String get missingForeignAmount => 'Please enter the foreign amount.';
+  String get missingForeignAmount =>
+      'Veuillez saisir le montant en devise étrangère.';
 
   @override
   String get missingAccounts =>
@@ -3375,7 +4486,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get selectUserSubtitle =>
-      'Choisissez le profil à utiliser. Aucun mot de passe tant que la connexion n\'est pas exigée.';
+      'Choisissez le profil à utiliser. Les personnes avec un mot de passe doivent le saisir.';
+
+  @override
+  String enterPersonPassword(String name) {
+    return 'Mot de passe de $name';
+  }
 
   @override
   String get assignPerson => 'Personne liée';
@@ -3390,14 +4506,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get changePassword => 'Changer le mot de passe';
 
   @override
-  String get setPassword => 'Set password';
+  String get setPassword => 'Définir le mot de passe';
 
   @override
-  String get clearPassword => 'Remove password';
+  String get clearPassword => 'Supprimer le mot de passe';
 
   @override
   String get passwordOptionalHint =>
-      'Optional. Leave blank to skip. Required only if login with password is enabled.';
+      'Facultatif. Laissez vide pour ignorer. Requis uniquement si la connexion par mot de passe est activée.';
 
   @override
   String get currentPassword => 'Mot de passe actuel';
@@ -3430,6 +4546,12 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get loginInvalidCredentials =>
       'Nom d\'utilisateur ou mot de passe incorrect.';
+
+  @override
+  String get signInWithPassword => 'Se connecter avec un mot de passe';
+
+  @override
+  String get backToProfiles => 'Retour aux profils';
 
   @override
   String get passwordTooWeak =>
@@ -3486,7 +4608,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get passwordChanged => 'Mot de passe mis à jour.';
 
   @override
-  String get passwordCleared => 'Password removed.';
+  String get passwordCleared => 'Mot de passe supprimé.';
 
   @override
   String get deleteUserConfirmTitle => 'Supprimer l\'utilisateur';
@@ -3523,173 +4645,175 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le déverrouillage biométrique a été annulé ou a échoué.';
 
   @override
-  String get peopleMissingPasswordsTitle => 'Passwords required';
+  String get peopleMissingPasswordsTitle => 'Mots de passe requis';
 
   @override
   String peopleMissingPasswordsMessage(String names) {
-    return 'Set a password for these people before enabling login with password: $names.';
+    return 'Définissez un mot de passe pour ces personnes avant d\'activer la connexion par mot de passe : $names.';
   }
 
   @override
-  String get hasPassword => 'Password set';
+  String get hasPassword => 'Mot de passe défini';
 
   @override
-  String get noPasswordSet => 'No password';
+  String get noPasswordSet => 'Aucun mot de passe';
 
   @override
-  String get cropAvatarTitle => 'Adjust photo';
+  String get cropAvatarTitle => 'Ajuster la photo';
 
   @override
-  String get saveAvatar => 'Save photo';
+  String get saveAvatar => 'Enregistrer la photo';
 
   @override
-  String get chooseAvatar => 'Profile picture';
+  String get chooseAvatar => 'Photo de profil';
 
   @override
-  String get uploadAvatar => 'Upload photo';
+  String get uploadAvatar => 'Importer une photo';
 
   @override
-  String get avatarPresets => 'Raccoon presets';
+  String get avatarPresets => 'Raccoons prédéfinis';
 
   @override
-  String get avatarTooSmall => 'Image is too small (minimum 10 KB).';
+  String get avatarTooSmall => 'L\'image est trop petite (minimum 10 Ko).';
 
   @override
-  String get avatarTooLarge => 'Image is too large (maximum 5 MB).';
+  String get avatarTooLarge => 'L\'image est trop grande (maximum 5 Mo).';
 
   @override
   String get avatarInvalidFormat =>
-      'Could not read image. Use a JPG or PNG file.';
+      'Impossible de lire l\'image. Utilisez un fichier JPG ou PNG.';
 
   @override
-  String get personAppearance => 'Appearance';
+  String get personAppearance => 'Apparence';
 
   @override
-  String get personLanguage => 'Language';
+  String get personLanguage => 'Langue';
 
   @override
-  String get allPeople => 'All People';
+  String get allPeople => 'Toutes les personnes';
 
   @override
-  String get filterByPersonTooltip => 'Filter by Person';
+  String get filterByPersonTooltip => 'Filtrer par personne';
 
   @override
-  String get peopleAndOwnership => 'People';
+  String get peopleAndOwnership => 'Personnes';
 
   @override
   String get peopleAndOwnershipSubtitle =>
-      'Profiles, roles, passwords, and account ownership';
+      'Profils, rôles, mots de passe et propriété des comptes';
 
   @override
-  String get addPerson => 'Add Person';
+  String get addPerson => 'Ajouter une personne';
 
   @override
-  String get editPerson => 'Edit Person';
+  String get editPerson => 'Modifier la personne';
 
   @override
-  String get deletePerson => 'Delete Person';
+  String get deletePerson => 'Supprimer la personne';
 
   @override
   String get cannotDeleteOnlyAdmin =>
-      'Cannot delete the only admin. Promote someone else first.';
+      'Impossible de supprimer le seul administrateur. Promouvez d\'abord quelqu\'un d\'autre.';
 
   @override
   String get cannotDemoteOnlyAdmin =>
-      'Cannot demote the only admin. Promote someone else first.';
+      'Impossible de rétrograder le seul administrateur. Promouvez d\'abord quelqu\'un d\'autre.';
 
   @override
-  String get personName => 'Person Name';
+  String get personName => 'Nom de la personne';
 
   @override
-  String get selectOwners => 'Assign Owners';
+  String get selectOwners => 'Attribuer les propriétaires';
 
   @override
-  String get customSplit => 'Custom Percentage Split';
+  String get customSplit => 'Répartition personnalisée en pourcentage';
 
   @override
-  String get accountAssignments => 'Account Assignments & Split Ratios';
+  String get accountAssignments =>
+      'Attribution des comptes et ratios de répartition';
 
   @override
-  String get colorBadge => 'Color Badge';
+  String get colorBadge => 'Pastille de couleur';
 
   @override
-  String get settingsBackup => 'Backup & restore';
+  String get settingsBackup => 'Sauvegarde et restauration';
 
   @override
-  String get exportSettingsDisclosureTitle => 'What goes into the file?';
+  String get exportSettingsDisclosureTitle => 'Que contient le fichier ?';
 
   @override
   String get exportSettingsDisclosure =>
-      'INCLUDED:\n• People, their roles, and account assignments\n• Account classifications, layout, and preferences\n• Prognosis settings and the Firefly URL\n\nNOT INCLUDED:\n• MCP agent keys. They never leave this device, so an agent needs a key issued where it will run.\n• Your Firefly data itself: accounts, transactions, budgets. That stays in Firefly III.\n• Custom profile photos and biometric unlock\n• The Firefly API token and password hashes, unless you set a backup passphrase on the next screen, which seals them into the file';
+      'INCLUS :\n• Les personnes, leurs rôles et l\'attribution des comptes\n• La classification des comptes, la mise en page et les préférences\n• Les réglages de prévision et l\'URL de Firefly\n\nNON INCLUS :\n• Les clés d\'agent MCP. Elles ne quittent jamais cet appareil, donc un agent a besoin d\'une clé émise là où il s\'exécute.\n• Vos données Firefly elles-mêmes : comptes, transactions, budgets. Elles restent dans Firefly III.\n• Les photos de profil personnalisées et le déverrouillage biométrique\n• Le jeton d\'API Firefly et les empreintes de mots de passe, sauf si vous définissez une phrase secrète de sauvegarde à l\'écran suivant, qui les scelle dans le fichier';
 
   @override
-  String get exportSettingsContinue => 'Export';
+  String get exportSettingsContinue => 'Exporter';
 
   @override
-  String get exportSettings => 'Export settings';
+  String get exportSettings => 'Exporter les réglages';
 
   @override
   String get exportSettingsDescription =>
-      'Saves people and their roles, account assignments and classifications, layout, preferences, prognosis settings, and the Firefly URL to a JSON file.\n\nLeft out: MCP agent keys, which never leave this device; your Firefly data itself (accounts, transactions, budgets), which stays in Firefly III; custom profile photos; and biometric unlock. The Firefly API token and password hashes are only included if you set a backup passphrase, which encrypts them.';
+      'Enregistre les personnes et leurs rôles, l\'attribution et la classification des comptes, la mise en page, les préférences, les réglages de prévision et l\'URL de Firefly dans un fichier JSON.\n\nNon inclus : les clés d\'agent MCP, qui ne quittent jamais cet appareil ; vos données Firefly elles-mêmes (comptes, transactions, budgets), qui restent dans Firefly III ; les photos de profil personnalisées ; et le déverrouillage biométrique. Le jeton d\'API Firefly et les empreintes de mots de passe ne sont inclus que si vous définissez une phrase secrète de sauvegarde, qui les chiffre.';
 
   @override
-  String get importSettings => 'Import settings';
+  String get importSettings => 'Importer les réglages';
 
   @override
   String get importSettingsDescription =>
-      'Replaces what is on this device with a previously exported file: people and their roles, account assignments and classifications, layout, preferences, prognosis settings, and the Firefly connection if the file has one.\n\nDeletes MCP agent keys whose owner no longer exists afterwards. A key created before People were set up belongs to \"this device\", so importing people removes it and any agent using it stops working.\n\nDoes not restore custom profile photos or biometric unlock. Password login stays off unless the file carries portable password hashes and you enter its passphrase.';
+      'Remplace le contenu de cet appareil par un fichier exporté précédemment : personnes et leurs rôles, attribution et classification des comptes, mise en page, préférences, réglages de prévision, et connexion Firefly si le fichier en contient une.\n\nSupprime ensuite les clés d\'agent MCP dont le propriétaire n\'existe plus. Une clé créée avant la configuration des personnes appartient à « cet appareil » : importer des personnes la supprime, et tout agent qui l\'utilise cesse de fonctionner.\n\nNe restaure pas les photos de profil personnalisées ni le déverrouillage biométrique. La connexion par mot de passe reste désactivée sauf si le fichier contient des empreintes de mots de passe portables et que vous saisissez sa phrase secrète.';
 
   @override
-  String get importSettingsConfirmTitle => 'Overwrite settings?';
+  String get importSettingsConfirmTitle => 'Écraser les réglages ?';
 
   @override
   String get importSettingsConfirmMessage =>
-      'REPLACED on this device:\n• People, their roles, and account assignments\n• Account classifications\n• Layout: side menu, columns, view mode, row density\n• Theme, language, dashboard period, page size, write-ahead days, undo limit\n• Prognosis settings\n• The Firefly connection, if the file carries one\n\nDELETED:\n• MCP agent keys whose owner no longer exists afterwards. A key created before People were set up belongs to \"this device\" and will be removed, so any agent using it stops working and needs a new key.\n\nNOT RESTORED:\n• Custom profile photos and biometric unlock\n• Password login, unless the file carries portable password hashes and you enter its passphrase';
+      'REMPLACÉ sur cet appareil :\n• Les personnes, leurs rôles et l\'attribution des comptes\n• La classification des comptes\n• La mise en page : menu latéral, colonnes, mode d\'affichage, densité des lignes\n• Thème, langue, période du tableau de bord, taille de page, jours d\'avance d\'écriture, limite d\'annulation\n• Les réglages de prévision\n• La connexion Firefly, si le fichier en contient une\n\nSUPPRIMÉ :\n• Les clés d\'agent MCP dont le propriétaire n\'existe plus. Une clé créée avant la configuration des personnes appartient à « cet appareil » et sera supprimée : tout agent qui l\'utilise cesse de fonctionner et a besoin d\'une nouvelle clé.\n\nNON RESTAURÉ :\n• Les photos de profil personnalisées et le déverrouillage biométrique\n• La connexion par mot de passe, sauf si le fichier contient des empreintes de mots de passe portables et que vous saisissez sa phrase secrète';
 
   @override
-  String get backupPassphraseExportTitle => 'Protect backup';
+  String get backupPassphraseExportTitle => 'Protéger la sauvegarde';
 
   @override
   String get backupPassphraseExportMessage =>
-      'Choose a passphrase to encrypt the Firefly API token and password hashes in this file. You will need the same passphrase to import.';
+      'Choisissez une phrase secrète pour chiffrer le jeton d\'API Firefly et les empreintes de mots de passe de ce fichier. La même phrase sera nécessaire à l\'import.';
 
   @override
-  String get backupPassphraseImportTitle => 'Unlock backup';
+  String get backupPassphraseImportTitle => 'Déverrouiller la sauvegarde';
 
   @override
   String get backupPassphraseImportMessage =>
-      'Enter the passphrase used when this settings file was exported.';
+      'Saisissez la phrase secrète utilisée lors de l\'export de ce fichier de réglages.';
 
   @override
-  String get backupPassphrase => 'Backup passphrase';
+  String get backupPassphrase => 'Phrase secrète de sauvegarde';
 
   @override
-  String get backupPassphraseRequired => 'Enter the backup passphrase.';
+  String get backupPassphraseRequired =>
+      'Saisissez la phrase secrète de sauvegarde.';
 
   @override
-  String get backupPassphraseShow => 'Show passphrase';
+  String get backupPassphraseShow => 'Afficher la phrase secrète';
 
   @override
-  String get backupPassphraseHide => 'Hide passphrase';
+  String get backupPassphraseHide => 'Masquer la phrase secrète';
 
   @override
   String settingsExportedTo(String path) {
-    return 'Settings exported to $path';
+    return 'Réglages exportés vers $path';
   }
 
   @override
-  String get settingsImported => 'Settings imported.';
+  String get settingsImported => 'Réglages importés.';
 
   @override
   String settingsImportFailed(String error) {
-    return 'Could not import settings: $error';
+    return 'Impossible d\'importer les réglages : $error';
   }
 
   @override
-  String get settingsExportSubject => 'FireRaccoon settings';
+  String get settingsExportSubject => 'Réglages FireRaccoon';
 
   @override
-  String get settingsExportText => 'FireRaccoon settings backup';
+  String get settingsExportText => 'Sauvegarde des réglages FireRaccoon';
 
   @override
   String get recordedBalance => 'Enregistré';
@@ -4185,12 +5309,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String statsQuarterLabel(int quarter, int year) {
-    final intl.NumberFormat yearNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String yearString = yearNumberFormat.format(year);
-
-    return 'T$quarter $yearString';
+    return 'T$quarter $year';
   }
 
   @override
@@ -4248,4 +5367,1040 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get statsMerged => 'Fusionnés';
+
+  @override
+  String get sidebarMoveUp => 'Monter';
+
+  @override
+  String get sidebarMoveDown => 'Descendre';
+
+  @override
+  String get sidebarHide => 'Masquer';
+
+  @override
+  String get sidebarCustomize => 'Personnaliser la barre latérale';
+
+  @override
+  String sidebarHidden(String name) {
+    return '$name masqué';
+  }
+
+  @override
+  String sidebarFoldSection(String name) {
+    return 'Replier $name';
+  }
+
+  @override
+  String sidebarUnfoldSection(String name) {
+    return 'Déplier $name';
+  }
+
+  @override
+  String get mainAccounts => 'Comptes principaux';
+
+  @override
+  String get mainAccountsSubtitle =>
+      'Les comptes dont partent l\'aperçu, À venir et les statistiques';
+
+  @override
+  String get mainAccountsDefaultHint =>
+      'Aucun choisi pour l\'instant, on prend votre compte par défaut';
+
+  @override
+  String mainAccountsCombined(int count) {
+    return 'Comptes principaux ($count)';
+  }
+
+  @override
+  String get mainAccountsNoneToPick =>
+      'Aucun compte d\'actif visible pour l\'instant';
+
+  @override
+  String get mainAccountsOtherPersonHint =>
+      'Seule la personne connectée ou un administrateur peut les modifier';
+
+  @override
+  String get debtFreeTitle => 'Date sans dette pour toutes les dettes';
+
+  @override
+  String get debtFreeBudgetLabel => 'Budget mensuel pour les dettes';
+
+  @override
+  String debtFreeBudgetHint(String amount) {
+    return 'Suggéré : $amount par mois, les paiements habituels des 3 derniers mois';
+  }
+
+  @override
+  String get debtFreeBudgetReset => 'Utiliser la suggestion';
+
+  @override
+  String get debtFreeAvalanche => 'Intérêt le plus élevé d\'abord';
+
+  @override
+  String get debtFreeSnowball => 'Plus petit solde d\'abord';
+
+  @override
+  String get debtFreeAvalancheShort => 'Intérêt d\'abord';
+
+  @override
+  String get debtFreeSnowballShort => 'Solde d\'abord';
+
+  @override
+  String get debtFreeRecommended => 'Recommandé';
+
+  @override
+  String get debtFreeBy => 'Sans dette en';
+
+  @override
+  String get debtFreeInterest => 'Intérêts totaux';
+
+  @override
+  String get debtFreeDebtsTitle => 'Dettes';
+
+  @override
+  String get debtFreeAddRate => 'Ajoutez un taux d\'intérêt';
+
+  @override
+  String get debtFreeBelowMinimums =>
+      'Ce budget ne couvre pas toutes les mensualités minimales, les dettes ne seront donc jamais remboursées.';
+
+  @override
+  String liabilityFixedRateEnds(String date) {
+    return 'Taux fixe jusqu\'au $date';
+  }
+
+  @override
+  String liabilityFixedRatePayment(
+    String now,
+    String rate,
+    String after,
+    String change,
+  ) {
+    return 'Actuellement $now par mois. À $rate ensuite : $after ($change par mois).';
+  }
+
+  @override
+  String get liabilityFixedRateEndsLabel => 'Fin du taux fixe';
+
+  @override
+  String get liabilityFixedRateAfterLabel => 'Taux après (%)';
+
+  @override
+  String get liabilityFixedRateNotSet => 'Non défini';
+
+  @override
+  String get liabilityFixedRateClear => 'Effacer';
+
+  @override
+  String cardPaymentExpected(String amount, String date, String account) {
+    return 'Paiement prévu de $amount le $date depuis $account';
+  }
+
+  @override
+  String cardPaymentNothingYet(String account) {
+    return 'Rien à payer pour l\'instant depuis $account';
+  }
+
+  @override
+  String get cardPaymentChoose => 'Choisissez le compte qui paie cette carte';
+
+  @override
+  String get cardPaymentChange => 'Modifier';
+
+  @override
+  String get cardPaymentCount => 'Compter dans la prévision';
+
+  @override
+  String get cardPaymentPickTitle => 'Cette carte est payée depuis';
+
+  @override
+  String get cardPaymentMonthEnd =>
+      'Aucun jour de paiement n\'est défini, il tombe en fin de mois';
+
+  @override
+  String cardPaymentUpcomingRow(String card) {
+    return 'Paiement prévu vers $card';
+  }
+
+  @override
+  String get cardPaymentExpectedTag => 'Prévu';
+
+  @override
+  String get cardPaymentExpectedNotCounted => 'Prévu, non compté';
+
+  @override
+  String get recurrenceEndsOn => 'Se termine le';
+
+  @override
+  String get aheadIncomeEndsMarker => 'Fin';
+
+  @override
+  String aheadIncomeEndsLine(String name, String date) {
+    return '$name se termine le $date.';
+  }
+
+  @override
+  String aheadIncomeEndsRunwayLine(String name, String date, String months) {
+    return '$name se termine le $date. Ensuite, votre épargne couvre $months mois à votre rythme de dépenses habituel.';
+  }
+
+  @override
+  String get periodLengthPayCycle => 'Cycle de paie';
+
+  @override
+  String get paydayDay => 'Jour de paie';
+
+  @override
+  String get paydayDayDescription =>
+      'Le jour où votre salaire arrive. Un cycle de paie va du jour de paie à la veille du suivant. Un jour de paie tombant un week-end fait commencer le cycle le vendredi précédent.';
+
+  @override
+  String get jarGoalOnTrack => 'Dans les temps';
+
+  @override
+  String get jarGoalBehind => 'En retard';
+
+  @override
+  String get jarGoalAhead => 'En avance';
+
+  @override
+  String get jarGoalPassed => 'Date cible dépassée';
+
+  @override
+  String jarNeededPerMonth(String amount) {
+    return 'Nécessaire : $amount par mois';
+  }
+
+  @override
+  String jarPutInPerMonth(String amount) {
+    return 'Vous versez : $amount par mois';
+  }
+
+  @override
+  String jarReachingAtPace(String month) {
+    return 'Atteint à ce rythme : $month';
+  }
+
+  @override
+  String get fireTitle => 'Nombre FIRE';
+
+  @override
+  String get fireHint =>
+      'Le capital à investir pour vivre des rendements, d\'après vos dépenses des 12 derniers mois complets.';
+
+  @override
+  String get fireNumberLabel => 'Votre nombre FIRE';
+
+  @override
+  String fireProgress(String percent) {
+    return '$percent % du chemin';
+  }
+
+  @override
+  String fireAssetsLine(String amount) {
+    return '$amount investis et épargnés';
+  }
+
+  @override
+  String get fireAssetsNote =>
+      'Compte tous les comptes d\'actifs. Le logement et la retraite y sont inclus, car les comptes ne sont pas classés ainsi.';
+
+  @override
+  String get fireNoSpending =>
+      'Aucune dépense enregistrée sur 12 mois, donc aucun nombre à atteindre.';
+
+  @override
+  String fireYearsLine(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'Environ $years ans restants',
+      one: 'Environ 1 an restant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireYearsReached => 'Vous y êtes';
+
+  @override
+  String get fireYearsOver => 'Plus de 60 ans au rythme d\'épargne actuel';
+
+  @override
+  String get fireYearsNever => 'Hors de portée au rythme d\'épargne actuel';
+
+  @override
+  String fireYearsBasis(String rate) {
+    return 'Avec votre épargne des 12 derniers mois et un rendement réel de $rate %';
+  }
+
+  @override
+  String get fireSavingsRateTitle => 'Taux d\'épargne';
+
+  @override
+  String fireSavingsRateNow(String percent) {
+    return '$percent % le mois dernier';
+  }
+
+  @override
+  String get fireSavingsRateNone => 'Aucun revenu le mois dernier';
+
+  @override
+  String get fireSavingsRateHint =>
+      'Part des revenus conservée chaque mois, virements exclus.';
+
+  @override
+  String get fireWithdrawalRateLabel => 'Taux de retrait';
+
+  @override
+  String get fireRealReturnLabel => 'Rendement réel';
+
+  @override
+  String get scenarioTabScenarios => 'Scénarios';
+
+  @override
+  String get scenarioTitle => 'Scénarios à long terme';
+
+  @override
+  String get scenarioHint =>
+      'Superposez des changements à la situation actuelle et comparez jusqu\'à quatre trajectoires, sur un à dix ans.';
+
+  @override
+  String get scenarioYears => 'Années à venir';
+
+  @override
+  String scenarioYearsValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ans',
+      one: '1 an',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scenarioAdd => 'Ajouter un scénario';
+
+  @override
+  String get scenarioEmpty =>
+      'Enregistrez deux à quatre scénarios pour les comparer ici. Chacun est un ensemble de changements sur la situation actuelle.';
+
+  @override
+  String get scenarioBaseline => 'Situation actuelle';
+
+  @override
+  String get scenarioFull =>
+      'Quatre scénarios au maximum. Supprimez-en un pour en ajouter un autre.';
+
+  @override
+  String get scenarioNewTitle => 'Nouveau scénario';
+
+  @override
+  String get scenarioEditTitle => 'Modifier le scénario';
+
+  @override
+  String get scenarioChangesTitle => 'Changements';
+
+  @override
+  String get scenarioNoChanges =>
+      'Aucun changement pour l\'instant. Ce scénario correspond à la situation actuelle.';
+
+  @override
+  String get scenarioAddChange => 'Ajouter un changement';
+
+  @override
+  String get scenarioChangeTitle => 'Nouveau changement';
+
+  @override
+  String get scenarioChangeKind => 'Type';
+
+  @override
+  String get changeIncome => 'Changement de revenu';
+
+  @override
+  String get changeSpending => 'Changement de dépenses';
+
+  @override
+  String get changeOneOff => 'Montant ponctuel';
+
+  @override
+  String get changeNewLoan => 'Nouveau prêt';
+
+  @override
+  String get changeLoanRate => 'Changement de taux d\'un prêt';
+
+  @override
+  String get changeMonthlyAmount => 'Montant par mois';
+
+  @override
+  String get changeFromDate => 'À partir de';
+
+  @override
+  String get changeStartDate => 'Début';
+
+  @override
+  String get changeDate => 'Date';
+
+  @override
+  String get changeMonths => 'Mois (vide pour jusqu\'à la fin)';
+
+  @override
+  String get changeIncomeHint =>
+      'Négatif pour une baisse, comme un salaire réduit pendant un congé.';
+
+  @override
+  String get changeSpendingHint =>
+      'Dépense supplémentaire par mois. Saisissez un montant positif.';
+
+  @override
+  String get changeOneOffHint =>
+      'Négatif pour une sortie d\'argent, comme un apport immobilier.';
+
+  @override
+  String get changePrincipal => 'Montant emprunté';
+
+  @override
+  String get changeRate => 'Taux annuel (%)';
+
+  @override
+  String get changeTerm => 'Durée (mois)';
+
+  @override
+  String get changeLoan => 'Prêt';
+
+  @override
+  String get changeNewRate => 'Nouveau taux annuel (%)';
+
+  @override
+  String get changeNoLoans => 'Aucun prêt à renégocier.';
+
+  @override
+  String changeRecurringDetail(String amount, String from) {
+    return '$amount par mois à partir de $from';
+  }
+
+  @override
+  String changeRecurringDetailFor(String amount, String from, String months) {
+    return '$amount par mois à partir de $from pendant $months mois';
+  }
+
+  @override
+  String changeOneOffDetail(String amount, String date) {
+    return '$amount le $date';
+  }
+
+  @override
+  String changeNewLoanDetail(
+    String amount,
+    String rate,
+    String months,
+    String start,
+  ) {
+    return '$amount à $rate % sur $months mois à partir de $start';
+  }
+
+  @override
+  String changeLoanRateDetail(String account, String rate, String from) {
+    return '$account à $rate % à partir de $from';
+  }
+
+  @override
+  String get scenarioChartTitle => 'Patrimoine par scénario';
+
+  @override
+  String get scenarioColScenario => 'Scénario';
+
+  @override
+  String get scenarioColEnd => 'Patrimoine à la fin';
+
+  @override
+  String get scenarioColLowest => 'Solde principal le plus bas';
+
+  @override
+  String get scenarioColBelow => 'Mois sous le coussin';
+
+  @override
+  String get scenarioCushionMissing =>
+      'Définissez un coussin dans Ahead pour compter les mois en dessous.';
+
+  @override
+  String scenarioRowChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changements',
+      one: '1 changement',
+      zero: 'Aucun changement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scenarioNeedTwo => 'Ajoutez un second scénario pour comparer.';
+
+  @override
+  String get accessNow => 'Tout de suite';
+
+  @override
+  String get accessWithinDays => 'Sous quelques jours';
+
+  @override
+  String get accessLocked => 'Bloqué';
+
+  @override
+  String get accessNowHint => 'Compte courant, épargne et espèces';
+
+  @override
+  String get accessWithinDaysHint => 'Fonds et placements';
+
+  @override
+  String get accessLockedHint => 'Retraite et immobilier';
+
+  @override
+  String get accessSpeedTitle => 'À quelle vitesse l\'argent est accessible';
+
+  @override
+  String get accessSpeedField => 'Rapidité d’accès';
+
+  @override
+  String get accessSpeedAuto => 'Automatique';
+
+  @override
+  String get emergencyFundTitle => 'Fonds d\'urgence';
+
+  @override
+  String emergencyFundProgress(String months, int target) {
+    return '$months mois sur $target';
+  }
+
+  @override
+  String emergencyFundSaveAside(String amount, int target, String month) {
+    return 'Mettez $amount de côté par mois pour atteindre $target mois d’ici $month';
+  }
+
+  @override
+  String emergencyFundReached(int target) {
+    return 'Vous couvrez $target mois de dépenses essentielles.';
+  }
+
+  @override
+  String get emergencyFundSetUp =>
+      'Marquez des catégories essentielles dans les Réglages pour voir combien de mois votre argent couvre.';
+
+  @override
+  String get emergencySettingsSubtitle =>
+      'Catégories essentielles et nombre de mois visé';
+
+  @override
+  String emergencyTargetMonths(int count) {
+    return 'Objectif : $count mois';
+  }
+
+  @override
+  String get emergencyNoCategories => 'Aucune catégorie pour le moment';
+
+  @override
+  String get emergencyEssentialCategory =>
+      'Essentielle pour le fonds d\'urgence';
+
+  @override
+  String get emergencyEssentialCategoryHint =>
+      'Comptée dans les dépenses essentielles mensuelles';
+
+  @override
+  String get navWealth => 'Patrimoine';
+
+  @override
+  String get navWealthRaccoon => 'Compte du butin';
+
+  @override
+  String get wealthChartTitle => 'Patrimoine net au fil du temps';
+
+  @override
+  String get wealthMoveTitle => 'Épargné contre marché';
+
+  @override
+  String wealthChangeOverPeriod(String amount) {
+    return '$amount sur la période';
+  }
+
+  @override
+  String wealthMoveSentence(
+    String change,
+    String month,
+    String saved,
+    String market,
+  ) {
+    return '$change en $month : $saved épargnés, $market le marché.';
+  }
+
+  @override
+  String get wealthLegendCash => 'Liquidités';
+
+  @override
+  String get wealthLegendInvestments => 'Placements';
+
+  @override
+  String get wealthLegendHome => 'Logement';
+
+  @override
+  String get wealthLegendPension => 'Retraite';
+
+  @override
+  String get wealthLegendDebts => 'Dettes';
+
+  @override
+  String get wealthWaterfallStart => 'Début';
+
+  @override
+  String get wealthWaterfallSaved => 'Épargne';
+
+  @override
+  String get wealthWaterfallMarket => 'Marché';
+
+  @override
+  String get wealthWaterfallNow => 'Maintenant';
+
+  @override
+  String get wealthNoHistory =>
+      'Pas encore assez d\'historique de soldes pour cette période.';
+
+  @override
+  String get wealthNoMonthMove =>
+      'Il faut le mois précédent pour répartir la variation.';
+
+  @override
+  String get investmentValues => 'Valeurs du portefeuille';
+
+  @override
+  String investmentPaidIn(String amount) {
+    return 'Versé $amount';
+  }
+
+  @override
+  String get investmentHoldingColumn => 'Titre';
+
+  @override
+  String get investmentValueColumn => 'Valeur';
+
+  @override
+  String get investmentReturnColumn => 'Par rapport au versé';
+
+  @override
+  String get investmentImportAvanza => 'Importer l\'export Avanza';
+
+  @override
+  String get investmentUpdateValue => 'Mettre à jour la valeur';
+
+  @override
+  String get investmentImportTitle => 'Importer les titres';
+
+  @override
+  String investmentImportMessage(String count, String value, String delta) {
+    return '$count titres valant $value. Une variation de $delta sera enregistrée pour que le solde corresponde.';
+  }
+
+  @override
+  String get investmentPostChange => 'Enregistrer';
+
+  @override
+  String investmentImportFailed(String reason) {
+    return 'Ce fichier n\'est pas un export de titres Avanza : $reason';
+  }
+
+  @override
+  String get investmentNoHoldings =>
+      'Aucun titre importé. Importez un export Avanza ou mettez la valeur à jour.';
+
+  @override
+  String get investmentValueUpdated => 'Valeur mise à jour';
+
+  @override
+  String get investmentAlreadyAtValue => 'Le compte affiche déjà cette valeur';
+
+  @override
+  String get investmentNewValue => 'Nouvelle valeur';
+
+  @override
+  String get homeEquity => 'Valeur nette du logement';
+
+  @override
+  String get homeTrack => 'Suivre comme logement';
+
+  @override
+  String get homeStopTracking => 'Arrêter le suivi';
+
+  @override
+  String get homeSettings => 'Paramètres du logement';
+
+  @override
+  String get homeMortgage => 'Prêt immobilier';
+
+  @override
+  String get homeNoMortgage => 'Aucun prêt lié';
+
+  @override
+  String get homeAssociationDebt => 'Part de la dette de l\'association';
+
+  @override
+  String homeEquityAmount(String amount) {
+    return 'Valeur nette $amount';
+  }
+
+  @override
+  String get homeLoanPart => 'Prêt';
+
+  @override
+  String get homeAssociationPart => 'Association';
+
+  @override
+  String get homeYourPart => 'Votre part';
+
+  @override
+  String get currencyEffectTitle => 'Effet de change';
+
+  @override
+  String currencyEffectSpent(String amount) {
+    return 'Dépensé $amount';
+  }
+
+  @override
+  String currencyEffectReceived(String amount) {
+    return 'Reçu $amount';
+  }
+
+  @override
+  String currencyEffectRate(String amount) {
+    return 'Taux de change $amount';
+  }
+
+  @override
+  String currencyEffectFell(String currency, String percent, String primary) {
+    return 'Le $currency a perdu $percent % face au $primary sur la période.';
+  }
+
+  @override
+  String currencyEffectRose(String currency, String percent, String primary) {
+    return 'Le $currency a gagné $percent % face au $primary sur la période.';
+  }
+
+  @override
+  String currencyEffectSteady(String currency, String primary) {
+    return 'Le $currency est resté stable face au $primary sur la période.';
+  }
+
+  @override
+  String get currencyEffectUnavailable =>
+      'Aucun taux de change pour cette période : l\'effet de change est masqué.';
+
+  @override
+  String get navReview => 'Revue';
+
+  @override
+  String get reviewBankTitle => 'Les comptes correspondent à la banque';
+
+  @override
+  String get reviewBankClear => 'Tous les comptes correspondent';
+
+  @override
+  String reviewBankPending(int count) {
+    return '$count à vérifier';
+  }
+
+  @override
+  String reviewBankAttention(int count) {
+    return '$count diffèrent de la banque';
+  }
+
+  @override
+  String get reviewUncategorisedTitle => 'Opérations sans catégorie';
+
+  @override
+  String get reviewUncategorisedClear => 'Tout a une catégorie';
+
+  @override
+  String reviewUncategorisedCount(int count) {
+    return '$count à catégoriser';
+  }
+
+  @override
+  String get reviewShowTransactions => 'Voir les opérations';
+
+  @override
+  String get reviewUnusualTitle => 'Dépenses inhabituelles';
+
+  @override
+  String get reviewUnusualClear => 'Rien d’inhabituel';
+
+  @override
+  String reviewUnusualCount(int count) {
+    return '$count nettement au-dessus de l’habitude';
+  }
+
+  @override
+  String reviewUnusualLine(String amount, String payee, String usual) {
+    return '$amount chez $payee, d’habitude $usual';
+  }
+
+  @override
+  String get reviewBudgetsTitle => 'Bilan des budgets';
+
+  @override
+  String reviewBudgetsSummary(int onTrack, int counted) {
+    return '$onTrack sur $counted dans les clous';
+  }
+
+  @override
+  String get reviewBudgetsNone => 'Aucun budget n’avait de plafond';
+
+  @override
+  String get reviewLoading => 'Chargement…';
+
+  @override
+  String get reviewNetWorthTitle => 'Patrimoine net';
+
+  @override
+  String reviewNetWorthChange(String change) {
+    return '$change sur le mois';
+  }
+
+  @override
+  String get reviewCloseMonth => 'Clôturer le mois';
+
+  @override
+  String reviewClosedOn(String month, String date) {
+    return '$month clôturé le $date';
+  }
+
+  @override
+  String get reviewReopen => 'Rouvrir';
+
+  @override
+  String get reviewRecapTitle => 'Par rapport à l’habitude';
+
+  @override
+  String get recapShowAll => 'Tout afficher';
+
+  @override
+  String get recapShowFewer => 'Afficher moins';
+
+  @override
+  String get moreStatusReview => 'Vérifier le mois';
+
+  @override
+  String recapKept(String month, String amount) {
+    return '$month est bouclé. Vous avez gardé $amount.';
+  }
+
+  @override
+  String recapKeptBest(String month, String amount, String since) {
+    return '$month est bouclé. Vous avez gardé $amount, votre meilleur mois depuis $since !';
+  }
+
+  @override
+  String recapSpentMore(String month, String amount) {
+    return '$month est bouclé. Vous avez dépensé $amount de plus que ce qui est entré.';
+  }
+
+  @override
+  String get recapAboutUsual => 'Dans l’habitude';
+
+  @override
+  String get recapBestThisYear => 'Meilleur de l’année';
+
+  @override
+  String get recapNewThisMonth => 'Nouveau ce mois-ci';
+
+  @override
+  String recapMoreThanUsual(int percent) {
+    return '$percent % de plus que d’habitude';
+  }
+
+  @override
+  String recapLessThanUsual(int percent) {
+    return '$percent % de moins que d’habitude';
+  }
+
+  @override
+  String get recapEarlierMonth => 'Mois précédent';
+
+  @override
+  String get recapLaterMonth => 'Mois suivant';
+
+  @override
+  String get recapSwipeHint => 'Glissez pour les mois précédents';
+
+  @override
+  String ruleSuggestionPrompt(String payee, String category) {
+    return 'Vous avez classé $payee dans $category deux fois. Le faire à chaque fois ?';
+  }
+
+  @override
+  String get ruleSuggestionMake => 'En faire une règle';
+
+  @override
+  String get ruleSuggestionNotNow => 'Pas maintenant';
+
+  @override
+  String get ruleSuggestionStemLabel => 'Le nom contient';
+
+  @override
+  String ruleSuggestionCreated(String payee, String category) {
+    return 'Règle créée : $payee ira désormais dans $category.';
+  }
+
+  @override
+  String ruleSuggestionFailed(String error) {
+    return 'Impossible de créer la règle : $error';
+  }
+
+  @override
+  String get householdSplitTitle => 'Partage du foyer';
+
+  @override
+  String get householdSplitSubtitle =>
+      'Dépenses partagées, qui a payé et ce qui reste à rembourser';
+
+  @override
+  String get householdSplitSettings => 'Réglages du partage';
+
+  @override
+  String get householdSplitTagLabel => 'Étiquette partagée';
+
+  @override
+  String householdSplitRatioLabel(String name) {
+    return 'Part de $name';
+  }
+
+  @override
+  String get householdSplitRatioHint =>
+      'Poids relatifs : 60 et 40 donnent 60/40.';
+
+  @override
+  String get householdSplitMonthPrevious => 'Mois précédent';
+
+  @override
+  String get householdSplitMonthNext => 'Mois suivant';
+
+  @override
+  String householdSplitTotals(String paid, String share) {
+    return 'Payé $paid · part juste $share';
+  }
+
+  @override
+  String get householdSplitEmptyMonth => 'Aucune dépense partagée ce mois-ci.';
+
+  @override
+  String householdSplitPaidBy(String name) {
+    return 'Payé par $name';
+  }
+
+  @override
+  String get householdSplitNoPayer =>
+      'Pas de payeur : le compte n\'a pas de propriétaire';
+
+  @override
+  String householdSplitOwesYou(String name, String amount) {
+    return '$name vous doit $amount';
+  }
+
+  @override
+  String householdSplitYouOwe(String name, String amount) {
+    return 'Vous devez $amount à $name';
+  }
+
+  @override
+  String get householdSplitSettled => 'Tout est réglé. Rien à payer.';
+
+  @override
+  String get householdSplitSettleUp => 'Régler';
+
+  @override
+  String householdSplitSettleConfirmTitle(String name) {
+    return 'Régler avec $name ?';
+  }
+
+  @override
+  String householdSplitSettleConfirmBody(
+    String amount,
+    String from,
+    String to,
+  ) {
+    return 'Transfère $amount de $from vers $to, étiqueté settlement.';
+  }
+
+  @override
+  String householdSplitSettledSnack(String amount) {
+    return '$amount réglé.';
+  }
+
+  @override
+  String get householdSplitNoSettleAccount =>
+      'Aucun des deux n\'a de compte courant pour régler.';
+
+  @override
+  String get householdSplitSettleFailed =>
+      'Impossible d\'enregistrer le règlement.';
+
+  @override
+  String get householdSplitNeedsTwo =>
+      'Ajoutez une deuxième personne pour partager les frais.';
+
+  @override
+  String get importStatement => 'Importer un relevé';
+
+  @override
+  String get importStatementChooseFile => 'Choisir un export bancaire';
+
+  @override
+  String get importStatementAccount => 'Compte';
+
+  @override
+  String get importStatementNotRecognised =>
+      'FireRaccoon ne reconnaît pas ce fichier. Il lit les exports de Handelsbanken, Revolut, Bank Norwegian et Avanza.';
+
+  @override
+  String get importStatementAlreadyInFirefly => 'Déjà dans Firefly';
+
+  @override
+  String get importStatementNew => 'Nouveau';
+
+  @override
+  String importStatementLikePayee(String payee) {
+    return 'Comme $payee';
+  }
+
+  @override
+  String get importStatementNoSuggestion =>
+      'Aucun paiement similaire. Le texte de la banque est utilisé.';
+
+  @override
+  String importStatementCounts(int existing, int fresh) {
+    return '$existing déjà dans Firefly, $fresh nouvelles';
+  }
+
+  @override
+  String importStatementSkipped(int count) {
+    return '$count lignes écartées : en attente, autre devise ou illisibles';
+  }
+
+  @override
+  String importStatementAddNew(int count) {
+    return 'Ajouter $count';
+  }
+
+  @override
+  String importStatementAdded(int count) {
+    return '$count transactions ajoutées.';
+  }
+
+  @override
+  String importStatementStopped(int added, String error) {
+    return 'Arrêté après $added transactions : $error';
+  }
+
+  @override
+  String get importStatementNothingNew =>
+      'Chaque ligne de ce relevé est déjà dans Firefly.';
 }

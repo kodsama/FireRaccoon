@@ -24,6 +24,9 @@ import '../widgets/tight_rows_table_shell.dart';
 import '../widgets/transactions_expanded_panel.dart';
 import '../router/transactions_route.dart';
 import 'account_edit_dialog.dart';
+import 'accounts_detail_panel.dart';
+import '../providers/account_classification_provider.dart';
+import 'statement_import_dialog.dart';
 
 Widget _inactiveAccountBadge(BuildContext context) {
   final colors = context.colors;
@@ -161,6 +164,9 @@ mixin _AccountTransactionsPreview<T extends ConsumerStatefulWidget>
 class AccountListPanel extends ConsumerWidget {
   final List<Account> accounts;
   final String? expandedAccountName;
+
+  /// Account whose detail is open beside the list; its grid card gets the ring.
+  final String? selectedAccountName;
   final LocaleFormatting format;
   final String emptyLabel;
   final String emptyTransactionsLabel;
@@ -171,6 +177,7 @@ class AccountListPanel extends ConsumerWidget {
     super.key,
     required this.accounts,
     required this.expandedAccountName,
+    this.selectedAccountName,
     required this.format,
     required this.emptyLabel,
     required this.emptyTransactionsLabel,
@@ -196,6 +203,7 @@ class AccountListPanel extends ConsumerWidget {
               account: acc,
               prognosis: prognosis.forAccount(acc.id),
               isExpanded: expandedAccountName == acc.name,
+              isSelected: selectedAccountName == acc.name,
               format: format,
               emptyTransactionsLabel: emptyTransactionsLabel,
               onToggleExpand: () =>
@@ -268,6 +276,41 @@ class AccountListPanel extends ConsumerWidget {
     if (acc.type != 'asset' || !acc.active) return null;
     return () => context.go(
       TransactionsRoute.location(account: acc.name, reconcile: true),
+    );
+  }
+}
+
+/// The reconcile tile with the statement import beneath it, shown at the top of
+/// an asset account's expanded panel.
+class _AccountPanelActions extends StatelessWidget {
+  const _AccountPanelActions({
+    required this.account,
+    required this.currentBalance,
+    required this.format,
+  });
+
+  final Account account;
+  final double currentBalance;
+  final LocaleFormatting format;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _AccountReconcileTile(
+          account: account,
+          currentBalance: currentBalance,
+          format: format,
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: () =>
+              showStatementImportDialog(context: context, account: account),
+          icon: const Icon(LucideIcons.fileUp, size: 16),
+          label: Text(context.l10n.importStatement),
+        ),
+      ],
     );
   }
 }
@@ -347,6 +390,7 @@ class AccountEntityCard extends ConsumerStatefulWidget {
   final Account account;
   final AccountPrognosis? prognosis;
   final bool isExpanded;
+  final bool isSelected;
   final LocaleFormatting format;
   final String emptyTransactionsLabel;
   final VoidCallback onToggleExpand;
@@ -359,6 +403,7 @@ class AccountEntityCard extends ConsumerStatefulWidget {
     required this.account,
     required this.prognosis,
     required this.isExpanded,
+    this.isSelected = false,
     required this.format,
     required this.emptyTransactionsLabel,
     required this.onToggleExpand,
@@ -414,6 +459,7 @@ class _AccountEntityCardState extends ConsumerState<AccountEntityCard>
 
     return ExpandableEntityCard(
       expanded: widget.isExpanded,
+      highlighted: widget.isSelected,
       onToggleExpand: widget.onToggleExpand,
       width: 320,
       expandedChild: TransactionsExpandedPanel(
@@ -427,7 +473,7 @@ class _AccountEntityCardState extends ConsumerState<AccountEntityCard>
         onTransactionMutated: loadTransactions,
         onTransactionPatched: patchTransaction,
         headerWidget: (acc.type == 'asset' && acc.active)
-            ? _AccountReconcileTile(
+            ? _AccountPanelActions(
                 account: acc,
                 currentBalance: currentBalance,
                 format: widget.format,
@@ -435,21 +481,32 @@ class _AccountEntityCardState extends ConsumerState<AccountEntityCard>
             : null,
       ),
       header: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(10),
+                  width: 44,
+                  height: 44,
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: colors.iconBg,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(14),
                   ),
-                  child: Icon(LucideIcons.landmark, color: colors.iconFg),
+                  child: Icon(
+                    accountCategoryIcon(
+                      getCategoryForAccount(
+                        acc,
+                        ref.watch(accountClassificationProvider),
+                      ),
+                    ),
+                    size: 22,
+                    color: colors.iconFg,
+                  ),
                 ),
-                const SizedBox(width: 16),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -457,13 +514,13 @@ class _AccountEntityCardState extends ConsumerState<AccountEntityCard>
                       Text(
                         acc.name,
                         style: const TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 17,
                         ),
                       ),
                       Text(
                         localizedAccountRole(l10n, acc.role),
-                        style: TextStyle(color: colors.text3, fontSize: 12),
+                        style: TextStyle(color: colors.text2, fontSize: 14),
                       ),
                       () {
                         final peopleConfig = ref.watch(peopleSettingsProvider);
@@ -541,13 +598,13 @@ class _AccountEntityCardState extends ConsumerState<AccountEntityCard>
                 ),
               ],
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 20),
             _accountBalanceAmount(
               tooltip: l10n.tooltipAccountCurrentBalance,
               text: currentBalanceText,
               style: TextStyle(
-                fontFamily: 'Roboto Slab',
-                fontSize: 24,
+                fontFamily: AppTypography.figureFont,
+                fontSize: 26,
                 fontWeight: FontWeight.w700,
                 color: isPositive ? colors.text : colors.danger,
               ),
@@ -713,7 +770,7 @@ class _AccountEntityCompactRowState
         onTransactionMutated: loadTransactions,
         onTransactionPatched: patchTransaction,
         headerWidget: (acc.type == 'asset' && acc.active)
-            ? _AccountReconcileTile(
+            ? _AccountPanelActions(
                 account: acc,
                 currentBalance: currentBalance,
                 format: widget.format,
@@ -754,7 +811,7 @@ class _AccountEntityCompactRowState
                           tooltip: l10n.tooltipAccountCurrentBalance,
                           text: currentBalanceText,
                           style: TextStyle(
-                            fontFamily: 'Roboto Slab',
+                            fontFamily: AppTypography.figureFont,
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                             color: isPositive ? colors.text : colors.danger,
@@ -766,7 +823,7 @@ class _AccountEntityCompactRowState
                             tooltip: atDate.tooltip,
                             text: atDate.forecast,
                             style: TextStyle(
-                              fontFamily: 'Roboto Slab',
+                              fontFamily: AppTypography.figureFont,
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
                               color: widget.prognosis!.showWarning
@@ -780,7 +837,7 @@ class _AccountEntityCompactRowState
                               tooltip: l10n.tooltipRecordedBalance,
                               text: atDate.recorded!,
                               style: TextStyle(
-                                fontFamily: 'Roboto Slab',
+                                fontFamily: AppTypography.figureFont,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                                 color: colors.text3,
@@ -1071,7 +1128,7 @@ class _AccountEntityTightRowState extends ConsumerState<AccountEntityTightRow>
         onTransactionMutated: loadTransactions,
         onTransactionPatched: patchTransaction,
         headerWidget: (acc.type == 'asset' && acc.active)
-            ? _AccountReconcileTile(
+            ? _AccountPanelActions(
                 account: acc,
                 currentBalance: currentBalance,
                 format: widget.format,
@@ -1114,7 +1171,7 @@ class _AccountEntityTightRowState extends ConsumerState<AccountEntityTightRow>
                     tooltip: l10n.tooltipAccountCurrentBalance,
                     text: currentBalanceText,
                     style: TextStyle(
-                      fontFamily: 'Roboto Slab',
+                      fontFamily: AppTypography.figureFont,
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
                       color: isPositive ? colors.text : colors.danger,
@@ -1129,7 +1186,7 @@ class _AccountEntityTightRowState extends ConsumerState<AccountEntityTightRow>
                           tooltip: atDate.tooltip,
                           text: atDate.forecast,
                           style: TextStyle(
-                            fontFamily: 'Roboto Slab',
+                            fontFamily: AppTypography.figureFont,
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
                             color: widget.prognosis!.showWarning

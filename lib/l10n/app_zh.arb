@@ -9,6 +9,8 @@
   "navAccounts": "账户",
   "navTransactions": "交易",
   "navBudgets": "预算",
+  "navPayees": "收款方",
+  "navCategoriesTags": "分类和标签",
   "navSubscriptions": "订阅与定期",
   "navPiggyBanks": "存钱罐",
   "navLiabilities": "负债",
@@ -23,6 +25,10 @@
   "fireflyDisconnected": "Firefly III · 未连接",
   "fireflyConnectionChecking": "Firefly III · 检查中…",
   "settingsTitle": "设置",
+  "settingsSubtitle": "按你的喜好设置，并让它一直运转",
+  "makeItYours": "个性化设置",
+  "languageAndFormats": "语言和格式",
+  "historySection": "历史记录",
   "appVersion": "版本 {version}",
   "language": "语言",
   "selectLanguage": "选择语言",
@@ -70,6 +76,33 @@
   "appearance": "外观",
   "raccoonMode": "浣熊模式",
   "themeStyle": "主题样式",
+  "navGroupMoney": "你的钱",
+  "navGroupPlaces": "钱在哪里",
+  "navGroupTidy": "保持整洁",
+  "navTabHome": "首页",
+  "navTabActivity": "动态",
+  "navTabMore": "更多",
+  "moreNote": "其他内容都在这里。长按任意卡片，可将其固定到底部标签栏。",
+  "moreStatusLowPoint": "最低点 {amount}",
+  "moreStatusNet": "净值 {amount}",
+  "moreStatusOwe": "欠款 {amount}",
+  "moreStatusPutAside": "已存 {amount}",
+  "moreStatusBudgets": "{spent} / {budgeted}",
+  "moreStatusSubscriptions": "{count, plural, =1{1 个订阅} other{{count} 个订阅}}",
+  "moreStatusPayees": "{count, plural, =1{1 个收款方} other{{count} 个收款方}}",
+  "moreStatusCategories": "{categories} 个分类，{tags} 个标签",
+  "moreStatusHistory": "撤销和重做",
+  "moreStatusSettings": "格式、服务器、备份",
+  "navTabAdd": "添加交易",
+  "greetingMorning": "早上好",
+  "greetingAfternoon": "下午好",
+  "greetingEvening": "晚上好",
+  "addButton": "添加",
+  "textSize": "文字大小",
+  "textSizeSubtitle": "所有文字变大，布局会自动调整。",
+  "textSizeStandard": "标准",
+  "textSizeLarge": "大",
+  "textSizeLarger": "更大",
   "themeStyleSubtitle": "选择调色板、强调色和亮度。更改立即生效。",
   "systemDefault": "系统默认",
   "themeBrightness": "亮度",
@@ -162,8 +195,6 @@
       }
     }
   },
-  "snatchedFunds": "截获资金",
-  "burntCash": "燃烧现金",
   "stash": "藏匿",
   "snatched": "截获",
   "burnt": "燃烧",
@@ -266,6 +297,45 @@
   "saved": "储蓄",
   "cashFlow": "现金流",
   "whereMoneyGoes": "资金流向",
+  "moneyFlowTitle": "钱从哪里来，到哪里去",
+  "pulseSafeToSpend": "可放心花",
+  "pulsePerDay": "每天 {amount}",
+  "pulseUntil": "到 {date}，{days, plural, other{还有 {days} 天}}",
+  "pulseEverydayAccount": "日常账户",
+  "pulseSavedInJar": "储蓄罐里已存 {amount}",
+  "pulseSafeHero": "到 {date} 为止，每天可放心花 {amount}",
+  "pulseNextDays": "{days, plural, other{未来 {days} 天}}",
+  "pulseBudgets": "本月预算",
+  "pulseBudgetsOnTrack": "{total} 个中 {within} 个正常",
+  "pulseBudgetsOver": "{count, plural, other{{count} 个超出限额}}",
+  "pulseBudgetsAllWithin": "全部在限额内",
+  "pulseLowestPoint": "未来最低点",
+  "pulseLowestOn": "{date}",
+  "pulseBelowZeroOn": "从 {date} 起低于零",
+  "moneyFlowCameIn": "收入",
+  "moneyFlowWentOut": "支出",
+  "moneyFlowKept": "存下",
+  "moneyFlowFromReserves": "动用存款",
+  "moneyFlowEverythingElse": "其他",
+  "moneyFlowCameInFrom": "收入来源",
+  "moneyFlowWentOutTo": "支出去向",
+  "moneyFlowEmpty": "这段时间没有收入或支出。",
+  "moneyFlowSummary": "收入 {cameIn}，支出 {wentOut}。",
+  "moneyFlowEverything": "全部",
+  "moneyFlowShareIn": "占全部收入的{percent}%",
+  "moneyFlowShareOut": "占全部支出的{percent}%",
+  "moneyFlowShareKept": "收入中有{percent}%留了下来",
+  "moneyFlowLastSixMonths": "最近六个月",
+  "moneyFlowWhatIsInside": "明细",
+  "moneyFlowSeeTransactions": "查看{count}笔交易",
+  "moneyFlowSortTransactions": "整理{count}笔交易",
+  "moneyFlowAverageNote": "{count}笔，平均{average}",
+  "moneyFlowVsUsualSame": "与平时相当",
+  "moneyFlowVsUsualUp": "比平时多{percent}%",
+  "moneyFlowVsUsualDown": "比平时少{percent}%",
+  "moneyFlowVsPreviousSame": "与之前相当",
+  "moneyFlowVsPreviousUp": "比之前多{percent}%",
+  "moneyFlowVsPreviousDown": "比之前少{percent}%",
   "noSpendingThisMonth": "本月尚无支出",
   "recentActivity": "最近活动",
   "viewAll": "查看全部",
@@ -415,6 +485,26 @@
     }
   },
   "prognosisCurrentBalance": "当前余额",
+  "aheadTitle": "未来展望",
+  "aheadCushionTitle": "你的缓冲金",
+  "aheadCushionHint": "你不希望余额低于的底线。",
+  "aheadCushionBelow": "会跌破你的缓冲金",
+  "aheadCushionAbove": "保持在缓冲金之上",
+  "aheadCushionLine": "你的缓冲金,{amount}",
+  "aheadWhatIfTitle": "如果呢?",
+  "aheadWhatIfHint": "输入一个金额,看看曲线怎么变。不会保存。",
+  "aheadWhatIfAmount": "金额",
+  "aheadWhatIfSignHint": "支出请用负数。",
+  "aheadWhatIfOnce": "一次性",
+  "aheadWhatIfMonthly": "每月",
+  "aheadWhatIfResult": "最低点将是 {low},而不是 {base}。最终余额为 {end}。",
+  "aheadWhatIfClear": "清除",
+  "aheadJarsTitle": "正在存的存钱罐",
+  "aheadJarProgress": "已存 {saved},目标 {target}",
+  "aheadJarReadyBy": "{date}前存够",
+  "aheadCushionField": "缓冲金",
+  "prognosisLowestPoint": "最低点",
+  "prognosisWhereItEnds": "期末余额",
   "prognosisPredictedBalances": "预测余额",
   "noChangeVsLastMonth": "与上月相比无变化",
   "newActivityThisMonth": "本月新活动",
@@ -478,6 +568,71 @@
   },
   "name": "名称",
   "transactionsTitle": "交易",
+  "activityTitle": "动态",
+  "comingUpCount": "即将到来：{count}",
+  "needsCategoryChip": "需要分类",
+  "serverSetupTitle": "你好！我们来完成设置",
+  "serverSetupSubtitle": "三步之后 FireRaccoon 就可以使用了。",
+  "serverSetupStepFirefly": "1. Firefly III",
+  "serverSetupStepYou": "2. 你",
+  "serverSetupStepLock": "3. 加锁",
+  "serverSetupFireflyUrl": "Firefly III 地址",
+  "serverSetupTokenLabel": "Firefly 个人访问令牌",
+  "serverSetupTokenHint": "从 Firefly 的“选项”“个人资料”中粘贴",
+  "serverSetupAdminName": "管理员名称",
+  "serverSetupAdminPassword": "管理员密码",
+  "serverSetupAdminPasswordHint": "至少 10 个字符",
+  "serverSetupDataPassword": "数据密码",
+  "serverSetupDataPasswordHint": "用于加密此设备上的数据。请记下来，丢失后无法找回。",
+  "serverSetupSubmit": "创建管理员并连接",
+  "serverSetupInsecureTitle": "允许不安全的 HTTP",
+  "serverSetupInsecureHint": "仅适用于您自己网络中的服务器",
+  "serverShowPassword": "显示密码",
+  "serverHidePassword": "隐藏密码",
+  "serverUnlockUnreachable": "无法连接服务器：{error}",
+  "serverUnlockLockedTitle": "存储已锁定",
+  "serverUnlockLockedBody": "在此服务器上发现了加密数据。请在 Docker Compose（或 secrets）中将 DATA_PASSWORD 设为存储密码，然后重启容器。之后用户只需用自己的账户密码登录。",
+  "serverUnlockShowEmergency": "紧急解锁（运维人员）",
+  "serverUnlockHideEmergency": "隐藏紧急解锁",
+  "serverUnlockEmergencyHint": "仅解锁当前进程。建议使用 DATA_PASSWORD，这样下次重启时就不必再次操作。",
+  "serverUnlockStoragePassword": "存储密码",
+  "serverUnlockOnce": "仅解锁一次",
+  "serverUnlockCreateTitle": "创建加密存储",
+  "serverUnlockCreateBody": "未发现加密数据。请设置一个存储密码，并在 Compose 中将 DATA_PASSWORD 设为相同的值，这样重启时会自动解锁。之后用户只需输入自己的账户密码。",
+  "serverUnlockNewPassword": "新的存储密码",
+  "serverUnlockNewPasswordHint": "至少 10 个字符",
+  "serverUnlockConfirm": "确认密码",
+  "serverUnlockCreate": "创建存储",
+  "serverUnlockFirstTime": "第一次使用？创建存储",
+  "serverUnlockHaveStorage": "我已有存储",
+  "serverUnlockCreateLinkBody": "请选择存储密码。然后在 Compose 中把 DATA_PASSWORD 设为相同的值，这样重启后会自动解锁。之后用户只需输入账户密码。",
+  "categoriesNeedCategory": "{count, plural, other{有 {count} 笔交易需要分类。}}",
+  "categoriesSortIt": "去整理",
+  "raccoonNoteTagTidy": "整理一下",
+  "raccoonNoteTagPace": "留意节奏",
+  "raccoonNoteTagJar": "快到了",
+  "raccoonNoteTidyBody": "整理之后，这里的每个数字都会更准确。",
+  "raccoonNoteSortNow": "现在整理",
+  "raccoonNoteJarTitle": "{name}已存到 {percent}%",
+  "raccoonNoteJarBody": "距离目标还差 {amount}。",
+  "raccoonNoteJarCta": "看看存钱罐",
+  "raccoonNotePaceTitle": "支出快过本月进度",
+  "raccoonNotePaceBody": "相比本月已过去的进度，多花了 {amount}。",
+  "raccoonNotePaceCta": "打开预算",
+  "raccoonNoteCounter": "下一条便签，第 {index} 条，共 {total} 条",
+  "categoriesMoneyOut": "支出",
+  "categoriesMoneyIn": "收入",
+  "categoriesUsual": "通常 {amount}",
+  "categoryDetailThisMonth": "本月",
+  "categoryDetailUsualMonth": "通常月份",
+  "categoryDetailSixMonths": "最近六个月",
+  "categoryDetailWhere": "花在哪里",
+  "categoryDetailLatest": "最近",
+  "categoryDetailTrips": "{count, plural, =1{1 次} other{{count} 次}}",
+  "categoryDetailSeeAll": "查看全部（{count}）",
+  "categoryDetailEmpty": "这里还没有记录。",
+  "categoriesBudgetMonthly": "预算 {amount}/月",
+  "filtersTooltip": "筛选",
   "filteredBy": "筛选条件：{account}",
   "@filteredBy": {
     "placeholders": {
@@ -491,6 +646,8 @@
   "balanceCheckExpected": "预期余额",
   "balanceCheckStatement": "您的余额",
   "balanceCheckStatementHint": "输入账单上的余额",
+  "accountsBankCheckTitle": "与银行核对",
+  "accountsBankCheckHint": "输入银行应用中显示的余额，FireRaccoon 会将其与已记录的金额进行比较。",
   "balanceCheckMatch": "余额一致",
   "balanceCheckDifference": "差额：{amount}",
   "@balanceCheckDifference": {
@@ -723,6 +880,25 @@
   "minimumAmount": "最低金额",
   "maximumAmount": "最高金额",
   "startDate": "开始日期",
+  "nextPayment": "下次付款",
+  "payeeSortLabel": "排序",
+  "payeeSortSpent": "花费最多",
+  "payeeSortRecent": "最近",
+  "payeeSortName": "按名称",
+  "payeePayments": "{count, plural, other{{count} 笔付款}}",
+  "payeeLastPaid": "最近一次付款 {date}",
+  "payeeEachTime": "每次",
+  "payeeUsualCategory": "通常归入",
+  "payeeNeedsCategory": "需要分类",
+  "payeeRecent": "最近付款",
+  "payeeNoPayments": "还没有付款",
+  "payeeSeeTransactions": "查看交易",
+  "payeeMonthly": "按月统计",
+  "subscriptionsEveryMonth": "每月",
+  "subscriptionsEveryYear": "每年",
+  "subscriptionsActiveCount": "{count, plural, other{{count} 个订阅}}",
+  "subscriptionsCalendarTitle": "{month}，逐日查看",
+  "subscriptionsCalendarLegend": "支出",
   "repeats": "重复",
   "skip": "跳过",
   "skipHelp": "使用跳过可创建双月（skip = 1）或其他自定义间隔。",
@@ -752,6 +928,16 @@
   "tabRecurringTransactions": "定期交易",
   "badgeSubscription": "订阅",
   "badgeRecurringTransaction": "定期交易",
+  "subscriptionsShowLabel": "显示",
+  "subscriptionsFilterSubscriptions": "订阅",
+  "subscriptionsFilterRepeating": "定期交易",
+  "subscriptionsWriteAheadFootnote": "定期交易会提前 {count} 天写入账本。可在设置中更改。",
+  "subscriptionsWriteAheadOffFootnote": "定期交易不会提前写入。可在设置中更改。",
+  "recurringTransactionPause": "暂停",
+  "recurringTransactionResume": "恢复",
+  "recurringTransactionPaused": "已暂停",
+  "recurringTransactionPausedMessage": "定期交易“{name}”已暂停。",
+  "recurringTransactionResumedMessage": "定期交易“{name}”已恢复。",
   "addSubscription": "订阅",
   "addRecurringTransaction": "定期",
   "noSubscriptionsOrRecurrencesFound": "未找到订阅或定期交易。",
@@ -897,6 +1083,28 @@
   "accountGroupLiabilities": "负债",
   "selectAtLeastOneAccount": "请至少选择一个账户。",
   "piggyBankProgress": "{current} / {target}",
+  "jarsSummary": "已存 {saved},目标 {target},共 {count} 个存钱罐",
+  "jarFull": "已满",
+  "jarAddMoney": "存入",
+  "jarTakeOut": "取出一些",
+  "jarUpdated": "存钱罐已更新。",
+  "jarUpdateFailed": "无法更新存钱罐:{error}",
+  "jarFilledIn": "{month}存满",
+  "jarNoPace": "还没有存钱节奏",
+  "jarPace": "节奏",
+  "jarGoal": "目标",
+  "jarSavedSoFar": "已存",
+  "jarLeftToSave": "还需存",
+  "jarMonthlyAmount": "每月{amount}",
+  "jarMovesTitle": "变动",
+  "jarNoMoves": "还没有变动。",
+  "jarMoveIn": "存入罐子",
+  "jarMoveOut": "取出",
+  "jarShowTransactions": "查看交易",
+  "jarHistoryUnavailable": "无法加载变动:{error}",
+  "jarChartLabel": "{name}:已存{saved},目标{target}",
+  "jarClosePanel": "关闭",
+  "jarRaccoonNote": "{name}已存到{percent}%。再{months, plural, =1{一个月} other{{months}个月}},每月{amount},就存满了。",
   "@piggyBankProgress": {
     "placeholders": {
       "current": {
@@ -927,6 +1135,64 @@
       }
     }
   },
+  "budgetSuggestionsTitle": "值得决定",
+  "budgetSuggestionsSubtitle": "小浣熊发现了这些规律。点一下即可处理，或者不管它。",
+  "budgetSuggestionRaiseTitle": "最近{window}个月中有{months}个月超出上限",
+  "@budgetSuggestionRaiseTitle": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionRaiseBody": "你平均花费{average}，上限是{limit}。能守住的上限，比总是超出的上限更有用。",
+  "@budgetSuggestionRaiseBody": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerTitle": "最近{window}个月从未超过上限的{percent}",
+  "@budgetSuggestionLowerTitle": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerBody": "花费最多的一个月是{peak}，上限是{limit}。把上限降低后，每月可释放{freed}，风险不大。",
+  "@budgetSuggestionLowerBody": {
+    "placeholders": {
+      "peak": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "freed": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionAccept": "设为{amount}",
+  "@budgetSuggestionAccept": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLeave": "保持不变",
   "failedToDeleteBudget": "删除预算失败：{error}",
   "@failedToDeleteBudget": {
     "placeholders": {
@@ -953,6 +1219,73 @@
     }
   },
   "leftInBudget": "剩余 {amount}",
+  "budgetPaceAhead": "超出进度",
+  "budgetLandsNear": "预计约 {amount}",
+  "budgetPerDayLeft": "每天还剩 {amount}",
+  "budgetTodayMark": "今天在这段时间中的位置",
+  "budgetYearTitle": "今年至今",
+  "budgetYearSummary": "今年{total}次中有{within}次在限额内",
+  "@budgetYearSummary": {
+    "placeholders": {
+      "within": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetYearLegendUnder": "低于90%",
+  "budgetYearLegendNear": "90至100%",
+  "budgetYearLegendOver": "超出限额",
+  "budgetYearBudgetColumn": "预算",
+  "budgetYearTotalColumn": "全年",
+  "budgetYearCurrentMonthNote": "带边框的月份尚未结束，因此不计入统计。",
+  "budgetOverInMonths": "{total}个月中有{over}个月超支",
+  "@budgetOverInMonths": {
+    "placeholders": {
+      "over": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetNeverOverThisYear": "今年从未超支",
+  "budgetMonthBarsTitle": "今年每月与限额对比",
+  "budgetMonthBarsLimitNote": "每根柱子上的刻线是当月限额。",
+  "budgetMonthBarTooltip": "{month}：{spent}，限额{limit}",
+  "@budgetMonthBarTooltip": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetYearCellLabel": "{name}，{month}：已用{percent}%",
+  "@budgetYearCellLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetSummaryTitle": "截至目前已用，{period}",
+  "budgetSummaryUsed": "{spent} / {limit}",
+  "budgetSummaryPerDay": "所有预算合计，每天还能花 {amount}",
   "@leftInBudget": {
     "placeholders": {
       "amount": {
@@ -988,7 +1321,6 @@
   "budgetCadenceQuarterly": "季度",
   "budgetCadenceHalfYear": "半年",
   "budgetCadenceYearly": "年",
-  "viewPeriod": "查看周期",
   "budgetAmount": "预算金额",
   "editBudget": "编辑预算",
   "createBudget": "创建预算",
@@ -1026,13 +1358,6 @@
   "allTypes": "所有类型",
   "expensesFilter": "支出",
   "transfers": "转账",
-  "expensePeriodWeek": "本周",
-  "expensePeriodMonth": "本月",
-  "expensePeriodQuarter": "本季度",
-  "expensePeriodSemester": "本学期",
-  "expensePeriodYear": "今年",
-  "expensePeriodLastYear": "去年",
-  "expensePeriodLast3Years": "近三年",
   "expensePeriodAll": "全部",
   "dashboardPeriodThisWeek": "本周",
   "dashboardPeriodLastWeek": "上周",
@@ -1046,6 +1371,24 @@
   "dashboardPeriodLast5Years": "过去 5 年",
   "dashboardPeriodLast10Years": "过去 10 年",
   "dashboardPeriodAll": "全部",
+  "periodPrevious": "上一时段",
+  "periodNext": "下一时段",
+  "periodChoose": "选择时段",
+  "periodLengthWeek": "周",
+  "periodLengthMonth": "月",
+  "periodLengthQuarter": "季度",
+  "periodLengthYear": "年",
+  "periodWeekLabel": "{year}年第{week}周",
+  "@periodWeekLabel": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
   "deltaComparisonPreviousWeek": "上周",
   "deltaComparisonPreviousMonth": "上月",
   "deltaComparisonPreviousQuarter": "上季度",
@@ -1236,6 +1579,9 @@
   "assetAccount": "资产账户",
   "expenseAccount": "支出账户",
   "expenseLabel": "支出",
+  "tallyIntoJars": "转入存钱罐",
+  "tallyPaymentCount": "{count} 笔支出",
+  "tallyJarMoveCount": "{count} 次转入",
   "transactionTypeDeposit": "存款",
   "transactionTypeWithdrawal": "取款",
   "transactionTypeTransfer": "转账",
@@ -1250,8 +1596,6 @@
       }
     }
   },
-  "defaultPeriod": "默认期间",
-  "defaultPeriodDescription": "打开仪表盘、支出、收入、转账和交易页面时应用。",
   "customDateRange": "自定义范围",
   "pickDates": "选择日期",
   "budgetStatusOnTrack": "正常",
@@ -1326,10 +1670,46 @@
     }
   },
   "mcpStatusStarting": "启动中…",
+  "mcpStatusNoKeys": "还没有代理密钥，服务器处于空闲",
+  "mcpAgentKeys": "代理密钥",
+  "mcpAgentKeysHint": "代理使用 FireRaccoon 密钥进行身份验证，而不是您的 Firefly III 令牌。每个密钥都以创建者的身份行事。",
+  "mcpNoAgentKeys": "还没有代理密钥",
+  "mcpCreateKey": "创建密钥",
+  "mcpKeyLabel": "标签",
+  "mcpKeyLabelHint": "Claude Desktop",
+  "mcpKeyIssuedTitle": "复制您的代理密钥",
+  "mcpForgetKey": "忘记此密钥",
+  "mcpPickKeyTitle": "使用哪个密钥？",
+  "mcpWithoutKey": "不使用密钥",
+  "mcpShowKey": "显示密钥",
+  "mcpKeyNotRecoverable": "此密钥创建于支持回读密钥之前。请撤销它并创建新密钥。",
+  "mcpKeyIssuedBody": "将其粘贴到 MCP 客户端的 initialize.params.apiKey，或设置 FIRERACCOON_API_KEY。您之后可以在此列表中再次打开。",
+  "mcpCopyKey": "复制",
+  "mcpKeyCopied": "代理密钥已复制",
+  "mcpRevokeKey": "撤销",
+  "mcpRevokeKeyTitle": "撤销代理密钥？",
+  "mcpRevokeKeyBody": "{label} 将立即失效，其已打开的连接会断开。",
+  "mcpKeyCreatedAt": "创建于 {date}",
+  "mcpKeyRevokedAt": "撤销于 {date}",
+  "mcpServerCredentials": "MCP 服务器凭据",
+  "mcpAddress": "地址",
+  "mcpNotRunning": "未运行",
+  "mcpAuthParameter": "认证参数",
+  "mcpTransportLabel": "传输方式",
+  "mcpTransportTcp": "TCP（仅限本机）",
+  "mcpCopyConnection": "复制连接详情",
+  "mcpConnectionCopied": "连接详情已复制",
+  "mcpKeyLastUsedAt": "最后使用于 {date}",
+  "mcpKeyNeverUsed": "从未使用",
+  "mcpKeyOwner": "以 {name}（{role}）的身份行事",
   "transactionDate": "日期",
   "moreOptions": "更多",
   "foreignAmountLabel": "外币金额",
   "budgetLabel": "预算",
+  "addedAt": "添加于 {time}",
+  "budgetLeftHelper": "{budget}，剩余 {amount}",
+  "budgetOverHelper": "{budget}，超出 {amount}",
+  "budgetLeftHint": "{budget} 还剩 {amount}，剩余 {days, plural, =1{1 天} other{{days} 天}}，约每天 {perDay}。",
   "piggyBank": "存钱罐",
   "noPiggyBank": "（无存钱罐）",
   "tags": "标签",
@@ -1470,6 +1850,29 @@
     }
   },
   "noLiabilitiesFound": "未找到负债。",
+  "liabilityOwe": "待还金额",
+  "liabilityPaidBack": "已还",
+  "liabilityLimit": "额度",
+  "liabilityPaidInFullStreak": "{count, plural, other{连续{count}个月全额还清}}",
+  "@liabilityPaidInFullStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "liabilityPaidBackOf": "{total}中已还{percent}%",
+  "liabilityInterestAbout": "利息约{rate}",
+  "liabilityExtraTitle": "每月多还一点",
+  "liabilityBaselineNote": "按十年每月{amount}估算",
+  "liabilityPaidOff": "还清时间",
+  "liabilityInterestLeft": "还需支付的利息",
+  "liabilitySoonerBy": "提前",
+  "liabilityNeverPaidOff": "按此金额无法还清",
+  "liabilityYears": "{count}年",
+  "liabilityMonths": "{count}个月",
+  "liabilityYearByYear": "每年剩余金额",
+  "liabilityNoRate": "添加利率即可查看还款计划。",
   "liabilityType": "负债类型",
   "liabilityTypeDebt": "债务",
   "liabilityTypeLoan": "贷款",
@@ -1668,7 +2071,14 @@
   "historySectionToday": "今天",
   "historySectionYesterday": "昨天",
   "historySectionOlder": "更早",
+  "historyStateUndone": "已撤销",
+  "historyStateLatest": "最新",
+  "historyYouAreHere": "当前位置",
   "historyEntriesCount": "{count} / {limit}",
+  "historyUndoExplainer": "改变主意了？撤销会逐步回退，即使重启后也有效。重做则会再次前进。",
+  "historyKeepLimitTitle": "保留最近 {count} 项更改",
+  "historyKeepLimitStored": "当前已存储 {count} 项。可在设置中更改上限。",
+  "historyOpenSettings": "打开设置",
   "undoActionTypeThemeMode": "主题模式",
   "undoActionTypeThemePalette": "主题调色板",
   "undoActionTypeThemeAccent": "主题强调色",
@@ -1709,6 +2119,19 @@
   "missingInformation": "缺失信息",
   "missingDescription": "请输入描述。",
   "missingAmount": "请输入金额。",
+  "numberFormat": "数字格式",
+  "dateFormat": "日期格式",
+  "followsLanguage": "跟随语言",
+  "formattingDescription": "金额和日期的书写方式，与应用所用的语言分开设置。",
+  "selectNumberFormat": "数字格式",
+  "selectDateFormat": "日期格式",
+  "recentProblems": "最近的问题",
+  "recentProblemsDescription": "自应用启动以来出现的失败，最新的在最后。在您复制之前，这里的内容不会离开设备。",
+  "noRecentProblems": "自应用启动以来没有失败。",
+  "copyProblems": "复制",
+  "clearProblems": "清除",
+  "problemsCopied": "已复制 {count} 行。",
+  "missingForeignAmount": "请输入外币金额。",
   "missingAccounts": "请同时选择来源账户和目标账户。",
   "appUsers": "应用用户",
   "enableAppUsers": "启用应用用户",
@@ -1728,11 +2151,15 @@
   "requireLogin": "每次启动都需要登录",
   "requireLoginDescription": "When off, signed-in users stay signed in between launches.",
   "switchUser": "Switch user",
-  "selectUserSubtitle": "Choose whose profile to use. No password needed while login is not required.",
+  "selectUserSubtitle": "选择要使用的个人资料。设有密码的人需要先输入密码。",
+  "enterPersonPassword": "{name} 的密码",
   "assignPerson": "关联的人",
   "noPersonAssigned": "无",
   "myAccount": "我的账户",
   "changePassword": "修改密码",
+  "setPassword": "设置密码",
+  "clearPassword": "移除密码",
+  "passwordOptionalHint": "可选。留空则跳过。仅在启用密码登录时必填。",
   "currentPassword": "当前密码",
   "newPassword": "新密码",
   "confirmNewPassword": "确认新密码",
@@ -1743,6 +2170,8 @@
   "loginSubtitle": "登录以继续使用 FireRaccoon。",
   "loginMissingFields": "请输入用户名和密码。",
   "loginInvalidCredentials": "用户名或密码不正确。",
+  "signInWithPassword": "改用密码登录",
+  "backToProfiles": "返回用户列表",
   "passwordTooWeak": "Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.",
   "passwordRequirements": "At least 10 characters, with uppercase, lowercase, a digit, and a special character.",
   "passwordMissingRequirements": "Password is missing {requirements}.",
@@ -1766,6 +2195,7 @@
   "userUpdated": "用户已更新。",
   "userDeleted": "用户已删除。",
   "passwordChanged": "密码已更新。",
+  "passwordCleared": "密码已移除。",
   "deleteUserConfirmTitle": "删除用户",
   "deleteUserConfirmMessage": "This removes {username}'s app profile. Their Firefly III data is not affected.",
   "@deleteUserConfirmMessage": {
@@ -1789,6 +2219,57 @@
   "biometricUnlockReason": "解锁 FireRaccoon",
   "biometricEnableReason": "确认以启用生物识别解锁",
   "biometricUnlockFailed": "生物识别解锁已取消或失败。",
+  "peopleMissingPasswordsTitle": "需要密码",
+  "peopleMissingPasswordsMessage": "启用密码登录前，请为这些成员设置密码：{names}。",
+  "hasPassword": "已设置密码",
+  "noPasswordSet": "无密码",
+  "cropAvatarTitle": "调整照片",
+  "saveAvatar": "保存照片",
+  "chooseAvatar": "头像",
+  "uploadAvatar": "上传照片",
+  "avatarPresets": "浣熊预设",
+  "avatarTooSmall": "图片太小（最小 10 KB）。",
+  "avatarTooLarge": "图片太大（最大 5 MB）。",
+  "avatarInvalidFormat": "无法读取图片。请使用 JPG 或 PNG 文件。",
+  "personAppearance": "外观",
+  "personLanguage": "语言",
+  "allPeople": "所有成员",
+  "filterByPersonTooltip": "按成员筛选",
+  "peopleAndOwnership": "成员",
+  "peopleAndOwnershipSubtitle": "资料、角色、密码和账户归属",
+  "addPerson": "添加成员",
+  "editPerson": "编辑成员",
+  "deletePerson": "删除成员",
+  "cannotDeleteOnlyAdmin": "无法删除唯一的管理员。请先提升其他人。",
+  "cannotDemoteOnlyAdmin": "无法降级唯一的管理员。请先提升其他人。",
+  "personName": "成员姓名",
+  "selectOwners": "分配所有者",
+  "customSplit": "自定义比例分摊",
+  "accountAssignments": "账户分配与分摊比例",
+  "colorBadge": "颜色标记",
+  "settingsBackup": "备份与恢复",
+  "exportSettingsDisclosureTitle": "文件中包含什么？",
+  "exportSettingsDisclosure": "包含：\n• 成员、其角色和账户分配\n• 账户分类、布局和偏好设置\n• 预测设置和 Firefly 网址\n\n不包含：\n• MCP 代理密钥。它们不会离开此设备，因此代理需要在其运行的地方签发密钥。\n• Firefly 数据本身：账户、交易、预算。这些保留在 Firefly III 中。\n• 自定义头像和生物识别解锁\n• Firefly API 令牌和密码哈希，除非您在下一屏设置备份口令，将它们加密封入文件",
+  "exportSettingsContinue": "导出",
+  "exportSettings": "导出设置",
+  "exportSettingsDescription": "将成员及其角色、账户分配和分类、布局、偏好设置、预测设置和 Firefly 网址保存为 JSON 文件。\n\n不包含：MCP 代理密钥，它们不会离开此设备；Firefly 数据本身（账户、交易、预算），保留在 Firefly III 中；自定义头像；以及生物识别解锁。Firefly API 令牌和密码哈希仅在您设置备份口令（用于加密）时才会包含。",
+  "importSettings": "导入设置",
+  "importSettingsDescription": "用之前导出的文件替换此设备上的内容：成员及其角色、账户分配和分类、布局、偏好设置、预测设置，以及文件中包含的 Firefly 连接。\n\n之后会删除所有者已不存在的 MCP 代理密钥。在设置成员之前创建的密钥属于“此设备”，因此导入成员会将其移除，使用它的代理将停止工作。\n\n不会恢复自定义头像和生物识别解锁。除非文件带有可移植的密码哈希且您输入其口令，否则密码登录保持关闭。",
+  "importSettingsConfirmTitle": "覆盖设置？",
+  "importSettingsConfirmMessage": "此设备上将被替换：\n• 成员、其角色和账户分配\n• 账户分类\n• 布局：侧边菜单、列、视图模式、行密度\n• 主题、语言、仪表盘周期、页面大小、提前写入天数、撤销上限\n• 预测设置\n• Firefly 连接（如果文件中包含）\n\n将被删除：\n• 所有者已不存在的 MCP 代理密钥。在设置成员之前创建的密钥属于“此设备”，将被移除，使用它的代理将停止工作并需要新密钥。\n\n不会恢复：\n• 自定义头像和生物识别解锁\n• 密码登录，除非文件带有可移植的密码哈希且您输入其口令",
+  "backupPassphraseExportTitle": "保护备份",
+  "backupPassphraseExportMessage": "选择一个口令，用于加密此文件中的 Firefly API 令牌和密码哈希。导入时需要相同的口令。",
+  "backupPassphraseImportTitle": "解锁备份",
+  "backupPassphraseImportMessage": "输入导出此设置文件时使用的口令。",
+  "backupPassphrase": "备份口令",
+  "backupPassphraseRequired": "请输入备份口令。",
+  "backupPassphraseShow": "显示口令",
+  "backupPassphraseHide": "隐藏口令",
+  "settingsExportedTo": "设置已导出到 {path}",
+  "settingsImported": "设置已导入。",
+  "settingsImportFailed": "无法导入设置：{error}",
+  "settingsExportSubject": "FireRaccoon 设置",
+  "settingsExportText": "FireRaccoon 设置备份",
   "recordedBalance": "已记账",
   "upcoming": "即将到来",
   "fireflyBackups": "Firefly 备份",
@@ -2058,5 +2539,527 @@
   "statsLevelGroups": "明细",
   "statsLevelGroupsHint": "每种类型的构成：类别、标签等",
   "statsSeparated": "分开",
-  "statsMerged": "合并"
+  "statsMerged": "合并",
+  "sidebarMoveUp": "上移",
+  "sidebarMoveDown": "下移",
+  "sidebarHide": "隐藏",
+  "sidebarCustomize": "自定义侧边栏",
+  "sidebarHidden": "已隐藏{name}",
+  "sidebarFoldSection": "折叠{name}",
+  "sidebarUnfoldSection": "展开{name}",
+  "mainAccounts": "主账户",
+  "mainAccountsSubtitle": "概览、预测和统计默认使用的账户",
+  "mainAccountsDefaultHint": "尚未选择，因此使用默认账户",
+  "mainAccountsCombined": "主账户（{count}个）",
+  "mainAccountsNoneToPick": "暂无您可查看的资产账户",
+  "mainAccountsOtherPersonHint": "只有当前登录的人或管理员可以更改这些设置",
+  "debtFreeTitle": "所有债务的还清日期",
+  "debtFreeBudgetLabel": "每月还债预算",
+  "debtFreeBudgetHint": "建议每月 {amount}：最近 3 个月的常规还款额",
+  "@debtFreeBudgetHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtFreeBudgetReset": "使用建议值",
+  "debtFreeAvalanche": "利率最高优先",
+  "debtFreeSnowball": "余额最少优先",
+  "debtFreeAvalancheShort": "利率优先",
+  "debtFreeSnowballShort": "余额优先",
+  "debtFreeRecommended": "推荐",
+  "debtFreeBy": "还清时间",
+  "debtFreeInterest": "利息合计",
+  "debtFreeDebtsTitle": "债务",
+  "debtFreeAddRate": "添加利率",
+  "debtFreeBelowMinimums": "此预算无法覆盖所有最低还款额，因此债务永远无法还清。",
+  "liabilityFixedRateEnds": "固定利率于{date}结束",
+  "liabilityFixedRatePayment": "目前每月{now}。之后按{rate}计算:每月{after}({change})。",
+  "liabilityFixedRateEndsLabel": "固定利率结束日",
+  "liabilityFixedRateAfterLabel": "之后的利率(%)",
+  "liabilityFixedRateNotSet": "未设置",
+  "liabilityFixedRateClear": "清除",
+  "cardPaymentExpected": "{date}从{account}预计付款{amount}",
+  "@cardPaymentExpected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentNothingYet": "暂时无需从{account}付款",
+  "@cardPaymentNothingYet": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentChoose": "选择为此卡付款的账户",
+  "cardPaymentChange": "更改",
+  "cardPaymentCount": "计入预测",
+  "cardPaymentPickTitle": "此卡的付款账户",
+  "cardPaymentMonthEnd": "未设置还款日，因此按月末计算",
+  "cardPaymentUpcomingRow": "预计向{card}付款",
+  "@cardPaymentUpcomingRow": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentExpectedTag": "预计",
+  "cardPaymentExpectedNotCounted": "预计，未计入",
+  "recurrenceEndsOn": "结束于",
+  "aheadIncomeEndsMarker": "结束",
+  "aheadIncomeEndsLine": "{name}将于{date}结束。",
+  "@aheadIncomeEndsLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadIncomeEndsRunwayLine": "{name}将于{date}结束。此后，按您通常的支出，储蓄可支撑{months}个月。",
+  "@aheadIncomeEndsRunwayLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "periodLengthPayCycle": "工资周期",
+  "paydayDay": "发薪日",
+  "paydayDayDescription": "工资到账的日期。工资周期从发薪日开始，到下一个发薪日的前一天结束。发薪日若在周末，则周期从前一个周五开始。",
+  "jarGoalOnTrack": "进度正常",
+  "jarGoalBehind": "落后",
+  "jarGoalAhead": "领先",
+  "jarGoalPassed": "目标日期已过",
+  "jarNeededPerMonth": "每月所需：{amount}",
+  "@jarNeededPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarPutInPerMonth": "每月存入：{amount}",
+  "@jarPutInPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarReachingAtPace": "按此速度达成：{month}",
+  "@jarReachingAtPace": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "fireTitle": "FIRE 目标",
+  "fireHint": "靠投资收益生活所需的资产，依据最近 12 个完整月份的支出计算。",
+  "fireNumberLabel": "你的 FIRE 目标",
+  "fireProgress": "已完成 {percent}%",
+  "fireAssetsLine": "已投资和储蓄 {amount}",
+  "fireAssetsNote": "计入所有资产账户。账户没有按此分类，因此住房和养老金也包含在内。",
+  "fireNoSpending": "最近 12 个月没有支出记录，无法算出目标。",
+  "fireYearsLine": "{years, plural, other{还需约 {years} 年}}",
+  "fireYearsReached": "你已达成",
+  "fireYearsOver": "按目前储蓄需要超过 60 年",
+  "fireYearsNever": "按目前储蓄无法达成",
+  "fireYearsBasis": "按最近 12 个月的储蓄和 {rate}% 的实际回报计算",
+  "fireSavingsRateTitle": "储蓄率",
+  "fireSavingsRateNow": "上月 {percent}%",
+  "fireSavingsRateNone": "上月没有收入",
+  "fireSavingsRateHint": "每月留存收入的比例，不含转账。",
+  "fireWithdrawalRateLabel": "提取率",
+  "fireRealReturnLabel": "实际回报",
+  "scenarioTabScenarios": "情景",
+  "scenarioTitle": "长期情景",
+  "scenarioHint": "在今天的基线上叠加变化，比较最多四条路径，时间从一年到十年。",
+  "scenarioYears": "展望年数",
+  "scenarioYearsValue": "{count}年",
+  "scenarioAdd": "添加情景",
+  "scenarioEmpty": "保存两到四个情景即可在此比较。每个情景都是在今天基线上的一组变化。",
+  "scenarioBaseline": "今天的基线",
+  "scenarioFull": "最多四个情景。删除一个后才能再添加。",
+  "scenarioNewTitle": "新情景",
+  "scenarioEditTitle": "编辑情景",
+  "scenarioChangesTitle": "变化",
+  "scenarioNoChanges": "还没有变化。目前与今天的基线相同。",
+  "scenarioAddChange": "添加变化",
+  "scenarioChangeTitle": "新变化",
+  "scenarioChangeKind": "类型",
+  "changeIncome": "收入变化",
+  "changeSpending": "支出变化",
+  "changeOneOff": "一次性金额",
+  "changeNewLoan": "新贷款",
+  "changeLoanRate": "贷款利率变化",
+  "changeMonthlyAmount": "每月金额",
+  "changeFromDate": "起始",
+  "changeStartDate": "开始日期",
+  "changeDate": "日期",
+  "changeMonths": "月数（留空则持续到最后）",
+  "changeIncomeHint": "减少请填负数，例如休假期间的薪资下降。",
+  "changeSpendingHint": "每月额外支出，请填正数。",
+  "changeOneOffHint": "支出请填负数，例如首付。",
+  "changePrincipal": "借款金额",
+  "changeRate": "年利率（%）",
+  "changeTerm": "期限（月）",
+  "changeLoan": "贷款",
+  "changeNewRate": "新年利率（%）",
+  "changeNoLoans": "没有可调整利率的欠款贷款。",
+  "changeRecurringDetail": "每月{amount}，从{from}起",
+  "changeRecurringDetailFor": "每月{amount}，从{from}起，持续{months}个月",
+  "changeOneOffDetail": "{date}，{amount}",
+  "changeNewLoanDetail": "{start}起，{amount}，年利率{rate}%，{months}个月还清",
+  "changeLoanRateDetail": "{account}，从{from}起改为年利率{rate}%",
+  "scenarioChartTitle": "各情景的净资产",
+  "scenarioColScenario": "情景",
+  "scenarioColEnd": "期末净资产",
+  "scenarioColLowest": "主要账户最低余额",
+  "scenarioColBelow": "低于缓冲的月数",
+  "scenarioCushionMissing": "在 Ahead 中设置缓冲，即可统计低于缓冲的月数。",
+  "scenarioRowChanges": "{count, plural, =0{无变化} other{{count}项变化}}",
+  "scenarioNeedTwo": "再添加一个情景即可比较。",
+  "accessNow": "立即",
+  "accessWithinDays": "数日内",
+  "accessLocked": "锁定",
+  "accessNowHint": "活期、储蓄和现金",
+  "accessWithinDaysHint": "基金和投资",
+  "accessLockedHint": "养老金和房产",
+  "accessSpeedTitle": "资金多快可以动用",
+  "accessSpeedField": "动用速度",
+  "accessSpeedAuto": "自动",
+  "emergencyFundTitle": "应急资金",
+  "emergencyFundProgress": "目标{target}个月，已有{months}个月",
+  "emergencyFundSaveAside": "每月存入{amount}，可在{month}前达到{target}个月",
+  "emergencyFundReached": "可覆盖{target}个月的必要支出。",
+  "emergencyFundSetUp": "在设置中标记必要类别，即可看到现有资金能支撑几个月。",
+  "emergencySettingsSubtitle": "必要类别和目标月数",
+  "emergencyTargetMonths": "目标：{count}个月",
+  "emergencyNoCategories": "暂无类别",
+  "emergencyEssentialCategory": "应急资金的必要类别",
+  "emergencyEssentialCategoryHint": "计入每月必要支出",
+  "navWealth": "财富",
+  "navWealthRaccoon": "宝藏清点",
+  "wealthChartTitle": "净资产变化",
+  "wealthMoveTitle": "储蓄与市场",
+  "wealthChangeOverPeriod": "期间内 {amount}",
+  "@wealthChangeOverPeriod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthMoveSentence": "{month}净资产{change}：你储蓄 {saved}，市场 {market}。",
+  "@wealthMoveSentence": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthLegendCash": "现金",
+  "wealthLegendInvestments": "投资",
+  "wealthLegendHome": "住房",
+  "wealthLegendPension": "养老金",
+  "wealthLegendDebts": "债务",
+  "wealthWaterfallStart": "起点",
+  "wealthWaterfallSaved": "储蓄",
+  "wealthWaterfallMarket": "市场",
+  "wealthWaterfallNow": "现在",
+  "wealthNoHistory": "这一时期的余额历史还不够。",
+  "wealthNoMonthMove": "需要前一个月的数据才能拆分变化。",
+  "investmentValues": "投资价值",
+  "investmentPaidIn": "已投入 {amount}",
+  "@investmentPaidIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentHoldingColumn": "持仓",
+  "investmentValueColumn": "价值",
+  "investmentReturnColumn": "相对投入",
+  "investmentImportAvanza": "导入 Avanza 导出文件",
+  "investmentUpdateValue": "更新价值",
+  "investmentImportTitle": "导入持仓",
+  "investmentImportMessage": "{count} 项持仓，价值 {value}。将记录 {delta} 的变动，使余额与之相符。",
+  "@investmentImportMessage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentPostChange": "记录变动",
+  "investmentImportFailed": "此文件不是 Avanza 持仓导出文件：{reason}",
+  "@investmentImportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentNoHoldings": "尚未导入持仓。请导入 Avanza 导出文件或更新价值。",
+  "investmentValueUpdated": "价值已更新",
+  "investmentAlreadyAtValue": "账户已是该价值",
+  "investmentNewValue": "新价值",
+  "homeEquity": "房产净值",
+  "homeTrack": "作为房产跟踪",
+  "homeStopTracking": "停止跟踪",
+  "homeSettings": "房产设置",
+  "homeMortgage": "房贷",
+  "homeNoMortgage": "未关联房贷",
+  "homeAssociationDebt": "业主协会债务份额",
+  "homeEquityAmount": "净值 {amount}",
+  "@homeEquityAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLoanPart": "贷款",
+  "homeAssociationPart": "协会",
+  "homeYourPart": "您的份额",
+  "currencyEffectTitle": "汇率影响",
+  "currencyEffectSpent": "支出 {amount}",
+  "currencyEffectReceived": "收入 {amount}",
+  "currencyEffectRate": "汇率 {amount}",
+  "currencyEffectFell": "本期{currency}对{primary}下跌了{percent}%。",
+  "currencyEffectRose": "本期{currency}对{primary}上涨了{percent}%。",
+  "currencyEffectSteady": "本期{currency}对{primary}基本持平。",
+  "currencyEffectUnavailable": "本期没有汇率数据，因此隐藏汇率影响。",
+  "navReview": "回顾",
+  "reviewBankTitle": "账户与银行一致",
+  "reviewBankClear": "所有账户一致",
+  "reviewBankPending": "还有 {count} 个待核对",
+  "@reviewBankPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBankAttention": "{count} 个与银行不符",
+  "@reviewBankAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUncategorisedTitle": "没有分类的交易",
+  "reviewUncategorisedClear": "所有交易都有分类",
+  "reviewUncategorisedCount": "{count} 个待分类",
+  "@reviewUncategorisedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewShowTransactions": "查看交易",
+  "reviewUnusualTitle": "异常支出",
+  "reviewUnusualClear": "没有异常",
+  "reviewUnusualCount": "{count} 笔远高于平时",
+  "@reviewUnusualCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUnusualLine": "{payee}花了{amount}，通常为{usual}",
+  "@reviewUnusualLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "payee": {
+        "type": "String"
+      },
+      "usual": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewBudgetsTitle": "预算的结果",
+  "reviewBudgetsSummary": "{counted} 个中有 {onTrack} 个在轨道内",
+  "@reviewBudgetsSummary": {
+    "placeholders": {
+      "onTrack": {
+        "type": "int"
+      },
+      "counted": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBudgetsNone": "没有设置上限的预算",
+  "reviewLoading": "正在加载…",
+  "reviewNetWorthTitle": "净资产",
+  "reviewNetWorthChange": "本月变化 {change}",
+  "@reviewNetWorthChange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCloseMonth": "结算本月",
+  "reviewClosedOn": "{month}已于{date}结算",
+  "@reviewClosedOn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewReopen": "重新打开",
+  "reviewRecapTitle": "与平时相比",
+  "recapShowAll": "显示全部",
+  "recapShowFewer": "收起",
+  "moreStatusReview": "核对本月",
+  "recapKept": "{month}已结束。你存下了{amount}。",
+  "@recapKept": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapKeptBest": "{month}已结束。你存下了{amount}，是{since}以来最好的一个月！",
+  "@recapKeptBest": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "recapSpentMore": "{month}已结束。你的支出比收入多了{amount}。",
+  "@recapSpentMore": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapAboutUsual": "与平时相当",
+  "recapBestThisYear": "今年最高",
+  "recapNewThisMonth": "本月新出现",
+  "recapMoreThanUsual": "比平时多{percent}%",
+  "@recapMoreThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapLessThanUsual": "比平时少{percent}%",
+  "@recapLessThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapEarlierMonth": "上一个月",
+  "recapLaterMonth": "下一个月",
+  "recapSwipeHint": "左右滑动查看之前的月份",
+  "ruleSuggestionPrompt": "你已两次把 {payee} 归入 {category}。每次都这样做吗？",
+  "ruleSuggestionMake": "设为规则",
+  "ruleSuggestionNotNow": "暂不",
+  "ruleSuggestionStemLabel": "名称包含",
+  "ruleSuggestionCreated": "规则已创建：{payee} 今后将归入 {category}。",
+  "ruleSuggestionFailed": "无法创建规则：{error}",
+  "householdSplitTitle": "家庭分摊",
+  "householdSplitSubtitle": "共同支出、谁付款以及尚欠金额",
+  "householdSplitSettings": "分摊设置",
+  "householdSplitTagLabel": "共享标签",
+  "householdSplitRatioLabel": "{name}的份额",
+  "householdSplitRatioHint": "相对权重：60 和 40 即按 60/40 分摊。",
+  "householdSplitMonthPrevious": "上个月",
+  "householdSplitMonthNext": "下个月",
+  "householdSplitTotals": "已付 {paid} · 应付 {share}",
+  "householdSplitEmptyMonth": "本月没有共享支出。",
+  "householdSplitPaidBy": "由{name}支付",
+  "householdSplitNoPayer": "无付款人：该账户没有所有者",
+  "householdSplitOwesYou": "{name}欠你 {amount}",
+  "householdSplitYouOwe": "你欠{name} {amount}",
+  "householdSplitSettled": "已结清，没有欠款。",
+  "householdSplitSettleUp": "结算",
+  "householdSplitSettleConfirmTitle": "与{name}结算？",
+  "householdSplitSettleConfirmBody": "将{amount}从{from}转到{to}，标记为 settlement。",
+  "householdSplitSettledSnack": "已结算 {amount}。",
+  "householdSplitNoSettleAccount": "双方都没有可用于结算的资产账户。",
+  "householdSplitSettleFailed": "无法记录结算。",
+  "householdSplitNeedsTwo": "添加第二个人即可分摊费用。",
+  "importStatement": "导入对账单",
+  "importStatementChooseFile": "选择银行导出文件",
+  "importStatementAccount": "账户",
+  "importStatementNotRecognised": "FireRaccoon 无法识别此文件。支持 Handelsbanken、Revolut、Bank Norwegian 和 Avanza 的导出文件。",
+  "importStatementAlreadyInFirefly": "Firefly 中已有",
+  "importStatementNew": "新增",
+  "importStatementLikePayee": "与 {payee} 相似",
+  "importStatementNoSuggestion": "没有相似的付款，使用银行的文字。",
+  "importStatementCounts": "{existing} 笔已在 Firefly 中，{fresh} 笔新增",
+  "importStatementSkipped": "已略过 {count} 行：待处理、其他币种或无法读取",
+  "importStatementAddNew": "添加 {count} 笔",
+  "importStatementAdded": "已添加 {count} 笔交易。",
+  "importStatementStopped": "在 {added} 笔之后停止：{error}",
+  "importStatementNothingNew": "此对账单的每一行都已在 Firefly 中。"
 }

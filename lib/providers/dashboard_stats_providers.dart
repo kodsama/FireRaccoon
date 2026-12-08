@@ -1,40 +1,15 @@
+import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
-import '../router/dashboard_route.dart';
+import 'card_payment_provider.dart';
 import 'data_providers.dart';
 import 'people_providers.dart';
 import 'prognosis_settings_provider.dart';
 
-typedef DashboardPeriodKey = ({
-  DashboardPeriod period,
-  DateTime? from,
-  DateTime? to,
-});
+typedef DashboardKpisKey = ({PeriodSelection period, String periodLabel});
 
-typedef DashboardKpisKey = ({
-  DashboardPeriod period,
-  DateTime? from,
-  DateTime? to,
-  String periodLabel,
-});
-
-typedef CashFlowBucketsKey = ({
-  DashboardPeriod period,
-  DateTime? from,
-  DateTime? to,
-  String languageCode,
-});
-
-extension DashboardRouteFiltersStats on DashboardRouteFilters {
-  DashboardPeriodKey get periodKey => (period: period, from: from, to: to);
-}
-
-DashboardPeriodKey _periodFromKpis(DashboardKpisKey key) =>
-    (period: key.period, from: key.from, to: key.to);
-
-DashboardPeriodKey _periodFromBuckets(CashFlowBucketsKey key) =>
-    (period: key.period, from: key.from, to: key.to);
+typedef CashFlowBucketsKey = ({PeriodSelection period, String languageCode});
 
 class DashboardPeriodContext {
   final DateRangeBounds range;
@@ -53,14 +28,14 @@ List<Account> _shareOfAccounts(Ref ref) =>
 List<Transaction> _transactions(Ref ref) =>
     ref.watch(filteredTransactionsProvider);
 
-/// Transactions covering [key]'s period plus its comparison range.
+/// Transactions covering [period] plus its comparison range.
 ///
 /// The shared cache only holds the default lookback window; longer periods
 /// (last year and beyond, or 'all') would silently compute wrong stats from
 /// truncated data. For those, fetch the actual window and fall back to the
 /// cache while the fetch is in flight.
-List<Transaction> _transactionsForPeriod(Ref ref, DashboardPeriodKey key) {
-  final context = ref.watch(dashboardPeriodContextProvider(key));
+List<Transaction> _transactionsForPeriod(Ref ref, PeriodSelection period) {
+  final context = ref.watch(dashboardPeriodContextProvider(period));
   final rangeStart = context.range.start;
   final comparisonStart = context.comparison?.start;
 
@@ -97,35 +72,26 @@ final assetAccountsProvider = Provider<List<Account>>((ref) {
   return assetAccounts(_accounts(ref));
 });
 
-/// Cached date ranges for a dashboard period selection.
+/// Cached date ranges for the selected period and the one before it.
 final dashboardPeriodContextProvider =
-    Provider.family<DashboardPeriodContext, DashboardPeriodKey>((ref, key) {
+    Provider.family<DashboardPeriodContext, PeriodSelection>((ref, period) {
+      final now = clock.now();
       return DashboardPeriodContext(
-        range: resolveDashboardDateRange(
-          period: key.period,
-          customFrom: key.from,
-          customTo: key.to,
-        ),
-        comparison: previousDashboardPeriodRange(
-          period: key.period,
-          customFrom: key.from,
-          customTo: key.to,
-        ),
+        range: period.range(reference: now),
+        comparison: period.previous(reference: now),
       );
     });
 
 /// Cached dashboard KPIs for a period.
 final dashboardKpisProvider = Provider.autoDispose
     .family<DashboardKpis, DashboardKpisKey>((ref, key) {
-      final period = ref.watch(
-        dashboardPeriodContextProvider(_periodFromKpis(key)),
-      );
+      final period = ref.watch(dashboardPeriodContextProvider(key.period));
       final netWorth = ref.watch(netWorthBreakdownProvider);
       final currency = ref.watch(primaryCurrencyProvider).asData?.value.symbol;
 
       return computeDashboardKpis(
         accounts: _shareOfAccounts(ref),
-        transactions: _transactionsForPeriod(ref, _periodFromKpis(key)),
+        transactions: _transactionsForPeriod(ref, key.period),
         periodRange: period.range,
         comparisonRange: period.comparison,
         primaryCurrencySymbol: currency,
@@ -137,41 +103,37 @@ final dashboardKpisProvider = Provider.autoDispose
 /// Cached cash-flow buckets for charts and sparklines.
 final cashFlowBucketsProvider = Provider.autoDispose
     .family<List<CashFlowBucket>, CashFlowBucketsKey>((ref, key) {
-      final period = ref.watch(
-        dashboardPeriodContextProvider(_periodFromBuckets(key)),
-      );
+      final period = ref.watch(dashboardPeriodContextProvider(key.period));
       return computeCashFlowBuckets(
-        _transactionsForPeriod(ref, _periodFromBuckets(key)),
+        _transactionsForPeriod(ref, key.period),
         period.range,
         languageCode: key.languageCode,
       );
     });
 
 /// Cached category breakdown for the selected period.
-final categoryBreakdownProvider = Provider.autoDispose
-    .family<List<CategoryBreakdown>, DashboardPeriodKey>((ref, key) {
-      final period = ref.watch(dashboardPeriodContextProvider(key));
-      return computeCategoryBreakdown(
-        _transactionsForPeriod(ref, key),
-        period.range,
+final moneyFlowProvider = Provider.autoDispose
+    .family<MoneyFlow, PeriodSelection>((ref, period) {
+      final context = ref.watch(dashboardPeriodContextProvider(period));
+      return computeMoneyFlow(
+        _transactionsForPeriod(ref, period),
+        context.range,
+        comparison: context.comparison,
+        now: clock.now(),
       );
     });
 
 /// Cached net-worth sparkline composed from shared breakdown + cash-flow buckets.
 final netWorthSparklineProvider = Provider.autoDispose
     .family<List<double>, CashFlowBucketsKey>((ref, key) {
-      final period = ref.watch(
-        dashboardPeriodContextProvider(_periodFromBuckets(key)),
-      );
+      final period = ref.watch(dashboardPeriodContextProvider(key.period));
       final netWorth = ref.watch(netWorthBreakdownProvider).netWorth;
-      final buckets = ref.watch(cashFlowBucketsProvider(key));
       return netWorthSparkline(
         accounts: _shareOfAccounts(ref),
-        transactions: _transactionsForPeriod(ref, _periodFromBuckets(key)),
+        transactions: _transactionsForPeriod(ref, key.period),
         range: period.range,
         languageCode: key.languageCode,
         netWorth: netWorth,
-        buckets: buckets,
       );
     });
 
@@ -199,6 +161,7 @@ final dashboardForecastProvider = Provider<AccountPrognosisResult>((ref) {
     transactions: _transactions(ref),
     bills: bills,
     recurrences: recurrences,
+    cardPayments: ref.watch(cardPaymentProjectionsProvider),
     options: PrognosisOptions(
       reference: reference,
       inclusion: settings.inclusion,
@@ -230,6 +193,23 @@ final upcomingMovementsProvider = Provider<List<UpcomingMovement>>((ref) {
   );
 });
 
+/// What can go on day-to-day spending each day until money next comes in.
+final safeToSpendProvider = Provider<SafeToSpend>((ref) {
+  final outlook = ref.watch(ninetyDayOutlookProvider);
+  final now = DateTime.now();
+  return computeSafeToSpend(
+    balance: outlook.series.isEmpty ? 0 : outlook.series.first,
+    // Every dated movement counts here, not just the few the card lists.
+    movements: upcomingMovements(
+      ref.watch(dashboardForecastProvider),
+      reference: now,
+      days: 31,
+      limit: 1 << 20,
+    ),
+    reference: now,
+  );
+});
+
 /// How the budgets are holding against the month so far.
 final budgetHealthProvider = Provider<BudgetHealth>((ref) {
   final budgets = ref.watch(budgetsProvider).asData?.value ?? const [];
@@ -247,6 +227,7 @@ final accountPrognosisProvider = Provider<AccountPrognosisResult>((ref) {
     transactions: _transactions(ref),
     bills: bills,
     recurrences: recurrences,
+    cardPayments: ref.watch(cardPaymentProjectionsProvider),
     options: options,
   );
 });

@@ -817,6 +817,10 @@ class PeopleNotifier extends Notifier<PeopleState> {
     );
   }
 
+  Future<void> setHouseholdSplit(HouseholdSplitConfig household) async {
+    await _setConfig(state.config.copyWith(household: household));
+  }
+
   Future<Person?> login(String name, String password) async {
     final normalized = name.trim().toLowerCase();
     Person? match;
@@ -852,18 +856,39 @@ class PeopleNotifier extends Notifier<PeopleState> {
   }
 
   /// Passwordless select when [PeopleState.requirePasswordLogin] is off.
+  /// Refuses anyone with a password: a password holder must go through
+  /// [selectPersonWithPassword], or a bare tap would skip the check.
   Future<Person?> selectPerson(String personId) async {
     if (state.requirePasswordLogin) return null;
-    Person? match;
-    for (final person in state.people) {
-      if (person.id == personId) {
-        match = person;
-        break;
-      }
-    }
-    if (match == null) return null;
+    final match = _findPerson(personId);
+    if (match == null || match.hasPassword) return null;
     await _activatePerson(match);
     return match;
+  }
+
+  /// Switch to a password holder once [password] verifies against their hash.
+  Future<Person?> selectPersonWithPassword(
+    String personId,
+    String password,
+  ) async {
+    final match = _findPerson(personId);
+    if (match == null || !match.hasPassword) return null;
+    if (!await verifyPassword(
+      password,
+      hash: match.passwordHash!,
+      salt: match.salt!,
+    )) {
+      return null;
+    }
+    await _activatePerson(match);
+    return match;
+  }
+
+  Person? _findPerson(String personId) {
+    for (final person in state.people) {
+      if (person.id == personId) return person;
+    }
+    return null;
   }
 
   Future<void> _activatePerson(Person person) async {
@@ -1168,11 +1193,14 @@ class PeopleNotifier extends Notifier<PeopleState> {
     final theme = ref.read(themeProvider);
     final locale = ref.read(localeProvider);
     final personFilterId = ref.read(activePersonFilterProvider);
-    final prefs = PersonPreferences(
+    // Start from what is stored: the bag also holds settings this method does
+    // not own, such as the main accounts, and rebuilding it would drop them.
+    final prefs = person.preferences.copyWith(
       themeModeName: theme.themeMode.name,
       funModeName: theme.funMode.name,
       localeCode: locale.languageCode,
       personFilterId: personFilterId,
+      clearPersonFilterId: personFilterId == null,
     );
     if (prefs == person.preferences) return;
     unawaited(() async {

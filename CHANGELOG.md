@@ -7,6 +7,97 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-08
+
+### Added
+
+- A Wealth page draws net worth over time, split into cash, investments and
+  home equity. Investment accounts can carry their current value, a home its
+  value against the mortgage, and an account in another currency says how much
+  of a change came from the exchange rate.
+- A monthly review page compares a month with the usual before it, checks
+  its closing balances, and marks it closed.
+- Projection shows the FIRE number and the savings rate, and compares
+  long-term scenarios side by side. It also marks when an income ends and how
+  long savings last after that.
+- Accounts count how many months the emergency fund covers and say how fast
+  each account's money can be reached.
+- Loans and cards plan a debt-free date across every loan and card, warn
+  before a mortgage's fixed rate ends, and project the next credit card
+  payment. Cards show their limit and how many months in a row they were paid
+  in full, and a selected loan lists its recent transactions.
+- A pay-cycle period runs from payday to payday. Any period length can be
+  stepped through with the arrows.
+- Shared household costs split between people, and each person picks their
+  own main accounts.
+- A bank statement (.xlsx or .csv) imports from Transactions or an account,
+  matched against what is already recorded.
+- After the same category change twice, the app offers to make it a Firefly
+  rule.
+- Budgets sum up with a pace tick, show the year as a grid and monthly bars,
+  suggest limits worth a decision, and say what each has left. Categories
+  show their monthly budget and open in their own page or a side panel.
+- Jars have a panel with their moves and a fill date, say whether they reach
+  their goal by its date, show on Ahead while being filled, and count in the
+  tally. Ahead remembers the account picked.
+- Repeating transactions are listed with pause and resume. A transaction can
+  be duplicated and shows when it was added.
+- The overview greets with an add button, leads with the everyday account,
+  and carries raccoon notes. A money flow stream lights up on hover and opens
+  to show what is inside. The raccoon dresses up for days across the year.
+- The open account is ringed and can be checked against the bank.
+- Sign in switches between profiles and password, asks for the password of
+  anyone who has one, and links unlocking and creating storage.
+- Sidebar entries fold, move and hide. On phones, More is a grid of pages.
+  Interactive cards show in the toast slot, and History explains undo and its
+  limit.
+- One period now applies to the whole app. Pick it once in the header, step
+  back or forward with the arrows, or choose a month, quarter, year, a range of
+  dates or a preset. The dashboard, budgets, stats and transactions all follow
+  it, and it is remembered between sessions.
+- The dashboard shows where the period's money came from and where it went:
+  income by category flows through to spending by category and to what was
+  kept, with the same amounts listed beside it. When more went out than came
+  in, the difference is shown as drawn from savings. It replaces the
+  spending-only donut, and the cash-flow chart now uses the same blue for
+  money in and orange for money out.
+- Beside the balance, the dashboard's top row now says how things stand
+  today rather than repeating the period: what is safe to spend each day
+  until money next comes in, once dated bills are set aside; how many
+  budgets are on track; and the lowest the balance gets over the next
+  ninety days, or the day it would go below zero.
+- Each budget's bar carries a mark for where today falls in the period, and
+  once a fifth of it has passed, a line saying where spending lands at this
+  rate. Earlier on it shows what is left to spend each day instead. A budget
+  running ahead of the calendar turns amber and says so before it goes over.
+- On a phone, a bottom bar puts Home, Activity, Budgets and More under the
+  thumb, with a button in the middle to add a transaction. The header keeps
+  search on a row of its own instead of squeezing it beside the controls.
+- A text size setting (Standard, Large, Larger) in Settings, Appearance. It
+  multiplies whatever size the system already uses.
+
+### Changed
+
+- French, Japanese, Portuguese, Swedish and Chinese now cover the agent keys, number and date formats, recent problems, people and avatars, and settings backup, which showed in English until now.
+- A warmer, easier to read look: a cream background, Atkinson Hyperlegible
+  Next for text and amounts (a typeface drawn for low vision, with figures
+  that line up in columns), Comfortaa kept for headings, and muted text dark
+  enough to read at 4.5:1. Money in, out and put aside keep the same blue,
+  orange and green whatever accent is picked, and switches, checkboxes and
+  segmented buttons now follow the accent instead of a stock purple. Roboto
+  Slab is no longer bundled.
+- The sidebar is light, with the open page marked by a soft accent wash, and
+  the default menu is three open sections: Your money, Where it lives and
+  Keep it tidy. A menu arranged in Settings stays as it was.
+- The rest of the app follows the same look. Settings is grouped into named
+- Screens gained what their boards promised. Accounts opens a side panel on wide windows. Loans and cards show a payoff planner. Piggy banks are cards you can add money to or take money from, with undo. Subscriptions total each month and year and show a payment calendar. Payees show totals and a detail panel. Categories split money out from money in beside a usual month. Ahead draws a cushion line and lets you try a what-if. History reads as a timeline. Settings lays its cards in two columns on wide windows. Server setup and unlock are translated. On narrow windows the header folds search and the person picker.
+  sections. Sign in, server setup and unlock sit on one centred card. Ahead
+  opens with today, the lowest point and where the balance ends. Stats,
+  Accounts, Piggy banks, Subscriptions, Payees, Categories and History use
+  the shared cards and rows. On a phone, Transactions fits the screen and
+  totals money in and out without counting transfers, while keeping its
+  collapsible months, separate incoming and inline edit.
+
 ## [0.16.2] - 2026-12-03
 
 ### Changed

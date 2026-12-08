@@ -1,10 +1,8 @@
-import 'package:fireraccoon_engine/utils/dashboard_period.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../deployment/deployment_providers.dart';
 import '../fun_modes/fun_mode.dart';
-import '../models/account_prognosis.dart';
 import '../models/people_models.dart';
 import '../models/settings_bundle.dart';
 import '../models/side_menu_config.dart';
@@ -13,8 +11,9 @@ import '../theme/theme_palette.dart';
 import 'account_classification_provider.dart';
 import 'auth_provider.dart';
 import 'column_config_provider.dart';
-import 'default_period_provider.dart';
+import 'selected_period_provider.dart';
 import 'locale_provider.dart';
+import 'payday_provider.dart';
 import 'people_providers.dart';
 import 'prognosis_settings_provider.dart';
 import 'server_session_provider.dart';
@@ -25,6 +24,8 @@ import 'transaction_page_size_provider.dart';
 import 'undo_history_provider.dart';
 import 'view_mode_provider.dart';
 import 'write_ahead_provider.dart';
+
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 /// Builds and applies portable settings bundles.
 ///
@@ -52,7 +53,8 @@ class SettingsExportImport {
     final prognosis = _ref.read(prognosisSettingsProvider);
     final auth = _ref.read(authProvider);
     final isServer = _ref.read(deploymentConfigProvider).isServer;
-    final defaultPeriod = _ref.read(defaultDashboardPeriodProvider).name;
+    final period = _ref.read(selectedPeriodProvider).toStored();
+    final payday = _ref.read(paydayProvider);
     final transactionPageSize = _ref.read(transactionPageSizeProvider);
     final writeAheadDays = _ref.read(writeAheadDaysProvider);
     final undoHistoryLimit = _ref.read(undoHistoryProvider).limit;
@@ -98,12 +100,16 @@ class SettingsExportImport {
         'paletteType': theme.paletteType.name,
         'accentType': theme.accentType.name,
         'funMode': theme.funMode.name,
+        'textSize': theme.textSize.name,
         'locale': locale.languageCode,
         // Absent means "follows the language", which is what a bundle written
         // by a version that had no such setting also means.
         if (numberLocale != null) 'numberLocale': formatLocaleTag(numberLocale),
         if (dateLocale != null) 'dateLocale': formatLocaleTag(dateLocale),
-        'defaultDashboardPeriod': defaultPeriod,
+        'paydayDay': payday,
+        'defaultDashboardPeriod': ?period.preset,
+        'periodFrom': ?period.from,
+        'periodTo': ?period.to,
         'transactionPageSize': transactionPageSize,
         'recurrenceWriteAheadDays': writeAheadDays,
         'undoHistoryLimit': undoHistoryLimit,
@@ -205,6 +211,11 @@ class SettingsExportImport {
       );
     }
 
+    final textSizeName = device['textSize'] as String?;
+    if (textSizeName != null) {
+      themeNotifier.setTextSize(AppTextSize.fromName(textSizeName));
+    }
+
     final localeCode = device['locale'] as String?;
     if (localeCode != null) {
       await _ref
@@ -219,15 +230,20 @@ class SettingsExportImport {
         .read(dateLocaleProvider.notifier)
         .set(parseLocaleTag(device['dateLocale'] as String?));
 
-    final periodName = device['defaultDashboardPeriod'] as String?;
-    if (periodName != null) {
-      final period = DashboardPeriod.values.firstWhere(
-        (p) => p.name == periodName,
-        orElse: () => DashboardPeriod.thisMonth,
-      );
-      await _ref
-          .read(defaultDashboardPeriodProvider.notifier)
-          .setPeriod(period);
+    // Before the period, which reads a stored pay cycle against the payday.
+    final paydayDay = device['paydayDay'];
+    if (paydayDay is int) {
+      await _ref.read(paydayProvider.notifier).setDay(paydayDay);
+    }
+
+    final imported = PeriodSelection.fromStored(
+      preset: device['defaultDashboardPeriod'] as String?,
+      from: device['periodFrom'] as String?,
+      to: device['periodTo'] as String?,
+      payday: _ref.read(paydayProvider),
+    );
+    if (imported != null) {
+      await _ref.read(selectedPeriodProvider.notifier).select(imported);
     }
 
     final pageSize = device['transactionPageSize'];

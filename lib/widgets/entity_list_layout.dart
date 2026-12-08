@@ -36,8 +36,8 @@ class EntityListLayout extends ConsumerWidget {
         margin: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: colors.border),
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: colors.border, width: 1.5),
         ),
         child: TightRowsTableShell(
           minContentWidth: tightMinContentWidth ?? 0,
@@ -51,8 +51,8 @@ class EntityListLayout extends ConsumerWidget {
       return Card(
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: colors.border),
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: colors.border, width: 1.5),
         ),
         child: ListView.separated(
           shrinkWrap: true,

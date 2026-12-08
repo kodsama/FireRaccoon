@@ -37,6 +37,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navBudgets => '预算';
 
   @override
+  String get navPayees => '收款方';
+
+  @override
+  String get navCategoriesTags => '分类和标签';
+
+  @override
   String get navSubscriptions => '订阅与定期';
 
   @override
@@ -77,6 +83,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsTitle => '设置';
+
+  @override
+  String get settingsSubtitle => '按你的喜好设置，并让它一直运转';
+
+  @override
+  String get makeItYours => '个性化设置';
+
+  @override
+  String get languageAndFormats => '语言和格式';
+
+  @override
+  String get historySection => '历史记录';
 
   @override
   String appVersion(String version) {
@@ -155,6 +173,115 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get themeStyle => '主题样式';
+
+  @override
+  String get navGroupMoney => '你的钱';
+
+  @override
+  String get navGroupPlaces => '钱在哪里';
+
+  @override
+  String get navGroupTidy => '保持整洁';
+
+  @override
+  String get navTabHome => '首页';
+
+  @override
+  String get navTabActivity => '动态';
+
+  @override
+  String get navTabMore => '更多';
+
+  @override
+  String get moreNote => '其他内容都在这里。长按任意卡片，可将其固定到底部标签栏。';
+
+  @override
+  String moreStatusLowPoint(String amount) {
+    return '最低点 $amount';
+  }
+
+  @override
+  String moreStatusNet(String amount) {
+    return '净值 $amount';
+  }
+
+  @override
+  String moreStatusOwe(String amount) {
+    return '欠款 $amount';
+  }
+
+  @override
+  String moreStatusPutAside(String amount) {
+    return '已存 $amount';
+  }
+
+  @override
+  String moreStatusBudgets(String spent, String budgeted) {
+    return '$spent / $budgeted';
+  }
+
+  @override
+  String moreStatusSubscriptions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个订阅',
+      one: '1 个订阅',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusPayees(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个收款方',
+      one: '1 个收款方',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moreStatusCategories(int categories, int tags) {
+    return '$categories 个分类，$tags 个标签';
+  }
+
+  @override
+  String get moreStatusHistory => '撤销和重做';
+
+  @override
+  String get moreStatusSettings => '格式、服务器、备份';
+
+  @override
+  String get navTabAdd => '添加交易';
+
+  @override
+  String get greetingMorning => '早上好';
+
+  @override
+  String get greetingAfternoon => '下午好';
+
+  @override
+  String get greetingEvening => '晚上好';
+
+  @override
+  String get addButton => '添加';
+
+  @override
+  String get textSize => '文字大小';
+
+  @override
+  String get textSizeSubtitle => '所有文字变大，布局会自动调整。';
+
+  @override
+  String get textSizeStandard => '标准';
+
+  @override
+  String get textSizeLarge => '大';
+
+  @override
+  String get textSizeLarger => '更大';
 
   @override
   String get themeStyleSubtitle => '选择调色板、强调色和亮度。更改立即生效。';
@@ -336,12 +463,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String savedMonth(String month) {
     return '储蓄 · $month';
   }
-
-  @override
-  String get snatchedFunds => '截获资金';
-
-  @override
-  String get burntCash => '燃烧现金';
 
   @override
   String get stash => '藏匿';
@@ -574,6 +695,178 @@ class AppLocalizationsZh extends AppLocalizations {
   String get whereMoneyGoes => '资金流向';
 
   @override
+  String get moneyFlowTitle => '钱从哪里来，到哪里去';
+
+  @override
+  String get pulseSafeToSpend => '可放心花';
+
+  @override
+  String pulsePerDay(String amount) {
+    return '每天 $amount';
+  }
+
+  @override
+  String pulseUntil(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '还有 $days 天',
+    );
+    return '到 $date，$_temp0';
+  }
+
+  @override
+  String get pulseEverydayAccount => '日常账户';
+
+  @override
+  String pulseSavedInJar(String amount) {
+    return '储蓄罐里已存 $amount';
+  }
+
+  @override
+  String pulseSafeHero(String amount, String date) {
+    return '到 $date 为止，每天可放心花 $amount';
+  }
+
+  @override
+  String pulseNextDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '未来 $days 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgets => '本月预算';
+
+  @override
+  String pulseBudgetsOnTrack(int within, int total) {
+    return '$total 个中 $within 个正常';
+  }
+
+  @override
+  String pulseBudgetsOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个超出限额',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pulseBudgetsAllWithin => '全部在限额内';
+
+  @override
+  String get pulseLowestPoint => '未来最低点';
+
+  @override
+  String pulseLowestOn(String date) {
+    return '$date';
+  }
+
+  @override
+  String pulseBelowZeroOn(String date) {
+    return '从 $date 起低于零';
+  }
+
+  @override
+  String get moneyFlowCameIn => '收入';
+
+  @override
+  String get moneyFlowWentOut => '支出';
+
+  @override
+  String get moneyFlowKept => '存下';
+
+  @override
+  String get moneyFlowFromReserves => '动用存款';
+
+  @override
+  String get moneyFlowEverythingElse => '其他';
+
+  @override
+  String get moneyFlowCameInFrom => '收入来源';
+
+  @override
+  String get moneyFlowWentOutTo => '支出去向';
+
+  @override
+  String get moneyFlowEmpty => '这段时间没有收入或支出。';
+
+  @override
+  String moneyFlowSummary(String cameIn, String wentOut) {
+    return '收入 $cameIn，支出 $wentOut。';
+  }
+
+  @override
+  String get moneyFlowEverything => '全部';
+
+  @override
+  String moneyFlowShareIn(int percent) {
+    return '占全部收入的$percent%';
+  }
+
+  @override
+  String moneyFlowShareOut(int percent) {
+    return '占全部支出的$percent%';
+  }
+
+  @override
+  String moneyFlowShareKept(int percent) {
+    return '收入中有$percent%留了下来';
+  }
+
+  @override
+  String get moneyFlowLastSixMonths => '最近六个月';
+
+  @override
+  String get moneyFlowWhatIsInside => '明细';
+
+  @override
+  String moneyFlowSeeTransactions(int count) {
+    return '查看$count笔交易';
+  }
+
+  @override
+  String moneyFlowSortTransactions(int count) {
+    return '整理$count笔交易';
+  }
+
+  @override
+  String moneyFlowAverageNote(int count, String average) {
+    return '$count笔，平均$average';
+  }
+
+  @override
+  String get moneyFlowVsUsualSame => '与平时相当';
+
+  @override
+  String moneyFlowVsUsualUp(int percent) {
+    return '比平时多$percent%';
+  }
+
+  @override
+  String moneyFlowVsUsualDown(int percent) {
+    return '比平时少$percent%';
+  }
+
+  @override
+  String get moneyFlowVsPreviousSame => '与之前相当';
+
+  @override
+  String moneyFlowVsPreviousUp(int percent) {
+    return '比之前多$percent%';
+  }
+
+  @override
+  String moneyFlowVsPreviousDown(int percent) {
+    return '比之前少$percent%';
+  }
+
+  @override
   String get noSpendingThisMonth => '本月尚无支出';
 
   @override
@@ -794,6 +1087,74 @@ class AppLocalizationsZh extends AppLocalizations {
   String get prognosisCurrentBalance => '当前余额';
 
   @override
+  String get aheadTitle => '未来展望';
+
+  @override
+  String get aheadCushionTitle => '你的缓冲金';
+
+  @override
+  String get aheadCushionHint => '你不希望余额低于的底线。';
+
+  @override
+  String get aheadCushionBelow => '会跌破你的缓冲金';
+
+  @override
+  String get aheadCushionAbove => '保持在缓冲金之上';
+
+  @override
+  String aheadCushionLine(String amount) {
+    return '你的缓冲金,$amount';
+  }
+
+  @override
+  String get aheadWhatIfTitle => '如果呢?';
+
+  @override
+  String get aheadWhatIfHint => '输入一个金额,看看曲线怎么变。不会保存。';
+
+  @override
+  String get aheadWhatIfAmount => '金额';
+
+  @override
+  String get aheadWhatIfSignHint => '支出请用负数。';
+
+  @override
+  String get aheadWhatIfOnce => '一次性';
+
+  @override
+  String get aheadWhatIfMonthly => '每月';
+
+  @override
+  String aheadWhatIfResult(String low, String base, String end) {
+    return '最低点将是 $low,而不是 $base。最终余额为 $end。';
+  }
+
+  @override
+  String get aheadWhatIfClear => '清除';
+
+  @override
+  String get aheadJarsTitle => '正在存的存钱罐';
+
+  @override
+  String aheadJarProgress(String saved, String target) {
+    return '已存 $saved,目标 $target';
+  }
+
+  @override
+  String aheadJarReadyBy(String date) {
+    return '$date前存够';
+  }
+
+  @override
+  String get aheadCushionField => '缓冲金';
+
+  @override
+  String get prognosisLowestPoint => '最低点';
+
+  @override
+  String get prognosisWhereItEnds => '期末余额';
+
+  @override
   String get prognosisPredictedBalances => '预测余额';
 
   @override
@@ -879,6 +1240,238 @@ class AppLocalizationsZh extends AppLocalizations {
   String get transactionsTitle => '交易';
 
   @override
+  String get activityTitle => '动态';
+
+  @override
+  String comingUpCount(int count) {
+    return '即将到来：$count';
+  }
+
+  @override
+  String get needsCategoryChip => '需要分类';
+
+  @override
+  String get serverSetupTitle => '你好！我们来完成设置';
+
+  @override
+  String get serverSetupSubtitle => '三步之后 FireRaccoon 就可以使用了。';
+
+  @override
+  String get serverSetupStepFirefly => '1. Firefly III';
+
+  @override
+  String get serverSetupStepYou => '2. 你';
+
+  @override
+  String get serverSetupStepLock => '3. 加锁';
+
+  @override
+  String get serverSetupFireflyUrl => 'Firefly III 地址';
+
+  @override
+  String get serverSetupTokenLabel => 'Firefly 个人访问令牌';
+
+  @override
+  String get serverSetupTokenHint => '从 Firefly 的“选项”“个人资料”中粘贴';
+
+  @override
+  String get serverSetupAdminName => '管理员名称';
+
+  @override
+  String get serverSetupAdminPassword => '管理员密码';
+
+  @override
+  String get serverSetupAdminPasswordHint => '至少 10 个字符';
+
+  @override
+  String get serverSetupDataPassword => '数据密码';
+
+  @override
+  String get serverSetupDataPasswordHint => '用于加密此设备上的数据。请记下来，丢失后无法找回。';
+
+  @override
+  String get serverSetupSubmit => '创建管理员并连接';
+
+  @override
+  String get serverSetupInsecureTitle => '允许不安全的 HTTP';
+
+  @override
+  String get serverSetupInsecureHint => '仅适用于您自己网络中的服务器';
+
+  @override
+  String get serverShowPassword => '显示密码';
+
+  @override
+  String get serverHidePassword => '隐藏密码';
+
+  @override
+  String serverUnlockUnreachable(String error) {
+    return '无法连接服务器：$error';
+  }
+
+  @override
+  String get serverUnlockLockedTitle => '存储已锁定';
+
+  @override
+  String get serverUnlockLockedBody =>
+      '在此服务器上发现了加密数据。请在 Docker Compose（或 secrets）中将 DATA_PASSWORD 设为存储密码，然后重启容器。之后用户只需用自己的账户密码登录。';
+
+  @override
+  String get serverUnlockShowEmergency => '紧急解锁（运维人员）';
+
+  @override
+  String get serverUnlockHideEmergency => '隐藏紧急解锁';
+
+  @override
+  String get serverUnlockEmergencyHint =>
+      '仅解锁当前进程。建议使用 DATA_PASSWORD，这样下次重启时就不必再次操作。';
+
+  @override
+  String get serverUnlockStoragePassword => '存储密码';
+
+  @override
+  String get serverUnlockOnce => '仅解锁一次';
+
+  @override
+  String get serverUnlockCreateTitle => '创建加密存储';
+
+  @override
+  String get serverUnlockCreateBody =>
+      '未发现加密数据。请设置一个存储密码，并在 Compose 中将 DATA_PASSWORD 设为相同的值，这样重启时会自动解锁。之后用户只需输入自己的账户密码。';
+
+  @override
+  String get serverUnlockNewPassword => '新的存储密码';
+
+  @override
+  String get serverUnlockNewPasswordHint => '至少 10 个字符';
+
+  @override
+  String get serverUnlockConfirm => '确认密码';
+
+  @override
+  String get serverUnlockCreate => '创建存储';
+
+  @override
+  String get serverUnlockFirstTime => '第一次使用？创建存储';
+
+  @override
+  String get serverUnlockHaveStorage => '我已有存储';
+
+  @override
+  String get serverUnlockCreateLinkBody =>
+      '请选择存储密码。然后在 Compose 中把 DATA_PASSWORD 设为相同的值，这样重启后会自动解锁。之后用户只需输入账户密码。';
+
+  @override
+  String categoriesNeedCategory(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '有 $count 笔交易需要分类。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoriesSortIt => '去整理';
+
+  @override
+  String get raccoonNoteTagTidy => '整理一下';
+
+  @override
+  String get raccoonNoteTagPace => '留意节奏';
+
+  @override
+  String get raccoonNoteTagJar => '快到了';
+
+  @override
+  String get raccoonNoteTidyBody => '整理之后，这里的每个数字都会更准确。';
+
+  @override
+  String get raccoonNoteSortNow => '现在整理';
+
+  @override
+  String raccoonNoteJarTitle(int percent, String name) {
+    return '$name已存到 $percent%';
+  }
+
+  @override
+  String raccoonNoteJarBody(String amount) {
+    return '距离目标还差 $amount。';
+  }
+
+  @override
+  String get raccoonNoteJarCta => '看看存钱罐';
+
+  @override
+  String get raccoonNotePaceTitle => '支出快过本月进度';
+
+  @override
+  String raccoonNotePaceBody(String amount) {
+    return '相比本月已过去的进度，多花了 $amount。';
+  }
+
+  @override
+  String get raccoonNotePaceCta => '打开预算';
+
+  @override
+  String raccoonNoteCounter(int index, int total) {
+    return '下一条便签，第 $index 条，共 $total 条';
+  }
+
+  @override
+  String get categoriesMoneyOut => '支出';
+
+  @override
+  String get categoriesMoneyIn => '收入';
+
+  @override
+  String categoriesUsual(String amount) {
+    return '通常 $amount';
+  }
+
+  @override
+  String get categoryDetailThisMonth => '本月';
+
+  @override
+  String get categoryDetailUsualMonth => '通常月份';
+
+  @override
+  String get categoryDetailSixMonths => '最近六个月';
+
+  @override
+  String get categoryDetailWhere => '花在哪里';
+
+  @override
+  String get categoryDetailLatest => '最近';
+
+  @override
+  String categoryDetailTrips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 次',
+      one: '1 次',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoryDetailSeeAll(int count) {
+    return '查看全部（$count）';
+  }
+
+  @override
+  String get categoryDetailEmpty => '这里还没有记录。';
+
+  @override
+  String categoriesBudgetMonthly(String amount) {
+    return '预算 $amount/月';
+  }
+
+  @override
+  String get filtersTooltip => '筛选';
+
+  @override
   String filteredBy(String account) {
     return '筛选条件：$account';
   }
@@ -897,6 +1490,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get balanceCheckStatementHint => '输入账单上的余额';
+
+  @override
+  String get accountsBankCheckTitle => '与银行核对';
+
+  @override
+  String get accountsBankCheckHint =>
+      '输入银行应用中显示的余额，FireRaccoon 会将其与已记录的金额进行比较。';
 
   @override
   String get balanceCheckMatch => '余额一致';
@@ -1251,6 +1851,81 @@ class AppLocalizationsZh extends AppLocalizations {
   String get startDate => '开始日期';
 
   @override
+  String get nextPayment => '下次付款';
+
+  @override
+  String get payeeSortLabel => '排序';
+
+  @override
+  String get payeeSortSpent => '花费最多';
+
+  @override
+  String get payeeSortRecent => '最近';
+
+  @override
+  String get payeeSortName => '按名称';
+
+  @override
+  String payeePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 笔付款',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payeeLastPaid(String date) {
+    return '最近一次付款 $date';
+  }
+
+  @override
+  String get payeeEachTime => '每次';
+
+  @override
+  String get payeeUsualCategory => '通常归入';
+
+  @override
+  String get payeeNeedsCategory => '需要分类';
+
+  @override
+  String get payeeRecent => '最近付款';
+
+  @override
+  String get payeeNoPayments => '还没有付款';
+
+  @override
+  String get payeeSeeTransactions => '查看交易';
+
+  @override
+  String get payeeMonthly => '按月统计';
+
+  @override
+  String get subscriptionsEveryMonth => '每月';
+
+  @override
+  String get subscriptionsEveryYear => '每年';
+
+  @override
+  String subscriptionsActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个订阅',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subscriptionsCalendarTitle(String month) {
+    return '$month，逐日查看';
+  }
+
+  @override
+  String get subscriptionsCalendarLegend => '支出';
+
+  @override
   String get repeats => '重复';
 
   @override
@@ -1308,6 +1983,42 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get badgeRecurringTransaction => '定期交易';
+
+  @override
+  String get subscriptionsShowLabel => '显示';
+
+  @override
+  String get subscriptionsFilterSubscriptions => '订阅';
+
+  @override
+  String get subscriptionsFilterRepeating => '定期交易';
+
+  @override
+  String subscriptionsWriteAheadFootnote(int count) {
+    return '定期交易会提前 $count 天写入账本。可在设置中更改。';
+  }
+
+  @override
+  String get subscriptionsWriteAheadOffFootnote => '定期交易不会提前写入。可在设置中更改。';
+
+  @override
+  String get recurringTransactionPause => '暂停';
+
+  @override
+  String get recurringTransactionResume => '恢复';
+
+  @override
+  String get recurringTransactionPaused => '已暂停';
+
+  @override
+  String recurringTransactionPausedMessage(String name) {
+    return '定期交易“$name”已暂停。';
+  }
+
+  @override
+  String recurringTransactionResumedMessage(String name) {
+    return '定期交易“$name”已恢复。';
+  }
 
   @override
   String get addSubscription => '订阅';
@@ -1538,6 +2249,92 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String jarsSummary(String saved, String target, int count) {
+    return '已存 $saved,目标 $target,共 $count 个存钱罐';
+  }
+
+  @override
+  String get jarFull => '已满';
+
+  @override
+  String get jarAddMoney => '存入';
+
+  @override
+  String get jarTakeOut => '取出一些';
+
+  @override
+  String get jarUpdated => '存钱罐已更新。';
+
+  @override
+  String jarUpdateFailed(String error) {
+    return '无法更新存钱罐:$error';
+  }
+
+  @override
+  String jarFilledIn(String month) {
+    return '$month存满';
+  }
+
+  @override
+  String get jarNoPace => '还没有存钱节奏';
+
+  @override
+  String get jarPace => '节奏';
+
+  @override
+  String get jarGoal => '目标';
+
+  @override
+  String get jarSavedSoFar => '已存';
+
+  @override
+  String get jarLeftToSave => '还需存';
+
+  @override
+  String jarMonthlyAmount(String amount) {
+    return '每月$amount';
+  }
+
+  @override
+  String get jarMovesTitle => '变动';
+
+  @override
+  String get jarNoMoves => '还没有变动。';
+
+  @override
+  String get jarMoveIn => '存入罐子';
+
+  @override
+  String get jarMoveOut => '取出';
+
+  @override
+  String get jarShowTransactions => '查看交易';
+
+  @override
+  String jarHistoryUnavailable(String error) {
+    return '无法加载变动:$error';
+  }
+
+  @override
+  String jarChartLabel(String name, String saved, String target) {
+    return '$name:已存$saved,目标$target';
+  }
+
+  @override
+  String get jarClosePanel => '关闭';
+
+  @override
+  String jarRaccoonNote(String name, int percent, int months, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months个月',
+      one: '一个月',
+    );
+    return '$name已存到$percent%。再$_temp0,每月$amount,就存满了。';
+  }
+
+  @override
   String get piggyBanksTitleRaccoon => '迷你藏匿处';
 
   @override
@@ -1560,6 +2357,40 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get budgetSuggestionsTitle => '值得决定';
+
+  @override
+  String get budgetSuggestionsSubtitle => '小浣熊发现了这些规律。点一下即可处理，或者不管它。';
+
+  @override
+  String budgetSuggestionRaiseTitle(String months, String window) {
+    return '最近$window个月中有$months个月超出上限';
+  }
+
+  @override
+  String budgetSuggestionRaiseBody(String average, String limit) {
+    return '你平均花费$average，上限是$limit。能守住的上限，比总是超出的上限更有用。';
+  }
+
+  @override
+  String budgetSuggestionLowerTitle(String percent, String window) {
+    return '最近$window个月从未超过上限的$percent';
+  }
+
+  @override
+  String budgetSuggestionLowerBody(String peak, String limit, String freed) {
+    return '花费最多的一个月是$peak，上限是$limit。把上限降低后，每月可释放$freed，风险不大。';
+  }
+
+  @override
+  String budgetSuggestionAccept(String amount) {
+    return '设为$amount';
+  }
+
+  @override
+  String get budgetSuggestionLeave => '保持不变';
+
+  @override
   String failedToDeleteBudget(String error) {
     return '删除预算失败：$error';
   }
@@ -1580,6 +2411,87 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String leftInBudget(String amount) {
     return '剩余 $amount';
+  }
+
+  @override
+  String get budgetPaceAhead => '超出进度';
+
+  @override
+  String budgetLandsNear(String amount) {
+    return '预计约 $amount';
+  }
+
+  @override
+  String budgetPerDayLeft(String amount) {
+    return '每天还剩 $amount';
+  }
+
+  @override
+  String get budgetTodayMark => '今天在这段时间中的位置';
+
+  @override
+  String get budgetYearTitle => '今年至今';
+
+  @override
+  String budgetYearSummary(int within, int total) {
+    return '今年$total次中有$within次在限额内';
+  }
+
+  @override
+  String get budgetYearLegendUnder => '低于90%';
+
+  @override
+  String get budgetYearLegendNear => '90至100%';
+
+  @override
+  String get budgetYearLegendOver => '超出限额';
+
+  @override
+  String get budgetYearBudgetColumn => '预算';
+
+  @override
+  String get budgetYearTotalColumn => '全年';
+
+  @override
+  String get budgetYearCurrentMonthNote => '带边框的月份尚未结束，因此不计入统计。';
+
+  @override
+  String budgetOverInMonths(int over, int total) {
+    return '$total个月中有$over个月超支';
+  }
+
+  @override
+  String get budgetNeverOverThisYear => '今年从未超支';
+
+  @override
+  String get budgetMonthBarsTitle => '今年每月与限额对比';
+
+  @override
+  String get budgetMonthBarsLimitNote => '每根柱子上的刻线是当月限额。';
+
+  @override
+  String budgetMonthBarTooltip(String month, String spent, String limit) {
+    return '$month：$spent，限额$limit';
+  }
+
+  @override
+  String budgetYearCellLabel(String name, String month, int percent) {
+    return '$name，$month：已用$percent%';
+  }
+
+  @override
+  String budgetSummaryTitle(String period) {
+    return '截至目前已用，$period';
+  }
+
+  @override
+  String budgetSummaryUsed(String spent, String limit) {
+    return '$spent / $limit';
+  }
+
+  @override
+  String budgetSummaryPerDay(String amount) {
+    return '所有预算合计，每天还能花 $amount';
   }
 
   @override
@@ -1609,9 +2521,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get budgetCadenceYearly => '年';
-
-  @override
-  String get viewPeriod => '查看周期';
 
   @override
   String get budgetAmount => '预算金额';
@@ -1725,27 +2634,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get transfers => '转账';
 
   @override
-  String get expensePeriodWeek => '本周';
-
-  @override
-  String get expensePeriodMonth => '本月';
-
-  @override
-  String get expensePeriodQuarter => '本季度';
-
-  @override
-  String get expensePeriodSemester => '本学期';
-
-  @override
-  String get expensePeriodYear => '今年';
-
-  @override
-  String get expensePeriodLastYear => '去年';
-
-  @override
-  String get expensePeriodLast3Years => '近三年';
-
-  @override
   String get expensePeriodAll => '全部';
 
   @override
@@ -1783,6 +2671,32 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dashboardPeriodAll => '全部';
+
+  @override
+  String get periodPrevious => '上一时段';
+
+  @override
+  String get periodNext => '下一时段';
+
+  @override
+  String get periodChoose => '选择时段';
+
+  @override
+  String get periodLengthWeek => '周';
+
+  @override
+  String get periodLengthMonth => '月';
+
+  @override
+  String get periodLengthQuarter => '季度';
+
+  @override
+  String get periodLengthYear => '年';
+
+  @override
+  String periodWeekLabel(int week, int year) {
+    return '$year年第$week周';
+  }
 
   @override
   String get deltaComparisonPreviousWeek => '上周';
@@ -2068,6 +2982,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get expenseLabel => '支出';
 
   @override
+  String get tallyIntoJars => '转入存钱罐';
+
+  @override
+  String tallyPaymentCount(int count) {
+    return '$count 笔支出';
+  }
+
+  @override
+  String tallyJarMoveCount(int count) {
+    return '$count 次转入';
+  }
+
+  @override
   String get transactionTypeDeposit => '存款';
 
   @override
@@ -2089,12 +3016,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String transactionPageSizeValue(int count) {
     return '每页 $count 笔';
   }
-
-  @override
-  String get defaultPeriod => '默认期间';
-
-  @override
-  String get defaultPeriodDescription => '打开仪表盘、支出、收入、转账和交易页面时应用。';
 
   @override
   String get customDateRange => '自定义范围';
@@ -2186,112 +3107,111 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mcpStatusStarting => '启动中…';
 
   @override
-  String get mcpStatusNoKeys => 'No agent keys yet, so the server is idle';
+  String get mcpStatusNoKeys => '还没有代理密钥，服务器处于空闲';
 
   @override
-  String get mcpAgentKeys => 'Agent keys';
+  String get mcpAgentKeys => '代理密钥';
 
   @override
   String get mcpAgentKeysHint =>
-      'Agents authenticate with a FireRaccoon key, not your Firefly III token. Each key acts as the person who created it.';
+      '代理使用 FireRaccoon 密钥进行身份验证，而不是您的 Firefly III 令牌。每个密钥都以创建者的身份行事。';
 
   @override
-  String get mcpNoAgentKeys => 'No agent keys yet';
+  String get mcpNoAgentKeys => '还没有代理密钥';
 
   @override
-  String get mcpCreateKey => 'Create key';
+  String get mcpCreateKey => '创建密钥';
 
   @override
-  String get mcpKeyLabel => 'Label';
+  String get mcpKeyLabel => '标签';
 
   @override
   String get mcpKeyLabelHint => 'Claude Desktop';
 
   @override
-  String get mcpKeyIssuedTitle => 'Copy your agent key';
+  String get mcpKeyIssuedTitle => '复制您的代理密钥';
 
   @override
-  String get mcpForgetKey => 'Forget this key';
+  String get mcpForgetKey => '忘记此密钥';
 
   @override
-  String get mcpPickKeyTitle => 'Which key should it use?';
+  String get mcpPickKeyTitle => '使用哪个密钥？';
 
   @override
-  String get mcpWithoutKey => 'Without a key';
+  String get mcpWithoutKey => '不使用密钥';
 
   @override
-  String get mcpShowKey => 'Show key';
+  String get mcpShowKey => '显示密钥';
 
   @override
-  String get mcpKeyNotRecoverable =>
-      'This key was created before keys could be read back. Revoke it and create a new one.';
+  String get mcpKeyNotRecoverable => '此密钥创建于支持回读密钥之前。请撤销它并创建新密钥。';
 
   @override
   String get mcpKeyIssuedBody =>
-      'Paste this into your MCP client as initialize.params.apiKey, or set FIRERACCOON_API_KEY. You can reopen it later from this list.';
+      '将其粘贴到 MCP 客户端的 initialize.params.apiKey，或设置 FIRERACCOON_API_KEY。您之后可以在此列表中再次打开。';
 
   @override
-  String get mcpCopyKey => 'Copy';
+  String get mcpCopyKey => '复制';
 
   @override
-  String get mcpKeyCopied => 'Agent key copied';
+  String get mcpKeyCopied => '代理密钥已复制';
 
   @override
-  String get mcpRevokeKey => 'Revoke';
+  String get mcpRevokeKey => '撤销';
 
   @override
-  String get mcpRevokeKeyTitle => 'Revoke agent key?';
+  String get mcpRevokeKeyTitle => '撤销代理密钥？';
 
   @override
   String mcpRevokeKeyBody(String label) {
-    return '$label stops working immediately and its open connections drop.';
+    return '$label 将立即失效，其已打开的连接会断开。';
   }
 
   @override
   String mcpKeyCreatedAt(String date) {
-    return 'Created $date';
+    return '创建于 $date';
   }
 
   @override
   String mcpKeyRevokedAt(String date) {
-    return 'Revoked $date';
+    return '撤销于 $date';
   }
 
   @override
-  String get mcpServerCredentials => 'MCP server credentials';
+  String get mcpServerCredentials => 'MCP 服务器凭据';
 
   @override
-  String get mcpAddress => 'Address';
+  String get mcpAddress => '地址';
 
   @override
-  String get mcpNotRunning => 'Not running';
+  String get mcpNotRunning => '未运行';
 
   @override
-  String get mcpAuthParameter => 'Auth parameter';
+  String get mcpAuthParameter => '认证参数';
 
   @override
-  String get mcpTransportLabel => 'Transport';
+  String get mcpTransportLabel => '传输方式';
 
   @override
-  String get mcpTransportTcp => 'TCP (localhost only)';
+  String get mcpTransportTcp => 'TCP（仅限本机）';
 
   @override
-  String get mcpCopyConnection => 'Copy connection details';
+  String get mcpCopyConnection => '复制连接详情';
 
   @override
-  String get mcpConnectionCopied => 'Connection details copied';
+  String get mcpConnectionCopied => '连接详情已复制';
 
   @override
   String mcpKeyLastUsedAt(String date) {
-    return 'Last used $date';
+    return '最后使用于 $date';
   }
 
   @override
-  String get mcpKeyNeverUsed => 'Never used';
+  String get mcpKeyNeverUsed => '从未使用';
 
   @override
   String mcpKeyOwner(String name, String role) {
-    return 'Acts as $name ($role)';
+    return '以 $name（$role）的身份行事';
   }
 
   @override
@@ -2305,6 +3225,32 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get budgetLabel => '预算';
+
+  @override
+  String addedAt(String time) {
+    return '添加于 $time';
+  }
+
+  @override
+  String budgetLeftHelper(String budget, String amount) {
+    return '$budget，剩余 $amount';
+  }
+
+  @override
+  String budgetOverHelper(String budget, String amount) {
+    return '$budget，超出 $amount';
+  }
+
+  @override
+  String budgetLeftHint(String budget, String amount, int days, String perDay) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days 天',
+      one: '1 天',
+    );
+    return '$budget 还剩 $amount，剩余 $_temp0，约每天 $perDay。';
+  }
 
   @override
   String get piggyBank => '存钱罐';
@@ -2480,6 +3426,71 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get noLiabilitiesFound => '未找到负债。';
+
+  @override
+  String get liabilityOwe => '待还金额';
+
+  @override
+  String get liabilityPaidBack => '已还';
+
+  @override
+  String get liabilityLimit => '额度';
+
+  @override
+  String liabilityPaidInFullStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '连续$count个月全额还清',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String liabilityPaidBackOf(String percent, String total) {
+    return '$total中已还$percent%';
+  }
+
+  @override
+  String liabilityInterestAbout(String rate) {
+    return '利息约$rate';
+  }
+
+  @override
+  String get liabilityExtraTitle => '每月多还一点';
+
+  @override
+  String liabilityBaselineNote(String amount) {
+    return '按十年每月$amount估算';
+  }
+
+  @override
+  String get liabilityPaidOff => '还清时间';
+
+  @override
+  String get liabilityInterestLeft => '还需支付的利息';
+
+  @override
+  String get liabilitySoonerBy => '提前';
+
+  @override
+  String get liabilityNeverPaidOff => '按此金额无法还清';
+
+  @override
+  String liabilityYears(int count) {
+    return '$count年';
+  }
+
+  @override
+  String liabilityMonths(int count) {
+    return '$count个月';
+  }
+
+  @override
+  String get liabilityYearByYear => '每年剩余金额';
+
+  @override
+  String get liabilityNoRate => '添加利率即可查看还款计划。';
 
   @override
   String get liabilityType => '负债类型';
@@ -3023,9 +4034,34 @@ class AppLocalizationsZh extends AppLocalizations {
   String get historySectionOlder => '更早';
 
   @override
+  String get historyStateUndone => '已撤销';
+
+  @override
+  String get historyStateLatest => '最新';
+
+  @override
+  String get historyYouAreHere => '当前位置';
+
+  @override
   String historyEntriesCount(int count, int limit) {
     return '$count / $limit';
   }
+
+  @override
+  String get historyUndoExplainer => '改变主意了？撤销会逐步回退，即使重启后也有效。重做则会再次前进。';
+
+  @override
+  String historyKeepLimitTitle(int count) {
+    return '保留最近 $count 项更改';
+  }
+
+  @override
+  String historyKeepLimitStored(int count) {
+    return '当前已存储 $count 项。可在设置中更改上限。';
+  }
+
+  @override
+  String get historyOpenSettings => '打开设置';
 
   @override
   String get undoActionTypeThemeMode => '主题模式';
@@ -3151,47 +4187,46 @@ class AppLocalizationsZh extends AppLocalizations {
   String get missingAmount => '请输入金额。';
 
   @override
-  String get numberFormat => 'Number format';
+  String get numberFormat => '数字格式';
 
   @override
-  String get dateFormat => 'Date format';
+  String get dateFormat => '日期格式';
 
   @override
-  String get followsLanguage => 'Follows the language';
+  String get followsLanguage => '跟随语言';
 
   @override
-  String get formattingDescription =>
-      'How amounts and dates are written, which is a separate choice from the language the app is in.';
+  String get formattingDescription => '金额和日期的书写方式，与应用所用的语言分开设置。';
 
   @override
-  String get selectNumberFormat => 'Number format';
+  String get selectNumberFormat => '数字格式';
 
   @override
-  String get selectDateFormat => 'Date format';
+  String get selectDateFormat => '日期格式';
 
   @override
-  String get recentProblems => 'Recent problems';
+  String get recentProblems => '最近的问题';
 
   @override
   String get recentProblemsDescription =>
-      'What has failed since this app started, newest last. Nothing here leaves the device until you copy it.';
+      '自应用启动以来出现的失败，最新的在最后。在您复制之前，这里的内容不会离开设备。';
 
   @override
-  String get noRecentProblems => 'Nothing has failed since this app started.';
+  String get noRecentProblems => '自应用启动以来没有失败。';
 
   @override
-  String get copyProblems => 'Copy';
+  String get copyProblems => '复制';
 
   @override
-  String get clearProblems => 'Clear';
+  String get clearProblems => '清除';
 
   @override
   String problemsCopied(int count) {
-    return 'Copied $count lines.';
+    return '已复制 $count 行。';
   }
 
   @override
-  String get missingForeignAmount => 'Please enter the foreign amount.';
+  String get missingForeignAmount => '请输入外币金额。';
 
   @override
   String get missingAccounts => '请同时选择来源账户和目标账户。';
@@ -3255,8 +4290,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get switchUser => 'Switch user';
 
   @override
-  String get selectUserSubtitle =>
-      'Choose whose profile to use. No password needed while login is not required.';
+  String get selectUserSubtitle => '选择要使用的个人资料。设有密码的人需要先输入密码。';
+
+  @override
+  String enterPersonPassword(String name) {
+    return '$name 的密码';
+  }
 
   @override
   String get assignPerson => '关联的人';
@@ -3271,14 +4310,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get changePassword => '修改密码';
 
   @override
-  String get setPassword => 'Set password';
+  String get setPassword => '设置密码';
 
   @override
-  String get clearPassword => 'Remove password';
+  String get clearPassword => '移除密码';
 
   @override
-  String get passwordOptionalHint =>
-      'Optional. Leave blank to skip. Required only if login with password is enabled.';
+  String get passwordOptionalHint => '可选。留空则跳过。仅在启用密码登录时必填。';
 
   @override
   String get currentPassword => '当前密码';
@@ -3309,6 +4347,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get loginInvalidCredentials => '用户名或密码不正确。';
+
+  @override
+  String get signInWithPassword => '改用密码登录';
+
+  @override
+  String get backToProfiles => '返回用户列表';
 
   @override
   String get passwordTooWeak =>
@@ -3364,7 +4408,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get passwordChanged => '密码已更新。';
 
   @override
-  String get passwordCleared => 'Password removed.';
+  String get passwordCleared => '密码已移除。';
 
   @override
   String get deleteUserConfirmTitle => '删除用户';
@@ -3398,173 +4442,168 @@ class AppLocalizationsZh extends AppLocalizations {
   String get biometricUnlockFailed => '生物识别解锁已取消或失败。';
 
   @override
-  String get peopleMissingPasswordsTitle => 'Passwords required';
+  String get peopleMissingPasswordsTitle => '需要密码';
 
   @override
   String peopleMissingPasswordsMessage(String names) {
-    return 'Set a password for these people before enabling login with password: $names.';
+    return '启用密码登录前，请为这些成员设置密码：$names。';
   }
 
   @override
-  String get hasPassword => 'Password set';
+  String get hasPassword => '已设置密码';
 
   @override
-  String get noPasswordSet => 'No password';
+  String get noPasswordSet => '无密码';
 
   @override
-  String get cropAvatarTitle => 'Adjust photo';
+  String get cropAvatarTitle => '调整照片';
 
   @override
-  String get saveAvatar => 'Save photo';
+  String get saveAvatar => '保存照片';
 
   @override
-  String get chooseAvatar => 'Profile picture';
+  String get chooseAvatar => '头像';
 
   @override
-  String get uploadAvatar => 'Upload photo';
+  String get uploadAvatar => '上传照片';
 
   @override
-  String get avatarPresets => 'Raccoon presets';
+  String get avatarPresets => '浣熊预设';
 
   @override
-  String get avatarTooSmall => 'Image is too small (minimum 10 KB).';
+  String get avatarTooSmall => '图片太小（最小 10 KB）。';
 
   @override
-  String get avatarTooLarge => 'Image is too large (maximum 5 MB).';
+  String get avatarTooLarge => '图片太大（最大 5 MB）。';
 
   @override
-  String get avatarInvalidFormat =>
-      'Could not read image. Use a JPG or PNG file.';
+  String get avatarInvalidFormat => '无法读取图片。请使用 JPG 或 PNG 文件。';
 
   @override
-  String get personAppearance => 'Appearance';
+  String get personAppearance => '外观';
 
   @override
-  String get personLanguage => 'Language';
+  String get personLanguage => '语言';
 
   @override
-  String get allPeople => 'All People';
+  String get allPeople => '所有成员';
 
   @override
-  String get filterByPersonTooltip => 'Filter by Person';
+  String get filterByPersonTooltip => '按成员筛选';
 
   @override
-  String get peopleAndOwnership => 'People';
+  String get peopleAndOwnership => '成员';
 
   @override
-  String get peopleAndOwnershipSubtitle =>
-      'Profiles, roles, passwords, and account ownership';
+  String get peopleAndOwnershipSubtitle => '资料、角色、密码和账户归属';
 
   @override
-  String get addPerson => 'Add Person';
+  String get addPerson => '添加成员';
 
   @override
-  String get editPerson => 'Edit Person';
+  String get editPerson => '编辑成员';
 
   @override
-  String get deletePerson => 'Delete Person';
+  String get deletePerson => '删除成员';
 
   @override
-  String get cannotDeleteOnlyAdmin =>
-      'Cannot delete the only admin. Promote someone else first.';
+  String get cannotDeleteOnlyAdmin => '无法删除唯一的管理员。请先提升其他人。';
 
   @override
-  String get cannotDemoteOnlyAdmin =>
-      'Cannot demote the only admin. Promote someone else first.';
+  String get cannotDemoteOnlyAdmin => '无法降级唯一的管理员。请先提升其他人。';
 
   @override
-  String get personName => 'Person Name';
+  String get personName => '成员姓名';
 
   @override
-  String get selectOwners => 'Assign Owners';
+  String get selectOwners => '分配所有者';
 
   @override
-  String get customSplit => 'Custom Percentage Split';
+  String get customSplit => '自定义比例分摊';
 
   @override
-  String get accountAssignments => 'Account Assignments & Split Ratios';
+  String get accountAssignments => '账户分配与分摊比例';
 
   @override
-  String get colorBadge => 'Color Badge';
+  String get colorBadge => '颜色标记';
 
   @override
-  String get settingsBackup => 'Backup & restore';
+  String get settingsBackup => '备份与恢复';
 
   @override
-  String get exportSettingsDisclosureTitle => 'What goes into the file?';
+  String get exportSettingsDisclosureTitle => '文件中包含什么？';
 
   @override
   String get exportSettingsDisclosure =>
-      'INCLUDED:\n• People, their roles, and account assignments\n• Account classifications, layout, and preferences\n• Prognosis settings and the Firefly URL\n\nNOT INCLUDED:\n• MCP agent keys. They never leave this device, so an agent needs a key issued where it will run.\n• Your Firefly data itself: accounts, transactions, budgets. That stays in Firefly III.\n• Custom profile photos and biometric unlock\n• The Firefly API token and password hashes, unless you set a backup passphrase on the next screen, which seals them into the file';
+      '包含：\n• 成员、其角色和账户分配\n• 账户分类、布局和偏好设置\n• 预测设置和 Firefly 网址\n\n不包含：\n• MCP 代理密钥。它们不会离开此设备，因此代理需要在其运行的地方签发密钥。\n• Firefly 数据本身：账户、交易、预算。这些保留在 Firefly III 中。\n• 自定义头像和生物识别解锁\n• Firefly API 令牌和密码哈希，除非您在下一屏设置备份口令，将它们加密封入文件';
 
   @override
-  String get exportSettingsContinue => 'Export';
+  String get exportSettingsContinue => '导出';
 
   @override
-  String get exportSettings => 'Export settings';
+  String get exportSettings => '导出设置';
 
   @override
   String get exportSettingsDescription =>
-      'Saves people and their roles, account assignments and classifications, layout, preferences, prognosis settings, and the Firefly URL to a JSON file.\n\nLeft out: MCP agent keys, which never leave this device; your Firefly data itself (accounts, transactions, budgets), which stays in Firefly III; custom profile photos; and biometric unlock. The Firefly API token and password hashes are only included if you set a backup passphrase, which encrypts them.';
+      '将成员及其角色、账户分配和分类、布局、偏好设置、预测设置和 Firefly 网址保存为 JSON 文件。\n\n不包含：MCP 代理密钥，它们不会离开此设备；Firefly 数据本身（账户、交易、预算），保留在 Firefly III 中；自定义头像；以及生物识别解锁。Firefly API 令牌和密码哈希仅在您设置备份口令（用于加密）时才会包含。';
 
   @override
-  String get importSettings => 'Import settings';
+  String get importSettings => '导入设置';
 
   @override
   String get importSettingsDescription =>
-      'Replaces what is on this device with a previously exported file: people and their roles, account assignments and classifications, layout, preferences, prognosis settings, and the Firefly connection if the file has one.\n\nDeletes MCP agent keys whose owner no longer exists afterwards. A key created before People were set up belongs to \"this device\", so importing people removes it and any agent using it stops working.\n\nDoes not restore custom profile photos or biometric unlock. Password login stays off unless the file carries portable password hashes and you enter its passphrase.';
+      '用之前导出的文件替换此设备上的内容：成员及其角色、账户分配和分类、布局、偏好设置、预测设置，以及文件中包含的 Firefly 连接。\n\n之后会删除所有者已不存在的 MCP 代理密钥。在设置成员之前创建的密钥属于“此设备”，因此导入成员会将其移除，使用它的代理将停止工作。\n\n不会恢复自定义头像和生物识别解锁。除非文件带有可移植的密码哈希且您输入其口令，否则密码登录保持关闭。';
 
   @override
-  String get importSettingsConfirmTitle => 'Overwrite settings?';
+  String get importSettingsConfirmTitle => '覆盖设置？';
 
   @override
   String get importSettingsConfirmMessage =>
-      'REPLACED on this device:\n• People, their roles, and account assignments\n• Account classifications\n• Layout: side menu, columns, view mode, row density\n• Theme, language, dashboard period, page size, write-ahead days, undo limit\n• Prognosis settings\n• The Firefly connection, if the file carries one\n\nDELETED:\n• MCP agent keys whose owner no longer exists afterwards. A key created before People were set up belongs to \"this device\" and will be removed, so any agent using it stops working and needs a new key.\n\nNOT RESTORED:\n• Custom profile photos and biometric unlock\n• Password login, unless the file carries portable password hashes and you enter its passphrase';
+      '此设备上将被替换：\n• 成员、其角色和账户分配\n• 账户分类\n• 布局：侧边菜单、列、视图模式、行密度\n• 主题、语言、仪表盘周期、页面大小、提前写入天数、撤销上限\n• 预测设置\n• Firefly 连接（如果文件中包含）\n\n将被删除：\n• 所有者已不存在的 MCP 代理密钥。在设置成员之前创建的密钥属于“此设备”，将被移除，使用它的代理将停止工作并需要新密钥。\n\n不会恢复：\n• 自定义头像和生物识别解锁\n• 密码登录，除非文件带有可移植的密码哈希且您输入其口令';
 
   @override
-  String get backupPassphraseExportTitle => 'Protect backup';
+  String get backupPassphraseExportTitle => '保护备份';
 
   @override
   String get backupPassphraseExportMessage =>
-      'Choose a passphrase to encrypt the Firefly API token and password hashes in this file. You will need the same passphrase to import.';
+      '选择一个口令，用于加密此文件中的 Firefly API 令牌和密码哈希。导入时需要相同的口令。';
 
   @override
-  String get backupPassphraseImportTitle => 'Unlock backup';
+  String get backupPassphraseImportTitle => '解锁备份';
 
   @override
-  String get backupPassphraseImportMessage =>
-      'Enter the passphrase used when this settings file was exported.';
+  String get backupPassphraseImportMessage => '输入导出此设置文件时使用的口令。';
 
   @override
-  String get backupPassphrase => 'Backup passphrase';
+  String get backupPassphrase => '备份口令';
 
   @override
-  String get backupPassphraseRequired => 'Enter the backup passphrase.';
+  String get backupPassphraseRequired => '请输入备份口令。';
 
   @override
-  String get backupPassphraseShow => 'Show passphrase';
+  String get backupPassphraseShow => '显示口令';
 
   @override
-  String get backupPassphraseHide => 'Hide passphrase';
+  String get backupPassphraseHide => '隐藏口令';
 
   @override
   String settingsExportedTo(String path) {
-    return 'Settings exported to $path';
+    return '设置已导出到 $path';
   }
 
   @override
-  String get settingsImported => 'Settings imported.';
+  String get settingsImported => '设置已导入。';
 
   @override
   String settingsImportFailed(String error) {
-    return 'Could not import settings: $error';
+    return '无法导入设置：$error';
   }
 
   @override
-  String get settingsExportSubject => 'FireRaccoon settings';
+  String get settingsExportSubject => 'FireRaccoon 设置';
 
   @override
-  String get settingsExportText => 'FireRaccoon settings backup';
+  String get settingsExportText => 'FireRaccoon 设置备份';
 
   @override
   String get recordedBalance => '已记账';
@@ -4029,12 +5068,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String statsQuarterLabel(int quarter, int year) {
-    final intl.NumberFormat yearNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String yearString = yearNumberFormat.format(year);
-
-    return '$yearString 年第 $quarter 季度';
+    return '$year 年第 $quarter 季度';
   }
 
   @override
@@ -4091,4 +5125,998 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get statsMerged => '合并';
+
+  @override
+  String get sidebarMoveUp => '上移';
+
+  @override
+  String get sidebarMoveDown => '下移';
+
+  @override
+  String get sidebarHide => '隐藏';
+
+  @override
+  String get sidebarCustomize => '自定义侧边栏';
+
+  @override
+  String sidebarHidden(String name) {
+    return '已隐藏$name';
+  }
+
+  @override
+  String sidebarFoldSection(String name) {
+    return '折叠$name';
+  }
+
+  @override
+  String sidebarUnfoldSection(String name) {
+    return '展开$name';
+  }
+
+  @override
+  String get mainAccounts => '主账户';
+
+  @override
+  String get mainAccountsSubtitle => '概览、预测和统计默认使用的账户';
+
+  @override
+  String get mainAccountsDefaultHint => '尚未选择，因此使用默认账户';
+
+  @override
+  String mainAccountsCombined(int count) {
+    return '主账户（$count个）';
+  }
+
+  @override
+  String get mainAccountsNoneToPick => '暂无您可查看的资产账户';
+
+  @override
+  String get mainAccountsOtherPersonHint => '只有当前登录的人或管理员可以更改这些设置';
+
+  @override
+  String get debtFreeTitle => '所有债务的还清日期';
+
+  @override
+  String get debtFreeBudgetLabel => '每月还债预算';
+
+  @override
+  String debtFreeBudgetHint(String amount) {
+    return '建议每月 $amount：最近 3 个月的常规还款额';
+  }
+
+  @override
+  String get debtFreeBudgetReset => '使用建议值';
+
+  @override
+  String get debtFreeAvalanche => '利率最高优先';
+
+  @override
+  String get debtFreeSnowball => '余额最少优先';
+
+  @override
+  String get debtFreeAvalancheShort => '利率优先';
+
+  @override
+  String get debtFreeSnowballShort => '余额优先';
+
+  @override
+  String get debtFreeRecommended => '推荐';
+
+  @override
+  String get debtFreeBy => '还清时间';
+
+  @override
+  String get debtFreeInterest => '利息合计';
+
+  @override
+  String get debtFreeDebtsTitle => '债务';
+
+  @override
+  String get debtFreeAddRate => '添加利率';
+
+  @override
+  String get debtFreeBelowMinimums => '此预算无法覆盖所有最低还款额，因此债务永远无法还清。';
+
+  @override
+  String liabilityFixedRateEnds(String date) {
+    return '固定利率于$date结束';
+  }
+
+  @override
+  String liabilityFixedRatePayment(
+    String now,
+    String rate,
+    String after,
+    String change,
+  ) {
+    return '目前每月$now。之后按$rate计算:每月$after($change)。';
+  }
+
+  @override
+  String get liabilityFixedRateEndsLabel => '固定利率结束日';
+
+  @override
+  String get liabilityFixedRateAfterLabel => '之后的利率(%)';
+
+  @override
+  String get liabilityFixedRateNotSet => '未设置';
+
+  @override
+  String get liabilityFixedRateClear => '清除';
+
+  @override
+  String cardPaymentExpected(String amount, String date, String account) {
+    return '$date从$account预计付款$amount';
+  }
+
+  @override
+  String cardPaymentNothingYet(String account) {
+    return '暂时无需从$account付款';
+  }
+
+  @override
+  String get cardPaymentChoose => '选择为此卡付款的账户';
+
+  @override
+  String get cardPaymentChange => '更改';
+
+  @override
+  String get cardPaymentCount => '计入预测';
+
+  @override
+  String get cardPaymentPickTitle => '此卡的付款账户';
+
+  @override
+  String get cardPaymentMonthEnd => '未设置还款日，因此按月末计算';
+
+  @override
+  String cardPaymentUpcomingRow(String card) {
+    return '预计向$card付款';
+  }
+
+  @override
+  String get cardPaymentExpectedTag => '预计';
+
+  @override
+  String get cardPaymentExpectedNotCounted => '预计，未计入';
+
+  @override
+  String get recurrenceEndsOn => '结束于';
+
+  @override
+  String get aheadIncomeEndsMarker => '结束';
+
+  @override
+  String aheadIncomeEndsLine(String name, String date) {
+    return '$name将于$date结束。';
+  }
+
+  @override
+  String aheadIncomeEndsRunwayLine(String name, String date, String months) {
+    return '$name将于$date结束。此后，按您通常的支出，储蓄可支撑$months个月。';
+  }
+
+  @override
+  String get periodLengthPayCycle => '工资周期';
+
+  @override
+  String get paydayDay => '发薪日';
+
+  @override
+  String get paydayDayDescription =>
+      '工资到账的日期。工资周期从发薪日开始，到下一个发薪日的前一天结束。发薪日若在周末，则周期从前一个周五开始。';
+
+  @override
+  String get jarGoalOnTrack => '进度正常';
+
+  @override
+  String get jarGoalBehind => '落后';
+
+  @override
+  String get jarGoalAhead => '领先';
+
+  @override
+  String get jarGoalPassed => '目标日期已过';
+
+  @override
+  String jarNeededPerMonth(String amount) {
+    return '每月所需：$amount';
+  }
+
+  @override
+  String jarPutInPerMonth(String amount) {
+    return '每月存入：$amount';
+  }
+
+  @override
+  String jarReachingAtPace(String month) {
+    return '按此速度达成：$month';
+  }
+
+  @override
+  String get fireTitle => 'FIRE 目标';
+
+  @override
+  String get fireHint => '靠投资收益生活所需的资产，依据最近 12 个完整月份的支出计算。';
+
+  @override
+  String get fireNumberLabel => '你的 FIRE 目标';
+
+  @override
+  String fireProgress(String percent) {
+    return '已完成 $percent%';
+  }
+
+  @override
+  String fireAssetsLine(String amount) {
+    return '已投资和储蓄 $amount';
+  }
+
+  @override
+  String get fireAssetsNote => '计入所有资产账户。账户没有按此分类，因此住房和养老金也包含在内。';
+
+  @override
+  String get fireNoSpending => '最近 12 个月没有支出记录，无法算出目标。';
+
+  @override
+  String fireYearsLine(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '还需约 $years 年',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireYearsReached => '你已达成';
+
+  @override
+  String get fireYearsOver => '按目前储蓄需要超过 60 年';
+
+  @override
+  String get fireYearsNever => '按目前储蓄无法达成';
+
+  @override
+  String fireYearsBasis(String rate) {
+    return '按最近 12 个月的储蓄和 $rate% 的实际回报计算';
+  }
+
+  @override
+  String get fireSavingsRateTitle => '储蓄率';
+
+  @override
+  String fireSavingsRateNow(String percent) {
+    return '上月 $percent%';
+  }
+
+  @override
+  String get fireSavingsRateNone => '上月没有收入';
+
+  @override
+  String get fireSavingsRateHint => '每月留存收入的比例，不含转账。';
+
+  @override
+  String get fireWithdrawalRateLabel => '提取率';
+
+  @override
+  String get fireRealReturnLabel => '实际回报';
+
+  @override
+  String get scenarioTabScenarios => '情景';
+
+  @override
+  String get scenarioTitle => '长期情景';
+
+  @override
+  String get scenarioHint => '在今天的基线上叠加变化，比较最多四条路径，时间从一年到十年。';
+
+  @override
+  String get scenarioYears => '展望年数';
+
+  @override
+  String scenarioYearsValue(int count) {
+    return '$count年';
+  }
+
+  @override
+  String get scenarioAdd => '添加情景';
+
+  @override
+  String get scenarioEmpty => '保存两到四个情景即可在此比较。每个情景都是在今天基线上的一组变化。';
+
+  @override
+  String get scenarioBaseline => '今天的基线';
+
+  @override
+  String get scenarioFull => '最多四个情景。删除一个后才能再添加。';
+
+  @override
+  String get scenarioNewTitle => '新情景';
+
+  @override
+  String get scenarioEditTitle => '编辑情景';
+
+  @override
+  String get scenarioChangesTitle => '变化';
+
+  @override
+  String get scenarioNoChanges => '还没有变化。目前与今天的基线相同。';
+
+  @override
+  String get scenarioAddChange => '添加变化';
+
+  @override
+  String get scenarioChangeTitle => '新变化';
+
+  @override
+  String get scenarioChangeKind => '类型';
+
+  @override
+  String get changeIncome => '收入变化';
+
+  @override
+  String get changeSpending => '支出变化';
+
+  @override
+  String get changeOneOff => '一次性金额';
+
+  @override
+  String get changeNewLoan => '新贷款';
+
+  @override
+  String get changeLoanRate => '贷款利率变化';
+
+  @override
+  String get changeMonthlyAmount => '每月金额';
+
+  @override
+  String get changeFromDate => '起始';
+
+  @override
+  String get changeStartDate => '开始日期';
+
+  @override
+  String get changeDate => '日期';
+
+  @override
+  String get changeMonths => '月数（留空则持续到最后）';
+
+  @override
+  String get changeIncomeHint => '减少请填负数，例如休假期间的薪资下降。';
+
+  @override
+  String get changeSpendingHint => '每月额外支出，请填正数。';
+
+  @override
+  String get changeOneOffHint => '支出请填负数，例如首付。';
+
+  @override
+  String get changePrincipal => '借款金额';
+
+  @override
+  String get changeRate => '年利率（%）';
+
+  @override
+  String get changeTerm => '期限（月）';
+
+  @override
+  String get changeLoan => '贷款';
+
+  @override
+  String get changeNewRate => '新年利率（%）';
+
+  @override
+  String get changeNoLoans => '没有可调整利率的欠款贷款。';
+
+  @override
+  String changeRecurringDetail(String amount, String from) {
+    return '每月$amount，从$from起';
+  }
+
+  @override
+  String changeRecurringDetailFor(String amount, String from, String months) {
+    return '每月$amount，从$from起，持续$months个月';
+  }
+
+  @override
+  String changeOneOffDetail(String amount, String date) {
+    return '$date，$amount';
+  }
+
+  @override
+  String changeNewLoanDetail(
+    String amount,
+    String rate,
+    String months,
+    String start,
+  ) {
+    return '$start起，$amount，年利率$rate%，$months个月还清';
+  }
+
+  @override
+  String changeLoanRateDetail(String account, String rate, String from) {
+    return '$account，从$from起改为年利率$rate%';
+  }
+
+  @override
+  String get scenarioChartTitle => '各情景的净资产';
+
+  @override
+  String get scenarioColScenario => '情景';
+
+  @override
+  String get scenarioColEnd => '期末净资产';
+
+  @override
+  String get scenarioColLowest => '主要账户最低余额';
+
+  @override
+  String get scenarioColBelow => '低于缓冲的月数';
+
+  @override
+  String get scenarioCushionMissing => '在 Ahead 中设置缓冲，即可统计低于缓冲的月数。';
+
+  @override
+  String scenarioRowChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count项变化',
+      zero: '无变化',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scenarioNeedTwo => '再添加一个情景即可比较。';
+
+  @override
+  String get accessNow => '立即';
+
+  @override
+  String get accessWithinDays => '数日内';
+
+  @override
+  String get accessLocked => '锁定';
+
+  @override
+  String get accessNowHint => '活期、储蓄和现金';
+
+  @override
+  String get accessWithinDaysHint => '基金和投资';
+
+  @override
+  String get accessLockedHint => '养老金和房产';
+
+  @override
+  String get accessSpeedTitle => '资金多快可以动用';
+
+  @override
+  String get accessSpeedField => '动用速度';
+
+  @override
+  String get accessSpeedAuto => '自动';
+
+  @override
+  String get emergencyFundTitle => '应急资金';
+
+  @override
+  String emergencyFundProgress(String months, int target) {
+    return '目标$target个月，已有$months个月';
+  }
+
+  @override
+  String emergencyFundSaveAside(String amount, int target, String month) {
+    return '每月存入$amount，可在$month前达到$target个月';
+  }
+
+  @override
+  String emergencyFundReached(int target) {
+    return '可覆盖$target个月的必要支出。';
+  }
+
+  @override
+  String get emergencyFundSetUp => '在设置中标记必要类别，即可看到现有资金能支撑几个月。';
+
+  @override
+  String get emergencySettingsSubtitle => '必要类别和目标月数';
+
+  @override
+  String emergencyTargetMonths(int count) {
+    return '目标：$count个月';
+  }
+
+  @override
+  String get emergencyNoCategories => '暂无类别';
+
+  @override
+  String get emergencyEssentialCategory => '应急资金的必要类别';
+
+  @override
+  String get emergencyEssentialCategoryHint => '计入每月必要支出';
+
+  @override
+  String get navWealth => '财富';
+
+  @override
+  String get navWealthRaccoon => '宝藏清点';
+
+  @override
+  String get wealthChartTitle => '净资产变化';
+
+  @override
+  String get wealthMoveTitle => '储蓄与市场';
+
+  @override
+  String wealthChangeOverPeriod(String amount) {
+    return '期间内 $amount';
+  }
+
+  @override
+  String wealthMoveSentence(
+    String change,
+    String month,
+    String saved,
+    String market,
+  ) {
+    return '$month净资产$change：你储蓄 $saved，市场 $market。';
+  }
+
+  @override
+  String get wealthLegendCash => '现金';
+
+  @override
+  String get wealthLegendInvestments => '投资';
+
+  @override
+  String get wealthLegendHome => '住房';
+
+  @override
+  String get wealthLegendPension => '养老金';
+
+  @override
+  String get wealthLegendDebts => '债务';
+
+  @override
+  String get wealthWaterfallStart => '起点';
+
+  @override
+  String get wealthWaterfallSaved => '储蓄';
+
+  @override
+  String get wealthWaterfallMarket => '市场';
+
+  @override
+  String get wealthWaterfallNow => '现在';
+
+  @override
+  String get wealthNoHistory => '这一时期的余额历史还不够。';
+
+  @override
+  String get wealthNoMonthMove => '需要前一个月的数据才能拆分变化。';
+
+  @override
+  String get investmentValues => '投资价值';
+
+  @override
+  String investmentPaidIn(String amount) {
+    return '已投入 $amount';
+  }
+
+  @override
+  String get investmentHoldingColumn => '持仓';
+
+  @override
+  String get investmentValueColumn => '价值';
+
+  @override
+  String get investmentReturnColumn => '相对投入';
+
+  @override
+  String get investmentImportAvanza => '导入 Avanza 导出文件';
+
+  @override
+  String get investmentUpdateValue => '更新价值';
+
+  @override
+  String get investmentImportTitle => '导入持仓';
+
+  @override
+  String investmentImportMessage(String count, String value, String delta) {
+    return '$count 项持仓，价值 $value。将记录 $delta 的变动，使余额与之相符。';
+  }
+
+  @override
+  String get investmentPostChange => '记录变动';
+
+  @override
+  String investmentImportFailed(String reason) {
+    return '此文件不是 Avanza 持仓导出文件：$reason';
+  }
+
+  @override
+  String get investmentNoHoldings => '尚未导入持仓。请导入 Avanza 导出文件或更新价值。';
+
+  @override
+  String get investmentValueUpdated => '价值已更新';
+
+  @override
+  String get investmentAlreadyAtValue => '账户已是该价值';
+
+  @override
+  String get investmentNewValue => '新价值';
+
+  @override
+  String get homeEquity => '房产净值';
+
+  @override
+  String get homeTrack => '作为房产跟踪';
+
+  @override
+  String get homeStopTracking => '停止跟踪';
+
+  @override
+  String get homeSettings => '房产设置';
+
+  @override
+  String get homeMortgage => '房贷';
+
+  @override
+  String get homeNoMortgage => '未关联房贷';
+
+  @override
+  String get homeAssociationDebt => '业主协会债务份额';
+
+  @override
+  String homeEquityAmount(String amount) {
+    return '净值 $amount';
+  }
+
+  @override
+  String get homeLoanPart => '贷款';
+
+  @override
+  String get homeAssociationPart => '协会';
+
+  @override
+  String get homeYourPart => '您的份额';
+
+  @override
+  String get currencyEffectTitle => '汇率影响';
+
+  @override
+  String currencyEffectSpent(String amount) {
+    return '支出 $amount';
+  }
+
+  @override
+  String currencyEffectReceived(String amount) {
+    return '收入 $amount';
+  }
+
+  @override
+  String currencyEffectRate(String amount) {
+    return '汇率 $amount';
+  }
+
+  @override
+  String currencyEffectFell(String currency, String percent, String primary) {
+    return '本期$currency对$primary下跌了$percent%。';
+  }
+
+  @override
+  String currencyEffectRose(String currency, String percent, String primary) {
+    return '本期$currency对$primary上涨了$percent%。';
+  }
+
+  @override
+  String currencyEffectSteady(String currency, String primary) {
+    return '本期$currency对$primary基本持平。';
+  }
+
+  @override
+  String get currencyEffectUnavailable => '本期没有汇率数据，因此隐藏汇率影响。';
+
+  @override
+  String get navReview => '回顾';
+
+  @override
+  String get reviewBankTitle => '账户与银行一致';
+
+  @override
+  String get reviewBankClear => '所有账户一致';
+
+  @override
+  String reviewBankPending(int count) {
+    return '还有 $count 个待核对';
+  }
+
+  @override
+  String reviewBankAttention(int count) {
+    return '$count 个与银行不符';
+  }
+
+  @override
+  String get reviewUncategorisedTitle => '没有分类的交易';
+
+  @override
+  String get reviewUncategorisedClear => '所有交易都有分类';
+
+  @override
+  String reviewUncategorisedCount(int count) {
+    return '$count 个待分类';
+  }
+
+  @override
+  String get reviewShowTransactions => '查看交易';
+
+  @override
+  String get reviewUnusualTitle => '异常支出';
+
+  @override
+  String get reviewUnusualClear => '没有异常';
+
+  @override
+  String reviewUnusualCount(int count) {
+    return '$count 笔远高于平时';
+  }
+
+  @override
+  String reviewUnusualLine(String amount, String payee, String usual) {
+    return '$payee花了$amount，通常为$usual';
+  }
+
+  @override
+  String get reviewBudgetsTitle => '预算的结果';
+
+  @override
+  String reviewBudgetsSummary(int onTrack, int counted) {
+    return '$counted 个中有 $onTrack 个在轨道内';
+  }
+
+  @override
+  String get reviewBudgetsNone => '没有设置上限的预算';
+
+  @override
+  String get reviewLoading => '正在加载…';
+
+  @override
+  String get reviewNetWorthTitle => '净资产';
+
+  @override
+  String reviewNetWorthChange(String change) {
+    return '本月变化 $change';
+  }
+
+  @override
+  String get reviewCloseMonth => '结算本月';
+
+  @override
+  String reviewClosedOn(String month, String date) {
+    return '$month已于$date结算';
+  }
+
+  @override
+  String get reviewReopen => '重新打开';
+
+  @override
+  String get reviewRecapTitle => '与平时相比';
+
+  @override
+  String get recapShowAll => '显示全部';
+
+  @override
+  String get recapShowFewer => '收起';
+
+  @override
+  String get moreStatusReview => '核对本月';
+
+  @override
+  String recapKept(String month, String amount) {
+    return '$month已结束。你存下了$amount。';
+  }
+
+  @override
+  String recapKeptBest(String month, String amount, String since) {
+    return '$month已结束。你存下了$amount，是$since以来最好的一个月！';
+  }
+
+  @override
+  String recapSpentMore(String month, String amount) {
+    return '$month已结束。你的支出比收入多了$amount。';
+  }
+
+  @override
+  String get recapAboutUsual => '与平时相当';
+
+  @override
+  String get recapBestThisYear => '今年最高';
+
+  @override
+  String get recapNewThisMonth => '本月新出现';
+
+  @override
+  String recapMoreThanUsual(int percent) {
+    return '比平时多$percent%';
+  }
+
+  @override
+  String recapLessThanUsual(int percent) {
+    return '比平时少$percent%';
+  }
+
+  @override
+  String get recapEarlierMonth => '上一个月';
+
+  @override
+  String get recapLaterMonth => '下一个月';
+
+  @override
+  String get recapSwipeHint => '左右滑动查看之前的月份';
+
+  @override
+  String ruleSuggestionPrompt(String payee, String category) {
+    return '你已两次把 $payee 归入 $category。每次都这样做吗？';
+  }
+
+  @override
+  String get ruleSuggestionMake => '设为规则';
+
+  @override
+  String get ruleSuggestionNotNow => '暂不';
+
+  @override
+  String get ruleSuggestionStemLabel => '名称包含';
+
+  @override
+  String ruleSuggestionCreated(String payee, String category) {
+    return '规则已创建：$payee 今后将归入 $category。';
+  }
+
+  @override
+  String ruleSuggestionFailed(String error) {
+    return '无法创建规则：$error';
+  }
+
+  @override
+  String get householdSplitTitle => '家庭分摊';
+
+  @override
+  String get householdSplitSubtitle => '共同支出、谁付款以及尚欠金额';
+
+  @override
+  String get householdSplitSettings => '分摊设置';
+
+  @override
+  String get householdSplitTagLabel => '共享标签';
+
+  @override
+  String householdSplitRatioLabel(String name) {
+    return '$name的份额';
+  }
+
+  @override
+  String get householdSplitRatioHint => '相对权重：60 和 40 即按 60/40 分摊。';
+
+  @override
+  String get householdSplitMonthPrevious => '上个月';
+
+  @override
+  String get householdSplitMonthNext => '下个月';
+
+  @override
+  String householdSplitTotals(String paid, String share) {
+    return '已付 $paid · 应付 $share';
+  }
+
+  @override
+  String get householdSplitEmptyMonth => '本月没有共享支出。';
+
+  @override
+  String householdSplitPaidBy(String name) {
+    return '由$name支付';
+  }
+
+  @override
+  String get householdSplitNoPayer => '无付款人：该账户没有所有者';
+
+  @override
+  String householdSplitOwesYou(String name, String amount) {
+    return '$name欠你 $amount';
+  }
+
+  @override
+  String householdSplitYouOwe(String name, String amount) {
+    return '你欠$name $amount';
+  }
+
+  @override
+  String get householdSplitSettled => '已结清，没有欠款。';
+
+  @override
+  String get householdSplitSettleUp => '结算';
+
+  @override
+  String householdSplitSettleConfirmTitle(String name) {
+    return '与$name结算？';
+  }
+
+  @override
+  String householdSplitSettleConfirmBody(
+    String amount,
+    String from,
+    String to,
+  ) {
+    return '将$amount从$from转到$to，标记为 settlement。';
+  }
+
+  @override
+  String householdSplitSettledSnack(String amount) {
+    return '已结算 $amount。';
+  }
+
+  @override
+  String get householdSplitNoSettleAccount => '双方都没有可用于结算的资产账户。';
+
+  @override
+  String get householdSplitSettleFailed => '无法记录结算。';
+
+  @override
+  String get householdSplitNeedsTwo => '添加第二个人即可分摊费用。';
+
+  @override
+  String get importStatement => '导入对账单';
+
+  @override
+  String get importStatementChooseFile => '选择银行导出文件';
+
+  @override
+  String get importStatementAccount => '账户';
+
+  @override
+  String get importStatementNotRecognised =>
+      'FireRaccoon 无法识别此文件。支持 Handelsbanken、Revolut、Bank Norwegian 和 Avanza 的导出文件。';
+
+  @override
+  String get importStatementAlreadyInFirefly => 'Firefly 中已有';
+
+  @override
+  String get importStatementNew => '新增';
+
+  @override
+  String importStatementLikePayee(String payee) {
+    return '与 $payee 相似';
+  }
+
+  @override
+  String get importStatementNoSuggestion => '没有相似的付款，使用银行的文字。';
+
+  @override
+  String importStatementCounts(int existing, int fresh) {
+    return '$existing 笔已在 Firefly 中，$fresh 笔新增';
+  }
+
+  @override
+  String importStatementSkipped(int count) {
+    return '已略过 $count 行：待处理、其他币种或无法读取';
+  }
+
+  @override
+  String importStatementAddNew(int count) {
+    return '添加 $count 笔';
+  }
+
+  @override
+  String importStatementAdded(int count) {
+    return '已添加 $count 笔交易。';
+  }
+
+  @override
+  String importStatementStopped(int added, String error) {
+    return '在 $added 笔之后停止：$error';
+  }
+
+  @override
+  String get importStatementNothingNew => '此对账单的每一行都已在 Firefly 中。';
 }

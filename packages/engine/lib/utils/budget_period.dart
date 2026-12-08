@@ -1,6 +1,7 @@
 import '../models/budget.dart';
 import '../models/transaction.dart';
 import 'date_range.dart';
+import 'transaction_filters.dart';
 
 /// Firefly III auto-budget behavior (`auto_budget_type`).
 enum AutoBudgetType {
@@ -185,6 +186,7 @@ double sumBudgetSpentInRange(
   var total = 0.0;
   for (final transaction in transactions) {
     if (transaction.type != 'withdrawal') continue;
+    if (isRevaluation(transaction)) continue;
     if (!range.contains(transaction.date)) continue;
     for (final split in transaction.resolvedSplits()) {
       if (budgetId != null &&
@@ -269,4 +271,78 @@ int _countCalendarYears(DateTime start, DateTime end) {
     cursor = DateTime(cursor.year + 1, 1, 1);
   }
   return count.clamp(1, count);
+}
+
+enum BudgetPaceStatus { onTrack, ahead, over }
+
+/// Where a budget stands against the time that has passed in its period.
+class BudgetPace {
+  /// Share of the period gone, 0 to 1; null when the period has no bounds.
+  final double? elapsed;
+
+  /// Where spending lands at today's rate; null until enough of the period
+  /// has passed for the rate to mean anything, and once it is over.
+  final double? projected;
+
+  /// Whole days left, today included.
+  final int daysLeft;
+
+  final BudgetPaceStatus status;
+
+  const BudgetPace({
+    required this.elapsed,
+    required this.projected,
+    required this.daysLeft,
+    required this.status,
+  });
+}
+
+/// A first week's spending says little about a month, so a landing is only
+/// projected after this share of the period.
+const double kBudgetPaceMinElapsed = 0.2;
+
+BudgetPace budgetPace({
+  required double spent,
+  required double limit,
+  required DateRangeBounds range,
+  required DateTime now,
+}) {
+  final start = range.start, end = range.end;
+  if (start == null || end == null || !end.isAfter(start)) {
+    return BudgetPace(
+      elapsed: null,
+      projected: null,
+      daysLeft: 0,
+      status: limit > 0 && spent > limit
+          ? BudgetPaceStatus.over
+          : BudgetPaceStatus.onTrack,
+    );
+  }
+  final today = DateTime(now.year, now.month, now.day);
+  // A pace only means something while the period is under way. A past or
+  // future period has no days to project from, so it shows its figures alone.
+  final underway = !today.isBefore(start) && today.isBefore(end);
+  final totalDays = end.difference(start).inDays;
+  final gone = today.difference(start).inDays.clamp(0, totalDays);
+  final elapsed = !underway
+      ? null
+      : totalDays == 0
+      ? 1.0
+      : gone / totalDays;
+  final daysLeft = underway ? (totalDays - gone).clamp(0, totalDays) : 0;
+  final projected =
+      elapsed != null && elapsed >= kBudgetPaceMinElapsed && elapsed < 1
+      ? spent / elapsed
+      : null;
+  final status = limit > 0 && spent > limit
+      ? BudgetPaceStatus.over
+      : limit > 0 && projected != null && projected > limit
+      ? BudgetPaceStatus.ahead
+      : BudgetPaceStatus.onTrack;
+  return BudgetPace(
+    elapsed: elapsed,
+    projected: projected,
+    daysLeft: daysLeft,
+    status: status,
+  );
 }

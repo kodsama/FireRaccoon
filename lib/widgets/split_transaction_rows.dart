@@ -102,7 +102,7 @@ class _SplitChildRow extends StatelessWidget {
           Text(
             format.formatSignedMoney(signedAmount, split.currencySymbol),
             style: TextStyle(
-              fontFamily: 'Roboto Slab',
+              fontFamily: AppTypography.figureFont,
               fontWeight: FontWeight.w600,
               fontSize: compact ? 12 : 13,
               color: isIncoming ? colors.success : colors.text2,

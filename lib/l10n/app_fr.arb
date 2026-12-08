@@ -9,6 +9,8 @@
   "navAccounts": "Comptes",
   "navTransactions": "Transactions",
   "navBudgets": "Budgets",
+  "navPayees": "Bénéficiaires",
+  "navCategoriesTags": "Catégories et étiquettes",
   "navSubscriptions": "Subscriptions & Recurring",
   "navPiggyBanks": "Piggy banks",
   "navLiabilities": "Liabilities",
@@ -23,6 +25,10 @@
   "fireflyDisconnected": "Firefly III · déconnecté",
   "fireflyConnectionChecking": "Firefly III · vérification…",
   "settingsTitle": "Paramètres",
+  "settingsSubtitle": "Personnalisez-le et gardez-le en marche",
+  "makeItYours": "Personnalisez-le",
+  "languageAndFormats": "Langue et formats",
+  "historySection": "Historique",
   "appVersion": "Version {version}",
   "language": "Langue",
   "selectLanguage": "Choisir la langue",
@@ -70,6 +76,33 @@
   "appearance": "Apparence",
   "raccoonMode": "Mode Raccoon",
   "themeStyle": "Style du thème",
+  "navGroupMoney": "Votre argent",
+  "navGroupPlaces": "Où il se trouve",
+  "navGroupTidy": "Garder en ordre",
+  "navTabHome": "Accueil",
+  "navTabActivity": "Activité",
+  "navTabMore": "Plus",
+  "moreNote": "Le reste est ici. Maintenez une tuile pour l'épingler à la barre d'onglets.",
+  "moreStatusLowPoint": "Point bas {amount}",
+  "moreStatusNet": "Net {amount}",
+  "moreStatusOwe": "Doit {amount}",
+  "moreStatusPutAside": "{amount} mis de côté",
+  "moreStatusBudgets": "{spent} sur {budgeted}",
+  "moreStatusSubscriptions": "{count, plural, =1{1 abonnement} other{{count} abonnements}}",
+  "moreStatusPayees": "{count, plural, =1{1 bénéficiaire} other{{count} bénéficiaires}}",
+  "moreStatusCategories": "{categories} catégories, {tags} étiquettes",
+  "moreStatusHistory": "Annuler et rétablir",
+  "moreStatusSettings": "Formats, serveur, sauvegardes",
+  "navTabAdd": "Ajouter une transaction",
+  "greetingMorning": "Bonjour",
+  "greetingAfternoon": "Bon après-midi",
+  "greetingEvening": "Bonsoir",
+  "addButton": "Ajouter",
+  "textSize": "Taille du texte",
+  "textSizeSubtitle": "Texte plus grand partout. La mise en page s’adapte.",
+  "textSizeStandard": "Standard",
+  "textSizeLarge": "Grand",
+  "textSizeLarger": "Très grand",
   "themeStyleSubtitle": "Choisissez une palette, une couleur d'accent et la luminosité. Les changements s'appliquent immédiatement.",
   "systemDefault": "Système par défaut",
   "themeBrightness": "Luminosité",
@@ -162,8 +195,6 @@
       }
     }
   },
-  "snatchedFunds": "Fonds chapardés",
-  "burntCash": "Cash cramé",
   "stash": "Planque",
   "snatched": "Chapardé",
   "burnt": "Cramé",
@@ -266,6 +297,45 @@
   "saved": "Épargne",
   "cashFlow": "Flux de trésorerie",
   "whereMoneyGoes": "Où va l'argent",
+  "moneyFlowTitle": "D’où il vient, où il va",
+  "pulseSafeToSpend": "Dépensable",
+  "pulsePerDay": "{amount} par jour",
+  "pulseUntil": "jusqu’au {date}, {days, plural, =1{dans 1 jour} other{dans {days} jours}}",
+  "pulseEverydayAccount": "Compte courant",
+  "pulseSavedInJar": "{amount} épargnés dans la cagnotte",
+  "pulseSafeHero": "{amount} par jour est dépensable jusqu’au {date}",
+  "pulseNextDays": "{days, plural, =1{pour le prochain jour} other{pour les {days} prochains jours}}",
+  "pulseBudgets": "Budgets ce mois-ci",
+  "pulseBudgetsOnTrack": "{within} sur {total} dans les temps",
+  "pulseBudgetsOver": "{count, plural, =1{1 a dépassé sa limite} other{{count} ont dépassé leur limite}}",
+  "pulseBudgetsAllWithin": "tous dans leurs limites",
+  "pulseLowestPoint": "Point le plus bas à venir",
+  "pulseLowestOn": "le {date}",
+  "pulseBelowZeroOn": "sous zéro à partir du {date}",
+  "moneyFlowCameIn": "Entrées",
+  "moneyFlowWentOut": "Sorties",
+  "moneyFlowKept": "Gardé",
+  "moneyFlowFromReserves": "Pris sur l’épargne",
+  "moneyFlowEverythingElse": "Tout le reste",
+  "moneyFlowCameInFrom": "Provenance",
+  "moneyFlowWentOutTo": "Destination",
+  "moneyFlowEmpty": "Rien n’est entré ni sorti sur cette période.",
+  "moneyFlowSummary": "{cameIn} sont entrés et {wentOut} sont sortis.",
+  "moneyFlowEverything": "Tout",
+  "moneyFlowShareIn": "{percent} % de tout ce qui est entré",
+  "moneyFlowShareOut": "{percent} % de toutes les dépenses",
+  "moneyFlowShareKept": "{percent} % de ce qui est entré vous est resté",
+  "moneyFlowLastSixMonths": "Les six derniers mois",
+  "moneyFlowWhatIsInside": "Détail",
+  "moneyFlowSeeTransactions": "{count, plural, =1{Voir 1 transaction} other{Voir {count} transactions}}",
+  "moneyFlowSortTransactions": "{count, plural, =1{Trier 1 transaction} other{Trier {count} transactions}}",
+  "moneyFlowAverageNote": "{count, plural, =1{1 transaction, {average} en moyenne} other{{count} transactions, {average} en moyenne}}",
+  "moneyFlowVsUsualSame": "Habituel",
+  "moneyFlowVsUsualUp": "{percent} % de plus que d’habitude",
+  "moneyFlowVsUsualDown": "{percent} % de moins que d’habitude",
+  "moneyFlowVsPreviousSame": "Environ comme avant",
+  "moneyFlowVsPreviousUp": "{percent} % de plus qu’avant",
+  "moneyFlowVsPreviousDown": "{percent} % de moins qu’avant",
   "noSpendingThisMonth": "Aucune dépense ce mois-ci",
   "recentActivity": "Activité récente",
   "viewAll": "Tout voir",
@@ -415,6 +485,26 @@
     }
   },
   "prognosisCurrentBalance": "Current balance",
+  "aheadTitle": "À venir",
+  "aheadCushionTitle": "Votre coussin",
+  "aheadCushionHint": "Le solde sous lequel vous ne voulez jamais descendre.",
+  "aheadCushionBelow": "Passe sous votre coussin",
+  "aheadCushionAbove": "Reste au-dessus de votre coussin",
+  "aheadCushionLine": "Votre coussin, {amount}",
+  "aheadWhatIfTitle": "Et si ?",
+  "aheadWhatIfHint": "Ajoutez un montant pour voir la courbe changer. Rien n'est enregistré.",
+  "aheadWhatIfAmount": "Montant",
+  "aheadWhatIfSignHint": "Mettez un moins pour une sortie d'argent.",
+  "aheadWhatIfOnce": "Une fois",
+  "aheadWhatIfMonthly": "Chaque mois",
+  "aheadWhatIfResult": "Le point le plus bas serait {low}, au lieu de {base}. Vous finiriez à {end}.",
+  "aheadWhatIfClear": "Effacer",
+  "aheadJarsTitle": "Tirelires que vous remplissez",
+  "aheadJarProgress": "{saved} sur {target}",
+  "aheadJarReadyBy": "Prêt d'ici le {date}",
+  "aheadCushionField": "Coussin",
+  "prognosisLowestPoint": "Point le plus bas",
+  "prognosisWhereItEnds": "Solde de fin",
   "prognosisPredictedBalances": "Predicted balances",
   "noChangeVsLastMonth": "Aucun changement vs le mois dernier",
   "newActivityThisMonth": "Nouvelle activité ce mois-ci",
@@ -478,6 +568,71 @@
   },
   "name": "Nom",
   "transactionsTitle": "Transactions",
+  "activityTitle": "Activité",
+  "comingUpCount": "À venir : {count}",
+  "needsCategoryChip": "Catégorie manquante",
+  "serverSetupTitle": "Bonjour ! Configurons tout ça",
+  "serverSetupSubtitle": "Trois étapes et FireRaccoon est prêt.",
+  "serverSetupStepFirefly": "1. Firefly III",
+  "serverSetupStepYou": "2. Vous",
+  "serverSetupStepLock": "3. Verrouiller",
+  "serverSetupFireflyUrl": "URL de Firefly III",
+  "serverSetupTokenLabel": "Jeton d'accès personnel Firefly",
+  "serverSetupTokenHint": "Collez-le depuis Firefly, Options, Profil",
+  "serverSetupAdminName": "Nom de l'administrateur",
+  "serverSetupAdminPassword": "Mot de passe administrateur",
+  "serverSetupAdminPasswordHint": "10 caractères minimum",
+  "serverSetupDataPassword": "Mot de passe des données",
+  "serverSetupDataPasswordHint": "Protège vos données sur cet appareil. Notez-le, il est impossible de le récupérer.",
+  "serverSetupSubmit": "Créer l'administrateur et se connecter",
+  "serverSetupInsecureTitle": "Autoriser le HTTP non sécurisé",
+  "serverSetupInsecureHint": "Uniquement pour un serveur sur votre propre réseau",
+  "serverShowPassword": "Afficher le mot de passe",
+  "serverHidePassword": "Masquer le mot de passe",
+  "serverUnlockUnreachable": "Impossible de joindre le serveur : {error}",
+  "serverUnlockLockedTitle": "Stockage verrouillé",
+  "serverUnlockLockedBody": "Des données chiffrées ont été trouvées sur ce serveur. Définissez DATA_PASSWORD dans votre Docker Compose (ou vos secrets) avec le mot de passe de stockage, puis redémarrez le conteneur. Ensuite, chaque utilisateur se connecte uniquement avec le mot de passe de son compte.",
+  "serverUnlockShowEmergency": "Déverrouillage d'urgence (opérateur)",
+  "serverUnlockHideEmergency": "Masquer le déverrouillage d'urgence",
+  "serverUnlockEmergencyHint": "Ne déverrouille que ce processus. Préférez DATA_PASSWORD pour ne pas avoir à recommencer au prochain redémarrage.",
+  "serverUnlockStoragePassword": "Mot de passe de stockage",
+  "serverUnlockOnce": "Déverrouiller une fois",
+  "serverUnlockCreateTitle": "Créer le stockage chiffré",
+  "serverUnlockCreateBody": "Aucune donnée chiffrée n'a été trouvée. Choisissez un mot de passe de stockage, puis définissez la même valeur dans DATA_PASSWORD côté Compose pour que les redémarrages déverrouillent tout seuls. Ensuite, les utilisateurs saisiront uniquement le mot de passe de leur compte.",
+  "serverUnlockNewPassword": "Nouveau mot de passe de stockage",
+  "serverUnlockNewPasswordHint": "10 caractères minimum",
+  "serverUnlockConfirm": "Confirmer le mot de passe",
+  "serverUnlockCreate": "Créer le stockage",
+  "serverUnlockFirstTime": "Première fois ici ? Créer le stockage",
+  "serverUnlockHaveStorage": "J'ai déjà un stockage",
+  "serverUnlockCreateLinkBody": "Choisissez un mot de passe de stockage, puis définissez la même valeur dans DATA_PASSWORD côté Compose pour que les redémarrages déverrouillent tout seuls. Ensuite, les utilisateurs saisiront uniquement le mot de passe de leur compte.",
+  "categoriesNeedCategory": "{count, plural, =1{1 transaction a besoin d'une catégorie.} other{{count} transactions ont besoin d'une catégorie.}}",
+  "categoriesSortIt": "Les trier",
+  "raccoonNoteTagTidy": "Petit rangement",
+  "raccoonNoteTagPace": "Garder le rythme",
+  "raccoonNoteTagJar": "Presque là",
+  "raccoonNoteTidyBody": "Les trier rend tous les chiffres d'ici plus justes.",
+  "raccoonNoteSortNow": "Les trier maintenant",
+  "raccoonNoteJarTitle": "{percent} % de {name} épargnés",
+  "raccoonNoteJarBody": "Il reste {amount} pour atteindre l'objectif.",
+  "raccoonNoteJarCta": "Regarder dans la tirelire",
+  "raccoonNotePaceTitle": "Les dépenses vont plus vite que le mois",
+  "raccoonNotePaceBody": "{amount} de plus sont dépensés que ce que le mois a permis jusqu'ici.",
+  "raccoonNotePaceCta": "Ouvrir les budgets",
+  "raccoonNoteCounter": "Note suivante, {index} sur {total}",
+  "categoriesMoneyOut": "Argent sorti",
+  "categoriesMoneyIn": "Argent entré",
+  "categoriesUsual": "habituel {amount}",
+  "categoryDetailThisMonth": "Ce mois-ci",
+  "categoryDetailUsualMonth": "Mois habituel",
+  "categoryDetailSixMonths": "Six derniers mois",
+  "categoryDetailWhere": "Où ça est parti",
+  "categoryDetailLatest": "Dernières",
+  "categoryDetailTrips": "{count, plural, =1{1 passage} other{{count} passages}}",
+  "categoryDetailSeeAll": "Tout voir ({count})",
+  "categoryDetailEmpty": "Rien classé ici pour le moment.",
+  "categoriesBudgetMonthly": "Budget {amount} par mois",
+  "filtersTooltip": "Filtres",
   "filteredBy": "Filtré par : {account}",
   "@filteredBy": {
     "placeholders": {
@@ -491,6 +646,8 @@
   "balanceCheckExpected": "Solde attendu",
   "balanceCheckStatement": "Votre solde",
   "balanceCheckStatementHint": "Saisissez le solde de votre relevé",
+  "accountsBankCheckTitle": "Vérifier avec votre banque",
+  "accountsBankCheckHint": "Saisissez le solde affiché dans votre application bancaire. FireRaccoon le compare à ce qu'il a enregistré.",
   "balanceCheckMatch": "Les soldes correspondent",
   "balanceCheckDifference": "Écart : {amount}",
   "@balanceCheckDifference": {
@@ -723,6 +880,25 @@
   "minimumAmount": "Minimum amount",
   "maximumAmount": "Maximum amount",
   "startDate": "Start date",
+  "nextPayment": "Prochain paiement",
+  "payeeSortLabel": "Trier",
+  "payeeSortSpent": "Plus dépensé",
+  "payeeSortRecent": "Récent",
+  "payeeSortName": "A à Z",
+  "payeePayments": "{count, plural, =1{1 paiement} other{{count} paiements}}",
+  "payeeLastPaid": "Dernier paiement le {date}",
+  "payeeEachTime": "Chaque fois",
+  "payeeUsualCategory": "Souvent classé dans",
+  "payeeNeedsCategory": "À classer",
+  "payeeRecent": "Paiements récents",
+  "payeeNoPayments": "Aucun paiement pour l'instant",
+  "payeeSeeTransactions": "Voir les transactions",
+  "payeeMonthly": "Mois par mois",
+  "subscriptionsEveryMonth": "Chaque mois",
+  "subscriptionsEveryYear": "Chaque année",
+  "subscriptionsActiveCount": "{count, plural, =1{1 abonnement} other{{count} abonnements}}",
+  "subscriptionsCalendarTitle": "{month}, jour par jour",
+  "subscriptionsCalendarLegend": "Argent sorti",
   "repeats": "Repeats",
   "skip": "Skip",
   "skipHelp": "Use skip to create bi-monthly (skip = 1) or other custom intervals.",
@@ -752,6 +928,16 @@
   "tabRecurringTransactions": "Recurring transactions",
   "badgeSubscription": "Subscription",
   "badgeRecurringTransaction": "Recurring transaction",
+  "subscriptionsShowLabel": "Afficher",
+  "subscriptionsFilterSubscriptions": "Abonnements",
+  "subscriptionsFilterRepeating": "Transactions récurrentes",
+  "subscriptionsWriteAheadFootnote": "Les transactions récurrentes sont écrites dans le registre {count} jours à l'avance. Modifiez cela dans les paramètres.",
+  "subscriptionsWriteAheadOffFootnote": "Les transactions récurrentes ne sont pas écrites à l'avance. Modifiez cela dans les paramètres.",
+  "recurringTransactionPause": "Suspendre",
+  "recurringTransactionResume": "Reprendre",
+  "recurringTransactionPaused": "Suspendue",
+  "recurringTransactionPausedMessage": "Transaction récurrente « {name} » suspendue.",
+  "recurringTransactionResumedMessage": "Transaction récurrente « {name} » reprise.",
   "addSubscription": "Subscription",
   "addRecurringTransaction": "Recurring",
   "noSubscriptionsOrRecurrencesFound": "No subscriptions or recurring transactions found.",
@@ -897,6 +1083,28 @@
   "accountGroupLiabilities": "Liabilities",
   "selectAtLeastOneAccount": "Select at least one account.",
   "piggyBankProgress": "{current} / {target}",
+  "jarsSummary": "{saved} mis de côté sur {target}, dans {count, plural, =1{1 tirelire} other{{count} tirelires}}",
+  "jarFull": "Pleine",
+  "jarAddMoney": "Ajouter de l'argent",
+  "jarTakeOut": "En retirer",
+  "jarUpdated": "Tirelire mise à jour.",
+  "jarUpdateFailed": "Impossible de mettre la tirelire à jour : {error}",
+  "jarFilledIn": "Remplie en {month}",
+  "jarNoPace": "Pas encore de rythme d'épargne",
+  "jarPace": "Rythme",
+  "jarGoal": "Objectif",
+  "jarSavedSoFar": "Épargné",
+  "jarLeftToSave": "Reste à épargner",
+  "jarMonthlyAmount": "{amount} par mois",
+  "jarMovesTitle": "Mouvements",
+  "jarNoMoves": "Aucun mouvement pour le moment.",
+  "jarMoveIn": "Dans la cagnotte",
+  "jarMoveOut": "Retiré",
+  "jarShowTransactions": "Voir les transactions",
+  "jarHistoryUnavailable": "Impossible de charger les mouvements : {error}",
+  "jarChartLabel": "{name} : {saved} épargnés sur {target}",
+  "jarClosePanel": "Fermer",
+  "jarRaccoonNote": "{name} est remplie à {percent} %. {months, plural, =1{Un mois de plus} other{{months} mois de plus}} à {amount} et c'est fini.",
   "@piggyBankProgress": {
     "placeholders": {
       "current": {
@@ -927,6 +1135,64 @@
       }
     }
   },
+  "budgetSuggestionsTitle": "À trancher",
+  "budgetSuggestionsSubtitle": "Le raton a repéré ces tendances. Un geste pour agir, ou laissez-les de côté.",
+  "budgetSuggestionRaiseTitle": "Au-dessus de la limite {months} fois sur les {window} derniers mois",
+  "@budgetSuggestionRaiseTitle": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionRaiseBody": "Vous dépensez en moyenne {average} pour une limite de {limit}. Une limite que vous tenez sert mieux qu'une limite toujours dépassée.",
+  "@budgetSuggestionRaiseBody": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerTitle": "Jamais au-delà de {percent} de la limite sur les {window} derniers mois",
+  "@budgetSuggestionLowerTitle": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLowerBody": "Le mois le plus chargé a atteint {peak} pour une limite de {limit}. Une limite plus basse libère {freed} par mois sans grand risque.",
+  "@budgetSuggestionLowerBody": {
+    "placeholders": {
+      "peak": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "freed": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionAccept": "La fixer à {amount}",
+  "@budgetSuggestionAccept": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSuggestionLeave": "Laisser",
   "failedToDeleteBudget": "Échec de la suppression : {error}",
   "@failedToDeleteBudget": {
     "placeholders": {
@@ -953,6 +1219,73 @@
     }
   },
   "leftInBudget": "{amount} restants",
+  "budgetPaceAhead": "En avance sur le rythme",
+  "budgetLandsNear": "Devrait finir vers {amount}",
+  "budgetPerDayLeft": "{amount} par jour restant",
+  "budgetTodayMark": "Où se situe aujourd’hui dans la période",
+  "budgetYearTitle": "L’année jusqu’ici",
+  "budgetYearSummary": "Dans la limite {within} fois sur {total} cette année",
+  "@budgetYearSummary": {
+    "placeholders": {
+      "within": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetYearLegendUnder": "Moins de 90 %",
+  "budgetYearLegendNear": "90 à 100 %",
+  "budgetYearLegendOver": "Au-dessus de la limite",
+  "budgetYearBudgetColumn": "Budget",
+  "budgetYearTotalColumn": "Année",
+  "budgetYearCurrentMonthNote": "Le mois encadré n’est pas terminé, il n’est donc pas compté.",
+  "budgetOverInMonths": "Dépassé dans {over} mois sur {total}",
+  "@budgetOverInMonths": {
+    "placeholders": {
+      "over": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetNeverOverThisYear": "Jamais dépassé cette année",
+  "budgetMonthBarsTitle": "Chaque mois de l’année, face à la limite",
+  "budgetMonthBarsLimitNote": "Le trait sur chaque barre est la limite du mois.",
+  "budgetMonthBarTooltip": "{month} : {spent} sur {limit}",
+  "@budgetMonthBarTooltip": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetYearCellLabel": "{name}, {month} : {percent} % utilisé",
+  "@budgetYearCellLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetSummaryTitle": "Utilisé jusqu’ici, {period}",
+  "budgetSummaryUsed": "{spent} sur {limit}",
+  "budgetSummaryPerDay": "Il vous reste {amount} par jour à dépenser sur tous les budgets",
   "@leftInBudget": {
     "placeholders": {
       "amount": {
@@ -988,7 +1321,6 @@
   "budgetCadenceQuarterly": "trimestre",
   "budgetCadenceHalfYear": "semestre",
   "budgetCadenceYearly": "an",
-  "viewPeriod": "Période affichée",
   "budgetAmount": "Montant du budget",
   "editBudget": "Modifier le budget",
   "createBudget": "Créer un budget",
@@ -1026,13 +1358,6 @@
   "allTypes": "Tous les types",
   "expensesFilter": "Dépenses",
   "transfers": "Virements",
-  "expensePeriodWeek": "Cette semaine",
-  "expensePeriodMonth": "Ce mois-ci",
-  "expensePeriodQuarter": "Ce trimestre",
-  "expensePeriodSemester": "Ce semestre",
-  "expensePeriodYear": "Cette année",
-  "expensePeriodLastYear": "Année dernière",
-  "expensePeriodLast3Years": "3 dernières années",
   "expensePeriodAll": "Tout",
   "dashboardPeriodThisWeek": "Cette semaine",
   "dashboardPeriodLastWeek": "Semaine dernière",
@@ -1046,6 +1371,24 @@
   "dashboardPeriodLast5Years": "5 dernières années",
   "dashboardPeriodLast10Years": "10 dernières années",
   "dashboardPeriodAll": "Tout",
+  "periodPrevious": "Période précédente",
+  "periodNext": "Période suivante",
+  "periodChoose": "Choisir la période",
+  "periodLengthWeek": "Semaine",
+  "periodLengthMonth": "Mois",
+  "periodLengthQuarter": "Trimestre",
+  "periodLengthYear": "Année",
+  "periodWeekLabel": "Semaine {week}, {year}",
+  "@periodWeekLabel": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
   "deltaComparisonPreviousWeek": "semaine précédente",
   "deltaComparisonPreviousMonth": "mois précédent",
   "deltaComparisonPreviousQuarter": "trimestre précédent",
@@ -1236,6 +1579,9 @@
   "assetAccount": "Asset account",
   "expenseAccount": "Expense account",
   "expenseLabel": "Dépense",
+  "tallyIntoJars": "Dans les tirelires",
+  "tallyPaymentCount": "{count, plural, =1{1 paiement} other{{count} paiements}}",
+  "tallyJarMoveCount": "{count, plural, =1{1 mouvement} other{{count} mouvements}}",
   "transactionTypeDeposit": "Dépôt",
   "transactionTypeWithdrawal": "Retrait",
   "transactionTypeTransfer": "Virement",
@@ -1250,8 +1596,6 @@
       }
     }
   },
-  "defaultPeriod": "Default period",
-  "defaultPeriodDescription": "Applied when opening the dashboard, expenses, income, transfers, and transactions.",
   "customDateRange": "Plage personnalisée",
   "pickDates": "Choisir des dates",
   "budgetStatusOnTrack": "Dans les clous",
@@ -1326,10 +1670,46 @@
     }
   },
   "mcpStatusStarting": "Démarrage…",
+  "mcpStatusNoKeys": "Aucune clé d'agent pour l'instant, le serveur est inactif",
+  "mcpAgentKeys": "Clés d'agent",
+  "mcpAgentKeysHint": "Les agents s'authentifient avec une clé FireRaccoon, pas avec votre jeton Firefly III. Chaque clé agit au nom de la personne qui l'a créée.",
+  "mcpNoAgentKeys": "Aucune clé d'agent",
+  "mcpCreateKey": "Créer une clé",
+  "mcpKeyLabel": "Libellé",
+  "mcpKeyLabelHint": "Claude Desktop",
+  "mcpKeyIssuedTitle": "Copiez votre clé d'agent",
+  "mcpForgetKey": "Oublier cette clé",
+  "mcpPickKeyTitle": "Quelle clé utiliser ?",
+  "mcpWithoutKey": "Sans clé",
+  "mcpShowKey": "Afficher la clé",
+  "mcpKeyNotRecoverable": "Cette clé a été créée avant que les clés puissent être relues. Révoquez-la et créez-en une nouvelle.",
+  "mcpKeyIssuedBody": "Collez ceci dans votre client MCP comme initialize.params.apiKey, ou définissez FIRERACCOON_API_KEY. Vous pourrez la rouvrir plus tard depuis cette liste.",
+  "mcpCopyKey": "Copier",
+  "mcpKeyCopied": "Clé d'agent copiée",
+  "mcpRevokeKey": "Révoquer",
+  "mcpRevokeKeyTitle": "Révoquer la clé d'agent ?",
+  "mcpRevokeKeyBody": "{label} cesse de fonctionner immédiatement et ses connexions ouvertes sont coupées.",
+  "mcpKeyCreatedAt": "Créée le {date}",
+  "mcpKeyRevokedAt": "Révoquée le {date}",
+  "mcpServerCredentials": "Identifiants du serveur MCP",
+  "mcpAddress": "Adresse",
+  "mcpNotRunning": "Arrêté",
+  "mcpAuthParameter": "Paramètre d'authentification",
+  "mcpTransportLabel": "Transport",
+  "mcpTransportTcp": "TCP (localhost uniquement)",
+  "mcpCopyConnection": "Copier les détails de connexion",
+  "mcpConnectionCopied": "Détails de connexion copiés",
+  "mcpKeyLastUsedAt": "Dernière utilisation le {date}",
+  "mcpKeyNeverUsed": "Jamais utilisée",
+  "mcpKeyOwner": "Agit comme {name} ({role})",
   "transactionDate": "Date",
   "moreOptions": "More",
   "foreignAmountLabel": "Foreign amount",
   "budgetLabel": "Budget",
+  "addedAt": "Ajouté {time}",
+  "budgetLeftHelper": "{budget}, reste {amount}",
+  "budgetOverHelper": "{budget}, dépassé de {amount}",
+  "budgetLeftHint": "Il reste {amount} sur {budget} pour {days, plural, =1{1 jour} other{{days} jours}}. Soit environ {perDay} par jour.",
   "piggyBank": "Piggy bank",
   "noPiggyBank": "(no piggy bank)",
   "tags": "Tags",
@@ -1470,6 +1850,29 @@
     }
   },
   "noLiabilitiesFound": "No liabilities found.",
+  "liabilityOwe": "Vous devez",
+  "liabilityPaidBack": "Déjà remboursé",
+  "liabilityLimit": "Plafond",
+  "liabilityPaidInFullStreak": "{count, plural, =1{Intégralement payé 1 mois de suite} other{Intégralement payé {count} mois de suite}}",
+  "@liabilityPaidInFullStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "liabilityPaidBackOf": "{percent} % de {total} remboursés",
+  "liabilityInterestAbout": "Environ {rate} d'intérêts",
+  "liabilityExtraTitle": "Payer un peu plus chaque mois",
+  "liabilityBaselineNote": "Calculé à {amount} par mois sur dix ans",
+  "liabilityPaidOff": "Remboursé en",
+  "liabilityInterestLeft": "Intérêts restant à payer",
+  "liabilitySoonerBy": "Plus tôt de",
+  "liabilityNeverPaidOff": "Pas à ce rythme",
+  "liabilityYears": "{count, plural, =1{1 an} other{{count} ans}}",
+  "liabilityMonths": "{count, plural, =1{1 mois} other{{count} mois}}",
+  "liabilityYearByYear": "Ce qui reste, année par année",
+  "liabilityNoRate": "Ajoutez un taux d'intérêt pour voir un plan de remboursement.",
   "liabilityType": "Liability type",
   "liabilityTypeDebt": "Debt",
   "liabilityTypeLoan": "Loan",
@@ -1668,7 +2071,14 @@
   "historySectionToday": "Aujourd'hui",
   "historySectionYesterday": "Hier",
   "historySectionOlder": "Plus ancien",
+  "historyStateUndone": "Annulé",
+  "historyStateLatest": "Dernier",
+  "historyYouAreHere": "Vous êtes ici",
   "historyEntriesCount": "{count} / {limit}",
+  "historyUndoExplainer": "Vous avez changé d'avis ? Annuler revient en arrière pas à pas, même après un redémarrage. Rétablir avance à nouveau.",
+  "historyKeepLimitTitle": "Conservation des {count} dernières modifications",
+  "historyKeepLimitStored": "{count} enregistrées pour l'instant. Modifiez la limite dans Paramètres.",
+  "historyOpenSettings": "Ouvrir les paramètres",
   "undoActionTypeThemeMode": "Mode du thème",
   "undoActionTypeThemePalette": "Palette du thème",
   "undoActionTypeThemeAccent": "Couleur d'accent",
@@ -1709,6 +2119,19 @@
   "missingInformation": "Informations manquantes",
   "missingDescription": "Veuillez saisir une description.",
   "missingAmount": "Veuillez saisir un montant.",
+  "numberFormat": "Format des nombres",
+  "dateFormat": "Format des dates",
+  "followsLanguage": "Suit la langue",
+  "formattingDescription": "Comment les montants et les dates s'écrivent, indépendamment de la langue de l'application.",
+  "selectNumberFormat": "Format des nombres",
+  "selectDateFormat": "Format des dates",
+  "recentProblems": "Problèmes récents",
+  "recentProblemsDescription": "Ce qui a échoué depuis le lancement de l'application, le plus récent en dernier. Rien ne quitte l'appareil tant que vous ne le copiez pas.",
+  "noRecentProblems": "Rien n'a échoué depuis le lancement de l'application.",
+  "copyProblems": "Copier",
+  "clearProblems": "Effacer",
+  "problemsCopied": "{count} lignes copiées.",
+  "missingForeignAmount": "Veuillez saisir le montant en devise étrangère.",
   "missingAccounts": "Veuillez sélectionner les comptes source et destination.",
   "appUsers": "Utilisateurs de l'application",
   "enableAppUsers": "Activer les utilisateurs de l'application",
@@ -1728,11 +2151,15 @@
   "requireLogin": "Exiger la connexion à chaque lancement",
   "requireLoginDescription": "When off, signed-in users stay signed in between launches.",
   "switchUser": "Changer d'utilisateur",
-  "selectUserSubtitle": "Choisissez le profil à utiliser. Aucun mot de passe tant que la connexion n'est pas exigée.",
+  "selectUserSubtitle": "Choisissez le profil à utiliser. Les personnes avec un mot de passe doivent le saisir.",
+  "enterPersonPassword": "Mot de passe de {name}",
   "assignPerson": "Personne liée",
   "noPersonAssigned": "Aucune",
   "myAccount": "Mon compte",
   "changePassword": "Changer le mot de passe",
+  "setPassword": "Définir le mot de passe",
+  "clearPassword": "Supprimer le mot de passe",
+  "passwordOptionalHint": "Facultatif. Laissez vide pour ignorer. Requis uniquement si la connexion par mot de passe est activée.",
   "currentPassword": "Mot de passe actuel",
   "newPassword": "Nouveau mot de passe",
   "confirmNewPassword": "Confirmer le nouveau mot de passe",
@@ -1743,6 +2170,8 @@
   "loginSubtitle": "Connectez-vous pour continuer vers FireRaccoon.",
   "loginMissingFields": "Saisissez votre nom d'utilisateur et votre mot de passe.",
   "loginInvalidCredentials": "Nom d'utilisateur ou mot de passe incorrect.",
+  "signInWithPassword": "Se connecter avec un mot de passe",
+  "backToProfiles": "Retour aux profils",
   "passwordTooWeak": "Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.",
   "passwordRequirements": "At least 10 characters, with uppercase, lowercase, a digit, and a special character.",
   "passwordMissingRequirements": "Password is missing {requirements}.",
@@ -1766,6 +2195,7 @@
   "userUpdated": "Utilisateur mis à jour.",
   "userDeleted": "Utilisateur supprimé.",
   "passwordChanged": "Mot de passe mis à jour.",
+  "passwordCleared": "Mot de passe supprimé.",
   "deleteUserConfirmTitle": "Supprimer l'utilisateur",
   "deleteUserConfirmMessage": "This removes {username}'s app profile. Their Firefly III data is not affected.",
   "@deleteUserConfirmMessage": {
@@ -1789,6 +2219,57 @@
   "biometricUnlockReason": "Déverrouiller FireRaccoon",
   "biometricEnableReason": "Confirmez pour activer le déverrouillage biométrique",
   "biometricUnlockFailed": "Le déverrouillage biométrique a été annulé ou a échoué.",
+  "peopleMissingPasswordsTitle": "Mots de passe requis",
+  "peopleMissingPasswordsMessage": "Définissez un mot de passe pour ces personnes avant d'activer la connexion par mot de passe : {names}.",
+  "hasPassword": "Mot de passe défini",
+  "noPasswordSet": "Aucun mot de passe",
+  "cropAvatarTitle": "Ajuster la photo",
+  "saveAvatar": "Enregistrer la photo",
+  "chooseAvatar": "Photo de profil",
+  "uploadAvatar": "Importer une photo",
+  "avatarPresets": "Raccoons prédéfinis",
+  "avatarTooSmall": "L'image est trop petite (minimum 10 Ko).",
+  "avatarTooLarge": "L'image est trop grande (maximum 5 Mo).",
+  "avatarInvalidFormat": "Impossible de lire l'image. Utilisez un fichier JPG ou PNG.",
+  "personAppearance": "Apparence",
+  "personLanguage": "Langue",
+  "allPeople": "Toutes les personnes",
+  "filterByPersonTooltip": "Filtrer par personne",
+  "peopleAndOwnership": "Personnes",
+  "peopleAndOwnershipSubtitle": "Profils, rôles, mots de passe et propriété des comptes",
+  "addPerson": "Ajouter une personne",
+  "editPerson": "Modifier la personne",
+  "deletePerson": "Supprimer la personne",
+  "cannotDeleteOnlyAdmin": "Impossible de supprimer le seul administrateur. Promouvez d'abord quelqu'un d'autre.",
+  "cannotDemoteOnlyAdmin": "Impossible de rétrograder le seul administrateur. Promouvez d'abord quelqu'un d'autre.",
+  "personName": "Nom de la personne",
+  "selectOwners": "Attribuer les propriétaires",
+  "customSplit": "Répartition personnalisée en pourcentage",
+  "accountAssignments": "Attribution des comptes et ratios de répartition",
+  "colorBadge": "Pastille de couleur",
+  "settingsBackup": "Sauvegarde et restauration",
+  "exportSettingsDisclosureTitle": "Que contient le fichier ?",
+  "exportSettingsDisclosure": "INCLUS :\n• Les personnes, leurs rôles et l'attribution des comptes\n• La classification des comptes, la mise en page et les préférences\n• Les réglages de prévision et l'URL de Firefly\n\nNON INCLUS :\n• Les clés d'agent MCP. Elles ne quittent jamais cet appareil, donc un agent a besoin d'une clé émise là où il s'exécute.\n• Vos données Firefly elles-mêmes : comptes, transactions, budgets. Elles restent dans Firefly III.\n• Les photos de profil personnalisées et le déverrouillage biométrique\n• Le jeton d'API Firefly et les empreintes de mots de passe, sauf si vous définissez une phrase secrète de sauvegarde à l'écran suivant, qui les scelle dans le fichier",
+  "exportSettingsContinue": "Exporter",
+  "exportSettings": "Exporter les réglages",
+  "exportSettingsDescription": "Enregistre les personnes et leurs rôles, l'attribution et la classification des comptes, la mise en page, les préférences, les réglages de prévision et l'URL de Firefly dans un fichier JSON.\n\nNon inclus : les clés d'agent MCP, qui ne quittent jamais cet appareil ; vos données Firefly elles-mêmes (comptes, transactions, budgets), qui restent dans Firefly III ; les photos de profil personnalisées ; et le déverrouillage biométrique. Le jeton d'API Firefly et les empreintes de mots de passe ne sont inclus que si vous définissez une phrase secrète de sauvegarde, qui les chiffre.",
+  "importSettings": "Importer les réglages",
+  "importSettingsDescription": "Remplace le contenu de cet appareil par un fichier exporté précédemment : personnes et leurs rôles, attribution et classification des comptes, mise en page, préférences, réglages de prévision, et connexion Firefly si le fichier en contient une.\n\nSupprime ensuite les clés d'agent MCP dont le propriétaire n'existe plus. Une clé créée avant la configuration des personnes appartient à « cet appareil » : importer des personnes la supprime, et tout agent qui l'utilise cesse de fonctionner.\n\nNe restaure pas les photos de profil personnalisées ni le déverrouillage biométrique. La connexion par mot de passe reste désactivée sauf si le fichier contient des empreintes de mots de passe portables et que vous saisissez sa phrase secrète.",
+  "importSettingsConfirmTitle": "Écraser les réglages ?",
+  "importSettingsConfirmMessage": "REMPLACÉ sur cet appareil :\n• Les personnes, leurs rôles et l'attribution des comptes\n• La classification des comptes\n• La mise en page : menu latéral, colonnes, mode d'affichage, densité des lignes\n• Thème, langue, période du tableau de bord, taille de page, jours d'avance d'écriture, limite d'annulation\n• Les réglages de prévision\n• La connexion Firefly, si le fichier en contient une\n\nSUPPRIMÉ :\n• Les clés d'agent MCP dont le propriétaire n'existe plus. Une clé créée avant la configuration des personnes appartient à « cet appareil » et sera supprimée : tout agent qui l'utilise cesse de fonctionner et a besoin d'une nouvelle clé.\n\nNON RESTAURÉ :\n• Les photos de profil personnalisées et le déverrouillage biométrique\n• La connexion par mot de passe, sauf si le fichier contient des empreintes de mots de passe portables et que vous saisissez sa phrase secrète",
+  "backupPassphraseExportTitle": "Protéger la sauvegarde",
+  "backupPassphraseExportMessage": "Choisissez une phrase secrète pour chiffrer le jeton d'API Firefly et les empreintes de mots de passe de ce fichier. La même phrase sera nécessaire à l'import.",
+  "backupPassphraseImportTitle": "Déverrouiller la sauvegarde",
+  "backupPassphraseImportMessage": "Saisissez la phrase secrète utilisée lors de l'export de ce fichier de réglages.",
+  "backupPassphrase": "Phrase secrète de sauvegarde",
+  "backupPassphraseRequired": "Saisissez la phrase secrète de sauvegarde.",
+  "backupPassphraseShow": "Afficher la phrase secrète",
+  "backupPassphraseHide": "Masquer la phrase secrète",
+  "settingsExportedTo": "Réglages exportés vers {path}",
+  "settingsImported": "Réglages importés.",
+  "settingsImportFailed": "Impossible d'importer les réglages : {error}",
+  "settingsExportSubject": "Réglages FireRaccoon",
+  "settingsExportText": "Sauvegarde des réglages FireRaccoon",
   "recordedBalance": "Enregistré",
   "upcoming": "À venir",
   "fireflyBackups": "Sauvegardes Firefly",
@@ -2058,5 +2539,527 @@
   "statsLevelGroups": "En détail",
   "statsLevelGroupsHint": "Ce dont chaque type est fait : catégories, étiquettes, etc.",
   "statsSeparated": "Séparés",
-  "statsMerged": "Fusionnés"
+  "statsMerged": "Fusionnés",
+  "sidebarMoveUp": "Monter",
+  "sidebarMoveDown": "Descendre",
+  "sidebarHide": "Masquer",
+  "sidebarCustomize": "Personnaliser la barre latérale",
+  "sidebarHidden": "{name} masqué",
+  "sidebarFoldSection": "Replier {name}",
+  "sidebarUnfoldSection": "Déplier {name}",
+  "mainAccounts": "Comptes principaux",
+  "mainAccountsSubtitle": "Les comptes dont partent l'aperçu, À venir et les statistiques",
+  "mainAccountsDefaultHint": "Aucun choisi pour l'instant, on prend votre compte par défaut",
+  "mainAccountsCombined": "Comptes principaux ({count})",
+  "mainAccountsNoneToPick": "Aucun compte d'actif visible pour l'instant",
+  "mainAccountsOtherPersonHint": "Seule la personne connectée ou un administrateur peut les modifier",
+  "debtFreeTitle": "Date sans dette pour toutes les dettes",
+  "debtFreeBudgetLabel": "Budget mensuel pour les dettes",
+  "debtFreeBudgetHint": "Suggéré : {amount} par mois, les paiements habituels des 3 derniers mois",
+  "@debtFreeBudgetHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtFreeBudgetReset": "Utiliser la suggestion",
+  "debtFreeAvalanche": "Intérêt le plus élevé d'abord",
+  "debtFreeSnowball": "Plus petit solde d'abord",
+  "debtFreeAvalancheShort": "Intérêt d'abord",
+  "debtFreeSnowballShort": "Solde d'abord",
+  "debtFreeRecommended": "Recommandé",
+  "debtFreeBy": "Sans dette en",
+  "debtFreeInterest": "Intérêts totaux",
+  "debtFreeDebtsTitle": "Dettes",
+  "debtFreeAddRate": "Ajoutez un taux d'intérêt",
+  "debtFreeBelowMinimums": "Ce budget ne couvre pas toutes les mensualités minimales, les dettes ne seront donc jamais remboursées.",
+  "liabilityFixedRateEnds": "Taux fixe jusqu'au {date}",
+  "liabilityFixedRatePayment": "Actuellement {now} par mois. À {rate} ensuite : {after} ({change} par mois).",
+  "liabilityFixedRateEndsLabel": "Fin du taux fixe",
+  "liabilityFixedRateAfterLabel": "Taux après (%)",
+  "liabilityFixedRateNotSet": "Non défini",
+  "liabilityFixedRateClear": "Effacer",
+  "cardPaymentExpected": "Paiement prévu de {amount} le {date} depuis {account}",
+  "@cardPaymentExpected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentNothingYet": "Rien à payer pour l'instant depuis {account}",
+  "@cardPaymentNothingYet": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentChoose": "Choisissez le compte qui paie cette carte",
+  "cardPaymentChange": "Modifier",
+  "cardPaymentCount": "Compter dans la prévision",
+  "cardPaymentPickTitle": "Cette carte est payée depuis",
+  "cardPaymentMonthEnd": "Aucun jour de paiement n'est défini, il tombe en fin de mois",
+  "cardPaymentUpcomingRow": "Paiement prévu vers {card}",
+  "@cardPaymentUpcomingRow": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "cardPaymentExpectedTag": "Prévu",
+  "cardPaymentExpectedNotCounted": "Prévu, non compté",
+  "recurrenceEndsOn": "Se termine le",
+  "aheadIncomeEndsMarker": "Fin",
+  "aheadIncomeEndsLine": "{name} se termine le {date}.",
+  "@aheadIncomeEndsLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadIncomeEndsRunwayLine": "{name} se termine le {date}. Ensuite, votre épargne couvre {months} mois à votre rythme de dépenses habituel.",
+  "@aheadIncomeEndsRunwayLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "periodLengthPayCycle": "Cycle de paie",
+  "paydayDay": "Jour de paie",
+  "paydayDayDescription": "Le jour où votre salaire arrive. Un cycle de paie va du jour de paie à la veille du suivant. Un jour de paie tombant un week-end fait commencer le cycle le vendredi précédent.",
+  "jarGoalOnTrack": "Dans les temps",
+  "jarGoalBehind": "En retard",
+  "jarGoalAhead": "En avance",
+  "jarGoalPassed": "Date cible dépassée",
+  "jarNeededPerMonth": "Nécessaire : {amount} par mois",
+  "@jarNeededPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarPutInPerMonth": "Vous versez : {amount} par mois",
+  "@jarPutInPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jarReachingAtPace": "Atteint à ce rythme : {month}",
+  "@jarReachingAtPace": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "fireTitle": "Nombre FIRE",
+  "fireHint": "Le capital à investir pour vivre des rendements, d'après vos dépenses des 12 derniers mois complets.",
+  "fireNumberLabel": "Votre nombre FIRE",
+  "fireProgress": "{percent} % du chemin",
+  "fireAssetsLine": "{amount} investis et épargnés",
+  "fireAssetsNote": "Compte tous les comptes d'actifs. Le logement et la retraite y sont inclus, car les comptes ne sont pas classés ainsi.",
+  "fireNoSpending": "Aucune dépense enregistrée sur 12 mois, donc aucun nombre à atteindre.",
+  "fireYearsLine": "{years, plural, =1{Environ 1 an restant} other{Environ {years} ans restants}}",
+  "fireYearsReached": "Vous y êtes",
+  "fireYearsOver": "Plus de 60 ans au rythme d'épargne actuel",
+  "fireYearsNever": "Hors de portée au rythme d'épargne actuel",
+  "fireYearsBasis": "Avec votre épargne des 12 derniers mois et un rendement réel de {rate} %",
+  "fireSavingsRateTitle": "Taux d'épargne",
+  "fireSavingsRateNow": "{percent} % le mois dernier",
+  "fireSavingsRateNone": "Aucun revenu le mois dernier",
+  "fireSavingsRateHint": "Part des revenus conservée chaque mois, virements exclus.",
+  "fireWithdrawalRateLabel": "Taux de retrait",
+  "fireRealReturnLabel": "Rendement réel",
+  "scenarioTabScenarios": "Scénarios",
+  "scenarioTitle": "Scénarios à long terme",
+  "scenarioHint": "Superposez des changements à la situation actuelle et comparez jusqu'à quatre trajectoires, sur un à dix ans.",
+  "scenarioYears": "Années à venir",
+  "scenarioYearsValue": "{count, plural, =1{1 an} other{{count} ans}}",
+  "scenarioAdd": "Ajouter un scénario",
+  "scenarioEmpty": "Enregistrez deux à quatre scénarios pour les comparer ici. Chacun est un ensemble de changements sur la situation actuelle.",
+  "scenarioBaseline": "Situation actuelle",
+  "scenarioFull": "Quatre scénarios au maximum. Supprimez-en un pour en ajouter un autre.",
+  "scenarioNewTitle": "Nouveau scénario",
+  "scenarioEditTitle": "Modifier le scénario",
+  "scenarioChangesTitle": "Changements",
+  "scenarioNoChanges": "Aucun changement pour l'instant. Ce scénario correspond à la situation actuelle.",
+  "scenarioAddChange": "Ajouter un changement",
+  "scenarioChangeTitle": "Nouveau changement",
+  "scenarioChangeKind": "Type",
+  "changeIncome": "Changement de revenu",
+  "changeSpending": "Changement de dépenses",
+  "changeOneOff": "Montant ponctuel",
+  "changeNewLoan": "Nouveau prêt",
+  "changeLoanRate": "Changement de taux d'un prêt",
+  "changeMonthlyAmount": "Montant par mois",
+  "changeFromDate": "À partir de",
+  "changeStartDate": "Début",
+  "changeDate": "Date",
+  "changeMonths": "Mois (vide pour jusqu'à la fin)",
+  "changeIncomeHint": "Négatif pour une baisse, comme un salaire réduit pendant un congé.",
+  "changeSpendingHint": "Dépense supplémentaire par mois. Saisissez un montant positif.",
+  "changeOneOffHint": "Négatif pour une sortie d'argent, comme un apport immobilier.",
+  "changePrincipal": "Montant emprunté",
+  "changeRate": "Taux annuel (%)",
+  "changeTerm": "Durée (mois)",
+  "changeLoan": "Prêt",
+  "changeNewRate": "Nouveau taux annuel (%)",
+  "changeNoLoans": "Aucun prêt à renégocier.",
+  "changeRecurringDetail": "{amount} par mois à partir de {from}",
+  "changeRecurringDetailFor": "{amount} par mois à partir de {from} pendant {months} mois",
+  "changeOneOffDetail": "{amount} le {date}",
+  "changeNewLoanDetail": "{amount} à {rate} % sur {months} mois à partir de {start}",
+  "changeLoanRateDetail": "{account} à {rate} % à partir de {from}",
+  "scenarioChartTitle": "Patrimoine par scénario",
+  "scenarioColScenario": "Scénario",
+  "scenarioColEnd": "Patrimoine à la fin",
+  "scenarioColLowest": "Solde principal le plus bas",
+  "scenarioColBelow": "Mois sous le coussin",
+  "scenarioCushionMissing": "Définissez un coussin dans Ahead pour compter les mois en dessous.",
+  "scenarioRowChanges": "{count, plural, =0{Aucun changement} =1{1 changement} other{{count} changements}}",
+  "scenarioNeedTwo": "Ajoutez un second scénario pour comparer.",
+  "accessNow": "Tout de suite",
+  "accessWithinDays": "Sous quelques jours",
+  "accessLocked": "Bloqué",
+  "accessNowHint": "Compte courant, épargne et espèces",
+  "accessWithinDaysHint": "Fonds et placements",
+  "accessLockedHint": "Retraite et immobilier",
+  "accessSpeedTitle": "À quelle vitesse l'argent est accessible",
+  "accessSpeedField": "Rapidité d’accès",
+  "accessSpeedAuto": "Automatique",
+  "emergencyFundTitle": "Fonds d'urgence",
+  "emergencyFundProgress": "{months} mois sur {target}",
+  "emergencyFundSaveAside": "Mettez {amount} de côté par mois pour atteindre {target} mois d’ici {month}",
+  "emergencyFundReached": "Vous couvrez {target} mois de dépenses essentielles.",
+  "emergencyFundSetUp": "Marquez des catégories essentielles dans les Réglages pour voir combien de mois votre argent couvre.",
+  "emergencySettingsSubtitle": "Catégories essentielles et nombre de mois visé",
+  "emergencyTargetMonths": "Objectif : {count} mois",
+  "emergencyNoCategories": "Aucune catégorie pour le moment",
+  "emergencyEssentialCategory": "Essentielle pour le fonds d'urgence",
+  "emergencyEssentialCategoryHint": "Comptée dans les dépenses essentielles mensuelles",
+  "navWealth": "Patrimoine",
+  "navWealthRaccoon": "Compte du butin",
+  "wealthChartTitle": "Patrimoine net au fil du temps",
+  "wealthMoveTitle": "Épargné contre marché",
+  "wealthChangeOverPeriod": "{amount} sur la période",
+  "@wealthChangeOverPeriod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthMoveSentence": "{change} en {month} : {saved} épargnés, {market} le marché.",
+  "@wealthMoveSentence": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "wealthLegendCash": "Liquidités",
+  "wealthLegendInvestments": "Placements",
+  "wealthLegendHome": "Logement",
+  "wealthLegendPension": "Retraite",
+  "wealthLegendDebts": "Dettes",
+  "wealthWaterfallStart": "Début",
+  "wealthWaterfallSaved": "Épargne",
+  "wealthWaterfallMarket": "Marché",
+  "wealthWaterfallNow": "Maintenant",
+  "wealthNoHistory": "Pas encore assez d'historique de soldes pour cette période.",
+  "wealthNoMonthMove": "Il faut le mois précédent pour répartir la variation.",
+  "investmentValues": "Valeurs du portefeuille",
+  "investmentPaidIn": "Versé {amount}",
+  "@investmentPaidIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentHoldingColumn": "Titre",
+  "investmentValueColumn": "Valeur",
+  "investmentReturnColumn": "Par rapport au versé",
+  "investmentImportAvanza": "Importer l'export Avanza",
+  "investmentUpdateValue": "Mettre à jour la valeur",
+  "investmentImportTitle": "Importer les titres",
+  "investmentImportMessage": "{count} titres valant {value}. Une variation de {delta} sera enregistrée pour que le solde corresponde.",
+  "@investmentImportMessage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentPostChange": "Enregistrer",
+  "investmentImportFailed": "Ce fichier n'est pas un export de titres Avanza : {reason}",
+  "@investmentImportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentNoHoldings": "Aucun titre importé. Importez un export Avanza ou mettez la valeur à jour.",
+  "investmentValueUpdated": "Valeur mise à jour",
+  "investmentAlreadyAtValue": "Le compte affiche déjà cette valeur",
+  "investmentNewValue": "Nouvelle valeur",
+  "homeEquity": "Valeur nette du logement",
+  "homeTrack": "Suivre comme logement",
+  "homeStopTracking": "Arrêter le suivi",
+  "homeSettings": "Paramètres du logement",
+  "homeMortgage": "Prêt immobilier",
+  "homeNoMortgage": "Aucun prêt lié",
+  "homeAssociationDebt": "Part de la dette de l'association",
+  "homeEquityAmount": "Valeur nette {amount}",
+  "@homeEquityAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLoanPart": "Prêt",
+  "homeAssociationPart": "Association",
+  "homeYourPart": "Votre part",
+  "currencyEffectTitle": "Effet de change",
+  "currencyEffectSpent": "Dépensé {amount}",
+  "currencyEffectReceived": "Reçu {amount}",
+  "currencyEffectRate": "Taux de change {amount}",
+  "currencyEffectFell": "Le {currency} a perdu {percent} % face au {primary} sur la période.",
+  "currencyEffectRose": "Le {currency} a gagné {percent} % face au {primary} sur la période.",
+  "currencyEffectSteady": "Le {currency} est resté stable face au {primary} sur la période.",
+  "currencyEffectUnavailable": "Aucun taux de change pour cette période : l'effet de change est masqué.",
+  "navReview": "Revue",
+  "reviewBankTitle": "Les comptes correspondent à la banque",
+  "reviewBankClear": "Tous les comptes correspondent",
+  "reviewBankPending": "{count} à vérifier",
+  "@reviewBankPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBankAttention": "{count} diffèrent de la banque",
+  "@reviewBankAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUncategorisedTitle": "Opérations sans catégorie",
+  "reviewUncategorisedClear": "Tout a une catégorie",
+  "reviewUncategorisedCount": "{count} à catégoriser",
+  "@reviewUncategorisedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewShowTransactions": "Voir les opérations",
+  "reviewUnusualTitle": "Dépenses inhabituelles",
+  "reviewUnusualClear": "Rien d’inhabituel",
+  "reviewUnusualCount": "{count} nettement au-dessus de l’habitude",
+  "@reviewUnusualCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewUnusualLine": "{amount} chez {payee}, d’habitude {usual}",
+  "@reviewUnusualLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "payee": {
+        "type": "String"
+      },
+      "usual": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewBudgetsTitle": "Bilan des budgets",
+  "reviewBudgetsSummary": "{onTrack} sur {counted} dans les clous",
+  "@reviewBudgetsSummary": {
+    "placeholders": {
+      "onTrack": {
+        "type": "int"
+      },
+      "counted": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBudgetsNone": "Aucun budget n’avait de plafond",
+  "reviewLoading": "Chargement…",
+  "reviewNetWorthTitle": "Patrimoine net",
+  "reviewNetWorthChange": "{change} sur le mois",
+  "@reviewNetWorthChange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCloseMonth": "Clôturer le mois",
+  "reviewClosedOn": "{month} clôturé le {date}",
+  "@reviewClosedOn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewReopen": "Rouvrir",
+  "reviewRecapTitle": "Par rapport à l’habitude",
+  "recapShowAll": "Tout afficher",
+  "recapShowFewer": "Afficher moins",
+  "moreStatusReview": "Vérifier le mois",
+  "recapKept": "{month} est bouclé. Vous avez gardé {amount}.",
+  "@recapKept": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapKeptBest": "{month} est bouclé. Vous avez gardé {amount}, votre meilleur mois depuis {since} !",
+  "@recapKeptBest": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "recapSpentMore": "{month} est bouclé. Vous avez dépensé {amount} de plus que ce qui est entré.",
+  "@recapSpentMore": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapAboutUsual": "Dans l’habitude",
+  "recapBestThisYear": "Meilleur de l’année",
+  "recapNewThisMonth": "Nouveau ce mois-ci",
+  "recapMoreThanUsual": "{percent} % de plus que d’habitude",
+  "@recapMoreThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapLessThanUsual": "{percent} % de moins que d’habitude",
+  "@recapLessThanUsual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapEarlierMonth": "Mois précédent",
+  "recapLaterMonth": "Mois suivant",
+  "recapSwipeHint": "Glissez pour les mois précédents",
+  "ruleSuggestionPrompt": "Vous avez classé {payee} dans {category} deux fois. Le faire à chaque fois ?",
+  "ruleSuggestionMake": "En faire une règle",
+  "ruleSuggestionNotNow": "Pas maintenant",
+  "ruleSuggestionStemLabel": "Le nom contient",
+  "ruleSuggestionCreated": "Règle créée : {payee} ira désormais dans {category}.",
+  "ruleSuggestionFailed": "Impossible de créer la règle : {error}",
+  "householdSplitTitle": "Partage du foyer",
+  "householdSplitSubtitle": "Dépenses partagées, qui a payé et ce qui reste à rembourser",
+  "householdSplitSettings": "Réglages du partage",
+  "householdSplitTagLabel": "Étiquette partagée",
+  "householdSplitRatioLabel": "Part de {name}",
+  "householdSplitRatioHint": "Poids relatifs : 60 et 40 donnent 60/40.",
+  "householdSplitMonthPrevious": "Mois précédent",
+  "householdSplitMonthNext": "Mois suivant",
+  "householdSplitTotals": "Payé {paid} · part juste {share}",
+  "householdSplitEmptyMonth": "Aucune dépense partagée ce mois-ci.",
+  "householdSplitPaidBy": "Payé par {name}",
+  "householdSplitNoPayer": "Pas de payeur : le compte n'a pas de propriétaire",
+  "householdSplitOwesYou": "{name} vous doit {amount}",
+  "householdSplitYouOwe": "Vous devez {amount} à {name}",
+  "householdSplitSettled": "Tout est réglé. Rien à payer.",
+  "householdSplitSettleUp": "Régler",
+  "householdSplitSettleConfirmTitle": "Régler avec {name} ?",
+  "householdSplitSettleConfirmBody": "Transfère {amount} de {from} vers {to}, étiqueté settlement.",
+  "householdSplitSettledSnack": "{amount} réglé.",
+  "householdSplitNoSettleAccount": "Aucun des deux n'a de compte courant pour régler.",
+  "householdSplitSettleFailed": "Impossible d'enregistrer le règlement.",
+  "householdSplitNeedsTwo": "Ajoutez une deuxième personne pour partager les frais.",
+  "importStatement": "Importer un relevé",
+  "importStatementChooseFile": "Choisir un export bancaire",
+  "importStatementAccount": "Compte",
+  "importStatementNotRecognised": "FireRaccoon ne reconnaît pas ce fichier. Il lit les exports de Handelsbanken, Revolut, Bank Norwegian et Avanza.",
+  "importStatementAlreadyInFirefly": "Déjà dans Firefly",
+  "importStatementNew": "Nouveau",
+  "importStatementLikePayee": "Comme {payee}",
+  "importStatementNoSuggestion": "Aucun paiement similaire. Le texte de la banque est utilisé.",
+  "importStatementCounts": "{existing} déjà dans Firefly, {fresh} nouvelles",
+  "importStatementSkipped": "{count} lignes écartées : en attente, autre devise ou illisibles",
+  "importStatementAddNew": "Ajouter {count}",
+  "importStatementAdded": "{count} transactions ajoutées.",
+  "importStatementStopped": "Arrêté après {added} transactions : {error}",
+  "importStatementNothingNew": "Chaque ligne de ce relevé est déjà dans Firefly."
 }

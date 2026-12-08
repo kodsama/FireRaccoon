@@ -1,31 +1,21 @@
+import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
-import '../router/budgets_route.dart';
 import 'data_providers.dart';
 
 typedef BudgetMetricsMap = Map<String, BudgetPeriodMetrics>;
-typedef BudgetPeriodMetricsKey = (
-  ExpensePeriod period,
-  DateTime? from,
-  DateTime? to,
-);
-
-BudgetRouteFilters budgetFiltersFromKey(BudgetPeriodMetricsKey key) {
-  final (period, from, to) = key;
-  return BudgetRouteFilters(period: period, from: from, to: to);
-}
 
 final budgetPeriodMetricsProvider =
-    FutureProvider.family<BudgetMetricsMap, BudgetPeriodMetricsKey>((
+    FutureProvider.family<BudgetMetricsMap, PeriodSelection>((
       ref,
-      key,
+      selection,
     ) async {
       final service = await requireFireflyService(
         ref,
         'budgetPeriodMetricsProvider',
       );
-      final range = budgetFiltersFromKey(key).dateRange;
+      final range = selection.range(reference: clock.now());
 
       // Firefly scopes each budget's `spent` to the requested range, so one
       // budgets request replaces a per-budget full-history transaction fetch.

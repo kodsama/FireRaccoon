@@ -62,7 +62,12 @@ class AccountBalanceCheckPanel extends StatefulWidget {
     this.hasPendingReconcileWork = true,
     this.reconcileLabel,
     this.creditCardPayback,
+    this.onEnteredChanged,
   });
+
+  /// Called with the statement text each time it changes, so a parent can
+  /// judge the entry without reaching into this panel.
+  final ValueChanged<String>? onEnteredChanged;
 
   final double expectedBalance;
   final String currencySymbol;
@@ -209,7 +214,10 @@ class _AccountBalanceCheckPanelState extends State<AccountBalanceCheckPanel> {
               ),
             ),
             style: fieldStyle,
-            onChanged: (_) => setState(() {}),
+            onChanged: (text) {
+              setState(() {});
+              widget.onEnteredChanged?.call(text);
+            },
           ),
           if (status != null) ...[
             SizedBox(height: widget.compact ? 8 : 10),
@@ -419,7 +427,7 @@ class _AccountBalanceCheckPanelState extends State<AccountBalanceCheckPanel> {
             Text(
               widget.format.formatMoney(entered, widget.currencySymbol),
               style: TextStyle(
-                fontFamily: 'Roboto Slab',
+                fontFamily: AppTypography.figureFont,
                 color: colors.success,
                 fontWeight: FontWeight.w700,
                 fontSize: 12,
@@ -489,7 +497,7 @@ class _BalanceRow extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.end,
             style: TextStyle(
-              fontFamily: 'Roboto Slab',
+              fontFamily: AppTypography.figureFont,
               fontWeight: FontWeight.w700,
               fontSize: compact ? 14 : 16,
               color: colors.text,

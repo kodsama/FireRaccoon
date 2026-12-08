@@ -585,7 +585,7 @@ void main() {
     expect(find.widgetWithText(ElevatedButton, 'Save'), findsNothing);
   });
 
-  testWidgets('TransactionsScreen duplicates transaction from row actions', (
+  testWidgets('TransactionsScreen opens a row duplicate in the add dialog', (
     tester,
   ) async {
     configureLargeScreen(tester);
@@ -605,7 +605,8 @@ void main() {
     await tester.tap(find.byTooltip('Duplicate').first);
     await tester.pumpAndSettle();
 
-    expect(find.text('Transaction duplicated.'), findsOneWidget);
+    expect(find.byType(Dialog), findsOneWidget);
+    expect(find.text('Transaction duplicated.'), findsNothing);
   });
 
   testWidgets('TransactionsScreen collapses and expands a period group', (
