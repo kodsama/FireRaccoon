@@ -12,5 +12,18 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "FireRaccoonRegion") {
+      FlutterMethodChannel(
+        name: "fireraccoon/region",
+        binaryMessenger: registrar.messenger()
+      ).setMethodCallHandler { call, result in
+        if call.method == "region" {
+          result(Locale.current.regionCode)
+        } else {
+          result(FlutterMethodNotImplemented)
+        }
+      }
+    }
   }
 }

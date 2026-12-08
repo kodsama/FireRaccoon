@@ -4354,6 +4354,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get followsLanguage => 'Follows the language';
 
   @override
+  String get followsSystem => 'Follows the system';
+
+  @override
   String get formattingDescription =>
       'How amounts and dates are written, which is a separate choice from the language the app is in.';
 

@@ -4387,6 +4387,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get followsLanguage => 'Suit la langue';
 
   @override
+  String get followsSystem => 'Suit le système';
+
+  @override
   String get formattingDescription =>
       'Comment les montants et les dates s\'écrivent, indépendamment de la langue de l\'application.';
 

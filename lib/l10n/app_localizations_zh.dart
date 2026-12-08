@@ -4196,6 +4196,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get followsLanguage => '跟随语言';
 
   @override
+  String get followsSystem => '跟随系统';
+
+  @override
   String get formattingDescription => '金额和日期的书写方式，与应用所用的语言分开设置。';
 
   @override
