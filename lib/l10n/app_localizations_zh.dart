@@ -1380,6 +1380,20 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String categoriesNeedCategoryInPeriod(
+    int count,
+    int inPeriod,
+    String period,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '有 $count 笔交易需要分类，其中 $inPeriod 笔在 $period。',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get categoriesSortIt => '去整理';
 
   @override

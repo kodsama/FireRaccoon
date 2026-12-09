@@ -485,6 +485,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
   /// visible lists update without refetching the whole lookback window.
   void _patchTransactionCaches({Transaction? upsert, String? removeId}) {
     ref.invalidate(rangedTransactionsProvider);
+    ref.invalidate(uncategorisedLedgerProvider);
     ref.invalidate(serverSearchResultsProvider);
     if (upsert == null && removeId == null) {
       ref.invalidate(transactionsProvider);

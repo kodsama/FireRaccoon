@@ -6467,26 +6467,63 @@ List<McpTool> buildTools({
       name: 'get_attention_items',
       description:
           'What the dashboard asks you to deal with: the transactions still '
-          'without a category, with their ids, and the raccoon notes, computed '
-          'over the same transactions, jars and budgets the dashboard loads.',
-      inputSchema: {'type': 'object', 'properties': <String, Object?>{}},
+          'without a category across the whole ledger, with their ids, and the '
+          'raccoon notes, computed over the same jars and budgets the dashboard '
+          'loads. With start_date or end_date it also counts the ones in that '
+          'period, as the banner does for the selected period.',
+      inputSchema: {
+        'type': 'object',
+        'properties': {
+          'start_date': {'type': 'string', 'description': 'YYYY-MM-DD.'},
+          'end_date': {
+            'type': 'string',
+            'description': 'YYYY-MM-DD, inclusive.',
+          },
+        },
+      },
       run: (args) async {
+        final DateTime? start;
+        final DateTime? inclusiveEnd;
+        try {
+          start = _optionalDate(args['start_date'], 'start_date');
+          inclusiveEnd = _optionalDate(args['end_date'], 'end_date');
+        } on ArgumentError catch (e) {
+          return _badInput('${e.message}');
+        }
+        if (start != null &&
+            inclusiveEnd != null &&
+            inclusiveEnd.isBefore(start)) {
+          return _badInput('end_date must not precede start_date');
+        }
+        final period = start == null && inclusiveEnd == null
+            ? null
+            : DateRangeBounds(
+                start: start == null
+                    ? null
+                    : DateTime(start.year, start.month, start.day),
+                end: inclusiveEnd == null
+                    ? null
+                    : DateTime(
+                        inclusiveEnd.year,
+                        inclusiveEnd.month,
+                        inclusiveEnd.day + 1,
+                      ),
+              );
+
         final api = service();
-        final now = DateTime.now();
         final attention = dashboardAttention(
-          transactions: await api.getTransactions(),
+          transactions: await api.getTransactions(start: kFireflyLedgerStart),
           piggyBanks: await api.getPiggyBanks(),
           budgets: await api.getBudgets(),
-          reference: now,
+          reference: DateTime.now(),
         );
         return {
           'ok': true,
-          'window_start': _dateOnly(
-            now.subtract(FireflyApiService.defaultTransactionLookback),
-          ),
           'uncategorised': {
             'count': attention.uncategorised.length,
             'transaction_ids': [for (final t in attention.uncategorised) t.id],
+            if (period != null)
+              'in_period': uncategorisedWithin(attention.uncategorised, period),
           },
           'notes': [
             for (final note in attention.notes)

@@ -22,6 +22,9 @@ class TransactionsRouteFilters {
   /// Bookkeeping gaps the list is narrowed to, empty for no narrowing.
   final Set<TransactionField> missingFields;
 
+  /// Narrows a missing-category list to the shared period. Off means all time.
+  final bool inPeriod;
+
   const TransactionsRouteFilters({
     this.categories = const {},
     this.tags = const {},
@@ -33,6 +36,7 @@ class TransactionsRouteFilters {
     this.reconcile = false,
     this.reconciledFilter = ReconciledFilter.all,
     this.missingFields = const {},
+    this.inPeriod = false,
   });
 
   bool get hasScopedFilters =>
@@ -73,6 +77,7 @@ class TransactionsRoute {
     bool reconcile = false,
     ReconciledFilter reconciledFilter = ReconciledFilter.all,
     Set<TransactionField> missingFields = const {},
+    bool inPeriod = false,
   }) {
     final normalizedAccounts = (accounts ?? const <String>[])
         .map((name) => name.trim())
@@ -101,6 +106,7 @@ class TransactionsRoute {
                     .map((field) => field.name)
                     .toList())
                 .join(','),
+      'in_period': inPeriod ? '1' : null,
     });
   }
 
@@ -129,6 +135,7 @@ class TransactionsRoute {
         ReconciledFilter.all,
       ),
       missingFields: missingFieldsFromUri(uri),
+      inPeriod: RouteQuery.param(uri, 'in_period') == '1',
     );
   }
 
@@ -212,6 +219,7 @@ class TransactionsRoute {
       reconcile: base.reconcile,
       reconciledFilter: base.reconciledFilter,
       missingFields: base.missingFields,
+      inPeriod: base.inPeriod,
     );
   }
 }

@@ -15,12 +15,17 @@ class RaccoonNotesCard extends StatefulWidget {
     required this.currency,
     required this.format,
     required this.onAction,
+    this.periodLabel,
   });
 
   final List<RaccoonNote> notes;
   final String currency;
   final LocaleFormatting format;
   final ValueChanged<RaccoonNote> onAction;
+
+  /// The period on screen, named after the uncategorised count when the note
+  /// has a share of it.
+  final String? periodLabel;
 
   @override
   State<RaccoonNotesCard> createState() => _RaccoonNotesCardState();
@@ -124,10 +129,13 @@ class _RaccoonNotesCardState extends State<RaccoonNotesCard> {
   ) {
     final currency = widget.currency;
     final format = widget.format;
+    final period = widget.periodLabel;
     return switch (note) {
-      UncategorisedNote(:final count) => (
+      UncategorisedNote(:final count, :final inPeriod) => (
         tag: l10n.raccoonNoteTagTidy,
-        title: l10n.categoriesNeedCategory(count),
+        title: inPeriod > 0 && period != null
+            ? l10n.categoriesNeedCategoryInPeriod(count, inPeriod, period)
+            : l10n.categoriesNeedCategory(count),
         body: l10n.raccoonNoteTidyBody,
         cta: l10n.raccoonNoteSortNow,
       ),

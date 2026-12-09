@@ -616,6 +616,7 @@
   "serverUnlockHaveStorage": "我已有存储",
   "serverUnlockCreateLinkBody": "请选择存储密码。然后在 Compose 中把 DATA_PASSWORD 设为相同的值，这样重启后会自动解锁。之后用户只需输入账户密码。",
   "categoriesNeedCategory": "{count, plural, other{有 {count} 笔交易需要分类。}}",
+  "categoriesNeedCategoryInPeriod": "{count, plural, other{有 {count} 笔交易需要分类，其中 {inPeriod} 笔在 {period}。}}",
   "categoriesSortIt": "去整理",
   "raccoonNoteTagTidy": "整理一下",
   "raccoonNoteTagPace": "留意节奏",

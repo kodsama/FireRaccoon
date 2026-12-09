@@ -19,6 +19,7 @@ PiggyBank _jar() => PiggyBank(
 Widget _card({
   required List<RaccoonNote> notes,
   required void Function(RaccoonNote) onAction,
+  String? periodLabel,
 }) {
   return buildLocalizedTestApp(
     child: RaccoonNotesCard(
@@ -26,6 +27,7 @@ Widget _card({
       currency: '€',
       format: LocaleFormatting(const Locale('en')),
       onAction: onAction,
+      periodLabel: periodLabel,
     ),
   );
 }
@@ -55,6 +57,50 @@ void main() {
 
     await tester.tap(find.text('Sort them now'));
     expect(tapped, isA<UncategorisedNote>());
+  });
+
+  testWidgets('uncategorised note names the period share when it has one', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _card(
+        notes: const [UncategorisedNote(12, inPeriod: 1)],
+        onAction: (_) {},
+        periodLabel: '2026',
+      ),
+    );
+
+    expect(
+      find.text('12 transactions need a category, 1 in 2026.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('no period is named when the period has no uncategorised row', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _card(
+        notes: const [UncategorisedNote(12)],
+        onAction: (_) {},
+        periodLabel: '2026',
+      ),
+    );
+
+    expect(find.text('12 transactions need a category.'), findsOneWidget);
+  });
+
+  testWidgets('a period share without a period label names no period', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _card(
+        notes: const [UncategorisedNote(12, inPeriod: 1)],
+        onAction: (_) {},
+      ),
+    );
+
+    expect(find.text('12 transactions need a category.'), findsOneWidget);
   });
 
   testWidgets('jar note names the jar, its percent and the amount left', (

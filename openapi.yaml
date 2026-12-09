@@ -1754,8 +1754,15 @@ x-mcp:
     get_attention_items:
       description: >
         What the dashboard asks you to deal with: the transactions still without
-        a category, with their ids, and the raccoon notes, computed over the same
-        transactions, jars and budgets the dashboard loads.
+        a category across the whole ledger, with their ids, and the raccoon
+        notes, computed over the same jars and budgets the dashboard loads. With
+        start_date or end_date it also counts the ones in that period, as the
+        banner does for the selected period.
+      inputSchema:
+        type: object
+        properties:
+          start_date: { type: string, description: YYYY-MM-DD. }
+          end_date: { type: string, description: YYYY-MM-DD, inclusive. }
     get_liabilities:
       description: >
         Each loan and card as the app shows it: owed, borrowed, paid back and

@@ -32,6 +32,7 @@ Future<void> refreshFireflyData(WidgetRef ref, {String? focusAccount}) async {
   ref.invalidate(primaryCurrencyProvider);
   ref.invalidate(currentUserProvider);
   ref.invalidate(rangedTransactionsProvider);
+  ref.invalidate(uncategorisedLedgerProvider);
   ref.invalidate(accountTransactionsProvider);
   ref.invalidate(scopedTransactionsProvider);
   ref.invalidate(filteredTransactionListProvider);

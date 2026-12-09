@@ -56,6 +56,19 @@ void main() {
     expect((notes.single as UncategorisedNote).count, 6);
   });
 
+  test('the uncategorised note carries how many fall in the period', () {
+    final notes = raccoonNotes(
+      uncategorisedCount: 12,
+      uncategorisedInPeriod: 1,
+      piggyBanks: const [],
+      budgets: _onTrack,
+    );
+
+    final note = notes.single as UncategorisedNote;
+    expect(note.count, 12);
+    expect(note.inPeriod, 1);
+  });
+
   test('a budget spending faster than the month gets a note', () {
     final notes = raccoonNotes(
       uncategorisedCount: 0,

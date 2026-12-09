@@ -1381,6 +1381,20 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String categoriesNeedCategoryInPeriod(
+    int count,
+    int inPeriod,
+    String period,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'カテゴリーが必要な取引が$count件あります。うち$period分は$inPeriod件です。',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get categoriesSortIt => '整理する';
 
   @override

@@ -29,6 +29,7 @@ Future<void> refreshTransactionLists(
   ref.invalidate(scopedTransactionsProvider);
   ref.invalidate(filteredTransactionListProvider);
   ref.invalidate(rangedTransactionsProvider);
+  ref.invalidate(uncategorisedLedgerProvider);
   ref.invalidate(serverSearchResultsProvider);
   ref.invalidate(categoriesProvider);
   ref.invalidate(budgetsProvider);

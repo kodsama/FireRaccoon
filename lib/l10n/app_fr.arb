@@ -616,6 +616,7 @@
   "serverUnlockHaveStorage": "J'ai déjà un stockage",
   "serverUnlockCreateLinkBody": "Choisissez un mot de passe de stockage, puis définissez la même valeur dans DATA_PASSWORD côté Compose pour que les redémarrages déverrouillent tout seuls. Ensuite, les utilisateurs saisiront uniquement le mot de passe de leur compte.",
   "categoriesNeedCategory": "{count, plural, =1{1 transaction a besoin d'une catégorie.} other{{count} transactions ont besoin d'une catégorie.}}",
+  "categoriesNeedCategoryInPeriod": "{count, plural, =1{1 transaction a besoin d'une catégorie} other{{count} transactions ont besoin d'une catégorie}}, {inPeriod} en {period}.",
   "categoriesSortIt": "Les trier",
   "raccoonNoteTagTidy": "Petit rangement",
   "raccoonNoteTagPace": "Garder le rythme",

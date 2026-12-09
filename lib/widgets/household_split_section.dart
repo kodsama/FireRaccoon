@@ -225,6 +225,7 @@ class _HouseholdSplitSectionState extends ConsumerState<HouseholdSplitSection> {
             redoPayload: transactionUndoPayload(created),
           );
       ref.invalidate(transactionsProvider);
+      ref.invalidate(uncategorisedLedgerProvider);
       ref.invalidate(accountsProvider);
       showInfoToast(context, summary);
     } on Object catch (error, stackTrace) {

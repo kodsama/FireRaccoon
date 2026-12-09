@@ -218,6 +218,92 @@ void main() {
     });
   });
 
+  group('get_attention_items across the ledger', () {
+    test('counts uncategorised rows older than the lookback', () async {
+      final requested = <Uri>[];
+      final result = await _tool(
+        'get_attention_items',
+        client: fireflyMockClient(
+          record: requested,
+          transactionOverrides: {'7': _uncategorised('7', date: '2019-03-01')},
+        ),
+      ).run({});
+
+      final uncategorised = result['uncategorised']! as Map<String, Object?>;
+      expect(uncategorised['count'], 1);
+      expect(uncategorised['transaction_ids'], ['7']);
+      final ledgerRead = requested.singleWhere(
+        (uri) => uri.path == '/api/v1/transactions',
+      );
+      expect(ledgerRead.queryParameters['start'], '1970-01-03');
+    });
+
+    test(
+      'in_period counts the uncategorised rows dated in the period',
+      () async {
+        final result = await _tool(
+          'get_attention_items',
+          client: fireflyMockClient(
+            transactionOverrides: {
+              '7': _uncategorised('7', date: '2026-01-10'),
+              '8': _uncategorised('8', date: '2025-06-01'),
+            },
+          ),
+        ).run({'start_date': '2026-01-01', 'end_date': '2026-01-31'});
+
+        final uncategorised = result['uncategorised']! as Map<String, Object?>;
+        expect(uncategorised['count'], 2);
+        expect(uncategorised['in_period'], 1);
+      },
+    );
+
+    test('an open-ended period counts from its start onwards', () async {
+      final result = await _tool(
+        'get_attention_items',
+        client: fireflyMockClient(
+          transactionOverrides: {
+            '7': _uncategorised('7', date: '2026-01-10'),
+            '8': _uncategorised('8', date: '2025-06-01'),
+          },
+        ),
+      ).run({'start_date': '2026-01-01'});
+
+      final uncategorised = result['uncategorised']! as Map<String, Object?>;
+      expect(uncategorised['in_period'], 1);
+    });
+
+    test('no in_period without a period', () async {
+      final result = await _tool(
+        'get_attention_items',
+        client: fireflyMockClient(
+          transactionOverrides: {'7': _uncategorised('7')},
+        ),
+      ).run({});
+
+      final uncategorised = result['uncategorised']! as Map<String, Object?>;
+      expect(uncategorised.containsKey('in_period'), isFalse);
+    });
+
+    test('refuses an end date before the start date', () async {
+      final result = await _tool(
+        'get_attention_items',
+        client: fireflyMockClient(),
+      ).run({'start_date': '2026-02-01', 'end_date': '2026-01-01'});
+
+      expect(result['code'], 'bad_input');
+    });
+
+    test('refuses a start date that is not a date', () async {
+      final result = await _tool(
+        'get_attention_items',
+        client: fireflyMockClient(),
+      ).run({'start_date': 'January'});
+
+      expect(result['code'], 'bad_input');
+      expect(result['error'], contains('start_date'));
+    });
+  });
+
   group('get_liabilities', () {
     test('reports owed, the payoff plan and the debt-free plan', () async {
       final result = await _tool(
