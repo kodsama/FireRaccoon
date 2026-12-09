@@ -1378,6 +1378,18 @@ abstract class AppLocalizations {
   /// **'Safe to spend'**
   String get pulseSafeToSpend;
 
+  /// No description provided for @pulseIncomeSupports.
+  ///
+  /// In en, this message translates to:
+  /// **'What your income supports'**
+  String get pulseIncomeSupports;
+
+  /// No description provided for @pulseShortfall.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending runs {amount} a month ahead of income.'**
+  String pulseShortfall(String amount);
+
   /// No description provided for @pulsePerDay.
   ///
   /// In en, this message translates to:

@@ -299,6 +299,15 @@
   "whereMoneyGoes": "Vart pengarna går",
   "moneyFlowTitle": "Varifrån pengarna kom, vart de tog vägen",
   "pulseSafeToSpend": "Kvar att spendera",
+  "pulseIncomeSupports": "Vad dina inkomster räcker till",
+  "pulseShortfall": "Utgifterna ligger {amount} i månaden över inkomsterna.",
+  "@pulseShortfall": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "pulsePerDay": "{amount} per dag",
   "pulseUntil": "till {date}, {days, plural, =1{om 1 dag} other{om {days} dagar}}",
   "pulseEverydayAccount": "Vardagskonto",

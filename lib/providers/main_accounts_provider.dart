@@ -1,8 +1,10 @@
+import 'package:clock/clock.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/people_models.dart';
 import '../utils/main_accounts.dart';
+import 'account_classification_provider.dart';
 import 'dashboard_stats_providers.dart';
 import 'data_providers.dart';
 import 'people_providers.dart';
@@ -81,6 +83,55 @@ final mainAccountsBalanceProvider = Provider<double>((ref) {
   return ref
       .watch(mainAccountsProvider)
       .fold(0.0, (sum, account) => sum + account.currentBalance);
+});
+
+/// The accounts day-to-day money is drawn from: the picked main accounts when
+/// any are picked, else every asset account that is not savings. Investments
+/// and card accounts stay out too, since their money is not for spending and
+/// a card's debt already reaches the forecast as dated payments.
+final everydayAccountsProvider = Provider<List<Account>>((ref) {
+  final candidates = ref.watch(mainAccountCandidatesProvider);
+  final picked = {...?ref.watch(mainAccountIdsProvider)};
+  final chosen = [
+    for (final account in candidates)
+      if (picked.contains(account.id)) account,
+  ];
+  if (chosen.isNotEmpty) return chosen;
+  final classifications = ref.watch(accountClassificationProvider);
+  return [
+    for (final account in candidates)
+      if (!_keptOutOfSpending(getCategoryForAccount(account, classifications)))
+        account,
+  ];
+});
+
+bool _keptOutOfSpending(AccountCategory category) =>
+    category == AccountCategory.savings ||
+    category == AccountCategory.investment ||
+    category == AccountCategory.creditCard;
+
+/// What can go on day-to-day spending each day: the lower of what the everyday
+/// money covers until the next dated income, and what recent income supports.
+final safeToSpendProvider = Provider<SafeToSpend>((ref) {
+  final now = clock.now();
+  return computeSafeToSpend(
+    balance: spendableBalance(
+      everyday: ref.watch(everydayAccountsProvider),
+      jars: ref.watch(piggyBanksProvider).asData?.value ?? const [],
+    ),
+    // Every dated movement counts here, not just the few the card lists.
+    movements: upcomingMovements(
+      ref.watch(dashboardForecastProvider),
+      reference: now,
+      days: 31,
+      limit: 1 << 20,
+    ),
+    reference: now,
+    pace: spendingPaceFrom(
+      ref.watch(filteredTransactionsProvider),
+      reference: now,
+    ),
+  );
 });
 
 /// Saves the picks for [mainAccountOwnerProvider].

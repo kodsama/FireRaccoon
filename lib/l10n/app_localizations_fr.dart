@@ -706,6 +706,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pulseSafeToSpend => 'Dépensable';
 
   @override
+  String get pulseIncomeSupports => 'Ce que vos revenus permettent';
+
+  @override
+  String pulseShortfall(String amount) {
+    return 'Les dépenses dépassent vos revenus de $amount par mois.';
+  }
+
+  @override
   String pulsePerDay(String amount) {
     return '$amount par jour';
   }

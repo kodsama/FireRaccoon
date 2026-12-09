@@ -368,6 +368,15 @@
   "whereMoneyGoes": "Where money goes",
   "moneyFlowTitle": "Where it came from, where it went",
   "pulseSafeToSpend": "Safe to spend",
+  "pulseIncomeSupports": "What your income supports",
+  "pulseShortfall": "Spending runs {amount} a month ahead of income.",
+  "@pulseShortfall": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "pulsePerDay": "{amount} a day",
   "@pulsePerDay": {
     "placeholders": {

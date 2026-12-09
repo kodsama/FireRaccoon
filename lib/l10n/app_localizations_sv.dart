@@ -705,6 +705,14 @@ class AppLocalizationsSv extends AppLocalizations {
   String get pulseSafeToSpend => 'Kvar att spendera';
 
   @override
+  String get pulseIncomeSupports => 'Vad dina inkomster räcker till';
+
+  @override
+  String pulseShortfall(String amount) {
+    return 'Utgifterna ligger $amount i månaden över inkomsterna.';
+  }
+
+  @override
   String pulsePerDay(String amount) {
     return '$amount per dag';
   }

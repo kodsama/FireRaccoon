@@ -10,6 +10,40 @@ UpcomingMovement _m(int day, double amount, String what) => UpcomingMovement(
   source: PrognosisEventSource.recurrence,
 );
 
+Transaction _flow(String type, double amount, DateTime date) => Transaction(
+  id: '${date.toIso8601String()}-$type-$amount',
+  type: type,
+  date: date,
+  amount: amount,
+  description: type,
+  sourceName: 'Source',
+  destinationName: 'Destination',
+  categoryName: '',
+  currencySymbol: 'kr',
+  currencyCode: 'SEK',
+);
+
+Account _account(String id, double balance) => Account(
+  id: id,
+  name: id,
+  type: 'asset',
+  role: 'defaultAsset',
+  currentBalance: balance,
+  currencySymbol: 'kr',
+  currencyCode: 'SEK',
+);
+
+PiggyBank _jar(List<PiggyBankAccountLink> links) => PiggyBank(
+  id: 'jar',
+  name: 'Jar',
+  targetAmount: 0,
+  currentAmount: links.fold(0.0, (sum, link) => sum + link.currentAmount),
+  currencyCode: 'SEK',
+  currencySymbol: 'kr',
+  startDate: DateTime(2026),
+  accounts: links,
+);
+
 void main() {
   final today = DateTime(2026, 12, 3, 9);
 
@@ -27,6 +61,7 @@ void main() {
     expect(s.days, 20);
     expect(s.committed, 1120);
     expect(s.perDay, closeTo((18940 - 1120) / 20, 1e-9));
+    expect(s.limit, SafeToSpendLimit.untilIncome);
   });
 
   test('a move between own accounts is neither income nor a bill', () {
@@ -71,5 +106,187 @@ void main() {
       movements: [_m(4, -800, 'Rent'), _m(9, 900, 'Pay')],
     );
     expect(s.perDay, 0);
+  });
+
+  group('spendableBalance', () {
+    test('savings and jar money stay out of what can be spent', () {
+      final checking = _account('checking', 5000);
+      final savings = _account('savings', 9000);
+      final jar = _jar([
+        const PiggyBankAccountLink(
+          accountId: 'checking',
+          name: 'Holiday',
+          currentAmount: 1200,
+        ),
+        const PiggyBankAccountLink(
+          accountId: 'savings',
+          name: 'Car',
+          currentAmount: 300,
+        ),
+      ]);
+
+      expect(
+        spendableBalance(everyday: [checking], jars: [jar]),
+        closeTo(3800, 1e-9),
+      );
+      expect(spendableBalance(everyday: [savings], jars: const []), 9000);
+    });
+
+    test('a jar on an everyday account reduces it, others leave it alone', () {
+      expect(
+        spendableBalance(
+          everyday: [_account('checking', 500)],
+          jars: [
+            _jar([
+              const PiggyBankAccountLink(
+                accountId: 'other',
+                name: 'Elsewhere',
+                currentAmount: 800,
+              ),
+            ]),
+          ],
+        ),
+        500,
+      );
+    });
+  });
+
+  group('spendingPaceFrom', () {
+    final reference = DateTime(2026, 12, 3);
+
+    test('averages deposits and withdrawals over the full months before', () {
+      final pace = spendingPaceFrom([
+        _flow('deposit', 30000, DateTime(2026, 11, 25)),
+        _flow('deposit', 30000, DateTime(2026, 10, 25)),
+        _flow('withdrawal', 20000, DateTime(2026, 11, 26)),
+        _flow('transfer', 5000, DateTime(2026, 11, 27)),
+        _flow('withdrawal', 999, DateTime(2026, 12, 2)),
+        _flow('withdrawal', 500, DateTime(2026, 1, 9)),
+      ], reference: reference);
+      expect(pace, isNotNull);
+      expect(pace!.monthlyIncome, closeTo(60000 / 6, 1e-9));
+      expect(pace.monthlyOutgoings, closeTo(20000 / 6, 1e-9));
+    });
+
+    test('a history that starts on the first of a month counts that month', () {
+      final pace = spendingPaceFrom([
+        _flow('deposit', 30000, DateTime(2026, 10, 1)),
+        _flow('deposit', 30000, DateTime(2026, 11, 25)),
+      ], reference: reference);
+      expect(pace!.monthlyIncome, closeTo(60000 / 2, 1e-9));
+    });
+
+    test('under two full months of history there is no pace', () {
+      expect(
+        spendingPaceFrom([
+          _flow('deposit', 30000, DateTime(2026, 10, 20)),
+        ], reference: reference),
+        isNull,
+      );
+      expect(spendingPaceFrom(const [], reference: reference), isNull);
+    });
+  });
+
+  group('the per-day limit', () {
+    final balance = 18940.0;
+    final bill = [_m(5, -1120, 'Subscriptions'), _m(23, 38400, 'Salary')];
+    const monthDays = kDaysPerMonth;
+
+    test('income that leaves room above fixed costs keeps the until-income '
+        'figure', () {
+      // Income minus fixed costs supports about 1,278 a day here, more than
+      // the balance gives, so the balance's figure stands.
+      final s = computeSafeToSpend(
+        balance: 5000,
+        reference: today,
+        movements: bill,
+        pace: const SpendingPace(monthlyIncome: 40000, monthlyOutgoings: 20000),
+      );
+      expect(s.limit, SafeToSpendLimit.untilIncome);
+      expect(s.perDay, closeTo((5000 - 1120) / 20, 1e-9));
+      expect(s.monthlyShortfall, 0);
+    });
+
+    test('income minus fixed costs below the balance caps the figure', () {
+      // Fixed costs in the month ahead are about 1,100, so 24,000 of income
+      // leaves about 752 a day, under the 891 the balance gives.
+      final s = computeSafeToSpend(
+        balance: balance,
+        reference: today,
+        movements: bill,
+        pace: const SpendingPace(monthlyIncome: 24000, monthlyOutgoings: 20000),
+      );
+      final fixedPerMonth = 1120 * monthDays / 31;
+      expect(s.limit, SafeToSpendLimit.incomeSupports);
+      expect(s.perDay, closeTo((24000 - fixedPerMonth) / monthDays, 1e-9));
+      expect(s.perDay, lessThan((balance - 1120) / 20));
+    });
+
+    test('a small surplus with large discretionary room gets a day figure '
+        'well above the surplus', () {
+      // Income 40,000 against 38,000 spent leaves a surplus of 2,000 a month,
+      // about 66 a day. The 15,000 of rent is the only fixed cost, so what
+      // remains for day-to-day spending is far more than the surplus.
+      final s = computeSafeToSpend(
+        balance: 100000,
+        reference: today,
+        movements: [_m(15, -15000, 'Rent')],
+        pace: const SpendingPace(monthlyIncome: 40000, monthlyOutgoings: 38000),
+      );
+      final fixedPerMonth = 15000 * monthDays / 31;
+      expect(s.limit, SafeToSpendLimit.incomeSupports);
+      expect(s.perDay, closeTo((40000 - fixedPerMonth) / monthDays, 1e-9));
+      expect(s.perDay, greaterThan(2000 / monthDays * 5));
+    });
+
+    test('outgoings above income report the monthly shortfall whichever limit '
+        'applies', () {
+      final s = computeSafeToSpend(
+        balance: balance,
+        reference: today,
+        movements: bill,
+        pace: const SpendingPace(monthlyIncome: 30000, monthlyOutgoings: 36000),
+      );
+      expect(s.monthlyShortfall, 6000);
+      expect(s.limit, SafeToSpendLimit.untilIncome);
+    });
+
+    test('without a pace the until-income figure stands alone', () {
+      final alone = computeSafeToSpend(
+        balance: balance,
+        reference: today,
+        movements: bill,
+      );
+      final withShortHistory = computeSafeToSpend(
+        balance: balance,
+        reference: today,
+        movements: bill,
+        pace: spendingPaceFrom([
+          _flow('deposit', 30000, DateTime(2026, 11, 25)),
+        ], reference: today),
+      );
+      expect(withShortHistory.perDay, alone.perDay);
+      expect(withShortHistory.limit, SafeToSpendLimit.untilIncome);
+      expect(withShortHistory.monthlyShortfall, 0);
+    });
+
+    test('the per-day figure never goes below zero', () {
+      final overdrawn = computeSafeToSpend(
+        balance: -300,
+        reference: today,
+        movements: bill,
+        pace: const SpendingPace(monthlyIncome: 40000, monthlyOutgoings: 20000),
+      );
+      expect(overdrawn.perDay, 0);
+
+      final burning = computeSafeToSpend(
+        balance: balance,
+        reference: today,
+        movements: [_m(5, -5000, 'Loan'), _m(23, 38400, 'Salary')],
+        pace: const SpendingPace(monthlyIncome: 1000, monthlyOutgoings: 5000),
+      );
+      expect(burning.perDay, 0);
+      expect(burning.monthlyShortfall, 4000);
+    });
   });
 }

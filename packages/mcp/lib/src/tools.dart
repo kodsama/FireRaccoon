@@ -6403,6 +6403,40 @@ List<McpTool> buildTools({
           'percent': delta.percent,
           'is_positive': delta.isPositive,
         };
+        // The app's figure also takes the forecast and the jars; the MCP has
+        // no per-account classification, so everyday money is the asset
+        // accounts Firefly does not role as savings or card accounts.
+        final now = DateTime.now();
+        final forecast = AccountPrognosisService.compute(
+          accounts: accounts,
+          transactions: transactions,
+          bills: await api.getBills(),
+          recurrences: await api.getRecurrences(),
+          options: PrognosisOptions(
+            reference: now,
+            horizon: PrognosisHorizon.customDate,
+            customHorizonDate: DateTime(now.year, now.month, now.day + 31),
+          ),
+        );
+        final everyday = [
+          for (final account in assetAccounts(accounts))
+            if (account.role != 'savingAsset' && account.role != 'ccAsset')
+              account,
+        ];
+        final safe = computeSafeToSpend(
+          balance: spendableBalance(
+            everyday: everyday,
+            jars: await api.getPiggyBanks(),
+          ),
+          movements: upcomingMovements(
+            forecast,
+            reference: now,
+            days: 31,
+            limit: 1 << 20,
+          ),
+          reference: now,
+          pace: spendingPaceFrom(transactions, reference: now),
+        );
         return {
           'ok': true,
           'period': period.name,
@@ -6416,6 +6450,15 @@ List<McpTool> buildTools({
             'income_delta': deltaJson(kpis.incomeDelta),
             'spending_delta': deltaJson(kpis.spendingDelta),
             'saved_delta': deltaJson(kpis.savedDelta),
+            'safe_to_spend': {
+              'per_day': safe.perDay,
+              'days': safe.days,
+              'until': safe.until == null ? null : _dateOnly(safe.until!),
+              'committed': safe.committed,
+              'limit': safe.limit.name,
+              'monthly_shortfall': safe.monthlyShortfall,
+              'currency': kpis.currency,
+            },
           },
         };
       },

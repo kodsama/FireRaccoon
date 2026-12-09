@@ -701,6 +701,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pulseSafeToSpend => '使える金額';
 
   @override
+  String get pulseIncomeSupports => '収入で賄える金額';
+
+  @override
+  String pulseShortfall(String amount) {
+    return '支出は月に $amount 収入を上回っています。';
+  }
+
+  @override
   String pulsePerDay(String amount) {
     return '1日 $amount';
   }
