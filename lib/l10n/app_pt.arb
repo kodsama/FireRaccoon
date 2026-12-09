@@ -299,6 +299,15 @@
   "whereMoneyGoes": "Para onde vai o dinheiro",
   "moneyFlowTitle": "De onde veio, para onde foi",
   "pulseSafeToSpend": "Pode gastar",
+  "pulseIncomeSupports": "O que os seus rendimentos permitem",
+  "pulseShortfall": "As despesas ultrapassam os rendimentos em {amount} por mês.",
+  "@pulseShortfall": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "pulsePerDay": "{amount} por dia",
   "pulseUntil": "até {date}, {days, plural, =1{daqui a 1 dia} other{daqui a {days} dias}}",
   "pulseEverydayAccount": "Conta do dia a dia",

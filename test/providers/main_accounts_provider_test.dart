@@ -248,7 +248,54 @@ void main() {
       expect(container.read(mainAccountsBalanceProvider), 350);
     });
   });
+
+  group('everyday accounts', () {
+    final accounts = [
+      _account('checking', role: 'defaultAsset', balance: 2500),
+      _account('savings', balance: 9000),
+      _account('card', role: 'ccAsset', balance: -400),
+      _account('Investment fund', role: 'defaultAsset', balance: 7000),
+    ];
+
+    test('the picked main accounts are the everyday money', () async {
+      final container = await buildContainer(
+        accounts: accounts,
+        prefs: {
+          'main_account_ids': ['checking'],
+        },
+      );
+
+      expect(_everydayIds(container), ['checking']);
+    });
+
+    test(
+      'without picks, everyday is every asset not kept as savings',
+      () async {
+        final container = await buildContainer(accounts: accounts);
+
+        expect(_everydayIds(container), ['checking']);
+      },
+    );
+
+    test(
+      'a pick that no longer exists falls back to the unpicked rule',
+      () async {
+        final container = await buildContainer(
+          accounts: accounts,
+          prefs: {
+            'main_account_ids': ['closed'],
+          },
+        );
+
+        expect(_everydayIds(container), ['checking']);
+      },
+    );
+  });
 }
+
+List<String> _everydayIds(ProviderContainer container) => [
+  for (final account in container.read(everydayAccountsProvider)) account.id,
+];
 
 List<String> _ids(ProviderContainer container) => [
   for (final account in container.read(mainAccountsProvider)) account.id,

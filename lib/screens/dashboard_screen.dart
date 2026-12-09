@@ -278,17 +278,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                   AccountCategory.savings,
             )
             .fold(0.0, (sum, a) => sum + a.currentBalance);
-        final now = clock.now();
-        final everydaySafe = computeSafeToSpend(
-          balance: mainBalance,
-          movements: upcomingMovements(
-            ref.watch(dashboardForecastProvider),
-            reference: now,
-            days: 31,
-            limit: 1 << 20,
-          ),
-          reference: now,
-        );
         final compactHero =
             MediaQuery.sizeOf(context).width < kSidebarBreakpoint;
         return Column(
@@ -340,15 +329,20 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                             decimalDigits: 0,
                           ),
                         ),
-                        safeLine: everydaySafe.until == null
+                        // Only the until-income limit reads as "a day until
+                        // a date"; an income-capped figure is explained on
+                        // the card beside this one.
+                        safeLine:
+                            safe.until == null ||
+                                safe.limit != SafeToSpendLimit.untilIncome
                             ? null
                             : l10n.pulseSafeHero(
                                 format.formatMoney(
-                                  everydaySafe.perDay,
+                                  safe.perDay,
                                   kpis.currency,
                                   decimalDigits: 0,
                                 ),
-                                format.formatDayMonth(everydaySafe.until!),
+                                format.formatDayMonth(safe.until!),
                               ),
                         compact: compactHero,
                         onTap: _openTransactions,
@@ -365,12 +359,16 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       decimalDigits: 0,
                     ),
                   ),
-                  safe.until == null
-                      ? l10n.pulseNextDays(safe.days)
-                      : l10n.pulseUntil(
-                          format.formatDayMonth(safe.until!),
-                          safe.days,
-                        ),
+                  _safeToSpendNote(
+                    l10n,
+                    safe,
+                    money: (amount) => format.formatMoney(
+                      amount,
+                      kpis.currency,
+                      decimalDigits: 0,
+                    ),
+                    dayMonth: format.formatDayMonth,
+                  ),
                   true,
                   LucideIcons.handCoins,
                   onTap: _openProjection,
@@ -1886,6 +1884,28 @@ class _ResponsiveKpiGrid extends StatelessWidget {
       },
     );
   }
+}
+
+/// The safe-to-spend card's note: which limit the figure came from, then the
+/// monthly gap when outgoings run past income.
+String _safeToSpendNote(
+  AppLocalizations l10n,
+  SafeToSpend safe, {
+  required String Function(double amount) money,
+  required String Function(DateTime date) dayMonth,
+}) {
+  final limit = switch (safe.limit) {
+    SafeToSpendLimit.incomeSupports => l10n.pulseIncomeSupports,
+    SafeToSpendLimit.untilIncome when safe.until == null => l10n.pulseNextDays(
+      safe.days,
+    ),
+    SafeToSpendLimit.untilIncome => l10n.pulseUntil(
+      dayMonth(safe.until!),
+      safe.days,
+    ),
+  };
+  if (safe.monthlyShortfall <= 0) return limit;
+  return '$limit\n${l10n.pulseShortfall(money(safe.monthlyShortfall))}';
 }
 
 class _KPICard extends StatelessWidget {

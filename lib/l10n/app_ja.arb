@@ -299,6 +299,15 @@
   "whereMoneyGoes": "お金の行き先",
   "moneyFlowTitle": "お金の出どころと行き先",
   "pulseSafeToSpend": "使える金額",
+  "pulseIncomeSupports": "収入で賄える金額",
+  "pulseShortfall": "支出は月に {amount} 収入を上回っています。",
+  "@pulseShortfall": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "pulsePerDay": "1日 {amount}",
   "pulseUntil": "{date} まで、{days, plural, other{あと {days} 日}}",
   "pulseEverydayAccount": "普段使いの口座",

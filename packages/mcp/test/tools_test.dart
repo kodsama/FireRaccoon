@@ -1651,6 +1651,24 @@ void main() {
       }
     });
 
+    test(
+      'safe_to_spend names the limit it came from and never goes negative',
+      () async {
+        final result = await _tool(
+          'get_dashboard_kpis',
+          client: fireflyMockClient(),
+        ).run({});
+        final safe =
+            (result['kpis'] as Map<String, Object?>)['safe_to_spend']
+                as Map<String, Object?>;
+
+        expect(safe['limit'], anyOf('untilIncome', 'incomeSupports'));
+        expect(safe['per_day'] as num, greaterThanOrEqualTo(0));
+        expect(safe['monthly_shortfall'] as num, greaterThanOrEqualTo(0));
+        expect(safe['currency'], isNotNull);
+      },
+    );
+
     test('bad_input on invalid period', () async {
       final result = await _tool(
         'get_dashboard_kpis',

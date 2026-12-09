@@ -701,6 +701,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pulseSafeToSpend => '可放心花';
 
   @override
+  String get pulseIncomeSupports => '收入可支撑的金额';
+
+  @override
+  String pulseShortfall(String amount) {
+    return '支出每月比收入多 $amount。';
+  }
+
+  @override
   String pulsePerDay(String amount) {
     return '每天 $amount';
   }

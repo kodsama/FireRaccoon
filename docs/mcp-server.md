@@ -181,7 +181,7 @@ are described under [Importing a statement](#importing-a-statement).
 | `delete_recurrence` | Delete a recurring rule; created transactions are kept unless `delete_future_transactions` says otherwise | yes |
 | `get_currencies` | List currencies and which are enabled |  |
 | `run_projection` | On-device balance forecast |  |
-| `get_dashboard_kpis` | Income, spending, and savings KPIs for a period |  |
+| `get_dashboard_kpis` | Income, spending, and savings KPIs for a period, plus `safe_to_spend`: the per-day figure, the lower of the everyday money until the next dated income and what average income minus outgoings supports, with `limit` (`untilIncome` or `incomeSupports`) and `monthly_shortfall` |  |
 | `get_attention_items` | The dashboard's uncategorised count with the transaction ids behind it, and its raccoon notes |  |
 | `get_liabilities` | Each loan and card: owed, borrowed, paid back, progress and payoff, plus the debt-free plan on a monthly budget |  |
 | `get_month_review` | One month's review checklist: bank balances against typed statement balances, uncategorised and unusual spending, budgets, net worth |  |

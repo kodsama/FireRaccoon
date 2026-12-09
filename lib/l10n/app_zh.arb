@@ -299,6 +299,15 @@
   "whereMoneyGoes": "资金流向",
   "moneyFlowTitle": "钱从哪里来，到哪里去",
   "pulseSafeToSpend": "可放心花",
+  "pulseIncomeSupports": "收入可支撑的金额",
+  "pulseShortfall": "支出每月比收入多 {amount}。",
+  "@pulseShortfall": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "pulsePerDay": "每天 {amount}",
   "pulseUntil": "到 {date}，{days, plural, other{还有 {days} 天}}",
   "pulseEverydayAccount": "日常账户",

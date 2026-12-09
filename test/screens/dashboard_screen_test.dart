@@ -80,6 +80,24 @@ final _sampleAccounts = [
   ),
 ];
 
+Transaction _historyTransaction(
+  String id,
+  String type,
+  DateTime date,
+  double amount,
+) => Transaction(
+  id: id,
+  type: type,
+  date: date,
+  amount: amount,
+  description: id,
+  sourceName: 'Checking',
+  destinationName: 'Elsewhere',
+  categoryName: 'History',
+  currencySymbol: '€',
+  currencyCode: 'EUR',
+);
+
 final _sampleBudgets = [
   Budget(
     id: '1',
@@ -275,6 +293,38 @@ void main() {
     expect(find.text('€1,200'), findsWidgets);
     expect(find.text('€45'), findsWidgets);
     expect(find.text('Salary'), findsWidgets);
+  });
+
+  testWidgets('safe to spend names income as the limit when it cannot sustain '
+      'the balance', (tester) {
+    return _atHour(10, () async {
+      tester.view.physicalSize = const Size(1400, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      // Six full months: June and November each bring in 3,000, so income
+      // averages 1,000 a month, and November spends 66,000: 10,000 short.
+      final history = [
+        _historyTransaction('start', 'deposit', DateTime(2026, 5, 25), 100),
+        _historyTransaction('june', 'deposit', DateTime(2026, 6, 25), 3000),
+        _historyTransaction('nov', 'deposit', DateTime(2026, 11, 25), 3000),
+        _historyTransaction(
+          'rent',
+          'withdrawal',
+          DateTime(2026, 11, 20),
+          66000,
+        ),
+      ];
+      await tester.pumpWidget(await buildTestApp(transactions: history));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Safe to spend'), findsOneWidget);
+      expect(find.textContaining('What your income supports'), findsOneWidget);
+      expect(
+        find.textContaining('€10,000 a month ahead of income'),
+        findsOneWidget,
+      );
+    });
   });
 
   testWidgets('raccoon note sends an uncategorised transaction to the list', (
