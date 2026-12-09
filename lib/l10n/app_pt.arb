@@ -2574,6 +2574,15 @@
   "debtFreeInterest": "Juros totais",
   "debtFreeDebtsTitle": "Dívidas",
   "debtFreeAddRate": "Informe uma taxa de juros",
+  "debtFreeInterestUnknown": "Desconhecido",
+  "debtFreeNeedsRate": "Informe uma taxa de juros para {debts} para obter uma data real e o total de juros.",
+  "@debtFreeNeedsRate": {
+    "placeholders": {
+      "debts": {
+        "type": "String"
+      }
+    }
+  },
   "debtFreeBelowMinimums": "Este orçamento não cobre todos os pagamentos mínimos, então as dívidas nunca serão quitadas.",
   "liabilityFixedRateEnds": "Taxa fixa termina em {date}",
   "liabilityFixedRatePayment": "Agora {now} por mês. A {rate} depois disso: {after} ({change} por mês).",

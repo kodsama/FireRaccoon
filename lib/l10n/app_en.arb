@@ -3593,6 +3593,15 @@
   "debtFreeInterest": "Total interest",
   "debtFreeDebtsTitle": "Debts",
   "debtFreeAddRate": "Add an interest rate",
+  "debtFreeInterestUnknown": "Unknown",
+  "debtFreeNeedsRate": "Add an interest rate to {debts} for a real date and total interest.",
+  "@debtFreeNeedsRate": {
+    "placeholders": {
+      "debts": {
+        "type": "String"
+      }
+    }
+  },
   "debtFreeBelowMinimums": "This budget does not cover every minimum payment, so the debts are never cleared.",
   "liabilityFixedRateEnds": "Fixed rate ends {date}",
   "@liabilityFixedRateEnds": {

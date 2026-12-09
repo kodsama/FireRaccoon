@@ -2574,6 +2574,15 @@
   "debtFreeInterest": "Total ränta",
   "debtFreeDebtsTitle": "Skulder",
   "debtFreeAddRate": "Lägg till en ränta",
+  "debtFreeInterestUnknown": "Okänd",
+  "debtFreeNeedsRate": "Lägg till en ränta på {debts} för ett riktigt datum och total ränta.",
+  "@debtFreeNeedsRate": {
+    "placeholders": {
+      "debts": {
+        "type": "String"
+      }
+    }
+  },
   "debtFreeBelowMinimums": "Budgeten räcker inte till alla minimibetalningar, så skulderna blir aldrig betalda.",
   "liabilityFixedRateEnds": "Bunden ränta slutar {date}",
   "liabilityFixedRatePayment": "Nu {now} i månaden. Med {rate} efteråt: {after} ({change} i månaden).",

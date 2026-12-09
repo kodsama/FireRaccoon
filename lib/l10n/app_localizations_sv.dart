@@ -5426,6 +5426,14 @@ class AppLocalizationsSv extends AppLocalizations {
   String get debtFreeAddRate => 'Lägg till en ränta';
 
   @override
+  String get debtFreeInterestUnknown => 'Okänd';
+
+  @override
+  String debtFreeNeedsRate(String debts) {
+    return 'Lägg till en ränta på $debts för ett riktigt datum och total ränta.';
+  }
+
+  @override
   String get debtFreeBelowMinimums =>
       'Budgeten räcker inte till alla minimibetalningar, så skulderna blir aldrig betalda.';
 

@@ -2574,6 +2574,15 @@
   "debtFreeInterest": "利息合计",
   "debtFreeDebtsTitle": "债务",
   "debtFreeAddRate": "添加利率",
+  "debtFreeInterestUnknown": "未知",
+  "debtFreeNeedsRate": "请为{debts}添加利率，以获得准确的日期和利息总额。",
+  "@debtFreeNeedsRate": {
+    "placeholders": {
+      "debts": {
+        "type": "String"
+      }
+    }
+  },
   "debtFreeBelowMinimums": "此预算无法覆盖所有最低还款额，因此债务永远无法还清。",
   "liabilityFixedRateEnds": "固定利率于{date}结束",
   "liabilityFixedRatePayment": "目前每月{now}。之后按{rate}计算:每月{after}({change})。",
