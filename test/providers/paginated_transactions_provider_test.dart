@@ -729,6 +729,35 @@ void main() {
     },
   );
 
+  test('refresh keeps the rows on screen while it reloads', () async {
+    final fake = FakeFireflyService(
+      transactionPages: {
+        1: TransactionPageResult(
+          transactions: [_tx('1', DateTime(2026, 7, 10))],
+          currentPage: 1,
+          totalPages: 1,
+          total: 1,
+        ),
+      },
+    )..responseDelay = const Duration(milliseconds: 50);
+    final container = await _readyContainer(fake);
+    addTearDown(container.dispose);
+    final notifier = container.read(
+      paginatedTransactionsProvider(null).notifier,
+    );
+
+    container.read(paginatedTransactionsProvider(null));
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+
+    final reload = notifier.refresh();
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+
+    final during = container.read(paginatedTransactionsProvider(null));
+    expect(during.isInitialLoading, isFalse);
+    expect(during.transactions.single.id, '1');
+    await reload;
+  });
+
   test('upsert that moves a row off the filtered account evicts it', () async {
     final fake = FakeFireflyService(
       accounts: sampleAccounts,

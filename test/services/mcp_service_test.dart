@@ -450,6 +450,39 @@ void main() {
     );
   });
 
+  test('a dataChanged message from the isolate calls onDataChanged', () async {
+    SendPort? toIsolate;
+    final service = McpService(
+      spawn: (entry, message, {debugName, onExit, onError}) {
+        toIsolate = message.send;
+        // Paused, so the entry never runs and no real server binds a port.
+        return Isolate.spawn<void>(
+          (_) {},
+          null,
+          paused: true,
+          onExit: onExit,
+          onError: onError,
+        );
+      },
+    );
+    addTearDown(service.stop);
+    var fired = 0;
+    service.onDataChanged = () => fired++;
+    final issued = _issue();
+
+    await service.sync(
+      fireflyUrl: _url,
+      fireflyToken: _token,
+      agentKeys: [issued.record],
+      people: _people,
+      basePort: 18960,
+    );
+    toIsolate!.send(const {'dataChanged': true});
+
+    await _waitUntil(() => fired == 1);
+    expect(fired, 1);
+  });
+
   test('concurrent syncs spawn one isolate, not one each', () async {
     final spawner = _CountingSpawner();
     final service = McpService(spawn: spawner.call);

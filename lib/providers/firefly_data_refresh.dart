@@ -10,12 +10,19 @@ import 'transaction_search_provider.dart';
 /// Re-fetches Firefly-backed caches so the UI reflects external edits.
 ///
 /// Providers keep session-long data; navigating between pages does not hit
-/// the API again. Call this from pull-to-refresh or when re-selecting the
-/// active sidebar destination.
+/// the API again. Call this from pull-to-refresh, when re-selecting the active
+/// sidebar destination, and from the background refresh that follows agent
+/// writes or a return to the app.
+///
+/// Takes the container rather than a WidgetRef so callers without a widget,
+/// such as the background refresh provider, can reach the same list.
 ///
 /// Pass [focusAccount] when a transactions page is filtered to one account so
 /// that instance is awaited too (the all-accounts list alone is not enough).
-Future<void> refreshFireflyData(WidgetRef ref, {String? focusAccount}) async {
+Future<void> refreshFireflyData(
+  ProviderContainer ref, {
+  String? focusAccount,
+}) async {
   ref.invalidate(accountsProvider);
   ref.invalidate(transactionsProvider);
   ref.invalidate(counterpartyAccountsProvider);

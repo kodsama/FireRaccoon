@@ -152,7 +152,10 @@ class _CombinedListState extends ConsumerState<_CombinedList> {
     final recurrencesAsync = widget.recurrencesAsync;
     final searchQuery = widget.searchQuery;
 
-    if (billsAsync.isLoading || recurrencesAsync.isLoading) {
+    // A background reload keeps the rows that are already on screen; only a
+    // first load with nothing to show gets the spinner.
+    if ((billsAsync.isLoading && !billsAsync.hasValue) ||
+        (recurrencesAsync.isLoading && !recurrencesAsync.hasValue)) {
       return const Center(child: CircularProgressIndicator());
     }
 

@@ -135,6 +135,78 @@ void main() {
     expect(tools, hasLength(mcpToolNames().length));
   });
 
+  group('onDataChanged', () {
+    McpTool tool(
+      String name, {
+      required bool writes,
+      Map<String, Object?> result = const {'ok': true},
+    }) => McpTool(
+      name: name,
+      description: name,
+      inputSchema: const {'type': 'object'},
+      writes: writes,
+      run: (_) async => result,
+    );
+
+    Future<void> call(McpServer server, String name) => server.handle(
+      _req(1, 'tools/call', {'name': name, 'arguments': <String, Object?>{}}),
+      identity: _admin,
+    );
+
+    test('fires once a write tool reports success', () async {
+      var fired = 0;
+      final server = McpServer(
+        tools: [tool('create_thing', writes: true)],
+        onDataChanged: () => fired++,
+      );
+
+      await call(server, 'create_thing');
+
+      expect(fired, 1);
+    });
+
+    test('does not fire for a read tool', () async {
+      var fired = 0;
+      final server = McpServer(
+        tools: [tool('list_things', writes: false)],
+        onDataChanged: () => fired++,
+      );
+
+      await call(server, 'list_things');
+
+      expect(fired, 0);
+    });
+
+    test('does not fire for a write tool that reports failure', () async {
+      var fired = 0;
+      final server = McpServer(
+        tools: [
+          tool('create_thing', writes: true, result: {'ok': false}),
+        ],
+        onDataChanged: () => fired++,
+      );
+
+      await call(server, 'create_thing');
+
+      expect(fired, 0);
+    });
+
+    test('does not fire for a write refused to a viewer', () async {
+      var fired = 0;
+      final server = McpServer(
+        tools: [tool('create_thing', writes: true)],
+        onDataChanged: () => fired++,
+      );
+
+      await server.handle(
+        _req(1, 'tools/call', {'name': 'create_thing', 'arguments': {}}),
+        identity: _viewer,
+      );
+
+      expect(fired, 0);
+    });
+  });
+
   group('onActivity', () {
     McpServer serverReporting(List<AgentIdentity> seen) => McpServer(
       tools: buildTools(target: const FireflyTarget.unconfigured()),

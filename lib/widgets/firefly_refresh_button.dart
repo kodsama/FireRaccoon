@@ -34,7 +34,10 @@ class _FireflyRefreshButtonState extends ConsumerState<FireflyRefreshButton> {
   Future<void> _refresh() async {
     setState(() => _refreshing = true);
     try {
-      await refreshFireflyData(ref, focusAccount: widget.focusAccount);
+      await refreshFireflyData(
+        ProviderScope.containerOf(context),
+        focusAccount: widget.focusAccount,
+      );
     } finally {
       if (mounted) {
         setState(() => _refreshing = false);
