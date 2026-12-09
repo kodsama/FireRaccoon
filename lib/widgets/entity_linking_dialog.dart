@@ -238,6 +238,7 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
       }
 
       ref.invalidate(transactionsProvider);
+      ref.invalidate(uncategorisedLedgerProvider);
       ref.invalidate(paginatedTransactionsProvider);
       ref.invalidate(counterpartyAccountsProvider);
       ref.invalidate(payeesProvider);

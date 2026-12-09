@@ -2,6 +2,7 @@ import '../models/budget.dart';
 import '../models/piggy_bank.dart';
 import '../models/transaction.dart';
 import 'dashboard_stats.dart';
+import 'date_range.dart';
 import 'transaction_completeness.dart';
 
 /// A note the raccoon leaves on the dashboard. It carries the figures behind
@@ -13,7 +14,10 @@ sealed class RaccoonNote {
 final class UncategorisedNote extends RaccoonNote {
   final int count;
 
-  const UncategorisedNote(this.count);
+  /// How many of [count] fall in the period on screen. Zero names no period.
+  final int inPeriod;
+
+  const UncategorisedNote(this.count, {this.inPeriod = 0});
 }
 
 final class JarNearTargetNote extends RaccoonNote {
@@ -43,11 +47,13 @@ List<RaccoonNote> raccoonNotes({
   required int uncategorisedCount,
   required List<PiggyBank> piggyBanks,
   required BudgetHealth budgets,
+  int uncategorisedInPeriod = 0,
 }) {
   return [
     ?_jarNearTarget(piggyBanks),
     if (budgets.aheadOfPace) BudgetAheadNote(budgets.pace),
-    if (uncategorisedCount > 0) UncategorisedNote(uncategorisedCount),
+    if (uncategorisedCount > 0)
+      UncategorisedNote(uncategorisedCount, inPeriod: uncategorisedInPeriod),
   ];
 }
 
@@ -77,19 +83,32 @@ class DashboardAttention {
   const DashboardAttention({required this.uncategorised, required this.notes});
 }
 
+/// How many of [uncategorised] fall in [period]. All time has no share to
+/// name, so it counts none and the banner says no period.
+int uncategorisedWithin(
+  Iterable<Transaction> uncategorised,
+  DateRangeBounds? period,
+) {
+  if (period == null || (period.start == null && period.end == null)) return 0;
+  return uncategorised.where((t) => period.contains(t.date)).length;
+}
+
 /// Reads the dashboard's attention items from the same transactions, jars and
-/// budgets it shows, so an MCP read and the screen cannot disagree.
+/// budgets it shows, so an MCP read and the screen cannot disagree. Pass the
+/// whole ledger for the count the banner gives; [period] only sets its share.
 DashboardAttention dashboardAttention({
   required Iterable<Transaction> transactions,
   required List<PiggyBank> piggyBanks,
   required List<Budget> budgets,
   required DateTime reference,
+  DateRangeBounds? period,
 }) {
   final uncategorised = uncategorisedTransactions(transactions);
   return DashboardAttention(
     uncategorised: uncategorised,
     notes: raccoonNotes(
       uncategorisedCount: uncategorised.length,
+      uncategorisedInPeriod: uncategorisedWithin(uncategorised, period),
       piggyBanks: piggyBanks,
       budgets: budgetHealth(budgets, reference: reference),
     ),

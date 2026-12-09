@@ -15,6 +15,7 @@ class McpServer {
     this.version = '1.0.0',
     this.protocolVersion = '2025-06-18',
     this.onActivity,
+    this.onDataChanged,
   });
 
   /// The tool catalog.
@@ -27,6 +28,11 @@ class McpServer {
   ///
   /// Hosts are expected to throttle; this fires as often as the agent talks.
   final void Function(AgentIdentity identity)? onActivity;
+
+  /// Called after a write tool reports success, so a host can refresh whatever
+  /// it shows from Firefly. Reads never fire it, and neither does a write that
+  /// was refused or failed, since nothing changed in Firefly.
+  final void Function()? onDataChanged;
 
   /// Advertised server name.
   final String name;
@@ -121,6 +127,7 @@ class McpServer {
     }
     try {
       final result = await tool.run(args);
+      if (tool.writes && result['ok'] != false) onDataChanged?.call();
       return _toolResult(id, result, isError: result['ok'] == false);
     } on Object catch (e) {
       return _toolResult(id, {

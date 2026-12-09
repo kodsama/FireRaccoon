@@ -58,12 +58,30 @@ Future<void> _pumpPicker(WidgetTester tester) async {
 
 /// Password verification hashes off-isolate, which only completes outside the
 /// fake-async zone, so the tap and its await run inside runAsync.
-Future<void> _submitPassword(WidgetTester tester, String password) async {
+Future<void> _submitPassword(
+  WidgetTester tester,
+  String password, {
+  required bool accepted,
+}) async {
   await tester.enterText(find.byType(TextField), password);
   await tester.runAsync(() async {
     await tester.tap(find.widgetWithText(ElevatedButton, 'Log in'));
-    await Future<void>.delayed(const Duration(milliseconds: 300));
   });
+  // The check derives a key over 600k rounds on a real isolate. A fixed wait
+  // passes on an idle machine and fails on a busy one, so wait for its answer.
+  for (var i = 0; i < 300; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await tester.pump();
+    // The dialog closes once the password is taken.
+    final closed = find.textContaining('Password for').evaluate().isEmpty;
+    final refused = find
+        .text('Incorrect name or password.')
+        .evaluate()
+        .isNotEmpty;
+    if (accepted ? closed : refused) break;
+  }
   await settleIgnoringOverflow(tester);
 }
 
@@ -110,7 +128,7 @@ void main() {
 
     expect(find.text('Password for Alex'), findsOneWidget);
 
-    await _submitPassword(tester, 'Wrong-Horse9!');
+    await _submitPassword(tester, 'Wrong-Horse9!', accepted: false);
 
     expect(find.text('Password for Alex'), findsOneWidget);
     expect(find.text('Incorrect name or password.'), findsOneWidget);
@@ -122,7 +140,7 @@ void main() {
 
     await tester.tap(find.widgetWithText(ListTile, 'Alex'));
     await settleIgnoringOverflow(tester);
-    await _submitPassword(tester, _kPassword);
+    await _submitPassword(tester, _kPassword, accepted: true);
 
     expect(find.text('Password for Alex'), findsNothing);
     expect(_container(tester).read(peopleProvider).loggedInPersonId, 'alex');
@@ -177,12 +195,12 @@ void main() {
 
     expect(find.text('Password for Alex'), findsOneWidget);
 
-    await _submitPassword(tester, 'Wrong-Horse9!');
+    await _submitPassword(tester, 'Wrong-Horse9!', accepted: false);
 
     expect(find.text('Password for Alex'), findsOneWidget);
     expect(container.read(peopleProvider).loggedInPersonId, 'bo');
 
-    await _submitPassword(tester, _kPassword);
+    await _submitPassword(tester, _kPassword, accepted: true);
 
     expect(find.text('Password for Alex'), findsNothing);
     expect(container.read(peopleProvider).loggedInPersonId, 'alex');

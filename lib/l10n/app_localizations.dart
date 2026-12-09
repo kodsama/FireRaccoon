@@ -1378,6 +1378,18 @@ abstract class AppLocalizations {
   /// **'Safe to spend'**
   String get pulseSafeToSpend;
 
+  /// No description provided for @pulseIncomeSupports.
+  ///
+  /// In en, this message translates to:
+  /// **'What your income supports'**
+  String get pulseIncomeSupports;
+
+  /// No description provided for @pulseShortfall.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending runs {amount} a month ahead of income.'**
+  String pulseShortfall(String amount);
+
   /// No description provided for @pulsePerDay.
   ///
   /// In en, this message translates to:
@@ -2499,6 +2511,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 transaction needs a category.} other{{count} transactions need a category.}}'**
   String categoriesNeedCategory(int count);
+
+  /// No description provided for @categoriesNeedCategoryInPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction needs a category} other{{count} transactions need a category}}, {inPeriod} in {period}.'**
+  String categoriesNeedCategoryInPeriod(int count, int inPeriod, String period);
 
   /// No description provided for @categoriesSortIt.
   ///
@@ -4353,6 +4371,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Never over this year'**
   String get budgetNeverOverThisYear;
+
+  /// No description provided for @budgetOverThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Over this year'**
+  String get budgetOverThisYear;
+
+  /// No description provided for @budgetMonthAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average {amount} a month, {above} of {months} months above'**
+  String budgetMonthAverage(String amount, int above, int months);
 
   /// No description provided for @budgetMonthBarsTitle.
   ///

@@ -706,6 +706,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pulseSafeToSpend => 'Dépensable';
 
   @override
+  String get pulseIncomeSupports => 'Ce que vos revenus permettent';
+
+  @override
+  String pulseShortfall(String amount) {
+    return 'Les dépenses dépassent vos revenus de $amount par mois.';
+  }
+
+  @override
   String pulsePerDay(String amount) {
     return '$amount par jour';
   }
@@ -1409,6 +1417,21 @@ class AppLocalizationsFr extends AppLocalizations {
       one: '1 transaction a besoin d\'une catégorie.',
     );
     return '$_temp0';
+  }
+
+  @override
+  String categoriesNeedCategoryInPeriod(
+    int count,
+    int inPeriod,
+    String period,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions ont besoin d\'une catégorie',
+      one: '1 transaction a besoin d\'une catégorie',
+    );
+    return '$_temp0, $inPeriod en $period.';
   }
 
   @override
@@ -2545,6 +2568,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get budgetNeverOverThisYear => 'Jamais dépassé cette année';
+
+  @override
+  String get budgetOverThisYear => 'Dépassé cette année';
+
+  @override
+  String budgetMonthAverage(String amount, int above, int months) {
+    return 'Moyenne de $amount par mois, $above mois sur $months au-dessus';
+  }
 
   @override
   String get budgetMonthBarsTitle => 'Chaque mois de l’année, face à la limite';

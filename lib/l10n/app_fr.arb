@@ -299,6 +299,15 @@
   "whereMoneyGoes": "Où va l'argent",
   "moneyFlowTitle": "D’où il vient, où il va",
   "pulseSafeToSpend": "Dépensable",
+  "pulseIncomeSupports": "Ce que vos revenus permettent",
+  "pulseShortfall": "Les dépenses dépassent vos revenus de {amount} par mois.",
+  "@pulseShortfall": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "pulsePerDay": "{amount} par jour",
   "pulseUntil": "jusqu’au {date}, {days, plural, =1{dans 1 jour} other{dans {days} jours}}",
   "pulseEverydayAccount": "Compte courant",
@@ -607,6 +616,7 @@
   "serverUnlockHaveStorage": "J'ai déjà un stockage",
   "serverUnlockCreateLinkBody": "Choisissez un mot de passe de stockage, puis définissez la même valeur dans DATA_PASSWORD côté Compose pour que les redémarrages déverrouillent tout seuls. Ensuite, les utilisateurs saisiront uniquement le mot de passe de leur compte.",
   "categoriesNeedCategory": "{count, plural, =1{1 transaction a besoin d'une catégorie.} other{{count} transactions ont besoin d'une catégorie.}}",
+  "categoriesNeedCategoryInPeriod": "{count, plural, =1{1 transaction a besoin d'une catégorie} other{{count} transactions ont besoin d'une catégorie}}, {inPeriod} en {period}.",
   "categoriesSortIt": "Les trier",
   "raccoonNoteTagTidy": "Petit rangement",
   "raccoonNoteTagPace": "Garder le rythme",
@@ -1253,6 +1263,21 @@
     }
   },
   "budgetNeverOverThisYear": "Jamais dépassé cette année",
+  "budgetOverThisYear": "Dépassé cette année",
+  "budgetMonthAverage": "Moyenne de {amount} par mois, {above} mois sur {months} au-dessus",
+  "@budgetMonthAverage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "above": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
   "budgetMonthBarsTitle": "Chaque mois de l’année, face à la limite",
   "budgetMonthBarsLimitNote": "Le trait sur chaque barre est la limite du mois.",
   "budgetMonthBarTooltip": "{month} : {spent} sur {limit}",

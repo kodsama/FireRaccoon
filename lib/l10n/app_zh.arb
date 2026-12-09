@@ -299,6 +299,15 @@
   "whereMoneyGoes": "资金流向",
   "moneyFlowTitle": "钱从哪里来，到哪里去",
   "pulseSafeToSpend": "可放心花",
+  "pulseIncomeSupports": "收入可支撑的金额",
+  "pulseShortfall": "支出每月比收入多 {amount}。",
+  "@pulseShortfall": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "pulsePerDay": "每天 {amount}",
   "pulseUntil": "到 {date}，{days, plural, other{还有 {days} 天}}",
   "pulseEverydayAccount": "日常账户",
@@ -607,6 +616,7 @@
   "serverUnlockHaveStorage": "我已有存储",
   "serverUnlockCreateLinkBody": "请选择存储密码。然后在 Compose 中把 DATA_PASSWORD 设为相同的值，这样重启后会自动解锁。之后用户只需输入账户密码。",
   "categoriesNeedCategory": "{count, plural, other{有 {count} 笔交易需要分类。}}",
+  "categoriesNeedCategoryInPeriod": "{count, plural, other{有 {count} 笔交易需要分类，其中 {inPeriod} 笔在 {period}。}}",
   "categoriesSortIt": "去整理",
   "raccoonNoteTagTidy": "整理一下",
   "raccoonNoteTagPace": "留意节奏",
@@ -1253,6 +1263,21 @@
     }
   },
   "budgetNeverOverThisYear": "今年从未超支",
+  "budgetOverThisYear": "今年超支",
+  "budgetMonthAverage": "月均 {amount}，{months} 个月中有 {above} 个月高于均值",
+  "@budgetMonthAverage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "above": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
   "budgetMonthBarsTitle": "今年每月与限额对比",
   "budgetMonthBarsLimitNote": "每根柱子上的刻线是当月限额。",
   "budgetMonthBarTooltip": "{month}：{spent}，限额{limit}",

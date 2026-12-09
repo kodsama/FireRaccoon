@@ -9,10 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fireraccoon/l10n/app_localizations.dart';
-import 'package:fireraccoon/models/account.dart';
-import 'package:fireraccoon/models/budget.dart';
-import 'package:fireraccoon/models/currency.dart';
-import 'package:fireraccoon/models/transaction.dart';
+import 'package:fireraccoon/utils/locale_formatting.dart';
 import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/locale_provider.dart';
 import 'package:fireraccoon/providers/theme_provider.dart';
@@ -21,6 +18,7 @@ import 'package:fireraccoon/theme/app_colors.dart';
 import 'package:fireraccoon/theme/app_theme.dart';
 import 'package:fireraccoon/widgets/entity_screen_header.dart';
 import 'package:fireraccoon/widgets/fun_decorated_surface.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 import '../helpers/fixed_accounts_notifier.dart';
 import '../helpers/fixed_transactions_notifier.dart';
@@ -80,6 +78,24 @@ final _sampleAccounts = [
   ),
 ];
 
+Transaction _historyTransaction(
+  String id,
+  String type,
+  DateTime date,
+  double amount,
+) => Transaction(
+  id: id,
+  type: type,
+  date: date,
+  amount: amount,
+  description: id,
+  sourceName: 'Checking',
+  destinationName: 'Elsewhere',
+  categoryName: 'History',
+  currencySymbol: '€',
+  currencyCode: 'EUR',
+);
+
 final _sampleBudgets = [
   Budget(
     id: '1',
@@ -101,10 +117,24 @@ final _sampleBudgets = [
   ),
 ];
 
+Transaction _uncategorised(String id, DateTime date) => Transaction(
+  id: id,
+  type: 'withdrawal',
+  date: date,
+  amount: 20,
+  description: id,
+  sourceName: 'Checking',
+  destinationName: 'Shop',
+  categoryName: '',
+  currencySymbol: '€',
+  currencyCode: 'EUR',
+);
+
 Future<Widget> buildTestApp({
   bool raccoonMode = false,
   String initialLocation = '/',
   List<Transaction>? transactions,
+  List<Transaction>? uncategorisedLedger,
 }) async {
   SharedPreferences.setMockInitialValues({'isRaccoonMode': raccoonMode});
   final prefs = await SharedPreferences.getInstance();
@@ -150,6 +180,12 @@ Future<Widget> buildTestApp({
       sharedPreferencesProvider.overrideWithValue(prefs),
       transactionsProvider.overrideWith(
         () => FixedTransactionsNotifier(transactions ?? _sampleTransactions),
+      ),
+      uncategorisedLedgerProvider.overrideWith(
+        (ref) async =>
+            uncategorisedLedger ??
+            uncategorisedTransactions(transactions ?? _sampleTransactions)
+                .toList(),
       ),
       accountsProvider.overrideWith(
         () => FixedAccountsNotifier(_sampleAccounts),
@@ -277,6 +313,38 @@ void main() {
     expect(find.text('Salary'), findsWidgets);
   });
 
+  testWidgets('safe to spend names income as the limit when it cannot sustain '
+      'the balance', (tester) {
+    return _atHour(10, () async {
+      tester.view.physicalSize = const Size(1400, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      // Six full months: June and November each bring in 3,000, so income
+      // averages 1,000 a month, and November spends 66,000: 10,000 short.
+      final history = [
+        _historyTransaction('start', 'deposit', DateTime(2026, 5, 25), 100),
+        _historyTransaction('june', 'deposit', DateTime(2026, 6, 25), 3000),
+        _historyTransaction('nov', 'deposit', DateTime(2026, 11, 25), 3000),
+        _historyTransaction(
+          'rent',
+          'withdrawal',
+          DateTime(2026, 11, 20),
+          66000,
+        ),
+      ];
+      await tester.pumpWidget(await buildTestApp(transactions: history));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Safe to spend'), findsOneWidget);
+      expect(find.textContaining('What your income supports'), findsOneWidget);
+      expect(
+        find.textContaining('€10,000 a month ahead of income'),
+        findsOneWidget,
+      );
+    });
+  });
+
   testWidgets('raccoon note sends an uncategorised transaction to the list', (
     tester,
   ) async {
@@ -309,11 +377,46 @@ void main() {
     await tester.tap(find.text('Next note, 1 of 2'));
     await tester.pumpAndSettle();
 
-    expect(find.text('1 transaction needs a category.'), findsOneWidget);
+    // The row is dated this month, so the banner names it as this month's share.
+    final thisMonth = LocaleFormatting(const Locale('en'))
+        .formatMonthYear(DateTime.now());
+    expect(
+      find.text('1 transaction needs a category, 1 in $thisMonth.'),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Sort them now'));
     await tester.pumpAndSettle();
 
     expect(find.text('Transactions'), findsOneWidget);
+  });
+
+  testWidgets('the banner counts the whole ledger and names the period share', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1400, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await withClock(Clock.fixed(DateTime(2026, 12, 3, 9)), () async {
+      await tester.pumpWidget(
+        await buildTestApp(
+          uncategorisedLedger: [
+            _uncategorised('this-month', DateTime(2026, 12, 2)),
+            _uncategorised('earlier', DateTime(2026, 2, 14)),
+            _uncategorised('years-back', DateTime(2019, 3, 1)),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Next note, 1 of 2'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('3 transactions need a category, 1 in December 2026.'),
+        findsOneWidget,
+      );
+    });
   });
 
   testWidgets('DashboardScreen renders KPIs correctly in Raccoon mode', (

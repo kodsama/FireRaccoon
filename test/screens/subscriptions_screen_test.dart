@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:fireraccoon/screens/subscriptions_screen.dart';
+import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/view_mode_provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fireraccoon/widgets/entity_list_layout.dart';
 import 'package:fireraccoon/widgets/expandable_entity_shell.dart';
 
@@ -29,6 +31,36 @@ void main() {
     billId: '1',
     billName: 'Monthly Rent',
   );
+
+  testWidgets('a background reload keeps the subscriptions on screen', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final fake = FakeFireflyService(
+      bills: sampleBills,
+      transactions: [billTransaction],
+    );
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const SubscriptionsScreen(),
+        fireflyService: fake,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Monthly Rent'), findsWidgets);
+
+    fake.responseDelay = const Duration(milliseconds: 300);
+    ProviderScope.containerOf(tester.element(find.byType(SubscriptionsScreen)))
+        .invalidate(billsProvider);
+    await tester.pump();
+
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.text('Monthly Rent'), findsWidgets);
+    await tester.pumpAndSettle();
+  });
 
   testWidgets(
     'SubscriptionsScreen expands a subscription to show its transactions',

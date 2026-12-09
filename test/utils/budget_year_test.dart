@@ -1,4 +1,5 @@
 import 'package:fireraccoon/utils/budget_year.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -114,6 +115,77 @@ void main() {
 
     test('finished months are January to the month before the current one', () {
       expect(yearWith(const []).finishedMonths, 8);
+    });
+  });
+
+  group('yearViewMetrics', () {
+    final now = DateTime(2026, 12, 5, 12);
+    final thisYear = DateRangeBounds(
+      start: DateTime(2026),
+      end: DateTime(2027),
+    );
+    final year = BudgetYear(
+      year: 2026,
+      currentMonth: 12,
+      byBudget: {
+        'telecom': [
+          for (var index = 0; index < 12; index++)
+            if (index < 11)
+              const BudgetMonthFigures(spent: 0, limit: 1400)
+            else
+              null,
+        ],
+      },
+    );
+
+    test('the year view adds up the months the bars show', () {
+      final metrics = yearViewMetrics(
+        year: year,
+        budgetId: 'telecom',
+        range: thisYear,
+        now: now,
+      );
+
+      expect(metrics?.spent, 0);
+      expect(metrics?.periodLimit, 15400);
+    });
+
+    test('any other period keeps the read it was given', () {
+      final other = DateRangeBounds(start: DateTime(2025), end: DateTime(2026));
+
+      expect(
+        yearViewMetrics(
+          year: year,
+          budgetId: 'telecom',
+          range: other,
+          now: now,
+        ),
+        isNull,
+      );
+    });
+
+    test('a budget with no month read keeps the read it was given', () {
+      expect(
+        yearViewMetrics(
+          year: year,
+          budgetId: 'unknown',
+          range: thisYear,
+          now: now,
+        ),
+        isNull,
+      );
+    });
+
+    test('no year loaded yet keeps the read it was given', () {
+      expect(
+        yearViewMetrics(
+          year: null,
+          budgetId: 'telecom',
+          range: thisYear,
+          now: now,
+        ),
+        isNull,
+      );
     });
   });
 }

@@ -706,6 +706,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get pulseSafeToSpend => 'Pode gastar';
 
   @override
+  String get pulseIncomeSupports => 'O que os seus rendimentos permitem';
+
+  @override
+  String pulseShortfall(String amount) {
+    return 'As despesas ultrapassam os rendimentos em $amount por mês.';
+  }
+
+  @override
   String pulsePerDay(String amount) {
     return '$amount por dia';
   }
@@ -1405,6 +1413,21 @@ class AppLocalizationsPt extends AppLocalizations {
       one: '1 transação precisa de categoria.',
     );
     return '$_temp0';
+  }
+
+  @override
+  String categoriesNeedCategoryInPeriod(
+    int count,
+    int inPeriod,
+    String period,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transações precisam de categoria',
+      one: '1 transação precisa de categoria',
+    );
+    return '$_temp0, $inPeriod em $period.';
   }
 
   @override
@@ -2539,6 +2562,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get budgetNeverOverThisYear => 'Nunca acima este ano';
+
+  @override
+  String get budgetOverThisYear => 'Acima este ano';
+
+  @override
+  String budgetMonthAverage(String amount, int above, int months) {
+    return 'Média de $amount por mês, $above de $months meses acima';
+  }
 
   @override
   String get budgetMonthBarsTitle => 'Cada mês do ano, em relação ao limite';

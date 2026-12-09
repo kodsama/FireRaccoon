@@ -134,7 +134,7 @@ Future<void> postRevaluation({
   final written = await RevaluationService(api)
       .store(account: account, target: target, date: clock.now());
   if (!context.mounted) return;
-  await refreshFireflyData(ref);
+  await refreshFireflyData(ProviderScope.containerOf(context));
   if (!context.mounted) return;
   showInfoToast(
     context,

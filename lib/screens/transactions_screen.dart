@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -24,6 +25,7 @@ import '../utils/balance_check_selection.dart';
 import '../utils/display_labels.dart';
 import '../utils/transaction_list_grouping.dart';
 import '../widgets/account_balance_check_panel.dart';
+import '../widgets/period_selector.dart';
 import '../widgets/filter_pill.dart';
 import '../widgets/name_filter_dialog.dart';
 import '../widgets/entity_screen_header.dart';
@@ -562,21 +564,14 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
     final searchQuery = RouteQuery.searchFrom(routeState.uri) ?? '';
     final groupType = routeFilters.group;
 
-    _scrollDrivesPagination = !routeFilters.hasScopedFilters;
+    // The missing-category list reads the whole ledger, so it is not paged.
+    final needsCategory = routeFilters.missingFields.contains(
+      TransactionField.category,
+    );
+    _scrollDrivesPagination = !routeFilters.hasScopedFilters && !needsCategory;
 
-    if (routeFilters.hasScopedFilters) {
-      final listKey = TransactionListFilterKey(
-        scope: (
-          period: selection,
-          type: routeFilters.type,
-          account: routeFilters.account,
-        ),
-        categories: routeFilters.categories,
-        tags: routeFilters.tags,
-        budgets: routeFilters.budgets,
-      );
-      final scopedAsync = ref.watch(filteredTransactionListProvider(listKey));
-      return scopedAsync.when(
+    Widget listFrom(AsyncValue<List<Transaction>> async) {
+      return async.when(
         skipLoadingOnReload: true,
         loading: () => _buildTransactionsScaffold(
           allTransactions: const [],
@@ -617,6 +612,39 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
           isLoadingMore: false,
         ),
       );
+    }
+
+    if (needsCategory) {
+      final period = selection.range(reference: clock.now());
+      return listFrom(
+        ref
+            .watch(uncategorisedLedgerProvider)
+            .whenData(
+              (rows) => filterTransactions(
+                rows,
+                type: routeFilters.type,
+                categories: routeFilters.categories,
+                tags: routeFilters.tags,
+                budgets: routeFilters.budgets,
+                account: routeFilters.account,
+                dateRange: routeFilters.inPeriod ? period : null,
+              ),
+            ),
+      );
+    }
+
+    if (routeFilters.hasScopedFilters) {
+      final listKey = TransactionListFilterKey(
+        scope: (
+          period: selection,
+          type: routeFilters.type,
+          account: routeFilters.account,
+        ),
+        categories: routeFilters.categories,
+        tags: routeFilters.tags,
+        budgets: routeFilters.budgets,
+      );
+      return listFrom(ref.watch(filteredTransactionListProvider(listKey)));
     }
 
     final paginatedState = ref.watch(
@@ -909,6 +937,13 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
     final showBalanceCheck =
         filterAccount != null && balance != null && _balanceCheckMode;
 
+    final selection = ref.watch(selectedPeriodProvider);
+    final needsCategory = routeFilters.missingFields.contains(
+      TransactionField.category,
+    );
+    final periodRange = selection.range(reference: clock.now());
+    final periodBounded = periodRange.start != null || periodRange.end != null;
+
     final hasAnyActiveFilter =
         filterAccount != null ||
         filterAccounts.isNotEmpty ||
@@ -1032,6 +1067,26 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
           );
         },
       ),
+      if (needsCategory && periodBounded)
+        FilterChip(
+          label: Text(periodSelectionLabel(selection, l10n, format)),
+          selected: routeFilters.inPeriod,
+          onSelected: (_) => context.goPreservingSearch(
+            TransactionsRoute.location(
+              tags: routeFilters.tags,
+              budgets: routeFilters.budgets,
+              account: routeFilters.account,
+              accounts: routeFilters.accounts,
+              group: routeFilters.group,
+              categories: routeFilters.categories,
+              type: routeFilters.type,
+              reconcile: routeFilters.reconcile,
+              reconciledFilter: routeFilters.reconciledFilter,
+              missingFields: routeFilters.missingFields,
+              inPeriod: !routeFilters.inPeriod,
+            ),
+          ),
+        ),
       _ReconciledFilterButton(
         currentFilter: routeFilters.reconciledFilter,
         l10n: l10n,
@@ -1048,6 +1103,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
               reconcile: routeFilters.reconcile,
               reconciledFilter: value,
               missingFields: routeFilters.missingFields,
+              inPeriod: routeFilters.inPeriod,
             ),
           );
         },
@@ -1068,6 +1124,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
       required ReconciledFilter reconciled,
       required Set<TransactionField> missing,
       required TransactionTypeFilter type,
+      bool? inPeriod,
     }) => TransactionsRoute.location(
       tags: routeFilters.tags,
       budgets: routeFilters.budgets,
@@ -1079,13 +1136,11 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
       reconcile: routeFilters.reconcile,
       reconciledFilter: reconciled,
       missingFields: missing,
+      inPeriod: inPeriod ?? routeFilters.inPeriod,
     );
 
     final unreconciledOnly =
         routeFilters.reconciledFilter == ReconciledFilter.unreconciled;
-    final needsCategory = routeFilters.missingFields.contains(
-      TransactionField.category,
-    );
     final moneyInOnly = routeFilters.type == TransactionTypeFilter.income;
     final quickFilters = <TransactionFilterOption>[
       TransactionFilterOption(
@@ -1096,6 +1151,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
             reconciled: ReconciledFilter.all,
             missing: const {},
             type: moneyInOnly ? TransactionTypeFilter.all : routeFilters.type,
+            inPeriod: false,
           ),
         ),
       ),
@@ -1120,9 +1176,23 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
             reconciled: routeFilters.reconciledFilter,
             missing: needsCategory ? const {} : {TransactionField.category},
             type: routeFilters.type,
+            inPeriod: false,
           ),
         ),
       ),
+      if (needsCategory && periodBounded)
+        TransactionFilterOption(
+          label: periodSelectionLabel(selection, l10n, format),
+          selected: routeFilters.inPeriod,
+          onTap: () => context.goPreservingSearch(
+            filterLocation(
+              reconciled: routeFilters.reconciledFilter,
+              missing: routeFilters.missingFields,
+              type: routeFilters.type,
+              inPeriod: !routeFilters.inPeriod,
+            ),
+          ),
+        ),
       TransactionFilterOption(
         label: l10n.income,
         selected: moneyInOnly,

@@ -705,6 +705,14 @@ class AppLocalizationsSv extends AppLocalizations {
   String get pulseSafeToSpend => 'Kvar att spendera';
 
   @override
+  String get pulseIncomeSupports => 'Vad dina inkomster räcker till';
+
+  @override
+  String pulseShortfall(String amount) {
+    return 'Utgifterna ligger $amount i månaden över inkomsterna.';
+  }
+
+  @override
   String pulsePerDay(String amount) {
     return '$amount per dag';
   }
@@ -1404,6 +1412,21 @@ class AppLocalizationsSv extends AppLocalizations {
       one: '1 transaktion behöver en kategori.',
     );
     return '$_temp0';
+  }
+
+  @override
+  String categoriesNeedCategoryInPeriod(
+    int count,
+    int inPeriod,
+    String period,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transaktioner behöver en kategori',
+      one: '1 transaktion behöver en kategori',
+    );
+    return '$_temp0, $inPeriod i $period.';
   }
 
   @override
@@ -2530,6 +2553,14 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get budgetNeverOverThisYear => 'Aldrig över i år';
+
+  @override
+  String get budgetOverThisYear => 'Över i år';
+
+  @override
+  String budgetMonthAverage(String amount, int above, int months) {
+    return 'Snitt $amount i månaden, $above av $months månader över snittet';
+  }
 
   @override
   String get budgetMonthBarsTitle => 'Varje månad i år, mot gränsen';

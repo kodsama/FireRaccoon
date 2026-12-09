@@ -299,6 +299,15 @@
   "whereMoneyGoes": "Vart pengarna går",
   "moneyFlowTitle": "Varifrån pengarna kom, vart de tog vägen",
   "pulseSafeToSpend": "Kvar att spendera",
+  "pulseIncomeSupports": "Vad dina inkomster räcker till",
+  "pulseShortfall": "Utgifterna ligger {amount} i månaden över inkomsterna.",
+  "@pulseShortfall": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "pulsePerDay": "{amount} per dag",
   "pulseUntil": "till {date}, {days, plural, =1{om 1 dag} other{om {days} dagar}}",
   "pulseEverydayAccount": "Vardagskonto",
@@ -607,6 +616,7 @@
   "serverUnlockHaveStorage": "Jag har redan lagring",
   "serverUnlockCreateLinkBody": "Välj ett lagringslösenord. Ställ sedan in samma värde som DATA_PASSWORD i Compose så att omstarter låser upp automatiskt. Användare anger sedan bara sitt kontolösenord.",
   "categoriesNeedCategory": "{count, plural, =1{1 transaktion behöver en kategori.} other{{count} transaktioner behöver en kategori.}}",
+  "categoriesNeedCategoryInPeriod": "{count, plural, =1{1 transaktion behöver en kategori} other{{count} transaktioner behöver en kategori}}, {inPeriod} i {period}.",
   "categoriesSortIt": "Sortera",
   "raccoonNoteTagTidy": "Städa upp",
   "raccoonNoteTagPace": "Håll takten",
@@ -1253,6 +1263,21 @@
     }
   },
   "budgetNeverOverThisYear": "Aldrig över i år",
+  "budgetOverThisYear": "Över i år",
+  "budgetMonthAverage": "Snitt {amount} i månaden, {above} av {months} månader över snittet",
+  "@budgetMonthAverage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "above": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
   "budgetMonthBarsTitle": "Varje månad i år, mot gränsen",
   "budgetMonthBarsLimitNote": "Strecket på varje stapel är månadens gräns.",
   "budgetMonthBarTooltip": "{month}: {spent} av {limit}",

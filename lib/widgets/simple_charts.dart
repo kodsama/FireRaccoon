@@ -224,9 +224,11 @@ class _SparklinePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (values.isEmpty) return;
 
-    final maxVal = values.reduce(max);
-    final minVal = values.reduce(min);
-    final range = maxVal - minVal == 0 ? 1 : maxVal - minVal;
+    final (low: minVal, high: maxVal) = boundsWithZero(
+      values.reduce(min),
+      values.reduce(max),
+    );
+    final range = maxVal - minVal;
     double yFor(double value) =>
         size.height - ((value - minVal) / range) * size.height;
 

@@ -55,4 +55,29 @@ void main() {
     expect(crossing.single.dashArray, isNotNull);
     expect(zeroLineData(1, 5, Colors.red).horizontalLines, isEmpty);
   });
+
+  test('a plot all above zero reaches just below it', () {
+    final bounds = boundsWithZero(203731, 240000);
+
+    expect(bounds.high, 240000);
+    expect(crossesZero(bounds.low, bounds.high), isTrue);
+    expect(bounds.low, greaterThan(-240000 * 0.1));
+  });
+
+  test('a plot all below zero reaches just above it', () {
+    final bounds = boundsWithZero(-500, -100);
+
+    expect(bounds.low, -500);
+    expect(crossesZero(bounds.low, bounds.high), isTrue);
+  });
+
+  test('a plot already crossing zero keeps its range', () {
+    expect(boundsWithZero(-20, 80), (low: -20.0, high: 80.0));
+  });
+
+  test('a flat plot at zero still gets a range around it', () {
+    final bounds = boundsWithZero(0, 0);
+
+    expect(crossesZero(bounds.low, bounds.high), isTrue);
+  });
 }

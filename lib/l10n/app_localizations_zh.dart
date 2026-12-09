@@ -701,6 +701,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pulseSafeToSpend => '可放心花';
 
   @override
+  String get pulseIncomeSupports => '收入可支撑的金额';
+
+  @override
+  String pulseShortfall(String amount) {
+    return '支出每月比收入多 $amount。';
+  }
+
+  @override
   String pulsePerDay(String amount) {
     return '每天 $amount';
   }
@@ -1367,6 +1375,20 @@ class AppLocalizationsZh extends AppLocalizations {
       count,
       locale: localeName,
       other: '有 $count 笔交易需要分类。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoriesNeedCategoryInPeriod(
+    int count,
+    int inPeriod,
+    String period,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '有 $count 笔交易需要分类，其中 $inPeriod 笔在 $period。',
     );
     return '$_temp0';
   }
@@ -2462,6 +2484,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get budgetNeverOverThisYear => '今年从未超支';
+
+  @override
+  String get budgetOverThisYear => '今年超支';
+
+  @override
+  String budgetMonthAverage(String amount, int above, int months) {
+    return '月均 $amount，$months 个月中有 $above 个月高于均值';
+  }
 
   @override
   String get budgetMonthBarsTitle => '今年每月与限额对比';

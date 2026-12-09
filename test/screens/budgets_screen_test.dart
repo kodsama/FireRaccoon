@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -103,6 +105,34 @@ void main() {
     expect(find.textContaining('Used so far'), findsOneWidget);
     expect(find.textContaining('20,000.00'), findsWidgets);
     expect(find.textContaining('a day across every budget'), findsOneWidget);
+  });
+
+  testWidgets('budgets wait for their period figures before showing', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    final fake = _SlowBudgetTransactions();
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const BudgetsScreen(),
+        fireflyService: fake,
+      ),
+    );
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+
+    // Drawn early, every card read as on track and then changed.
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.text('Food'), findsNothing);
+
+    fake.release.complete();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.text('Food'), findsWidgets);
   });
 
   testWidgets('BudgetsScreen has no period menu of its own', (tester) async {
@@ -322,5 +352,22 @@ class UpdatingFakeFireflyService extends FakeFireflyService {
   Future<Budget> updateBudget(String budgetId, BudgetInput input) async {
     updatedBudgets.add((id: budgetId, input: input));
     return super.updateBudget(budgetId, input);
+  }
+}
+
+/// Holds back the per-budget transactions the period figures are built from.
+class _SlowBudgetTransactions extends FakeFireflyService {
+  _SlowBudgetTransactions() : super(budgets: sampleBudgets);
+
+  final release = Completer<void>();
+
+  @override
+  Future<List<Transaction>> getBudgetTransactions(
+    String budgetId, {
+    DateTime? start,
+    DateTime? end,
+  }) async {
+    await release.future;
+    return super.getBudgetTransactions(budgetId, start: start, end: end);
   }
 }

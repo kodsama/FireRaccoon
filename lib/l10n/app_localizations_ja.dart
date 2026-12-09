@@ -701,6 +701,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pulseSafeToSpend => '使える金額';
 
   @override
+  String get pulseIncomeSupports => '収入で賄える金額';
+
+  @override
+  String pulseShortfall(String amount) {
+    return '支出は月に $amount 収入を上回っています。';
+  }
+
+  @override
   String pulsePerDay(String amount) {
     return '1日 $amount';
   }
@@ -1368,6 +1376,20 @@ class AppLocalizationsJa extends AppLocalizations {
       count,
       locale: localeName,
       other: 'カテゴリーが必要な取引が$count件あります。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoriesNeedCategoryInPeriod(
+    int count,
+    int inPeriod,
+    String period,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'カテゴリーが必要な取引が$count件あります。うち$period分は$inPeriod件です。',
     );
     return '$_temp0';
   }
@@ -2466,6 +2488,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get budgetNeverOverThisYear => '今年は一度も超過していません';
+
+  @override
+  String get budgetOverThisYear => '今年は超過';
+
+  @override
+  String budgetMonthAverage(String amount, int above, int months) {
+    return '月平均 $amount、$monthsか月のうち$aboveか月が平均を上回る';
+  }
 
   @override
   String get budgetMonthBarsTitle => '今年の毎月、上限との比較';

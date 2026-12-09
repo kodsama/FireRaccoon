@@ -84,6 +84,7 @@ class _FanChartPainter extends CustomPainter {
       minV -= 100;
       maxV += 100;
     }
+    (low: minV, high: maxV) = boundsWithZero(minV, maxV);
     final rng = maxV - minV;
 
     final totalPoints = hist.length + exp.length - 1;

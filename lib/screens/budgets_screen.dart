@@ -6,6 +6,7 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 import '../theme/app_theme.dart';
 import '../providers/budget_period_providers.dart';
+import '../providers/budget_year_providers.dart';
 import '../providers/data_providers.dart';
 import '../providers/undo_history_provider.dart';
 import '../providers/theme_provider.dart';
@@ -14,6 +15,7 @@ import '../router/route_navigation.dart';
 import '../router/route_query.dart';
 import '../utils/app_feedback.dart';
 import '../utils/budget_summary.dart';
+import '../utils/budget_year.dart';
 import '../utils/search_filter.dart';
 import '../utils/create_flows.dart';
 import '../widgets/budget_form_dialog.dart';
@@ -61,18 +63,48 @@ class BudgetsScreen extends ConsumerWidget {
               .where((b) => b.matchesSearch(searchQuery))
               .toList();
           final metrics = metricsAsync.value;
+          final header = EntityScreenHeader(
+            title: fun.budgetsTitle,
+            createLabel: fun.newBudget,
+            onCreate: () => openCreateBudgetDialog(context, ref),
+          );
+          // Cards drawn before their period figures arrive read every budget
+          // as on track and then change under the user, so until the figures
+          // for this period exist the page says it is loading and nothing else.
+          if (metrics == null && budgets.isNotEmpty) {
+            return Padding(
+              padding: const EdgeInsets.all(30),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  header,
+                  const SizedBox(height: 24),
+                  Expanded(
+                    child: metricsAsync.hasError
+                        ? Center(
+                            child: Text(
+                              l10n.errorGeneric(metricsAsync.error.toString()),
+                            ),
+                          )
+                        : const Center(child: CircularProgressIndicator()),
+                  ),
+                ],
+              ),
+            );
+          }
           return SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.all(30),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                EntityScreenHeader(
-                  title: fun.budgetsTitle,
-                  createLabel: fun.newBudget,
-                  onCreate: () => openCreateBudgetDialog(context, ref),
-                ),
-                const SizedBox(height: 24),
+                header,
+                // A refresh keeps the figures on screen and says it is working.
+                if (metricsAsync.isLoading)
+                  const LinearProgressIndicator(minHeight: 2)
+                else
+                  const SizedBox(height: 2),
+                const SizedBox(height: 22),
                 if (metrics != null && budgets.isNotEmpty) ...[
                   BudgetSummaryCards(
                     summary: summarizeBudgets(
@@ -102,8 +134,6 @@ class BudgetsScreen extends ConsumerWidget {
                           budget: b,
                           period: period,
                           metrics: metrics?[b.id],
-                          metricsLoading:
-                              metricsAsync.isLoading && metrics == null,
                           isExpandedFromRoute: expandedBudget == b.name,
                         ),
                       )
@@ -114,8 +144,6 @@ class BudgetsScreen extends ConsumerWidget {
                           budget: b,
                           period: period,
                           metrics: metrics?[b.id],
-                          metricsLoading:
-                              metricsAsync.isLoading && metrics == null,
                           isExpandedFromRoute: expandedBudget == b.name,
                         ),
                       )
@@ -136,6 +164,26 @@ String? _budgetCadenceLabel(Budget budget, AppLocalizations l10n) {
   final period = budget.autoBudgetPeriod;
   if (period == null || budget.autoBudgetAmount <= 0) return null;
   return period.localizedCadence(l10n);
+}
+
+/// The figures a card's header shows. In the current year's view they are the
+/// months the bars and the year total add up, so a monthly budget with a limit
+/// missing from some months reads the same here as there. Elsewhere the
+/// period's own read stands.
+BudgetPeriodMetrics _headerMetrics({
+  required WidgetRef ref,
+  required Budget budget,
+  required BudgetPeriodMetrics? metrics,
+  required PeriodSelection period,
+}) {
+  final now = clock.now();
+  final yearMetrics = yearViewMetrics(
+    year: ref.watch(budgetYearProvider).value,
+    budgetId: budget.id,
+    range: period.range(reference: now),
+    now: now,
+  );
+  return yearMetrics ?? metrics ?? _fallbackMetrics(budget, period);
 }
 
 BudgetPeriodMetrics _fallbackMetrics(Budget budget, PeriodSelection period) {
@@ -188,14 +236,12 @@ class _BudgetCard extends ConsumerStatefulWidget {
   final Budget budget;
   final PeriodSelection period;
   final BudgetPeriodMetrics? metrics;
-  final bool metricsLoading;
   final bool isExpandedFromRoute;
 
   const _BudgetCard({
     required this.budget,
     required this.period,
     required this.metrics,
-    required this.metricsLoading,
     required this.isExpandedFromRoute,
   });
 
@@ -302,6 +348,7 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
             );
         ref.invalidate(budgetsProvider);
         ref.invalidate(budgetPeriodMetricsProvider);
+        ref.invalidate(budgetMonthReadsProvider);
         if (mounted) {
           showInfoToast(
             context,
@@ -338,8 +385,13 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
         b.currencySymbol ??
         ref.watch(primaryCurrencyProvider).asData?.value.symbol ??
         '';
-    final metrics = widget.metrics ?? _fallbackMetrics(b, widget.period);
-    final spent = widget.metricsLoading ? b.spent : metrics.spent;
+    final metrics = _headerMetrics(
+      ref: ref,
+      budget: b,
+      metrics: widget.metrics,
+      period: widget.period,
+    );
+    final spent = metrics.spent;
     final periodLimit = metrics.periodLimit;
     final progress = periodLimit > 0 ? spent / periodLimit : 0.0;
     final isOver = periodLimit > 0 && spent > periodLimit;
@@ -452,24 +504,14 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
                         fun.spent,
                         style: TextStyle(color: colors.text3, fontSize: 12),
                       ),
-                      widget.metricsLoading
-                          ? Text(
-                              '…',
-                              style: TextStyle(
-                                color: colors.text3,
-                                fontFamily: AppTypography.figureFont,
-                                fontSize: 20,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            )
-                          : Text(
-                              format.formatMoney(spent, currencySymbol),
-                              style: TextStyle(
-                                fontFamily: AppTypography.figureFont,
-                                fontSize: 20,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
+                      Text(
+                        format.formatMoney(spent, currencySymbol),
+                        style: TextStyle(
+                          fontFamily: AppTypography.figureFont,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -531,14 +573,12 @@ class _BudgetCompactRow extends ConsumerStatefulWidget {
   final Budget budget;
   final PeriodSelection period;
   final BudgetPeriodMetrics? metrics;
-  final bool metricsLoading;
   final bool isExpandedFromRoute;
 
   const _BudgetCompactRow({
     required this.budget,
     required this.period,
     required this.metrics,
-    required this.metricsLoading,
     required this.isExpandedFromRoute,
   });
 
@@ -645,6 +685,7 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
             );
         ref.invalidate(budgetsProvider);
         ref.invalidate(budgetPeriodMetricsProvider);
+        ref.invalidate(budgetMonthReadsProvider);
         if (mounted) {
           showInfoToast(
             context,
@@ -680,8 +721,13 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
         b.currencySymbol ??
         ref.watch(primaryCurrencyProvider).asData?.value.symbol ??
         '';
-    final metrics = widget.metrics ?? _fallbackMetrics(b, widget.period);
-    final spent = widget.metricsLoading ? b.spent : metrics.spent;
+    final metrics = _headerMetrics(
+      ref: ref,
+      budget: b,
+      metrics: widget.metrics,
+      period: widget.period,
+    );
+    final spent = metrics.spent;
     final periodLimit = metrics.periodLimit;
     final progress = periodLimit > 0 ? spent / periodLimit : 0.0;
     final isOver = periodLimit > 0 && spent > periodLimit;
@@ -724,25 +770,16 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                 ),
-                widget.metricsLoading
-                    ? Text(
-                        '…',
-                        style: TextStyle(
-                          color: colors.text3,
-                          fontFamily: AppTypography.figureFont,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      )
-                    : Text(
-                        l10n.budgetSpentFraction(
-                          format.formatMoney(spent, currencySymbol),
-                          format.formatMoney(periodLimit, currencySymbol),
-                        ),
-                        style: TextStyle(
-                          fontFamily: AppTypography.figureFont,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
+                Text(
+                  l10n.budgetSpentFraction(
+                    format.formatMoney(spent, currencySymbol),
+                    format.formatMoney(periodLimit, currencySymbol),
+                  ),
+                  style: TextStyle(
+                    fontFamily: AppTypography.figureFont,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
                 const SizedBox(width: 12),
                 EntityHeaderActions(
                   iconSize: 16,

@@ -368,6 +368,15 @@
   "whereMoneyGoes": "Where money goes",
   "moneyFlowTitle": "Where it came from, where it went",
   "pulseSafeToSpend": "Safe to spend",
+  "pulseIncomeSupports": "What your income supports",
+  "pulseShortfall": "Spending runs {amount} a month ahead of income.",
+  "@pulseShortfall": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "pulsePerDay": "{amount} a day",
   "@pulsePerDay": {
     "placeholders": {
@@ -886,6 +895,20 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "categoriesNeedCategoryInPeriod": "{count, plural, =1{1 transaction needs a category} other{{count} transactions need a category}}, {inPeriod} in {period}.",
+  "@categoriesNeedCategoryInPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "inPeriod": {
+        "type": "int"
+      },
+      "period": {
+        "type": "String"
       }
     }
   },
@@ -1737,6 +1760,21 @@
     }
   },
   "budgetNeverOverThisYear": "Never over this year",
+  "budgetOverThisYear": "Over this year",
+  "budgetMonthAverage": "Average {amount} a month, {above} of {months} months above",
+  "@budgetMonthAverage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "above": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
   "budgetMonthBarsTitle": "Every month this year, against its limit",
   "budgetMonthBarsLimitNote": "The tick on each bar is that month’s limit.",
   "budgetMonthBarTooltip": "{month}: {spent} of {limit}",

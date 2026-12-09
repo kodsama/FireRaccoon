@@ -102,6 +102,7 @@ final writeAheadRunnerProvider = FutureProvider<WriteAheadRunResult>((
       );
     }
   }
+  ref.invalidate(uncategorisedLedgerProvider);
   _log.info(
     'Write-ahead materialized $created transaction(s)'
     '${failed > 0 ? ', $failed failed' : ''}',

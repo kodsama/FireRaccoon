@@ -1,8 +1,28 @@
-import 'dashboard_stats.dart';
+import 'dart:math' as math;
 
-/// What can go on day-to-day spending each day until money next comes in,
-/// once the bills already dated before then are set aside.
+import '../models/account.dart';
+import '../models/piggy_bank.dart';
+import '../models/transaction.dart';
+import 'dashboard_stats.dart';
+import 'date_range.dart';
+import 'transaction_filters.dart';
+
+/// A month is 365.25 / 12 days on average, so a year of daily spending splits
+/// into twelve months without drift.
+const double kDaysPerMonth = 365.25 / 12;
+
+/// Which of the two limits the per-day figure came from.
+enum SafeToSpendLimit {
+  /// The money on hand, spread to the next dated income.
+  untilIncome,
+
+  /// What recent income leaves for day-to-day spending after the fixed
+  /// costs ahead.
+  incomeSupports,
+}
+
 class SafeToSpend {
+  /// The lower of the two limits, never negative.
   final double perDay;
 
   /// Whole days from today up to, not including, [until].
@@ -14,19 +34,119 @@ class SafeToSpend {
   /// The dated money leaving before [until], as a positive amount.
   final double committed;
 
+  final SafeToSpendLimit limit;
+
+  /// Average monthly amount by which outgoings exceed income; zero when they
+  /// do not, or when there is no history to average.
+  final double monthlyShortfall;
+
   const SafeToSpend({
     required this.perDay,
     required this.days,
     required this.until,
     required this.committed,
+    required this.limit,
+    required this.monthlyShortfall,
   });
 }
 
+/// Average monthly income and outgoings over recent full calendar months.
+class SpendingPace {
+  final double monthlyIncome;
+  final double monthlyOutgoings;
+
+  const SpendingPace({
+    required this.monthlyIncome,
+    required this.monthlyOutgoings,
+  });
+
+  /// How far actual outgoings run past income; zero when they do not.
+  double get monthlyShortfall =>
+      math.max(0, monthlyOutgoings - monthlyIncome).toDouble();
+}
+
+/// Money the everyday accounts hold for spending: their balances less what
+/// the jars keep in them. Jars sit on an account, so their money is still in
+/// its balance and has to come out here.
+double spendableBalance({
+  required List<Account> everyday,
+  required List<PiggyBank> jars,
+}) {
+  final ids = {for (final account in everyday) account.id};
+  var balance = 0.0;
+  for (final account in everyday) {
+    balance += account.currentBalance;
+  }
+  for (final jar in jars) {
+    for (final link in jar.accounts) {
+      if (ids.contains(link.accountId)) balance -= link.currentAmount;
+    }
+  }
+  return balance;
+}
+
+/// Income and outgoings averaged over the [months] full calendar months before
+/// [reference], counted the way the dashboard KPIs count them: deposits and
+/// withdrawals only, so moves between own accounts and revaluations drop out.
+///
+/// Null with fewer than two full months of history, since one month is too
+/// little to tell a trend from a single bill.
+SpendingPace? spendingPaceFrom(
+  List<Transaction> transactions, {
+  required DateTime reference,
+  int months = 6,
+}) {
+  final flows = withoutRevaluations(transactions);
+  if (flows.isEmpty) return null;
+  var earliest = flows.first.date;
+  for (final transaction in flows) {
+    if (transaction.date.isBefore(earliest)) earliest = transaction.date;
+  }
+
+  final thisMonth = DateTime(reference.year, reference.month);
+  final windows = [
+    for (var back = months; back >= 1; back--)
+      DateRangeBounds(
+        start: DateTime(thisMonth.year, thisMonth.month - back),
+        end: DateTime(thisMonth.year, thisMonth.month - back + 1),
+      ),
+  ];
+  // A month only averages fairly when the history reaches back to its first day.
+  final covered = [
+    for (final window in windows)
+      if (!earliest.isAfter(window.start!)) window,
+  ];
+  if (covered.length < 2) return null;
+
+  var income = 0.0;
+  var outgoings = 0.0;
+  for (final window in covered) {
+    final inMonth = filterByDateRange(flows, window, (t) => t.date);
+    for (final transaction in inMonth) {
+      if (transaction.type == 'deposit') income += transaction.totalAmount;
+      if (transaction.type == 'withdrawal') {
+        outgoings += transaction.totalAmount;
+      }
+    }
+  }
+  return SpendingPace(
+    monthlyIncome: income / covered.length,
+    monthlyOutgoings: outgoings / covered.length,
+  );
+}
+
+/// [balance] is what the everyday accounts hold after jars (see
+/// [spendableBalance]). [movements] are every dated asset movement, so moves
+/// between own accounts net out before they can pass for income or bills.
+/// [pace] gives the second limit: monthly income less the fixed costs
+/// dated in the horizon, spread over the days of a month. It caps the result
+/// when that leaves less per day than the balance does.
 SafeToSpend computeSafeToSpend({
   required double balance,
   required List<UpcomingMovement> movements,
   required DateTime reference,
   int horizonDays = 31,
+  SpendingPace? pace,
 }) {
   final today = DateTime(reference.year, reference.month, reference.day);
   // A move between two of the user's own accounts is dated twice, once out
@@ -55,10 +175,26 @@ SafeToSpend computeSafeToSpend({
       .fold(0.0, (sum, e) => sum + e.value);
   final days = end.difference(today).inDays;
   final free = balance - committed;
+  final untilIncome = days > 0 && free > 0 ? free / days : 0.0;
+  // Fixed costs are what the forecast dates over the month ahead, whether or
+  // not income lands first: they are the commitments that come with income.
+  final horizonEnd = today.add(Duration(days: horizonDays));
+  final fixedOutflows = -dated
+      .where((e) => e.value < 0 && e.key.$1.isBefore(horizonEnd))
+      .fold(0.0, (sum, e) => sum + e.value);
+  final monthlyFixed = fixedOutflows * kDaysPerMonth / horizonDays;
+  final supported = pace == null
+      ? null
+      : math.max(0, pace.monthlyIncome - monthlyFixed) / kDaysPerMonth;
+  final capped = supported != null && supported < untilIncome;
   return SafeToSpend(
-    perDay: days > 0 && free > 0 ? free / days : 0,
+    perDay: capped ? supported : untilIncome,
     days: days,
     until: until,
     committed: committed,
+    limit: capped
+        ? SafeToSpendLimit.incomeSupports
+        : SafeToSpendLimit.untilIncome,
+    monthlyShortfall: pace?.monthlyShortfall ?? 0,
   );
 }

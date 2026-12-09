@@ -299,6 +299,15 @@
   "whereMoneyGoes": "Para onde vai o dinheiro",
   "moneyFlowTitle": "De onde veio, para onde foi",
   "pulseSafeToSpend": "Pode gastar",
+  "pulseIncomeSupports": "O que os seus rendimentos permitem",
+  "pulseShortfall": "As despesas ultrapassam os rendimentos em {amount} por mês.",
+  "@pulseShortfall": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "pulsePerDay": "{amount} por dia",
   "pulseUntil": "até {date}, {days, plural, =1{daqui a 1 dia} other{daqui a {days} dias}}",
   "pulseEverydayAccount": "Conta do dia a dia",
@@ -607,6 +616,7 @@
   "serverUnlockHaveStorage": "Já tenho armazenamento",
   "serverUnlockCreateLinkBody": "Escolha uma senha de armazenamento. Depois, defina o mesmo valor como DATA_PASSWORD no Compose para que as reinicializações desbloqueiem automaticamente. Depois disso, os usuários digitarão apenas a senha da conta.",
   "categoriesNeedCategory": "{count, plural, =1{1 transação precisa de categoria.} other{{count} transações precisam de categoria.}}",
+  "categoriesNeedCategoryInPeriod": "{count, plural, =1{1 transação precisa de categoria} other{{count} transações precisam de categoria}}, {inPeriod} em {period}.",
   "categoriesSortIt": "Resolver",
   "raccoonNoteTagTidy": "Arrumação",
   "raccoonNoteTagPace": "Atenção ao ritmo",
@@ -1253,6 +1263,21 @@
     }
   },
   "budgetNeverOverThisYear": "Nunca acima este ano",
+  "budgetOverThisYear": "Acima este ano",
+  "budgetMonthAverage": "Média de {amount} por mês, {above} de {months} meses acima",
+  "@budgetMonthAverage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "above": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
   "budgetMonthBarsTitle": "Cada mês do ano, em relação ao limite",
   "budgetMonthBarsLimitNote": "A marca em cada barra é o limite daquele mês.",
   "budgetMonthBarTooltip": "{month}: {spent} de {limit}",
