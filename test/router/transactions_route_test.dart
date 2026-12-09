@@ -126,6 +126,26 @@ void main() {
       expect(filters.missingFields, {TransactionField.category});
     });
 
+    test('the period share round-trips and is off unless asked for', () {
+      final narrowed = Uri.parse(
+        TransactionsRoute.location(
+          missingFields: const {TransactionField.category},
+          inPeriod: true,
+        ),
+      );
+
+      expect(narrowed.queryParameters['in_period'], '1');
+      expect(TransactionsRoute.filtersFromUri(narrowed).inPeriod, isTrue);
+
+      final whole = Uri.parse(
+        TransactionsRoute.location(
+          missingFields: const {TransactionField.category},
+        ),
+      );
+      expect(whole.queryParameters.containsKey('in_period'), isFalse);
+      expect(TransactionsRoute.filtersFromUri(whole).inPeriod, isFalse);
+    });
+
     test('no missing filter leaves the parameter off entirely', () {
       final uri = Uri.parse(TransactionsRoute.location());
 

@@ -2512,6 +2512,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 transaction needs a category.} other{{count} transactions need a category.}}'**
   String categoriesNeedCategory(int count);
 
+  /// No description provided for @categoriesNeedCategoryInPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction needs a category} other{{count} transactions need a category}}, {inPeriod} in {period}.'**
+  String categoriesNeedCategoryInPeriod(int count, int inPeriod, String period);
+
   /// No description provided for @categoriesSortIt.
   ///
   /// In en, this message translates to:

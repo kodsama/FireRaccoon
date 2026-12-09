@@ -274,6 +274,25 @@ final rangedTransactionsProvider = FutureProvider.autoDispose
       return transactions;
     });
 
+/// Withdrawals and deposits with no category across all time, newest first.
+/// The dashboard banner counts this and the Transactions list shows it, so
+/// the two cannot disagree. Only the uncategorised rows are kept, not the
+/// ledger they were read from.
+final uncategorisedLedgerProvider = FutureProvider<List<Transaction>>((
+  ref,
+) async {
+  final service = await requireFireflyService(
+    ref,
+    'uncategorisedLedgerProvider',
+  );
+  _log.fine('Loading the uncategorised ledger');
+  final transactions = await service.getTransactions(
+    start: kFireflyLedgerStart,
+  );
+  return uncategorisedTransactions(transactions).toList()
+    ..sort((a, b) => b.date.compareTo(a.date));
+});
+
 final accountTransactionsProvider =
     FutureProvider.family<List<Transaction>, String>((ref, accountName) async {
       final service = await requireFireflyService(

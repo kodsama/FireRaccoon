@@ -1412,6 +1412,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String categoriesNeedCategoryInPeriod(
+    int count,
+    int inPeriod,
+    String period,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions need a category',
+      one: '1 transaction needs a category',
+    );
+    return '$_temp0, $inPeriod in $period.';
+  }
+
+  @override
   String get categoriesSortIt => 'Sort it';
 
   @override

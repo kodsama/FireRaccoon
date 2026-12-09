@@ -127,7 +127,7 @@ live in `CONTEXT.md`.
 | `get_currencies` | List currencies and which are enabled |
 | `run_projection` | Savings, compound, portfolio, or cashflow projection |
 | `get_dashboard_kpis` | Net worth, income, spending, and savings for a period |
-| `get_attention_items` | The dashboard's uncategorised count with the transaction ids behind it, and its raccoon notes |
+| `get_attention_items` | The uncategorised count across the whole ledger with the transaction ids behind it, the count in an optional `start_date`/`end_date` period, and the raccoon notes |
 | `get_liabilities` | Each loan and card: owed, borrowed, paid back, progress and payoff, plus the debt-free plan on a monthly budget |
 | `get_month_review` | One month's review checklist: bank balances against typed statement balances, uncategorised and unusual spending, budgets, net worth |
 

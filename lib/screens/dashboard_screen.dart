@@ -259,10 +259,12 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         final health = ref.watch(budgetHealthProvider);
         final lookahead = ref.watch(ninetyDayOutlookProvider);
         final raccoonNoteList = dashboardAttention(
-          transactions: transactions,
+          transactions:
+              ref.watch(uncategorisedLedgerProvider).asData?.value ?? const [],
           piggyBanks: ref.watch(piggyBanksProvider).asData?.value ?? const [],
           budgets: ref.watch(budgetsProvider).asData?.value ?? const [],
           reference: DateTime.now(),
+          period: period.range,
         ).notes;
         final assets = ref.watch(assetAccountsProvider);
         final mainAccounts = ref.watch(mainAccountsProvider);
@@ -288,6 +290,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
               currency: kpis.currency,
               format: format,
               onAction: _openRaccoonNote,
+              periodLabel: period.periodLabel,
             ),
             if (raccoonNoteList.isNotEmpty) const SizedBox(height: 16),
             _ResponsiveKpiGrid(

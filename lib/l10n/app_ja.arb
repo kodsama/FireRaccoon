@@ -616,6 +616,7 @@
   "serverUnlockHaveStorage": "ストレージは既にあります",
   "serverUnlockCreateLinkBody": "ストレージのパスワードを選んでください。次に Compose で同じ値を DATA_PASSWORD に設定すると、再起動時に自動でロックが解除されます。その後、ユーザーはアカウントのパスワードだけを入力します。",
   "categoriesNeedCategory": "{count, plural, other{カテゴリーが必要な取引が{count}件あります。}}",
+  "categoriesNeedCategoryInPeriod": "{count, plural, other{カテゴリーが必要な取引が{count}件あります。うち{period}分は{inPeriod}件です。}}",
   "categoriesSortIt": "整理する",
   "raccoonNoteTagTidy": "整理しよう",
   "raccoonNoteTagPace": "ペースに注意",
