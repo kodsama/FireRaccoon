@@ -257,7 +257,12 @@ class _LongTermScenariosViewState extends ConsumerState<LongTermScenariosView> {
     final colors = context.colors;
     final labelStyle = TextStyle(color: colors.text3, fontSize: 11);
     final values = [for (final run in runs) ...run.series.netWorth];
+    final bounds = values.isEmpty
+        ? null
+        : boundsWithZero(values.reduce(math.min), values.reduce(math.max));
     return LineChartData(
+      minY: bounds?.low,
+      maxY: bounds?.high,
       minX: 0,
       maxX: years.toDouble(),
       lineBarsData: [
@@ -302,11 +307,11 @@ class _LongTermScenariosViewState extends ConsumerState<LongTermScenariosView> {
         getDrawingHorizontalLine: (_) =>
             FlLine(color: colors.divider, strokeWidth: 1),
       ),
-      extraLinesData: values.isEmpty
+      extraLinesData: bounds == null
           ? const ExtraLinesData()
           : zeroLineData(
-              values.reduce(math.min),
-              values.reduce(math.max),
+              bounds.low,
+              bounds.high,
               colors.danger.withValues(alpha: 0.6),
             ),
       borderData: FlBorderData(show: false),
