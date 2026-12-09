@@ -7,6 +7,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-09
+
+### Added
+
+- The app reloads Firefly data on its own: after an agent writes through the
+  MCP server, when the app comes back to the front, and every five minutes
+  while it is in front. A budget changed elsewhere no longer keeps its old
+  value on screen.
+- The tidy-up banner counts uncategorised transactions across the whole
+  ledger and names the selected period's share, as in "12 transactions need a
+  category, 1 in 2026." Sort them now opens exactly those, with a chip to
+  narrow them to the period. `get_attention_items` counts the same way and
+  takes an optional period.
+- A budget's month chart marks the average spend and how many months ran
+  above it.
+
+### Changed
+
+- Every chart of amounts includes zero in its scale, so it is clear what the
+  line is measured from: sparklines, Predicted balances, the projection fan
+  and long-term scenarios.
+- Safe to spend is the lower of what the everyday accounts hold until the
+  next income, less jars and bills, and what average income leaves after the
+  fixed costs ahead. Savings and jar money no longer count, and a line says
+  when spending runs ahead of income. `get_dashboard_kpis` returns it.
+- Budgets shows one loading state until the period's figures arrive, rather
+  than reading every budget as on track and then changing.
+
+### Fixed
+
+- A yearly budget showed the same spend in every month and read as over in
+  all of them. Each month now shows its own spend against its share of the
+  limit, and a yearly budget is judged on the year.
+- The Android release build failed in lint on a plugin, so releases since
+  0.16.2 shipped without an APK or AAB.
+
 ## [0.18.0] - 2026-12-09
 
 ### Added
