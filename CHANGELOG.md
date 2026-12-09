@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The MCP server reads what the app shows. `get_attention_items` gives the
+  dashboard's uncategorised count with the transaction ids behind it, and its
+  raccoon notes. `get_liabilities` gives each loan and card's owed, borrowed,
+  paid back, progress and payoff plan, with the debt-free plan across them.
+  `get_month_review` gives one month's review checklist. The app and these
+  reads compute each from the same engine code.
+- `find_incomplete_transactions` checks withdrawals and deposits by default, as
+  the dashboard banner does, takes a `types` filter for transfers too, and
+  reports the period it covered.
+
 ## [0.17.0] - 2026-12-08
 
 ### Added

@@ -134,7 +134,6 @@ class _ReviewBodyState extends ConsumerState<_ReviewBody> {
     final currency = ref.watch(primaryCurrencyProvider).value?.symbol ?? '€';
     final transactions = ref.watch(monthReviewTransactionsProvider(month));
     final accounts = ref.watch(ownedAccountsProvider);
-    final endBalances = balancesAtMonthEnd(accounts, transactions, month);
     final budgetMetrics = ref.watch(
       budgetPeriodMetricsProvider(_monthSelection(month)),
     );
@@ -149,22 +148,18 @@ class _ReviewBodyState extends ConsumerState<_ReviewBody> {
           month: month,
           format: format,
           currency: currency,
-          bankAccounts: [
-            for (final account in assetAccounts(accounts))
-              (
-                account: account,
-                expected: endBalances[account.id] ?? account.currentBalance,
-              ),
-          ],
+          review: monthReviewSummary(
+            month: month,
+            accounts: accounts,
+            transactions: transactions,
+            statementBalances: _entered,
+            budgets: budgetMetrics.value == null
+                ? null
+                : budgetOutcome(budgetMetrics.value!.values),
+          ),
           entered: _entered,
           onEnteredChanged: (id, text) => setState(() => _entered[id] = text),
-          uncategorised: uncategorisedInMonth(transactions, month),
           onShowUncategorised: _showUncategorised,
-          unusual: unusualSpending(transactions, month),
-          budgets: budgetMetrics.value == null
-              ? null
-              : budgetOutcome(budgetMetrics.value!.values),
-          netWorthChange: netWorthChangeInMonth(accounts, transactions, month),
           closedOn: closedOn,
           onClose: () =>
               ref.read(monthReviewClosuresProvider.notifier).close(month),

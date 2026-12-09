@@ -15,14 +15,10 @@ class MonthReviewChecklist extends StatefulWidget {
     required this.month,
     required this.format,
     required this.currency,
-    required this.bankAccounts,
+    required this.review,
     required this.entered,
     required this.onEnteredChanged,
-    required this.uncategorised,
     required this.onShowUncategorised,
-    required this.unusual,
-    required this.budgets,
-    required this.netWorthChange,
     required this.closedOn,
     required this.onClose,
     required this.onReopen,
@@ -32,21 +28,14 @@ class MonthReviewChecklist extends StatefulWidget {
   final LocaleFormatting format;
   final String currency;
 
-  /// Asset accounts with their ledger balance on the last day of [month].
-  final List<({Account account, double expected})> bankAccounts;
+  /// The checks as the engine reads them, shared with the MCP month review.
+  final MonthReviewSummary review;
 
   /// Statement balance text typed so far, by account id.
   final Map<String, String> entered;
   final void Function(String accountId, String text) onEnteredChanged;
 
-  final List<Transaction> uncategorised;
   final VoidCallback onShowUncategorised;
-
-  final List<UnusualSpend> unusual;
-
-  /// Null until the month's budgets have loaded.
-  final BudgetOutcome? budgets;
-  final double netWorthChange;
 
   /// Null while the month is open.
   final DateTime? closedOn;
@@ -66,31 +55,21 @@ class _MonthReviewChecklistState extends State<MonthReviewChecklist> {
     final l10n = context.l10n;
     final format = widget.format;
 
-    final bankResults = [
-      for (final bank in widget.bankAccounts)
-        compareBalances(
-          expected: bank.expected,
-          enteredText: widget.entered[bank.account.id],
-        ),
-    ];
-    final bankStatus = bankMatchStatus(bankResults);
-    final mismatches = bankResults.whereType<BalanceCheckMismatch>().length;
-    final unread = bankResults
-        .where((r) => r is BalanceCheckNoInput || r is BalanceCheckInvalidInput)
-        .length;
+    final review = widget.review;
+    final bankStatus = review.bankState;
     final bankDetail = switch (bankStatus) {
-      ReviewStatus.attention => l10n.reviewBankAttention(mismatches),
-      ReviewStatus.pending => l10n.reviewBankPending(unread),
+      ReviewStatus.attention => l10n.reviewBankAttention(review.bankMismatches),
+      ReviewStatus.pending => l10n.reviewBankPending(review.bankUnread),
       ReviewStatus.clear => l10n.reviewBankClear,
     };
 
-    final uncategorisedStatus = flagStatus(widget.uncategorised.length);
-    final unusualStatus = flagStatus(widget.unusual.length);
-    final budgets = widget.budgets;
-    final budgetsStatus = budgets == null
-        ? ReviewStatus.pending
-        : budgetStatus(budgets);
-    final netWorthState = netWorthStatus(widget.netWorthChange);
+    final uncategorised = review.uncategorised;
+    final uncategorisedStatus = review.uncategorisedState;
+    final unusual = review.unusual;
+    final unusualStatus = review.unusualState;
+    final budgets = review.budgets;
+    final budgetsStatus = review.budgetsState;
+    final netWorthState = review.netWorthState;
 
     return Card(
       child: Column(
@@ -104,7 +83,7 @@ class _MonthReviewChecklistState extends State<MonthReviewChecklist> {
             onTap: () => setState(() => _bankExpanded = !_bankExpanded),
             children: [
               if (_bankExpanded)
-                for (final bank in widget.bankAccounts)
+                for (final bank in review.bank)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                     child: AccountBalanceCheckPanel(
@@ -123,10 +102,10 @@ class _MonthReviewChecklistState extends State<MonthReviewChecklist> {
           _CheckRow(
             status: uncategorisedStatus,
             title: l10n.reviewUncategorisedTitle,
-            detail: widget.uncategorised.isEmpty
+            detail: uncategorised.isEmpty
                 ? l10n.reviewUncategorisedClear
-                : l10n.reviewUncategorisedCount(widget.uncategorised.length),
-            action: widget.uncategorised.isEmpty
+                : l10n.reviewUncategorisedCount(uncategorised.length),
+            action: uncategorised.isEmpty
                 ? null
                 : TextButton(
                     onPressed: widget.onShowUncategorised,
@@ -136,11 +115,11 @@ class _MonthReviewChecklistState extends State<MonthReviewChecklist> {
           _CheckRow(
             status: unusualStatus,
             title: l10n.reviewUnusualTitle,
-            detail: widget.unusual.isEmpty
+            detail: unusual.isEmpty
                 ? l10n.reviewUnusualClear
-                : l10n.reviewUnusualCount(widget.unusual.length),
+                : l10n.reviewUnusualCount(unusual.length),
             children: [
-              for (final spend in widget.unusual)
+              for (final spend in unusual)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(44, 0, 16, 8),
                   child: Text(
@@ -178,7 +157,7 @@ class _MonthReviewChecklistState extends State<MonthReviewChecklist> {
             title: l10n.reviewNetWorthTitle,
             detail: l10n.reviewNetWorthChange(
               format.formatSignedMoney(
-                widget.netWorthChange,
+                review.netWorthChange,
                 widget.currency,
                 decimalDigits: 0,
               ),

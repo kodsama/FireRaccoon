@@ -75,13 +75,13 @@ void main() {
   test('uncategorised counts spending and income, not transfers', () {
     final day = DateTime(2026, 12, 2);
     expect(
-      uncategorisedCount([
+      uncategorisedTransactions([
         _tx('withdrawal', '', 10, day),
         _tx('deposit', '', 10, day),
         _tx('transfer', '', 10, day),
         _tx('withdrawal', 'Food', 10, day),
         _tx('withdrawal', '', 10, day, categoryId: '7'),
-      ]),
+      ]).length,
       2,
     );
   });

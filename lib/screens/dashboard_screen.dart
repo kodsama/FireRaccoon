@@ -26,9 +26,7 @@ import '../widgets/not_connected_view.dart';
 import '../widgets/simple_charts.dart';
 import '../widgets/fun_decorated_surface.dart';
 import '../widgets/money_flow_card.dart';
-import '../widgets/category_table.dart';
 import '../widgets/raccoon_notes_card.dart';
-import '../utils/raccoon_notes.dart';
 
 import '../l10n/app_localizations.dart';
 import '../l10n/fun_l10n.dart';
@@ -97,7 +95,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         );
       case JarNearTargetNote():
         context.goPreservingSearch(PiggyBanksRoute.location());
-      case BudgetPaceNote():
+      case BudgetAheadNote():
         _openBudgets();
     }
   }
@@ -260,11 +258,12 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         final safe = ref.watch(safeToSpendProvider);
         final health = ref.watch(budgetHealthProvider);
         final lookahead = ref.watch(ninetyDayOutlookProvider);
-        final raccoonNoteList = raccoonNotes(
-          uncategorisedCount: uncategorisedCount(transactions),
+        final raccoonNoteList = dashboardAttention(
+          transactions: transactions,
           piggyBanks: ref.watch(piggyBanksProvider).asData?.value ?? const [],
-          budgets: health,
-        );
+          budgets: ref.watch(budgetsProvider).asData?.value ?? const [],
+          reference: DateTime.now(),
+        ).notes;
         final assets = ref.watch(assetAccountsProvider);
         final mainAccounts = ref.watch(mainAccountsProvider);
         final mainBalance = ref.watch(mainAccountsBalanceProvider);

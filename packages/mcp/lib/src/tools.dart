@@ -114,6 +114,9 @@ const List<String> _writeToolNames = [
   'restore_backup',
 ];
 
+/// The transaction types find_incomplete_transactions can be asked about.
+const kIncompleteTypes = ['withdrawal', 'deposit', 'transfer'];
+
 List<String> _strList(Object? value) =>
     value is List ? value.map((e) => '$e').toList() : const [];
 
@@ -4342,7 +4345,9 @@ List<McpTool> buildTools({
           'description, category, budget, tags, payee, notes or piggy_bank. '
           'Judged leg by leg, so half a split group left uncategorised is '
           'found. A field that cannot apply is never reported: a deposit is not '
-          'missing a budget and a transfer is not missing a payee.',
+          'missing a budget and a transfer is not missing a payee. Checks '
+          'withdrawals and deposits unless types says otherwise, and reports the '
+          'period it covered.',
       inputSchema: {
         'type': 'object',
         'required': ['fields'],
@@ -4358,6 +4363,16 @@ List<McpTool> buildTools({
               'type': 'string',
               'enum': [for (final f in TransactionField.values) f.name],
             },
+          },
+          'types': {
+            'type': 'array',
+            'minItems': 1,
+            'description':
+                'Transaction types to check. Defaults to withdrawal and deposit, '
+                'the rows the dashboard banner counts; transfers are left out '
+                'unless asked for.',
+            'items': {'type': 'string', 'enum': kIncompleteTypes},
+            'default': ['withdrawal', 'deposit'],
           },
           'account_id': {
             'type': 'string',
@@ -4397,6 +4412,21 @@ List<McpTool> buildTools({
           fields.add(field);
         }
 
+        final types = args['types'] == null
+            ? const ['withdrawal', 'deposit']
+            : _strList(args['types']);
+        if (types.isEmpty) {
+          return _badInput('types must name at least one transaction type');
+        }
+        for (final type in types) {
+          if (!kIncompleteTypes.contains(type)) {
+            return _badInput(
+              'unknown type "$type". Expected one of: '
+              '${kIncompleteTypes.join(', ')}',
+            );
+          }
+        }
+
         final DateTime? start;
         final DateTime? inclusiveEnd;
         try {
@@ -4409,7 +4439,8 @@ List<McpTool> buildTools({
 
         final api = service();
         final accountId = (args['account_id'] as String?)?.trim();
-        final transactions = accountId != null && accountId.isNotEmpty
+        final scopedToAccount = accountId != null && accountId.isNotEmpty;
+        final transactions = scopedToAccount
             ? await api.getAccountTransactions(
                 accountId,
                 start: start,
@@ -4417,8 +4448,18 @@ List<McpTool> buildTools({
               )
             : await api.getTransactions(start: start, end: end);
 
+        // With no start given, an account read goes back to the ledger's first
+        // row, while a ledger-wide read is windowed to the default lookback.
+        final coveredFrom =
+            start ??
+            (scopedToAccount
+                ? null
+                : DateTime.now().subtract(
+                    FireflyApiService.defaultTransactionLookback,
+                  ));
+
         final incomplete = transactionsMissingFields(
-          transactions,
+          transactions.where((t) => types.contains(t.type)),
           fields: fields,
         );
         final page = (args['page'] as num?)?.toInt() ?? 1;
@@ -4428,6 +4469,13 @@ List<McpTool> buildTools({
         return {
           'ok': true,
           'fields': [for (final field in fields) field.name],
+          'types': types,
+          // Inclusive on both ends. A null start is the first row of the
+          // ledger, a null end is today.
+          'period': {
+            'start': coveredFrom == null ? null : _dateOnly(coveredFrom),
+            'end': inclusiveEnd == null ? null : _dateOnly(inclusiveEnd),
+          },
           'scanned': transactions.length,
           // Where the work is, over the whole match rather than this page. One
           // transaction counts towards every field it lacks.
@@ -6368,6 +6416,280 @@ List<McpTool> buildTools({
             'income_delta': deltaJson(kpis.incomeDelta),
             'spending_delta': deltaJson(kpis.spendingDelta),
             'saved_delta': deltaJson(kpis.savedDelta),
+          },
+        };
+      },
+    ),
+    McpTool(
+      name: 'get_attention_items',
+      description:
+          'What the dashboard asks you to deal with: the transactions still '
+          'without a category, with their ids, and the raccoon notes, computed '
+          'over the same transactions, jars and budgets the dashboard loads.',
+      inputSchema: {'type': 'object', 'properties': <String, Object?>{}},
+      run: (args) async {
+        final api = service();
+        final now = DateTime.now();
+        final attention = dashboardAttention(
+          transactions: await api.getTransactions(),
+          piggyBanks: await api.getPiggyBanks(),
+          budgets: await api.getBudgets(),
+          reference: now,
+        );
+        return {
+          'ok': true,
+          'window_start': _dateOnly(
+            now.subtract(FireflyApiService.defaultTransactionLookback),
+          ),
+          'uncategorised': {
+            'count': attention.uncategorised.length,
+            'transaction_ids': [for (final t in attention.uncategorised) t.id],
+          },
+          'notes': [
+            for (final note in attention.notes)
+              switch (note) {
+                UncategorisedNote(:final count) => <String, Object?>{
+                  'kind': 'uncategorised',
+                  'count': count,
+                },
+                JarNearTargetNote(:final jar, :final percent) =>
+                  <String, Object?>{
+                    'kind': 'jar_near_target',
+                    'piggy_bank_id': jar.id,
+                    'name': jar.name,
+                    'percent': percent,
+                  },
+                BudgetAheadNote(:final pace) => <String, Object?>{
+                  'kind': 'budget_pace',
+                  'pace': pace,
+                },
+              },
+          ],
+        };
+      },
+    ),
+    McpTool(
+      name: 'get_liabilities',
+      description:
+          'Each loan and card as the app shows it: owed, borrowed, paid back and '
+          'progress over the full history, and its payoff at the steady payment. '
+          'Also the debt-free plan across every open one, on a monthly budget.',
+      inputSchema: {
+        'type': 'object',
+        'properties': {
+          'budget': {
+            'type': 'integer',
+            'minimum': 0,
+            'description':
+                'Monthly amount for the debt-free plan. Defaults to the smallest '
+                'whole amount that covers every minimum payment.',
+          },
+        },
+      },
+      run: (args) async {
+        final rawBudget = args['budget'];
+        if (rawBudget != null && (rawBudget is! num || rawBudget < 0)) {
+          return _badInput('budget must be a whole amount of 0 or more');
+        }
+        final budget = (rawBudget as num?)?.toInt();
+
+        final api = service();
+        final today = DateTime.now();
+        final tomorrow = DateTime(today.year, today.month, today.day + 1);
+        final accounts = await api.getAccounts(types: const ['liability']);
+
+        final rows = <Map<String, Object?>>[];
+        final debtPlanDebts = <DebtPlanDebt>[];
+        for (final account in accounts) {
+          // The whole history, because borrowed and paid back are sums over
+          // every row. The monthly payment reads the same rows, and filters
+          // them to its own months itself.
+          final transactions = await api.getAccountTransactions(
+            account.id,
+            start: kFireflyLedgerStart,
+            end: tomorrow,
+          );
+          final stats = liabilityStats(
+            account: account,
+            transactions: transactions,
+            today: today,
+          );
+          final usual = usualMonthlyPayment(
+            transactions: transactions,
+            accountId: account.id,
+            today: today,
+          );
+          final debt = debtPlanDebt(account, usualPayment: usual);
+          final interest = account.interest ?? 0;
+          final hasRate = interest > 0;
+          final payoffPlan = hasRate
+              ? steadyPayoff(stats.owed, debt.monthlyRate)
+              : null;
+          if (debtPlanAccounts([account]).isNotEmpty) debtPlanDebts.add(debt);
+          rows.add({
+            'id': account.id,
+            'name': account.name,
+            'active': account.active,
+            'currency_symbol': account.currencySymbol,
+            'owed': stats.owed,
+            'borrowed': stats.borrowed,
+            'paid_back': stats.paidBack,
+            'progress': stats.progress,
+            'interest': hasRate
+                ? {
+                    'percent': interest,
+                    'period': account.interestPeriod,
+                    'monthly_rate': debt.monthlyRate,
+                  }
+                : null,
+            'usual_monthly_payment': usual,
+            'minimum_payment': debt.minimumPayment,
+            'steady_payment': hasRate
+                ? baselinePayment(stats.owed, debt.monthlyRate)
+                : null,
+            'steady_payoff': payoffPlan == null
+                ? null
+                : {
+                    'months': payoffPlan.months,
+                    'interest': payoffPlan.interest,
+                    'balances': payoffPlan.balances,
+                  },
+          });
+        }
+
+        final plan = debtPlanDebts.isEmpty
+            ? null
+            : debtFreeOverview(debts: debtPlanDebts, budget: budget);
+        Map<String, Object?> planJson(DebtFreePlan p) => {
+          'months': p.months,
+          'total_interest': p.totalInterest,
+          'payoff_months': p.payoffMonths,
+        };
+        return {
+          'ok': true,
+          'liabilities': rows,
+          'debt_free': plan == null
+              ? null
+              : {
+                  'budget': plan.budget,
+                  'suggested_budget': plan.suggestedBudget,
+                  'recommended': plan.recommended?.name,
+                  'compares': plan.compares,
+                  'unrated_ids': plan.unratedIds,
+                  'avalanche': planJson(plan.avalanche),
+                  'snowball': planJson(plan.snowball),
+                },
+        };
+      },
+    ),
+    McpTool(
+      name: 'get_month_review',
+      description:
+          'The month review checklist for one month, as the app computes it: '
+          'bank balances against the statement balances typed in, uncategorised '
+          'and unusual spending, budgets, and net worth change. Statement '
+          'balances are typed in the app, so pass them as statement_balances; '
+          'without them every bank check reads pending. The closed-month mark '
+          'is kept on the device and is not reported.',
+      inputSchema: {
+        'type': 'object',
+        'required': ['month'],
+        'properties': {
+          'month': {'type': 'string', 'description': 'YYYY-MM.'},
+          'statement_balances': {
+            'type': 'object',
+            'description':
+                'Statement balance text by account id, as typed on the review.',
+          },
+        },
+      },
+      run: (args) async {
+        final monthMatch = RegExp(r'^(\d{4})-(0[1-9]|1[0-2])$')
+            .firstMatch('${args['month'] ?? ''}');
+        if (monthMatch == null) {
+          return _badInput('month must be YYYY-MM, got "${args['month']}"');
+        }
+        final month = DateTime(
+          int.parse(monthMatch[1]!),
+          int.parse(monthMatch[2]!),
+        );
+        final rawBalances = args['statement_balances'];
+        final statementBalances = <String, String>{
+          if (rawBalances is Map)
+            for (final entry in rawBalances.entries)
+              if (entry.value != null) '${entry.key}': '${entry.value}',
+        };
+
+        final api = service();
+        final now = DateTime.now();
+        final accounts = await api.getAccounts();
+        final transactions = await api.getTransactions(
+          start: monthReviewWindowStart(month),
+        );
+        final metrics = await budgetPeriodMetricsFor(
+          range: PeriodSelection.custom(
+            from: DateTime(month.year, month.month),
+            to: DateTime(month.year, month.month + 1, 0),
+          ).range(reference: now),
+          now: now,
+          loadBudgets: (window) =>
+              api.getBudgets(start: window?.start, end: window?.end),
+        );
+        final review = monthReviewSummary(
+          month: month,
+          accounts: accounts,
+          transactions: transactions,
+          statementBalances: statementBalances,
+          budgets: budgetOutcome(metrics.values),
+        );
+        final budgets = review.budgets;
+        return {
+          'ok': true,
+          'month': monthReviewKey(month),
+          'bank': {
+            'state': review.bankState.name,
+            'accounts': [
+              for (final check in review.bank)
+                {
+                  'id': check.account.id,
+                  'name': check.account.name,
+                  'expected': check.expected,
+                  'result': switch (check.result) {
+                    BalanceCheckMatch() => 'match',
+                    BalanceCheckMismatch() => 'mismatch',
+                    BalanceCheckNoInput() => 'no_input',
+                    BalanceCheckInvalidInput() => 'invalid_input',
+                  },
+                },
+            ],
+          },
+          'uncategorised': {
+            'state': review.uncategorisedState.name,
+            'count': review.uncategorised.length,
+            'transaction_ids': [for (final t in review.uncategorised) t.id],
+          },
+          'unusual': {
+            'state': review.unusualState.name,
+            'count': review.unusual.length,
+            'items': [
+              for (final spend in review.unusual)
+                {
+                  'transaction_id': spend.transaction.id,
+                  'payee': spend.transaction.destinationName,
+                  'amount': spend.transaction.amount,
+                  'usual': spend.usual,
+                },
+            ],
+          },
+          'budgets': {
+            'state': review.budgetsState.name,
+            'on_track': budgets?.onTrack,
+            'over': budgets?.over,
+            'counted': budgets?.counted,
+          },
+          'net_worth': {
+            'state': review.netWorthState.name,
+            'change': review.netWorthChange,
           },
         };
       },

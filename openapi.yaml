@@ -1452,7 +1452,8 @@ x-mcp:
         description, category, budget, tags, payee, notes or piggy_bank. Judged
         leg by leg, so half a split group left uncategorised is found. A field
         that cannot apply is never reported: a deposit is not missing a budget
-        and a transfer is not missing a payee.
+        and a transfer is not missing a payee. Checks withdrawals and deposits
+        unless types says otherwise, and reports the period it covered.
       mapsTo: GET /api/v1/transactions
       required: [fields]
     search_transactions:
@@ -1750,6 +1751,31 @@ x-mcp:
               - last5Years
               - last10Years
               - all
+    get_attention_items:
+      description: >
+        What the dashboard asks you to deal with: the transactions still without
+        a category, with their ids, and the raccoon notes, computed over the same
+        transactions, jars and budgets the dashboard loads.
+    get_liabilities:
+      description: >
+        Each loan and card as the app shows it: owed, borrowed, paid back and
+        progress over the full history, and its payoff at the steady payment.
+        Also the debt-free plan across every open one, on a monthly budget.
+      inputSchema:
+        type: object
+        properties:
+          budget: { type: integer, minimum: 0 }
+    get_month_review:
+      description: >
+        The month review checklist for one month, as the app computes it. Bank
+        balances are checked against statement_balances, which the person types
+        in the app; without them every bank check reads pending.
+      inputSchema:
+        type: object
+        required: [month]
+        properties:
+          month: { type: string, description: YYYY-MM }
+          statement_balances: { type: object }
     find_account:
       description: >-
         Resolve raw bank text to an account. Matches on account number and IBAN

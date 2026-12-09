@@ -73,12 +73,13 @@ final monthReviewClosuresProvider =
 /// the active person the same way the other views are.
 final monthReviewTransactionsProvider = Provider.autoDispose
     .family<List<Transaction>, DateTime>((ref, month) {
-      final start = DateTime(
-        month.year,
-        month.month - kUnusualLookbackMonths - 1,
-      );
       final ranged = ref
-          .watch(rangedTransactionsProvider((start: start, end: null)))
+          .watch(
+            rangedTransactionsProvider((
+              start: monthReviewWindowStart(month),
+              end: null,
+            )),
+          )
           .asData
           ?.value;
       if (ranged == null) return ref.watch(filteredTransactionsProvider);

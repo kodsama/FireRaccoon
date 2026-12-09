@@ -82,7 +82,7 @@ live in `CONTEXT.md`.
 | `delete_backups` | Remove several backups by id or by age; dry run by default, never the newest complete one by age, answered per id |
 | `verify_backup` | Check a backup opens and matches its manifest, then report how the ledger has drifted from it; writes nothing |
 | `restore_backup` | Plan or apply putting a backup back; dry run by default, takes a fresh backup before it writes, refuses another user's ledger |
-| `find_incomplete_transactions` | Transactions missing a description, category, budget, tags, payee, notes or piggy bank |
+| `find_incomplete_transactions` | Transactions missing a description, category, budget, tags, payee, notes or piggy bank; withdrawals and deposits by default, and the period covered is reported |
 | `search_transactions` | Full-text search, for matching statement lines |
 | `find_account` | Resolve raw bank text to an account; matches account number and IBAN before any name tier, returns ranked candidates with a reason and a last-four hint, never the identifier |
 | `match_statement` | Match statement rows against recorded split legs; reports matched, near-matched and missing rows with the arithmetic that proves it |
@@ -127,6 +127,9 @@ live in `CONTEXT.md`.
 | `get_currencies` | List currencies and which are enabled |
 | `run_projection` | Savings, compound, portfolio, or cashflow projection |
 | `get_dashboard_kpis` | Net worth, income, spending, and savings for a period |
+| `get_attention_items` | The dashboard's uncategorised count with the transaction ids behind it, and its raccoon notes |
+| `get_liabilities` | Each loan and card: owed, borrowed, paid back, progress and payoff, plus the debt-free plan on a monthly budget |
+| `get_month_review` | One month's review checklist: bank balances against typed statement balances, uncategorised and unusual spending, budgets, net worth |
 
 ## Result shape
 

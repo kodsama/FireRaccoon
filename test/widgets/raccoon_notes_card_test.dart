@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:fireraccoon/utils/locale_formatting.dart';
-import 'package:fireraccoon/utils/raccoon_notes.dart';
 import 'package:fireraccoon/widgets/raccoon_notes_card.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -72,7 +71,7 @@ void main() {
 
   testWidgets('budget note carries the pace in money', (tester) async {
     await tester.pumpWidget(
-      _card(notes: const [BudgetPaceNote(120)], onAction: (_) {}),
+      _card(notes: const [BudgetAheadNote(120)], onAction: (_) {}),
     );
 
     expect(find.text('Spending runs ahead of the month'), findsOneWidget);
@@ -88,7 +87,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       _card(
-        notes: const [UncategorisedNote(2), BudgetPaceNote(40)],
+        notes: const [UncategorisedNote(2), BudgetAheadNote(40)],
         onAction: (_) {},
       ),
     );

@@ -1,3 +1,4 @@
+import '../models/account.dart';
 import '../models/transaction.dart';
 import 'liability_payoff.dart';
 
@@ -213,3 +214,105 @@ List<int> _ordered(
 }
 
 double _min(double a, double b) => a < b ? a : b;
+
+/// Loans and cards the debt-free plan covers: active, and still owing money.
+List<Account> debtPlanAccounts(Iterable<Account> accounts) => [
+  for (final account in accounts)
+    if (account.active && account.currentBalance.abs() > 0) account,
+];
+
+/// One loan or card as the plan reads it. [usualPayment] is what it is usually
+/// paid each month, zero when nothing was paid.
+DebtPlanDebt debtPlanDebt(Account account, {required double usualPayment}) {
+  final balance = account.currentBalance.abs();
+  final interest = account.interest ?? 0;
+  final rate = interest > 0
+      ? monthlyRate(interest, account.interestPeriod)
+      : 0.0;
+  return DebtPlanDebt(
+    id: account.id,
+    balance: balance,
+    monthlyRate: rate,
+    minimumPayment: minimumPaymentFor(
+      usualPayment: usualPayment,
+      balance: balance,
+      monthlyRate: rate,
+    ),
+  );
+}
+
+/// The plan on one monthly budget, under both strategies.
+class DebtFreeOverview {
+  const DebtFreeOverview({
+    required this.budget,
+    required this.minimums,
+    required this.suggestedBudget,
+    required this.recommended,
+    required this.avalanche,
+    required this.snowball,
+    required this.unratedIds,
+    required this.compares,
+  });
+
+  /// The budget the plans were run on.
+  final int budget;
+
+  /// What every debt needs paid in a month, added up.
+  final double minimums;
+
+  /// The smallest whole budget that covers every minimum payment.
+  final int suggestedBudget;
+
+  /// Null when neither strategy clears the debts, or when [compares] is false.
+  final DebtStrategy? recommended;
+  final DebtFreePlan avalanche;
+  final DebtFreePlan snowball;
+
+  /// Debts with no interest rate. Their interest is unknown, not zero.
+  final List<String> unratedIds;
+
+  /// Whether the two strategies are worth showing side by side. A missing rate
+  /// makes both tie on a made-up zero interest, and a real tie offers no
+  /// choice, so either way there is one plan and no recommendation.
+  final bool compares;
+}
+
+/// Runs [debts] on [budget], or on the suggested budget when none is given.
+DebtFreeOverview debtFreeOverview({
+  required List<DebtPlanDebt> debts,
+  int? budget,
+}) {
+  final minimums = debts.fold(0.0, (sum, debt) => sum + debt.minimumPayment);
+  final suggested = minimums.ceil();
+  final spent = budget ?? suggested;
+  final avalanche = planDebtFree(
+    debts: debts,
+    budget: spent.toDouble(),
+    strategy: DebtStrategy.avalanche,
+  );
+  final snowball = planDebtFree(
+    debts: debts,
+    budget: spent.toDouble(),
+    strategy: DebtStrategy.snowball,
+  );
+  final unrated = [
+    for (final debt in debts)
+      if (debt.monthlyRate <= 0) debt.id,
+  ];
+  final compares =
+      unrated.isEmpty &&
+      !(avalanche.months == snowball.months &&
+          avalanche.totalInterest == snowball.totalInterest);
+  return DebtFreeOverview(
+    budget: spent,
+    minimums: minimums,
+    suggestedBudget: suggested,
+    recommended: compares
+        ? recommendedStrategy(avalanche: avalanche, snowball: snowball)
+        : null,
+    avalanche: avalanche,
+    snowball: snowball,
+    unratedIds: unrated,
+    compares: compares,
+  );
+}

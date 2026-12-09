@@ -1,0 +1,411 @@
+import 'package:fireraccoon_mcp/fireraccoon_mcp.dart';
+import 'package:http/testing.dart';
+import 'package:test/test.dart';
+
+import 'helpers/firefly_mock.dart';
+
+const _target = FireflyTarget(baseUrl: fireflyBaseUrl, bearer: fireflyToken);
+
+McpTool _tool(String name, {MockClient? client}) => buildTools(
+  target: _target,
+  httpClient: client,
+).firstWhere((tool) => tool.name == name);
+
+String _ymd(DateTime day) =>
+    '${day.year.toString().padLeft(4, '0')}-'
+    '${day.month.toString().padLeft(2, '0')}-'
+    '${day.day.toString().padLeft(2, '0')}';
+
+/// A row Firefly holds with no category on its only leg. The mock writes one
+/// in every row, so the category is taken off here.
+Map<String, Object?> _uncategorised(
+  String id, {
+  String type = 'withdrawal',
+  String? date,
+}) {
+  final item = transactionItem(
+    id: id,
+    type: type,
+    date: date ?? _ymd(DateTime.now().subtract(const Duration(days: 10))),
+  );
+  final leg =
+      ((item['attributes']! as Map)['transactions']! as List).first
+          as Map<String, Object?>;
+  leg['category_id'] = null;
+  leg['category_name'] = null;
+  return item;
+}
+
+void main() {
+  group('find_incomplete_transactions types and period', () {
+    test('checks withdrawals and deposits by default, not transfers', () async {
+      final result =
+          await _tool(
+            'find_incomplete_transactions',
+            client: fireflyMockClient(
+              transactionOverrides: {
+                '7': _uncategorised('7'),
+                '8': _uncategorised('8', type: 'transfer'),
+              },
+            ),
+          ).run({
+            'fields': ['category'],
+          });
+
+      expect(result['types'], ['withdrawal', 'deposit']);
+      final ids = [
+        for (final t in result['transactions'] as List)
+          (t as Map<String, Object?>)['id'],
+      ];
+      expect(ids, contains('7'));
+      expect(ids, isNot(contains('8')));
+    });
+
+    test('a types filter checks transfers when asked', () async {
+      final result =
+          await _tool(
+            'find_incomplete_transactions',
+            client: fireflyMockClient(
+              transactionOverrides: {
+                '7': _uncategorised('7'),
+                '8': _uncategorised('8', type: 'transfer'),
+              },
+            ),
+          ).run({
+            'fields': ['category'],
+            'types': ['transfer'],
+          });
+
+      final ids = [
+        for (final t in result['transactions'] as List)
+          (t as Map<String, Object?>)['id'],
+      ];
+      expect(ids, ['8']);
+    });
+
+    test('refuses an empty types list', () async {
+      final result =
+          await _tool(
+            'find_incomplete_transactions',
+            client: fireflyMockClient(),
+          ).run({
+            'fields': ['category'],
+            'types': <String>[],
+          });
+
+      expect(result['code'], 'bad_input');
+    });
+
+    test('an account read checks only that account', () async {
+      final result =
+          await _tool(
+            'find_incomplete_transactions',
+            client: fireflyMockClient(
+              transactionOverrides: {'7': _uncategorised('7')},
+            ),
+          ).run({
+            'fields': ['category'],
+            'account_id': '5',
+          });
+
+      expect(result['ok'], isTrue);
+      expect((result['period']! as Map)['start'], isNull);
+    });
+
+    test('refuses a type it does not know', () async {
+      final result =
+          await _tool(
+            'find_incomplete_transactions',
+            client: fireflyMockClient(),
+          ).run({
+            'fields': ['category'],
+            'types': ['gift'],
+          });
+
+      expect(result['code'], 'bad_input');
+      expect(result['error'], contains('gift'));
+    });
+
+    test('states the period it covered when given dates', () async {
+      final result =
+          await _tool(
+            'find_incomplete_transactions',
+            client: fireflyMockClient(),
+          ).run({
+            'fields': ['category'],
+            'start_date': '2026-01-01',
+            'end_date': '2026-01-31',
+          });
+
+      expect(result['period'], {'start': '2026-01-01', 'end': '2026-01-31'});
+    });
+
+    test('states the default lookback when no start is given', () async {
+      final result =
+          await _tool(
+            'find_incomplete_transactions',
+            client: fireflyMockClient(),
+          ).run({
+            'fields': ['category'],
+          });
+
+      final period = result['period']! as Map<String, Object?>;
+      final expected = _ymd(DateTime.now().subtract(const Duration(days: 365)));
+      expect(period['start'], expected);
+      expect(period['end'], isNull);
+    });
+  });
+
+  group('get_attention_items', () {
+    test('lists the uncategorised rows the banner counts, by id', () async {
+      final result = await _tool(
+        'get_attention_items',
+        client: fireflyMockClient(
+          transactionOverrides: {
+            '7': _uncategorised('7'),
+            '8': _uncategorised('8', type: 'transfer'),
+          },
+        ),
+      ).run({});
+
+      expect(result['ok'], isTrue);
+      final uncategorised = result['uncategorised']! as Map<String, Object?>;
+      expect(uncategorised['count'], 1);
+      expect(uncategorised['transaction_ids'], ['7']);
+    });
+
+    test('the uncategorised note carries the same count', () async {
+      final result = await _tool(
+        'get_attention_items',
+        client: fireflyMockClient(
+          transactionOverrides: {'7': _uncategorised('7')},
+        ),
+      ).run({});
+
+      final notes = [
+        for (final n in result['notes'] as List) n as Map<String, Object?>,
+      ];
+      final uncategorisedNote = notes.singleWhere(
+        (n) => n['kind'] == 'uncategorised',
+      );
+      expect(uncategorisedNote['count'], 1);
+    });
+
+    test('a jar close to its target is a note', () async {
+      final result = await _tool(
+        'get_attention_items',
+        client: fireflyMockClient(piggyCurrentAmount: '2300.00'),
+      ).run({});
+
+      final jar = (result['notes'] as List)
+          .cast<Map<String, Object?>>()
+          .singleWhere((n) => n['kind'] == 'jar_near_target');
+      expect(jar['piggy_bank_id'], '4');
+      expect(jar['percent'], 92);
+    });
+
+    test('no uncategorised note when every row has a category', () async {
+      final result = await _tool(
+        'get_attention_items',
+        client: fireflyMockClient(),
+      ).run({});
+
+      expect((result['uncategorised']! as Map)['count'], 0);
+      final notes = [
+        for (final n in result['notes'] as List) n as Map<String, Object?>,
+      ];
+      expect(notes.map((n) => n['kind']), isNot(contains('uncategorised')));
+    });
+  });
+
+  group('get_liabilities', () {
+    test('reports owed, the payoff plan and the debt-free plan', () async {
+      final result = await _tool(
+        'get_liabilities',
+        client: fireflyMockClient(
+          liabilityAccounts: liabilityAccountsBody(interest: '12'),
+        ),
+      ).run({});
+
+      expect(result['ok'], isTrue);
+      final rows = (result['liabilities'] as List).cast<Map<String, Object?>>();
+      expect(rows, hasLength(1));
+      final card = rows.single;
+      expect(card['owed'], 120.5);
+      expect(card.containsKey('borrowed'), isTrue);
+      expect(card.containsKey('paid_back'), isTrue);
+      expect(card.containsKey('progress'), isTrue);
+      expect((card['interest']! as Map)['monthly_rate'], closeTo(0.01, 1e-9));
+      final payoff = card['steady_payoff']! as Map<String, Object?>;
+      expect(payoff['months'], isA<int>());
+      expect(payoff['months'] as int, greaterThan(0));
+
+      final plan = result['debt_free']! as Map<String, Object?>;
+      expect(plan['budget'], plan['suggested_budget']);
+      expect(plan['avalanche'], isA<Map<String, Object?>>());
+      expect(plan['snowball'], isA<Map<String, Object?>>());
+      // One rated debt: both strategies tie, so there is nothing to recommend.
+      expect(plan['compares'], isFalse);
+      expect(plan['recommended'], isNull);
+      expect(plan['unrated_ids'], isEmpty);
+    });
+
+    test('a debt without a rate is named and nothing is recommended', () async {
+      final result = await _tool(
+        'get_liabilities',
+        client: fireflyMockClient(liabilityAccounts: liabilityAccountsBody()),
+      ).run({});
+
+      final plan = result['debt_free']! as Map<String, Object?>;
+      expect(plan['unrated_ids'], isNotEmpty);
+      expect(plan['recommended'], isNull);
+    });
+
+    test('a budget given runs the debt-free plan on it', () async {
+      final result = await _tool(
+        'get_liabilities',
+        client: fireflyMockClient(
+          liabilityAccounts: liabilityAccountsBody(interest: '12'),
+        ),
+      ).run({'budget': 500});
+
+      expect((result['debt_free']! as Map)['budget'], 500);
+    });
+
+    test('a loan with no rate has no payoff to plan', () async {
+      final result = await _tool(
+        'get_liabilities',
+        client: fireflyMockClient(),
+      ).run({});
+
+      final card = (result['liabilities'] as List).single as Map;
+      expect(card['interest'], isNull);
+      expect(card['steady_payoff'], isNull);
+    });
+
+    test('refuses a negative budget', () async {
+      final result = await _tool(
+        'get_liabilities',
+        client: fireflyMockClient(),
+      ).run({'budget': -1});
+
+      expect(result['code'], 'bad_input');
+    });
+  });
+
+  group('get_month_review', () {
+    test('a statement balance that matches the ledger is a match', () async {
+      final result =
+          await _tool('get_month_review', client: fireflyMockClient()).run({
+            'month': '2026-01',
+            'statement_balances': {'5': '2500.00'},
+          });
+
+      expect(result['ok'], isTrue);
+      expect(result['month'], '2026-01');
+      final bank = result['bank']! as Map<String, Object?>;
+      final checking = (bank['accounts'] as List)
+          .cast<Map<String, Object?>>()
+          .singleWhere((a) => a['id'] == '5');
+      expect(checking['result'], 'match');
+      expect(checking['expected'], 2500);
+    });
+
+    test('a statement balance that differs is attention', () async {
+      final result =
+          await _tool('get_month_review', client: fireflyMockClient()).run({
+            'month': '2026-01',
+            'statement_balances': {'5': '1.00'},
+          });
+
+      expect((result['bank']! as Map)['state'], 'attention');
+    });
+
+    test('a statement balance that is not a number is unread', () async {
+      final result =
+          await _tool('get_month_review', client: fireflyMockClient()).run({
+            'month': '2026-01',
+            'statement_balances': {'5': 'abc'},
+          });
+
+      final checking = ((result['bank']! as Map)['accounts'] as List)
+          .cast<Map<String, Object?>>()
+          .singleWhere((a) => a['id'] == '5');
+      expect(checking['result'], 'invalid_input');
+    });
+
+    test('lists spending far above the usual by transaction', () async {
+      final result = await _tool(
+        'get_month_review',
+        client: fireflyMockClient(
+          transactionOverrides: {
+            for (final m in [9, 10, 11])
+              'gym-$m': transactionItem(
+                id: 'gym-$m',
+                date: '2025-${m.toString().padLeft(2, '0')}-05',
+                amount: '30.00',
+                destinationName: 'Gym',
+              ),
+            'gym-big': transactionItem(
+              id: 'gym-big',
+              date: '2026-01-05',
+              amount: '400.00',
+              destinationName: 'Gym',
+            ),
+          },
+        ),
+      ).run({'month': '2026-01'});
+
+      final unusual = result['unusual']! as Map<String, Object?>;
+      final items = (unusual['items'] as List).cast<Map<String, Object?>>();
+      final gym = items.singleWhere((i) => i['transaction_id'] == 'gym-big');
+      expect(gym['payee'], 'Gym');
+      expect(gym['usual'], 30);
+    });
+
+    test('a bank check with no statement balance is pending', () async {
+      final result = await _tool(
+        'get_month_review',
+        client: fireflyMockClient(),
+      ).run({'month': '2026-01'});
+
+      expect((result['bank']! as Map)['state'], 'pending');
+    });
+
+    test('lists the uncategorised rows of the month by id', () async {
+      final result = await _tool(
+        'get_month_review',
+        client: fireflyMockClient(
+          transactionOverrides: {
+            '7': _uncategorised('7', date: '2026-01-10'),
+            '8': _uncategorised('8', date: '2026-02-10'),
+          },
+        ),
+      ).run({'month': '2026-01'});
+
+      final uncategorised = result['uncategorised']! as Map<String, Object?>;
+      expect(uncategorised['state'], 'attention');
+      expect(uncategorised['transaction_ids'], ['7']);
+    });
+
+    test('reports the budget outcome for the month', () async {
+      final result = await _tool(
+        'get_month_review',
+        client: fireflyMockClient(),
+      ).run({'month': '2026-01'});
+
+      final budgets = result['budgets']! as Map<String, Object?>;
+      expect(budgets['state'], isNot('pending'));
+      expect(budgets['counted'], isA<int>());
+    });
+
+    test('refuses a month that is not YYYY-MM', () async {
+      final result = await _tool(
+        'get_month_review',
+        client: fireflyMockClient(),
+      ).run({'month': 'January'});
+
+      expect(result['code'], 'bad_input');
+    });
+  });
+}
