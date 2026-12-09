@@ -2570,6 +2570,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get budgetNeverOverThisYear => 'Jamais dépassé cette année';
 
   @override
+  String get budgetOverThisYear => 'Dépassé cette année';
+
+  @override
+  String budgetMonthAverage(String amount, int above, int months) {
+    return 'Moyenne de $amount par mois, $above mois sur $months au-dessus';
+  }
+
+  @override
   String get budgetMonthBarsTitle => 'Chaque mois de l’année, face à la limite';
 
   @override

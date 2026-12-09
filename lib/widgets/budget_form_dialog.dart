@@ -31,6 +31,7 @@ Future<bool?> showBudgetFormDialog({
     if (saved == true) {
       ref.invalidate(budgetsProvider);
       ref.invalidate(budgetPeriodMetricsProvider);
+      ref.invalidate(budgetMonthReadsProvider);
     }
     return saved;
   });

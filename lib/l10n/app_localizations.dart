@@ -4372,6 +4372,18 @@ abstract class AppLocalizations {
   /// **'Never over this year'**
   String get budgetNeverOverThisYear;
 
+  /// No description provided for @budgetOverThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Over this year'**
+  String get budgetOverThisYear;
+
+  /// No description provided for @budgetMonthAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average {amount} a month, {above} of {months} months above'**
+  String budgetMonthAverage(String amount, int above, int months);
+
   /// No description provided for @budgetMonthBarsTitle.
   ///
   /// In en, this message translates to:

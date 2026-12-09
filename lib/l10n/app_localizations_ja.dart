@@ -2490,6 +2490,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get budgetNeverOverThisYear => '今年は一度も超過していません';
 
   @override
+  String get budgetOverThisYear => '今年は超過';
+
+  @override
+  String budgetMonthAverage(String amount, int above, int months) {
+    return '月平均 $amount、$monthsか月のうち$aboveか月が平均を上回る';
+  }
+
+  @override
   String get budgetMonthBarsTitle => '今年の毎月、上限との比較';
 
   @override

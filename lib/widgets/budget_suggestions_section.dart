@@ -147,6 +147,7 @@ class _BudgetSuggestionCardState extends ConsumerState<_BudgetSuggestionCard> {
           );
       ref.invalidate(budgetsProvider);
       ref.invalidate(budgetPeriodMetricsProvider);
+      ref.invalidate(budgetMonthReadsProvider);
     } catch (e) {
       if (mounted) {
         reportError(
