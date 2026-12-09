@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-09
+
 ### Added
 
 - The MCP server reads what the app shows. `get_attention_items` gives the
@@ -18,6 +20,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `find_incomplete_transactions` checks withdrawals and deposits by default, as
   the dashboard banner does, takes a `types` filter for transfers too, and
   reports the period it covered.
+- Charts that cross zero draw a dashed line at zero: the 90-day outlook,
+  Predicted balances, the projection fan, stats over time and long-term
+  scenarios. A chart that stays above or below zero draws none.
+
+### Changed
+
+- With no number format chosen, amounts follow the system's region rather
+  than the interface language, so English on a Swedish-region Mac writes
+  19 955. Settings calls this "Follows the system". Dates still follow the
+  language.
+- Saved versus market on Wealth scales to the month's moves instead of from
+  zero, labels every bar with its amount, and colours money taken out as
+  money out. Its sentence reads "Money in and out" rather than "you saved".
+- The debt-free plan shows a single plan, interest marked unknown and the
+  debts that need a rate, while any debt has no interest rate. It also shows
+  one plan when both strategies give the same date and interest, and only
+  recommends one when they differ.
+
+### Fixed
+
+- A loan or card with no opening balance shows what was borrowed and paid
+  back, counted over its whole history. Repayments dated ahead do not count
+  until their day.
+- The people config read from Firefly failed with a type error once the
+  household split stored an empty map, since Firefly returns an empty object
+  as a list. People, account ownership and the household split read it again.
 
 ## [0.17.0] - 2026-12-08
 
