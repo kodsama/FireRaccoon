@@ -46,3 +46,14 @@ subprojects {
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
+
+// Release builds run lintVital on every plugin module, and lint itself crashes
+// on file_selector_android (NoSuchMethodError in JavaDocParser), which failed
+// every release APK since 0.16.2. Plugin sources are not ours to lint; the
+// app module keeps its check.
+subprojects {
+    if (name == "app") return@subprojects
+    tasks.matching { it.name.startsWith("lintVital") }.configureEach {
+        enabled = false
+    }
+}
