@@ -123,7 +123,7 @@ class FireflyApiService implements FireflyService {
 
   static const _pageSize = 500;
   static const _maxPreviewChars = 800;
-  static const _defaultLookback = Duration(days: 365);
+  static const defaultTransactionLookback = Duration(days: 365);
   // Browsers allow 6 connections per origin; capping the background sync at
   // 3 leaves headroom for interactive fetches (visible page, accounts).
   static const _maxConcurrentPageFetches = 3;
@@ -748,7 +748,8 @@ class FireflyApiService implements FireflyService {
     void Function(List<Transaction> firstPage)? onFirstPage,
     void Function(int loadedPages, int totalPages)? onPageProgress,
   }) async {
-    final effectiveStart = start ?? DateTime.now().subtract(_defaultLookback);
+    final effectiveStart =
+        start ?? DateTime.now().subtract(defaultTransactionLookback);
     return _runLogged(
       'getTransactions',
       () async => _trimToWindow(

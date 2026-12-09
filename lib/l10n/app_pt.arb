@@ -2122,6 +2122,7 @@
   "numberFormat": "Formato de números",
   "dateFormat": "Formato de datas",
   "followsLanguage": "Segue o idioma",
+  "followsSystem": "Segue o sistema",
   "formattingDescription": "Como os montantes e as datas são escritos, uma escolha separada do idioma da aplicação.",
   "selectNumberFormat": "Formato de números",
   "selectDateFormat": "Formato de datas",
@@ -2573,6 +2574,15 @@
   "debtFreeInterest": "Juros totais",
   "debtFreeDebtsTitle": "Dívidas",
   "debtFreeAddRate": "Informe uma taxa de juros",
+  "debtFreeInterestUnknown": "Desconhecido",
+  "debtFreeNeedsRate": "Informe uma taxa de juros para {debts} para obter uma data real e o total de juros.",
+  "@debtFreeNeedsRate": {
+    "placeholders": {
+      "debts": {
+        "type": "String"
+      }
+    }
+  },
   "debtFreeBelowMinimums": "Este orçamento não cobre todos os pagamentos mínimos, então as dívidas nunca serão quitadas.",
   "liabilityFixedRateEnds": "Taxa fixa termina em {date}",
   "liabilityFixedRatePayment": "Agora {now} por mês. A {rate} depois disso: {after} ({change} por mês).",
@@ -2772,7 +2782,7 @@
       }
     }
   },
-  "wealthMoveSentence": "{change} em {month}: {saved} que você poupou, {market} o mercado.",
+  "wealthMoveSentence": "{change} em {month}. Dinheiro que entrou e saiu: {saved}. Mercado: {market}.",
   "@wealthMoveSentence": {
     "placeholders": {
       "change": {

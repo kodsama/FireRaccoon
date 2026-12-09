@@ -202,34 +202,81 @@ class _Layer {
   _Layer({required this.lower, required this.upper});
 }
 
+/// Room above the tallest bar for its amount.
+const _waterfallAmountRoom = 20.0;
+
+/// The four bar rectangles of [move] inside [size]. The y axis covers only the
+/// levels the bars reach, padded, so a move that is tiny next to the totals
+/// still shows. Start and end rise from the bottom edge, truncated.
+@visibleForTesting
+List<Rect> waterfallRects(MonthMove move, Size size) {
+  final afterSaving = move.start + move.saved;
+  final levels = [move.start, afterSaving, move.end];
+  final low = levels.reduce((a, b) => a < b ? a : b);
+  final high = levels.reduce((a, b) => a > b ? a : b);
+  final range = high - low;
+  final pad = range == 0
+      ? (high.abs() * 0.05).clamp(1.0, double.infinity)
+      : range * 0.25;
+  final floor = low - pad;
+  final span = high + pad - floor;
+  final plotTop = _waterfallAmountRoom;
+  final plotHeight = size.height - plotTop;
+  double yAt(double value) =>
+      plotTop + plotHeight - (value - floor) / span * plotHeight;
+
+  final slot = size.width / 4;
+  final barWidth = slot * 0.6;
+  Rect bar(int i, double from, double to) {
+    final top = yAt(from > to ? from : to);
+    final bottom = yAt(from < to ? from : to);
+    // A move of zero would otherwise vanish.
+    final height = (bottom - top) < 2 ? 2.0 : bottom - top;
+    final left = slot * i + (slot - barWidth) / 2;
+    return Rect.fromLTWH(left, bottom - height, barWidth, height);
+  }
+
+  return [
+    bar(0, floor, move.start),
+    bar(1, move.start, afterSaving),
+    bar(2, afterSaving, move.end),
+    bar(3, floor, move.end),
+  ];
+}
+
 /// One month's move as four columns: where it started, what was saved, what
-/// the market added, and where it ended.
+/// the market added, and where it ended. Each bar carries its amount.
 class WealthWaterfall extends StatelessWidget {
   final MonthMove move;
   final List<String> labels;
   final AppColors colors;
   final double height;
+  final String Function(double) formatAmount;
+  final String Function(double) formatSignedAmount;
 
   const WealthWaterfall({
     super.key,
     required this.move,
     required this.labels,
     required this.colors,
+    required this.formatAmount,
+    required this.formatSignedAmount,
     this.height = 180,
   }) : assert(labels.length == 4);
 
   @override
   Widget build(BuildContext context) {
-    final afterSaving = move.start + move.saved;
-    final bars = [
-      _Bar(0, move.start, colors.chartLine),
-      _Bar(move.start, afterSaving, colors.moneyKept),
-      _Bar(
-        afterSaving,
-        move.end,
-        move.market >= 0 ? colors.moneyIn : colors.danger,
-      ),
-      _Bar(0, move.end, colors.chartLine),
+    final barColors = [
+      colors.chartLine,
+      move.saved >= 0 ? colors.moneyKept : colors.moneyOut,
+      move.market >= 0 ? colors.moneyIn : colors.danger,
+      colors.chartLine,
+    ];
+    final amounts = [
+      formatAmount(move.start),
+      formatSignedAmount(move.saved),
+      formatSignedAmount(move.market),
+      formatAmount(move.end),
     ];
 
     final labelStyle = TextStyle(fontSize: 12, color: colors.text2);
@@ -237,10 +284,41 @@ class WealthWaterfall extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SizedBox(
+          key: const Key('wealth-waterfall'),
           height: height,
-          child: CustomPaint(
-            key: const Key('wealth-waterfall'),
-            painter: _WaterfallPainter(bars: bars, colors: colors),
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final rects = waterfallRects(move, Size(box.maxWidth, height));
+              return Stack(
+                children: [
+                  for (var i = 0; i < 4; i++) ...[
+                    Positioned.fromRect(
+                      rect: rects[i],
+                      child: DecoratedBox(
+                        key: Key('wealth-waterfall-bar-$i'),
+                        decoration: BoxDecoration(color: barColors[i]),
+                      ),
+                    ),
+                    Positioned(
+                      left: rects[i].center.dx - box.maxWidth / 8,
+                      width: box.maxWidth / 4,
+                      top: rects[i].top - 18,
+                      child: Text(
+                        amounts[i],
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: colors.text,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              );
+            },
           ),
         ),
         const SizedBox(height: 6),
@@ -258,64 +336,5 @@ class WealthWaterfall extends StatelessWidget {
         ),
       ],
     );
-  }
-}
-
-class _Bar {
-  final double from;
-  final double to;
-  final Color color;
-
-  const _Bar(this.from, this.to, this.color);
-}
-
-class _WaterfallPainter extends CustomPainter {
-  final List<_Bar> bars;
-  final AppColors colors;
-
-  _WaterfallPainter({required this.bars, required this.colors});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    var floor = 0.0;
-    var ceiling = 0.0;
-    for (final bar in bars) {
-      floor = floor < _lower(bar) ? floor : _lower(bar);
-      ceiling = ceiling > _upper(bar) ? ceiling : _upper(bar);
-    }
-    final span = (ceiling - floor) == 0 ? 1.0 : ceiling - floor;
-    double yAt(double value) =>
-        size.height - (value - floor) / span * size.height;
-
-    final slot = size.width / bars.length;
-    final barWidth = slot * 0.6;
-    final zero = yAt(0);
-    canvas.drawLine(
-      Offset(0, zero),
-      Offset(size.width, zero),
-      Paint()
-        ..color = colors.border
-        ..strokeWidth = 1,
-    );
-
-    for (var i = 0; i < bars.length; i++) {
-      final bar = bars[i];
-      final left = slot * i + (slot - barWidth) / 2;
-      final top = yAt(_upper(bar));
-      final bottom = yAt(_lower(bar));
-      canvas.drawRect(
-        Rect.fromLTRB(left, top, left + barWidth, bottom),
-        Paint()..color = bar.color,
-      );
-    }
-  }
-
-  double _lower(_Bar bar) => bar.from < bar.to ? bar.from : bar.to;
-
-  double _upper(_Bar bar) => bar.from > bar.to ? bar.from : bar.to;
-
-  @override
-  bool shouldRepaint(_WaterfallPainter oldDelegate) {
-    return oldDelegate.bars != bars || oldDelegate.colors != colors;
   }
 }

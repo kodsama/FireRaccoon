@@ -94,8 +94,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   /// number, so a sample tells the reader apart 03/04 from 4 March.
   static final DateTime _sampleDate = DateTime(2026, 3, 4);
 
-  String _formattingLabel(Locale? chosen, {required String sample}) {
-    final tag = chosen == null ? context.l10n.followsLanguage : '$chosen';
+  String _formattingLabel(
+    Locale? chosen, {
+    required String unset,
+    required String sample,
+  }) {
+    final tag = chosen == null ? unset : '$chosen';
     return '$tag  $sample';
   }
 
@@ -108,12 +112,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   void _showFormattingPicker(
     BuildContext context, {
     required String title,
+    required String unsetLabel,
+    required Locale unsetLocale,
     required NotifierProvider<FormattingLocaleNotifier, Locale?> provider,
     required String Function(LocaleFormatting format) sample,
   }) {
-    final l10n = context.l10n;
     final current = ref.read(provider);
-    final interface = ref.read(localeProvider).locale;
 
     showDialog<void>(
       context: context,
@@ -134,12 +138,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     const SizedBox(width: 18),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
-                      option == null ? l10n.followsLanguage : '$option',
-                    ),
+                    child: Text(option == null ? unsetLabel : '$option'),
                   ),
                   Text(
-                    sample(LocaleFormatting(option ?? interface)),
+                    sample(LocaleFormatting(option ?? unsetLocale)),
                     style: Theme.of(ctx).textTheme.bodySmall,
                   ),
                 ],
@@ -724,6 +726,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                   trailing: Text(
                                     _formattingLabel(
                                       ref.watch(numberLocaleProvider),
+                                      unset: l10n.followsSystem,
                                       sample: context.format.formatNumber(
                                         1234.56,
                                       ),
@@ -732,6 +735,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                   onTap: () => _showFormattingPicker(
                                     context,
                                     title: l10n.selectNumberFormat,
+                                    unsetLabel: l10n.followsSystem,
+                                    unsetLocale: ref.read(
+                                      automaticNumberLocaleProvider,
+                                    ),
                                     provider: numberLocaleProvider,
                                     sample: (format) =>
                                         format.formatNumber(1234.56),
@@ -747,6 +754,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                   trailing: Text(
                                     _formattingLabel(
                                       ref.watch(dateLocaleProvider),
+                                      unset: l10n.followsLanguage,
                                       sample: context.format.formatMediumDate(
                                         _sampleDate,
                                       ),
@@ -755,6 +763,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                   onTap: () => _showFormattingPicker(
                                     context,
                                     title: l10n.selectDateFormat,
+                                    unsetLabel: l10n.followsLanguage,
+                                    unsetLocale: ref
+                                        .read(localeProvider)
+                                        .locale,
                                     provider: dateLocaleProvider,
                                     sample: (format) =>
                                         format.formatMediumDate(_sampleDate),

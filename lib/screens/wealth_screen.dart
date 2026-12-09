@@ -147,6 +147,13 @@ class WealthScreen extends ConsumerWidget {
                         WealthWaterfall(
                           move: move,
                           colors: colors,
+                          formatAmount: (v) =>
+                              format.formatMoney(v, symbol, decimalDigits: 0),
+                          formatSignedAmount: (v) => format.formatSignedMoney(
+                            v,
+                            symbol,
+                            decimalDigits: 0,
+                          ),
                           labels: [
                             l10n.wealthWaterfallStart,
                             l10n.wealthWaterfallSaved,

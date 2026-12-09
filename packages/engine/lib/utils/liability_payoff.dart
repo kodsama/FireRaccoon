@@ -61,3 +61,8 @@ LiabilityPayoff? payoff(double balance, double rate, double payment) {
     balances: balances,
   );
 }
+
+/// What a loan costs when paid at the steady payment that clears it in the
+/// ten-year term. Null when that payment cannot clear it.
+LiabilityPayoff? steadyPayoff(double balance, double rate) =>
+    payoff(balance, rate, baselinePayment(balance, rate));

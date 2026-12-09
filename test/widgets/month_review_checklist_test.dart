@@ -50,6 +50,28 @@ void main() {
     tester.view.physicalSize = const Size(1100, 1600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
+    final bank = [
+      BankCheck(
+        account: _checking,
+        expected: 1000,
+        result: compareBalances(
+          expected: 1000,
+          enteredText: entered['checking'],
+        ),
+      ),
+    ];
+    final review = MonthReviewSummary(
+      bank: bank,
+      bankState: bankMatchStatus(bank.map((c) => c.result)),
+      uncategorised: uncategorised,
+      unusual: unusual,
+      budgets: budgets,
+      budgetsState: budgets == null
+          ? ReviewStatus.pending
+          : budgetStatus(budgets),
+      netWorthChange: netWorthChange,
+      netWorthState: netWorthStatus(netWorthChange),
+    );
     await tester.pumpWidget(
       buildLocalizedTestApp(
         child: SingleChildScrollView(
@@ -57,14 +79,10 @@ void main() {
             month: november,
             format: LocaleFormatting(const Locale('en')),
             currency: '€',
-            bankAccounts: [(account: _checking, expected: 1000)],
+            review: review,
             entered: entered,
             onEnteredChanged: onEnteredChanged ?? (_, _) {},
-            uncategorised: uncategorised,
             onShowUncategorised: onShowUncategorised ?? () {},
-            unusual: unusual,
-            budgets: budgets,
-            netWorthChange: netWorthChange,
             closedOn: closedOn,
             onClose: onClose ?? () {},
             onReopen: onReopen ?? () {},

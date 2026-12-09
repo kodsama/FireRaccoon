@@ -2197,6 +2197,7 @@
   "numberFormat": "数値の形式",
   "dateFormat": "日付の形式",
   "followsLanguage": "言語に合わせる",
+  "followsSystem": "システムに合わせる",
   "formattingDescription": "金額と日付の表記です。アプリの言語とは別に選べます。",
   "selectNumberFormat": "数値の形式",
   "selectDateFormat": "日付の形式",
@@ -2648,6 +2649,15 @@
   "debtFreeInterest": "利息の合計",
   "debtFreeDebtsTitle": "借入",
   "debtFreeAddRate": "利率を入力してください",
+  "debtFreeInterestUnknown": "不明",
+  "debtFreeNeedsRate": "正確な完済日と利息総額を出すには、{debts}の利率を入力してください。",
+  "@debtFreeNeedsRate": {
+    "placeholders": {
+      "debts": {
+        "type": "String"
+      }
+    }
+  },
   "debtFreeBelowMinimums": "この予算では最低返済額をまかなえないため、完済できません。",
   "liabilityFixedRateEnds": "固定金利は{date}に終了",
   "liabilityFixedRatePayment": "現在は月{now}。その後{rate}なら月{after}({change})。",
@@ -2847,7 +2857,7 @@
       }
     }
   },
-  "wealthMoveSentence": "{month}は{change}：貯金 {saved}、市場 {market}。",
+  "wealthMoveSentence": "{month}は{change}。入出金：{saved}。市場：{market}。",
   "@wealthMoveSentence": {
     "placeholders": {
       "change": {

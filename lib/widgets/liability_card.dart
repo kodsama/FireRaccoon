@@ -24,7 +24,12 @@ class LiabilityCard extends StatefulWidget {
     this.paidInFullMonths = 0,
     this.fixedRate,
     this.paymentSection,
+    this.stats,
   });
+
+  /// Whole-life borrowed and paid back. Null until loaded, which hides the
+  /// progress rather than guessing it from the opening balance.
+  final LiabilityStats? stats;
 
   /// The card's expected next payment, shown under the streak. Null where the
   /// account is not a credit card.
@@ -80,9 +85,8 @@ class _LiabilityCardState extends State<LiabilityCard> {
     final colors = context.colors;
     final l10n = context.l10n;
     final textTheme = context.textTheme;
-    final original = _a.openingBalance?.abs();
-    final showProgress =
-        !_isCard && original != null && original > _owed && original > 0;
+    final progress = _isCard ? null : widget.stats?.progress;
+    final showProgress = progress != null;
     final rate = (_a.interest ?? 0) > 0
         ? monthlyRate(_a.interest!, _a.interestPeriod)
         : null;
@@ -181,7 +185,7 @@ class _LiabilityCardState extends State<LiabilityCard> {
               if (showProgress)
                 _Figure(
                   label: l10n.liabilityPaidBack,
-                  value: _money(original - _owed),
+                  value: _money(widget.stats!.paidBack),
                   color: colors.moneyKeptText,
                 ),
             ],
@@ -189,11 +193,11 @@ class _LiabilityCardState extends State<LiabilityCard> {
           if (showProgress) ...[
             const SizedBox(height: 16),
             _Progress(
-              fraction: (original - _owed) / original,
+              fraction: progress,
               label: l10n.liabilityPaidBackOf(
                 // Rounded down so a loan never reads as further along than it is.
-                ((original - _owed) / original * 100).floor().toString(),
-                _money(original),
+                (progress * 100).floor().toString(),
+                _money(widget.stats!.borrowed),
               ),
             ),
           ],
@@ -296,7 +300,7 @@ class _LiabilityCardState extends State<LiabilityCard> {
     final colors = context.colors;
     final l10n = context.l10n;
     final base = baselinePayment(_owed, rate);
-    final plain = payoff(_owed, rate, base);
+    final plain = steadyPayoff(_owed, rate);
     final plan = payoff(_owed, rate, base + _extra);
     final step = _step;
     final labelStyle = TextStyle(

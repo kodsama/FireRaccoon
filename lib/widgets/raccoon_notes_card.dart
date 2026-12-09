@@ -1,10 +1,10 @@
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n_extensions.dart';
 import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
-import '../utils/raccoon_notes.dart';
 
 /// The raccoon's speech bubble on the dashboard. Shows one note at a time and
 /// steps through the rest on request.
@@ -143,7 +143,7 @@ class _RaccoonNotesCardState extends State<RaccoonNotesCard> {
         ),
         cta: l10n.raccoonNoteJarCta,
       ),
-      BudgetPaceNote(:final pace) => (
+      BudgetAheadNote(:final pace) => (
         tag: l10n.raccoonNoteTagPace,
         title: l10n.raccoonNotePaceTitle,
         body: l10n.raccoonNotePaceBody(

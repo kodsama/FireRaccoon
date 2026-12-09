@@ -7468,6 +7468,12 @@ abstract class AppLocalizations {
   /// **'Follows the language'**
   String get followsLanguage;
 
+  /// No description provided for @followsSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows the system'**
+  String get followsSystem;
+
   /// No description provided for @formattingDescription.
   ///
   /// In en, this message translates to:
@@ -9298,6 +9304,18 @@ abstract class AppLocalizations {
   /// **'Add an interest rate'**
   String get debtFreeAddRate;
 
+  /// No description provided for @debtFreeInterestUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get debtFreeInterestUnknown;
+
+  /// No description provided for @debtFreeNeedsRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an interest rate to {debts} for a real date and total interest.'**
+  String debtFreeNeedsRate(String debts);
+
   /// No description provided for @debtFreeBelowMinimums.
   ///
   /// In en, this message translates to:
@@ -10037,7 +10055,7 @@ abstract class AppLocalizations {
   /// No description provided for @wealthMoveSentence.
   ///
   /// In en, this message translates to:
-  /// **'{change} in {month}: {saved} you saved, {market} the market.'**
+  /// **'{change} in {month}. Money in and out: {saved}. Market: {market}.'**
   String wealthMoveSentence(
     String change,
     String month,

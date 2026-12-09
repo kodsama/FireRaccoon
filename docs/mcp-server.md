@@ -138,7 +138,7 @@ are described under [Importing a statement](#importing-a-statement).
 | `delete_backups` | Remove several backups by id or by age; dry run by default, never the newest complete one by age, answered per id | yes |
 | `verify_backup` | Check a backup's own files, then how far the ledger has moved from it; an export that was never written is listed under `never_written`, not counted as damage |  |
 | `restore_backup` | Plan or apply putting a backup back, taking a fresh one first | yes |
-| `find_incomplete_transactions` | Transactions missing a description, category, budget, tags, payee, notes or piggy bank |  |
+| `find_incomplete_transactions` | Transactions missing a description, category, budget, tags, payee, notes or piggy bank; withdrawals and deposits by default, and the period covered is reported |  |
 | `search_transactions` | Full-text search, for matching statement lines |  |
 | `get_budgets` | List budgets with what was spent against them over a window |  |
 | `get_budget_transactions` | Transactions for a budget |  |
@@ -182,6 +182,9 @@ are described under [Importing a statement](#importing-a-statement).
 | `get_currencies` | List currencies and which are enabled |  |
 | `run_projection` | On-device balance forecast |  |
 | `get_dashboard_kpis` | Income, spending, and savings KPIs for a period |  |
+| `get_attention_items` | The dashboard's uncategorised count with the transaction ids behind it, and its raccoon notes |  |
+| `get_liabilities` | Each loan and card: owed, borrowed, paid back, progress and payoff, plus the debt-free plan on a monthly budget |  |
+| `get_month_review` | One month's review checklist: bank balances against typed statement balances, uncategorised and unusual spending, budgets, net worth |  |
 
 Call `get_capabilities` after connecting to discover the live tool list and
 schema versions. Its `identity` block names the person the presented key belongs

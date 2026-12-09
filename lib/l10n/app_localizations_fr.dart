@@ -4387,6 +4387,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get followsLanguage => 'Suit la langue';
 
   @override
+  String get followsSystem => 'Suit le système';
+
+  @override
   String get formattingDescription =>
       'Comment les montants et les dates s\'écrivent, indépendamment de la langue de l\'application.';
 
@@ -5461,6 +5464,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get debtFreeAddRate => 'Ajoutez un taux d\'intérêt';
 
   @override
+  String get debtFreeInterestUnknown => 'Inconnu';
+
+  @override
+  String debtFreeNeedsRate(String debts) {
+    return 'Ajoutez un taux d\'intérêt à $debts pour obtenir une vraie date et le total des intérêts.';
+  }
+
+  @override
   String get debtFreeBelowMinimums =>
       'Ce budget ne couvre pas toutes les mensualités minimales, les dettes ne seront donc jamais remboursées.';
 
@@ -5932,7 +5943,7 @@ class AppLocalizationsFr extends AppLocalizations {
     String saved,
     String market,
   ) {
-    return '$change en $month : $saved épargnés, $market le marché.';
+    return '$change en $month. Entrées et sorties d\'argent : $saved. Marché : $market.';
   }
 
   @override

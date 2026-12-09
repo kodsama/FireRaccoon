@@ -2122,6 +2122,7 @@
   "numberFormat": "Talformat",
   "dateFormat": "Datumformat",
   "followsLanguage": "Följer språket",
+  "followsSystem": "Följer systemet",
   "formattingDescription": "Hur belopp och datum skrivs, vilket är ett separat val från språket appen visas på.",
   "selectNumberFormat": "Talformat",
   "selectDateFormat": "Datumformat",
@@ -2573,6 +2574,15 @@
   "debtFreeInterest": "Total ränta",
   "debtFreeDebtsTitle": "Skulder",
   "debtFreeAddRate": "Lägg till en ränta",
+  "debtFreeInterestUnknown": "Okänd",
+  "debtFreeNeedsRate": "Lägg till en ränta på {debts} för ett riktigt datum och total ränta.",
+  "@debtFreeNeedsRate": {
+    "placeholders": {
+      "debts": {
+        "type": "String"
+      }
+    }
+  },
   "debtFreeBelowMinimums": "Budgeten räcker inte till alla minimibetalningar, så skulderna blir aldrig betalda.",
   "liabilityFixedRateEnds": "Bunden ränta slutar {date}",
   "liabilityFixedRatePayment": "Nu {now} i månaden. Med {rate} efteråt: {after} ({change} i månaden).",
@@ -2772,7 +2782,7 @@
       }
     }
   },
-  "wealthMoveSentence": "{change} i {month}: {saved} du sparade, {market} marknaden.",
+  "wealthMoveSentence": "{change} i {month}. Insättningar och uttag: {saved}. Marknad: {market}.",
   "@wealthMoveSentence": {
     "placeholders": {
       "change": {

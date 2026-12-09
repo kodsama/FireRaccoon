@@ -6,6 +6,7 @@ import 'package:intl/intl.dart' hide TextDirection;
 import '../models/account_prognosis.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import 'chart_zero_line.dart';
 
 class PrognosisBandChart extends StatelessWidget {
   final List<PrognosisBalancePoint> timeline;
@@ -181,16 +182,15 @@ class _PrognosisBandPainter extends CustomPainter {
       tp.paint(canvas, Offset(padL - tp.width - 4, yy - tp.height / 2));
     }
 
-    if (minV < 0 && maxV > 0) {
-      final zeroY = yFor(0);
-      canvas.drawLine(
-        Offset(padL, zeroY),
-        Offset(size.width - padR, zeroY),
-        Paint()
-          ..color = colors.danger.withValues(alpha: 0.45)
-          ..strokeWidth = 1.2,
-      );
-    }
+    paintZeroLine(
+      canvas,
+      low: minV,
+      high: maxV,
+      yFor: yFor,
+      left: padL,
+      right: size.width - padR,
+      color: colors.danger.withValues(alpha: 0.6),
+    );
 
     final bandPath = Path();
     for (var i = 0; i < n; i++) {

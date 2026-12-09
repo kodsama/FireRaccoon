@@ -32,32 +32,9 @@ class _DebtFreePlanCardState extends ConsumerState<DebtFreePlanCard> {
   /// Bumped on reset so the field takes the suggested amount again.
   int _fieldRevision = 0;
 
-  List<Account> get _open => [
-    for (final a in widget.accounts)
-      if (a.active && a.currentBalance.abs() > 0) a,
-  ];
-
-  static double _monthlyRate(Account a) =>
-      (a.interest ?? 0) > 0 ? monthlyRate(a.interest!, a.interestPeriod) : 0;
-
-  static DebtPlanDebt _planDebt(Account a, double usualPayment) {
-    final balance = a.currentBalance.abs();
-    final rate = _monthlyRate(a);
-    return DebtPlanDebt(
-      id: a.id,
-      balance: balance,
-      monthlyRate: rate,
-      minimumPayment: minimumPaymentFor(
-        usualPayment: usualPayment,
-        balance: balance,
-        monthlyRate: rate,
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    final open = _open;
+    final open = debtPlanAccounts(widget.accounts);
     if (open.isEmpty) return const SizedBox.shrink();
 
     final usual = {
@@ -68,24 +45,24 @@ class _DebtFreePlanCardState extends ConsumerState<DebtFreePlanCard> {
       return _shell(child: const Center(child: CircularProgressIndicator()));
     }
 
-    final debts = [for (final a in open) _planDebt(a, usual[a.id]?.value ?? 0)];
-    final minimums = debts.fold(0.0, (sum, d) => sum + d.minimumPayment);
-    final suggested = minimums.ceil();
-    final budget = _budget ?? suggested;
-    final avalanche = planDebtFree(
-      debts: debts,
-      budget: budget.toDouble(),
-      strategy: DebtStrategy.avalanche,
+    final plan = debtFreeOverview(
+      debts: [
+        for (final a in open)
+          debtPlanDebt(a, usualPayment: usual[a.id]?.value ?? 0),
+      ],
+      budget: _budget,
     );
-    final snowball = planDebtFree(
-      debts: debts,
-      budget: budget.toDouble(),
-      strategy: DebtStrategy.snowball,
-    );
-    final recommended = recommendedStrategy(
-      avalanche: avalanche,
-      snowball: snowball,
-    );
+    final minimums = plan.minimums;
+    final suggested = plan.suggestedBudget;
+    final budget = plan.budget;
+    final avalanche = plan.avalanche;
+    final snowball = plan.snowball;
+    final recommended = plan.recommended;
+    final single = !plan.compares;
+    final unrated = [
+      for (final a in open)
+        if (plan.unratedIds.contains(a.id)) a,
+    ];
     final symbol = open.first.currencySymbol;
     final l10n = context.l10n;
     final textTheme = context.textTheme;
@@ -151,21 +128,31 @@ class _DebtFreePlanCardState extends ConsumerState<DebtFreePlanCard> {
             runSpacing: 16,
             children: [
               _StrategyTile(
-                title: l10n.debtFreeAvalanche,
+                title: single ? null : l10n.debtFreeAvalanche,
                 plan: avalanche,
                 recommended: recommended == DebtStrategy.avalanche,
+                interestKnown: unrated.isEmpty,
                 format: widget.format,
                 symbol: symbol,
               ),
-              _StrategyTile(
-                title: l10n.debtFreeSnowball,
-                plan: snowball,
-                recommended: recommended == DebtStrategy.snowball,
-                format: widget.format,
-                symbol: symbol,
-              ),
+              if (!single)
+                _StrategyTile(
+                  title: l10n.debtFreeSnowball,
+                  plan: snowball,
+                  recommended: recommended == DebtStrategy.snowball,
+                  interestKnown: true,
+                  format: widget.format,
+                  symbol: symbol,
+                ),
             ],
           ),
+          if (unrated.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text(
+              l10n.debtFreeNeedsRate(unrated.map((a) => a.name).join(', ')),
+              style: TextStyle(fontSize: 14, color: colors.moneyOutText),
+            ),
+          ],
           const SizedBox(height: 20),
           Text(
             l10n.debtFreeDebtsTitle,
@@ -182,6 +169,7 @@ class _DebtFreePlanCardState extends ConsumerState<DebtFreePlanCard> {
               format: widget.format,
               avalanchePayoff: avalanche.payoffMonths[a.id],
               snowballPayoff: snowball.payoffMonths[a.id],
+              compare: !single,
             ),
         ],
       ),
@@ -207,13 +195,15 @@ class _StrategyTile extends StatelessWidget {
     required this.title,
     required this.plan,
     required this.recommended,
+    required this.interestKnown,
     required this.format,
     required this.symbol,
   });
 
-  final String title;
+  final String? title;
   final DebtFreePlan plan;
   final bool recommended;
+  final bool interestKnown;
   final LocaleFormatting format;
   final String symbol;
 
@@ -242,36 +232,37 @@ class _StrategyTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    title,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                ),
-                if (recommended)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: colors.moneyKeptSoft,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
+            if (title != null)
+              Row(
+                children: [
+                  Expanded(
                     child: Text(
-                      l10n.debtFreeRecommended,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: colors.moneyKeptText,
+                      title!,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                  if (recommended)
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colors.moneyKeptSoft,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text(
+                        l10n.debtFreeRecommended,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: colors.moneyKeptText,
+                        ),
                       ),
                     ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 12),
+                ],
+              ),
+            if (title != null) const SizedBox(height: 12),
             Text(l10n.debtFreeBy, style: labelStyle),
             Text(
               months == null
@@ -287,7 +278,9 @@ class _StrategyTile extends StatelessWidget {
             const SizedBox(height: 8),
             Text(l10n.debtFreeInterest, style: labelStyle),
             Text(
-              interest == null
+              !interestKnown
+                  ? l10n.debtFreeInterestUnknown
+                  : interest == null
                   ? l10n.liabilityNeverPaidOff
                   : format.formatMoney(interest, symbol, decimalDigits: 0),
               style: AppTypography.figure.copyWith(
@@ -308,12 +301,16 @@ class _DebtRow extends StatelessWidget {
     required this.format,
     required this.avalanchePayoff,
     required this.snowballPayoff,
+    required this.compare,
   });
 
   final Account account;
   final LocaleFormatting format;
   final int? avalanchePayoff;
   final int? snowballPayoff;
+
+  /// False when both strategies give the same result, so one date is shown.
+  final bool compare;
 
   String _when(BuildContext context, int? month) {
     if (month == null) return context.l10n.liabilityNeverPaidOff;
@@ -364,14 +361,21 @@ class _DebtRow extends StatelessWidget {
           Wrap(
             spacing: 16,
             children: [
-              Text(
-                '${l10n.debtFreeAvalancheShort}: ${_when(context, avalanchePayoff)}',
-                style: TextStyle(fontSize: 14, color: colors.text2),
-              ),
-              Text(
-                '${l10n.debtFreeSnowballShort}: ${_when(context, snowballPayoff)}',
-                style: TextStyle(fontSize: 14, color: colors.text2),
-              ),
+              if (!compare)
+                Text(
+                  _when(context, avalanchePayoff),
+                  style: TextStyle(fontSize: 14, color: colors.text2),
+                )
+              else ...[
+                Text(
+                  '${l10n.debtFreeAvalancheShort}: ${_when(context, avalanchePayoff)}',
+                  style: TextStyle(fontSize: 14, color: colors.text2),
+                ),
+                Text(
+                  '${l10n.debtFreeSnowballShort}: ${_when(context, snowballPayoff)}',
+                  style: TextStyle(fontSize: 14, color: colors.text2),
+                ),
+              ],
             ],
           ),
         ],

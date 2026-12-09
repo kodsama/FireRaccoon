@@ -111,3 +111,15 @@ Map<TransactionField, int> countMissingByField(
   }
   return counts;
 }
+
+/// Withdrawals and deposits with no category, in the order given. The
+/// dashboard banner and the month review both count these. Transfers are left
+/// out: they neither spend nor earn, so a missing category on one is not work.
+List<Transaction> uncategorisedTransactions(
+  Iterable<Transaction> transactions,
+) => [
+  for (final t in transactions)
+    if ((t.type == 'withdrawal' || t.type == 'deposit') &&
+        hasMissingFields(t, fields: const {TransactionField.category}))
+      t,
+];

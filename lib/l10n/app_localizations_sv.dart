@@ -4356,6 +4356,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get followsLanguage => 'Följer språket';
 
   @override
+  String get followsSystem => 'Följer systemet';
+
+  @override
   String get formattingDescription =>
       'Hur belopp och datum skrivs, vilket är ett separat val från språket appen visas på.';
 
@@ -5423,6 +5426,14 @@ class AppLocalizationsSv extends AppLocalizations {
   String get debtFreeAddRate => 'Lägg till en ränta';
 
   @override
+  String get debtFreeInterestUnknown => 'Okänd';
+
+  @override
+  String debtFreeNeedsRate(String debts) {
+    return 'Lägg till en ränta på $debts för ett riktigt datum och total ränta.';
+  }
+
+  @override
   String get debtFreeBelowMinimums =>
       'Budgeten räcker inte till alla minimibetalningar, så skulderna blir aldrig betalda.';
 
@@ -5893,7 +5904,7 @@ class AppLocalizationsSv extends AppLocalizations {
     String saved,
     String market,
   ) {
-    return '$change i $month: $saved du sparade, $market marknaden.';
+    return '$change i $month. Insättningar och uttag: $saved. Marknad: $market.';
   }
 
   @override

@@ -4206,6 +4206,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get followsLanguage => '言語に合わせる';
 
   @override
+  String get followsSystem => 'システムに合わせる';
+
+  @override
   String get formattingDescription => '金額と日付の表記です。アプリの言語とは別に選べます。';
 
   @override
@@ -5232,6 +5235,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get debtFreeAddRate => '利率を入力してください';
 
   @override
+  String get debtFreeInterestUnknown => '不明';
+
+  @override
+  String debtFreeNeedsRate(String debts) {
+    return '正確な完済日と利息総額を出すには、$debtsの利率を入力してください。';
+  }
+
+  @override
   String get debtFreeBelowMinimums => 'この予算では最低返済額をまかなえないため、完済できません。';
 
   @override
@@ -5678,7 +5689,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String saved,
     String market,
   ) {
-    return '$monthは$change：貯金 $saved、市場 $market。';
+    return '$monthは$change。入出金：$saved。市場：$market。';
   }
 
   @override

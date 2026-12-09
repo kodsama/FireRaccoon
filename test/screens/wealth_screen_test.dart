@@ -20,8 +20,8 @@ void main() {
 
     expect(find.byKey(const Key('wealth-stack-chart')), findsOneWidget);
     expect(find.byKey(const Key('wealth-waterfall')), findsOneWidget);
-    expect(find.textContaining('you saved'), findsOneWidget);
-    expect(find.textContaining('the market.'), findsOneWidget);
+    expect(find.textContaining('Money in and out'), findsOneWidget);
+    expect(find.textContaining('Market:'), findsOneWidget);
   });
 
   testWidgets('says so when there is no balance history to chart', (

@@ -4196,6 +4196,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get followsLanguage => '跟随语言';
 
   @override
+  String get followsSystem => '跟随系统';
+
+  @override
   String get formattingDescription => '金额和日期的书写方式，与应用所用的语言分开设置。';
 
   @override
@@ -5215,6 +5218,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get debtFreeAddRate => '添加利率';
 
   @override
+  String get debtFreeInterestUnknown => '未知';
+
+  @override
+  String debtFreeNeedsRate(String debts) {
+    return '请为$debts添加利率，以获得准确的日期和利息总额。';
+  }
+
+  @override
   String get debtFreeBelowMinimums => '此预算无法覆盖所有最低还款额，因此债务永远无法还清。';
 
   @override
@@ -5660,7 +5671,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String saved,
     String market,
   ) {
-    return '$month净资产$change：你储蓄 $saved，市场 $market。';
+    return '$month净资产$change。资金进出：$saved。市场：$market。';
   }
 
   @override

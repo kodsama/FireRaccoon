@@ -1,6 +1,5 @@
-import 'package:fireraccoon/utils/raccoon_notes.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:test/test.dart';
 
 PiggyBank _jar(
   String id, {
@@ -65,7 +64,7 @@ void main() {
     );
 
     expect(notes, hasLength(1));
-    expect((notes.single as BudgetPaceNote).pace, 120);
+    expect((notes.single as BudgetAheadNote).pace, 120);
   });
 
   test('a budget exactly on pace gets no note', () {
@@ -170,7 +169,7 @@ void main() {
 
     expect(notes.map((n) => n.runtimeType).toList(), [
       JarNearTargetNote,
-      BudgetPaceNote,
+      BudgetAheadNote,
       UncategorisedNote,
     ]);
   });

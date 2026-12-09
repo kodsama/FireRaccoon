@@ -374,6 +374,28 @@ final usualMonthlyPaymentProvider = FutureProvider.family<double, String>((
   );
 });
 
+/// Borrowed and paid back for one liability over its whole life. Reads from
+/// the start of the ledger because a window would hide old repayments.
+final liabilityStatsProvider = FutureProvider.family<LiabilityStats, String>((
+  ref,
+  accountId,
+) async {
+  final service = await requireFireflyService(ref, 'liabilityStatsProvider');
+  final accounts = await ref.watch(accountsProvider.future);
+  final account = accounts.firstWhere((a) => a.id == accountId);
+  final today = clock.now();
+  final transactions = await service.getAccountTransactions(
+    accountId,
+    start: kFireflyLedgerStart,
+    end: DateTime(today.year, today.month, today.day + 1),
+  );
+  return liabilityStats(
+    account: account,
+    transactions: transactions,
+    today: today,
+  );
+});
+
 final budgetsProvider = FutureProvider<List<Budget>>((ref) async {
   final service = await requireFireflyService(ref, 'budgetsProvider');
   _log.fine('Loading budgets');
