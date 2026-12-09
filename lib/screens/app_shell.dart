@@ -13,6 +13,7 @@ import '../providers/undo_history_provider.dart';
 import '../fun_modes/fun_mode.dart';
 import '../providers/data_providers.dart';
 import '../providers/firefly_data_refresh.dart';
+import '../providers/firefly_live_refresh_provider.dart';
 import '../providers/suggestion_providers.dart';
 import '../providers/dashboard_stats_providers.dart';
 import '../providers/transactions_warmup_provider.dart';
@@ -164,7 +165,10 @@ class _RefreshableBody extends ConsumerWidget {
         final account = GoRouterState.of(context)
             .uri
             .queryParameters['account'];
-        return refreshFireflyData(ref, focusAccount: account);
+        return refreshFireflyData(
+          ProviderScope.containerOf(context),
+          focusAccount: account,
+        );
       },
       child: child,
     );
@@ -201,6 +205,7 @@ class _AppShellState extends ConsumerState<AppShell> {
   Widget build(BuildContext context) {
     ref.watch(transactionsWarmupProvider);
     ref.watch(writeAheadRunnerProvider);
+    ref.watch(fireflyLiveRefreshProvider);
     final isExpanded = ref.watch(sidebarExpandedProvider);
 
     ref.listen(themeProvider, (prev, next) {
@@ -520,7 +525,12 @@ class _Sidebar extends ConsumerWidget {
               final account = GoRouterState.of(context)
                   .uri
                   .queryParameters['account'];
-              unawaited(refreshFireflyData(ref, focusAccount: account));
+              unawaited(
+                refreshFireflyData(
+                  ProviderScope.containerOf(context),
+                  focusAccount: account,
+                ),
+              );
             } else {
               context.go(
                 routePath == StatsRoute.path

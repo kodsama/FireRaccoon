@@ -66,6 +66,7 @@ void main() {
       transactions: liveTransactions,
     );
     late WidgetRef ref;
+    late ProviderContainer container;
 
     await tester.pumpWidget(
       ProviderScope(
@@ -85,6 +86,7 @@ void main() {
           home: Consumer(
             builder: (context, widgetRef, _) {
               ref = widgetRef;
+              container = ProviderScope.containerOf(context);
               widgetRef.watch(accountsProvider);
               widgetRef.watch(transactionsProvider);
               widgetRef.watch(paginatedTransactionsProvider(null));
@@ -116,7 +118,7 @@ void main() {
         sampleTransactions.first.copyWith(description: 'Edited in Firefly'),
       );
 
-    await refreshFireflyData(ref);
+    await refreshFireflyData(container);
     await tester.pumpAndSettle();
 
     expect(fake.accountReads, greaterThan(accountsAfterWarm));
@@ -160,6 +162,7 @@ void main() {
       },
     );
     late WidgetRef ref;
+    late ProviderContainer container;
 
     await tester.pumpWidget(
       ProviderScope(
@@ -179,6 +182,7 @@ void main() {
           home: Consumer(
             builder: (context, widgetRef, _) {
               ref = widgetRef;
+              container = ProviderScope.containerOf(context);
               widgetRef.watch(paginatedTransactionsProvider(checking.name));
               return const SizedBox.shrink();
             },
@@ -188,7 +192,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await refreshFireflyData(ref, focusAccount: checking.name);
+    await refreshFireflyData(container, focusAccount: checking.name);
     await tester.pumpAndSettle();
 
     expect(

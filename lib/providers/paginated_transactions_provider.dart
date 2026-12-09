@@ -129,7 +129,7 @@ class PaginatedTransactionsNotifier
   bool _stillWanted(int generation) =>
       ref.mounted && generation == _loadGeneration;
 
-  Future<void> _loadInitial(String? accountName, {bool force = false}) async {
+  Future<void> _loadInitial(String? accountName) async {
     // Kicked off from a microtask, so the provider can already be gone by the
     // time this runs.
     if (!ref.mounted) return;
@@ -141,7 +141,7 @@ class PaginatedTransactionsNotifier
     // Existing rows are kept only as a visual placeholder; page bookkeeping is
     // always reset so page 1 is genuinely refetched (page size or auth may
     // have changed since the pages were loaded).
-    final preserveExisting = !force && state.transactions.isNotEmpty;
+    final preserveExisting = state.transactions.isNotEmpty;
     _log.info(
       'Loading paginated transactions (generation=$generation, account=$accountName, pageSize=$_pageSize, preserveExisting=$preserveExisting)',
     );
@@ -188,7 +188,7 @@ class PaginatedTransactionsNotifier
 
   Future<void> refresh() async {
     _initialLoadInFlight = false;
-    await _loadInitial(_accountName, force: true);
+    await _loadInitial(_accountName);
   }
 
   void patchTransaction(Transaction updated) {

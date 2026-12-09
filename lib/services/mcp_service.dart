@@ -43,6 +43,10 @@ class McpService extends ChangeNotifier {
   /// isolate throttles before reporting, so this fires rarely.
   void Function(String keyId, DateTime at)? onKeyUsed;
 
+  /// Notified when a write tool succeeds inside the isolate, so the app can
+  /// reload what it shows. Reads never send it.
+  void Function()? onDataChanged;
+
   int? _port;
   String? _error;
   bool _needsAgentKey = false;
@@ -280,6 +284,9 @@ class McpService extends ChangeNotifier {
       if (at == null) return;
       _log.finer('Agent key ${message['usedKeyId']} used at $at');
       onKeyUsed?.call(message['usedKeyId'] as String, at);
+    } else if (message['dataChanged'] == true) {
+      _log.fine('Agent wrote to Firefly; refreshing app data');
+      onDataChanged?.call();
     } else if (message['error'] is String) {
       _error = message['error'] as String;
       _port = null;
@@ -397,7 +404,10 @@ Future<void> _serverEntry(McpIsolateConfig cfg) async {
   // reports it as. One server per connection is what carries that identity;
   // sharing one across all of them left every caller anonymous.
   final backupsDirectory = cfg.backupsDirectory;
+  // Sent from the isolate so the app reloads its caches after an agent writes.
+  void dataChanged() => cfg.send.send({'dataChanged': true});
   McpServer serverFor(AgentIdentity identity) => McpServer(
+    onDataChanged: dataChanged,
     tools: buildTools(
       target: FireflyTarget(
         baseUrl: cfg.fireflyUrl,
