@@ -1,4 +1,8 @@
-import 'package:fireraccoon_engine/fireraccoon_engine.dart';
+import '../models/budget.dart';
+import '../models/piggy_bank.dart';
+import '../models/transaction.dart';
+import 'dashboard_stats.dart';
+import 'transaction_completeness.dart';
 
 /// A note the raccoon leaves on the dashboard. It carries the figures behind
 /// it; the wording is chosen where it is shown, so these rules hold no text.
@@ -22,11 +26,11 @@ final class JarNearTargetNote extends RaccoonNote {
   const JarNearTargetNote(this.jar, this.percent);
 }
 
-final class BudgetPaceNote extends RaccoonNote {
+final class BudgetAheadNote extends RaccoonNote {
   /// Spent beyond the share of the budgets the month has earned so far.
   final double pace;
 
-  const BudgetPaceNote(this.pace);
+  const BudgetAheadNote(this.pace);
 }
 
 /// A jar reaches its note once it has this share of its target saved.
@@ -42,7 +46,7 @@ List<RaccoonNote> raccoonNotes({
 }) {
   return [
     ?_jarNearTarget(piggyBanks),
-    if (budgets.aheadOfPace) BudgetPaceNote(budgets.pace),
+    if (budgets.aheadOfPace) BudgetAheadNote(budgets.pace),
     if (uncategorisedCount > 0) UncategorisedNote(uncategorisedCount),
   ];
 }
@@ -62,4 +66,32 @@ JarNearTargetNote? _jarNearTarget(List<PiggyBank> jars) {
     }
   }
   return best;
+}
+
+/// What the dashboard asks the user to deal with: the transactions still
+/// without a category, and the notes the raccoon leaves about the month.
+class DashboardAttention {
+  final List<Transaction> uncategorised;
+  final List<RaccoonNote> notes;
+
+  const DashboardAttention({required this.uncategorised, required this.notes});
+}
+
+/// Reads the dashboard's attention items from the same transactions, jars and
+/// budgets it shows, so an MCP read and the screen cannot disagree.
+DashboardAttention dashboardAttention({
+  required Iterable<Transaction> transactions,
+  required List<PiggyBank> piggyBanks,
+  required List<Budget> budgets,
+  required DateTime reference,
+}) {
+  final uncategorised = uncategorisedTransactions(transactions);
+  return DashboardAttention(
+    uncategorised: uncategorised,
+    notes: raccoonNotes(
+      uncategorisedCount: uncategorised.length,
+      piggyBanks: piggyBanks,
+      budgets: budgetHealth(budgets, reference: reference),
+    ),
+  );
 }

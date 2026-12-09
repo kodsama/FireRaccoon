@@ -71,7 +71,11 @@ Map<String, Object?> assetAccountsBody({String balance = '2500.00'}) => {
   },
 };
 
-Map<String, Object?> liabilityAccountsBody() => {
+Map<String, Object?> liabilityAccountsBody({
+  String balance = '-120.50',
+  String? interest,
+  String interestPeriod = 'yearly',
+}) => {
   'data': [
     {
       'id': '6',
@@ -80,13 +84,15 @@ Map<String, Object?> liabilityAccountsBody() => {
         'name': 'Credit Card',
         'type': 'liabilities',
         'account_role': 'ccAsset',
-        'current_balance': '-120.50',
+        'current_balance': balance,
         'currency_symbol': '€',
         'currency_code': 'EUR',
         'liability_type': 'debt',
         'liability_direction': 'credit',
         'opening_balance': '-2182000.000000000000',
         'opening_balance_date': '2019-09-28T00:00:00+02:00',
+        'interest': ?interest,
+        if (interest != null) 'interest_period': interestPeriod,
       },
     },
   ],
@@ -220,13 +226,16 @@ Map<String, Object?> billEnvelope({String name = 'Rent'}) => {
   },
 };
 
-Map<String, Object?> piggyEnvelope({String name = 'New Laptop'}) => {
+Map<String, Object?> piggyEnvelope({
+  String name = 'New Laptop',
+  String currentAmount = '100.00',
+}) => {
   'data': {
     'id': '4',
     'attributes': {
       'name': name,
       'target_amount': '2500.00',
-      'current_amount': '100.00',
+      'current_amount': currentAmount,
       'currency_code': 'EUR',
       'currency_symbol': '€',
       'start_date': '2026-01-01T00:00:00+00:00',
@@ -529,7 +538,12 @@ MockClient fireflyMockClient({
   bool usersReadable = true,
   bool collidingNames = false,
   bool heavySpending = false,
+  String piggyCurrentAmount = '100.00',
   Map<String, Map<String, Object?>> transactionOverrides = const {},
+
+  /// The liability accounts Firefly answers with. The default is one card with
+  /// no interest rate.
+  Map<String, Object?>? liabilityAccounts,
   List<Uri>? record,
   List<String>? recordBodies,
   Set<String> failingExports = const {},
@@ -681,7 +695,7 @@ MockClient fireflyMockClient({
     }
     if (path == '/api/v1/accounts' &&
         request.url.queryParameters['type'] == 'liability') {
-      return jsonHttpResponse(liabilityAccountsBody());
+      return jsonHttpResponse(liabilityAccounts ?? liabilityAccountsBody());
     }
     if (path == '/api/v1/accounts' &&
         request.url.queryParameters['type'] == 'expense') {
@@ -833,7 +847,7 @@ MockClient fireflyMockClient({
         return jsonHttpResponse(piggyEnvelope(), status: 201);
       }
       return jsonHttpResponse({
-        'data': [piggyEnvelope()['data']],
+        'data': [piggyEnvelope(currentAmount: piggyCurrentAmount)['data']],
       });
     }
     if (path.startsWith('/api/v1/piggy-banks/')) {

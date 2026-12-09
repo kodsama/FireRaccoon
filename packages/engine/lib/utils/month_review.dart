@@ -104,13 +104,9 @@ double _median(List<double> values) {
 List<Transaction> uncategorisedInMonth(
   List<Transaction> transactions,
   DateTime month,
-) => [
-  for (final t in transactions)
-    if ((t.type == 'withdrawal' || t.type == 'deposit') &&
-        _inMonth(t.date, month) &&
-        hasMissingFields(t, fields: const {TransactionField.category}))
-      t,
-];
+) => uncategorisedTransactions(
+  transactions.where((t) => _inMonth(t.date, month)),
+);
 
 /// Budgets that had a limit for the month, split by whether spending stayed
 /// inside it. A budget with no limit has nothing to hold to and is not counted.
@@ -204,3 +200,101 @@ ReviewStatus budgetStatus(BudgetOutcome outcome) =>
 
 ReviewStatus netWorthStatus(double change) =>
     change < 0 ? ReviewStatus.attention : ReviewStatus.clear;
+
+/// Where the review's transactions start: the month, the usual before it, and
+/// the earlier activity the month-end balances are rewound over.
+DateTime monthReviewWindowStart(DateTime month) =>
+    DateTime(month.year, month.month - kUnusualLookbackMonths - 1);
+
+/// An asset account's statement check: its ledger balance at month end against
+/// the statement balance typed in, if any.
+class BankCheck {
+  const BankCheck({
+    required this.account,
+    required this.expected,
+    required this.result,
+  });
+
+  final Account account;
+  final double expected;
+  final BalanceCheckResult result;
+}
+
+/// Every check the month review shows, each with the state it reads.
+class MonthReviewSummary {
+  const MonthReviewSummary({
+    required this.bank,
+    required this.bankState,
+    required this.uncategorised,
+    required this.unusual,
+    required this.budgets,
+    required this.budgetsState,
+    required this.netWorthChange,
+    required this.netWorthState,
+  });
+
+  final List<BankCheck> bank;
+  final ReviewStatus bankState;
+  final List<Transaction> uncategorised;
+  final List<UnusualSpend> unusual;
+
+  /// Null until the month's budgets have loaded.
+  final BudgetOutcome? budgets;
+  final ReviewStatus budgetsState;
+  final double netWorthChange;
+  final ReviewStatus netWorthState;
+
+  ReviewStatus get uncategorisedState => flagStatus(uncategorised.length);
+  ReviewStatus get unusualState => flagStatus(unusual.length);
+
+  int get bankMismatches =>
+      bank.where((c) => c.result is BalanceCheckMismatch).length;
+
+  int get bankUnread => bank
+      .where(
+        (c) =>
+            c.result is BalanceCheckNoInput ||
+            c.result is BalanceCheckInvalidInput,
+      )
+      .length;
+}
+
+/// The month review for [month] over [accounts] (the accounts the person owns)
+/// and [transactions] from [monthReviewWindowStart]. [statementBalances] is the
+/// text typed per account id; [budgets] is null while they are still loading.
+MonthReviewSummary monthReviewSummary({
+  required DateTime month,
+  required List<Account> accounts,
+  required List<Transaction> transactions,
+  required Map<String, String> statementBalances,
+  required BudgetOutcome? budgets,
+}) {
+  final endBalances = balancesAtMonthEnd(accounts, transactions, month);
+  final bank = <BankCheck>[];
+  for (final account in assetAccounts(accounts)) {
+    final expected = endBalances[account.id] ?? account.currentBalance;
+    bank.add(
+      BankCheck(
+        account: account,
+        expected: expected,
+        result: compareBalances(
+          expected: expected,
+          enteredText: statementBalances[account.id],
+        ),
+      ),
+    );
+  }
+  final netWorthChange = netWorthChangeInMonth(accounts, transactions, month);
+  return MonthReviewSummary(
+    bank: bank,
+    bankState: bankMatchStatus(bank.map((c) => c.result)),
+    uncategorised: uncategorisedInMonth(transactions, month),
+    unusual: unusualSpending(transactions, month),
+    budgets: budgets,
+    budgetsState: budgets == null
+        ? ReviewStatus.pending
+        : budgetStatus(budgets),
+    netWorthChange: netWorthChange,
+    netWorthState: netWorthStatus(netWorthChange),
+  );
+}

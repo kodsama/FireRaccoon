@@ -300,7 +300,7 @@ class _LiabilityCardState extends State<LiabilityCard> {
     final colors = context.colors;
     final l10n = context.l10n;
     final base = baselinePayment(_owed, rate);
-    final plain = payoff(_owed, rate, base);
+    final plain = steadyPayoff(_owed, rate);
     final plan = payoff(_owed, rate, base + _extra);
     final step = _step;
     final labelStyle = TextStyle(

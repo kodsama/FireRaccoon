@@ -346,3 +346,78 @@ BudgetPace budgetPace({
     status: status,
   );
 }
+
+/// Each budget's figures for one window, keyed by budget id.
+typedef BudgetMetricsMap = Map<String, BudgetPeriodMetrics>;
+
+/// The figures for every budget over [range], the window a screen shows.
+///
+/// Firefly computes `spent` only when both bounds are present, so an open end
+/// is filled in. A budget kept over a longer period than the window (a yearly
+/// budget viewed by month) is asked about its own period instead, or Firefly
+/// answers for a twelfth of a year. [loadBudgets] fetches for a window, or the
+/// whole ledger when the window is null. Requests are grouped by window, so
+/// this is one fetch per distinct cadence rather than one per budget.
+Future<BudgetMetricsMap> budgetPeriodMetricsFor({
+  required DateRangeBounds range,
+  required DateTime now,
+  required Future<List<Budget>> Function(DateRangeBounds? window) loadBudgets,
+}) async {
+  final hasRange = range.start != null || range.end != null;
+  final start = range.start ?? DateTime(2000, 1, 1);
+  final end = range.end ?? DateTime(now.year, now.month, now.day + 2);
+  final viewed = DateRangeBounds(start: start, end: end);
+  final budgets = await loadBudgets(hasRange ? viewed : null);
+
+  final widened = <String, DateRangeBounds>{};
+  for (final budget in budgets) {
+    final coverage = budgetCoverageRange(
+      budgetPeriod: budget.autoBudgetPeriod,
+      viewingRange: viewed,
+    );
+    if (coverage.start != viewed.start || coverage.end != viewed.end) {
+      widened['${coverage.start}|${coverage.end}'] = coverage;
+    }
+  }
+
+  final byWindow = <String, List<Budget>>{};
+  for (final entry in widened.entries) {
+    byWindow[entry.key] = await loadBudgets(entry.value);
+  }
+
+  return {
+    for (final budget in budgets)
+      budget.id: _budgetMetricsFor(
+        budget: budget,
+        viewed: viewed,
+        byWindow: byWindow,
+      ),
+  };
+}
+
+/// The figures for one budget, over whichever window covers its own period.
+BudgetPeriodMetrics _budgetMetricsFor({
+  required Budget budget,
+  required DateRangeBounds viewed,
+  required Map<String, List<Budget>> byWindow,
+}) {
+  final coverage = budgetCoverageRange(
+    budgetPeriod: budget.autoBudgetPeriod,
+    viewingRange: viewed,
+  );
+  final widened = coverage.start != viewed.start || coverage.end != viewed.end;
+  final source = widened
+      ? (byWindow['${coverage.start}|${coverage.end}'] ?? const <Budget>[])
+            .where((other) => other.id == budget.id)
+            .firstOrNull
+      : budget;
+
+  return BudgetPeriodMetrics(
+    spent: (source ?? budget).spent,
+    periodLimit: aggregateBudgetLimit(
+      perPeriodAmount: budget.autoBudgetAmount,
+      budgetPeriod: budget.autoBudgetPeriod,
+      viewingRange: coverage,
+    ),
+  );
+}

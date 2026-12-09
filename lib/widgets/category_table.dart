@@ -118,15 +118,6 @@ Map<String, double> categoryMonthlyBudgetsFor(
   return monthly;
 }
 
-/// Transactions that spend or earn money but name no category.
-int uncategorisedCount(Iterable<Transaction> transactions) => transactions
-    .where(
-      (t) =>
-          (t.type == 'withdrawal' || t.type == 'deposit') &&
-          hasMissingFields(t, fields: const {TransactionField.category}),
-    )
-    .length;
-
 /// Categories split into Money out and Money in, each row showing this
 /// month so far and the usual month, with the row's own actions at the end.
 class CategoryTable extends StatelessWidget {

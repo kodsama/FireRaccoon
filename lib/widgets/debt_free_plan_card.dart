@@ -32,32 +32,9 @@ class _DebtFreePlanCardState extends ConsumerState<DebtFreePlanCard> {
   /// Bumped on reset so the field takes the suggested amount again.
   int _fieldRevision = 0;
 
-  List<Account> get _open => [
-    for (final a in widget.accounts)
-      if (a.active && a.currentBalance.abs() > 0) a,
-  ];
-
-  static double _monthlyRate(Account a) =>
-      (a.interest ?? 0) > 0 ? monthlyRate(a.interest!, a.interestPeriod) : 0;
-
-  static DebtPlanDebt _planDebt(Account a, double usualPayment) {
-    final balance = a.currentBalance.abs();
-    final rate = _monthlyRate(a);
-    return DebtPlanDebt(
-      id: a.id,
-      balance: balance,
-      monthlyRate: rate,
-      minimumPayment: minimumPaymentFor(
-        usualPayment: usualPayment,
-        balance: balance,
-        monthlyRate: rate,
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    final open = _open;
+    final open = debtPlanAccounts(widget.accounts);
     if (open.isEmpty) return const SizedBox.shrink();
 
     final usual = {
@@ -68,33 +45,24 @@ class _DebtFreePlanCardState extends ConsumerState<DebtFreePlanCard> {
       return _shell(child: const Center(child: CircularProgressIndicator()));
     }
 
-    final debts = [for (final a in open) _planDebt(a, usual[a.id]?.value ?? 0)];
-    final minimums = debts.fold(0.0, (sum, d) => sum + d.minimumPayment);
-    final suggested = minimums.ceil();
-    final budget = _budget ?? suggested;
-    final avalanche = planDebtFree(
-      debts: debts,
-      budget: budget.toDouble(),
-      strategy: DebtStrategy.avalanche,
+    final plan = debtFreeOverview(
+      debts: [
+        for (final a in open)
+          debtPlanDebt(a, usualPayment: usual[a.id]?.value ?? 0),
+      ],
+      budget: _budget,
     );
-    final snowball = planDebtFree(
-      debts: debts,
-      budget: budget.toDouble(),
-      strategy: DebtStrategy.snowball,
-    );
+    final minimums = plan.minimums;
+    final suggested = plan.suggestedBudget;
+    final budget = plan.budget;
+    final avalanche = plan.avalanche;
+    final snowball = plan.snowball;
+    final recommended = plan.recommended;
+    final single = !plan.compares;
     final unrated = [
       for (final a in open)
-        if ((a.interest ?? 0) <= 0) a,
+        if (plan.unratedIds.contains(a.id)) a,
     ];
-    // Without every rate the interest is unknown and both strategies tie, so
-    // comparing them would only mislead.
-    final single =
-        unrated.isNotEmpty ||
-        (avalanche.months == snowball.months &&
-            avalanche.totalInterest == snowball.totalInterest);
-    final recommended = single
-        ? null
-        : recommendedStrategy(avalanche: avalanche, snowball: snowball);
     final symbol = open.first.currencySymbol;
     final l10n = context.l10n;
     final textTheme = context.textTheme;

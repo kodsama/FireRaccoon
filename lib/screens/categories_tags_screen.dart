@@ -150,7 +150,7 @@ class CategoriesTagsScreen extends ConsumerWidget {
                   }
                   final all = ref.watch(transactionsProvider).value ?? const [];
                   final budgets = ref.watch(budgetsProvider).value ?? const [];
-                  final missing = uncategorisedCount(all);
+                  final missing = uncategorisedTransactions(all).length;
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
