@@ -6,27 +6,26 @@ import 'package:fireraccoon/theme/app_theme.dart';
 import 'package:fireraccoon/widgets/prognosis_band_chart.dart';
 
 void main() {
-  test(
-    'computePrognosisChartBounds does not force zero for distant values',
-    () {
-      final bounds = computePrognosisChartBounds([
-        PrognosisBalancePoint(
-          date: DateTime(2026, 7, 1),
-          expected: 10000,
-          pessimistic: 9800,
-          optimistic: 10200,
-        ),
-        PrognosisBalancePoint(
-          date: DateTime(2026, 7, 15),
-          expected: 10400,
-          pessimistic: 10200,
-          optimistic: 10600,
-        ),
-      ]);
+  test('computePrognosisChartBounds shows zero even for distant values', () {
+    final bounds = computePrognosisChartBounds([
+      PrognosisBalancePoint(
+        date: DateTime(2026, 7, 1),
+        expected: 10000,
+        pessimistic: 9800,
+        optimistic: 10200,
+      ),
+      PrognosisBalancePoint(
+        date: DateTime(2026, 7, 15),
+        expected: 10400,
+        pessimistic: 10200,
+        optimistic: 10600,
+      ),
+    ]);
 
-      expect(bounds.min, greaterThan(0));
-    },
-  );
+    // Without zero on the plot nothing says what the line is measured from.
+    expect(bounds.min, lessThan(0));
+    expect(bounds.max, greaterThan(10600));
+  });
 
   testWidgets('PrognosisBandChart renders chart for multi-point timeline', (
     tester,

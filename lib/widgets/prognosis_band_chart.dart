@@ -98,17 +98,8 @@ class PrognosisBandChart extends StatelessWidget {
   minV -= pad;
   maxV += pad;
 
-  // Keep 0 visible only when it's near the projected value range;
-  // forcing it for high-balance accounts flattens meaningful variation.
-  final nearZeroWindow = max(maxV.abs(), minV.abs()) * 0.2;
-  final zeroNearby =
-      minV.abs() <= nearZeroWindow || maxV.abs() <= nearZeroWindow;
-  if (zeroNearby) {
-    minV = min(minV, 0);
-    maxV = max(maxV, 0);
-  }
-
-  return (min: minV, max: maxV);
+  final bounds = boundsWithZero(minV, maxV);
+  return (min: bounds.low, max: bounds.high);
 }
 
 class _PrognosisBandPainter extends CustomPainter {
