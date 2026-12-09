@@ -5235,6 +5235,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get debtFreeAddRate => '利率を入力してください';
 
   @override
+  String get debtFreeInterestUnknown => '不明';
+
+  @override
+  String debtFreeNeedsRate(String debts) {
+    return '正確な完済日と利息総額を出すには、$debtsの利率を入力してください。';
+  }
+
+  @override
   String get debtFreeBelowMinimums => 'この予算では最低返済額をまかなえないため、完済できません。';
 
   @override

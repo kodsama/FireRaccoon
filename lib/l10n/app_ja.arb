@@ -2649,6 +2649,15 @@
   "debtFreeInterest": "利息の合計",
   "debtFreeDebtsTitle": "借入",
   "debtFreeAddRate": "利率を入力してください",
+  "debtFreeInterestUnknown": "不明",
+  "debtFreeNeedsRate": "正確な完済日と利息総額を出すには、{debts}の利率を入力してください。",
+  "@debtFreeNeedsRate": {
+    "placeholders": {
+      "debts": {
+        "type": "String"
+      }
+    }
+  },
   "debtFreeBelowMinimums": "この予算では最低返済額をまかなえないため、完済できません。",
   "liabilityFixedRateEnds": "固定金利は{date}に終了",
   "liabilityFixedRatePayment": "現在は月{now}。その後{rate}なら月{after}({change})。",

@@ -5419,6 +5419,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get debtFreeAddRate => 'Add an interest rate';
 
   @override
+  String get debtFreeInterestUnknown => 'Unknown';
+
+  @override
+  String debtFreeNeedsRate(String debts) {
+    return 'Add an interest rate to $debts for a real date and total interest.';
+  }
+
+  @override
   String get debtFreeBelowMinimums =>
       'This budget does not cover every minimum payment, so the debts are never cleared.';
 

@@ -5218,6 +5218,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get debtFreeAddRate => '添加利率';
 
   @override
+  String get debtFreeInterestUnknown => '未知';
+
+  @override
+  String debtFreeNeedsRate(String debts) {
+    return '请为$debts添加利率，以获得准确的日期和利息总额。';
+  }
+
+  @override
   String get debtFreeBelowMinimums => '此预算无法覆盖所有最低还款额，因此债务永远无法还清。';
 
   @override

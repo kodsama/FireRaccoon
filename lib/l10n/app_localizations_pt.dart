@@ -5447,6 +5447,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get debtFreeAddRate => 'Informe uma taxa de juros';
 
   @override
+  String get debtFreeInterestUnknown => 'Desconhecido';
+
+  @override
+  String debtFreeNeedsRate(String debts) {
+    return 'Informe uma taxa de juros para $debts para obter uma data real e o total de juros.';
+  }
+
+  @override
   String get debtFreeBelowMinimums =>
       'Este orçamento não cobre todos os pagamentos mínimos, então as dívidas nunca serão quitadas.';
 

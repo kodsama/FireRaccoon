@@ -9304,6 +9304,18 @@ abstract class AppLocalizations {
   /// **'Add an interest rate'**
   String get debtFreeAddRate;
 
+  /// No description provided for @debtFreeInterestUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get debtFreeInterestUnknown;
+
+  /// No description provided for @debtFreeNeedsRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an interest rate to {debts} for a real date and total interest.'**
+  String debtFreeNeedsRate(String debts);
+
   /// No description provided for @debtFreeBelowMinimums.
   ///
   /// In en, this message translates to:
