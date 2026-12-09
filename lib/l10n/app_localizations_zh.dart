@@ -2486,6 +2486,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get budgetNeverOverThisYear => '今年从未超支';
 
   @override
+  String get budgetOverThisYear => '今年超支';
+
+  @override
+  String budgetMonthAverage(String amount, int above, int months) {
+    return '月均 $amount，$months 个月中有 $above 个月高于均值';
+  }
+
+  @override
   String get budgetMonthBarsTitle => '今年每月与限额对比';
 
   @override

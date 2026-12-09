@@ -1263,6 +1263,21 @@
     }
   },
   "budgetNeverOverThisYear": "Aldrig över i år",
+  "budgetOverThisYear": "Över i år",
+  "budgetMonthAverage": "Snitt {amount} i månaden, {above} av {months} månader över snittet",
+  "@budgetMonthAverage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "above": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
   "budgetMonthBarsTitle": "Varje månad i år, mot gränsen",
   "budgetMonthBarsLimitNote": "Strecket på varje stapel är månadens gräns.",
   "budgetMonthBarTooltip": "{month}: {spent} av {limit}",

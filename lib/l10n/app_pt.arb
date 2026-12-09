@@ -1263,6 +1263,21 @@
     }
   },
   "budgetNeverOverThisYear": "Nunca acima este ano",
+  "budgetOverThisYear": "Acima este ano",
+  "budgetMonthAverage": "Média de {amount} por mês, {above} de {months} meses acima",
+  "@budgetMonthAverage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "above": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
   "budgetMonthBarsTitle": "Cada mês do ano, em relação ao limite",
   "budgetMonthBarsLimitNote": "A marca em cada barra é o limite daquele mês.",
   "budgetMonthBarTooltip": "{month}: {spent} de {limit}",

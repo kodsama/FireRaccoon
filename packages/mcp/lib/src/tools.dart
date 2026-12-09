@@ -6706,21 +6706,20 @@ List<McpTool> buildTools({
         final transactions = await api.getTransactions(
           start: monthReviewWindowStart(month),
         );
-        final metrics = await budgetPeriodMetricsFor(
-          range: PeriodSelection.custom(
-            from: DateTime(month.year, month.month),
-            to: DateTime(month.year, month.month + 1, 0),
-          ).range(reference: now),
-          now: now,
-          loadBudgets: (window) =>
-              api.getBudgets(start: window?.start, end: window?.end),
+        final monthRange = PeriodSelection.custom(
+          from: DateTime(month.year, month.month),
+          to: DateTime(month.year, month.month + 1, 0),
+        ).range(reference: now);
+        final budgetReads = await api.getBudgets(
+          start: monthRange.start,
+          end: monthRange.end,
         );
         final review = monthReviewSummary(
           month: month,
           accounts: accounts,
           transactions: transactions,
           statementBalances: statementBalances,
-          budgets: budgetOutcome(metrics.values),
+          budgets: budgetOutcome(budgetMonthMetrics(budgetReads)),
         );
         final budgets = review.budgets;
         return {

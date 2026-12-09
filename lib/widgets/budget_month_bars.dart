@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,14 +9,14 @@ import '../l10n/l10n_extensions.dart';
 import '../providers/budget_year_providers.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../utils/budget_year.dart';
 import '../utils/locale_formatting.dart';
 
 const double _barAreaHeight = 120;
 
-/// One column per month of this year: spent as a bar, the month's limit as a
-/// tick across it. The running month is outlined, not coloured, since it has
-/// not finished.
+/// One column per month of this year: spent as a bar, the month's share of the
+/// limit as a tick across it, and the average of the finished months as a
+/// dashed line. The running month is outlined, not coloured, since it has not
+/// finished.
 class BudgetMonthBars extends ConsumerWidget {
   const BudgetMonthBars({
     super.key,
@@ -34,12 +35,14 @@ class BudgetMonthBars extends ConsumerWidget {
     final l10n = context.l10n;
     final format = ref.watch(localeFormattingProvider);
     final months = year.monthsOf(budgetId);
+    final average = year.averageFor(budgetId);
 
     var top = 0.0;
     for (final figures in months) {
       if (figures == null) continue;
       top = math.max(top, math.max(figures.spent, figures.limit));
     }
+    if (average != null) top = math.max(top, average.spent);
     // Headroom above the tallest figure, so it does not touch the top edge.
     top = top > 0 ? top * 1.05 : 1;
 
@@ -57,24 +60,41 @@ class BudgetMonthBars extends ConsumerWidget {
         const SizedBox(height: 10),
         SizedBox(
           height: _barAreaHeight,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
+          child: Stack(
             children: [
-              for (var index = 0; index < 12; index++)
-                Expanded(
-                  child: _MonthColumn(
-                    figures: months.length > index ? months[index] : null,
-                    isCurrent: index == year.currentMonth - 1,
-                    isFuture: index >= year.currentMonth,
-                    top: top,
-                    tooltip: _tooltip(
-                      l10n: l10n,
-                      format: format,
-                      monthName: format.formatShortMonth(
-                        DateTime(year.year, index + 1),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  for (var index = 0; index < 12; index++)
+                    Expanded(
+                      child: _MonthColumn(
+                        figures: months.length > index ? months[index] : null,
+                        isCurrent: index == year.currentMonth - 1,
+                        isFuture: index >= year.currentMonth,
+                        top: top,
+                        tooltip: _tooltip(
+                          l10n: l10n,
+                          format: format,
+                          monthName: format.formatShortMonth(
+                            DateTime(year.year, index + 1),
+                          ),
+                          figures: months.length > index ? months[index] : null,
+                        ),
                       ),
-                      figures: months.length > index ? months[index] : null,
                     ),
+                ],
+              ),
+              if (average != null)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: math.min(
+                    math.max(average.spent / top * _barAreaHeight - 0.75, 0),
+                    _barAreaHeight - 1.5,
+                  ),
+                  height: 1.5,
+                  child: CustomPaint(
+                    painter: _DashedLinePainter(color: colors.text),
                   ),
                 ),
             ],
@@ -96,6 +116,21 @@ class BudgetMonthBars extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 8),
+        if (average != null) ...[
+          Text(
+            l10n.budgetMonthAverage(
+              format.formatMoney(average.spent, currencySymbol),
+              average.above,
+              average.months,
+            ),
+            style: TextStyle(
+              color: colors.text,
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 4),
+        ],
         Text(
           l10n.budgetMonthBarsLimitNote,
           style: TextStyle(color: colors.text3, fontSize: 12),
@@ -198,4 +233,29 @@ class _MonthColumn extends StatelessWidget {
       null => colors.trackStrong,
     };
   }
+}
+
+class _DashedLinePainter extends CustomPainter {
+  const _DashedLinePainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = size.height;
+    final y = size.height / 2;
+    for (var x = 0.0; x < size.width; x += 7) {
+      canvas.drawLine(
+        Offset(x, y),
+        Offset(math.min(x + 4, size.width), y),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedLinePainter oldDelegate) =>
+      oldDelegate.color != color;
 }

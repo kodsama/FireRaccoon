@@ -148,4 +148,124 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('a yearly budget shows its own months and the average', (
+    tester,
+  ) async {
+    _useSize(tester, const Size(1440, 900));
+
+    await _pump(
+      tester,
+      const BudgetMonthBars(budgetId: 'holidays', currencySymbol: 'kr'),
+      year: _yearlyHolidaysYear(),
+    );
+
+    // Eight finished months averaging 6,221 with two of them above it.
+    expect(find.textContaining('months above'), findsOneWidget);
+    expect(find.textContaining('2 of 8 months above'), findsOneWidget);
+    // Each month is measured against its share, not the whole year.
+    final tooltips = [
+      for (final tooltip in tester.widgetList<Tooltip>(find.byType(Tooltip)))
+        tooltip.message ?? '',
+    ];
+    expect(tooltips, hasLength(9));
+    final limits = {for (final m in tooltips) m.split(' of ').last};
+    expect(limits, hasLength(1));
+    expect(limits.single.contains('300'), isFalse);
+    expect(tooltips.where((m) => m.startsWith('Feb:')), hasLength(1));
+    expect(tooltips.toSet(), hasLength(9));
+  });
+
+  testWidgets('a yearly budget is judged over the year, not month by month', (
+    tester,
+  ) async {
+    _useSize(tester, const Size(390, 844));
+
+    await _pump(
+      tester,
+      const BudgetOverLine(budgetId: 'holidays'),
+      year: _yearlyHolidaysYear(),
+    );
+
+    expect(find.text('Never over this year'), findsOneWidget);
+    expect(find.textContaining('Over in'), findsNothing);
+  });
+
+  testWidgets('a yearly budget past its limit for the year says so', (
+    tester,
+  ) async {
+    _useSize(tester, const Size(390, 844));
+
+    await _pump(
+      tester,
+      const BudgetOverLine(budgetId: 'holidays'),
+      year: BudgetYear(
+        year: 2026,
+        currentMonth: 9,
+        byBudget: {
+          'holidays': [
+            for (var index = 0; index < 12; index++)
+              index < 8
+                  ? const BudgetMonthFigures(spent: 30000, limit: 25000)
+                  : null,
+          ],
+        },
+        periods: const {'holidays': AutoBudgetPeriod.yearly},
+      ),
+    );
+
+    expect(find.text('Over this year'), findsOneWidget);
+  });
+
+  testWidgets('a yearly budget with no months read shows no line', (
+    tester,
+  ) async {
+    _useSize(tester, const Size(390, 844));
+
+    await _pump(
+      tester,
+      const BudgetOverLine(budgetId: 'unknown'),
+      year: BudgetYear(
+        year: 2026,
+        currentMonth: 9,
+        byBudget: const {},
+        periods: const {'unknown': AutoBudgetPeriod.yearly},
+      ),
+    );
+
+    expect(find.textContaining('this year'), findsNothing);
+  });
+
+  testWidgets('a budget with no finished month has no average line', (
+    tester,
+  ) async {
+    _useSize(tester, const Size(1440, 900));
+
+    await _pump(
+      tester,
+      const BudgetMonthBars(budgetId: 'unknown', currencySymbol: 'kr'),
+    );
+
+    expect(find.textContaining('months above'), findsNothing);
+  });
+}
+
+/// Holidays is a yearly budget of 300,000, so each month's share is 25,000.
+/// Its eight finished months spend unevenly: 100, 9,000, nothing, 250, 40,000,
+/// 300, nothing and 120. September is running.
+BudgetYear _yearlyHolidaysYear() {
+  const spent = <double>[100, 9000, 0, 250, 40000, 300, 0, 120];
+  return BudgetYear(
+    year: 2026,
+    currentMonth: 9,
+    byBudget: {
+      'holidays': [
+        for (final amount in spent)
+          BudgetMonthFigures(spent: amount, limit: 25000),
+        const BudgetMonthFigures(spent: 800, limit: 25000),
+        ...List<BudgetMonthFigures?>.filled(3, null),
+      ],
+    },
+    periods: const {'holidays': AutoBudgetPeriod.yearly},
+  );
 }
