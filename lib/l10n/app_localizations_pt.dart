@@ -5950,7 +5950,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get wealthChartTitle => 'Patrimônio líquido ao longo do tempo';
 
   @override
-  String get wealthMoveTitle => 'Poupado versus mercado';
+  String get wealthMoveTitle => 'O que mexeu no seu património';
+
+  @override
+  String get wealthMoveIntro =>
+      'A variação de cada mês, dividida entre o dinheiro poupado dos rendimentos depois das despesas e as variações de preço dos investimentos. Escolha um mês para ver os valores.';
 
   @override
   String wealthChangeOverPeriod(String amount) {
@@ -5960,11 +5964,13 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String wealthMoveSentence(
     String change,
+    String start,
+    String end,
     String month,
     String saved,
     String market,
   ) {
-    return '$change em $month. Dinheiro que entrou e saiu: $saved. Mercado: $market.';
+    return '$month: património $change, de $start para $end. Poupado dos rendimentos: $saved. Mercado: $market.';
   }
 
   @override
@@ -5983,16 +5989,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get wealthLegendDebts => 'Dívidas';
 
   @override
-  String get wealthWaterfallStart => 'Início';
+  String get wealthMoveKept => 'Poupado dos rendimentos';
 
   @override
-  String get wealthWaterfallSaved => 'Poupado';
-
-  @override
-  String get wealthWaterfallMarket => 'Mercado';
-
-  @override
-  String get wealthWaterfallNow => 'Agora';
+  String get wealthMoveMarket => 'Mercado';
 
   @override
   String get wealthNoHistory =>

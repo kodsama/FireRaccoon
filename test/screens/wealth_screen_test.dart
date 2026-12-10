@@ -19,9 +19,32 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('wealth-stack-chart')), findsOneWidget);
-    expect(find.byKey(const Key('wealth-waterfall')), findsOneWidget);
-    expect(find.textContaining('Money in and out'), findsOneWidget);
+    expect(find.byKey(const Key('wealth-move-0')), findsOneWidget);
+    expect(find.textContaining('Kept from income:'), findsOneWidget);
     expect(find.textContaining('Market:'), findsOneWidget);
+  });
+
+  testWidgets('tapping a month spells out that month', (tester) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const WealthScreen(),
+        prefsValues: const {
+          'isRaccoonMode': false,
+          'defaultDashboardPeriod': 'thisYear',
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    String sentence() =>
+        tester.widget<Text>(find.textContaining('Kept from income:')).data!;
+    final latest = sentence();
+    await tester.tap(find.byKey(const Key('wealth-move-0')));
+    await tester.pump();
+
+    expect(sentence(), isNot(latest));
   });
 
   testWidgets('says so when there is no balance history to chart', (

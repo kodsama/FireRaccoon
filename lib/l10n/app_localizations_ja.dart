@@ -5711,7 +5711,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wealthChartTitle => '純資産の推移';
 
   @override
-  String get wealthMoveTitle => '貯金と市場';
+  String get wealthMoveTitle => '純資産を動かしたもの';
+
+  @override
+  String get wealthMoveIntro =>
+      '各月の変化を、支出後に収入から残ったお金と、投資の値動きに分けて表示します。月を選ぶと詳細を表示します。';
 
   @override
   String wealthChangeOverPeriod(String amount) {
@@ -5721,11 +5725,13 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String wealthMoveSentence(
     String change,
+    String start,
+    String end,
     String month,
     String saved,
     String market,
   ) {
-    return '$monthは$change。入出金：$saved。市場：$market。';
+    return '$month：純資産 $change（$start から $end）。収入から残った額：$saved。市場：$market。';
   }
 
   @override
@@ -5744,16 +5750,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wealthLegendDebts => '負債';
 
   @override
-  String get wealthWaterfallStart => '開始';
+  String get wealthMoveKept => '収入から残った額';
 
   @override
-  String get wealthWaterfallSaved => '貯金';
-
-  @override
-  String get wealthWaterfallMarket => '市場';
-
-  @override
-  String get wealthWaterfallNow => '現在';
+  String get wealthMoveMarket => '市場';
 
   @override
   String get wealthNoHistory => 'この期間の残高履歴はまだ十分ではありません。';

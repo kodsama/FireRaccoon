@@ -1,7 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
+import 'chart_zero_line.dart';
 
 /// fl_chart fills each line down to one fixed baseline, so it cannot stack
 /// bands that sit on a moving base. The bands are painted directly instead.
@@ -202,134 +205,89 @@ class _Layer {
   _Layer({required this.lower, required this.upper});
 }
 
-/// Room above the tallest bar for its amount.
-const _waterfallAmountRoom = 20.0;
-
-/// The four bar rectangles of [move] inside [size]. The y axis covers only the
-/// levels the bars reach, padded, so a move that is tiny next to the totals
-/// still shows. Start and end rise from the bottom edge, truncated.
-@visibleForTesting
-List<Rect> waterfallRects(MonthMove move, Size size) {
-  final afterSaving = move.start + move.saved;
-  final levels = [move.start, afterSaving, move.end];
-  final low = levels.reduce((a, b) => a < b ? a : b);
-  final high = levels.reduce((a, b) => a > b ? a : b);
-  final range = high - low;
-  final pad = range == 0
-      ? (high.abs() * 0.05).clamp(1.0, double.infinity)
-      : range * 0.25;
-  final floor = low - pad;
-  final span = high + pad - floor;
-  final plotTop = _waterfallAmountRoom;
-  final plotHeight = size.height - plotTop;
-  double yAt(double value) =>
-      plotTop + plotHeight - (value - floor) / span * plotHeight;
-
-  final slot = size.width / 4;
-  final barWidth = slot * 0.6;
-  Rect bar(int i, double from, double to) {
-    final top = yAt(from > to ? from : to);
-    final bottom = yAt(from < to ? from : to);
-    // A move of zero would otherwise vanish.
-    final height = (bottom - top) < 2 ? 2.0 : bottom - top;
-    final left = slot * i + (slot - barWidth) / 2;
-    return Rect.fromLTWH(left, bottom - height, barWidth, height);
-  }
-
-  return [
-    bar(0, floor, move.start),
-    bar(1, move.start, afterSaving),
-    bar(2, afterSaving, move.end),
-    bar(3, floor, move.end),
-  ];
-}
-
-/// One month's move as four columns: where it started, what was saved, what
-/// the market added, and where it ended. Each bar carries its amount.
-class WealthWaterfall extends StatelessWidget {
-  final MonthMove move;
-  final List<String> labels;
+/// Each month's change as two bars from a dashed zero line: what was kept
+/// from income and what the market moved. A bar above the line added to net
+/// worth, one below took from it. Tapping a month picks it.
+class WealthMoveBars extends StatelessWidget {
+  final List<({DateTime month, MonthMove move})> moves;
+  final int selected;
+  final ValueChanged<int> onSelect;
+  final String Function(DateTime month) labelFor;
   final AppColors colors;
   final double height;
-  final String Function(double) formatAmount;
-  final String Function(double) formatSignedAmount;
 
-  const WealthWaterfall({
+  const WealthMoveBars({
     super.key,
-    required this.move,
-    required this.labels,
+    required this.moves,
+    required this.selected,
+    required this.onSelect,
+    required this.labelFor,
     required this.colors,
-    required this.formatAmount,
-    required this.formatSignedAmount,
-    this.height = 180,
-  }) : assert(labels.length == 4);
+    this.height = 160,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final barColors = [
-      colors.chartLine,
-      move.saved >= 0 ? colors.moneyKept : colors.moneyOut,
-      move.market >= 0 ? colors.moneyIn : colors.danger,
-      colors.chartLine,
-    ];
-    final amounts = [
-      formatAmount(move.start),
-      formatSignedAmount(move.saved),
-      formatSignedAmount(move.market),
-      formatAmount(move.end),
-    ];
-
-    final labelStyle = TextStyle(fontSize: 12, color: colors.text2);
+    // A long window would crowd the axis, so only every few months is named.
+    final labelEvery = (moves.length / 12).ceil().clamp(1, moves.length);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SizedBox(
-          key: const Key('wealth-waterfall'),
           height: height,
-          child: LayoutBuilder(
-            builder: (context, box) {
-              final rects = waterfallRects(move, Size(box.maxWidth, height));
-              return Stack(
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: CustomPaint(
+                  painter: _MovePainter(
+                    moves: [for (final entry in moves) entry.move],
+                    selected: selected,
+                    colors: colors,
+                  ),
+                ),
+              ),
+              Row(
                 children: [
-                  for (var i = 0; i < 4; i++) ...[
-                    Positioned.fromRect(
-                      rect: rects[i],
-                      child: DecoratedBox(
-                        key: Key('wealth-waterfall-bar-$i'),
-                        decoration: BoxDecoration(color: barColors[i]),
-                      ),
-                    ),
-                    Positioned(
-                      left: rects[i].center.dx - box.maxWidth / 8,
-                      width: box.maxWidth / 4,
-                      top: rects[i].top - 18,
-                      child: Text(
-                        amounts[i],
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: colors.text,
+                  for (var i = 0; i < moves.length; i++)
+                    Expanded(
+                      child: Semantics(
+                        button: true,
+                        selected: i == selected,
+                        label: labelFor(moves[i].month),
+                        child: MouseRegion(
+                          cursor: SystemMouseCursors.click,
+                          child: GestureDetector(
+                            key: Key('wealth-move-$i'),
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () => onSelect(i),
+                          ),
                         ),
                       ),
                     ),
-                  ],
                 ],
-              );
-            },
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 6),
         Row(
           children: [
-            for (final label in labels)
+            for (var i = 0; i < moves.length; i++)
               Expanded(
-                child: Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: labelStyle,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    i % labelEvery == 0 || i == selected
+                        ? labelFor(moves[i].month)
+                        : '',
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: i == selected ? colors.text : colors.text3,
+                      fontWeight: i == selected
+                          ? FontWeight.w600
+                          : FontWeight.normal,
+                    ),
+                  ),
                 ),
               ),
           ],
@@ -337,4 +295,76 @@ class WealthWaterfall extends StatelessWidget {
       ],
     );
   }
+}
+
+class _MovePainter extends CustomPainter {
+  final List<MonthMove> moves;
+  final int selected;
+  final AppColors colors;
+
+  _MovePainter({
+    required this.moves,
+    required this.selected,
+    required this.colors,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (moves.isEmpty) return;
+    final values = [
+      for (final move in moves) ...[move.saved, move.market],
+    ];
+    final bounds = boundsWithZero(
+      values.reduce(math.min),
+      values.reduce(math.max),
+    );
+    final span = bounds.high - bounds.low;
+    double yFor(double value) =>
+        size.height - (value - bounds.low) / span * size.height;
+    final zero = yFor(0);
+    final slot = size.width / moves.length;
+    final barWidth = math.min(slot * 0.32, 28.0);
+
+    for (var i = 0; i < moves.length; i++) {
+      final center = slot * i + slot / 2;
+      if (i == selected) {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(slot * i + 1, 0, slot - 2, size.height),
+            const Radius.circular(6),
+          ),
+          Paint()..color = colors.text.withValues(alpha: 0.08),
+        );
+      }
+      void bar(double left, double value, Color color) {
+        final y = yFor(value);
+        // A month that barely moved would otherwise draw nothing.
+        final top = value >= 0 ? math.min(y, zero - 1.5) : zero;
+        final bottom = value >= 0 ? zero : math.max(y, zero + 1.5);
+        canvas.drawRect(
+          Rect.fromLTRB(left, top, left + barWidth, bottom),
+          Paint()..color = color,
+        );
+      }
+
+      bar(center - barWidth - 1, moves[i].saved, colors.moneyKept);
+      bar(center + 1, moves[i].market, colors.chartLine);
+    }
+
+    paintZeroLine(
+      canvas,
+      low: bounds.low,
+      high: bounds.high,
+      yFor: yFor,
+      left: 0,
+      right: size.width,
+      color: colors.text2,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_MovePainter oldDelegate) =>
+      oldDelegate.moves != moves ||
+      oldDelegate.selected != selected ||
+      oldDelegate.colors != colors;
 }

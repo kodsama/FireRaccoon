@@ -29,18 +29,19 @@ class WealthOverTime {
 
   double get change => netWorthChange(months);
 
-  /// The last month split into saved and market. Null until there is a month
-  /// before it to measure from.
-  MonthMove? get latestMove {
-    if (months.length < 2) return null;
-    final start = months[months.length - 2];
-    final end = months.last;
-    return monthMove(
-      start: start.netWorth,
-      end: end.netWorth,
-      saved: keptByMonth[end.month] ?? 0,
-    );
-  }
+  /// Every month after the first split into saved and market, oldest first.
+  /// The first month only gives the next one a starting point.
+  List<({DateTime month, MonthMove move})> get moves => [
+    for (var i = 1; i < months.length; i++)
+      (
+        month: months[i].month,
+        move: monthMove(
+          start: months[i - 1].netWorth,
+          end: months[i].netWorth,
+          saved: keptByMonth[months[i].month] ?? 0,
+        ),
+      ),
+  ];
 }
 
 /// The months the selected period covers, widened to whole months and capped

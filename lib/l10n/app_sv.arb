@@ -2794,7 +2794,8 @@
   "navWealth": "Förmögenhet",
   "navWealthRaccoon": "Skattkammarräkning",
   "wealthChartTitle": "Förmögenhet över tid",
-  "wealthMoveTitle": "Sparat mot marknaden",
+  "wealthMoveTitle": "Vad som flyttade din nettoförmögenhet",
+  "wealthMoveIntro": "Varje månads förändring, uppdelad i pengar kvar av inkomsten efter utgifter och kursrörelser på investeringar. Välj en månad för dess siffror.",
   "wealthChangeOverPeriod": "{amount} under perioden",
   "@wealthChangeOverPeriod": {
     "placeholders": {
@@ -2803,10 +2804,16 @@
       }
     }
   },
-  "wealthMoveSentence": "{change} i {month}. Insättningar och uttag: {saved}. Marknad: {market}.",
+  "wealthMoveSentence": "{month}: nettoförmögenhet {change}, från {start} till {end}. Kvar av inkomsten: {saved}. Marknaden: {market}.",
   "@wealthMoveSentence": {
     "placeholders": {
       "change": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
         "type": "String"
       },
       "month": {
@@ -2825,10 +2832,8 @@
   "wealthLegendHome": "Bostad",
   "wealthLegendPension": "Pension",
   "wealthLegendDebts": "Skulder",
-  "wealthWaterfallStart": "Start",
-  "wealthWaterfallSaved": "Sparat",
-  "wealthWaterfallMarket": "Marknad",
-  "wealthWaterfallNow": "Nu",
+  "wealthMoveKept": "Kvar av inkomsten",
+  "wealthMoveMarket": "Marknaden",
   "wealthNoHistory": "Ännu inte tillräckligt med saldohistorik för perioden.",
   "wealthNoMonthMove": "Behöver föregående månad för att dela upp förändringen.",
   "investmentValues": "Investeringsvärden",

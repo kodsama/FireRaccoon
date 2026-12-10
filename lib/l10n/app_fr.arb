@@ -2794,7 +2794,8 @@
   "navWealth": "Patrimoine",
   "navWealthRaccoon": "Compte du butin",
   "wealthChartTitle": "Patrimoine net au fil du temps",
-  "wealthMoveTitle": "Épargné contre marché",
+  "wealthMoveTitle": "Ce qui a fait bouger votre patrimoine",
+  "wealthMoveIntro": "Le changement de chaque mois, réparti entre l'argent gardé sur les revenus après dépenses et les variations de prix des placements. Choisissez un mois pour ses chiffres.",
   "wealthChangeOverPeriod": "{amount} sur la période",
   "@wealthChangeOverPeriod": {
     "placeholders": {
@@ -2803,10 +2804,16 @@
       }
     }
   },
-  "wealthMoveSentence": "{change} en {month}. Entrées et sorties d'argent : {saved}. Marché : {market}.",
+  "wealthMoveSentence": "{month} : patrimoine {change}, de {start} à {end}. Gardé sur les revenus : {saved}. Marché : {market}.",
   "@wealthMoveSentence": {
     "placeholders": {
       "change": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
         "type": "String"
       },
       "month": {
@@ -2825,10 +2832,8 @@
   "wealthLegendHome": "Logement",
   "wealthLegendPension": "Retraite",
   "wealthLegendDebts": "Dettes",
-  "wealthWaterfallStart": "Début",
-  "wealthWaterfallSaved": "Épargne",
-  "wealthWaterfallMarket": "Marché",
-  "wealthWaterfallNow": "Maintenant",
+  "wealthMoveKept": "Gardé sur les revenus",
+  "wealthMoveMarket": "Marché",
   "wealthNoHistory": "Pas encore assez d'historique de soldes pour cette période.",
   "wealthNoMonthMove": "Il faut le mois précédent pour répartir la variation.",
   "investmentValues": "Valeurs du portefeuille",

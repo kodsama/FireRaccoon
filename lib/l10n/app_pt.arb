@@ -2794,7 +2794,8 @@
   "navWealth": "Patrimônio",
   "navWealthRaccoon": "Contagem do tesouro",
   "wealthChartTitle": "Patrimônio líquido ao longo do tempo",
-  "wealthMoveTitle": "Poupado versus mercado",
+  "wealthMoveTitle": "O que mexeu no seu património",
+  "wealthMoveIntro": "A variação de cada mês, dividida entre o dinheiro poupado dos rendimentos depois das despesas e as variações de preço dos investimentos. Escolha um mês para ver os valores.",
   "wealthChangeOverPeriod": "{amount} no período",
   "@wealthChangeOverPeriod": {
     "placeholders": {
@@ -2803,10 +2804,16 @@
       }
     }
   },
-  "wealthMoveSentence": "{change} em {month}. Dinheiro que entrou e saiu: {saved}. Mercado: {market}.",
+  "wealthMoveSentence": "{month}: património {change}, de {start} para {end}. Poupado dos rendimentos: {saved}. Mercado: {market}.",
   "@wealthMoveSentence": {
     "placeholders": {
       "change": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
         "type": "String"
       },
       "month": {
@@ -2825,10 +2832,8 @@
   "wealthLegendHome": "Imóvel",
   "wealthLegendPension": "Previdência",
   "wealthLegendDebts": "Dívidas",
-  "wealthWaterfallStart": "Início",
-  "wealthWaterfallSaved": "Poupado",
-  "wealthWaterfallMarket": "Mercado",
-  "wealthWaterfallNow": "Agora",
+  "wealthMoveKept": "Poupado dos rendimentos",
+  "wealthMoveMarket": "Mercado",
   "wealthNoHistory": "Ainda não há histórico de saldos suficiente para este período.",
   "wealthNoMonthMove": "É preciso o mês anterior para dividir a variação.",
   "investmentValues": "Valores do investimento",

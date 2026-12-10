@@ -3997,7 +3997,8 @@
   "navWealth": "Wealth",
   "navWealthRaccoon": "Hoard Tally",
   "wealthChartTitle": "Net worth over time",
-  "wealthMoveTitle": "Saved versus market",
+  "wealthMoveTitle": "What moved your net worth",
+  "wealthMoveIntro": "Each month's change, split into money kept from income after spending, and price moves on investments. Pick a month for its figures.",
   "wealthChangeOverPeriod": "{amount} over the period",
   "@wealthChangeOverPeriod": {
     "placeholders": {
@@ -4006,10 +4007,16 @@
       }
     }
   },
-  "wealthMoveSentence": "{change} in {month}. Money in and out: {saved}. Market: {market}.",
+  "wealthMoveSentence": "{month}: net worth {change}, from {start} to {end}. Kept from income: {saved}. Market: {market}.",
   "@wealthMoveSentence": {
     "placeholders": {
       "change": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
         "type": "String"
       },
       "month": {
@@ -4028,10 +4035,8 @@
   "wealthLegendHome": "Home",
   "wealthLegendPension": "Pension",
   "wealthLegendDebts": "Debts",
-  "wealthWaterfallStart": "Start",
-  "wealthWaterfallSaved": "Saved",
-  "wealthWaterfallMarket": "Market",
-  "wealthWaterfallNow": "Now",
+  "wealthMoveKept": "Kept from income",
+  "wealthMoveMarket": "Market",
   "wealthNoHistory": "Not enough balance history for this period yet.",
   "wealthNoMonthMove": "Needs the month before to split the change.",
   "investmentValues": "Investment values",
