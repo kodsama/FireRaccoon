@@ -451,7 +451,7 @@
   "prognosisIncludeIncome": "Income",
   "prognosisIncludeExpenses": "Expenses",
   "prognosisIncludeTransfers": "Transfers",
-  "prognosisIncludeCreditCards": "Credit cards",
+  "prognosisIncludeCreditCards": "Kreditkort",
   "prognosisEndOfNextMonth": "End of next month",
   "prognosisMinBalance": "Min prognosis",
   "prognosisMaxBalance": "Max prognosis",
@@ -484,7 +484,24 @@
   "prognosisMilestoneSixMonths": "End of 6 months",
   "prognosisMilestoneOneYear": "End of 1 year",
   "prognosisIncludeSources": "Include in forecast",
-  "prognosisIncludeLiabilities": "Liabilities",
+  "prognosisIncludeLiabilities": "Lån och skulder",
+  "prognosisCountsLine": "Räknar med: {items}.",
+  "@prognosisCountsLine": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "prognosisLeavesOutLine": "Lämnar utanför: {items}.",
+  "@prognosisLeavesOutLine": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "prognosisChangeSources": "Ändra vad som räknas",
   "prognosisNegativeOn": "Negative on {date}",
   "@prognosisNegativeOn": {
     "placeholders": {

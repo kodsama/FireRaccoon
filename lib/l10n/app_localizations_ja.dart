@@ -1084,7 +1084,20 @@ class AppLocalizationsJa extends AppLocalizations {
   String get prognosisIncludeSources => '予測に含める';
 
   @override
-  String get prognosisIncludeLiabilities => '負債';
+  String get prognosisIncludeLiabilities => 'ローンと借入';
+
+  @override
+  String prognosisCountsLine(String items) {
+    return '含むもの：$items。';
+  }
+
+  @override
+  String prognosisLeavesOutLine(String items) {
+    return '除外するもの：$items。';
+  }
+
+  @override
+  String get prognosisChangeSources => '含める項目を変更';
 
   @override
   String prognosisNegativeOn(String date) {

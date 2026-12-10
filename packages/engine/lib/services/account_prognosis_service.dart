@@ -5,6 +5,7 @@ import '../models/recurrence.dart';
 import '../models/transaction.dart';
 import '../utils/account_balance.dart';
 import '../utils/card_payment_projection.dart';
+import '../utils/credit_card_payback.dart';
 import '../utils/transaction_filters.dart';
 import 'recurrence_scheduler.dart';
 
@@ -251,10 +252,19 @@ bool _shouldIncludeFlow(
   Map<String, Account> accountsById,
   Map<String, Account> accountsByName,
 ) {
-  final isCcRelated = _isCreditCardRelated(flow, accountsById, accountsByName);
   final isCcPayment = _isCreditCardPayment(flow, accountsById, accountsByName);
+  final ends = _flowEnds(flow, accountsById, accountsByName);
 
-  if (!inclusion.includeCreditCards && isCcRelated) return false;
+  // A card is an account with the card role, whatever its type. Every other
+  // liability is a loan, debt or mortgage, which has its own switch, so
+  // leaving cards out no longer drops a loan repayment with them.
+  if (!inclusion.includeCreditCards && ends.any(isCreditCardAccount)) {
+    return false;
+  }
+  if (!inclusion.includeLiabilities &&
+      ends.any((end) => end.type == 'liability' && !isCreditCardAccount(end))) {
+    return false;
+  }
   if (_isLeftOut(flow, inclusion)) return false;
 
   if (flow.source == ScheduledFlowSource.recurrence &&
@@ -871,6 +881,15 @@ bool _transactionTouchesKnownAccount(
       accountsByName.containsKey(transaction.destinationName);
   return sourceKnown || destinationKnown;
 }
+
+List<Account> _flowEnds(
+  ScheduledCashFlow flow,
+  Map<String, Account> accountsById,
+  Map<String, Account> accountsByName,
+) => [
+  ?(accountsById[flow.sourceId] ?? accountsByName[flow.sourceName]),
+  ?(accountsById[flow.destinationId] ?? accountsByName[flow.destinationName]),
+];
 
 bool _isCreditCardPayment(
   ScheduledCashFlow flow,

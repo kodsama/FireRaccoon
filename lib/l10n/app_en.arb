@@ -708,7 +708,24 @@
   "prognosisMilestoneSixMonths": "End of 6 months",
   "prognosisMilestoneOneYear": "End of 1 year",
   "prognosisIncludeSources": "Include in forecast",
-  "prognosisIncludeLiabilities": "Liabilities",
+  "prognosisIncludeLiabilities": "Loans and debts",
+  "prognosisCountsLine": "Counts: {items}.",
+  "@prognosisCountsLine": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "prognosisLeavesOutLine": "Leaves out: {items}.",
+  "@prognosisLeavesOutLine": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "prognosisChangeSources": "Change what counts",
   "prognosisNegativeOn": "Negative on {date}",
   "@prognosisNegativeOn": {
     "placeholders": {

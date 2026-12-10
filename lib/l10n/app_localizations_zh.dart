@@ -1004,7 +1004,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get prognosisIncludeTransfers => '包含转账';
 
   @override
-  String get prognosisIncludeCreditCards => '包含信用卡';
+  String get prognosisIncludeCreditCards => '信用卡';
 
   @override
   String get prognosisEndOfNextMonth => '下月末';
@@ -1084,7 +1084,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get prognosisIncludeSources => '包含来源账户';
 
   @override
-  String get prognosisIncludeLiabilities => '包含负债';
+  String get prognosisIncludeLiabilities => '贷款和债务';
+
+  @override
+  String prognosisCountsLine(String items) {
+    return '包含：$items。';
+  }
+
+  @override
+  String prognosisLeavesOutLine(String items) {
+    return '不包含：$items。';
+  }
+
+  @override
+  String get prognosisChangeSources => '更改包含的项目';
 
   @override
   String prognosisNegativeOn(String date) {
