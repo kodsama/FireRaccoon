@@ -112,23 +112,15 @@ List<BudgetPeriodMetrics> budgetMonthMetrics(Iterable<Budget> reads) => [
     ),
 ];
 
-/// How the finished months of a year averaged out, and how many of them ran
-/// above that average.
+/// How the finished months of a year averaged out.
 class BudgetMonthlyAverage {
-  const BudgetMonthlyAverage({
-    required this.spent,
-    required this.months,
-    required this.above,
-  });
+  const BudgetMonthlyAverage({required this.spent, required this.months});
 
   /// Average spend a month across [months].
   final double spent;
 
   /// Months with figures that the average was taken over.
   final int months;
-
-  /// How many of those months spent more than [spent].
-  final int above;
 }
 
 /// Null when no month has figures to average.
@@ -141,11 +133,7 @@ BudgetMonthlyAverage? budgetMonthlyAverage(
   ];
   if (counted.isEmpty) return null;
   final average = counted.reduce((a, b) => a + b) / counted.length;
-  return BudgetMonthlyAverage(
-    spent: average,
-    months: counted.length,
-    above: counted.where((spent) => spent > average).length,
-  );
+  return BudgetMonthlyAverage(spent: average, months: counted.length);
 }
 
 /// Whether a budget has spent more than its limit over the months given,

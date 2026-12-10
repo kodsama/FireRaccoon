@@ -98,7 +98,7 @@ void main() {
   });
 
   group('budgetMonthlyAverage', () {
-    test('averages the months with figures and counts those above it', () {
+    test('averages the months with figures', () {
       final average = budgetMonthlyAverage(const [
         BudgetMonthFigures(spent: 100, limit: 25000),
         null,
@@ -109,7 +109,6 @@ void main() {
 
       expect(average?.spent, 49100 / 4);
       expect(average?.months, 4);
-      expect(average?.above, 1);
     });
 
     test('no month with figures has no average', () {

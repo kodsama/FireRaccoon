@@ -1264,20 +1264,16 @@
   },
   "budgetNeverOverThisYear": "今年从未超支",
   "budgetOverThisYear": "今年超支",
-  "budgetMonthAverage": "月均 {amount}，{months} 个月中有 {above} 个月高于均值",
+  "budgetMonthAverage": "月均 {amount}",
   "@budgetMonthAverage": {
     "placeholders": {
       "amount": {
         "type": "String"
-      },
-      "above": {
-        "type": "int"
-      },
-      "months": {
-        "type": "int"
       }
     }
   },
+  "budgetMonthPickHint": "选择一个月份以查看该月的交易。",
+  "budgetMonthBackToPeriod": "返回所选期间",
   "budgetMonthBarsTitle": "今年每月与限额对比",
   "budgetMonthBarsLimitNote": "每根柱子上的刻线是当月限额。",
   "budgetMonthBarTooltip": "{month}：{spent}，限额{limit}",
