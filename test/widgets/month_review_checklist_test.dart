@@ -44,6 +44,9 @@ void main() {
     DateTime? closedOn,
     VoidCallback? onClose,
     VoidCallback? onShowUncategorised,
+    ValueChanged<UnusualSpend>? onShowSpend,
+    VoidCallback? onShowBudgets,
+    VoidCallback? onShowNetWorth,
     void Function(String, String)? onEnteredChanged,
     VoidCallback? onReopen,
   }) async {
@@ -83,6 +86,9 @@ void main() {
             entered: entered,
             onEnteredChanged: onEnteredChanged ?? (_, _) {},
             onShowUncategorised: onShowUncategorised ?? () {},
+            onShowSpend: onShowSpend ?? (_) {},
+            onShowBudgets: onShowBudgets ?? () {},
+            onShowNetWorth: onShowNetWorth ?? () {},
             closedOn: closedOn,
             onClose: onClose ?? () {},
             onReopen: onReopen ?? () {},
@@ -171,6 +177,32 @@ void main() {
 
     expect(find.text('1 well above the usual'), findsOneWidget);
     expect(find.text('€260 at Shop, usually €100'), findsOneWidget);
+  });
+
+  testWidgets('tapping an unusual spend opens that spend', (tester) async {
+    final spend = UnusualSpend(
+      transaction: _withdrawal('Shop', 260, DateTime(2026, 11, 12)),
+      usual: 100,
+    );
+    final opened = <UnusualSpend>[];
+    await pump(tester, unusual: [spend], onShowSpend: opened.add);
+
+    await tester.tap(find.text('€260 at Shop, usually €100'));
+    expect(opened, [spend]);
+  });
+
+  testWidgets('budgets and net worth open their own pages', (tester) async {
+    var budgets = 0;
+    var netWorth = 0;
+    await pump(
+      tester,
+      onShowBudgets: () => budgets++,
+      onShowNetWorth: () => netWorth++,
+    );
+
+    await tester.tap(find.text('How budgets ended'));
+    await tester.tap(find.text('Net worth'));
+    expect((budgets, netWorth), (1, 1));
   });
 
   testWidgets('budgets report how many held, and wait while loading', (

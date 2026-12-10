@@ -11,8 +11,10 @@ import '../providers/data_providers.dart';
 import '../providers/month_review_provider.dart';
 import '../providers/people_providers.dart';
 import '../providers/selected_period_provider.dart';
+import '../router/budgets_route.dart';
 import '../router/review_route.dart';
 import '../router/transactions_route.dart';
+import '../router/wealth_route.dart';
 import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
 import '../widgets/entity_screen_header.dart';
@@ -116,15 +118,19 @@ class _ReviewBodyState extends ConsumerState<_ReviewBody> {
   /// figure typed for one month never answers for another.
   final _entered = <String, String>{};
 
-  void _showUncategorised() {
+  void _showUncategorised() => _openForMonth(
+    TransactionsRoute.location(
+      missingFields: const {TransactionField.category},
+    ),
+  );
+
+  /// Opens [location] with the reviewed month as the shared period, so the
+  /// page lands on the same month the check read.
+  void _openForMonth(String location) {
     ref
         .read(selectedPeriodProvider.notifier)
         .select(_monthSelection(widget.month));
-    context.go(
-      TransactionsRoute.location(
-        missingFields: const {TransactionField.category},
-      ),
-    );
+    context.go(location);
   }
 
   @override
@@ -160,6 +166,13 @@ class _ReviewBodyState extends ConsumerState<_ReviewBody> {
           entered: _entered,
           onEnteredChanged: (id, text) => setState(() => _entered[id] = text),
           onShowUncategorised: _showUncategorised,
+          onShowSpend: (spend) => _openForMonth(
+            TransactionsRoute.location(
+              accounts: [spend.transaction.destinationName],
+            ),
+          ),
+          onShowBudgets: () => _openForMonth(BudgetsRoute.path),
+          onShowNetWorth: () => _openForMonth(WealthRoute.path),
           closedOn: closedOn,
           onClose: () =>
               ref.read(monthReviewClosuresProvider.notifier).close(month),

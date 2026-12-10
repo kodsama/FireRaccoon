@@ -19,6 +19,9 @@ class MonthReviewChecklist extends StatefulWidget {
     required this.entered,
     required this.onEnteredChanged,
     required this.onShowUncategorised,
+    required this.onShowSpend,
+    required this.onShowBudgets,
+    required this.onShowNetWorth,
     required this.closedOn,
     required this.onClose,
     required this.onReopen,
@@ -36,6 +39,9 @@ class MonthReviewChecklist extends StatefulWidget {
   final void Function(String accountId, String text) onEnteredChanged;
 
   final VoidCallback onShowUncategorised;
+  final ValueChanged<UnusualSpend> onShowSpend;
+  final VoidCallback onShowBudgets;
+  final VoidCallback onShowNetWorth;
 
   /// Null while the month is open.
   final DateTime? closedOn;
@@ -120,27 +126,42 @@ class _MonthReviewChecklistState extends State<MonthReviewChecklist> {
                 : l10n.reviewUnusualCount(unusual.length),
             children: [
               for (final spend in unusual)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(44, 0, 16, 8),
-                  child: Text(
-                    l10n.reviewUnusualLine(
-                      format.formatMoney(
-                        spend.transaction.amount,
-                        widget.currency,
-                        decimalDigits: 0,
-                      ),
-                      spend.transaction.destinationName,
-                      format.formatMoney(
-                        spend.usual,
-                        widget.currency,
-                        decimalDigits: 0,
-                      ),
-                    ),
-                    style: context.textTheme.bodySmall?.copyWith(
-                      color: colors.text2,
+                InkWell(
+                  onTap: () => widget.onShowSpend(spend),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(44, 4, 16, 4),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            l10n.reviewUnusualLine(
+                              format.formatMoney(
+                                spend.transaction.amount,
+                                widget.currency,
+                                decimalDigits: 0,
+                              ),
+                              spend.transaction.destinationName,
+                              format.formatMoney(
+                                spend.usual,
+                                widget.currency,
+                                decimalDigits: 0,
+                              ),
+                            ),
+                            style: context.textTheme.bodySmall?.copyWith(
+                              color: colors.text2,
+                            ),
+                          ),
+                        ),
+                        Icon(
+                          LucideIcons.chevronRight,
+                          size: 16,
+                          color: colors.text3,
+                        ),
+                      ],
                     ),
                   ),
                 ),
+              const SizedBox(height: 4),
             ],
           ),
           _CheckRow(
@@ -151,6 +172,7 @@ class _MonthReviewChecklistState extends State<MonthReviewChecklist> {
               BudgetOutcome(counted: 0) => l10n.reviewBudgetsNone,
               _ => l10n.reviewBudgetsSummary(budgets.onTrack, budgets.counted),
             },
+            onTap: widget.onShowBudgets,
           ),
           _CheckRow(
             status: netWorthState,
@@ -162,6 +184,7 @@ class _MonthReviewChecklistState extends State<MonthReviewChecklist> {
                 decimalDigits: 0,
               ),
             ),
+            onTap: widget.onShowNetWorth,
           ),
           Padding(
             padding: const EdgeInsets.all(16),
@@ -237,7 +260,9 @@ class _CheckRow extends StatelessWidget {
               expanded! ? LucideIcons.chevronUp : LucideIcons.chevronDown,
               size: 18,
               color: colors.text3,
-            ),
+            )
+          else if (onTap != null)
+            Icon(LucideIcons.chevronRight, size: 18, color: colors.text3),
         ],
       ),
     );
