@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The month review links out: an unusual spend opens that payee's
+  transactions for the month, and budgets and net worth open their pages on
+  the reviewed month.
+
 ## [0.20.0] - 2026-12-10
 
 ### Added
