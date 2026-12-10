@@ -451,7 +451,7 @@
   "prognosisIncludeIncome": "Income",
   "prognosisIncludeExpenses": "Expenses",
   "prognosisIncludeTransfers": "Transfers",
-  "prognosisIncludeCreditCards": "Credit cards",
+  "prognosisIncludeCreditCards": "Kreditkort",
   "prognosisEndOfNextMonth": "End of next month",
   "prognosisMinBalance": "Min prognosis",
   "prognosisMaxBalance": "Max prognosis",
@@ -484,7 +484,24 @@
   "prognosisMilestoneSixMonths": "End of 6 months",
   "prognosisMilestoneOneYear": "End of 1 year",
   "prognosisIncludeSources": "Include in forecast",
-  "prognosisIncludeLiabilities": "Liabilities",
+  "prognosisIncludeLiabilities": "Lån och skulder",
+  "prognosisCountsLine": "Räknar med: {items}.",
+  "@prognosisCountsLine": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "prognosisLeavesOutLine": "Lämnar utanför: {items}.",
+  "@prognosisLeavesOutLine": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "prognosisChangeSources": "Ändra vad som räknas",
   "prognosisNegativeOn": "Negative on {date}",
   "@prognosisNegativeOn": {
     "placeholders": {
@@ -1264,20 +1281,16 @@
   },
   "budgetNeverOverThisYear": "Aldrig över i år",
   "budgetOverThisYear": "Över i år",
-  "budgetMonthAverage": "Snitt {amount} i månaden, {above} av {months} månader över snittet",
+  "budgetMonthAverage": "Snitt {amount} i månaden",
   "@budgetMonthAverage": {
     "placeholders": {
       "amount": {
         "type": "String"
-      },
-      "above": {
-        "type": "int"
-      },
-      "months": {
-        "type": "int"
       }
     }
   },
+  "budgetMonthPickHint": "Välj en månad för att se dess transaktioner.",
+  "budgetMonthBackToPeriod": "Tillbaka till perioden",
   "budgetMonthBarsTitle": "Varje månad i år, mot gränsen",
   "budgetMonthBarsLimitNote": "Strecket på varje stapel är månadens gräns.",
   "budgetMonthBarTooltip": "{month}: {spent} av {limit}",
@@ -2798,7 +2811,8 @@
   "navWealth": "Förmögenhet",
   "navWealthRaccoon": "Skattkammarräkning",
   "wealthChartTitle": "Förmögenhet över tid",
-  "wealthMoveTitle": "Sparat mot marknaden",
+  "wealthMoveTitle": "Vad som flyttade din nettoförmögenhet",
+  "wealthMoveIntro": "Varje månads förändring, uppdelad i pengar kvar av inkomsten efter utgifter och kursrörelser på investeringar. Välj en månad för dess siffror.",
   "wealthChangeOverPeriod": "{amount} under perioden",
   "@wealthChangeOverPeriod": {
     "placeholders": {
@@ -2807,10 +2821,16 @@
       }
     }
   },
-  "wealthMoveSentence": "{change} i {month}. Insättningar och uttag: {saved}. Marknad: {market}.",
+  "wealthMoveSentence": "{month}: nettoförmögenhet {change}, från {start} till {end}. Kvar av inkomsten: {saved}. Marknaden: {market}.",
   "@wealthMoveSentence": {
     "placeholders": {
       "change": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
         "type": "String"
       },
       "month": {
@@ -2829,10 +2849,8 @@
   "wealthLegendHome": "Bostad",
   "wealthLegendPension": "Pension",
   "wealthLegendDebts": "Skulder",
-  "wealthWaterfallStart": "Start",
-  "wealthWaterfallSaved": "Sparat",
-  "wealthWaterfallMarket": "Marknad",
-  "wealthWaterfallNow": "Nu",
+  "wealthMoveKept": "Kvar av inkomsten",
+  "wealthMoveMarket": "Marknaden",
   "wealthNoHistory": "Ännu inte tillräckligt med saldohistorik för perioden.",
   "wealthNoMonthMove": "Behöver föregående månad för att dela upp förändringen.",
   "investmentValues": "Investeringsvärden",

@@ -53,7 +53,6 @@ class WealthScreen extends ConsumerWidget {
                 }
                 final latest = overTime.months.last;
                 final change = overTime.change;
-                final move = overTime.latestMove!;
                 final changeColor = change >= 0
                     ? colors.success
                     : colors.danger;
@@ -111,58 +110,7 @@ class WealthScreen extends ConsumerWidget {
                       ],
                     ),
                     const SizedBox(height: 16),
-                    _Panel(
-                      colors: colors,
-                      children: [
-                        Text(
-                          l10n.wealthMoveTitle,
-                          style: TextStyle(
-                            color: colors.text,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          l10n.wealthMoveSentence(
-                            format.formatSignedMoney(
-                              move.change,
-                              symbol,
-                              decimalDigits: 0,
-                            ),
-                            format.formatMonth(latest.month),
-                            format.formatSignedMoney(
-                              move.saved,
-                              symbol,
-                              decimalDigits: 0,
-                            ),
-                            format.formatSignedMoney(
-                              move.market,
-                              symbol,
-                              decimalDigits: 0,
-                            ),
-                          ),
-                          style: TextStyle(color: colors.text, fontSize: 15),
-                        ),
-                        const SizedBox(height: 16),
-                        WealthWaterfall(
-                          move: move,
-                          colors: colors,
-                          formatAmount: (v) =>
-                              format.formatMoney(v, symbol, decimalDigits: 0),
-                          formatSignedAmount: (v) => format.formatSignedMoney(
-                            v,
-                            symbol,
-                            decimalDigits: 0,
-                          ),
-                          labels: [
-                            l10n.wealthWaterfallStart,
-                            l10n.wealthWaterfallSaved,
-                            l10n.wealthWaterfallMarket,
-                            l10n.wealthWaterfallNow,
-                          ],
-                        ),
-                      ],
-                    ),
+                    _MovePanel(moves: overTime.moves, symbol: symbol),
                   ],
                 );
               },
@@ -218,24 +166,116 @@ class _Legend extends StatelessWidget {
       runSpacing: 6,
       children: [
         for (final entry in labels.entries)
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 10,
-                height: 10,
-                decoration: BoxDecoration(
-                  color: wealthBucketColor(colors, entry.key),
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              const SizedBox(width: 6),
-              Text(
-                entry.value,
-                style: TextStyle(color: colors.text2, fontSize: 12),
-              ),
-            ],
+          _Swatch(
+            color: wealthBucketColor(colors, entry.key),
+            label: entry.value,
           ),
+      ],
+    );
+  }
+}
+
+/// The window's months as bars, with the picked one spelled out above them.
+/// The latest month is picked until another is tapped.
+class _MovePanel extends StatefulWidget {
+  final List<({DateTime month, MonthMove move})> moves;
+  final String symbol;
+
+  const _MovePanel({required this.moves, required this.symbol});
+
+  @override
+  State<_MovePanel> createState() => _MovePanelState();
+}
+
+class _MovePanelState extends State<_MovePanel> {
+  int? _picked;
+
+  @override
+  void didUpdateWidget(covariant _MovePanel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.moves.length != widget.moves.length) _picked = null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final l10n = context.l10n;
+    final format = context.format;
+    final moves = widget.moves;
+    final index = _picked ?? moves.length - 1;
+    final picked = moves[index];
+    String money(double v) =>
+        format.formatMoney(v, widget.symbol, decimalDigits: 0);
+    String signed(double v) =>
+        format.formatSignedMoney(v, widget.symbol, decimalDigits: 0);
+
+    return _Panel(
+      colors: colors,
+      children: [
+        Text(
+          l10n.wealthMoveTitle,
+          style: TextStyle(color: colors.text, fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          l10n.wealthMoveIntro,
+          style: TextStyle(color: colors.text3, fontSize: 12),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          l10n.wealthMoveSentence(
+            signed(picked.move.change),
+            money(picked.move.start),
+            money(picked.move.end),
+            format.formatMonthYear(picked.month),
+            signed(picked.move.saved),
+            signed(picked.move.market),
+          ),
+          style: TextStyle(color: colors.text, fontSize: 15),
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 16,
+          children: [
+            _Swatch(color: colors.moneyKept, label: l10n.wealthMoveKept),
+            _Swatch(color: colors.chartLine, label: l10n.wealthMoveMarket),
+          ],
+        ),
+        const SizedBox(height: 12),
+        WealthMoveBars(
+          moves: moves,
+          selected: index,
+          onSelect: (i) => setState(() => _picked = i),
+          labelFor: format.formatShortMonth,
+          colors: colors,
+        ),
+      ],
+    );
+  }
+}
+
+class _Swatch extends StatelessWidget {
+  final Color color;
+  final String label;
+
+  const _Swatch({required this.color, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+        const SizedBox(width: 6),
+        Text(label, style: TextStyle(color: colors.text2, fontSize: 12)),
       ],
     );
   }

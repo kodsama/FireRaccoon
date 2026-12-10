@@ -22,10 +22,18 @@ class BudgetMonthBars extends ConsumerWidget {
     super.key,
     required this.budgetId,
     required this.currencySymbol,
+    this.selectedMonth,
+    this.onSelectMonth,
   });
 
   final String budgetId;
   final String currencySymbol;
+
+  /// First day of the month picked, marked on its bar.
+  final DateTime? selectedMonth;
+
+  /// Picks a month that has figures, so its rows can be listed.
+  final ValueChanged<DateTime>? onSelectMonth;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -71,6 +79,13 @@ class BudgetMonthBars extends ConsumerWidget {
                         figures: months.length > index ? months[index] : null,
                         isCurrent: index == year.currentMonth - 1,
                         isFuture: index >= year.currentMonth,
+                        isSelected:
+                            selectedMonth == DateTime(year.year, index + 1),
+                        onTap: onSelectMonth == null
+                            ? null
+                            : () => onSelectMonth!(
+                                DateTime(year.year, index + 1),
+                              ),
                         top: top,
                         tooltip: _tooltip(
                           l10n: l10n,
@@ -120,8 +135,6 @@ class BudgetMonthBars extends ConsumerWidget {
           Text(
             l10n.budgetMonthAverage(
               format.formatMoney(average.spent, currencySymbol),
-              average.above,
-              average.months,
             ),
             style: TextStyle(
               color: colors.text,
@@ -159,6 +172,8 @@ class _MonthColumn extends StatelessWidget {
     required this.figures,
     required this.isCurrent,
     required this.isFuture,
+    required this.isSelected,
+    required this.onTap,
     required this.top,
     required this.tooltip,
   });
@@ -166,6 +181,8 @@ class _MonthColumn extends StatelessWidget {
   final BudgetMonthFigures? figures;
   final bool isCurrent;
   final bool isFuture;
+  final bool isSelected;
+  final VoidCallback? onTap;
   final double top;
   final String? tooltip;
 
@@ -200,6 +217,16 @@ class _MonthColumn extends StatelessWidget {
       height: _barAreaHeight,
       child: Stack(
         children: [
+          if (isSelected)
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: colors.accent.acc.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(color: colors.accent.acc, width: 1.5),
+                ),
+              ),
+            ),
           Positioned(
             left: 2,
             right: 2,
@@ -219,7 +246,23 @@ class _MonthColumn extends StatelessWidget {
       ),
     );
     final message = tooltip;
-    return message == null ? column : Tooltip(message: message, child: column);
+    final tappable = onTap == null
+        ? column
+        : Semantics(
+            button: true,
+            selected: isSelected,
+            child: MouseRegion(
+              cursor: SystemMouseCursors.click,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: onTap,
+                child: column,
+              ),
+            ),
+          );
+    return message == null
+        ? tappable
+        : Tooltip(message: message, child: tappable);
   }
 
   Color _fillFor(AppColors colors, BudgetMonthFigures figures) {

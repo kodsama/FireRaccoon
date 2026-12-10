@@ -1004,7 +1004,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get prognosisIncludeTransfers => '包含转账';
 
   @override
-  String get prognosisIncludeCreditCards => '包含信用卡';
+  String get prognosisIncludeCreditCards => '信用卡';
 
   @override
   String get prognosisEndOfNextMonth => '下月末';
@@ -1084,7 +1084,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get prognosisIncludeSources => '包含来源账户';
 
   @override
-  String get prognosisIncludeLiabilities => '包含负债';
+  String get prognosisIncludeLiabilities => '贷款和债务';
+
+  @override
+  String prognosisCountsLine(String items) {
+    return '包含：$items。';
+  }
+
+  @override
+  String prognosisLeavesOutLine(String items) {
+    return '不包含：$items。';
+  }
+
+  @override
+  String get prognosisChangeSources => '更改包含的项目';
 
   @override
   String prognosisNegativeOn(String date) {
@@ -2489,9 +2502,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get budgetOverThisYear => '今年超支';
 
   @override
-  String budgetMonthAverage(String amount, int above, int months) {
-    return '月均 $amount，$months 个月中有 $above 个月高于均值';
+  String budgetMonthAverage(String amount) {
+    return '月均 $amount';
   }
+
+  @override
+  String get budgetMonthPickHint => '选择一个月份以查看该月的交易。';
+
+  @override
+  String get budgetMonthBackToPeriod => '返回所选期间';
 
   @override
   String get budgetMonthBarsTitle => '今年每月与限额对比';
@@ -5687,7 +5706,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wealthChartTitle => '净资产变化';
 
   @override
-  String get wealthMoveTitle => '储蓄与市场';
+  String get wealthMoveTitle => '是什么改变了你的净资产';
+
+  @override
+  String get wealthMoveIntro => '每个月的变化，分为支出后从收入中留下的钱和投资的价格变动。选择一个月份查看其数字。';
 
   @override
   String wealthChangeOverPeriod(String amount) {
@@ -5697,11 +5719,13 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String wealthMoveSentence(
     String change,
+    String start,
+    String end,
     String month,
     String saved,
     String market,
   ) {
-    return '$month净资产$change。资金进出：$saved。市场：$market。';
+    return '$month：净资产 $change，从 $start 到 $end。收入结余：$saved。市场：$market。';
   }
 
   @override
@@ -5720,16 +5744,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wealthLegendDebts => '债务';
 
   @override
-  String get wealthWaterfallStart => '起点';
+  String get wealthMoveKept => '收入结余';
 
   @override
-  String get wealthWaterfallSaved => '储蓄';
-
-  @override
-  String get wealthWaterfallMarket => '市场';
-
-  @override
-  String get wealthWaterfallNow => '现在';
+  String get wealthMoveMarket => '市场';
 
   @override
   String get wealthNoHistory => '这一时期的余额历史还不够。';

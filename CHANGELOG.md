@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-10
+
+### Added
+
+- A budget's month bars can be picked: the transaction list below shows that
+  month, and a chip naming it goes back to the period.
+- Ahead says under its title what the forecast counts and leaves out, with a
+  link to the switches.
+
+### Changed
+
+- Saved versus market on Wealth is now "What moved your net worth": every
+  month as two bars from a zero line, what was kept from income and what the
+  market moved. Picking a month spells out its start, end and both parts.
+- A budget's average line no longer counts months above the average, which
+  read as the header's count of months over the limit.
+
+### Fixed
+
+- On Ahead, leaving credit cards out also dropped every loan and debt
+  repayment, and the Liabilities switch did nothing. Each switch now covers
+  its own accounts, and Liabilities reads "Loans and debts".
+
 ## [0.19.0] - 2026-12-09
 
 ### Added

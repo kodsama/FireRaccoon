@@ -1113,7 +1113,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prognosisIncludeSources => 'Include in forecast';
 
   @override
-  String get prognosisIncludeLiabilities => 'Liabilities';
+  String get prognosisIncludeLiabilities => 'Loans and debts';
+
+  @override
+  String prognosisCountsLine(String items) {
+    return 'Counts: $items.';
+  }
+
+  @override
+  String prognosisLeavesOutLine(String items) {
+    return 'Leaves out: $items.';
+  }
+
+  @override
+  String get prognosisChangeSources => 'Change what counts';
 
   @override
   String prognosisNegativeOn(String date) {
@@ -2559,9 +2572,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetOverThisYear => 'Over this year';
 
   @override
-  String budgetMonthAverage(String amount, int above, int months) {
-    return 'Average $amount a month, $above of $months months above';
+  String budgetMonthAverage(String amount) {
+    return 'Average $amount a month';
   }
+
+  @override
+  String get budgetMonthPickHint => 'Pick a month to see its transactions.';
+
+  @override
+  String get budgetMonthBackToPeriod => 'Back to the period';
 
   @override
   String get budgetMonthBarsTitle => 'Every month this year, against its limit';
@@ -5914,7 +5933,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wealthChartTitle => 'Net worth over time';
 
   @override
-  String get wealthMoveTitle => 'Saved versus market';
+  String get wealthMoveTitle => 'What moved your net worth';
+
+  @override
+  String get wealthMoveIntro =>
+      'Each month\'s change, split into money kept from income after spending, and price moves on investments. Pick a month for its figures.';
 
   @override
   String wealthChangeOverPeriod(String amount) {
@@ -5924,11 +5947,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String wealthMoveSentence(
     String change,
+    String start,
+    String end,
     String month,
     String saved,
     String market,
   ) {
-    return '$change in $month. Money in and out: $saved. Market: $market.';
+    return '$month: net worth $change, from $start to $end. Kept from income: $saved. Market: $market.';
   }
 
   @override
@@ -5947,16 +5972,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wealthLegendDebts => 'Debts';
 
   @override
-  String get wealthWaterfallStart => 'Start';
+  String get wealthMoveKept => 'Kept from income';
 
   @override
-  String get wealthWaterfallSaved => 'Saved';
-
-  @override
-  String get wealthWaterfallMarket => 'Market';
-
-  @override
-  String get wealthWaterfallNow => 'Now';
+  String get wealthMoveMarket => 'Market';
 
   @override
   String get wealthNoHistory =>

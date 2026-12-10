@@ -484,7 +484,24 @@
   "prognosisMilestoneSixMonths": "6 か月後",
   "prognosisMilestoneOneYear": "1 年後",
   "prognosisIncludeSources": "予測に含める",
-  "prognosisIncludeLiabilities": "負債",
+  "prognosisIncludeLiabilities": "ローンと借入",
+  "prognosisCountsLine": "含むもの：{items}。",
+  "@prognosisCountsLine": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "prognosisLeavesOutLine": "除外するもの：{items}。",
+  "@prognosisLeavesOutLine": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "prognosisChangeSources": "含める項目を変更",
   "prognosisNegativeOn": "{date} にマイナス",
   "@prognosisNegativeOn": {
     "placeholders": {
@@ -1264,20 +1281,16 @@
   },
   "budgetNeverOverThisYear": "今年は一度も超過していません",
   "budgetOverThisYear": "今年は超過",
-  "budgetMonthAverage": "月平均 {amount}、{months}か月のうち{above}か月が平均を上回る",
+  "budgetMonthAverage": "月平均 {amount}",
   "@budgetMonthAverage": {
     "placeholders": {
       "amount": {
         "type": "String"
-      },
-      "above": {
-        "type": "int"
-      },
-      "months": {
-        "type": "int"
       }
     }
   },
+  "budgetMonthPickHint": "月を選ぶと、その月の取引を表示します。",
+  "budgetMonthBackToPeriod": "期間に戻る",
   "budgetMonthBarsTitle": "今年の毎月、上限との比較",
   "budgetMonthBarsLimitNote": "各バーの目盛りはその月の上限です。",
   "budgetMonthBarTooltip": "{month}: {limit}中{spent}",
@@ -2873,7 +2886,8 @@
   "navWealth": "資産推移",
   "navWealthRaccoon": "宝物の集計",
   "wealthChartTitle": "純資産の推移",
-  "wealthMoveTitle": "貯金と市場",
+  "wealthMoveTitle": "純資産を動かしたもの",
+  "wealthMoveIntro": "各月の変化を、支出後に収入から残ったお金と、投資の値動きに分けて表示します。月を選ぶと詳細を表示します。",
   "wealthChangeOverPeriod": "期間中 {amount}",
   "@wealthChangeOverPeriod": {
     "placeholders": {
@@ -2882,10 +2896,16 @@
       }
     }
   },
-  "wealthMoveSentence": "{month}は{change}。入出金：{saved}。市場：{market}。",
+  "wealthMoveSentence": "{month}：純資産 {change}（{start} から {end}）。収入から残った額：{saved}。市場：{market}。",
   "@wealthMoveSentence": {
     "placeholders": {
       "change": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
         "type": "String"
       },
       "month": {
@@ -2904,10 +2924,8 @@
   "wealthLegendHome": "住宅",
   "wealthLegendPension": "年金",
   "wealthLegendDebts": "負債",
-  "wealthWaterfallStart": "開始",
-  "wealthWaterfallSaved": "貯金",
-  "wealthWaterfallMarket": "市場",
-  "wealthWaterfallNow": "現在",
+  "wealthMoveKept": "収入から残った額",
+  "wealthMoveMarket": "市場",
   "wealthNoHistory": "この期間の残高履歴はまだ十分ではありません。",
   "wealthNoMonthMove": "変化を分けるには前月のデータが必要です。",
   "investmentValues": "投資の評価額",

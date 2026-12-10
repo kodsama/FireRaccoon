@@ -54,6 +54,7 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
       .read(sharedPreferencesProvider)
       .getDouble(_cushionKey);
   AheadWhatIf? _whatIf;
+  final _inclusionKey = GlobalKey();
 
   void _selectAccount(String? id) {
     if (id == null) return;
@@ -150,6 +151,19 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                   color: context.colors.text2,
                   height: 1.35,
                 ),
+              ),
+              const SizedBox(height: 8),
+              _SourcesLine(
+                inclusion: settings.inclusion,
+                onChange: () {
+                  final target = _inclusionKey.currentContext;
+                  if (target != null) {
+                    Scrollable.ensureVisible(
+                      target,
+                      duration: const Duration(milliseconds: 300),
+                    );
+                  }
+                },
               ),
               const SizedBox(height: 20),
               if (selected != null && selectedAccount != null) ...[
@@ -325,6 +339,7 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
               ),
               const SizedBox(height: 20),
               _InclusionPanel(
+                key: _inclusionKey,
                 inclusion: settings.inclusion,
                 categories: [
                   for (final category
@@ -679,6 +694,57 @@ class _SelectedAccountBalances extends StatelessWidget {
   }
 }
 
+/// What the forecast counts and leaves out, stated above the chart, so whether
+/// card payments or loan repayments are in the line is clear without
+/// scrolling to the switches at the bottom.
+class _SourcesLine extends StatelessWidget {
+  final PrognosisInclusionOptions inclusion;
+  final VoidCallback onChange;
+
+  const _SourcesLine({required this.inclusion, required this.onChange});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = context.colors;
+    final sources = {
+      l10n.prognosisIncludeScheduled: inclusion.includeScheduledTransactions,
+      l10n.prognosisIncludeRecurring: inclusion.includeRecurringTransactions,
+      l10n.prognosisIncludeBills: inclusion.includeBills,
+      l10n.prognosisIncludeIncome: inclusion.includeIncome,
+      l10n.prognosisIncludeExpenses: inclusion.includeExpenses,
+      l10n.prognosisIncludeTransfers: inclusion.includeTransfers,
+      l10n.prognosisIncludeCreditCards: inclusion.includeCreditCards,
+      l10n.prognosisIncludeLiabilities: inclusion.includeLiabilities,
+    };
+    String names(bool counted) => [
+      for (final entry in sources.entries)
+        if (entry.value == counted) entry.key,
+    ].join(', ');
+    final counted = names(true);
+    final leftOut = names(false);
+    final style = TextStyle(fontSize: 13, color: colors.text2, height: 1.35);
+
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 8,
+      children: [
+        if (counted.isNotEmpty)
+          Text(l10n.prognosisCountsLine(counted), style: style),
+        if (leftOut.isNotEmpty)
+          Text(
+            l10n.prognosisLeavesOutLine(leftOut),
+            style: style.copyWith(color: colors.warning),
+          ),
+        TextButton(
+          onPressed: onChange,
+          child: Text(l10n.prognosisChangeSources),
+        ),
+      ],
+    );
+  }
+}
+
 class _InclusionPanel extends StatelessWidget {
   final PrognosisInclusionOptions inclusion;
   final ValueChanged<PrognosisInclusionOptions> onChanged;
@@ -687,6 +753,7 @@ class _InclusionPanel extends StatelessWidget {
   final List<String> tags;
 
   const _InclusionPanel({
+    super.key,
     required this.inclusion,
     required this.onChanged,
     required this.categories,

@@ -19,7 +19,7 @@ import '../utils/budget_year.dart';
 import '../utils/search_filter.dart';
 import '../utils/create_flows.dart';
 import '../widgets/budget_form_dialog.dart';
-import '../widgets/budget_month_bars.dart';
+import '../widgets/budget_activity.dart';
 import '../widgets/budget_over_line.dart';
 import '../widgets/budget_pace.dart';
 import '../widgets/budget_summary_cards.dart';
@@ -30,7 +30,6 @@ import '../widgets/entity_header_actions.dart';
 import '../widgets/entity_list_layout.dart';
 import '../widgets/entity_screen_header.dart';
 import '../widgets/expandable_entity_shell.dart';
-import '../widgets/transactions_expanded_panel.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n_extensions.dart';
 import '../utils/locale_formatting.dart';
@@ -250,72 +249,11 @@ class _BudgetCard extends ConsumerStatefulWidget {
 }
 
 class _BudgetCardState extends ConsumerState<_BudgetCard> {
-  List<Transaction>? _transactions;
-  bool _loadingTx = false;
-
   bool get _expanded => widget.isExpandedFromRoute;
-
-  @override
-  void initState() {
-    super.initState();
-    if (_expanded) _loadTransactions();
-  }
-
-  @override
-  void didUpdateWidget(covariant _BudgetCard oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // The fetch is range-scoped, so a period/date change invalidates any
-    // previously loaded rows.
-    final filtersChanged = oldWidget.period != widget.period;
-    if (!_expanded) {
-      _transactions = null;
-      _loadingTx = false;
-    } else if (filtersChanged || (_transactions == null && !_loadingTx)) {
-      _transactions = null;
-      _loadTransactions();
-    }
-  }
-
-  Future<void> _loadTransactions() async {
-    setState(() => _loadingTx = true);
-    try {
-      final service = ref.read(apiServiceProvider);
-      if (service != null) {
-        final range = widget.period.range(reference: clock.now());
-        final txs = await service.getBudgetTransactions(
-          widget.budget.id,
-          start: range.start,
-          end: range.end,
-        );
-        if (mounted) {
-          setState(() {
-            _transactions = txs;
-            _loadingTx = false;
-          });
-        }
-      }
-    } catch (_) {
-      if (mounted) {
-        setState(() {
-          _loadingTx = false;
-          _transactions = [];
-        });
-      }
-    }
-  }
 
   void _toggleExpand() {
     context.goPreservingSearch(
       BudgetsRoute.location(budget: _expanded ? null : widget.budget.name),
-    );
-  }
-
-  List<Transaction>? get _visibleTransactions {
-    if (_transactions == null) return null;
-    return filterByDateRange(
-      _transactions!,
-      widget.period.range(reference: clock.now()),
-      (transaction) => transaction.date,
     );
   }
 
@@ -422,18 +360,10 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
     return ExpandableEntityCard(
       expanded: _expanded,
       onToggleExpand: _toggleExpand,
-      expandedChild: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          BudgetMonthBars(budgetId: b.id, currencySymbol: currencySymbol),
-          const SizedBox(height: 16),
-          TransactionsExpandedPanel(
-            loading: _loadingTx,
-            transactions: _visibleTransactions,
-            emptyLabel: l10n.noTransactionsForBudget,
-            onTransactionMutated: _loadTransactions,
-          ),
-        ],
+      expandedChild: BudgetActivity(
+        budgetId: b.id,
+        currencySymbol: currencySymbol,
+        period: widget.period,
       ),
       header: Padding(
         padding: const EdgeInsets.all(24),
@@ -587,72 +517,11 @@ class _BudgetCompactRow extends ConsumerStatefulWidget {
 }
 
 class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
-  List<Transaction>? _transactions;
-  bool _loadingTx = false;
-
   bool get _expanded => widget.isExpandedFromRoute;
-
-  @override
-  void initState() {
-    super.initState();
-    if (_expanded) _loadTransactions();
-  }
-
-  @override
-  void didUpdateWidget(covariant _BudgetCompactRow oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // The fetch is range-scoped, so a period/date change invalidates any
-    // previously loaded rows.
-    final filtersChanged = oldWidget.period != widget.period;
-    if (!_expanded) {
-      _transactions = null;
-      _loadingTx = false;
-    } else if (filtersChanged || (_transactions == null && !_loadingTx)) {
-      _transactions = null;
-      _loadTransactions();
-    }
-  }
-
-  Future<void> _loadTransactions() async {
-    setState(() => _loadingTx = true);
-    try {
-      final service = ref.read(apiServiceProvider);
-      if (service != null) {
-        final range = widget.period.range(reference: clock.now());
-        final txs = await service.getBudgetTransactions(
-          widget.budget.id,
-          start: range.start,
-          end: range.end,
-        );
-        if (mounted) {
-          setState(() {
-            _transactions = txs;
-            _loadingTx = false;
-          });
-        }
-      }
-    } catch (_) {
-      if (mounted) {
-        setState(() {
-          _loadingTx = false;
-          _transactions = [];
-        });
-      }
-    }
-  }
 
   void _toggleExpand() {
     context.goPreservingSearch(
       BudgetsRoute.location(budget: _expanded ? null : widget.budget.name),
-    );
-  }
-
-  List<Transaction>? get _visibleTransactions {
-    if (_transactions == null) return null;
-    return filterByDateRange(
-      _transactions!,
-      widget.period.range(reference: clock.now()),
-      (transaction) => transaction.date,
     );
   }
 
@@ -744,18 +613,10 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
     return ExpandableEntityCompactRow(
       expanded: _expanded,
       onToggleExpand: _toggleExpand,
-      expandedChild: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          BudgetMonthBars(budgetId: b.id, currencySymbol: currencySymbol),
-          const SizedBox(height: 16),
-          TransactionsExpandedPanel(
-            loading: _loadingTx,
-            transactions: _visibleTransactions,
-            emptyLabel: l10n.noTransactionsForBudget,
-            onTransactionMutated: _loadTransactions,
-          ),
-        ],
+      expandedChild: BudgetActivity(
+        budgetId: b.id,
+        currencySymbol: currencySymbol,
+        period: widget.period,
       ),
       header: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),

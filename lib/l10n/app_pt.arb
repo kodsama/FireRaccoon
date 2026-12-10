@@ -451,7 +451,7 @@
   "prognosisIncludeIncome": "Income",
   "prognosisIncludeExpenses": "Expenses",
   "prognosisIncludeTransfers": "Transfers",
-  "prognosisIncludeCreditCards": "Credit cards",
+  "prognosisIncludeCreditCards": "Cartões de crédito",
   "prognosisEndOfNextMonth": "End of next month",
   "prognosisMinBalance": "Min prognosis",
   "prognosisMaxBalance": "Max prognosis",
@@ -484,7 +484,24 @@
   "prognosisMilestoneSixMonths": "End of 6 months",
   "prognosisMilestoneOneYear": "End of 1 year",
   "prognosisIncludeSources": "Include in forecast",
-  "prognosisIncludeLiabilities": "Liabilities",
+  "prognosisIncludeLiabilities": "Empréstimos e dívidas",
+  "prognosisCountsLine": "Conta com: {items}.",
+  "@prognosisCountsLine": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "prognosisLeavesOutLine": "Deixa de fora: {items}.",
+  "@prognosisLeavesOutLine": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "prognosisChangeSources": "Mudar o que conta",
   "prognosisNegativeOn": "Negative on {date}",
   "@prognosisNegativeOn": {
     "placeholders": {
@@ -1264,20 +1281,16 @@
   },
   "budgetNeverOverThisYear": "Nunca acima este ano",
   "budgetOverThisYear": "Acima este ano",
-  "budgetMonthAverage": "Média de {amount} por mês, {above} de {months} meses acima",
+  "budgetMonthAverage": "Média de {amount} por mês",
   "@budgetMonthAverage": {
     "placeholders": {
       "amount": {
         "type": "String"
-      },
-      "above": {
-        "type": "int"
-      },
-      "months": {
-        "type": "int"
       }
     }
   },
+  "budgetMonthPickHint": "Escolha um mês para ver as suas transações.",
+  "budgetMonthBackToPeriod": "Voltar ao período",
   "budgetMonthBarsTitle": "Cada mês do ano, em relação ao limite",
   "budgetMonthBarsLimitNote": "A marca em cada barra é o limite daquele mês.",
   "budgetMonthBarTooltip": "{month}: {spent} de {limit}",
@@ -2798,7 +2811,8 @@
   "navWealth": "Patrimônio",
   "navWealthRaccoon": "Contagem do tesouro",
   "wealthChartTitle": "Patrimônio líquido ao longo do tempo",
-  "wealthMoveTitle": "Poupado versus mercado",
+  "wealthMoveTitle": "O que mexeu no seu património",
+  "wealthMoveIntro": "A variação de cada mês, dividida entre o dinheiro poupado dos rendimentos depois das despesas e as variações de preço dos investimentos. Escolha um mês para ver os valores.",
   "wealthChangeOverPeriod": "{amount} no período",
   "@wealthChangeOverPeriod": {
     "placeholders": {
@@ -2807,10 +2821,16 @@
       }
     }
   },
-  "wealthMoveSentence": "{change} em {month}. Dinheiro que entrou e saiu: {saved}. Mercado: {market}.",
+  "wealthMoveSentence": "{month}: património {change}, de {start} para {end}. Poupado dos rendimentos: {saved}. Mercado: {market}.",
   "@wealthMoveSentence": {
     "placeholders": {
       "change": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
         "type": "String"
       },
       "month": {
@@ -2829,10 +2849,8 @@
   "wealthLegendHome": "Imóvel",
   "wealthLegendPension": "Previdência",
   "wealthLegendDebts": "Dívidas",
-  "wealthWaterfallStart": "Início",
-  "wealthWaterfallSaved": "Poupado",
-  "wealthWaterfallMarket": "Mercado",
-  "wealthWaterfallNow": "Agora",
+  "wealthMoveKept": "Poupado dos rendimentos",
+  "wealthMoveMarket": "Mercado",
   "wealthNoHistory": "Ainda não há histórico de saldos suficiente para este período.",
   "wealthNoMonthMove": "É preciso o mês anterior para dividir a variação.",
   "investmentValues": "Valores do investimento",

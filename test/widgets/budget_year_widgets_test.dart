@@ -1,5 +1,6 @@
 import 'package:fireraccoon/providers/budget_year_providers.dart';
 import 'package:fireraccoon/utils/budget_year.dart';
+import 'package:fireraccoon/widgets/budget_activity.dart';
 import 'package:fireraccoon/widgets/budget_month_bars.dart';
 import 'package:fireraccoon/widgets/budget_over_line.dart';
 import 'package:fireraccoon/widgets/budget_year_grid.dart';
@@ -7,6 +8,7 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../helpers/mock_firefly_service.dart';
 import '../helpers/screen_test_app.dart';
 
 /// September is running, so January to August are finished. Food runs 100 a
@@ -48,10 +50,12 @@ Future<void> _pump(
   WidgetTester tester,
   Widget child, {
   BudgetYear? year,
+  FakeFireflyService? service,
 }) async {
   await tester.pumpWidget(
     await buildScreenTestApp(
       child: child,
+      fireflyService: service,
       extraOverrides: [
         budgetYearProvider.overrideWith((ref) async => year ?? _year()),
       ],
@@ -160,9 +164,10 @@ void main() {
       year: _yearlyHolidaysYear(),
     );
 
-    // Eight finished months averaging 6,221 with two of them above it.
-    expect(find.textContaining('months above'), findsOneWidget);
-    expect(find.textContaining('2 of 8 months above'), findsOneWidget);
+    // Eight finished months averaging 6,221. Whether a month ran over is the
+    // header's line, so the average does not count months a second way.
+    expect(find.textContaining('Average kr'), findsOneWidget);
+    expect(find.textContaining('months above'), findsNothing);
     // Each month is measured against its share, not the whole year.
     final tooltips = [
       for (final tooltip in tester.widgetList<Tooltip>(find.byType(Tooltip)))
@@ -246,7 +251,69 @@ void main() {
       const BudgetMonthBars(budgetId: 'unknown', currencySymbol: 'kr'),
     );
 
-    expect(find.textContaining('months above'), findsNothing);
+    expect(find.textContaining('Average'), findsNothing);
+  });
+  testWidgets('picking a month lists that month and the chip goes back', (
+    tester,
+  ) async {
+    _useSize(tester, const Size(1440, 900));
+    Transaction row(String id, DateTime date, String description) =>
+        Transaction(
+          id: id,
+          type: 'withdrawal',
+          date: date,
+          amount: 100,
+          description: description,
+          sourceName: 'Checking',
+          destinationName: 'Shop',
+          categoryName: 'Groceries',
+          currencySymbol: 'kr',
+          currencyCode: 'SEK',
+        );
+
+    await _pump(
+      tester,
+      SingleChildScrollView(
+        child: BudgetActivity(
+          budgetId: 'food',
+          currencySymbol: 'kr',
+          period: PeriodSelection.custom(
+            from: DateTime(2026, 9, 1),
+            to: DateTime(2026, 9, 30),
+          ),
+        ),
+      ),
+      service: FakeFireflyService(
+        budgetTransactions: {
+          'food': [
+            row('1', DateTime(2026, 9, 10), 'September groceries'),
+            row('2', DateTime(2026, 6, 5), 'June groceries'),
+          ],
+        },
+      ),
+    );
+
+    expect(find.text('September groceries'), findsOneWidget);
+    expect(find.text('June groceries'), findsNothing);
+    expect(find.text('Pick a month to see its transactions.'), findsOneWidget);
+
+    await tester.tap(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Tooltip && (widget.message ?? '').startsWith('Jun:'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('June groceries'), findsOneWidget);
+    expect(find.text('September groceries'), findsNothing);
+    expect(find.text('June 2026'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Back to the period'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('September groceries'), findsOneWidget);
+    expect(find.text('June groceries'), findsNothing);
   });
 }
 

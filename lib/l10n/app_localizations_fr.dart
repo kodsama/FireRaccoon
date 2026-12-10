@@ -1033,7 +1033,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prognosisIncludeTransfers => 'Transfers';
 
   @override
-  String get prognosisIncludeCreditCards => 'Credit cards';
+  String get prognosisIncludeCreditCards => 'Cartes de crédit';
 
   @override
   String get prognosisEndOfNextMonth => 'End of next month';
@@ -1115,7 +1115,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prognosisIncludeSources => 'Include in forecast';
 
   @override
-  String get prognosisIncludeLiabilities => 'Liabilities';
+  String get prognosisIncludeLiabilities => 'Prêts et dettes';
+
+  @override
+  String prognosisCountsLine(String items) {
+    return 'Compte : $items.';
+  }
+
+  @override
+  String prognosisLeavesOutLine(String items) {
+    return 'Laisse de côté : $items.';
+  }
+
+  @override
+  String get prognosisChangeSources => 'Changer ce qui compte';
 
   @override
   String prognosisNegativeOn(String date) {
@@ -2573,9 +2586,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get budgetOverThisYear => 'Dépassé cette année';
 
   @override
-  String budgetMonthAverage(String amount, int above, int months) {
-    return 'Moyenne de $amount par mois, $above mois sur $months au-dessus';
+  String budgetMonthAverage(String amount) {
+    return 'Moyenne de $amount par mois';
   }
+
+  @override
+  String get budgetMonthPickHint =>
+      'Choisissez un mois pour voir ses transactions.';
+
+  @override
+  String get budgetMonthBackToPeriod => 'Revenir à la période';
 
   @override
   String get budgetMonthBarsTitle => 'Chaque mois de l’année, face à la limite';
@@ -5960,7 +5980,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wealthChartTitle => 'Patrimoine net au fil du temps';
 
   @override
-  String get wealthMoveTitle => 'Épargné contre marché';
+  String get wealthMoveTitle => 'Ce qui a fait bouger votre patrimoine';
+
+  @override
+  String get wealthMoveIntro =>
+      'Le changement de chaque mois, réparti entre l\'argent gardé sur les revenus après dépenses et les variations de prix des placements. Choisissez un mois pour ses chiffres.';
 
   @override
   String wealthChangeOverPeriod(String amount) {
@@ -5970,11 +5994,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String wealthMoveSentence(
     String change,
+    String start,
+    String end,
     String month,
     String saved,
     String market,
   ) {
-    return '$change en $month. Entrées et sorties d\'argent : $saved. Marché : $market.';
+    return '$month : patrimoine $change, de $start à $end. Gardé sur les revenus : $saved. Marché : $market.';
   }
 
   @override
@@ -5993,16 +6019,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wealthLegendDebts => 'Dettes';
 
   @override
-  String get wealthWaterfallStart => 'Début';
+  String get wealthMoveKept => 'Gardé sur les revenus';
 
   @override
-  String get wealthWaterfallSaved => 'Épargne';
-
-  @override
-  String get wealthWaterfallMarket => 'Marché';
-
-  @override
-  String get wealthWaterfallNow => 'Maintenant';
+  String get wealthMoveMarket => 'Marché';
 
   @override
   String get wealthNoHistory =>

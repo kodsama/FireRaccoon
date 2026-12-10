@@ -708,7 +708,24 @@
   "prognosisMilestoneSixMonths": "End of 6 months",
   "prognosisMilestoneOneYear": "End of 1 year",
   "prognosisIncludeSources": "Include in forecast",
-  "prognosisIncludeLiabilities": "Liabilities",
+  "prognosisIncludeLiabilities": "Loans and debts",
+  "prognosisCountsLine": "Counts: {items}.",
+  "@prognosisCountsLine": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "prognosisLeavesOutLine": "Leaves out: {items}.",
+  "@prognosisLeavesOutLine": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "prognosisChangeSources": "Change what counts",
   "prognosisNegativeOn": "Negative on {date}",
   "@prognosisNegativeOn": {
     "placeholders": {
@@ -1761,20 +1778,16 @@
   },
   "budgetNeverOverThisYear": "Never over this year",
   "budgetOverThisYear": "Over this year",
-  "budgetMonthAverage": "Average {amount} a month, {above} of {months} months above",
+  "budgetMonthAverage": "Average {amount} a month",
   "@budgetMonthAverage": {
     "placeholders": {
       "amount": {
         "type": "String"
-      },
-      "above": {
-        "type": "int"
-      },
-      "months": {
-        "type": "int"
       }
     }
   },
+  "budgetMonthPickHint": "Pick a month to see its transactions.",
+  "budgetMonthBackToPeriod": "Back to the period",
   "budgetMonthBarsTitle": "Every month this year, against its limit",
   "budgetMonthBarsLimitNote": "The tick on each bar is that month’s limit.",
   "budgetMonthBarTooltip": "{month}: {spent} of {limit}",
@@ -4001,7 +4014,8 @@
   "navWealth": "Wealth",
   "navWealthRaccoon": "Hoard Tally",
   "wealthChartTitle": "Net worth over time",
-  "wealthMoveTitle": "Saved versus market",
+  "wealthMoveTitle": "What moved your net worth",
+  "wealthMoveIntro": "Each month's change, split into money kept from income after spending, and price moves on investments. Pick a month for its figures.",
   "wealthChangeOverPeriod": "{amount} over the period",
   "@wealthChangeOverPeriod": {
     "placeholders": {
@@ -4010,10 +4024,16 @@
       }
     }
   },
-  "wealthMoveSentence": "{change} in {month}. Money in and out: {saved}. Market: {market}.",
+  "wealthMoveSentence": "{month}: net worth {change}, from {start} to {end}. Kept from income: {saved}. Market: {market}.",
   "@wealthMoveSentence": {
     "placeholders": {
       "change": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
         "type": "String"
       },
       "month": {
@@ -4032,10 +4052,8 @@
   "wealthLegendHome": "Home",
   "wealthLegendPension": "Pension",
   "wealthLegendDebts": "Debts",
-  "wealthWaterfallStart": "Start",
-  "wealthWaterfallSaved": "Saved",
-  "wealthWaterfallMarket": "Market",
-  "wealthWaterfallNow": "Now",
+  "wealthMoveKept": "Kept from income",
+  "wealthMoveMarket": "Market",
   "wealthNoHistory": "Not enough balance history for this period yet.",
   "wealthNoMonthMove": "Needs the month before to split the change.",
   "investmentValues": "Investment values",

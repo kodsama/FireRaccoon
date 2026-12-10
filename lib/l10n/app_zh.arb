@@ -451,7 +451,7 @@
   "prognosisIncludeIncome": "包含收入",
   "prognosisIncludeExpenses": "包含支出",
   "prognosisIncludeTransfers": "包含转账",
-  "prognosisIncludeCreditCards": "包含信用卡",
+  "prognosisIncludeCreditCards": "信用卡",
   "prognosisEndOfNextMonth": "下月末",
   "prognosisMinBalance": "最低余额",
   "prognosisMaxBalance": "最高余额",
@@ -484,7 +484,24 @@
   "prognosisMilestoneSixMonths": "六个月里程碑",
   "prognosisMilestoneOneYear": "一年里程碑",
   "prognosisIncludeSources": "包含来源账户",
-  "prognosisIncludeLiabilities": "包含负债",
+  "prognosisIncludeLiabilities": "贷款和债务",
+  "prognosisCountsLine": "包含：{items}。",
+  "@prognosisCountsLine": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "prognosisLeavesOutLine": "不包含：{items}。",
+  "@prognosisLeavesOutLine": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "prognosisChangeSources": "更改包含的项目",
   "prognosisNegativeOn": "负余额日期",
   "@prognosisNegativeOn": {
     "placeholders": {
@@ -1264,20 +1281,16 @@
   },
   "budgetNeverOverThisYear": "今年从未超支",
   "budgetOverThisYear": "今年超支",
-  "budgetMonthAverage": "月均 {amount}，{months} 个月中有 {above} 个月高于均值",
+  "budgetMonthAverage": "月均 {amount}",
   "@budgetMonthAverage": {
     "placeholders": {
       "amount": {
         "type": "String"
-      },
-      "above": {
-        "type": "int"
-      },
-      "months": {
-        "type": "int"
       }
     }
   },
+  "budgetMonthPickHint": "选择一个月份以查看该月的交易。",
+  "budgetMonthBackToPeriod": "返回所选期间",
   "budgetMonthBarsTitle": "今年每月与限额对比",
   "budgetMonthBarsLimitNote": "每根柱子上的刻线是当月限额。",
   "budgetMonthBarTooltip": "{month}：{spent}，限额{limit}",
@@ -2798,7 +2811,8 @@
   "navWealth": "财富",
   "navWealthRaccoon": "宝藏清点",
   "wealthChartTitle": "净资产变化",
-  "wealthMoveTitle": "储蓄与市场",
+  "wealthMoveTitle": "是什么改变了你的净资产",
+  "wealthMoveIntro": "每个月的变化，分为支出后从收入中留下的钱和投资的价格变动。选择一个月份查看其数字。",
   "wealthChangeOverPeriod": "期间内 {amount}",
   "@wealthChangeOverPeriod": {
     "placeholders": {
@@ -2807,10 +2821,16 @@
       }
     }
   },
-  "wealthMoveSentence": "{month}净资产{change}。资金进出：{saved}。市场：{market}。",
+  "wealthMoveSentence": "{month}：净资产 {change}，从 {start} 到 {end}。收入结余：{saved}。市场：{market}。",
   "@wealthMoveSentence": {
     "placeholders": {
       "change": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
         "type": "String"
       },
       "month": {
@@ -2829,10 +2849,8 @@
   "wealthLegendHome": "住房",
   "wealthLegendPension": "养老金",
   "wealthLegendDebts": "债务",
-  "wealthWaterfallStart": "起点",
-  "wealthWaterfallSaved": "储蓄",
-  "wealthWaterfallMarket": "市场",
-  "wealthWaterfallNow": "现在",
+  "wealthMoveKept": "收入结余",
+  "wealthMoveMarket": "市场",
   "wealthNoHistory": "这一时期的余额历史还不够。",
   "wealthNoMonthMove": "需要前一个月的数据才能拆分变化。",
   "investmentValues": "投资价值",
