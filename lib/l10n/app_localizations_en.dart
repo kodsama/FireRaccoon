@@ -1113,7 +1113,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prognosisIncludeSources => 'Include in forecast';
 
   @override
-  String get prognosisIncludeLiabilities => 'Liabilities';
+  String get prognosisIncludeLiabilities => 'Loans and debts';
+
+  @override
+  String prognosisCountsLine(String items) {
+    return 'Counts: $items.';
+  }
+
+  @override
+  String prognosisLeavesOutLine(String items) {
+    return 'Leaves out: $items.';
+  }
+
+  @override
+  String get prognosisChangeSources => 'Change what counts';
 
   @override
   String prognosisNegativeOn(String date) {

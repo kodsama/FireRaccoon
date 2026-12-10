@@ -451,7 +451,7 @@
   "prognosisIncludeIncome": "包含收入",
   "prognosisIncludeExpenses": "包含支出",
   "prognosisIncludeTransfers": "包含转账",
-  "prognosisIncludeCreditCards": "包含信用卡",
+  "prognosisIncludeCreditCards": "信用卡",
   "prognosisEndOfNextMonth": "下月末",
   "prognosisMinBalance": "最低余额",
   "prognosisMaxBalance": "最高余额",
@@ -484,7 +484,24 @@
   "prognosisMilestoneSixMonths": "六个月里程碑",
   "prognosisMilestoneOneYear": "一年里程碑",
   "prognosisIncludeSources": "包含来源账户",
-  "prognosisIncludeLiabilities": "包含负债",
+  "prognosisIncludeLiabilities": "贷款和债务",
+  "prognosisCountsLine": "包含：{items}。",
+  "@prognosisCountsLine": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "prognosisLeavesOutLine": "不包含：{items}。",
+  "@prognosisLeavesOutLine": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "prognosisChangeSources": "更改包含的项目",
   "prognosisNegativeOn": "负余额日期",
   "@prognosisNegativeOn": {
     "placeholders": {

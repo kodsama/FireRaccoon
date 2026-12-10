@@ -326,6 +326,81 @@ void main() {
       expect(result.forAccount('2')!.endOfMonth.expected, 500);
     });
 
+    group('cards and liabilities each have their own switch', () {
+      AccountPrognosisResult payLoanAndCard(
+        PrognosisInclusionOptions inclusion,
+      ) {
+        Recurrence payment(
+          String id,
+          String to,
+          String toName,
+          double amount,
+        ) => Recurrence(
+          id: id,
+          type: RecurrenceTransactionType.transfer,
+          title: id,
+          firstDate: DateTime(2026, 1, 25),
+          active: true,
+          repetitions: [
+            const RecurrenceRepetition(
+              type: RecurrenceRepetitionType.monthly,
+              moment: '25',
+            ),
+          ],
+          transactions: [
+            RecurrenceTransactionLine(
+              description: id,
+              amount: amount,
+              currencyCode: 'EUR',
+              sourceId: '1',
+              sourceName: 'Checking',
+              destinationId: to,
+              destinationName: toName,
+            ),
+          ],
+        );
+        return AccountPrognosisService.compute(
+          accounts: [
+            _account(id: '1', name: 'Checking', balance: 3000),
+            _account(id: '2', name: 'Visa', role: 'ccAsset', balance: -500),
+            _account(
+              id: '3',
+              name: 'Car loan',
+              type: 'liability',
+              role: '',
+              balance: -9000,
+            ),
+          ],
+          transactions: const [],
+          bills: const [],
+          recurrences: [
+            payment('card', '2', 'Visa', 500),
+            payment('loan', '3', 'Car loan', 300),
+          ],
+          options: PrognosisOptions(reference: reference, inclusion: inclusion),
+        );
+      }
+
+      test('leaving cards out keeps the loan repayment', () {
+        final result = payLoanAndCard(
+          const PrognosisInclusionOptions(includeCreditCards: false),
+        );
+        expect(result.forAccount('1')!.endOfMonth.expected, 2700);
+      });
+
+      test('leaving liabilities out keeps the card payment', () {
+        final result = payLoanAndCard(
+          const PrognosisInclusionOptions(includeLiabilities: false),
+        );
+        expect(result.forAccount('1')!.endOfMonth.expected, 2500);
+      });
+
+      test('both in counts both', () {
+        final result = payLoanAndCard(const PrognosisInclusionOptions());
+        expect(result.forAccount('1')!.endOfMonth.expected, 2200);
+      });
+    });
+
     test('includes credit card payments when toggle is on', () {
       final result = AccountPrognosisService.compute(
         accounts: [

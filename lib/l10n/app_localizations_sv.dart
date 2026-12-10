@@ -1031,7 +1031,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get prognosisIncludeTransfers => 'Transfers';
 
   @override
-  String get prognosisIncludeCreditCards => 'Credit cards';
+  String get prognosisIncludeCreditCards => 'Kreditkort';
 
   @override
   String get prognosisEndOfNextMonth => 'End of next month';
@@ -1113,7 +1113,20 @@ class AppLocalizationsSv extends AppLocalizations {
   String get prognosisIncludeSources => 'Include in forecast';
 
   @override
-  String get prognosisIncludeLiabilities => 'Liabilities';
+  String get prognosisIncludeLiabilities => 'Lån och skulder';
+
+  @override
+  String prognosisCountsLine(String items) {
+    return 'Räknar med: $items.';
+  }
+
+  @override
+  String prognosisLeavesOutLine(String items) {
+    return 'Lämnar utanför: $items.';
+  }
+
+  @override
+  String get prognosisChangeSources => 'Ändra vad som räknas';
 
   @override
   String prognosisNegativeOn(String date) {

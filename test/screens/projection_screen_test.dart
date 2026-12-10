@@ -19,6 +19,32 @@ void main() {
     expect(find.text('Predicted balances'), findsOneWidget);
   });
 
+  testWidgets('the top says whether cards and loans are counted', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const ProjectionScreen(),
+        prefsValues: const {
+          'isRaccoonMode': false,
+          'prognosisIncludeCreditCards': false,
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.textContaining(RegExp(r'^Counts: .*Loans and debts')),
+      findsOneWidget,
+    );
+    expect(find.text('Leaves out: Credit cards.'), findsOneWidget);
+
+    await tester.tap(find.text('Change what counts'));
+    await tester.pumpAndSettle();
+    expect(find.text('Include in forecast'), findsOneWidget);
+  });
+
   testWidgets('ProjectionScreen shows the FIRE card', (tester) async {
     configureLargeScreen(tester);
     await tester.pumpWidget(

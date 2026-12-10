@@ -1993,8 +1993,26 @@ abstract class AppLocalizations {
   /// No description provided for @prognosisIncludeLiabilities.
   ///
   /// In en, this message translates to:
-  /// **'Liabilities'**
+  /// **'Loans and debts'**
   String get prognosisIncludeLiabilities;
+
+  /// No description provided for @prognosisCountsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts: {items}.'**
+  String prognosisCountsLine(String items);
+
+  /// No description provided for @prognosisLeavesOutLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaves out: {items}.'**
+  String prognosisLeavesOutLine(String items);
+
+  /// No description provided for @prognosisChangeSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Change what counts'**
+  String get prognosisChangeSources;
 
   /// No description provided for @prognosisNegativeOn.
   ///

@@ -484,7 +484,24 @@
   "prognosisMilestoneSixMonths": "6 か月後",
   "prognosisMilestoneOneYear": "1 年後",
   "prognosisIncludeSources": "予測に含める",
-  "prognosisIncludeLiabilities": "負債",
+  "prognosisIncludeLiabilities": "ローンと借入",
+  "prognosisCountsLine": "含むもの：{items}。",
+  "@prognosisCountsLine": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "prognosisLeavesOutLine": "除外するもの：{items}。",
+  "@prognosisLeavesOutLine": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "prognosisChangeSources": "含める項目を変更",
   "prognosisNegativeOn": "{date} にマイナス",
   "@prognosisNegativeOn": {
     "placeholders": {
