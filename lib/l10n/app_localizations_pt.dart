@@ -2567,9 +2567,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get budgetOverThisYear => 'Acima este ano';
 
   @override
-  String budgetMonthAverage(String amount, int above, int months) {
-    return 'Média de $amount por mês, $above de $months meses acima';
+  String budgetMonthAverage(String amount) {
+    return 'Média de $amount por mês';
   }
+
+  @override
+  String get budgetMonthPickHint =>
+      'Escolha um mês para ver as suas transações.';
+
+  @override
+  String get budgetMonthBackToPeriod => 'Voltar ao período';
 
   @override
   String get budgetMonthBarsTitle => 'Cada mês do ano, em relação ao limite';

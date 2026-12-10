@@ -1264,20 +1264,16 @@
   },
   "budgetNeverOverThisYear": "Aldrig över i år",
   "budgetOverThisYear": "Över i år",
-  "budgetMonthAverage": "Snitt {amount} i månaden, {above} av {months} månader över snittet",
+  "budgetMonthAverage": "Snitt {amount} i månaden",
   "@budgetMonthAverage": {
     "placeholders": {
       "amount": {
         "type": "String"
-      },
-      "above": {
-        "type": "int"
-      },
-      "months": {
-        "type": "int"
       }
     }
   },
+  "budgetMonthPickHint": "Välj en månad för att se dess transaktioner.",
+  "budgetMonthBackToPeriod": "Tillbaka till perioden",
   "budgetMonthBarsTitle": "Varje månad i år, mot gränsen",
   "budgetMonthBarsLimitNote": "Strecket på varje stapel är månadens gräns.",
   "budgetMonthBarTooltip": "{month}: {spent} av {limit}",

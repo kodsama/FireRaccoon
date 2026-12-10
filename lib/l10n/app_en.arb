@@ -1761,20 +1761,16 @@
   },
   "budgetNeverOverThisYear": "Never over this year",
   "budgetOverThisYear": "Over this year",
-  "budgetMonthAverage": "Average {amount} a month, {above} of {months} months above",
+  "budgetMonthAverage": "Average {amount} a month",
   "@budgetMonthAverage": {
     "placeholders": {
       "amount": {
         "type": "String"
-      },
-      "above": {
-        "type": "int"
-      },
-      "months": {
-        "type": "int"
       }
     }
   },
+  "budgetMonthPickHint": "Pick a month to see its transactions.",
+  "budgetMonthBackToPeriod": "Back to the period",
   "budgetMonthBarsTitle": "Every month this year, against its limit",
   "budgetMonthBarsLimitNote": "The tick on each bar is that month’s limit.",
   "budgetMonthBarTooltip": "{month}: {spent} of {limit}",

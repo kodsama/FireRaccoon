@@ -1264,20 +1264,16 @@
   },
   "budgetNeverOverThisYear": "今年は一度も超過していません",
   "budgetOverThisYear": "今年は超過",
-  "budgetMonthAverage": "月平均 {amount}、{months}か月のうち{above}か月が平均を上回る",
+  "budgetMonthAverage": "月平均 {amount}",
   "@budgetMonthAverage": {
     "placeholders": {
       "amount": {
         "type": "String"
-      },
-      "above": {
-        "type": "int"
-      },
-      "months": {
-        "type": "int"
       }
     }
   },
+  "budgetMonthPickHint": "月を選ぶと、その月の取引を表示します。",
+  "budgetMonthBackToPeriod": "期間に戻る",
   "budgetMonthBarsTitle": "今年の毎月、上限との比較",
   "budgetMonthBarsLimitNote": "各バーの目盛りはその月の上限です。",
   "budgetMonthBarTooltip": "{month}: {limit}中{spent}",

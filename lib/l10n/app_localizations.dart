@@ -4381,8 +4381,20 @@ abstract class AppLocalizations {
   /// No description provided for @budgetMonthAverage.
   ///
   /// In en, this message translates to:
-  /// **'Average {amount} a month, {above} of {months} months above'**
-  String budgetMonthAverage(String amount, int above, int months);
+  /// **'Average {amount} a month'**
+  String budgetMonthAverage(String amount);
+
+  /// No description provided for @budgetMonthPickHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a month to see its transactions.'**
+  String get budgetMonthPickHint;
+
+  /// No description provided for @budgetMonthBackToPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the period'**
+  String get budgetMonthBackToPeriod;
 
   /// No description provided for @budgetMonthBarsTitle.
   ///

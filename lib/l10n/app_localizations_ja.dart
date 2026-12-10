@@ -2493,9 +2493,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get budgetOverThisYear => '今年は超過';
 
   @override
-  String budgetMonthAverage(String amount, int above, int months) {
-    return '月平均 $amount、$monthsか月のうち$aboveか月が平均を上回る';
+  String budgetMonthAverage(String amount) {
+    return '月平均 $amount';
   }
+
+  @override
+  String get budgetMonthPickHint => '月を選ぶと、その月の取引を表示します。';
+
+  @override
+  String get budgetMonthBackToPeriod => '期間に戻る';
 
   @override
   String get budgetMonthBarsTitle => '今年の毎月、上限との比較';

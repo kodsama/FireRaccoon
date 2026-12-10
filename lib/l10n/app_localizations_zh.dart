@@ -2489,9 +2489,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get budgetOverThisYear => '今年超支';
 
   @override
-  String budgetMonthAverage(String amount, int above, int months) {
-    return '月均 $amount，$months 个月中有 $above 个月高于均值';
+  String budgetMonthAverage(String amount) {
+    return '月均 $amount';
   }
+
+  @override
+  String get budgetMonthPickHint => '选择一个月份以查看该月的交易。';
+
+  @override
+  String get budgetMonthBackToPeriod => '返回所选期间';
 
   @override
   String get budgetMonthBarsTitle => '今年每月与限额对比';
