@@ -5914,7 +5914,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wealthChartTitle => 'Net worth over time';
 
   @override
-  String get wealthMoveTitle => 'Saved versus market';
+  String get wealthMoveTitle => 'What moved your net worth';
+
+  @override
+  String get wealthMoveIntro =>
+      'Each month\'s change, split into money kept from income after spending, and price moves on investments. Pick a month for its figures.';
 
   @override
   String wealthChangeOverPeriod(String amount) {
@@ -5924,11 +5928,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String wealthMoveSentence(
     String change,
+    String start,
+    String end,
     String month,
     String saved,
     String market,
   ) {
-    return '$change in $month. Money in and out: $saved. Market: $market.';
+    return '$month: net worth $change, from $start to $end. Kept from income: $saved. Market: $market.';
   }
 
   @override
@@ -5947,16 +5953,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wealthLegendDebts => 'Debts';
 
   @override
-  String get wealthWaterfallStart => 'Start';
+  String get wealthMoveKept => 'Kept from income';
 
   @override
-  String get wealthWaterfallSaved => 'Saved';
-
-  @override
-  String get wealthWaterfallMarket => 'Market';
-
-  @override
-  String get wealthWaterfallNow => 'Now';
+  String get wealthMoveMarket => 'Market';
 
   @override
   String get wealthNoHistory =>

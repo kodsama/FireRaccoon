@@ -5921,7 +5921,11 @@ class AppLocalizationsSv extends AppLocalizations {
   String get wealthChartTitle => 'Förmögenhet över tid';
 
   @override
-  String get wealthMoveTitle => 'Sparat mot marknaden';
+  String get wealthMoveTitle => 'Vad som flyttade din nettoförmögenhet';
+
+  @override
+  String get wealthMoveIntro =>
+      'Varje månads förändring, uppdelad i pengar kvar av inkomsten efter utgifter och kursrörelser på investeringar. Välj en månad för dess siffror.';
 
   @override
   String wealthChangeOverPeriod(String amount) {
@@ -5931,11 +5935,13 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String wealthMoveSentence(
     String change,
+    String start,
+    String end,
     String month,
     String saved,
     String market,
   ) {
-    return '$change i $month. Insättningar och uttag: $saved. Marknad: $market.';
+    return '$month: nettoförmögenhet $change, från $start till $end. Kvar av inkomsten: $saved. Marknaden: $market.';
   }
 
   @override
@@ -5954,16 +5960,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get wealthLegendDebts => 'Skulder';
 
   @override
-  String get wealthWaterfallStart => 'Start';
+  String get wealthMoveKept => 'Kvar av inkomsten';
 
   @override
-  String get wealthWaterfallSaved => 'Sparat';
-
-  @override
-  String get wealthWaterfallMarket => 'Marknad';
-
-  @override
-  String get wealthWaterfallNow => 'Nu';
+  String get wealthMoveMarket => 'Marknaden';
 
   @override
   String get wealthNoHistory =>

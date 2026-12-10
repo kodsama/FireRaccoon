@@ -10073,8 +10073,14 @@ abstract class AppLocalizations {
   /// No description provided for @wealthMoveTitle.
   ///
   /// In en, this message translates to:
-  /// **'Saved versus market'**
+  /// **'What moved your net worth'**
   String get wealthMoveTitle;
+
+  /// No description provided for @wealthMoveIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Each month\'s change, split into money kept from income after spending, and price moves on investments. Pick a month for its figures.'**
+  String get wealthMoveIntro;
 
   /// No description provided for @wealthChangeOverPeriod.
   ///
@@ -10085,9 +10091,11 @@ abstract class AppLocalizations {
   /// No description provided for @wealthMoveSentence.
   ///
   /// In en, this message translates to:
-  /// **'{change} in {month}. Money in and out: {saved}. Market: {market}.'**
+  /// **'{month}: net worth {change}, from {start} to {end}. Kept from income: {saved}. Market: {market}.'**
   String wealthMoveSentence(
     String change,
+    String start,
+    String end,
     String month,
     String saved,
     String market,
@@ -10123,29 +10131,17 @@ abstract class AppLocalizations {
   /// **'Debts'**
   String get wealthLegendDebts;
 
-  /// No description provided for @wealthWaterfallStart.
+  /// No description provided for @wealthMoveKept.
   ///
   /// In en, this message translates to:
-  /// **'Start'**
-  String get wealthWaterfallStart;
+  /// **'Kept from income'**
+  String get wealthMoveKept;
 
-  /// No description provided for @wealthWaterfallSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved'**
-  String get wealthWaterfallSaved;
-
-  /// No description provided for @wealthWaterfallMarket.
+  /// No description provided for @wealthMoveMarket.
   ///
   /// In en, this message translates to:
   /// **'Market'**
-  String get wealthWaterfallMarket;
-
-  /// No description provided for @wealthWaterfallNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Now'**
-  String get wealthWaterfallNow;
+  String get wealthMoveMarket;
 
   /// No description provided for @wealthNoHistory.
   ///

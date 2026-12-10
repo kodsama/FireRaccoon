@@ -169,7 +169,7 @@ void main() {
         );
 
         expect(overTime.months, isEmpty);
-        expect(overTime.latestMove, isNull);
+        expect(overTime.moves, isEmpty);
       });
     });
 
@@ -209,7 +209,8 @@ void main() {
         expect(overTime.months.last.of(WealthBucket.debts), -300);
         expect(overTime.change, 70);
 
-        final move = overTime.latestMove!;
+        final move = overTime.moves.last.move;
+        expect(overTime.moves.last.month, overTime.months.last.month);
         expect(move.saved, 1500);
         expect(move.market, 70 - 1500);
         expect(move.end, 700);

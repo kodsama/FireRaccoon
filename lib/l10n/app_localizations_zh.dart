@@ -5687,7 +5687,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wealthChartTitle => '净资产变化';
 
   @override
-  String get wealthMoveTitle => '储蓄与市场';
+  String get wealthMoveTitle => '是什么改变了你的净资产';
+
+  @override
+  String get wealthMoveIntro => '每个月的变化，分为支出后从收入中留下的钱和投资的价格变动。选择一个月份查看其数字。';
 
   @override
   String wealthChangeOverPeriod(String amount) {
@@ -5697,11 +5700,13 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String wealthMoveSentence(
     String change,
+    String start,
+    String end,
     String month,
     String saved,
     String market,
   ) {
-    return '$month净资产$change。资金进出：$saved。市场：$market。';
+    return '$month：净资产 $change，从 $start 到 $end。收入结余：$saved。市场：$market。';
   }
 
   @override
@@ -5720,16 +5725,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wealthLegendDebts => '债务';
 
   @override
-  String get wealthWaterfallStart => '起点';
+  String get wealthMoveKept => '收入结余';
 
   @override
-  String get wealthWaterfallSaved => '储蓄';
-
-  @override
-  String get wealthWaterfallMarket => '市场';
-
-  @override
-  String get wealthWaterfallNow => '现在';
+  String get wealthMoveMarket => '市场';
 
   @override
   String get wealthNoHistory => '这一时期的余额历史还不够。';
