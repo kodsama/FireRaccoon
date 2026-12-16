@@ -56,10 +56,13 @@ List<Transaction> _transactionsForPeriod(Ref ref, PeriodSelection period) {
   final fetchStart = neededStart == null
       ? DateTime(2000, 1, 1)
       : DateTime(neededStart.year, neededStart.month, neededStart.day);
-  final ranged = ref.watch(
-    rangedTransactionsProvider((start: fetchStart, end: null)),
-  );
-  return ranged.asData?.value ?? _transactions(ref);
+  final ranged = ref
+      .watch(rangedTransactionsProvider((start: fetchStart, end: null)))
+      .asData
+      ?.value;
+  return ranged == null
+      ? _transactions(ref)
+      : shownPersonTransactions(ref, ranged);
 }
 
 /// Cached net worth breakdown shared by sidebar, dashboard, and MCP callers.
