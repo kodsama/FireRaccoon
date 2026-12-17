@@ -98,6 +98,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         context.goPreservingSearch(PiggyBanksRoute.location());
       case BudgetAheadNote():
         _openBudgets();
+      case TopUpNote():
+        _openProjection();
     }
   }
 
@@ -266,6 +268,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           budgets: ref.watch(budgetsProvider).asData?.value ?? const [],
           reference: DateTime.now(),
           period: period.range,
+          topUps: ref.watch(topUpNeedsProvider),
         ).notes;
         final assets = ref.watch(assetAccountsProvider);
         final mainAccounts = ref.watch(mainAccountsProvider);

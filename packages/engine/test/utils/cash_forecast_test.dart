@@ -136,4 +136,21 @@ void main() {
     expect(forecast.single.movements, isEmpty);
     expect(forecast.single.topUp(), isNull);
   });
+
+  test('raccoon notes lead with the account short soonest', () {
+    final later = _single(0, [_event(28, -10, 'Late')]).topUp()!;
+    final sooner = _single(0, [_event(18, -10, 'Soon')]).topUp()!;
+
+    final notes = raccoonNotes(
+      uncategorisedCount: 1,
+      piggyBanks: const [],
+      budgets: budgetHealth(const [], reference: _today),
+      topUps: [later, sooner],
+    );
+
+    expect(notes[0], isA<TopUpNote>());
+    expect((notes[0] as TopUpNote).need, same(sooner));
+    expect((notes[1] as TopUpNote).need, same(later));
+    expect(notes.last, isA<UncategorisedNote>());
+  });
 }

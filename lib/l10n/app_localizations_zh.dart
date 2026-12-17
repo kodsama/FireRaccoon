@@ -1449,6 +1449,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get raccoonNotePaceCta => '打开预算';
 
   @override
+  String get raccoonNoteTagTopUp => '补款';
+
+  @override
+  String raccoonNoteTopUpTitle(String account, String amount, String date) {
+    return '请在$date之前向$account转入$amount';
+  }
+
+  @override
+  String raccoonNoteTopUpBody(String low, String date, String payments) {
+    return '在$payments之后，$date将降至$low。';
+  }
+
+  @override
+  String raccoonNoteTopUpIncome(String income, String date) {
+    return '$income将于$date到账。';
+  }
+
+  @override
+  String get raccoonNoteTopUpCta => '查看预测';
+
+  @override
   String raccoonNoteCounter(int index, int total) {
     return '下一条便签，第 $index 条，共 $total 条';
   }

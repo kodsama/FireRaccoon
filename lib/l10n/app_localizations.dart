@@ -2608,6 +2608,36 @@ abstract class AppLocalizations {
   /// **'Open budgets'**
   String get raccoonNotePaceCta;
 
+  /// No description provided for @raccoonNoteTagTopUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Top up'**
+  String get raccoonNoteTagTopUp;
+
+  /// No description provided for @raccoonNoteTopUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Top up {account} with {amount} before {date}'**
+  String raccoonNoteTopUpTitle(String account, String amount, String date);
+
+  /// No description provided for @raccoonNoteTopUpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It reaches {low} on {date}, after {payments}.'**
+  String raccoonNoteTopUpBody(String low, String date, String payments);
+
+  /// No description provided for @raccoonNoteTopUpIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'{income} comes in on {date}.'**
+  String raccoonNoteTopUpIncome(String income, String date);
+
+  /// No description provided for @raccoonNoteTopUpCta.
+  ///
+  /// In en, this message translates to:
+  /// **'See the forecast'**
+  String get raccoonNoteTopUpCta;
+
   /// No description provided for @raccoonNoteCounter.
   ///
   /// In en, this message translates to:

@@ -128,6 +128,62 @@ void main() {
     expect(find.text('Open budgets'), findsOneWidget);
   });
 
+  testWidgets('top-up note names the account, the amount and the day', (
+    tester,
+  ) async {
+    CashMovement move(int day, double amount, String what, double after) =>
+        CashMovement(
+          date: DateTime(2026, 12, day),
+          description: what,
+          amount: amount,
+          source: PrognosisEventSource.recurrence,
+          balanceAfter: after,
+        );
+    final forecast = CashForecast(
+      accountId: 'main',
+      accountName: 'Lönekonto',
+      currencySymbol: 'kr',
+      currentBalance: 5000,
+      start: DateTime(2026, 12, 16),
+      movements: [
+        move(20, -6000, 'Rent', -1000),
+        move(28, -3199.5, 'Visa', -4199.5),
+        move(30, 25000, 'Salary', 20800.5),
+      ],
+      lowBalance: -4199.5,
+      lowDate: DateTime(2026, 12, 28),
+    );
+    RaccoonNote? opened;
+
+    await tester.pumpWidget(
+      _card(
+        notes: [TopUpNote(forecast.topUp()!)],
+        onAction: (note) => opened = note,
+      ),
+    );
+
+    final format = LocaleFormatting(const Locale('en'));
+    String money(double amount) =>
+        format.formatMoney(amount, 'kr', decimalDigits: 0);
+    expect(
+      find.text(
+        'Top up Lönekonto with ${money(4200)} before '
+        '${format.formatDayMonth(DateTime(2026, 12, 20))}',
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.text(
+        'It reaches ${money(-4199.5)} on '
+        '${format.formatDayMonth(DateTime(2026, 12, 28))}, after Rent, Visa. '
+        'Salary comes in on ${format.formatDayMonth(DateTime(2026, 12, 30))}.',
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('See the forecast'));
+    expect(opened, isA<TopUpNote>());
+  });
+
   testWidgets('with several notes the counter steps through them', (
     tester,
   ) async {

@@ -128,7 +128,7 @@ live in `CONTEXT.md`.
 | `run_projection` | Savings, compound, portfolio, or cashflow projection |
 | `get_dashboard_kpis` | Net worth, income, spending, and savings for a period |
 | `get_cash_forecast` | Each asset account that is not a card, day by day ahead: dated movements with the balance each leaves, the lowest point, and the top-up needed to stay above `floor` |
-| `get_attention_items` | The uncategorised count across the whole ledger with the transaction ids behind it, the count in an optional `start_date`/`end_date` period, and the raccoon notes |
+| `get_attention_items` | The uncategorised count across the whole ledger with the transaction ids behind it, the count in an optional `start_date`/`end_date` period, and the raccoon notes, a `top_up` note for each account the next 45 days take below zero |
 | `get_liabilities` | Each loan and card: owed, borrowed, paid back, progress and payoff, plus the debt-free plan on a monthly budget |
 | `get_month_review` | One month's review checklist: bank balances against typed statement balances, uncategorised and unusual spending, budgets, net worth |
 

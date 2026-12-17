@@ -562,5 +562,18 @@ void main() {
         expect((await tool.run({'days': 0}))['code'], 'bad_input');
       },
     );
+
+    test('the attention items carry the same top-up as a note', () async {
+      final result = await _tool(
+        'get_attention_items',
+        client: shortAhead(),
+      ).run({});
+
+      final note = (result['notes'] as List).cast<Map>().firstWhere(
+        (n) => n['kind'] == 'top_up',
+      );
+      expect(note['account_id'], '5');
+      expect(note['amount'] as num, greaterThan(0));
+    });
   });
 }

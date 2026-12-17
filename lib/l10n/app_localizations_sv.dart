@@ -1486,6 +1486,27 @@ class AppLocalizationsSv extends AppLocalizations {
   String get raccoonNotePaceCta => 'Öppna budgetar';
 
   @override
+  String get raccoonNoteTagTopUp => 'Fyll på';
+
+  @override
+  String raccoonNoteTopUpTitle(String account, String amount, String date) {
+    return 'Fyll på $account med $amount före $date';
+  }
+
+  @override
+  String raccoonNoteTopUpBody(String low, String date, String payments) {
+    return 'Det når $low den $date, efter $payments.';
+  }
+
+  @override
+  String raccoonNoteTopUpIncome(String income, String date) {
+    return '$income kommer in den $date.';
+  }
+
+  @override
+  String get raccoonNoteTopUpCta => 'Se prognosen';
+
+  @override
   String raccoonNoteCounter(int index, int total) {
     return 'Nästa lapp, $index av $total';
   }

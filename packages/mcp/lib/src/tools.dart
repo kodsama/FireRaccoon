@@ -2305,12 +2305,15 @@ List<McpTool> buildTools({
   /// The forecast the dashboard's top-up notes read, [days] ahead, over the
   /// asset accounts that are not cards. A card's statement is paid from
   /// where its last payback came from, as the app does until one is picked.
+  /// [ledger] saves a second read when the caller already holds one that
+  /// reaches from a year back through the rows written ahead.
   Future<List<CashForecast>> cashForecastsAhead(
     FireflyService api, {
     int days = kCashForecastDays,
+    List<Transaction>? ledger,
   }) async {
     final accounts = await api.getAccounts();
-    final transactions = await api.getTransactions();
+    final transactions = ledger ?? await api.getTransactions();
     final kinds = accountCategoriesFrom(
       await api.getPreference(kAccountClassificationPreferenceKey),
     );
@@ -6682,11 +6685,19 @@ List<McpTool> buildTools({
               );
 
         final api = service();
+        final ledger = await api.getTransactions(start: kFireflyLedgerStart);
         final attention = dashboardAttention(
-          transactions: await api.getTransactions(start: kFireflyLedgerStart),
+          transactions: ledger,
           piggyBanks: await api.getPiggyBanks(),
           budgets: await api.getBudgets(),
           reference: DateTime.now(),
+          topUps: [
+            for (final forecast in await cashForecastsAhead(
+              api,
+              ledger: ledger,
+            ))
+              ?forecast.topUp(),
+          ],
         );
         return {
           'ok': true,
@@ -6713,6 +6724,10 @@ List<McpTool> buildTools({
                 BudgetAheadNote(:final pace) => <String, Object?>{
                   'kind': 'budget_pace',
                   'pace': pace,
+                },
+                TopUpNote(:final need) => {
+                  'kind': 'top_up',
+                  ..._topUpJson(need),
                 },
               },
           ],

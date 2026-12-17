@@ -130,6 +130,51 @@ void main() {
     });
   });
 
+  group('topUpNeedsProvider', () {
+    test(
+      'names an account the forecast takes below zero, not a card',
+      () async {
+        final soon = DateTime.now().add(const Duration(days: 3));
+        final container = await _container(
+          accounts: [
+            _asset(id: '1', balance: 1000),
+            Account(
+              id: 'visa',
+              name: 'Visa',
+              type: 'asset',
+              role: 'ccAsset',
+              currentBalance: -500,
+              currencySymbol: '€',
+              currencyCode: 'EUR',
+            ),
+          ],
+          transactions: [
+            Transaction(
+              id: 'rent',
+              type: 'withdrawal',
+              date: DateTime(soon.year, soon.month, soon.day),
+              amount: 1500,
+              description: 'Rent',
+              sourceId: '1',
+              sourceName: 'Asset 1',
+              destinationName: 'Landlord',
+              categoryName: 'Housing',
+              currencySymbol: '€',
+              currencyCode: 'EUR',
+            ),
+          ],
+        );
+
+        final needs = container.read(topUpNeedsProvider);
+
+        expect(needs, hasLength(1));
+        expect(needs.single.forecast.accountId, '1');
+        expect(needs.single.amount, closeTo(500, 1e-9));
+        expect(needs.single.causes.single.description, 'Rent');
+      },
+    );
+  });
+
   group('budgetHealthProvider', () {
     test('reads the budgets against the month', () async {
       SharedPreferences.setMockInitialValues({});

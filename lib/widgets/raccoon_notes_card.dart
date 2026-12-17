@@ -159,6 +159,43 @@ class _RaccoonNotesCardState extends State<RaccoonNotesCard> {
         ),
         cta: l10n.raccoonNotePaceCta,
       ),
+      TopUpNote(:final need) => _topUpCopy(need, l10n),
     };
+  }
+
+  ({String tag, String title, String body, String cta}) _topUpCopy(
+    TopUpNeed need,
+    AppLocalizations l10n,
+  ) {
+    final format = widget.format;
+    // The account's own currency: the top-up is moved into it.
+    String money(double amount) => format.formatMoney(
+      amount,
+      need.forecast.currencySymbol,
+      decimalDigits: 0,
+    );
+    final named = [for (final cause in need.causes) cause.description];
+    final payments = named.length <= 3
+        ? named.join(', ')
+        : '${named.take(3).join(', ')}…';
+    final inflow = need.nextInflow;
+    final body = l10n.raccoonNoteTopUpBody(
+      money(need.forecast.lowBalance),
+      format.formatDayMonth(need.forecast.lowDate),
+      payments,
+    );
+    return (
+      tag: l10n.raccoonNoteTagTopUp,
+      title: l10n.raccoonNoteTopUpTitle(
+        need.forecast.accountName,
+        // Whole units, rounded up, so the amount moved is never a little short.
+        money(need.amount.ceilToDouble()),
+        format.formatDayMonth(need.shortOn),
+      ),
+      body: inflow == null
+          ? body
+          : '$body ${l10n.raccoonNoteTopUpIncome(inflow.description, format.formatDayMonth(inflow.date))}',
+      cta: l10n.raccoonNoteTopUpCta,
+    );
   }
 }
