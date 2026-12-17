@@ -1491,6 +1491,27 @@ class AppLocalizationsFr extends AppLocalizations {
   String get raccoonNotePaceCta => 'Ouvrir les budgets';
 
   @override
+  String get raccoonNoteTagTopUp => 'Renflouer';
+
+  @override
+  String raccoonNoteTopUpTitle(String account, String amount, String date) {
+    return 'Renflouez $account de $amount avant le $date';
+  }
+
+  @override
+  String raccoonNoteTopUpBody(String low, String date, String payments) {
+    return 'Il descend à $low le $date, après $payments.';
+  }
+
+  @override
+  String raccoonNoteTopUpIncome(String income, String date) {
+    return '$income arrive le $date.';
+  }
+
+  @override
+  String get raccoonNoteTopUpCta => 'Voir la prévision';
+
+  @override
   String raccoonNoteCounter(int index, int total) {
     return 'Note suivante, $index sur $total';
   }

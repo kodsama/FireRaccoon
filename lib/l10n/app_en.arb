@@ -965,6 +965,47 @@
     }
   },
   "raccoonNotePaceCta": "Open budgets",
+  "raccoonNoteTagTopUp": "Top up",
+  "raccoonNoteTopUpTitle": "Top up {account} with {amount} before {date}",
+  "@raccoonNoteTopUpTitle": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "raccoonNoteTopUpBody": "It reaches {low} on {date}, after {payments}.",
+  "@raccoonNoteTopUpBody": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "payments": {
+        "type": "String"
+      }
+    }
+  },
+  "raccoonNoteTopUpIncome": "{income} comes in on {date}.",
+  "@raccoonNoteTopUpIncome": {
+    "placeholders": {
+      "income": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "raccoonNoteTopUpCta": "See the forecast",
   "raccoonNoteCounter": "Next note, {index} of {total}",
   "@raccoonNoteCounter": {
     "placeholders": {

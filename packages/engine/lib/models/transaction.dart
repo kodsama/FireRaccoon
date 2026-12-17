@@ -35,6 +35,9 @@ class Transaction {
   final List<String> tags;
   final String? billId;
   final String? billName;
+
+  /// The recurring rule that wrote this row, as Firefly records it.
+  final String? recurrenceId;
   final String? piggyBankId;
   final String? piggyBankName;
   final DateTime? interestDate;
@@ -79,6 +82,7 @@ class Transaction {
     this.tags = const [],
     this.billId,
     this.billName,
+    this.recurrenceId,
     this.piggyBankId,
     this.piggyBankName,
     this.interestDate,
@@ -246,6 +250,7 @@ class Transaction {
       tags: tags,
       billId: (tx['bill_id'] ?? tx['subscription_id'])?.toString(),
       billName: (tx['bill_name'] ?? tx['subscription_name']) as String?,
+      recurrenceId: tx['recurrence_id']?.toString(),
       piggyBankId: tx['piggy_bank_id']?.toString(),
       piggyBankName: tx['piggy_bank_name'] as String?,
       interestDate: parseFireflyDate(tx['interest_date']),
@@ -337,6 +342,7 @@ class Transaction {
       tags: tags ?? this.tags,
       billId: clearBill ? null : (billId ?? this.billId),
       billName: clearBill ? null : (billName ?? this.billName),
+      recurrenceId: recurrenceId,
       piggyBankId: clearPiggyBank ? null : (piggyBankId ?? this.piggyBankId),
       piggyBankName: clearPiggyBank
           ? null

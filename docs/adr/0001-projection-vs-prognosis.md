@@ -32,4 +32,6 @@ confusion (`/prognosis` → `/projection`) and an incomplete MCP surface.
 - Docs and ADRs must say “prognosis” for the screen and “projection” for the
   MCP/coarse engine.
 - Expanding agent forecasting means adding an explicit prognosis tool, not
-  overloading `run_projection`.
+  overloading `run_projection`. `get_cash_forecast` is the first: per-account
+  balances a short horizon ahead, on default inclusion and no margin input,
+  which is what a top-up question needs.

@@ -594,11 +594,13 @@ void main() {
               'currency_code': 'EUR',
               'foreign_amount': '1300',
               'foreign_currency_symbol': '\$',
+              'recurrence_id': 12,
             },
           ],
         },
       });
 
+      expect(tx.recurrenceId, '12');
       expect(tx.type, 'deposit');
       expect(tx.amount, 1200);
       expect(tx.foreignAmount, 1300);

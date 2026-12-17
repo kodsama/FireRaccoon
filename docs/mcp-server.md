@@ -108,7 +108,7 @@ The desktop app binds a free port in the dynamic range (49152–65525 by default
 
 ## Available tools
 
-69 tools, 37 of which write. The two that carry a bank import lead the table and
+70 tools, 37 of which write. The two that carry a bank import lead the table and
 are described under [Importing a statement](#importing-a-statement).
 
 | Tool | Description | Writes |
@@ -182,7 +182,8 @@ are described under [Importing a statement](#importing-a-statement).
 | `get_currencies` | List currencies and which are enabled |  |
 | `run_projection` | On-device balance forecast |  |
 | `get_dashboard_kpis` | Income, spending, and savings KPIs for a period, plus `safe_to_spend`: the per-day figure, the lower of the everyday money until the next dated income and what average income leaves after the fixed costs ahead, with `limit` (`untilIncome` or `incomeSupports`), `monthly_shortfall`, and `everyday_balance`: the asset accounts not kept as savings, investments or cards, less their jars, in the primary currency at the rate Firefly converts their balances with; an account Firefly gives no converted balance for is left out |  |
-| `get_attention_items` | The uncategorised count across the whole ledger with the transaction ids behind it, the count in an optional `start_date`/`end_date` period, and the raccoon notes |  |
+| `get_cash_forecast` | Each asset account that is not a card, day by day ahead (`days`, default 45): the dated movements the forecast expects, written future rows, recurrences and bills at what they last drew, and card paybacks, with the balance each leaves; the lowest point; and `top_up`, the amount and the day it is needed by to stay at or above `floor` |  |
+| `get_attention_items` | The uncategorised count across the whole ledger with the transaction ids behind it, the count in an optional `start_date`/`end_date` period, and the raccoon notes, a `top_up` note for each account the next 45 days take below zero |  |
 | `get_liabilities` | Each loan and card: owed, borrowed, paid back, progress and payoff, plus the debt-free plan on a monthly budget |  |
 | `get_month_review` | One month's review checklist: bank balances against typed statement balances, uncategorised and unusual spending, budgets, net worth |  |
 
