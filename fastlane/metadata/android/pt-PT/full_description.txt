@@ -1,0 +1,25 @@
+O FireRaccoon é uma aplicação simpática para o Firefly III, o gestor de finanças pessoais livre e de código aberto que aloja por sua conta. Ligue-o ao seu servidor Firefly III e veja onde está o seu dinheiro, para onde foi e para onde vai.
+
+Os seus dados ficam no seu próprio servidor. O FireRaccoon não pede conta, não tem nuvem própria, não tem anúncios nem rastreio.
+
+O QUE OBTÉM
+• Um painel com o saldo do dia a dia, quanto pode gastar por dia até ao salário e o ponto mais baixo à frente
+• Um aviso quando uma conta vai ficar sem dinheiro antes da próxima entrada, com o valor a transferir e o dia limite
+• Previsão: o saldo daqui a semanas e meses, a partir de pagamentos recorrentes, faturas, pagamentos de cartão e transações agendadas
+• Orçamentos que mostram se está a gastar mais depressa do que o mês passa, com sugestões para ajustar os limites
+• Todas as transações, com pesquisa, filtros, edição rápida, divisão e reconciliação com o extrato bancário
+• Mealheiros que mostram o progresso de cada objetivo de poupança e quando fica concluído
+• Subscrições e faturas, empréstimos e cartões, com um plano para ficar sem dívidas
+• Estatísticas de onde veio e para onde foi o dinheiro, por categoria, orçamento, etiqueta ou beneficiário
+• Agregado familiar: cada pessoa tem as suas contas e as contas conjuntas contam pela sua parte
+• Cópias de segurança dos dados do Firefly III, protegidas por palavra-passe se quiser
+• Temas claro e escuro, várias paletas e bloqueio por impressão digital ou rosto
+
+IDIOMAS
+Inglês, francês, sueco, português, japonês e chinês.
+
+O QUE PRECISA
+Um servidor Firefly III (versão 6 ou posterior) acessível a partir do telemóvel e um token de acesso pessoal criado no seu perfil, ou início de sessão com OAuth. O FireRaccoon não é feito nem afiliado ao projeto Firefly III.
+
+CÓDIGO ABERTO
+O FireRaccoon é software livre sob a licença GPL-3.0. Código, problemas e documentação: https://github.com/kodsama/FireRaccoon

@@ -1,0 +1,25 @@
+FireRaccoon är en vänlig app för Firefly III, den fria hushållsekonomin med öppen källkod som du kör på egen server. Koppla den till din Firefly III-server och se var pengarna står, vart de tog vägen och vart de är på väg.
+
+Dina data stannar på din egen server. FireRaccoon har inget konto att skapa, inget eget moln, ingen reklam och ingen spårning.
+
+DET HÄR FÅR DU
+• En översikt med ditt vardagssaldo, vad du kan spendera per dag fram till lönen och den lägsta punkten framåt
+• En varning när ett konto tar slut innan nästa inbetalning, med beloppet att föra över och dagen det behövs
+• Framåt: ditt saldo veckor och månader framåt, utifrån återkommande betalningar, räkningar, kortbetalningar och planerade transaktioner
+• Budgetar som visar om du spenderar fortare än månaden går, med förslag på nya gränser
+• Alla transaktioner, sökbara och filtrerbara, med snabb redigering, uppdelning och avstämning mot kontoutdraget
+• Sparburkar som visar hur långt varje sparmål har kommit och när det är klart
+• Abonnemang och räkningar, lån och kort, med en plan för att bli skuldfri
+• Statistik över var pengarna kom ifrån och vart de gick, per kategori, budget, etikett eller mottagare
+• Hushåll: varje person får sina egna konton och gemensamma konton räknas till var och ens andel
+• Säkerhetskopior av dina Firefly III-data, med lösenord om du vill
+• Ljust och mörkt tema, flera paletter och lås med fingeravtryck eller ansikte
+
+SPRÅK
+Engelska, franska, svenska, portugisiska, japanska och kinesiska.
+
+DET HÄR BEHÖVER DU
+En Firefly III-server (version 6 eller senare) som du når från telefonen, och en personlig åtkomsttoken från dess profilsida, eller inloggning med OAuth. FireRaccoon är inte gjort av eller knutet till Firefly III-projektet.
+
+ÖPPEN KÄLLKOD
+FireRaccoon är fri programvara under GPL-3.0. Källkod, ärenden och dokumentation: https://github.com/kodsama/FireRaccoon
