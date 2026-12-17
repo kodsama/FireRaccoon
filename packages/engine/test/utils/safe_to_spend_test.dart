@@ -1,9 +1,15 @@
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:test/test.dart';
 
-UpcomingMovement _m(int day, double amount, String what) => UpcomingMovement(
+UpcomingMovement _m(
+  int day,
+  double amount,
+  String what, {
+  String accountId = 'everyday',
+}) => UpcomingMovement(
   date: DateTime(2026, 12, day),
   description: what,
+  accountId: accountId,
   accountName: 'Everyday',
   currencySymbol: 'kr',
   amount: amount,
@@ -23,15 +29,23 @@ Transaction _flow(String type, double amount, DateTime date) => Transaction(
   currencyCode: 'SEK',
 );
 
-Account _account(String id, double balance) => Account(
+Account _account(
+  String id,
+  double balance, {
+  String currencyCode = 'SEK',
+  double? primaryCurrencyRate,
+}) => Account(
   id: id,
   name: id,
   type: 'asset',
   role: 'defaultAsset',
   currentBalance: balance,
   currencySymbol: 'kr',
-  currencyCode: 'SEK',
+  currencyCode: currencyCode,
+  primaryCurrencyRate: primaryCurrencyRate,
 );
+
+double? _whole(String accountId) => 1;
 
 PiggyBank _jar(List<PiggyBankAccountLink> links) => PiggyBank(
   id: 'jar',
@@ -126,16 +140,20 @@ void main() {
       ]);
 
       expect(
-        spendableBalance(everyday: [checking], jars: [jar]),
+        spendableBalance(everyday: [checking], jars: [jar], weigh: _whole),
         closeTo(3800, 1e-9),
       );
-      expect(spendableBalance(everyday: [savings], jars: const []), 9000);
+      expect(
+        spendableBalance(everyday: [savings], jars: const [], weigh: _whole),
+        9000,
+      );
     });
 
     test('a jar on an everyday account reduces it, others leave it alone', () {
       expect(
         spendableBalance(
           everyday: [_account('checking', 500)],
+          weigh: _whole,
           jars: [
             _jar([
               const PiggyBankAccountLink(
@@ -148,6 +166,60 @@ void main() {
         ),
         500,
       );
+    });
+  });
+
+  group('weighing accounts', () {
+    final sek = _account('sek', 10000);
+    final eur = _account(
+      'eur',
+      100,
+      currencyCode: 'EUR',
+      primaryCurrencyRate: 11,
+    );
+    final usd = _account('usd', 500, currencyCode: 'USD');
+
+    test('converts each balance to the primary currency at its rate', () {
+      final weigh = accountWeight([sek, eur, usd], primaryCode: 'SEK');
+
+      expect(weigh('sek'), 1);
+      expect(weigh('eur'), 11);
+      // Firefly valued no USD balance, so there is nothing to convert at.
+      expect(weigh('usd'), isNull);
+      expect(
+        spendableBalance(
+          everyday: [sek, eur, usd],
+          jars: const [],
+          weigh: weigh,
+        ),
+        10000 + 1100,
+      );
+    });
+
+    test('an empty account takes the rate of another in its currency', () {
+      final empty = _account('empty-eur', 0, currencyCode: 'EUR');
+
+      expect(accountWeight([empty, eur], primaryCode: 'SEK')('empty-eur'), 11);
+    });
+
+    test('counts only the share of a joint account, balance and bills', () {
+      final joint = _account('joint', 4000);
+      final weigh = accountWeight(
+        [sek, joint],
+        primaryCode: 'SEK',
+        shareOf: (id) => id == 'joint' ? 0.5 : 1,
+      );
+
+      expect(
+        spendableBalance(everyday: [sek, joint], jars: const [], weigh: weigh),
+        12000,
+      );
+      final moved = weighedMovements([
+        _m(5, -1000, 'Rent', accountId: 'joint'),
+        _m(6, -100, 'Phone', accountId: 'sek'),
+        _m(7, -50, 'Netflix', accountId: 'usd'),
+      ], weigh);
+      expect([for (final m in moved) m.amount], [-500, -100]);
     });
   });
 

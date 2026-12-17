@@ -6412,9 +6412,10 @@ List<McpTool> buildTools({
           'percent': delta.percent,
           'is_positive': delta.isPositive,
         };
-        // The app's figure also takes the forecast and the jars; the MCP has
-        // no per-account classification, so everyday money is the asset
-        // accounts Firefly does not role as savings or card accounts.
+        // Everyday money is what the app counts with nothing picked: asset
+        // accounts not kept as savings, investments or cards, by the kinds the
+        // user set in the app or else read off each account, in the primary
+        // currency. The household's view, as no person is shown here.
         final now = DateTime.now();
         final forecast = AccountPrognosisService.compute(
           accounts: accounts,
@@ -6427,21 +6428,30 @@ List<McpTool> buildTools({
             customHorizonDate: DateTime(now.year, now.month, now.day + 31),
           ),
         );
+        final kinds = accountCategoriesFrom(
+          await api.getPreference(kAccountClassificationPreferenceKey),
+        );
         final everyday = [
           for (final account in assetAccounts(accounts))
-            if (account.role != 'savingAsset' && account.role != 'ccAsset')
+            if (!getCategoryForAccount(account, kinds).keptOutOfSpending)
               account,
         ];
+        final weigh = accountWeight(accounts, primaryCode: currency.code);
+        final balance = spendableBalance(
+          everyday: everyday,
+          jars: await api.getPiggyBanks(),
+          weigh: weigh,
+        );
         final safe = computeSafeToSpend(
-          balance: spendableBalance(
-            everyday: everyday,
-            jars: await api.getPiggyBanks(),
-          ),
-          movements: upcomingMovements(
-            forecast,
-            reference: now,
-            days: 31,
-            limit: 1 << 20,
+          balance: balance,
+          movements: weighedMovements(
+            upcomingMovements(
+              forecast,
+              reference: now,
+              days: 31,
+              limit: 1 << 20,
+            ),
+            weigh,
           ),
           reference: now,
           pace: spendingPaceFrom(transactions, reference: now),
@@ -6460,6 +6470,7 @@ List<McpTool> buildTools({
             'spending_delta': deltaJson(kpis.spendingDelta),
             'saved_delta': deltaJson(kpis.savedDelta),
             'safe_to_spend': {
+              'everyday_balance': balance,
               'per_day': safe.perDay,
               'days': safe.days,
               'until': safe.until == null ? null : _dateOnly(safe.until!),

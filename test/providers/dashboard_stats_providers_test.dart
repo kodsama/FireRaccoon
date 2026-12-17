@@ -2,7 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:fireraccoon/providers/dashboard_stats_providers.dart';
+import 'package:fireraccoon/models/people_models.dart';
 import 'package:fireraccoon/providers/data_providers.dart';
+import 'package:fireraccoon/providers/people_providers.dart';
 import 'package:fireraccoon/providers/theme_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -59,6 +61,7 @@ Future<ProviderContainer> _container({
   List<Account> accounts = const [],
   List<Transaction> transactions = const [],
   FireflyService? api,
+  AccountOwnershipConfig? ownership,
 }) async {
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
@@ -73,6 +76,8 @@ Future<ProviderContainer> _container({
       billsProvider.overrideWith((ref) async => sampleBills),
       recurrencesProvider.overrideWith((ref) async => const []),
       if (api != null) apiServiceProvider.overrideWithValue(api),
+      if (ownership != null)
+        peopleSettingsProvider.overrideWithValue(ownership),
     ],
   );
   addTearDown(container.dispose);
@@ -244,6 +249,50 @@ void main() {
       final buckets = container.read(cashFlowBucketsProvider(key));
 
       expect(buckets, isNotEmpty);
+    });
+
+    test('periods past the cache count only the shown person', () async {
+      Transaction spent(String id, String accountId, double amount) =>
+          Transaction(
+            id: id,
+            type: 'withdrawal',
+            date: DateTime(2020, 1, 1),
+            amount: amount,
+            description: id,
+            sourceId: accountId,
+            sourceName: 'Asset $accountId',
+            destinationName: 'Store',
+            categoryName: 'Food',
+            currencySymbol: '€',
+            currencyCode: 'EUR',
+          );
+      final container = await _container(
+        accounts: [
+          _asset(id: 'a', balance: 0),
+          _asset(id: 'b', balance: 0),
+        ],
+        api: FakeFireflyService(
+          transactions: [spent('theirs', 'a', 25), spent('mine', 'b', 40)],
+        ),
+        ownership: const AccountOwnershipConfig(
+          accountOwnerships: {
+            'a': AccountOwnership(accountId: 'a', personShares: {'pa': 1}),
+            'b': AccountOwnership(accountId: 'b', personShares: {'pb': 1}),
+          },
+        ),
+      );
+      container.read(activePersonFilterProvider.notifier).setPersonFilter('pb');
+      final rangedKey = (start: DateTime(2000, 1, 1), end: null);
+      await container.read(rangedTransactionsProvider(rangedKey).future);
+
+      final kpis = container.read(
+        dashboardKpisProvider((
+          period: PeriodSelection.preset(DashboardPeriod.all),
+          periodLabel: 'All',
+        )),
+      );
+
+      expect(kpis.periodSpending, 40);
     });
 
     test('multi-year periods request a normalized ranged start date', () async {

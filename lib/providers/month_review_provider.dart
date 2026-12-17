@@ -83,10 +83,5 @@ final monthReviewTransactionsProvider = Provider.autoDispose
           .asData
           ?.value;
       if (ranged == null) return ref.watch(filteredTransactionsProvider);
-      if (ref.watch(activePersonFilterProvider) == null) return ranged;
-      final ownedIds = ref.watch(ownedAccountIdsProvider);
-      return [
-        for (final transaction in ranged)
-          if (touchesPersonAccounts(transaction, ownedIds)) transaction,
-      ];
+      return shownPersonTransactions(ref, ranged);
     });

@@ -1,8 +1,10 @@
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
-/// The account money is most often seen moving through: the Firefly default
-/// account with the most transactions. Without a default account, the busiest
-/// of [accounts]. Null when there are none.
+/// The account the household's money runs through: among the Firefly default
+/// accounts, or all of [accounts] when none is, the one most income lands on
+/// and most bills leave, then the busiest. Busy alone chose a prepaid card,
+/// all small purchases, over the current account salary and bills go
+/// through. Null when there are none.
 Account? defaultForecastAccount(
   List<Account> accounts,
   List<Transaction> transactions,
@@ -10,15 +12,30 @@ Account? defaultForecastAccount(
   final defaults = accounts.where((a) => a.role == 'defaultAsset').toList();
   final candidates = defaults.isEmpty ? accounts : defaults;
   if (candidates.isEmpty) return null;
+  final runsThrough = <String, int>{};
   final counts = <String, int>{};
+  void count(Map<String, int> into, String? id) {
+    if (id != null) into[id] = (into[id] ?? 0) + 1;
+  }
+
   for (final t in transactions) {
     for (final id in {t.sourceId, t.destinationId}) {
-      if (id != null) counts[id] = (counts[id] ?? 0) + 1;
+      count(counts, id);
+    }
+    if (t.type == 'deposit') count(runsThrough, t.destinationId);
+    if (t.type == 'withdrawal' && t.billId != null) {
+      count(runsThrough, t.sourceId);
     }
   }
-  return candidates.reduce(
-    (best, a) => (counts[a.id] ?? 0) > (counts[best.id] ?? 0) ? a : best,
-  );
+  int rank(Account a, Account b) {
+    final byIncomeAndBills = (runsThrough[a.id] ?? 0).compareTo(
+      runsThrough[b.id] ?? 0,
+    );
+    if (byIncomeAndBills != 0) return byIncomeAndBills;
+    return (counts[a.id] ?? 0).compareTo(counts[b.id] ?? 0);
+  }
+
+  return candidates.reduce((best, a) => rank(a, best) > 0 ? a : best);
 }
 
 /// The accounts a single figure is drawn from, in the order of [candidates].

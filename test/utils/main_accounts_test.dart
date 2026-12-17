@@ -41,6 +41,34 @@ void main() {
       expect(defaultForecastAccount([quiet, busy, savings], txs), busy);
     });
 
+    test('prefers where income lands and bills leave over the busiest', () {
+      final prepaid = _plain('prepaid', role: 'defaultAsset');
+      final current = _plain('current', role: 'defaultAsset');
+      Transaction into(String id, {required String type, String? billId}) =>
+          Transaction(
+            id: 't-$id-$type',
+            type: type,
+            date: DateTime(2026, 12, 1),
+            amount: 1000,
+            description: type,
+            sourceId: type == 'deposit' ? null : id,
+            sourceName: type == 'deposit' ? 'Employer' : id,
+            destinationId: type == 'deposit' ? id : null,
+            destinationName: type == 'deposit' ? id : 'Landlord',
+            categoryName: 'x',
+            currencySymbol: '€',
+            currencyCode: 'EUR',
+            billId: billId,
+          );
+      final txs = [
+        ...List.filled(10, _from('prepaid')),
+        into('current', type: 'deposit'),
+        into('current', type: 'withdrawal', billId: 'rent'),
+      ];
+
+      expect(defaultForecastAccount([prepaid, current], txs), current);
+    });
+
     test('without a default account, the busiest of all', () {
       final a = _plain('a');
       final b = _plain('b');

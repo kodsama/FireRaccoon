@@ -1,4 +1,3 @@
-import 'package:fireraccoon/providers/account_classification_provider.dart';
 import 'package:fireraccoon/utils/access_speed.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:flutter_test/flutter_test.dart';

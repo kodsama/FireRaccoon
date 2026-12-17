@@ -1,7 +1,5 @@
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
-import '../providers/account_classification_provider.dart';
-
 /// Classification has no home or pension category, so an asset is read as one
 /// from its name. Firefly itself says nothing about either.
 const _homeWords = ['home', 'house', 'property', 'bostad', 'fastighet'];

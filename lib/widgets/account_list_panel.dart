@@ -1,13 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n_extensions.dart';
-import '../models/account.dart';
-import '../models/transaction.dart';
-import '../models/account_prognosis.dart';
 import '../providers/column_config_provider.dart';
 import '../providers/data_providers.dart';
 import '../providers/dashboard_stats_providers.dart';

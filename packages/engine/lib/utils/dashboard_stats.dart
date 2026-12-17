@@ -727,6 +727,7 @@ ProjectionOutlook projectionOutlook(
 class UpcomingMovement {
   final DateTime date;
   final String description;
+  final String accountId;
   final String accountName;
   final String currencySymbol;
   final double amount;
@@ -738,6 +739,7 @@ class UpcomingMovement {
   const UpcomingMovement({
     required this.date,
     required this.description,
+    required this.accountId,
     required this.accountName,
     required this.currencySymbol,
     required this.amount,
@@ -774,6 +776,7 @@ List<UpcomingMovement> upcomingMovements(
         UpcomingMovement(
           date: day,
           description: event.description,
+          accountId: account.accountId,
           accountName: account.accountName,
           currencySymbol: account.currencySymbol,
           amount: event.expectedDelta,
