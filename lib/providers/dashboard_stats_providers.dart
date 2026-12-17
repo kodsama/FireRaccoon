@@ -2,6 +2,7 @@ import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
+import 'account_classification_provider.dart';
 import 'card_payment_provider.dart';
 import 'data_providers.dart';
 import 'people_providers.dart';
@@ -56,10 +57,13 @@ List<Transaction> _transactionsForPeriod(Ref ref, PeriodSelection period) {
   final fetchStart = neededStart == null
       ? DateTime(2000, 1, 1)
       : DateTime(neededStart.year, neededStart.month, neededStart.day);
-  final ranged = ref.watch(
-    rangedTransactionsProvider((start: fetchStart, end: null)),
-  );
-  return ranged.asData?.value ?? _transactions(ref);
+  final ranged = ref
+      .watch(rangedTransactionsProvider((start: fetchStart, end: null)))
+      .asData
+      ?.value;
+  return ranged == null
+      ? _transactions(ref)
+      : shownPersonTransactions(ref, ranged);
 }
 
 /// Cached net worth breakdown shared by sidebar, dashboard, and MCP callers.
@@ -183,6 +187,26 @@ final ninetyDayOutlookProvider = Provider<ProjectionOutlook>((ref) {
     reference: DateTime.now(),
     days: kDashboardOutlookDays,
   );
+});
+
+/// The accounts the dashboard forecast takes below zero within
+/// [kCashForecastDays], each with what has to move in and by when. Cards stay
+/// out: their balance is a debt the payback clears, not money running short.
+final topUpNeedsProvider = Provider<List<TopUpNeed>>((ref) {
+  final kinds = ref.watch(accountClassificationProvider);
+  return [
+    for (final forecast in cashForecasts(
+      ref.watch(dashboardForecastProvider),
+      accountIds: {
+        for (final account in ref.watch(assetAccountsProvider))
+          if (getCategoryForAccount(account, kinds) !=
+              AccountCategory.creditCard)
+            account.id,
+      },
+      reference: DateTime.now(),
+    ))
+      ?forecast.topUp(),
+  ];
 });
 
 /// What the forecast has dated over the next month.

@@ -51,9 +51,9 @@ See `docs/adr/0002-local-vs-server-mode.md` and `docs/deployment.md`.
 
 Accounts, transactions, budgets, budget limits, categories, tags, bills, piggy
 banks, recurrences, currencies, reconciliation, and the on-device projection:
-69 tools, 37 of them write-gated. The rich account prognosis behind the UI is
-the one engine capability with no tool
-(`docs/adr/0001-projection-vs-prognosis.md`). `get_capabilities` returns the
+70 tools, 37 of them write-gated. The account prognosis behind the UI reaches
+agents only through `get_cash_forecast`, on its default settings and a short
+horizon (`docs/adr/0001-projection-vs-prognosis.md`). `get_capabilities` returns the
 live catalog and the write-gated names a `viewer` key is refused. Domain terms
 live in `CONTEXT.md`.
 
@@ -127,7 +127,8 @@ live in `CONTEXT.md`.
 | `get_currencies` | List currencies and which are enabled |
 | `run_projection` | Savings, compound, portfolio, or cashflow projection |
 | `get_dashboard_kpis` | Net worth, income, spending, and savings for a period |
-| `get_attention_items` | The uncategorised count across the whole ledger with the transaction ids behind it, the count in an optional `start_date`/`end_date` period, and the raccoon notes |
+| `get_cash_forecast` | Each asset account that is not a card, day by day ahead: dated movements with the balance each leaves, the lowest point, and the top-up needed to stay above `floor` |
+| `get_attention_items` | The uncategorised count across the whole ledger with the transaction ids behind it, the count in an optional `start_date`/`end_date` period, and the raccoon notes, a `top_up` note for each account the next 45 days take below zero |
 | `get_liabilities` | Each loan and card: owed, borrowed, paid back, progress and payoff, plus the debt-free plan on a monthly budget |
 | `get_month_review` | One month's review checklist: bank balances against typed statement balances, uncategorised and unusual spending, budgets, net worth |
 

@@ -51,6 +51,8 @@ export 'utils/emergency_fund.dart';
 export 'utils/fire.dart';
 export 'utils/money_flow.dart';
 export 'utils/safe_to_spend.dart';
+export 'utils/cash_forecast.dart';
+export 'utils/account_category.dart';
 export 'utils/date_range.dart';
 export 'utils/fiat_currency.dart';
 export 'utils/currency_effect.dart';

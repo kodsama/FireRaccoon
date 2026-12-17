@@ -21,6 +21,8 @@ Account _account(
   String id, {
   String role = 'savingAsset',
   double balance = 0,
+  String currencyCode = 'EUR',
+  double? primaryCurrencyRate,
 }) => Account(
   id: id,
   name: 'Account $id',
@@ -28,7 +30,8 @@ Account _account(
   role: role,
   currentBalance: balance,
   currencySymbol: '€',
-  currencyCode: 'EUR',
+  currencyCode: currencyCode,
+  primaryCurrencyRate: primaryCurrencyRate,
 );
 
 Transaction _from(String accountId) => Transaction(
@@ -77,12 +80,21 @@ void main() {
         transactionsProvider.overrideWith(
           () => FixedTransactionsNotifier(transactions),
         ),
+        primaryCurrencyProvider.overrideWith(
+          (ref) async => const FireflyCurrency(
+            id: '1',
+            code: 'EUR',
+            name: 'Euro',
+            symbol: '€',
+          ),
+        ),
       ],
     );
     addTearDown(container.dispose);
     container.listen(peopleProvider, (_, _) {});
     await container.read(accountsProvider.future);
     await container.read(transactionsProvider.future);
+    await container.read(primaryCurrencyProvider.future);
     await _waitHydrated(container);
     return container;
   }
@@ -148,7 +160,7 @@ void main() {
       expect(_ids(container), ['everyday']);
     });
 
-    test('viewing another person narrows to their accounts only', () async {
+    test('viewing another person uses their picks', () async {
       await container
           .read(peopleProvider.notifier)
           .selectPerson(_personId(container, 'Bob'));
@@ -156,15 +168,34 @@ void main() {
         'bob-wallet',
       ]);
 
-      // Alex is signed in and looks at Bob's view: Bob's pick is Bob's
-      // account, and Alex does not hold a share of it, so it stays out.
+      // Alex is signed in and looks at Bob's view: the figures are Bob's, so
+      // Bob's pick holds although Alex has no share of the account.
       await container
           .read(peopleProvider.notifier)
           .selectPerson(_personId(container, 'Alex'));
       container
           .read(activePersonFilterProvider.notifier)
           .setPersonFilter(_personId(container, 'Bob'));
-      expect(_ids(container), ['everyday']);
+      expect(_ids(container), ['bob-wallet']);
+      expect(
+        container.read(mainAccountCandidatesProvider).map((a) => a.id),
+        isNot(contains('alex-savings')),
+      );
+    });
+
+    test('viewing another person falls back to their own accounts', () async {
+      final people = container.read(peopleProvider.notifier);
+      final alexId = _personId(container, 'Alex');
+      final bobId = _personId(container, 'Bob');
+      // Nobody-owned accounts count for everyone; give the shared default to
+      // Alex so the fallback has to choose between the two people's accounts.
+      await people.setAccountOwners('everyday', ownerIds: [alexId]);
+      container
+          .read(activePersonFilterProvider.notifier)
+          .setPersonFilter(bobId);
+
+      expect(_ids(container), ['bob-wallet']);
+      expect(_everydayIds(container), isNot(contains('everyday')));
     });
 
     test('a theme change keeps the picks stored with the person', () async {
@@ -246,6 +277,47 @@ void main() {
 
       expect(_ids(container), ['everyday', 'holiday']);
       expect(container.read(mainAccountsBalanceProvider), 350);
+    });
+  });
+
+  group('safe to spend', () {
+    test('counts the shown person\'s share, in the primary currency', () async {
+      final container = await buildContainer(
+        accounts: [
+          _account('mine', role: 'defaultAsset', balance: 1000),
+          _account('joint', role: 'defaultAsset', balance: 4000),
+          _account(
+            'krona',
+            role: 'defaultAsset',
+            balance: 1000,
+            currencyCode: 'SEK',
+            primaryCurrencyRate: 0.09,
+          ),
+          // Firefly valued no dollar balance, so it cannot be added in.
+          _account(
+            'dollar',
+            role: 'defaultAsset',
+            balance: 500,
+            currencyCode: 'USD',
+          ),
+        ],
+      );
+      final people = container.read(peopleProvider.notifier);
+      final alex = await people.addPerson(name: 'Alex', colorValue: 0xFF3B82F6);
+      final bob = await people.addPerson(name: 'Bob', colorValue: 0xFF10B981);
+      for (final id in ['mine', 'krona', 'dollar']) {
+        await people.setAccountOwners(id, ownerIds: [alex.id]);
+      }
+      await people.setAccountOwners('joint', ownerIds: [alex.id, bob.id]);
+      await people.selectPerson(alex.id);
+      container
+          .read(activePersonFilterProvider.notifier)
+          .setPersonFilter(alex.id);
+
+      final safe = container.read(safeToSpendProvider);
+
+      // Nothing dated ahead, so the whole of it spreads over the month.
+      expect(safe.perDay * safe.days, closeTo(1000 + 2000 + 90, 1e-6));
     });
   });
 

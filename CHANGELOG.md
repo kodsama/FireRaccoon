@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-17
+
+### Added
+
+- The dashboard warns when an account will run below zero before money comes
+  back in: "Top up Everyday account with 9,200 before 30 Dec", with the
+  payments that take it under and the income it waits on.
+  `get_cash_forecast` gives agents the same day-by-day balances, and
+  `get_attention_items` carries the warning as a `top_up` note.
+- Recurring payments and bills are forecast at what they last drew, not the
+  amount stored on the rule, which drifts as prices change.
+- Google Play: the store listing in six languages, screenshots rendered from
+  the app, a privacy policy, release signing with an upload key, and CI that
+  uploads each release and keeps the listing in step with the repository.
+  See docs/play-store.md.
+
+### Fixed
+
+- With two people set up, the dashboard showed the other person's recent
+  transactions, and periods of a year or longer added their income and
+  spending in.
+- Viewing someone else's dashboard used the signed-in person's main accounts,
+  so their Everyday account, safe-to-spend and picks were the wrong person's.
+- With no main account picked, the Everyday account is the one income lands
+  on and bills leave, not the busiest, which could be a prepaid card.
+- Safe to spend added balances in other currencies as if they were the
+  primary one, counted joint accounts in full for each owner, and counted
+  Sparkonto, ISK and fund accounts as spendable. `get_dashboard_kpis` now
+  counts the same way and returns `everyday_balance`.
+
 ## [0.21.0] - 2026-12-10
 
 ### Added

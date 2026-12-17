@@ -120,6 +120,30 @@ const kIncompleteTypes = ['withdrawal', 'deposit', 'transfer'];
 List<String> _strList(Object? value) =>
     value is List ? value.map((e) => '$e').toList() : const [];
 
+Map<String, Object?> _movementJson(CashMovement movement) => {
+  'date': _dateOnly(movement.date),
+  'description': movement.description,
+  'amount': movement.amount,
+  'source': movement.source.name,
+  'balance_after': movement.balanceAfter,
+};
+
+/// A top-up as an agent reads it: how much, by when, and why.
+Map<String, Object?> _topUpJson(TopUpNeed need) => {
+  'account_id': need.forecast.accountId,
+  'name': need.forecast.accountName,
+  'currency': need.forecast.currencySymbol,
+  'amount': need.amount,
+  'before': _dateOnly(need.shortOn),
+  'low_balance': need.forecast.lowBalance,
+  'low_date': _dateOnly(need.forecast.lowDate),
+  'causes': [for (final movement in need.causes) _movementJson(movement)],
+  'next_inflow': switch (need.nextInflow) {
+    final inflow? => _movementJson(inflow),
+    null => null,
+  },
+};
+
 Map<String, Object?> _badInput(String message) => {
   'ok': false,
   'code': 'bad_input',
@@ -2247,6 +2271,10 @@ List<McpTool> buildTools({
   AgentIdentity? identity,
   BackupStore? backups,
   String? appVersion,
+
+  /// What a backup sealed through these tools is derived with; only tests
+  /// lower it.
+  int backupSealIterations = kBackupPbkdf2Iterations,
 }) {
   /// [requestTimeout] and [readMaxAttempts] are for a read that walks the
   /// whole ledger, which needs a ceiling the ordinary one would kill. Left
@@ -2274,10 +2302,71 @@ List<McpTool> buildTools({
     readMaxAttempts: kFireflyLedgerWalkAttempts,
   );
 
+  /// The forecast the dashboard's top-up notes read, [days] ahead, over the
+  /// asset accounts that are not cards. A card's statement is paid from
+  /// where its last payback came from, as the app does until one is picked.
+  /// [ledger] saves a second read when the caller already holds one that
+  /// reaches from a year back through the rows written ahead.
+  Future<List<CashForecast>> cashForecastsAhead(
+    FireflyService api, {
+    int days = kCashForecastDays,
+    List<Transaction>? ledger,
+  }) async {
+    final accounts = await api.getAccounts();
+    final transactions = ledger ?? await api.getTransactions();
+    final kinds = accountCategoriesFrom(
+      await api.getPreference(kAccountClassificationPreferenceKey),
+    );
+    final now = DateTime.now();
+    final prognosis = AccountPrognosisService.compute(
+      accounts: accounts,
+      transactions: transactions,
+      bills: await api.getBills(),
+      recurrences: await api.getRecurrences(),
+      cardPayments: [
+        for (final card in accounts)
+          if (card.active && isCreditCardAccount(card))
+            if (cardPaybackAccount(
+                  card: card,
+                  accounts: accounts,
+                  transactions: transactions,
+                )
+                case final payback?)
+              ?projectCardPayment(
+                card: card,
+                paybackAccount: payback,
+                transactions: transactions,
+                today: now,
+              ),
+      ],
+      options: PrognosisOptions(
+        reference: now,
+        horizon: PrognosisHorizon.customDate,
+        customHorizonDate: DateTime(now.year, now.month, now.day + days),
+      ),
+    );
+    return cashForecasts(
+      prognosis,
+      accountIds: {
+        for (final account in assetAccounts(accounts))
+          if (getCategoryForAccount(account, kinds) !=
+              AccountCategory.creditCard)
+            account.id,
+      },
+      reference: now,
+      days: days,
+    );
+  }
+
   /// Null where nothing can keep a backup, which is every client that reaches
   /// Firefly directly rather than through FireRaccoon.
-  BackupService? backupService() =>
-      backups == null ? null : BackupService(ledgerWalkService(), backups);
+  BackupService? backupService() => backups == null
+      ? null
+      : BackupService(
+          ledgerWalkService(),
+          backups,
+          sealIterations: backupSealIterations,
+        );
 
   /// One authenticated GET against the configured Firefly, or null when the
   /// server could not be reached at all.
@@ -6403,9 +6492,10 @@ List<McpTool> buildTools({
           'percent': delta.percent,
           'is_positive': delta.isPositive,
         };
-        // The app's figure also takes the forecast and the jars; the MCP has
-        // no per-account classification, so everyday money is the asset
-        // accounts Firefly does not role as savings or card accounts.
+        // Everyday money is what the app counts with nothing picked: asset
+        // accounts not kept as savings, investments or cards, by the kinds the
+        // user set in the app or else read off each account, in the primary
+        // currency. The household's view, as no person is shown here.
         final now = DateTime.now();
         final forecast = AccountPrognosisService.compute(
           accounts: accounts,
@@ -6418,21 +6508,30 @@ List<McpTool> buildTools({
             customHorizonDate: DateTime(now.year, now.month, now.day + 31),
           ),
         );
+        final kinds = accountCategoriesFrom(
+          await api.getPreference(kAccountClassificationPreferenceKey),
+        );
         final everyday = [
           for (final account in assetAccounts(accounts))
-            if (account.role != 'savingAsset' && account.role != 'ccAsset')
+            if (!getCategoryForAccount(account, kinds).keptOutOfSpending)
               account,
         ];
+        final weigh = accountWeight(accounts, primaryCode: currency.code);
+        final balance = spendableBalance(
+          everyday: everyday,
+          jars: await api.getPiggyBanks(),
+          weigh: weigh,
+        );
         final safe = computeSafeToSpend(
-          balance: spendableBalance(
-            everyday: everyday,
-            jars: await api.getPiggyBanks(),
-          ),
-          movements: upcomingMovements(
-            forecast,
-            reference: now,
-            days: 31,
-            limit: 1 << 20,
+          balance: balance,
+          movements: weighedMovements(
+            upcomingMovements(
+              forecast,
+              reference: now,
+              days: 31,
+              limit: 1 << 20,
+            ),
+            weigh,
           ),
           reference: now,
           pace: spendingPaceFrom(transactions, reference: now),
@@ -6451,6 +6550,7 @@ List<McpTool> buildTools({
             'spending_delta': deltaJson(kpis.spendingDelta),
             'saved_delta': deltaJson(kpis.savedDelta),
             'safe_to_spend': {
+              'everyday_balance': balance,
               'per_day': safe.perDay,
               'days': safe.days,
               'until': safe.until == null ? null : _dateOnly(safe.until!),
@@ -6460,6 +6560,80 @@ List<McpTool> buildTools({
               'currency': kpis.currency,
             },
           },
+        };
+      },
+    ),
+    McpTool(
+      name: 'get_cash_forecast',
+      description:
+          'Each asset account that is not a card, day by day ahead: its '
+          'balance, the dated movements the forecast expects (written future '
+          'rows, recurrences and bills at what they last drew, card paybacks), '
+          'its lowest point, and the top-up it needs to stay at or above '
+          '`floor`. Answers "do I need to move money into this account?".',
+      inputSchema: {
+        'type': 'object',
+        'properties': {
+          'account_id': {
+            'type': 'string',
+            'description': 'Only this account. Default: every one.',
+          },
+          'days': {
+            'type': 'integer',
+            'minimum': 1,
+            'maximum': 366,
+            'default': kCashForecastDays,
+          },
+          'floor': {
+            'type': 'number',
+            'default': 0,
+            'description': 'The balance not to go under.',
+          },
+        },
+      },
+      run: (args) async {
+        final days = (args['days'] as num?)?.toInt() ?? kCashForecastDays;
+        if (days < 1 || days > 366) {
+          return _badInput('days must be between 1 and 366');
+        }
+        final floor = (args['floor'] as num?)?.toDouble() ?? 0;
+        final accountId = args['account_id'] as String?;
+        final forecasts = [
+          for (final forecast in await cashForecastsAhead(
+            service(),
+            days: days,
+          ))
+            if (accountId == null || forecast.accountId == accountId) forecast,
+        ];
+        if (accountId != null && forecasts.isEmpty) {
+          return _badInput(
+            'account_id $accountId is not an active asset account the '
+            'forecast covers; cards are left out',
+          );
+        }
+        return {
+          'ok': true,
+          'days': days,
+          'floor': floor,
+          'accounts': [
+            for (final forecast in forecasts)
+              {
+                'account_id': forecast.accountId,
+                'name': forecast.accountName,
+                'currency': forecast.currencySymbol,
+                'current_balance': forecast.currentBalance,
+                'low_balance': forecast.lowBalance,
+                'low_date': _dateOnly(forecast.lowDate),
+                'top_up': switch (forecast.topUp(floor: floor)) {
+                  final need? => _topUpJson(need),
+                  null => null,
+                },
+                'movements': [
+                  for (final movement in forecast.movements)
+                    _movementJson(movement),
+                ],
+              },
+          ],
         };
       },
     ),
@@ -6511,11 +6685,19 @@ List<McpTool> buildTools({
               );
 
         final api = service();
+        final ledger = await api.getTransactions(start: kFireflyLedgerStart);
         final attention = dashboardAttention(
-          transactions: await api.getTransactions(start: kFireflyLedgerStart),
+          transactions: ledger,
           piggyBanks: await api.getPiggyBanks(),
           budgets: await api.getBudgets(),
           reference: DateTime.now(),
+          topUps: [
+            for (final forecast in await cashForecastsAhead(
+              api,
+              ledger: ledger,
+            ))
+              ?forecast.topUp(),
+          ],
         );
         return {
           'ok': true,
@@ -6542,6 +6724,10 @@ List<McpTool> buildTools({
                 BudgetAheadNote(:final pace) => <String, Object?>{
                   'kind': 'budget_pace',
                   'pace': pace,
+                },
+                TopUpNote(:final need) => {
+                  'kind': 'top_up',
+                  ..._topUpJson(need),
                 },
               },
           ],

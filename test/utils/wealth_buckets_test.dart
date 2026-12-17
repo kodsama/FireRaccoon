@@ -1,4 +1,3 @@
-import 'package:fireraccoon/providers/account_classification_provider.dart';
 import 'package:fireraccoon/utils/wealth_buckets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';

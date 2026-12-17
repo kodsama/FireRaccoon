@@ -12,6 +12,7 @@ import 'package:fireraccoon/l10n/app_localizations.dart';
 import 'package:fireraccoon/utils/locale_formatting.dart';
 import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/locale_provider.dart';
+import 'package:fireraccoon/providers/people_providers.dart';
 import 'package:fireraccoon/providers/theme_provider.dart';
 import 'package:fireraccoon/screens/dashboard_screen.dart';
 import 'package:fireraccoon/theme/app_colors.dart';
@@ -135,6 +136,7 @@ Future<Widget> buildTestApp({
   String initialLocation = '/',
   List<Transaction>? transactions,
   List<Transaction>? uncategorisedLedger,
+  List<Transaction>? shownPersonTransactions,
 }) async {
   SharedPreferences.setMockInitialValues({'isRaccoonMode': raccoonMode});
   final prefs = await SharedPreferences.getInstance();
@@ -190,6 +192,8 @@ Future<Widget> buildTestApp({
       accountsProvider.overrideWith(
         () => FixedAccountsNotifier(_sampleAccounts),
       ),
+      if (shownPersonTransactions != null)
+        filteredTransactionsProvider.overrideWithValue(shownPersonTransactions),
       budgetsProvider.overrideWith((ref) async => _sampleBudgets),
       primaryCurrencyProvider.overrideWith(
         (ref) async => const FireflyCurrency(
@@ -311,6 +315,35 @@ void main() {
     expect(find.text('€1,200'), findsWidgets);
     expect(find.text('€45'), findsWidgets);
     expect(find.text('Salary'), findsWidgets);
+  });
+
+  testWidgets('recent rows are only the shown person\'s', (tester) async {
+    tester.view.physicalSize = const Size(1400, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    final theirs = Transaction(
+      id: '3',
+      type: 'withdrawal',
+      date: _sampleDay(9, hour: 9),
+      amount: 30,
+      description: 'Partner lunch',
+      sourceName: 'Partner account',
+      destinationName: 'Cafe',
+      categoryName: 'Food',
+      currencySymbol: '€',
+      currencyCode: 'EUR',
+    );
+
+    await tester.pumpWidget(
+      await buildTestApp(
+        transactions: [..._sampleTransactions, theirs],
+        shownPersonTransactions: _sampleTransactions,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Groceries'), findsWidgets);
+    expect(find.text('Partner lunch'), findsNothing);
   });
 
   testWidgets('safe to spend names income as the limit when it cannot sustain '

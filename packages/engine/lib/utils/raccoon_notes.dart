@@ -1,6 +1,7 @@
 import '../models/budget.dart';
 import '../models/piggy_bank.dart';
 import '../models/transaction.dart';
+import 'cash_forecast.dart';
 import 'dashboard_stats.dart';
 import 'date_range.dart';
 import 'transaction_completeness.dart';
@@ -37,19 +38,32 @@ final class BudgetAheadNote extends RaccoonNote {
   const BudgetAheadNote(this.pace);
 }
 
+/// An account the forecast takes below zero before money comes back in.
+final class TopUpNote extends RaccoonNote {
+  final TopUpNeed need;
+
+  const TopUpNote(this.need);
+}
+
 /// A jar reaches its note once it has this share of its target saved.
 const double kJarNoteThreshold = 0.8;
 
-/// Notes that apply now, in the order the dashboard shows them: a jar close to
-/// its target first, then budgets running ahead of the month, then the
-/// transactions still to sort.
+/// Notes that apply now, in the order the dashboard shows them: an account
+/// about to run short first, soonest short first, since a missed payment costs
+/// money; then a jar close to its target, budgets running ahead of the month,
+/// and the transactions still to sort.
 List<RaccoonNote> raccoonNotes({
   required int uncategorisedCount,
   required List<PiggyBank> piggyBanks,
   required BudgetHealth budgets,
   int uncategorisedInPeriod = 0,
+  List<TopUpNeed> topUps = const [],
 }) {
   return [
+    for (final need in [
+      ...topUps,
+    ]..sort((a, b) => a.shortOn.compareTo(b.shortOn)))
+      TopUpNote(need),
     ?_jarNearTarget(piggyBanks),
     if (budgets.aheadOfPace) BudgetAheadNote(budgets.pace),
     if (uncategorisedCount > 0)
@@ -93,15 +107,17 @@ int uncategorisedWithin(
   return uncategorised.where((t) => period.contains(t.date)).length;
 }
 
-/// Reads the dashboard's attention items from the same transactions, jars and
-/// budgets it shows, so an MCP read and the screen cannot disagree. Pass the
-/// whole ledger for the count the banner gives; [period] only sets its share.
+/// Reads the dashboard's attention items from the same transactions, jars,
+/// budgets and forecast it shows, so an MCP read and the screen cannot
+/// disagree. Pass the whole ledger for the count the banner gives; [period]
+/// only sets its share.
 DashboardAttention dashboardAttention({
   required Iterable<Transaction> transactions,
   required List<PiggyBank> piggyBanks,
   required List<Budget> budgets,
   required DateTime reference,
   DateRangeBounds? period,
+  List<TopUpNeed> topUps = const [],
 }) {
   final uncategorised = uncategorisedTransactions(transactions);
   return DashboardAttention(
@@ -111,6 +127,7 @@ DashboardAttention dashboardAttention({
       uncategorisedInPeriod: uncategorisedWithin(uncategorised, period),
       piggyBanks: piggyBanks,
       budgets: budgetHealth(budgets, reference: reference),
+      topUps: topUps,
     ),
   );
 }

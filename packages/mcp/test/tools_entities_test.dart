@@ -2084,7 +2084,11 @@ void main() {
       String marker = 'fireraccoon:auto-written:12',
       int inDays = 30,
     }) {
-      final when = DateTime.now().add(Duration(days: inDays));
+      var when = DateTime.now().add(Duration(days: inDays));
+      // The moved-schedule tests move the rule to the 15th, and a row already
+      // on it has nowhere to move: one day off keeps them from failing on the
+      // days of the year that land there.
+      if (when.day == 15) when = when.add(const Duration(days: 1));
       final day =
           '${when.year.toString().padLeft(4, '0')}-'
           '${when.month.toString().padLeft(2, '0')}-'

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -8,7 +9,6 @@ import '../providers/dashboard_stats_providers.dart';
 import '../providers/data_providers.dart';
 import '../providers/people_providers.dart';
 import '../providers/account_classification_provider.dart';
-import '../models/account.dart';
 import '../providers/theme_provider.dart';
 import '../providers/undo_history_provider.dart';
 import '../router/accounts_route.dart';

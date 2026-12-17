@@ -1,0 +1,1 @@
+First release on Google Play: dashboard, forecasts, budgets, transactions, jars, subscriptions, loans and backups for your Firefly III server.

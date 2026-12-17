@@ -1303,15 +1303,24 @@ bool touchesPersonAccounts(Transaction transaction, Set<String> ownedIds) =>
     ownedIds.contains(transaction.sourceId) ||
     ownedIds.contains(transaction.destinationId);
 
-final filteredTransactionsProvider = Provider<List<Transaction>>((ref) {
-  final transactions =
-      ref.watch(transactionsProvider).asData?.value ?? const [];
-  final activePersonId = ref.watch(activePersonFilterProvider);
-
-  if (activePersonId == null) return transactions;
+/// [transactions] narrowed to the shown person's accounts, or all of them
+/// while everyone is shown. For a list read outside the shared cache, which
+/// [filteredTransactionsProvider] already narrows.
+List<Transaction> shownPersonTransactions(
+  Ref ref,
+  List<Transaction> transactions,
+) {
+  if (ref.watch(activePersonFilterProvider) == null) return transactions;
   final ownedIds = ref.watch(ownedAccountIdsProvider);
   return [
     for (final transaction in transactions)
       if (touchesPersonAccounts(transaction, ownedIds)) transaction,
   ];
+}
+
+final filteredTransactionsProvider = Provider<List<Transaction>>((ref) {
+  return shownPersonTransactions(
+    ref,
+    ref.watch(transactionsProvider).asData?.value ?? const [],
+  );
 });

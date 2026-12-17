@@ -1,0 +1,25 @@
+FireRaccoon est une application conviviale pour Firefly III, le gestionnaire de finances personnelles libre que vous hébergez vous-même. Connectez-la à votre serveur Firefly III et voyez où en est votre argent, où il est passé et où il va.
+
+Vos données restent sur votre propre serveur. FireRaccoon ne demande aucun compte, n'a pas de cloud, pas de publicité et aucun pistage.
+
+CE QUE VOUS OBTENEZ
+• Un tableau de bord avec votre solde courant, ce que vous pouvez dépenser chaque jour jusqu'à la paie, et le point le plus bas à venir
+• Une alerte quand un compte va manquer d'argent avant sa prochaine rentrée, avec le montant à virer et la date limite
+• Prévisions : votre solde dans plusieurs semaines ou mois, à partir des paiements récurrents, factures, remboursements de carte et opérations planifiées
+• Des budgets qui montrent si vous dépensez plus vite que le mois ne passe, avec des suggestions pour ajuster les plafonds
+• Toutes vos opérations, avec recherche, filtres, modification rapide, ventilation et rapprochement avec votre relevé bancaire
+• Des tirelires qui montrent l'avancement de chaque objectif d'épargne et sa date d'arrivée
+• Abonnements et factures, prêts et cartes, avec un plan pour vous désendetter
+• Des statistiques sur la provenance et la destination de l'argent, par catégorie, budget, étiquette ou bénéficiaire
+• Foyer : chaque personne a ses comptes, et les comptes joints sont comptés à sa part
+• Sauvegardes de vos données Firefly III, protégées par mot de passe si vous le souhaitez
+• Thèmes clair et sombre, plusieurs palettes, et verrouillage par empreinte ou visage
+
+LANGUES
+Anglais, français, suédois, portugais, japonais et chinois.
+
+CE QU'IL VOUS FAUT
+Un serveur Firefly III (version 6 ou ultérieure) accessible depuis votre téléphone, et un jeton d'accès personnel créé dans son profil, ou une connexion OAuth. FireRaccoon n'est ni développé par le projet Firefly III ni affilié à celui-ci.
+
+LOGICIEL LIBRE
+FireRaccoon est un logiciel libre sous licence GPL-3.0. Code source, tickets et documentation : https://github.com/kodsama/FireRaccoon

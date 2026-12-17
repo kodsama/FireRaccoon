@@ -1,0 +1,55 @@
+name: Google Play listing
+
+# Keeps the store listing in step with fastlane/metadata/android: every change
+# to its text, icon, feature graphic or screenshots that reaches main is sent
+# to Google Play, without a new build. Releases carry the listing too (see
+# release.yml); this covers the changes made between them.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'fastlane/metadata/android/**'
+  workflow_dispatch:
+
+concurrency:
+  group: play-listing
+  cancel-in-progress: false
+
+jobs:
+  listing:
+    name: Update the store listing
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for Play credentials
+        id: creds
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -n "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::PLAY_SERVICE_ACCOUNT_JSON is not set, so nothing was sent to Google Play."
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.creds.outputs.present == 'true'
+
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        if: steps.creds.outputs.present == 'true'
+        with:
+          ruby-version: '3.3'
+
+      - name: Send the listing
+        if: steps.creds.outputs.present == 'true'
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          gem install fastlane -v 2.226.0 -N
+          echo "$PLAY_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/play.json"
+          fastlane supply \
+            --package_name io.github.kodsama.fireraccoon \
+            --json_key "$RUNNER_TEMP/play.json" \
+            --metadata_path fastlane/metadata/android \
+            --skip_upload_apk --skip_upload_aab --skip_upload_changelogs \
+            --sync_image_upload

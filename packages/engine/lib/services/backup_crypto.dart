@@ -29,14 +29,14 @@ class BackupSeal {
         (json['iterations'] as num?)?.toInt() ?? kBackupPbkdf2Iterations,
   );
 
-  /// A fresh salt for a new backup.
-  factory BackupSeal.create() {
+  /// A fresh salt for a new backup, derived [iterations] times.
+  factory BackupSeal.create({int iterations = kBackupPbkdf2Iterations}) {
     final random = Random.secure();
     return BackupSeal(
       salt: Uint8List.fromList(
         List<int>.generate(16, (_) => random.nextInt(256)),
       ),
-      iterations: kBackupPbkdf2Iterations,
+      iterations: iterations,
     );
   }
 

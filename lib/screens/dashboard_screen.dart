@@ -38,6 +38,7 @@ import '../providers/locale_provider.dart';
 import '../providers/dashboard_stats_providers.dart';
 import '../providers/account_classification_provider.dart';
 import '../providers/main_accounts_provider.dart';
+import '../providers/people_providers.dart';
 import '../utils/layout_breakpoints.dart';
 import '../widgets/everyday_balance_hero.dart';
 
@@ -97,6 +98,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         context.goPreservingSearch(PiggyBanksRoute.location());
       case BudgetAheadNote():
         _openBudgets();
+      case TopUpNote():
+        _openProjection();
     }
   }
 
@@ -229,7 +232,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
               error: error,
               message: l10n.errorLoadingData(error.toString()),
             ),
-      data: (transactions) {
+      data: (_) {
         final period = _periodContext(
           ref.watch(selectedPeriodProvider),
           l10n,
@@ -250,7 +253,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           )),
         );
         final recent = recentTransactions(
-          transactions,
+          ref.watch(filteredTransactionsProvider),
           period.range,
         ).where((t) => t.matchesSearch(searchQuery)).toList();
         final outlook = ref.watch(endOfMonthOutlookProvider);
@@ -265,6 +268,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           budgets: ref.watch(budgetsProvider).asData?.value ?? const [],
           reference: DateTime.now(),
           period: period.range,
+          topUps: ref.watch(topUpNeedsProvider),
         ).notes;
         final assets = ref.watch(assetAccountsProvider);
         final mainAccounts = ref.watch(mainAccountsProvider);

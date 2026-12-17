@@ -65,25 +65,89 @@ class SpendingPace {
       math.max(0, monthlyOutgoings - monthlyIncome).toDouble();
 }
 
+/// What one unit of an account's own money counts for in a figure added up
+/// across accounts: the person's share of the account, in the primary
+/// currency. Null leaves the account out, for a currency with no known rate.
+typedef AccountWeight = double? Function(String accountId);
+
+/// Units of [primaryCode] per unit of each currency [accounts] are held in:
+/// 1 for [primaryCode] itself, else the rate Firefly valued a balance in that
+/// currency at. A currency no balance was valued in is missing.
+Map<String, double> ratesToPrimary(
+  Iterable<Account> accounts,
+  String primaryCode,
+) {
+  final rates = <String, double>{primaryCode: 1};
+  for (final account in accounts) {
+    final rate = account.primaryCurrencyRate;
+    if (rate != null) rates.putIfAbsent(account.currencyCode, () => rate);
+  }
+  return rates;
+}
+
+/// [AccountWeight] over [accounts], counting [shareOf] each one, or all of it
+/// when [shareOf] is left out.
+AccountWeight accountWeight(
+  List<Account> accounts, {
+  required String primaryCode,
+  double Function(String accountId)? shareOf,
+}) {
+  final rates = ratesToPrimary(accounts, primaryCode);
+  final currencies = {
+    for (final account in accounts) account.id: account.currencyCode,
+  };
+  return (accountId) {
+    final rate = rates[currencies[accountId]];
+    if (rate == null) return null;
+    return rate * (shareOf?.call(accountId) ?? 1);
+  };
+}
+
 /// Money the everyday accounts hold for spending: their balances less what
-/// the jars keep in them. Jars sit on an account, so their money is still in
-/// its balance and has to come out here.
+/// the jars keep in them, each as [weigh] counts it. Jars sit on an account,
+/// so their money is still in its balance and has to come out here.
 double spendableBalance({
   required List<Account> everyday,
   required List<PiggyBank> jars,
+  required AccountWeight weigh,
 }) {
-  final ids = {for (final account in everyday) account.id};
-  var balance = 0.0;
-  for (final account in everyday) {
-    balance += account.currentBalance;
-  }
+  final held = {
+    for (final account in everyday) account.id: account.currentBalance,
+  };
   for (final jar in jars) {
     for (final link in jar.accounts) {
-      if (ids.contains(link.accountId)) balance -= link.currentAmount;
+      final balance = held[link.accountId];
+      if (balance != null) held[link.accountId] = balance - link.currentAmount;
     }
+  }
+  var balance = 0.0;
+  for (final MapEntry(key: accountId, value: own) in held.entries) {
+    final weight = weigh(accountId);
+    if (weight != null) balance += own * weight;
   }
   return balance;
 }
+
+/// [movements] as [weigh] counts them, those on an account it cannot value
+/// left out. They have to be weighed as the balance is: a bill on a joint
+/// account at full against half its balance would read as a shortfall.
+List<UpcomingMovement> weighedMovements(
+  List<UpcomingMovement> movements,
+  AccountWeight weigh,
+) => [
+  for (final movement in movements)
+    if (weigh(movement.accountId) case final weight?)
+      UpcomingMovement(
+        date: movement.date,
+        description: movement.description,
+        accountId: movement.accountId,
+        accountName: movement.accountName,
+        currencySymbol: movement.currencySymbol,
+        amount: movement.amount * weight,
+        source: movement.source,
+        counted: movement.counted,
+      ),
+];
 
 /// Income and outgoings averaged over the [months] full calendar months before
 /// [reference], counted the way the dashboard KPIs count them: deposits and

@@ -544,6 +544,10 @@ MockClient fireflyMockClient({
   /// The liability accounts Firefly answers with. The default is one card with
   /// no interest rate.
   Map<String, Object?>? liabilityAccounts,
+
+  /// The asset accounts Firefly answers with. The default is one checking
+  /// account in euro.
+  Map<String, Object?>? assetAccounts,
   List<Uri>? record,
   List<String>? recordBodies,
   Set<String> failingExports = const {},
@@ -690,7 +694,8 @@ MockClient fireflyMockClient({
     if (path == '/api/v1/accounts' &&
         request.url.queryParameters['type'] == 'asset') {
       return jsonHttpResponse(
-        assetAccountsBody(balance: heavySpending ? '1000.00' : '2500.00'),
+        assetAccounts ??
+            assetAccountsBody(balance: heavySpending ? '1000.00' : '2500.00'),
       );
     }
     if (path == '/api/v1/accounts' &&

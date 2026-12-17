@@ -19,6 +19,38 @@ void main() {
       expect(card.virtualBalance, 25000);
     });
 
+    test(
+      'reads the rate to the primary currency off the converted balance',
+      () {
+        Account read(Map<String, Object?> balances) => Account.fromJson({
+          'id': '8',
+          'attributes': {
+            'name': 'Euro account',
+            'type': 'asset',
+            'currency_code': 'EUR',
+            ...balances,
+          },
+        });
+
+        expect(
+          read({'current_balance': '100', 'pc_current_balance': '1100'})
+              .primaryCurrencyRate,
+          11,
+        );
+        // Firefly converts only for a user who asked it to.
+        expect(
+          read({'current_balance': '100', 'pc_current_balance': null})
+              .primaryCurrencyRate,
+          isNull,
+        );
+        expect(
+          read({'current_balance': '0', 'pc_current_balance': '0'})
+              .primaryCurrencyRate,
+          isNull,
+        );
+      },
+    );
+
     test('reads the card payment day from monthly_payment_date', () {
       final card = Account.fromJson({
         'id': '7',
@@ -562,11 +594,13 @@ void main() {
               'currency_code': 'EUR',
               'foreign_amount': '1300',
               'foreign_currency_symbol': '\$',
+              'recurrence_id': 12,
             },
           ],
         },
       });
 
+      expect(tx.recurrenceId, '12');
       expect(tx.type, 'deposit');
       expect(tx.amount, 1200);
       expect(tx.foreignAmount, 1300);

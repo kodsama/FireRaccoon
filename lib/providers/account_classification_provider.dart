@@ -9,77 +9,7 @@ import '../store/legacy_rename_migration.dart';
 import 'data_providers.dart';
 import 'theme_provider.dart';
 
-const String kAccountClassificationPreferenceKey =
-    'fireraccoon_account_classifications';
-
 final _log = AppLogger.scoped('providers.accountClassification');
-
-enum AccountCategory {
-  asset,
-  savings,
-  creditCard,
-  investment,
-  liability;
-
-  static AccountCategory? fromName(String? name) {
-    if (name == null) return null;
-    return AccountCategory.values.firstWhere(
-      (c) => c.name == name,
-      orElse: () => AccountCategory.asset,
-    );
-  }
-}
-
-AccountCategory getCategoryForAccount(
-  Account account,
-  Map<String, AccountCategory> customMap,
-) {
-  final custom = customMap[account.id];
-  if (custom != null) return custom;
-
-  final roleLower = account.role.toLowerCase();
-  final typeLower = account.type.toLowerCase();
-  final liabilityTypeLower = account.liabilityType?.toLowerCase() ?? '';
-  final nameLower = account.name.toLowerCase();
-
-  if (roleLower == 'ccasset' ||
-      roleLower == 'cc_asset' ||
-      liabilityTypeLower == 'creditcard' ||
-      liabilityTypeLower == 'credit_card' ||
-      nameLower.contains('credit card') ||
-      nameLower.contains('creditcard')) {
-    return AccountCategory.creditCard;
-  }
-
-  if (roleLower.contains('investment') ||
-      typeLower == 'investment' ||
-      nameLower.contains('investment') ||
-      nameLower.contains('investing') ||
-      nameLower.contains('brokerage') ||
-      nameLower.contains('portfolio') ||
-      nameLower.contains('stocks') ||
-      nameLower.contains('crypto') ||
-      nameLower.contains('trading')) {
-    return AccountCategory.investment;
-  }
-
-  if (roleLower == 'savingasset' ||
-      roleLower == 'saving_asset' ||
-      roleLower == 'savings' ||
-      roleLower == 'saving' ||
-      nameLower.contains('savings') ||
-      nameLower.contains('saving') ||
-      nameLower.contains('epargne') ||
-      nameLower.contains('spara')) {
-    return AccountCategory.savings;
-  }
-
-  if (typeLower == 'liability') {
-    return AccountCategory.liability;
-  }
-
-  return AccountCategory.asset;
-}
 
 class AccountClassificationNotifier
     extends Notifier<Map<String, AccountCategory>> {
@@ -101,23 +31,9 @@ class AccountClassificationNotifier
     return _readLocal();
   }
 
-  Map<String, AccountCategory> _readLocal() {
-    final raw = _prefs.getString(kAccountClassificationPreferenceKey);
-    if (raw == null || raw.isEmpty) return {};
-    try {
-      final decoded = jsonDecode(raw) as Map<String, dynamic>;
-      final map = <String, AccountCategory>{};
-      decoded.forEach((key, value) {
-        final category = AccountCategory.fromName(value?.toString());
-        if (category != null) {
-          map[key] = category;
-        }
-      });
-      return map;
-    } catch (_) {
-      return {};
-    }
-  }
+  Map<String, AccountCategory> _readLocal() => accountCategoriesFrom(
+    _prefs.getString(kAccountClassificationPreferenceKey),
+  );
 
   void _loadLocal() {
     state = _readLocal();
@@ -139,16 +55,7 @@ class AccountClassificationNotifier
         );
       }
       if (remote != null) {
-        final Map<String, dynamic> rawMap = remote is Map<String, dynamic>
-            ? remote
-            : jsonDecode(remote.toString()) as Map<String, dynamic>;
-        final map = <String, AccountCategory>{};
-        rawMap.forEach((key, value) {
-          final category = AccountCategory.fromName(value?.toString());
-          if (category != null) {
-            map[key] = category;
-          }
-        });
+        final map = accountCategoriesFrom(remote);
         if (fromBeforeTheRename) {
           // Written back under the name in use, so the next launch is an
           // ordinary one rather than another recovery.
