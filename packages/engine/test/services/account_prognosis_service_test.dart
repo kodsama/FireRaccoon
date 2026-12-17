@@ -29,6 +29,7 @@ Transaction _tx({
   String? sourceId,
   String? destinationId,
   String? billId,
+  String? recurrenceId,
 }) {
   return Transaction(
     id: id,
@@ -44,6 +45,7 @@ Transaction _tx({
     sourceId: sourceId ?? (sourceName == 'Checking' ? '1' : null),
     destinationId: destinationId,
     billId: billId,
+    recurrenceId: recurrenceId,
   );
 }
 
@@ -252,6 +254,54 @@ void main() {
       );
 
       expect(result.forAccount('1')!.endOfMonth.expected, 1500);
+    });
+
+    test('a recurrence goes by what it last drew, not its stored amount', () {
+      final result = AccountPrognosisService.compute(
+        accounts: [_account(id: '1', name: 'Checking', balance: 2000)],
+        transactions: [
+          _tx(
+            id: 'older',
+            type: 'withdrawal',
+            date: DateTime(2026, 5, 15),
+            amount: 590,
+            recurrenceId: 'r1',
+          ),
+          _tx(
+            id: 'last',
+            type: 'withdrawal',
+            date: DateTime(2026, 6, 15),
+            amount: 620,
+            recurrenceId: 'r1',
+          ),
+        ],
+        bills: const [],
+        recurrences: [_monthlyRecurrence(id: 'r1', day: 15, amount: 500)],
+        options: PrognosisOptions(reference: reference),
+      );
+
+      expect(result.forAccount('1')!.endOfMonth.expected, 1380);
+    });
+
+    test('a bill goes by what it last drew, not its average', () {
+      final result = AccountPrognosisService.compute(
+        accounts: [_account(id: '1', name: 'Checking', balance: 1000)],
+        transactions: [
+          _tx(
+            id: 'past',
+            type: 'withdrawal',
+            date: DateTime(2026, 6, 10),
+            amount: 55,
+            sourceId: '1',
+            billId: 'b1',
+          ),
+        ],
+        bills: [_monthlyBill(id: 'b1', name: 'Netflix', day: 10, amount: 40)],
+        recurrences: const [],
+        options: PrognosisOptions(reference: reference),
+      );
+
+      expect(result.forAccount('1')!.endOfMonth.expected, 945);
     });
 
     test('infers bill account from historical transactions', () {

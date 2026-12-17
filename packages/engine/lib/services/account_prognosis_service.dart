@@ -95,6 +95,7 @@ class AccountPrognosisService {
       for (final account in accounts) account.name: account,
     };
     final billTemplates = _inferBillTemplates(transactions, accounts);
+    final lastDrawn = _lastDrawn(transactions, reference);
 
     final flows = <ScheduledCashFlow>[
       ..._scheduledTransactionFlows(
@@ -106,12 +107,14 @@ class AccountPrognosisService {
       ),
       ..._recurrenceFlows(
         recurrences: recurrences,
+        lastDrawn: lastDrawn.byRecurrence,
         rangeStart: rangeStart,
         rangeEnd: flowHorizonEnd,
       ),
       ..._billFlows(
         bills: bills,
         billTemplates: billTemplates,
+        lastDrawn: lastDrawn.byBill,
         transactions: transactions,
         rangeStart: rangeStart,
         rangeEnd: flowHorizonEnd,
@@ -654,27 +657,85 @@ List<ScheduledCashFlow> _scheduledTransactionFlows({
   return flows;
 }
 
+/// What each recurring rule and bill last took, from the latest row on or
+/// before [reference] that names it. A stored amount drifts from what the bank
+/// actually draws as prices change, so the forecast goes by the last real one.
+({Map<String, double> byRecurrence, Map<String, double> byBill}) _lastDrawn(
+  List<Transaction> transactions,
+  DateTime reference,
+) {
+  final latest = prognosisStartOfDay(reference);
+  final byRecurrence = <String, Transaction>{};
+  final byBill = <String, Transaction>{};
+  void keep(Map<String, Transaction> into, String? id, Transaction row) {
+    if (id == null || id.isEmpty) return;
+    final kept = into[id];
+    if (kept == null || row.date.isAfter(kept.date)) into[id] = row;
+  }
+
+  for (final row in transactions) {
+    if (prognosisStartOfDay(row.date).isAfter(latest)) continue;
+    keep(byRecurrence, row.recurrenceId, row);
+    keep(byBill, row.billId, row);
+  }
+  return (
+    byRecurrence: {for (final e in byRecurrence.entries) e.key: e.value.amount},
+    byBill: {for (final e in byBill.entries) e.key: e.value.amount},
+  );
+}
+
 List<ScheduledCashFlow> _recurrenceFlows({
   required List<Recurrence> recurrences,
+  required Map<String, double> lastDrawn,
   required DateTime rangeStart,
   required DateTime rangeEnd,
 }) {
   final flows = <ScheduledCashFlow>[];
   for (final recurrence in recurrences) {
+    final expanded = expandRecurrenceCashFlows(
+      recurrence: recurrence,
+      rangeStart: rangeStart,
+      rangeEnd: rangeEnd,
+    );
+    // A rule of several lines writes a group, and which leg of it a row's
+    // amount belongs to is not recorded, so only a single line takes it.
+    final drawn = recurrence.transactions.length == 1
+        ? lastDrawn[recurrence.id]
+        : null;
     flows.addAll(
-      expandRecurrenceCashFlows(
-        recurrence: recurrence,
-        rangeStart: rangeStart,
-        rangeEnd: rangeEnd,
-      ),
+      drawn == null
+          ? expanded
+          : [for (final flow in expanded) _withAmount(flow, drawn)],
     );
   }
   return flows;
 }
 
+ScheduledCashFlow _withAmount(ScheduledCashFlow flow, double amount) =>
+    ScheduledCashFlow(
+      date: flow.date,
+      description: flow.description,
+      transactionType: flow.transactionType,
+      sourceId: flow.sourceId,
+      sourceName: flow.sourceName,
+      destinationId: flow.destinationId,
+      destinationName: flow.destinationName,
+      amount: amount,
+      amountMin: flow.amountMin,
+      amountMax: flow.amountMax,
+      billId: flow.billId,
+      recurrenceId: flow.recurrenceId,
+      source: flow.source,
+      categoryName: flow.categoryName,
+      tags: flow.tags,
+      notes: flow.notes,
+      countedInForecast: flow.countedInForecast,
+    );
+
 List<ScheduledCashFlow> _billFlows({
   required List<Bill> bills,
   required Map<String, BillAccountTemplate> billTemplates,
+  required Map<String, double> lastDrawn,
   required List<Transaction> transactions,
   required DateTime rangeStart,
   required DateTime rangeEnd,
@@ -712,7 +773,7 @@ List<ScheduledCashFlow> _billFlows({
           sourceName: template.sourceName,
           destinationId: template.destinationId,
           destinationName: template.destinationName,
-          amount: bill.amountAvg,
+          amount: lastDrawn[bill.id] ?? bill.amountAvg,
           amountMin: bill.amountMin,
           amountMax: bill.amountMax,
           billId: bill.id,
