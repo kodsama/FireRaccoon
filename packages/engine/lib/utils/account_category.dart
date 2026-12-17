@@ -40,6 +40,9 @@ AccountCategory getCategoryForAccount(
   final typeLower = account.type.toLowerCase();
   final liabilityTypeLower = account.liabilityType?.toLowerCase() ?? '';
   final nameLower = account.name.toLowerCase();
+  // Whole words, for the short names a substring would find inside others:
+  // "isk" sits in "risk" and "whisky".
+  final words = nameLower.split(RegExp(r'[^\p{L}\p{N}]+', unicode: true));
 
   if (roleLower == 'ccasset' ||
       roleLower == 'cc_asset' ||
@@ -58,7 +61,11 @@ AccountCategory getCategoryForAccount(
       nameLower.contains('portfolio') ||
       nameLower.contains('stocks') ||
       nameLower.contains('crypto') ||
-      nameLower.contains('trading')) {
+      nameLower.contains('trading') ||
+      // Swedish and Norwegian: investeringssparkonto (ISK), fond, fonder.
+      nameLower.contains('investering') ||
+      nameLower.contains('fond') ||
+      words.contains('isk')) {
     return AccountCategory.investment;
   }
 
@@ -69,7 +76,13 @@ AccountCategory getCategoryForAccount(
       nameLower.contains('savings') ||
       nameLower.contains('saving') ||
       nameLower.contains('epargne') ||
-      nameLower.contains('spara')) {
+      nameLower.contains('spara') ||
+      // Scandinavian savings accounts. Not every word starting "spar":
+      // Sparbanken and Sparkasse are banks, and hold current accounts too.
+      nameLower.contains('sparkonto') ||
+      nameLower.contains('sparekonto') ||
+      nameLower.contains('opsparing') ||
+      words.contains('spar')) {
     return AccountCategory.savings;
   }
 

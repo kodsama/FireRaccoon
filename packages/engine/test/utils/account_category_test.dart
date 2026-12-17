@@ -72,6 +72,31 @@ void main() {
       expect(getCategoryForAccount(accName, {}), AccountCategory.savings);
     });
 
+    test('reads Scandinavian savings and investment names', () {
+      AccountCategory of(String name) => getCategoryForAccount(
+        _createAccount(
+          id: name,
+          name: name,
+          type: 'asset',
+          role: 'defaultAsset',
+        ),
+        const {},
+      );
+
+      expect(of('Gemensamt Sparkonto'), AccountCategory.savings);
+      expect(of('Buffert spar'), AccountCategory.savings);
+      expect(of('BSU Sparekonto'), AccountCategory.savings);
+      expect(of('Avanza ISK'), AccountCategory.investment);
+      expect(of('Investeringssparkonto'), AccountCategory.investment);
+      expect(of('Nordnet Fond'), AccountCategory.investment);
+      expect(of('Indexfonds'), AccountCategory.investment);
+      // Banks named for saving still hold current accounts, and "isk" inside a
+      // word is not the account type.
+      expect(of('Sparbanken lönekonto'), AccountCategory.asset);
+      expect(of('Sparkasse Girokonto'), AccountCategory.asset);
+      expect(of('Risk buffer'), AccountCategory.asset);
+    });
+
     test('uses custom classification override when present', () {
       final acc = _createAccount(
         id: '4',
