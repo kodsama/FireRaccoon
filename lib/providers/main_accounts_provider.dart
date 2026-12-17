@@ -54,18 +54,21 @@ final mainAccountIdsProvider = Provider<List<String>?>((ref) {
   return ref.watch(deviceMainAccountIdsProvider);
 });
 
-/// Active asset accounts a main account can be picked from. A person sees
-/// only accounts they hold a share of, or that nobody holds; with people
-/// present and nobody signed in there is nothing to pick from.
+/// Active asset accounts a main account can be picked from: those
+/// [mainAccountOwnerProvider] holds a share of, or that nobody holds. The
+/// owner, not whoever is signed in, since the picks and the figures drawn from
+/// them are the shown person's. With people present and nobody to show there
+/// is nothing to pick from.
 final mainAccountCandidatesProvider = Provider<List<Account>>((ref) {
   final assets = ref.watch(assetAccountsProvider);
-  final peopleState = ref.watch(peopleProvider);
-  final viewer = peopleState.currentPerson;
-  if (viewer == null) return peopleState.isEnabled ? const [] : assets;
+  final owner = ref.watch(mainAccountOwnerProvider);
+  if (owner == null) {
+    return ref.watch(peopleProvider).isEnabled ? const [] : assets;
+  }
   final config = ref.watch(peopleSettingsProvider);
   return [
     for (final account in assets)
-      if (config.getOwnershipRatio(account.id, viewer.id) > 0) account,
+      if (config.getOwnershipRatio(account.id, owner.id) > 0) account,
   ];
 });
 

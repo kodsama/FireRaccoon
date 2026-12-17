@@ -148,7 +148,7 @@ void main() {
       expect(_ids(container), ['everyday']);
     });
 
-    test('viewing another person narrows to their accounts only', () async {
+    test('viewing another person uses their picks', () async {
       await container
           .read(peopleProvider.notifier)
           .selectPerson(_personId(container, 'Bob'));
@@ -156,15 +156,34 @@ void main() {
         'bob-wallet',
       ]);
 
-      // Alex is signed in and looks at Bob's view: Bob's pick is Bob's
-      // account, and Alex does not hold a share of it, so it stays out.
+      // Alex is signed in and looks at Bob's view: the figures are Bob's, so
+      // Bob's pick holds although Alex has no share of the account.
       await container
           .read(peopleProvider.notifier)
           .selectPerson(_personId(container, 'Alex'));
       container
           .read(activePersonFilterProvider.notifier)
           .setPersonFilter(_personId(container, 'Bob'));
-      expect(_ids(container), ['everyday']);
+      expect(_ids(container), ['bob-wallet']);
+      expect(
+        container.read(mainAccountCandidatesProvider).map((a) => a.id),
+        isNot(contains('alex-savings')),
+      );
+    });
+
+    test('viewing another person falls back to their own accounts', () async {
+      final people = container.read(peopleProvider.notifier);
+      final alexId = _personId(container, 'Alex');
+      final bobId = _personId(container, 'Bob');
+      // Nobody-owned accounts count for everyone; give the shared default to
+      // Alex so the fallback has to choose between the two people's accounts.
+      await people.setAccountOwners('everyday', ownerIds: [alexId]);
+      container
+          .read(activePersonFilterProvider.notifier)
+          .setPersonFilter(bobId);
+
+      expect(_ids(container), ['bob-wallet']);
+      expect(_everydayIds(container), isNot(contains('everyday')));
     });
 
     test('a theme change keeps the picks stored with the person', () async {
