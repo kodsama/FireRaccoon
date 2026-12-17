@@ -1751,6 +1751,18 @@ x-mcp:
               - last5Years
               - last10Years
               - all
+    get_cash_forecast:
+      description: >
+        Each asset account that is not a card, day by day ahead: its balance,
+        the dated movements the forecast expects (written future rows,
+        recurrences and bills at what they last drew, card paybacks), its
+        lowest point, and the top-up it needs to stay at or above floor.
+      inputSchema:
+        type: object
+        properties:
+          account_id: { type: string, description: Only this account. }
+          days: { type: integer, minimum: 1, maximum: 366, default: 45 }
+          floor: { type: number, default: 0 }
     get_attention_items:
       description: >
         What the dashboard asks you to deal with: the transactions still without

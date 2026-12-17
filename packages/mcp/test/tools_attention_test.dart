@@ -494,4 +494,73 @@ void main() {
       expect(result['code'], 'bad_input');
     });
   });
+
+  group('get_cash_forecast', () {
+    String inDays(int days) {
+      final day = DateTime.now().add(Duration(days: days));
+      return '${day.year.toString().padLeft(4, '0')}-'
+          '${day.month.toString().padLeft(2, '0')}-'
+          '${day.day.toString().padLeft(2, '0')}';
+    }
+
+    // Checking holds 2500. A rent written five days ahead takes more than that.
+    MockClient shortAhead() => fireflyMockClient(
+      transactionOverrides: {
+        '90': transactionItem(
+          id: '90',
+          date: inDays(5),
+          amount: '9000.00',
+          description: 'Rent ahead',
+          sourceId: '5',
+          sourceName: 'Checking',
+          destinationName: 'Landlord',
+        ),
+      },
+    );
+
+    test('names the top-up an account needs and the day it is due', () async {
+      final result = await _tool(
+        'get_cash_forecast',
+        client: shortAhead(),
+      ).run({'account_id': '5'});
+
+      expect(result['ok'], isTrue);
+      final account = (result['accounts'] as List).single as Map;
+      final rent = (account['movements'] as List).cast<Map>().firstWhere(
+        (m) => m['description'] == 'Rent ahead',
+      );
+      expect(rent['amount'], -9000);
+      final topUp = account['top_up'] as Map;
+      expect(topUp['amount'], closeTo(-(account['low_balance'] as num), 1e-9));
+      expect(topUp['amount'] as num, greaterThan(0));
+      expect(
+        (topUp['before'] as String).compareTo(inDays(5)),
+        lessThanOrEqualTo(0),
+      );
+      expect([
+        for (final c in topUp['causes'] as List) (c as Map)['description'],
+      ], contains('Rent ahead'));
+    });
+
+    test('a floor no account reaches leaves nothing to top up', () async {
+      final result = await _tool(
+        'get_cash_forecast',
+        client: fireflyMockClient(),
+      ).run({'floor': -1000000});
+
+      for (final account in result['accounts'] as List) {
+        expect((account as Map)['top_up'], isNull);
+      }
+    });
+
+    test(
+      'a card or unknown account is refused, as are days out of range',
+      () async {
+        final tool = _tool('get_cash_forecast', client: fireflyMockClient());
+
+        expect((await tool.run({'account_id': '6'}))['code'], 'bad_input');
+        expect((await tool.run({'days': 0}))['code'], 'bad_input');
+      },
+    );
+  });
 }
