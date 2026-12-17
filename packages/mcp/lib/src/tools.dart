@@ -2247,6 +2247,10 @@ List<McpTool> buildTools({
   AgentIdentity? identity,
   BackupStore? backups,
   String? appVersion,
+
+  /// What a backup sealed through these tools is derived with; only tests
+  /// lower it.
+  int backupSealIterations = kBackupPbkdf2Iterations,
 }) {
   /// [requestTimeout] and [readMaxAttempts] are for a read that walks the
   /// whole ledger, which needs a ceiling the ordinary one would kill. Left
@@ -2276,8 +2280,13 @@ List<McpTool> buildTools({
 
   /// Null where nothing can keep a backup, which is every client that reaches
   /// Firefly directly rather than through FireRaccoon.
-  BackupService? backupService() =>
-      backups == null ? null : BackupService(ledgerWalkService(), backups);
+  BackupService? backupService() => backups == null
+      ? null
+      : BackupService(
+          ledgerWalkService(),
+          backups,
+          sealIterations: backupSealIterations,
+        );
 
   /// One authenticated GET against the configured Firefly, or null when the
   /// server could not be reached at all.

@@ -367,10 +367,19 @@ abstract class BackupStore {
 /// destroyed Firefly still needs the volume archive `tool/firefly_backup.sh`
 /// takes; what this covers is data lost to a change someone made.
 class BackupService {
-  BackupService(this._api, this._store);
+  BackupService(
+    this._api,
+    this._store, {
+    this.sealIterations = kBackupPbkdf2Iterations,
+  });
 
   final FireflyService _api;
   final BackupStore _store;
+
+  /// How many times a new backup's password is derived. Tests lower it: at
+  /// the real count under coverage a single derivation takes minutes, which
+  /// timed the gate out on a busy machine.
+  final int sealIterations;
 
   /// Reads the whole ledger and writes it into the store.
   ///
@@ -388,7 +397,7 @@ class BackupService {
     final id = await _freeId(backupIdFor(at));
     final seal = (password == null || password.isEmpty)
         ? null
-        : BackupSeal.create();
+        : BackupSeal.create(iterations: sealIterations);
     final cipher = seal == null
         ? null
         : await BackupCipher.derive(password!, seal);
