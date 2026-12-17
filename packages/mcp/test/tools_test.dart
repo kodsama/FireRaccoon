@@ -1669,6 +1669,60 @@ void main() {
       },
     );
 
+    test(
+      'safe_to_spend leaves out savings and money it cannot convert',
+      () async {
+        Map<String, Object?> asset(
+          String id,
+          String name,
+          String balance, {
+          String currency = 'EUR',
+          String? inPrimary,
+        }) => {
+          'id': id,
+          'type': 'accounts',
+          'attributes': {
+            'name': name,
+            'type': 'asset',
+            'account_role': 'defaultAsset',
+            'current_balance': balance,
+            'pc_current_balance': inPrimary,
+            'currency_symbol': currency,
+            'currency_code': currency,
+          },
+        };
+        final result = await _tool(
+          'get_dashboard_kpis',
+          client: fireflyMockClient(
+            assetAccounts: {
+              'data': [
+                // The jar on it keeps 100 of this out.
+                asset('5', 'Checking', '2500.00'),
+                asset('7', 'Gemensamt Sparkonto', '90000.00'),
+                asset('8', 'Avanza ISK', '40000.00'),
+                asset(
+                  '9',
+                  'Kronor',
+                  '1000.00',
+                  currency: 'SEK',
+                  inPrimary: '90',
+                ),
+                asset('10', 'Taiwan', '30000.00', currency: 'TWD'),
+              ],
+              'meta': {
+                'pagination': {'total_pages': 1},
+              },
+            },
+          ),
+        ).run({});
+        final safe =
+            (result['kpis'] as Map<String, Object?>)['safe_to_spend']
+                as Map<String, Object?>;
+
+        expect(safe['everyday_balance'], closeTo(2400 + 90, 1e-9));
+      },
+    );
+
     test('bad_input on invalid period', () async {
       final result = await _tool(
         'get_dashboard_kpis',
