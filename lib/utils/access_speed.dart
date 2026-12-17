@@ -1,7 +1,5 @@
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
-import '../providers/account_classification_provider.dart';
-
 /// How quickly the money in an account can be put to use.
 enum AccessSpeed {
   now,

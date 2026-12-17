@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../l10n/l10n_extensions.dart';
-import '../models/account.dart';
 import '../providers/access_speed_provider.dart';
 import '../providers/account_classification_provider.dart';
 import '../providers/data_providers.dart';

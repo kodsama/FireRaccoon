@@ -103,15 +103,10 @@ final everydayAccountsProvider = Provider<List<Account>>((ref) {
   final classifications = ref.watch(accountClassificationProvider);
   return [
     for (final account in candidates)
-      if (!_keptOutOfSpending(getCategoryForAccount(account, classifications)))
+      if (!getCategoryForAccount(account, classifications).keptOutOfSpending)
         account,
   ];
 });
-
-bool _keptOutOfSpending(AccountCategory category) =>
-    category == AccountCategory.savings ||
-    category == AccountCategory.investment ||
-    category == AccountCategory.creditCard;
 
 /// What can go on day-to-day spending each day: the lower of what the everyday
 /// money covers until the next dated income, and what recent income supports.
