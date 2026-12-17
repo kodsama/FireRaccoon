@@ -18,6 +18,8 @@ McpTool _tool(
   target: _target,
   httpClient: client,
   backups: backups,
+  // What is under test is the sealing, not the cost of deriving the key.
+  backupSealIterations: 1000,
 ).firstWhere((tool) => tool.name == name);
 
 void main() {

@@ -94,6 +94,10 @@ MockClient _ledger({
   });
 }
 
+/// Low enough that deriving a key is instant under coverage; what is under
+/// test is the sealing, not the cost.
+const _testSealIterations = 1000;
+
 void main() {
   group('pruning', () {
     final cutoff = DateTime.utc(2026, 9, 1);
@@ -128,7 +132,11 @@ void main() {
     test('answers per id, an unknown one included', () async {
       final store = _MemoryBackupStore();
       _keep(store, _manifest('a', DateTime.utc(2026, 1, 1)));
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
 
       final results = await service.deleteAll(['a', 'missing']);
 
@@ -142,7 +150,11 @@ void main() {
     test('stored files are the manifest and every part as written', () async {
       final store = _MemoryBackupStore();
       _keep(store, _manifest('a', DateTime.utc(2026, 1, 1)));
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
 
       final files = await service.storedFiles('a');
 
@@ -320,7 +332,11 @@ void main() {
   group('create', () {
     test('writes the snapshot, every export and a manifest', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
 
       final manifest = await service.create(
         takenAt: DateTime.utc(2026, 9, 1, 20, 27, 36),
@@ -353,6 +369,7 @@ void main() {
       final service = BackupService(
         _serviceWith(_ledger(record: urls)),
         _MemoryBackupStore(),
+        sealIterations: _testSealIterations,
       );
 
       await service.create(takenAt: DateTime.utc(2026, 9, 1));
@@ -369,6 +386,7 @@ void main() {
       final service = BackupService(
         _serviceWith(_ledger(record: urls)),
         _MemoryBackupStore(),
+        sealIterations: _testSealIterations,
       );
 
       await service.create(takenAt: DateTime.utc(2026, 9, 1));
@@ -385,6 +403,7 @@ void main() {
       final service = BackupService(
         _serviceWith(_ledger(record: urls, transactions: const [])),
         _MemoryBackupStore(),
+        sealIterations: _testSealIterations,
       );
 
       final manifest = await service.create(
@@ -400,7 +419,11 @@ void main() {
 
     test('stamps itself with now when no moment is given', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
       final before = DateTime.now();
 
       final manifest = await service.create();
@@ -414,6 +437,7 @@ void main() {
       final service = BackupService(
         _serviceWith(_ledger(transactions: const [])),
         _MemoryBackupStore(),
+        sealIterations: _testSealIterations,
       );
 
       final manifest = await service.create(takenAt: DateTime(2026, 9, 1, 12));
@@ -426,7 +450,11 @@ void main() {
       'never writes a second backup over one from the same second',
       () async {
         final store = _MemoryBackupStore();
-        final service = BackupService(_serviceWith(_ledger()), store);
+        final service = BackupService(
+          _serviceWith(_ledger()),
+          store,
+          sealIterations: _testSealIterations,
+        );
         final at = DateTime.utc(2026, 9, 1, 20, 27, 36);
 
         final first = await service.create(takenAt: at);
@@ -445,6 +473,7 @@ void main() {
       final service = BackupService(
         _serviceWith(_ledger(failingExports: {'rules'})),
         store,
+        sealIterations: _testSealIterations,
       );
 
       final manifest = await service.create(takenAt: DateTime.utc(2026, 9, 1));
@@ -523,6 +552,7 @@ void main() {
       final service = BackupService(
         _serviceWith(_ledger()),
         _MemoryBackupStore(),
+        sealIterations: _testSealIterations,
       );
 
       await service.create(
@@ -568,7 +598,11 @@ void main() {
   group('reading back', () {
     test('lists what the store holds, newest first', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
       await service.create(takenAt: DateTime.utc(2026, 1, 1));
       await service.create(takenAt: DateTime.utc(2026, 9, 1));
 
@@ -582,7 +616,11 @@ void main() {
 
     test('orders by the moment taken, not by the name', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
       // Named 00:30 in a zone two hours ahead, so it sorts first by name and
       // second by the instant it actually happened.
       await service.create(
@@ -599,7 +637,11 @@ void main() {
 
     test('skips a backup whose manifest cannot be read', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
       await service.create(takenAt: DateTime.utc(2026, 9, 1));
       store.backups['broken'] = {
         'manifest.json': utf8.encode('not json at all'),
@@ -614,7 +656,11 @@ void main() {
 
     test('reads the snapshot a restore needs', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
       final manifest = await service.create(takenAt: DateTime.utc(2026, 9, 1));
 
       final snapshot = await service.snapshot(manifest.id);
@@ -625,7 +671,11 @@ void main() {
 
     test('answers nothing for a snapshot that is missing or broken', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
 
       expect(await service.snapshot('nope'), isNull);
       store.backups['bad'] = {'snapshot.json': utf8.encode('{oops')};
@@ -637,7 +687,11 @@ void main() {
 
     test('hands back one file, or nothing when it is not there', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
       final manifest = await service.create(takenAt: DateTime.utc(2026, 9, 1));
 
       expect(await service.file(manifest.id, 'csv/tags.csv'), contains('tags'));
@@ -646,7 +700,11 @@ void main() {
 
     test('deletes a backup whole', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
       final manifest = await service.create(takenAt: DateTime.utc(2026, 9, 1));
 
       await service.delete(manifest.id);
@@ -657,9 +715,24 @@ void main() {
   });
 
   group('sealed with a password', () {
+    test('a new backup is sealed at the full cost unless told otherwise', () {
+      expect(BackupSeal.create().iterations, kBackupPbkdf2Iterations);
+      expect(
+        BackupService(
+          _serviceWith(_ledger()),
+          _MemoryBackupStore(),
+        ).sealIterations,
+        kBackupPbkdf2Iterations,
+      );
+    });
+
     test('nothing carrying ledger data is left in the clear', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
 
       final manifest = await service.create(
         takenAt: DateTime.utc(2026, 9, 1),
@@ -667,7 +740,7 @@ void main() {
       );
 
       expect(manifest.encrypted, isTrue);
-      expect(manifest.seal!.iterations, kBackupPbkdf2Iterations);
+      expect(manifest.seal!.iterations, _testSealIterations);
       final files = store.backups[manifest.id]!;
       for (final entry in files.entries) {
         if (entry.key == kBackupManifestFile) {
@@ -689,11 +762,16 @@ void main() {
 
     test('the password reads it back, unchanged', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
       final sealed = await service.create(password: 'a good password');
       final plain = await BackupService(
         _serviceWith(_ledger()),
         _MemoryBackupStore(),
+        sealIterations: _testSealIterations,
       ).create();
 
       final snapshot = await service.snapshot(
@@ -718,7 +796,11 @@ void main() {
 
     test('a wrong or missing password is refused, not answered', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
       final manifest = await service.create(password: 'the right one');
 
       await expectLater(
@@ -745,7 +827,11 @@ void main() {
 
     test('a backup with no password is read without one', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
 
       final manifest = await service.create(password: '');
 
@@ -755,7 +841,11 @@ void main() {
 
     test('a sealed file whose manifest lost its salt says so', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
       final manifest = await service.create(password: 'a good password');
       final json = jsonDecode(
         utf8.decode(store.backups[manifest.id]![kBackupManifestFile]!),
@@ -796,7 +886,11 @@ void main() {
   group('checking a backup against itself', () {
     test('a backup as written is intact', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
       final manifest = await service.create();
 
       final check = await service.check(manifest.id);
@@ -810,7 +904,11 @@ void main() {
 
     test('a file changed without changing size is caught', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
       final manifest = await service.create();
       final tags = store.backups[manifest.id]!['csv/tags.csv']!;
       // Same length, different bytes: only a digest tells these apart.
@@ -829,7 +927,11 @@ void main() {
 
     test('a backup written before digests is checked on what it has', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
       final manifest = await service.create();
       final json = jsonDecode(
         utf8.decode(store.backups[manifest.id]![kBackupManifestFile]!),
@@ -849,7 +951,11 @@ void main() {
 
     test('a part gone missing or resized is reported', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
       final manifest = await service.create();
       store.backups[manifest.id]!.remove('csv/tags.csv');
       store.backups[manifest.id]!['csv/rules.csv'] = utf8.encode('truncated');
@@ -867,7 +973,11 @@ void main() {
 
     test('a sealed backup is checked by opening it', () async {
       final store = _MemoryBackupStore();
-      final service = BackupService(_serviceWith(_ledger()), store);
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
       final manifest = await service.create(password: 'a good password');
 
       final wrong = await service.check(manifest.id, password: 'not it');
@@ -891,6 +1001,7 @@ void main() {
         final service = BackupService(
           _serviceWith(_ledger(failingExports: {'rules'})),
           store,
+          sealIterations: _testSealIterations,
         );
         final manifest = await service.create();
 
@@ -907,6 +1018,7 @@ void main() {
       final service = BackupService(
         _serviceWith(_ledger()),
         _MemoryBackupStore(),
+        sealIterations: _testSealIterations,
       );
 
       final check = await service.check('nope');
