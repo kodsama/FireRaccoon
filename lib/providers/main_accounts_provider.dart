@@ -110,19 +110,37 @@ final everydayAccountsProvider = Provider<List<Account>>((ref) {
 
 /// What can go on day-to-day spending each day: the lower of what the everyday
 /// money covers until the next dated income, and what recent income supports.
+///
+/// Money counts in the primary currency, and only the shown person's share of
+/// an account held jointly: half a joint account is the other person's to
+/// spend. Until the primary currency is known nothing can be valued.
 final safeToSpendProvider = Provider<SafeToSpend>((ref) {
   final now = clock.now();
+  final config = ref.watch(peopleSettingsProvider);
+  final shownId = ref.watch(activePersonFilterProvider);
+  final primaryCode = ref.watch(primaryCurrencyProvider).asData?.value.code;
+  final AccountWeight weigh = primaryCode == null
+      ? (_) => null
+      : accountWeight(
+          ref.watch(ownedAccountsProvider),
+          primaryCode: primaryCode,
+          shareOf: (accountId) => config.getOwnershipRatio(accountId, shownId),
+        );
   return computeSafeToSpend(
     balance: spendableBalance(
       everyday: ref.watch(everydayAccountsProvider),
       jars: ref.watch(piggyBanksProvider).asData?.value ?? const [],
+      weigh: weigh,
     ),
     // Every dated movement counts here, not just the few the card lists.
-    movements: upcomingMovements(
-      ref.watch(dashboardForecastProvider),
-      reference: now,
-      days: 31,
-      limit: 1 << 20,
+    movements: weighedMovements(
+      upcomingMovements(
+        ref.watch(dashboardForecastProvider),
+        reference: now,
+        days: 31,
+        limit: 1 << 20,
+      ),
+      weigh,
     ),
     reference: now,
     pace: spendingPaceFrom(

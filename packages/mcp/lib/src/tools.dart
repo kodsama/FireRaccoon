@@ -6436,6 +6436,7 @@ List<McpTool> buildTools({
           balance: spendableBalance(
             everyday: everyday,
             jars: await api.getPiggyBanks(),
+            weigh: (_) => 1,
           ),
           movements: upcomingMovements(
             forecast,

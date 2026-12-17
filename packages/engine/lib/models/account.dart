@@ -43,6 +43,14 @@ class Account {
   /// The day a credit card is paid off; only the day of the month is used.
   final DateTime? monthlyPaymentDate;
 
+  /// Units of the primary currency one unit of this account's money was worth
+  /// when Firefly valued its balance, read off `pc_current_balance`. Null when
+  /// Firefly sent no converted balance, which it does only for a user who has
+  /// it convert to the primary currency, or the balance is zero and gives no
+  /// rate. Kept as a rate rather than a balance so a share-weighted copy of the
+  /// account still converts right.
+  final double? primaryCurrencyRate;
+
   Account({
     required this.id,
     required this.name,
@@ -67,6 +75,7 @@ class Account {
     this.interest,
     this.interestPeriod,
     this.monthlyPaymentDate,
+    this.primaryCurrencyRate,
   });
 
   bool get isLiability => type == 'liability';
@@ -80,6 +89,11 @@ class Account {
 
   factory Account.fromJson(Map<String, dynamic> json) {
     final attrs = json['attributes'] as Map<String, dynamic>;
+    final balance =
+        double.tryParse(attrs['current_balance']?.toString() ?? '0') ?? 0.0;
+    final inPrimary = double.tryParse(
+      attrs['pc_current_balance']?.toString() ?? '',
+    );
     return Account(
       id: json['id'] as String,
       name: attrs['name'] as String? ?? 'Unknown Account',
@@ -87,8 +101,7 @@ class Account {
       role: attrs['account_role'] as String? ?? 'defaultAsset',
       liabilityType: attrs['liability_type'] as String?,
       liabilityDirection: attrs['liability_direction'] as String?,
-      currentBalance:
-          double.tryParse(attrs['current_balance']?.toString() ?? '0') ?? 0.0,
+      currentBalance: balance,
       currencySymbol: attrs['currency_symbol'] as String? ?? '€',
       currencyCode: attrs['currency_code'] as String? ?? 'EUR',
       currencyDecimalPlaces:
@@ -111,6 +124,9 @@ class Account {
       interest: double.tryParse(attrs['interest']?.toString() ?? ''),
       interestPeriod: attrs['interest_period'] as String?,
       monthlyPaymentDate: parseFireflyDate(attrs['monthly_payment_date']),
+      primaryCurrencyRate: inPrimary == null || balance == 0
+          ? null
+          : inPrimary / balance,
     );
   }
 
@@ -138,6 +154,7 @@ class Account {
     double? interest,
     String? interestPeriod,
     DateTime? monthlyPaymentDate,
+    double? primaryCurrencyRate,
   }) {
     return Account(
       id: id ?? this.id,
@@ -164,6 +181,7 @@ class Account {
       interest: interest ?? this.interest,
       interestPeriod: interestPeriod ?? this.interestPeriod,
       monthlyPaymentDate: monthlyPaymentDate ?? this.monthlyPaymentDate,
+      primaryCurrencyRate: primaryCurrencyRate ?? this.primaryCurrencyRate,
     );
   }
 }
