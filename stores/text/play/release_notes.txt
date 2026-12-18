@@ -1,0 +1,18 @@
+<en-US>
+First release on Google Play: dashboard, forecasts, budgets, transactions, jars, subscriptions, loans and backups for your Firefly III server.
+</en-US>
+<fr-FR>
+Première version sur Google Play : tableau de bord, prévisions, budgets, opérations, tirelires, abonnements, prêts et sauvegardes pour votre serveur Firefly III.
+</fr-FR>
+<ja-JP>
+Google Play での初リリース：Firefly III サーバー向けのダッシュボード、予測、予算、取引、貯金箱、サブスクリプション、ローン、バックアップ。
+</ja-JP>
+<pt-PT>
+Primeira versão no Google Play: painel, previsões, orçamentos, transações, mealheiros, subscrições, empréstimos e cópias de segurança para o seu servidor Firefly III.
+</pt-PT>
+<sv-SE>
+Första versionen på Google Play: översikt, prognoser, budgetar, transaktioner, sparburkar, abonnemang, lån och säkerhetskopior för din Firefly III-server.
+</sv-SE>
+<zh-CN>
+首次登陆 Google Play：为你的 Firefly III 服务器提供仪表盘、预测、预算、交易、存钱罐、订阅、贷款和备份功能。
+</zh-CN>

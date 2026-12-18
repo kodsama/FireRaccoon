@@ -1,8 +1,9 @@
 name: Google Play listing
 
-# Keeps the store listing in step with fastlane/metadata/android: every change
-# to its text, icon, feature graphic or screenshots that reaches main is sent
-# to Google Play, without a new build. Releases carry the listing too (see
+# Keeps the store listing in step with the repository: every change to the
+# text, icon, feature graphic or screenshots in fastlane/metadata/android, or to
+# the contact details and Data safety answers in fastlane/play, that reaches
+# main is sent to Google Play, without a new build. Releases carry the listing too (see
 # release.yml); this covers the changes made between them.
 
 on:
@@ -10,6 +11,7 @@ on:
     branches: [main]
     paths:
       - 'fastlane/metadata/android/**'
+      - 'fastlane/play/**'
   workflow_dispatch:
 
 concurrency:
@@ -53,3 +55,5 @@ jobs:
             --metadata_path fastlane/metadata/android \
             --skip_upload_apk --skip_upload_aab --skip_upload_changelogs \
             --sync_image_upload
+          pip install --quiet google-auth==2.40.2 requests==2.32.3
+          python3 tool/store_listing/play_details.py "$RUNNER_TEMP/play.json"

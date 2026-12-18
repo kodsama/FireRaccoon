@@ -168,6 +168,10 @@ jobs:
         with:
           ruby-version: '3.3'
 
+      - name: Split the release notes by language
+        if: steps.creds.outputs.present == 'true'
+        run: python3 tool/store_listing/release_notes.py
+
       - name: Upload the bundle, the release notes and the listing
         if: steps.creds.outputs.present == 'true'
         env:

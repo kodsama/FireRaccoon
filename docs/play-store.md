@@ -5,41 +5,65 @@ Everything Google Play shows lives in this repository:
 | What | Where |
 |------|-------|
 | Title, short and full description, per language | `fastlane/metadata/android/<locale>/*.txt` |
-| What's new, per build | `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt` |
+| What's new in the coming release, every language in one file | `stores/text/play/release_notes.txt` |
 | Icon (512 x 512) and feature graphic (1024 x 500) | `fastlane/metadata/android/en-US/images/` |
-| Phone, 7" and 10" screenshots | `fastlane/metadata/android/en-US/images/*Screenshots/` |
+| Phone, 7" and 10" screenshots, per language | `fastlane/metadata/android/<locale>/images/*Screenshots/` |
+| Feature graphic, per language | `fastlane/metadata/android/<locale>/images/featureGraphic.png` |
+| Contact email, website, default language | `fastlane/play/details.json` |
+| Data safety answers, in Google's CSV template | `fastlane/play/data_safety.csv` |
 | Privacy policy | `docs/privacy-policy.md` |
 
-Images are only in `en-US`; Google Play shows them for every language that has
-none of its own.
+The icon is only in `en-US`; Google Play uses it for every language.
 
 Two workflows send it to Google Play once the credentials below are set:
 
 - **Release** (`release.yml`): a version tag on `main` builds the bundle signed
   with the upload key and uploads it with the release notes and the listing.
 - **Google Play listing** (`play-listing.yml`): any change under
-  `fastlane/metadata/android` that reaches `main` updates the listing alone,
-  without a build. It can also be run by hand from the Actions tab.
+  `fastlane/metadata/android` or `fastlane/play` that reaches `main` updates
+  the listing, details and Data safety, without a build. It can also be run by
+  hand from the Actions tab.
+
+Category, privacy policy URL, content rating, target audience, ads, app access
+and financial features have no API and stay in the Play Console.
 
 ## Keeping it up to date
 
 - **Text**: edit the `.txt` files. Limits: title 30 characters, short
   description 80, full description 4000, release notes 500.
-- **Release notes**: each release adds `changelogs/<versionCode>.txt` in every
-  locale, where `versionCode` is the number after `+` in `pubspec.yaml`.
+- **Release notes**: rewrite `stores/text/play/release_notes.txt` for each
+  release, one `<locale>` block per listing language, in the format the Play
+  Console's release notes box takes, so the file can be pasted there as it is.
+  The release workflow splits it with `tool/store_listing/release_notes.py`,
+  which refuses a missing language or notes over 500 characters; run it
+  yourself before a local `fastlane supply`.
 - **Screenshots, icon, feature graphic**: regenerate them from the real app
-  against a made-up household:
+  against a made-up household, in every listing language:
 
   ```bash
-  flutter test tool/store_listing/store_screenshots_test.dart
+  tool/store_listing/render.sh
   ```
 
-  The shots, their captions and scroll positions are listed at the top of
+  The shots and their scroll positions are listed at the top of
   `tool/store_listing/store_screenshots_test.dart`; the household is
-  `tool/store_listing/sample_household.dart`. Seasonal decorations follow the
+  `tool/store_listing/sample_household.dart`; captions and the household's
+  names in each language are in `tool/store_listing/store_translations.dart`.
+  Japanese and Chinese render with `/Library/Fonts/Arial Unicode.ttf`, which
+  macOS ships. Seasonal decorations follow the
   date the shots are taken on. The icon comes from
   `assets/fireraccoon_logo_cute.png` and the feature graphic from
   `assets/fireraccoon_logo_super.png`, so a new logo there flows through.
+
+- **A new app language**: add `fastlane/metadata/android/<locale>/` with the
+  four text files, add its block to `stores/text/play/release_notes.txt`, add
+  the language to
+  `store_translations.dart`, render, and add the language under Manage
+  translations in the Console once.
+- **Data handling**: if the app starts sending data anywhere new, change the
+  answers in `fastlane/play/data_safety.csv` and the privacy policy together.
+- **By hand**: `python3 tool/store_listing/play_details.py
+  ~/.keys/fireraccoon-play.json` sends the details and Data safety from your
+  machine, and `fastlane supply` the rest (see `play-listing.yml`).
 
 Commit the result and merge it to `main`; the listing workflow does the rest.
 
@@ -149,7 +173,7 @@ Answer each declaration as follows.
 
 Testing, Internal testing, Create new release. Upload the AAB from step 1 (or
 from the GitHub release of the latest tag once step 2 is in place), paste the
-release notes from `changelogs/<versionCode>.txt`, roll out, and add your own
+release notes from `stores/text/play/release_notes.txt`, roll out, and add your own
 account as a tester. Google Play only accepts a build uploaded by hand as the
 very first one; every later build can come from CI.
 
@@ -199,7 +223,7 @@ go up on their own.
 
 1. Bump `version:` in `pubspec.yaml`: the name and the build number, for
    example `0.23.0+3`. Google Play needs a higher build number every time.
-2. Add `fastlane/metadata/android/<locale>/changelogs/<build number>.txt` in
-   every locale.
+2. Rewrite `stores/text/play/release_notes.txt` with this release's notes in
+   every language.
 3. Regenerate the screenshots if screens changed.
 4. Merge to `main` and tag as usual. CI does the upload.

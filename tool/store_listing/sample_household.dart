@@ -5,10 +5,15 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 /// spending, all dated around [today] so every "this month" view has
 /// something in it.
 class SampleHousehold {
-  SampleHousehold(DateTime now)
+  SampleHousehold(DateTime now, {this.tr = _same})
     : today = DateTime(now.year, now.month, now.day);
 
   final DateTime today;
+
+  /// Puts the household's names and descriptions into the language shown.
+  final String Function(String english) tr;
+
+  static String _same(String english) => english;
 
   static const _eur = '€';
 
@@ -19,7 +24,7 @@ class SampleHousehold {
     String role = 'defaultAsset',
   }) => Account(
     id: id,
-    name: name,
+    name: tr(name),
     type: 'asset',
     role: role,
     currentBalance: balance,
@@ -44,7 +49,7 @@ class SampleHousehold {
     _asset('4', 'Holiday fund', 1180, role: 'savingAsset'),
     Account(
       id: '5',
-      name: 'Car loan',
+      name: tr('Car loan'),
       type: 'liability',
       role: 'defaultAsset',
       liabilityType: 'loan',
@@ -77,13 +82,13 @@ class SampleHousehold {
     type: 'withdrawal',
     date: date,
     amount: amount,
-    description: description,
+    description: tr(description),
     sourceId: sourceId,
     sourceName: accounts.firstWhere((a) => a.id == sourceId).name,
     destinationId: destinationId,
-    destinationName: payee,
-    categoryName: category,
-    budgetName: budget,
+    destinationName: tr(payee),
+    categoryName: tr(category),
+    budgetName: budget == null ? null : tr(budget),
     budgetId: budget == null ? null : _budgetIds[budget],
     billId: billId,
     currencySymbol: _eur,
@@ -96,11 +101,11 @@ class SampleHousehold {
         type: 'deposit',
         date: date,
         amount: amount,
-        description: description,
+        description: tr(description),
         sourceName: 'Northwind Studio',
         destinationId: '1',
-        destinationName: 'Everyday account',
-        categoryName: 'Salary',
+        destinationName: tr('Everyday account'),
+        categoryName: tr('Salary'),
         currencySymbol: _eur,
         currencyCode: 'EUR',
       );
@@ -111,12 +116,12 @@ class SampleHousehold {
         type: 'transfer',
         date: date,
         amount: amount,
-        description: 'To $to',
+        description: tr('To $to'),
         sourceId: '1',
-        sourceName: 'Everyday account',
+        sourceName: tr('Everyday account'),
         destinationId: toId,
-        destinationName: to,
-        categoryName: 'Savings',
+        destinationName: tr(to),
+        categoryName: tr('Savings'),
         currencySymbol: _eur,
         currencyCode: 'EUR',
       );
@@ -276,11 +281,11 @@ class SampleHousehold {
   late final List<Budget> budgets = () {
     final thisMonth = DateTime(today.year, today.month);
     double spent(String budget) => transactions
-        .where((t) => t.budgetName == budget && !t.date.isBefore(thisMonth))
+        .where((t) => t.budgetName == tr(budget) && !t.date.isBefore(thisMonth))
         .fold(0.0, (sum, t) => sum + t.amount);
     Budget budget(String name, double amount) => Budget(
       id: _budgetIds[name]!,
-      name: name,
+      name: tr(name),
       active: true,
       spent: spent(name),
       autoBudgetAmount: amount,
@@ -299,7 +304,7 @@ class SampleHousehold {
 
   Bill _bill(String id, String name, double amount, int day) => Bill(
     id: id,
-    name: name,
+    name: tr(name),
     amountMin: amount,
     amountMax: amount,
     amountAvg: amount,
@@ -322,13 +327,13 @@ class SampleHousehold {
     double amount, {
     RecurrenceTransactionType type = RecurrenceTransactionType.withdrawal,
     String sourceId = '1',
-    String sourceName = 'Everyday account',
+    String? sourceName,
     String? destinationId,
     String destinationName = '',
   }) => Recurrence(
     id: id,
     type: type,
-    title: title,
+    title: tr(title),
     firstDate: DateTime(today.year - 1, 1, day),
     repetitions: [
       RecurrenceRepetition(
@@ -338,13 +343,13 @@ class SampleHousehold {
     ],
     transactions: [
       RecurrenceTransactionLine(
-        description: title,
+        description: tr(title),
         amount: amount,
         currencyCode: 'EUR',
         sourceId: sourceId,
-        sourceName: sourceName,
+        sourceName: sourceName ?? tr('Everyday account'),
         destinationId: destinationId,
-        destinationName: destinationName,
+        destinationName: tr(destinationName),
       ),
     ],
   );
@@ -376,49 +381,49 @@ class SampleHousehold {
   late final List<PiggyBank> piggyBanks = [
     PiggyBank(
       id: 'p1',
-      name: 'Summer in Lisbon',
+      name: tr('Summer in Lisbon'),
       targetAmount: 1500,
       currentAmount: 1180,
       currencyCode: 'EUR',
       currencySymbol: _eur,
       startDate: DateTime(today.year, today.month - 5),
       targetDate: DateTime(today.year, today.month + 5, 1),
-      accounts: const [
+      accounts: [
         PiggyBankAccountLink(
           accountId: '4',
-          name: 'Holiday fund',
+          name: tr('Holiday fund'),
           currentAmount: 1180,
         ),
       ],
     ),
     PiggyBank(
       id: 'p2',
-      name: 'New bike',
+      name: tr('New bike'),
       targetAmount: 900,
       currentAmount: 610,
       currencyCode: 'EUR',
       currencySymbol: _eur,
       startDate: DateTime(today.year, today.month - 3),
-      accounts: const [
+      accounts: [
         PiggyBankAccountLink(
           accountId: '2',
-          name: 'Savings',
+          name: tr('Savings'),
           currentAmount: 610,
         ),
       ],
     ),
     PiggyBank(
       id: 'p3',
-      name: 'Rainy day',
+      name: tr('Rainy day'),
       targetAmount: 6000,
       currentAmount: 4200,
       currencyCode: 'EUR',
       currencySymbol: _eur,
       startDate: DateTime(today.year - 1, today.month),
-      accounts: const [
+      accounts: [
         PiggyBankAccountLink(
           accountId: '2',
-          name: 'Savings',
+          name: tr('Savings'),
           currentAmount: 4200,
         ),
       ],
