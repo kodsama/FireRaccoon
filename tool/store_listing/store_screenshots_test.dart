@@ -1,11 +1,16 @@
-// Renders the Google Play screenshots and feature graphic from the real app
-// against a made-up household. Not part of the test suite: run it on purpose
-// with
+// Renders the Google Play screenshots, icon and feature graphic from the real
+// app against a made-up household. Not part of the test suite: run it on
+// purpose, for every listing language, with
 //
-//   flutter test tool/store_listing/store_screenshots_test.dart
+//   tool/store_listing/render.sh
 //
-// and the PNGs land in fastlane/metadata/android/en-US/images, where
-// `fastlane supply` or a manual upload picks them up.
+// or one language with
+//
+//   flutter test tool/store_listing/store_screenshots_test.dart \
+//     --dart-define=STORE_LOCALE=fr-FR
+//
+// and the PNGs land in fastlane/metadata/android/<locale>/images, where
+// `fastlane supply` picks them up.
 //
 // It lives outside test/, so the analyzer does not know it is a test.
 // ignore_for_file: invalid_use_of_visible_for_testing_member
@@ -29,8 +34,26 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../test/helpers/mock_firefly_service.dart';
 import 'sample_household.dart';
+import 'store_translations.dart';
 
-const _images = 'fastlane/metadata/android/en-US/images';
+/// The Play listing language being rendered, and the app language it shows.
+const _listing = String.fromEnvironment('STORE_LOCALE', defaultValue: 'en-US');
+final _language = _listing.split('-').first;
+final _images = 'fastlane/metadata/android/$_listing/images';
+
+String _tr(String english) => storeTranslations[_language]?[english] ?? english;
+
+/// The bundled fonts have no Japanese or Chinese, and the test engine, unlike
+/// a phone, falls back to nothing, so those languages draw every text style
+/// in a font that has both scripts.
+const _cjkFont = '/Library/Fonts/Arial Unicode.ttf';
+const _textFamilies = {
+  'Comfortaa',
+  'Atkinson Hyperlegible Next',
+  'Roboto',
+  'FlutterTest',
+};
+bool get _cjk => _language == 'ja' || _language == 'zh';
 
 /// The brand's warm dark and its ember accent, from the mascot's tail.
 const _backdrop = Color(0xFF1F1A17);
@@ -43,9 +66,16 @@ class _Connected extends FireflyConnectionNotifier {
 }
 
 Future<void> _loadFonts() async {
+  if (_cjk) {
+    final bytes = ByteData.sublistView(File(_cjkFont).readAsBytesSync());
+    for (final family in _textFamilies) {
+      await (FontLoader(family)..addFont(Future.value(bytes))).load();
+    }
+  }
   final manifest =
       jsonDecode(await rootBundle.loadString('FontManifest.json')) as List;
   for (final entry in manifest.cast<Map<String, dynamic>>()) {
+    if (_cjk && _textFamilies.contains(entry['family'])) continue;
     final loader = FontLoader(entry['family'] as String);
     for (final font in (entry['fonts'] as List).cast<Map<String, dynamic>>()) {
       loader.addFont(rootBundle.load(font['asset'] as String));
@@ -54,6 +84,7 @@ Future<void> _loadFonts() async {
   }
   // Text no theme style reaches, chart labels among it, asks for the platform
   // default. A device has Roboto; the test engine draws boxes without it.
+  if (_cjk) return;
   // A style naming no family gets the engine's default, which in the test
   // engine is FlutterTest.
   for (final family in ['Roboto', 'FlutterTest']) {
@@ -175,10 +206,10 @@ Future<ui.Image> _render(
   tester.view.devicePixelRatio = device.ratio;
   addTearDown(tester.view.reset);
 
-  final household = SampleHousehold(DateTime.now());
+  final household = SampleHousehold(DateTime.now(), tr: _tr);
   SharedPreferences.setMockInitialValues({
     'themeMode': shot.dark ? 'dark' : 'light',
-    'locale': 'en',
+    'locale': _language,
   });
   final prefs = await SharedPreferences.getInstance();
   final api = FakeFireflyService(
@@ -324,7 +355,7 @@ void main() {
       final screen = await _render(tester, _phone, shot);
       await _write(
         tester,
-        _framed(screen, shot.caption),
+        _framed(screen, _tr(shot.caption)),
         '$_images/${_phone.folder}/${shot.name}.png',
       );
     });
@@ -343,7 +374,7 @@ void main() {
     }
   }
 
-  testWidgets('icon', (tester) async {
+  testWidgets('icon', skip: _listing != 'en-US', (tester) async {
     final mascot = await _asset(tester, 'assets/fireraccoon_logo_cute.png');
     const size = 512.0;
     final recorder = ui.PictureRecorder();
@@ -402,7 +433,7 @@ void main() {
       align: TextAlign.left,
     );
     final tagline = _text(
-      'The brightest bandit for your budget',
+      _tr('The brightest bandit for your budget'),
       size: 30,
       width: textWidth,
       align: TextAlign.left,
@@ -410,7 +441,7 @@ void main() {
       weight: FontWeight.w600,
     );
     final note = _text(
-      'A friendly app for Firefly III',
+      _tr('A friendly app for Firefly III'),
       size: 24,
       width: textWidth,
       align: TextAlign.left,
