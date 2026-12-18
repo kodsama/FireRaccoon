@@ -69,3 +69,6 @@ scratch_*.py
 # case-insensitive volumes. Keep Flutter web PWA / splash icons tracked.
 !web/icons/
 !web/icons/**
+
+# Written from stores/text/play/release_notes.txt by tool/store_listing/release_notes.py.
+fastlane/metadata/android/*/changelogs/
