@@ -1,20 +1,26 @@
 import 'package:fireraccoon/providers/people_providers.dart';
 import 'package:fireraccoon/widgets/person_selector_widget.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/localized_test_app.dart';
 import '../helpers/static_people_notifier.dart';
 
 void main() {
-  Future<ProviderContainer> pumpSelector(WidgetTester tester) async {
+  Future<ProviderContainer> pumpSelector(
+    WidgetTester tester, {
+    bool withPeople = true,
+  }) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           peopleProvider.overrideWith(
             () => StaticPeopleNotifier([
-              testPerson('p1', 'Ada'),
-              testPerson('p2', 'Grace'),
+              if (withPeople) ...[
+                testPerson('p1', 'Ada'),
+                testPerson('p2', 'Grace'),
+              ],
             ]),
           ),
         ],
@@ -26,6 +32,13 @@ void main() {
       tester.element(find.byType(PersonSelectorWidget)),
     );
   }
+
+  testWidgets('without a household there is nothing to pick', (tester) async {
+    await pumpSelector(tester, withPeople: false);
+
+    expect(find.text('All People'), findsNothing);
+    expect(find.byType(PopupMenuButton<String>), findsNothing);
+  });
 
   testWidgets('picking a person filters to them', (tester) async {
     final container = await pumpSelector(tester);
