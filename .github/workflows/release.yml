@@ -177,7 +177,7 @@ jobs:
         env:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
         run: |
-          gem install fastlane -v 2.226.0 -N
+          gem install fastlane -v 2.243.0 -N
           echo "$PLAY_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/play.json"
           fastlane supply \
             --package_name io.github.kodsama.fireraccoon \
