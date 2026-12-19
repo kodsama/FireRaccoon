@@ -18,11 +18,13 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:fireraccoon/fun_modes/fun_mode.dart';
 import 'package:fireraccoon/main.dart';
 import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/firefly_connection_provider.dart';
 import 'package:fireraccoon/providers/theme_provider.dart';
 import 'package:fireraccoon/router/app_router.dart';
+import 'package:fireraccoon/widgets/everyday_balance_hero.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -59,6 +61,27 @@ bool get _cjk => _language == 'ja' || _language == 'zh';
 const _backdrop = Color(0xFF1F1A17);
 const _ember = Color(0xFFFFA23A);
 const _ink = Color(0xFFFFF6EC);
+
+/// The store shows the app as it looks most of the year: whatever the date
+/// the shots are taken on, no seasonal decorations.
+class _OutOfSeason extends ThemeSettings {
+  _OutOfSeason(ThemeSettings settings)
+    : super(
+        themeMode: settings.themeMode,
+        paletteType: settings.paletteType,
+        accentType: settings.accentType,
+        funMode: settings.funMode,
+        textSize: settings.textSize,
+      );
+
+  @override
+  FunMode get effectiveFunMode => FunMode.none;
+}
+
+class _PlainTheme extends ThemeNotifier {
+  @override
+  ThemeSettings build() => _OutOfSeason(super.build());
+}
 
 class _Connected extends FireflyConnectionNotifier {
   @override
@@ -118,6 +141,10 @@ const _tenInch = (
   ratio: 2.0,
 );
 
+/// A shot's scroll that brings the everyday balance card to the top, which
+/// lands in the same place whatever the language or the notes above it.
+const _toBalanceCard = -1.0;
+
 typedef _Shot = ({
   String name,
   String location,
@@ -131,7 +158,7 @@ const List<_Shot> _phoneShots = [
     name: '1_overview',
     location: '/',
     caption: 'Your money at a glance',
-    scroll: 480,
+    scroll: _toBalanceCard,
     dark: false,
   ),
   (
@@ -166,7 +193,7 @@ const List<_Shot> _phoneShots = [
     name: '6_dark',
     location: '/',
     caption: 'Light or dark, your way',
-    scroll: 480,
+    scroll: _toBalanceCard,
     dark: true,
   ),
 ];
@@ -228,6 +255,7 @@ Future<ui.Image> _render(
       sharedPreferencesProvider.overrideWithValue(prefs),
       apiServiceProvider.overrideWithValue(api),
       fireflyConnectionProvider.overrideWith(_Connected.new),
+      themeProvider.overrideWith(_PlainTheme.new),
     ],
   );
   addTearDown(container.dispose);
@@ -247,7 +275,14 @@ Future<ui.Image> _render(
   }
 
   await settle();
-  if (shot.scroll > 0) {
+  if (shot.scroll == _toBalanceCard) {
+    await tester.runAsync(
+      () => Scrollable.ensureVisible(
+        tester.element(find.byType(EverydayBalanceHero)),
+      ),
+    );
+    await settle();
+  } else if (shot.scroll > 0) {
     final scrollable = find.byWidgetPredicate(
       (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
     );

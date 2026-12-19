@@ -1,25 +1,16 @@
-FireRaccoon is a friendly app for Firefly III, the free and open source personal finance manager you host yourself. Connect it to your Firefly III server and see where your money stands, where it went and where it is heading.
+Know what you can spend today, and what next month looks like.
 
-Your data stays on your own server. FireRaccoon has no account to create, no cloud of its own, no ads and no tracking.
+FireRaccoon is a friendly app for Firefly III, the open source finance manager you host yourself. Your data stays on your server: no account with us, no ads, no tracking.
 
-WHAT YOU GET
-• A dashboard with your everyday balance, what is safe to spend each day until payday, and the lowest point ahead
-• A warning when an account will run short before its next income, with the amount to move and the day it is needed by
-• Ahead: your balance forecast weeks and months out, from recurring payments, bills, card paybacks and scheduled transactions
-• Budgets that show whether you are spending faster than the month is passing, with suggestions to tune limits
-• Every transaction, searchable and filterable, with quick editing, splits and reconciliation against your bank statement
-• Jars (piggy banks) that show how far along each saving goal is and when it will be done
-• Subscriptions and bills, loans and cards, with a plan to become debt free
-• Stats on where money came from and where it went, by category, budget, tag or payee
-• Households: give each person their own accounts and see joint accounts at each person's share
-• Backups of your Firefly III data, optionally password protected
-• Light and dark themes, several palettes, and a fingerprint or face lock
+• See your everyday balance and what is safe to spend until payday
+• Get warned before an account runs short, with how much to move and by when
+• Look weeks ahead: bills, subscriptions, card payments and salary on one timeline
+• Budgets that tell you if you are spending faster than the month
+• Every transaction, searchable, editable and matched to your bank statement
+• Save up in jars and plan your way out of debt
+• Share a household: each person sees their own accounts and their share of joint ones
+• Light and dark themes, fingerprint lock, six languages
 
-LANGUAGES
-English, French, Swedish, Portuguese, Japanese and Chinese.
+You need a Firefly III server (version 6 or later) and a personal access token. FireRaccoon is free and open source (GPL-3.0) and is not affiliated with the Firefly III project.
 
-WHAT YOU NEED
-A running Firefly III server (version 6 or later) you can reach from your phone, and a personal access token from its Profile page, or sign in with OAuth. FireRaccoon is not made by or affiliated with the Firefly III project.
-
-OPEN SOURCE
-FireRaccoon is free software under the GPL-3.0 licence. Source code, issues and documentation: https://github.com/kodsama/FireRaccoon
+https://github.com/kodsama/FireRaccoon
