@@ -1,1 +1,1 @@
-Budgets, forecasts and spending insights for your own Firefly III server.
+Budgets and forecasts for your own Firefly III server. No ads, no tracking.
