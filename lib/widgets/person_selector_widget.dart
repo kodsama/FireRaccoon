@@ -28,6 +28,9 @@ class PersonSelectorWidget extends ConsumerWidget {
     final activePersonId = ref.watch(activePersonFilterProvider);
 
     final people = config.people;
+    // Without a household there is nobody to pick, and "All People" would
+    // filter nothing.
+    if (people.isEmpty) return const SizedBox.shrink();
 
     // Find active person
     final Person? activePerson = people.isEmpty

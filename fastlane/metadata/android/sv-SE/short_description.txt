@@ -1,1 +1,1 @@
-Budgetar, prognoser och utgifter för din egen Firefly III-server.
+Budget och prognoser för din Firefly III-server. Ingen reklam, ingen spårning.
