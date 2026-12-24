@@ -282,7 +282,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Server URL'),
       500,
-      scrollable: find.byType(Scrollable),
+      scrollable: find.byType(Scrollable).first,
     );
     await tester.pumpAndSettle();
 
@@ -305,7 +305,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Version 0.1.0+1'),
       500,
-      scrollable: find.byType(Scrollable),
+      scrollable: find.byType(Scrollable).first,
     );
     await tester.pumpAndSettle();
 
@@ -331,7 +331,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Disconnect'),
       500,
-      scrollable: find.byType(Scrollable),
+      scrollable: find.byType(Scrollable).first,
     );
     await tester.pumpAndSettle();
 
@@ -368,7 +368,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Disconnect'),
       500,
-      scrollable: find.byType(Scrollable),
+      scrollable: find.byType(Scrollable).first,
     );
     await tester.pumpAndSettle();
 
