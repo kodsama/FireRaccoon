@@ -68,7 +68,14 @@ String readConfirmationChallengeWord(WidgetTester tester) {
 
 Future<void> confirmDialogWithChallenge(WidgetTester tester) async {
   final word = readConfirmationChallengeWord(tester);
-  await tester.enterText(find.byType(EditableText), word);
+  // The page behind the dialog can hold text fields of its own.
+  await tester.enterText(
+    find.descendant(
+      of: find.byType(Dialog),
+      matching: find.byType(EditableText),
+    ),
+    word,
+  );
   await tester.pump();
   await tester.tap(find.byType(ElevatedButton).last);
   await settleIgnoringOverflow(tester);

@@ -467,9 +467,10 @@ String mcpStatusLabel(AppLocalizations l10n, McpService service) {
   return l10n.mcpStatusStarting;
 }
 
-bool get mcpDesktopSupported {
+bool get mcpServerSupported {
   if (kIsWeb) return false;
   return switch (defaultTargetPlatform) {
+    TargetPlatform.android ||
     TargetPlatform.macOS ||
     TargetPlatform.windows ||
     TargetPlatform.linux => true,

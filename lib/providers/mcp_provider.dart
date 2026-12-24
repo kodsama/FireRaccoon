@@ -30,7 +30,7 @@ final mcpServiceProvider = Provider<McpService>((ref) {
   // re-synced whenever the connection, the keys, or the people behind them
   // change. sync() restarts only when something it captured actually moved.
   void apply() {
-    if (disposed || !mcpDesktopSupported) return;
+    if (disposed || !mcpServerSupported) return;
     final auth = ref.read(authProvider);
     if (!auth.isValid) {
       service.stop();

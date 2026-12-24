@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The Android app runs the MCP server too, on localhost like the desktop
+  apps, so an agent on the same phone can connect with an agent key from
+  Settings.
+
 ## [0.22.0] - 2026-12-17
 
 ### Added

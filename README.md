@@ -63,7 +63,7 @@ restarts unlock automatically; users only enter their account password.
   plan you approve
 - **MCP server** accounts, transactions, budgets, projections, dashboard KPIs,
   backups and restores, and bank statement matching for LLM clients (desktop
-  embeds it; mobile and web do not)
+  and Android embed it; iOS and web do not)
 
 ## Quick start
 
@@ -122,7 +122,7 @@ by signing in under Settings, which the embedded MCP server then shares.
 ## MCP
 
 Agents should use the MCP server rather than scraping the UI. Stdio for
-Cursor/CLI; TCP when the desktop app is running (see Settings for the bound
+Cursor/CLI; TCP when the desktop or Android app is running (see Settings for the bound
 port). Agents authenticate with a FireRaccoon agent key issued in Settings under
 MCP, never with your Firefly III token. A key acts as the person who created it,
 so a viewer's key gets read-only tools; `get_capabilities` names the person the
