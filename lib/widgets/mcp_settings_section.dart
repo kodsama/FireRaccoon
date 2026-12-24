@@ -36,7 +36,7 @@ class McpSettingsSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (mcpDesktopSupported) ...[
+        if (mcpServerSupported) ...[
           _StatusTile(service: ref.watch(mcpServiceProvider)),
           const Divider(height: 1),
           _ConnectionDetails(service: ref.watch(mcpServiceProvider)),

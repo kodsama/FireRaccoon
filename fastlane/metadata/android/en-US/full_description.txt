@@ -9,6 +9,7 @@ FireRaccoon is a friendly app for Firefly III, the open source finance manager y
 • Every transaction, searchable, editable and matched to your bank statement
 • Save up in jars and plan your way out of debt
 • Share a household: each person sees their own accounts and their share of joint ones
+• Let AI assistants read and update your budget through a built-in MCP server, with keys you control
 • Light and dark themes, fingerprint lock, six languages
 
 You need a Firefly III server (version 6 or later) and a personal access token. FireRaccoon is free and open source (GPL-3.0) and is not affiliated with the Firefly III project.

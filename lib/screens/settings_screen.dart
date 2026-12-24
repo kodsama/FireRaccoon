@@ -1166,7 +1166,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       // Its own section, not part of the Firefly connection: these credentials
                       // are for agents talking to FireRaccoon, and any signed-in person may
                       // issue one for themselves rather than only a connection admin.
-                      if (mcpDesktopSupported ||
+                      if (mcpServerSupported ||
                           ref.watch(deploymentConfigProvider).isServer) ...[
                         SettingsSectionTitle(l10n.mcpServerCredentials),
                         const Card(child: McpSettingsSection()),

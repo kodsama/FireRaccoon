@@ -128,7 +128,7 @@ class FireRaccoonApp extends ConsumerWidget {
     final router = ref.watch(routerProvider);
     final themeSettings = ref.watch(themeProvider);
     final appLocale = ref.watch(localeProvider);
-    if (mcpDesktopSupported) {
+    if (mcpServerSupported) {
       ref.watch(mcpServiceProvider);
     }
 

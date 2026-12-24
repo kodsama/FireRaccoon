@@ -8,7 +8,7 @@ Package: `packages/mcp` · Binary: `fireraccoon_mcp`
 
 Agents authenticate with a **FireRaccoon agent key**, not a Firefly III token. Issue one in Settings under MCP. Its owner can read it back later, so a mislaid key does not force a reissue, and it can be revoked at any time.
 
-Keys live where the Firefly PAT already does: the platform keychain on desktop, the sealed `DATA_DIR` on a server. Both already hold a secret granting strictly more than any agent key, so keeping the key readable there adds no exposure that was not already present. Key material never leaves through a settings export.
+Keys live where the Firefly PAT already does: the platform keychain on desktop and Android, the sealed `DATA_DIR` on a server. Both already hold a secret granting strictly more than any agent key, so keeping the key readable there adds no exposure that was not already present. Key material never leaves through a settings export.
 
 A key acts as the person who created it. Its role decides what the agent can do:
 
@@ -43,7 +43,7 @@ dart run fireraccoon_mcp schema
 
 The standalone binary runs against a **server-mode** FireRaccoon. It exchanges the key at `/api/me`, then sends every Firefly call through the BFF proxy at `/api/firefly`, so the Firefly PAT never enters the MCP process. On `--tcp`, each connection's own key becomes its Firefly bearer, leaving the backend as the authority on what that key may do.
 
-The desktop app runs its own MCP server on TCP and does not use this binary. There, all agents share the app's saved Firefly connection and the key decides only which tools they may call.
+The desktop and Android apps run their own MCP server on TCP and does not use this binary. There, all agents share the app's saved Firefly connection and the key decides only which tools they may call.
 
 See also [`openapi.yaml`](../openapi.yaml) and [`AGENTS.md`](../AGENTS.md) at the repo root.
 
@@ -88,9 +88,9 @@ A ready-to-copy config lives at [`docs/mcp-client-config.json`](mcp-client-confi
 
 Adjust paths to your clone location.
 
-## Connecting to the desktop app
+## Connecting to the desktop or Android app
 
-The desktop app binds a free port in the dynamic range (49152–65525 by default) and shows it in Settings under MCP. Clients present their key on `initialize`:
+The app binds a free port in the dynamic range (49152–65525 by default) on localhost and shows it in Settings under MCP. On Android only clients on the same phone reach it, and only while FireRaccoon runs; Android may stop it once the app is in the background. Clients present their key on `initialize`:
 
 ```json
 {
@@ -724,7 +724,7 @@ Revoking and forgetting are separate steps. Revoking stops a key working and kee
 
 Each key records when it was last used, so Settings can answer "did this client ever connect" and "is this key still live". Every message from an authenticated agent counts, not just the initial handshake, since a connection is opened once and worked for hours.
 
-Stamps are throttled to one write per minute per key: they exist to show whether a key is in use, not to trace individual calls, and an agent polling every few seconds would otherwise rewrite the whole encrypted store on every request. In server mode the backend stamps in middleware, which covers proxied Firefly traffic too. On desktop the MCP isolate throttles and reports back to the app, which owns the key store. A rejected key leaves no trace.
+Stamps are throttled to one write per minute per key: they exist to show whether a key is in use, not to trace individual calls, and an agent polling every few seconds would otherwise rewrite the whole encrypted store on every request. In server mode the backend stamps in middleware, which covers proxied Firefly traffic too. In the desktop and Android apps the MCP isolate throttles and reports back to the app, which owns the key store. A rejected key leaves no trace.
 
 ## Protocol
 
@@ -746,7 +746,7 @@ The MCP layer is a thin adapter; all business logic lives in `packages/engine`.
 ## Security
 
 - Treat an agent key like a password. It grants whatever its person can do.
-- Revoking a key drops the connections it had open: the desktop app restarts its MCP isolate on any key change.
+- Revoking a key drops the connections it had open: the app restarts its MCP isolate on any key change.
 - Prefer stdio transport so the key stays in the parent process environment.
 - The secret is stored alongside its digest so its owner can read the key back instead of reissuing it, which means a stolen `DATA_DIR` or keychain entry does yield working keys. That is the same exposure the Firefly PAT already carries in the same store, and an agent key grants strictly less than the PAT does. Revoke the keys if either is lost.
 - Check a key's last-used stamp in Settings before assuming an unused key is safe to keep.

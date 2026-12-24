@@ -9,6 +9,7 @@ FireRaccoon är en vänlig app för Firefly III, hushållsekonomin med öppen k�
 • Alla transaktioner, sökbara, redigerbara och avstämda mot kontoutdraget
 • Spara i sparburkar och planera vägen ur skulderna
 • Hushåll: var och en ser sina konton och sin andel av de gemensamma
+• Låt AI-assistenter läsa och uppdatera din budget via en inbyggd MCP-server, med nycklar du styr
 • Ljust och mörkt tema, fingeravtryckslås, sex språk
 
 Du behöver en Firefly III-server (version 6 eller senare) och en personlig åtkomsttoken. FireRaccoon är fri och öppen källkod (GPL-3.0) och är inte knuten till Firefly III-projektet.

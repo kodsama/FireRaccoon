@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:fireraccoon/services/mcp_service.dart';
@@ -239,6 +240,25 @@ Map<String, Object?> _fireraccoonBlock(Map<String, Object?> response) {
 }
 
 void main() {
+  test('the server runs on Android and the desktops, not on iOS', () {
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    final supported = {
+      for (final platform in TargetPlatform.values)
+        platform: (() {
+          debugDefaultTargetPlatformOverride = platform;
+          return mcpServerSupported;
+        })(),
+    };
+    expect(supported, {
+      TargetPlatform.android: true,
+      TargetPlatform.fuchsia: false,
+      TargetPlatform.iOS: false,
+      TargetPlatform.linux: true,
+      TargetPlatform.macOS: true,
+      TargetPlatform.windows: true,
+    });
+  });
+
   test('get_capabilities names the person whose key connected', () async {
     final service = McpService();
     addTearDown(service.stop);
