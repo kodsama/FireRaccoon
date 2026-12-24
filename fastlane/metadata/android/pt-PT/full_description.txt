@@ -9,6 +9,7 @@ O FireRaccoon é uma app simpática para o Firefly III, o gestor de finanças de
 • Todas as transações, para pesquisar, editar e reconciliar com o extrato
 • Poupe em mealheiros e planeie o fim das dívidas
 • Em família: cada pessoa vê as suas contas e a sua parte das conjuntas
+• Deixe assistentes de IA ler e atualizar o seu orçamento através de um servidor MCP integrado, com chaves que controla
 • Temas claro e escuro, bloqueio por impressão digital, seis idiomas
 
 Precisa de um servidor Firefly III (versão 6 ou posterior) e de um token de acesso pessoal. O FireRaccoon é livre e gratuito (GPL-3.0) e não é afiliado ao projeto Firefly III.
