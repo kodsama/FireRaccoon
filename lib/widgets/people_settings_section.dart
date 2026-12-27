@@ -17,6 +17,7 @@ import '../providers/people_providers.dart';
 import '../providers/data_providers.dart';
 import '../providers/theme_provider.dart';
 import '../theme/app_theme.dart';
+import '../utils/file_type_groups.dart';
 import '../utils/locale_formatting.dart';
 import '../utils/password_policy.dart';
 import '../widgets/avatar_crop_dialog.dart';
@@ -66,14 +67,7 @@ Future<String?> _validateNewPassword(
 
 Future<Uint8List?> _pickAndCropAvatar(BuildContext context) async {
   final l10n = context.l10n;
-  // mimeTypes are required for the web/Docker file picker; extensions alone
-  // are ignored in browsers and the dialog never opens.
-  const typeGroup = XTypeGroup(
-    label: 'images',
-    extensions: ['jpg', 'jpeg', 'png', 'webp'],
-    mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
-  );
-  final file = await openFile(acceptedTypeGroups: [typeGroup]);
+  final file = await openFile(acceptedTypeGroups: [kImageFiles]);
   if (file == null || !context.mounted) return null;
 
   final bytes = await file.readAsBytes();

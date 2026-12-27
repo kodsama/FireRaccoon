@@ -18,7 +18,6 @@ import '../router/history_route.dart';
 import '../widgets/history_entry_details.dart';
 import '../widgets/history_entry_row.dart';
 import '../theme/app_theme.dart';
-import '../utils/json_file_store.dart';
 
 class HistoryScreen extends ConsumerStatefulWidget {
   const HistoryScreen({super.key});
@@ -48,25 +47,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     return const JsonEncoder.withIndent('  ').convert(payload);
   }
 
-  Future<({String path, String contents})> _writeHistoryExport(
-    undo.UndoHistoryState history,
-  ) async {
-    final timestamp = DateFormat('yyyyMMdd_HHmmss').format(DateTime.now());
-    final fileName = 'fireraccoon_history_$timestamp.json';
-    final path = await jsonStoreDocumentsPath(fileName);
-    final contents = _historyExportPayload(history);
-    await jsonStoreWrite(path, contents);
-    return (path: path, contents: contents);
-  }
-
   Future<void> _exportHistory(undo.UndoHistoryState history) async {
-    final l10n = context.l10n;
-    final export = await _writeHistoryExport(history);
-    if (!mounted) return;
-    showInfoToast(context, l10n.historyExportedTo(export.path));
-  }
-
-  Future<void> _exportAndShareHistory(undo.UndoHistoryState history) async {
     final l10n = context.l10n;
     final timestamp = DateFormat('yyyyMMdd_HHmmss').format(DateTime.now());
     final path = await deliverExportFile(
@@ -238,13 +219,6 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   history.entries.isEmpty
                       ? null
                       : () => _exportHistory(history),
-                ),
-                _menuItem(
-                  LucideIcons.share2,
-                  l10n.exportAndShare,
-                  history.entries.isEmpty
-                      ? null
-                      : () => _exportAndShareHistory(history),
                 ),
                 _menuItem(
                   LucideIcons.crosshair,
@@ -560,13 +534,6 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                         : () => _exportHistory(history),
                     icon: const Icon(LucideIcons.fileDown, size: 16),
                     label: Text(l10n.exportJson),
-                  ),
-                  TextButton.icon(
-                    onPressed: history.entries.isEmpty
-                        ? null
-                        : () => _exportAndShareHistory(history),
-                    icon: const Icon(LucideIcons.share2, size: 16),
-                    label: Text(l10n.exportAndShare),
                   ),
                   TextButton.icon(
                     onPressed: entries.isEmpty

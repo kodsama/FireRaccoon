@@ -4238,9 +4238,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get exportJson => 'Exportera JSON';
 
   @override
-  String get exportAndShare => 'Exportera och dela';
-
-  @override
   String get jumpToCurrent => 'Hoppa till aktuell';
 
   @override

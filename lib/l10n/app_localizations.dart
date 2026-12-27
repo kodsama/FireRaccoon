@@ -7210,12 +7210,6 @@ abstract class AppLocalizations {
   /// **'Export JSON'**
   String get exportJson;
 
-  /// No description provided for @exportAndShare.
-  ///
-  /// In en, this message translates to:
-  /// **'Export & Share'**
-  String get exportAndShare;
-
   /// No description provided for @jumpToCurrent.
   ///
   /// In en, this message translates to:

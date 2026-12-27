@@ -2883,7 +2883,6 @@
   },
   "historyExportedAndShared": "History exported and share sheet opened",
   "exportJson": "Export JSON",
-  "exportAndShare": "Export & Share",
   "jumpToCurrent": "Jump to current",
   "historyExportSubject": "History export",
   "historyExportText": "FireRaccoon history export",

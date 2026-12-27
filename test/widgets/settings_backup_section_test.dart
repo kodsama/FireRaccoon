@@ -6,16 +6,20 @@ import 'dart:convert';
 import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
 import 'package:fireraccoon/models/people_models.dart';
 import 'package:fireraccoon/models/settings_bundle.dart';
+import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/people_providers.dart';
 import 'package:fireraccoon/providers/settings_export_import_provider.dart';
 import 'package:fireraccoon/utils/app_feedback.dart';
 import 'package:fireraccoon/widgets/settings_backup_section.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/dialog_test_helpers.dart';
+import '../helpers/fake_save_dialog.dart';
 import '../helpers/localized_test_app.dart';
+import '../helpers/mock_firefly_service.dart';
 import '../helpers/screen_test_app.dart';
 import '../helpers/static_people_notifier.dart';
 
@@ -122,6 +126,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          apiServiceProvider.overrideWithValue(FakeFireflyService()),
           peopleProvider.overrideWith(() => StaticPeopleNotifier(people)),
           settingsExportImportProvider.overrideWith(
             (ref) => _RecordingBackup(ref, exportBundle),
@@ -176,6 +181,25 @@ void main() {
       explainerContaining(tester, 'This is not a full backup').data,
       contains('database'),
     );
+  });
+
+  testWidgets('the Firefly data snapshot asks where it should go', (
+    tester,
+  ) async {
+    // Desktop, where the ask is a save dialog a test can answer. Written to
+    // the documents directory instead, the file was out of reach on a phone
+    // and never existed on the web, while the toast said it had been saved.
+    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    final dialog = FakeSaveDialog(null);
+    FileSelectorPlatform.instance = dialog;
+    await pumpSection(tester);
+
+    await tester.tap(find.text('Back up Firefly data'));
+    await settleIgnoringOverflow(tester);
+    debugDefaultTargetPlatformOverride = null;
+
+    expect(dialog.suggested.single, startsWith('fireraccoon_firefly_data_'));
+    expect(find.textContaining('exported to'), findsNothing);
   });
 
   testWidgets('each row explains what a backup carries and what it drops', (

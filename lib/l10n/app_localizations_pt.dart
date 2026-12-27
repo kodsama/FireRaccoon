@@ -4256,9 +4256,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get exportJson => 'Exportar JSON';
 
   @override
-  String get exportAndShare => 'Exportar e partilhar';
-
-  @override
   String get jumpToCurrent => 'Ir para a entrada atual';
 
   @override

@@ -4,11 +4,12 @@ import 'package:file_selector/file_selector.dart';
 import 'package:flutter/foundation.dart';
 import 'package:share_plus/share_plus.dart';
 
+import 'file_type_groups.dart';
 import 'json_file_store.dart';
 
 /// True where the person has a filesystem they browse themselves.
 ///
-/// Desktop saves, phones share. A share sheet on macOS is
+/// Desktop saves, phones share, browsers download. A share sheet on macOS is
 /// NSSharingServicePicker, which lists applications to send a file to and
 /// carries no save-to-disk service, so an export asked which app should
 /// receive it and never offered a folder. Windows and Linux have the same
@@ -18,7 +19,6 @@ import 'json_file_store.dart';
 /// Read from [defaultTargetPlatform] rather than dart:io, which the web build
 /// cannot import.
 bool get _savesToAFolder =>
-    !kIsWeb &&
     defaultTargetPlatform != TargetPlatform.iOS &&
     defaultTargetPlatform != TargetPlatform.android;
 
@@ -36,7 +36,7 @@ Future<String?> deliverExportFile({
 }) => deliverExportBytes(
   fileName: fileName,
   bytes: utf8.encode(contents),
-  typeGroup: const XTypeGroup(label: 'JSON', extensions: ['json']),
+  typeGroup: kJsonFiles,
   mimeType: 'application/json',
   subject: subject,
   text: text,
@@ -51,6 +51,20 @@ Future<String?> deliverExportBytes({
   String? subject,
   String? text,
 }) async {
+  // A browser has one way to hand over a file and it is a download. The share
+  // sheet Safari puts up instead offers applications and no folder, and
+  // sharing needs a recent click, which reading a whole ledger outlasts.
+  // coverage:ignore-start
+  if (kIsWeb) {
+    await XFile.fromData(
+      Uint8List.fromList(bytes),
+      mimeType: mimeType,
+      name: fileName,
+    ).saveTo(fileName);
+    return fileName;
+  }
+  // coverage:ignore-end
+
   if (_savesToAFolder) {
     final location = await getSaveLocation(
       suggestedName: fileName,
@@ -61,7 +75,7 @@ Future<String?> deliverExportBytes({
     return location.path;
   }
 
-  // The phone and web path, unchanged from what every export used to do.
+  // The phone path, unchanged from what every export used to do.
   // Driving it in a test means mocking path_provider's channel and
   // share_plus's, after which the only thing left to assert is that share_plus
   // was called. The branch above it, which is the change, is covered.

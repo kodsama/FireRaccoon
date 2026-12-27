@@ -2107,7 +2107,6 @@
   "historyExportedTo": "历史已导出至 {path}",
   "historyExportedAndShared": "历史已导出并打开分享面板",
   "exportJson": "导出 JSON",
-  "exportAndShare": "导出并分享",
   "jumpToCurrent": "跳转到当前项",
   "historyExportSubject": "历史导出",
   "historyExportText": "FireRaccoon 历史导出",

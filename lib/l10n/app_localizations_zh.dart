@@ -4083,9 +4083,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exportJson => '导出 JSON';
 
   @override
-  String get exportAndShare => '导出并分享';
-
-  @override
   String get jumpToCurrent => '跳转到当前项';
 
   @override

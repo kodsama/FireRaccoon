@@ -8,24 +8,7 @@ import 'package:fireraccoon/utils/export_delivery.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Stands in for the OS save dialog, which blocks on a native window.
-class _FakeSaveDialog extends FileSelectorPlatform {
-  _FakeSaveDialog(this._directory);
-
-  /// Null stands for the person dismissing the dialog.
-  final String? _directory;
-  final suggested = <String?>[];
-
-  @override
-  Future<FileSaveLocation?> getSaveLocation({
-    List<XTypeGroup>? acceptedTypeGroups,
-    SaveDialogOptions options = const SaveDialogOptions(),
-  }) async {
-    suggested.add(options.suggestedName);
-    if (_directory == null) return null;
-    return FileSaveLocation('$_directory/${options.suggestedName}');
-  }
-}
+import '../helpers/fake_save_dialog.dart';
 
 void main() {
   late FileSelectorPlatform original;
@@ -47,7 +30,7 @@ void main() {
   });
 
   test('a desktop export is written where the person chose', () async {
-    final dialog = _FakeSaveDialog(temp.path);
+    final dialog = FakeSaveDialog(temp.path);
     FileSelectorPlatform.instance = dialog;
 
     final path = await deliverExportFile(
@@ -62,7 +45,7 @@ void main() {
   });
 
   test('dismissing the dialog writes nothing and says so', () async {
-    FileSelectorPlatform.instance = _FakeSaveDialog(null);
+    FileSelectorPlatform.instance = FakeSaveDialog(null);
 
     final path = await deliverExportFile(
       fileName: 'fireraccoon_settings_20260910.json',

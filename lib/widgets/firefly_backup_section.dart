@@ -1,4 +1,3 @@
-import 'package:file_selector/file_selector.dart' show XTypeGroup;
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +8,7 @@ import '../utils/export_delivery.dart';
 import '../l10n/l10n_extensions.dart';
 import '../providers/backup_providers.dart';
 import '../utils/app_feedback.dart';
+import '../utils/file_type_groups.dart';
 import 'backup_passphrase_dialog.dart';
 import 'confirmation_dialog.dart';
 import 'small_loading_indicator.dart';
@@ -109,7 +109,7 @@ class _FireflyBackupSectionState extends ConsumerState<FireflyBackupSection> {
     final path = await deliverExportBytes(
       fileName: 'fireraccoon-backups.zip',
       bytes: bytes,
-      typeGroup: const XTypeGroup(label: 'ZIP', extensions: ['zip']),
+      typeGroup: kZipFiles,
       mimeType: 'application/zip',
       subject: 'fireraccoon-backups',
     );

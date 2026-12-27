@@ -2107,7 +2107,6 @@
   "historyExportedTo": "Historique exporté vers {path}",
   "historyExportedAndShared": "Historique exporté et feuille de partage ouverte",
   "exportJson": "Exporter JSON",
-  "exportAndShare": "Exporter et partager",
   "jumpToCurrent": "Aller à l'entrée actuelle",
   "historyExportSubject": "Export de l'historique",
   "historyExportText": "Export historique FireRaccoon",

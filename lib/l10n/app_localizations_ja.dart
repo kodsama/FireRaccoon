@@ -4092,9 +4092,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get exportJson => 'JSON をエクスポート';
 
   @override
-  String get exportAndShare => 'エクスポートして共有';
-
-  @override
   String get jumpToCurrent => '現在に移動';
 
   @override

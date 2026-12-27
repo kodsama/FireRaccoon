@@ -2172,7 +2172,6 @@
   },
   "historyExportedAndShared": "履歴をエクスポートして共有シートを開きました",
   "exportJson": "JSON をエクスポート",
-  "exportAndShare": "エクスポートして共有",
   "jumpToCurrent": "現在に移動",
   "historyExportSubject": "履歴エクスポート",
   "historyExportText": "FireRaccoon 履歴エクスポート",

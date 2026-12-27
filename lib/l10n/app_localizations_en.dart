@@ -4239,9 +4239,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportJson => 'Export JSON';
 
   @override
-  String get exportAndShare => 'Export & Share';
-
-  @override
   String get jumpToCurrent => 'Jump to current';
 
   @override
