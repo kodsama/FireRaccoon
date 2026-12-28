@@ -46,6 +46,9 @@ Future<void> refreshFireflyData(
   ref.invalidate(filteredTransactionListProvider);
   ref.invalidate(serverSearchResultsProvider);
   ref.invalidate(accountBalanceHistoriesProvider);
+  ref.invalidate(accountBalanceAtDateProvider);
+  ref.invalidate(cardPaidInFullStreakProvider);
+  ref.invalidate(usualMonthlyPaymentProvider);
   ref.invalidate(paginatedTransactionsProvider);
 
   final account = focusAccount?.trim();

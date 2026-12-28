@@ -242,6 +242,9 @@ class FakeFireflyService implements FireflyService {
         (field ?? '').toLowerCase().contains(needle.toLowerCase());
     final operator = RegExp(r'^(tag|notes)_contains:"(.*)"$').firstMatch(query);
     final matches = transactions.where((t) {
+      if (query == 'has_no_category:true') {
+        return t.resolvedSplits().any((leg) => leg.categoryName.trim().isEmpty);
+      }
       if (operator == null) return contains(t.description, query);
       final needle = operator.group(2)!;
       return operator.group(1) == 'tag'

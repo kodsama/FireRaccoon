@@ -51,4 +51,30 @@ void main() {
     expect(container.read(groupTitleSuggestionsProvider), isA<List<String>>());
     expect(container.read(decimalSuggestionsProvider), isNotEmpty);
   });
+
+  test('a page corpus is released once nothing watches it', () async {
+    final container = ProviderContainer(
+      overrides: [
+        accountsProvider.overrideWith(() => FixedAccountsNotifier(const [])),
+        transactionsProvider.overrideWith(
+          () => FixedTransactionsNotifier(const []),
+        ),
+        budgetsProvider.overrideWith((ref) async => const []),
+        categoriesProvider.overrideWith((ref) async => const []),
+        tagsProvider.overrideWith((ref) async => const []),
+        billsProvider.overrideWith((ref) async => const []),
+        piggyBanksProvider.overrideWith((ref) async => const []),
+        recurrencesProvider.overrideWith((ref) async => const []),
+      ],
+    );
+    addTearDown(container.dispose);
+    final provider = contextualSearchTermsProvider('/budgets');
+
+    final sub = container.listen(provider, (_, _) {});
+    expect(container.exists(provider), isTrue);
+    sub.close();
+    await container.pump();
+
+    expect(container.exists(provider), isFalse);
+  });
 }

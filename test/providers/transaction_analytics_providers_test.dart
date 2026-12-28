@@ -252,4 +252,63 @@ void main() {
     expect(await ids(), ['his']);
     expect(fake.getTransactionsCalls, 1);
   });
+
+  testWidgets('a released scope is kept for the grace period, then dropped', (
+    tester,
+  ) async {
+    final service = FakeFireflyService();
+    final container = ProviderContainer(
+      overrides: [
+        peopleSettingsProvider.overrideWithValue(
+          const AccountOwnershipConfig(),
+        ),
+        apiServiceProvider.overrideWithValue(service),
+      ],
+    );
+    addTearDown(container.dispose);
+    final period = PeriodSelection.custom(
+      from: DateTime(2026, 7, 1),
+      to: DateTime(2026, 7, 31),
+    );
+    const type = TransactionTypeFilter.expense;
+    final scoped = scopedTransactionsProvider((
+      period: period,
+      type: type,
+      account: null,
+    ));
+    final stats = statsTransactionsProvider(
+      StatsScope(period: period, types: {type}),
+    );
+    final filtered = filteredTransactionListProvider(
+      TransactionListFilterKey(
+        scope: (period: period, type: type, account: null),
+      ),
+    );
+    Future<void> watchAndRelease() async {
+      final subs = [
+        container.listen(stats, (_, _) {}),
+        container.listen(filtered, (_, _) {}),
+      ];
+      await tester.pump();
+      for (final sub in subs) {
+        expect(sub.read().hasValue, isTrue);
+        sub.close();
+      }
+      await tester.pump();
+    }
+
+    await watchAndRelease();
+    final calls = service.getTransactionsCalls;
+    expect(calls, 1);
+
+    await tester.pump(const Duration(minutes: 2));
+    await watchAndRelease();
+    expect(service.getTransactionsCalls, calls);
+
+    await tester.pump(const Duration(minutes: 2));
+    await tester.pump();
+    expect(container.exists(stats), isFalse);
+    expect(container.exists(filtered), isFalse);
+    expect(container.exists(scoped), isFalse);
+  });
 }

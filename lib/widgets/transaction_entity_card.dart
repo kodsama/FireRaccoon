@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
@@ -56,12 +57,25 @@ Transaction transactionForDuplicate(Transaction source) {
   return source.copyWith(date: today, splits: const [], reconciled: false);
 }
 
+/// Every leg is kept with its journal id. Firefly matches a leg to an existing
+/// journal only by that id, so an undo that sends the legs without them
+/// replaces every leg of the group.
 Map<String, Object?> transactionUndoPayload(Transaction transaction) {
   return {
+    ..._legUndoPayload(transaction),
+    'amount': transaction.totalAmount,
+    if (transaction.isSplitGroup)
+      'splits': [for (final leg in transaction.splits) _legUndoPayload(leg)],
+  };
+}
+
+Map<String, Object?> _legUndoPayload(Transaction transaction) {
+  return {
     'id': transaction.id,
+    'journalId': transaction.journalId,
     'type': transaction.type,
     'date': transaction.date.toIso8601String(),
-    'amount': transaction.totalAmount,
+    'amount': transaction.amount,
     'description': transaction.description,
     'sourceName': transaction.sourceName,
     'destinationName': transaction.destinationName,
@@ -716,6 +730,14 @@ class _TransactionEntityCompactRowState
     );
   }
 
+  /// The year is left out while it is this one, to leave room for the category.
+  /// It cannot come from a month heading: the list also groups by payee,
+  /// account and category.
+  String _phoneDate(LocaleFormatting format, DateTime date) =>
+      date.year == clock.now().year
+      ? format.formatDayMonth(date)
+      : format.formatMediumDate(date);
+
   /// The phone row header. The amount sits beside the payee so both stay on
   /// one line at 390 logical pixels, and the category line takes what is left.
   Widget _phoneHeader(
@@ -765,8 +787,10 @@ class _TransactionEntityCompactRowState
                   ),
                 ),
                 const SizedBox(height: 2),
+                // The date leads, so a long category is what gets cut.
                 Text(
-                  t.displayCategorySummary(l10n),
+                  '${_phoneDate(format, t.date)} · '
+                  '${t.displayCategorySummary(l10n)}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 14, color: colors.text2),

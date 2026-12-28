@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
@@ -73,12 +75,18 @@ class StatsScope {
 DateRangeBounds _dateRangeForKey(TransactionAnalyticsKey key) =>
     key.period.range(reference: clock.now());
 
+/// Holds a released scope for a while, so toggling back does not refetch and
+/// scopes no longer watched do not pile up for the whole session.
+void _keepForGrace(Ref ref) {
+  final link = ref.keepAlive();
+  final graceTimer = Timer(const Duration(minutes: 3), link.close);
+  ref.onDispose(graceTimer.cancel);
+}
+
 /// Fetches only the transactions needed for the active analytics filters.
-final scopedTransactionsProvider =
-    FutureProvider.family<List<Transaction>, TransactionAnalyticsKey>((
-      ref,
-      key,
-    ) async {
+final scopedTransactionsProvider = FutureProvider.autoDispose
+    .family<List<Transaction>, TransactionAnalyticsKey>((ref, key) async {
+      _keepForGrace(ref);
       final service = await requireFireflyService(
         ref,
         'scopedTransactionsProvider',
@@ -105,8 +113,9 @@ final scopedTransactionsProvider =
 /// accounts, newest first. Each type is fetched on its own so switching one
 /// on or off reuses what the others already loaded, and switching person
 /// narrows what is already here rather than fetching again.
-final statsTransactionsProvider =
-    FutureProvider.family<List<Transaction>, StatsScope>((ref, scope) async {
+final statsTransactionsProvider = FutureProvider.autoDispose
+    .family<List<Transaction>, StatsScope>((ref, scope) async {
+      _keepForGrace(ref);
       final perType = [
         for (final type in statsTypes.where(scope.types.contains))
           ref.watch(scopedTransactionsProvider(scope.keyFor(type)).future),
@@ -124,11 +133,9 @@ final statsTransactionsProvider =
     });
 
 /// Scoped transaction list for analytics drill-down and filtered list routes.
-final filteredTransactionListProvider =
-    FutureProvider.family<List<Transaction>, TransactionListFilterKey>((
-      ref,
-      key,
-    ) async {
+final filteredTransactionListProvider = FutureProvider.autoDispose
+    .family<List<Transaction>, TransactionListFilterKey>((ref, key) async {
+      _keepForGrace(ref);
       final transactions = await ref.watch(
         scopedTransactionsProvider(key.scope).future,
       );

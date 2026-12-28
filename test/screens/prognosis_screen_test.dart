@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:fireraccoon/providers/view_mode_provider.dart';
 import 'package:fireraccoon/screens/prognosis_screen.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fireraccoon/providers/undo_history_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -527,5 +529,64 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  group('margin slider', () {
+    Future<ProviderContainer> pumpAhead(WidgetTester tester) async {
+      configureLargeScreen(tester);
+      addTearDown(tester.view.resetPhysicalSize);
+      final accounts = [_account(id: '1', name: 'Everyday')];
+      final transactions = [_tx('Everyday')];
+      await tester.pumpWidget(
+        await buildScreenTestApp(
+          child: const PrognosisScreen(),
+          fireflyService: FakeFireflyService(
+            accounts: accounts,
+            transactions: transactions,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return ProviderScope.containerOf(
+        tester.element(find.byType(PrognosisScreen)),
+      );
+    }
+
+    testWidgets('a drag previews and saves once on release', (tester) async {
+      final container = await pumpAhead(tester);
+      final prefs = await SharedPreferences.getInstance();
+      final slider = find.byType(Slider).first;
+
+      final gesture = await tester.startGesture(tester.getCenter(slider));
+      await tester.pump();
+      for (var step = 0; step < 4; step++) {
+        await gesture.moveBy(const Offset(60, 0));
+        await tester.pump();
+      }
+      final preview = tester.widget<Slider>(slider).value;
+      expect(preview, greaterThan(15));
+      expect(prefs.getDouble('prognosisMarginPercent'), isNull);
+      expect(container.read(undoHistoryProvider).entries, isEmpty);
+
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(prefs.getDouble('prognosisMarginPercent'), preview);
+      expect(tester.widget<Slider>(slider).value, preview);
+      final entries = container.read(undoHistoryProvider).entries;
+      expect(entries, hasLength(1));
+      expect(entries.single.undoPayload, {'marginPercent': 15.0});
+    });
+
+    testWidgets('a tap saves and records one entry', (tester) async {
+      final container = await pumpAhead(tester);
+      final slider = find.byType(Slider).first;
+
+      await tester.tapAt(tester.getCenter(slider));
+      await tester.pumpAndSettle();
+
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getDouble('prognosisMarginPercent'), 25);
+      expect(container.read(undoHistoryProvider).entries, hasLength(1));
+    });
   });
 }

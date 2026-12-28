@@ -110,7 +110,7 @@ void main() {
           search: 'budget',
           type: UndoActionType.budgetUpdate,
         ),
-        '/history?search=budget&type=budgetUpdate',
+        '/history?q=budget&type=budgetUpdate',
       );
       final state = _RouteStateStub(
         Uri.parse('/history?q=x&type=transactionCreate'),

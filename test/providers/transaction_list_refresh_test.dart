@@ -6,6 +6,7 @@ import 'package:fireraccoon/providers/transaction_list_refresh.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/fixed_accounts_notifier.dart';
@@ -13,6 +14,21 @@ import '../helpers/fixed_transactions_notifier.dart';
 import '../helpers/mock_firefly_service.dart';
 import '../helpers/static_auth_notifier.dart';
 import '../helpers/test_data.dart';
+
+class _CountingService extends FakeFireflyService {
+  _CountingService()
+    : super(accounts: sampleAccounts, transactions: sampleTransactions);
+
+  int accountReads = 0;
+
+  @override
+  Future<List<Account>> getAccounts({
+    List<String> types = const ['asset', 'liabilities'],
+  }) {
+    accountReads++;
+    return super.getAccounts(types: types);
+  }
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -79,5 +95,41 @@ void main() {
 
     await refreshTransactionLists(ref, 'Checking');
     expect(ref.read(paginatedTransactionsProvider('Checking')).error, isNull);
+  });
+
+  test('a batch patches every row and reads the accounts once', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final fake = _CountingService();
+    final container = ProviderContainer(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        authProvider.overrideWith(
+          () => StaticAuthNotifier(
+            AuthSettings(serverUrl: 'https://firefly.test', apiToken: 'token'),
+          ),
+        ),
+        apiServiceProvider.overrideWithValue(fake),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.listen(accountsProvider, (_, _) {});
+    container.listen(transactionsProvider, (_, _) {});
+    await container.read(accountsProvider.future);
+    await container.read(transactionsProvider.future);
+    final before = fake.accountReads;
+
+    final rows = [
+      for (var i = 0; i < 20; i++)
+        sampleTransactions.first.copyWith(id: 'imported-$i'),
+    ];
+    await refreshTransactionListsIn(container, null, upserts: rows);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    expect(fake.accountReads - before, 1);
+    expect(
+      container.read(transactionsProvider).value!.map((t) => t.id),
+      containsAll(rows.map((t) => t.id)),
+    );
   });
 }

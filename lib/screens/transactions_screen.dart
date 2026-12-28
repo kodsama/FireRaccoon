@@ -1,4 +1,5 @@
 import 'package:clock/clock.dart';
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -67,7 +68,10 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
 
   /// Day the balance chip is reading, or null for today.
   DateTime? _balanceAsOfDate;
-  _CachedTransactionListGroups? _cachedGroups;
+
+  /// One slot per reconciled filter: balance check groups the unfiltered list
+  /// beside the visible one, and a shared slot would let each evict the other.
+  final _cachedGroups = <ReconciledFilter, _CachedTransactionListGroups>{};
   List<Transaction>? _cachedMergeLocal;
   List<Transaction>? _cachedMergeSearch;
   List<Transaction>? _cachedMerged;
@@ -93,21 +97,18 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
   }
 
   /// Combines the locally paginated window with server search results,
-  /// memoized by input identity so downstream group caching stays effective.
+  /// memoized so downstream group caching stays effective. A search hit can
+  /// carry only some legs of a split group, so the two are joined leg by leg.
   List<Transaction> _mergeWithSearchResults(
     List<Transaction> local,
     List<Transaction> searchResults,
   ) {
     if (searchResults.isEmpty) return local;
-    if (identical(_cachedMergeLocal, local) &&
-        identical(_cachedMergeSearch, searchResults)) {
+    if (listEquals(_cachedMergeLocal, local) &&
+        listEquals(_cachedMergeSearch, searchResults)) {
       return _cachedMerged!;
     }
-    final byId = {for (final t in local) t.id: t};
-    for (final t in searchResults) {
-      byId.putIfAbsent(t.id, () => t);
-    }
-    final merged = byId.values.toList()
+    final merged = mergeJournalFragments([...local, ...searchResults])
       ..sort((a, b) => b.date.compareTo(a.date));
     _cachedMergeLocal = local;
     _cachedMergeSearch = searchResults;
@@ -169,13 +170,14 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
     Set<TransactionField> missingFields = const {},
     String? sumAccount,
   }) {
-    final cached = _cachedGroups;
+    final cached = _cachedGroups[reconciledFilter];
+    // Rows, not the list: the person, category and search filters hand over a
+    // new list of the same rows on every build.
     if (cached != null &&
-        identical(cached.allTransactions, allTransactions) &&
+        listEquals(cached.allTransactions, allTransactions) &&
         cached.searchQuery == searchQuery &&
         cached.groupType == type &&
         cached.isRaccoon == isRaccoon &&
-        cached.reconciledFilter == reconciledFilter &&
         _sameFieldSet(cached.missingFields, missingFields) &&
         cached.sumAccount == sumAccount &&
         identical(cached.format, format) &&
@@ -196,13 +198,12 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
       missingFields: missingFields,
       sumAccount: sumAccount,
     );
-    _cachedGroups = _CachedTransactionListGroups(
+    _cachedGroups[reconciledFilter] = _CachedTransactionListGroups(
       allTransactions: allTransactions,
       activeAccountFilters: activeAccountFilters,
       searchQuery: searchQuery,
       groupType: type,
       isRaccoon: isRaccoon,
-      reconciledFilter: reconciledFilter,
       missingFields: missingFields,
       sumAccount: sumAccount,
       format: format,
@@ -389,8 +390,10 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
     for (final original in failedOriginals) {
       notifier.patchTransaction(original);
     }
+    if (saved.isNotEmpty) {
+      await refreshTransactionLists(ref, filterAccount, upserts: saved);
+    }
     for (final transaction in saved) {
-      await refreshTransactionLists(ref, filterAccount, upsert: transaction);
       final wasReconciled = transaction.isReconciled;
       ref
           .read(undoHistoryProvider.notifier)
@@ -429,12 +432,10 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
     required List<Transaction> toUnreconcile,
   }) async {
     try {
-      for (final original in toUnreconcile) {
-        final updated = await service.updateTransaction(
-          original.withReconciled(false),
-        );
-        await refreshTransactionLists(ref, filterAccount, upsert: updated);
-      }
+      final unreconciled = [
+        for (final original in toUnreconcile)
+          await service.updateTransaction(original.withReconciled(false)),
+      ];
 
       final result = await ReconciliationService(service)
           .storeCreditCardPayback(
@@ -444,16 +445,11 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
             paybackDate: _paybackDate,
           );
 
-      for (final transaction in result.reconciled) {
-        await refreshTransactionLists(ref, filterAccount, upsert: transaction);
-      }
-      if (result.payback != null) {
-        await refreshTransactionLists(
-          ref,
-          filterAccount,
-          upsert: result.payback,
-        );
-      }
+      await refreshTransactionLists(
+        ref,
+        filterAccount,
+        upserts: [...unreconciled, ...result.reconciled, ?result.payback],
+      );
       // Always re-fetch after creating a payback: patch-only can miss the new
       // multi-split journal or leave sibling account lists stale.
       await refreshTransactionLists(
@@ -985,14 +981,15 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
           },
         ),
       ],
-      OutlinedButton.icon(
-        onPressed: () => showStatementImportDialog(
-          context: context,
-          account: filteredAccount,
+      if (ref.watch(canWriteFinancialDataProvider))
+        OutlinedButton.icon(
+          onPressed: () => showStatementImportDialog(
+            context: context,
+            account: filteredAccount,
+          ),
+          icon: const Icon(LucideIcons.fileUp, size: 16),
+          label: Text(l10n.importStatement),
         ),
-        icon: const Icon(LucideIcons.fileUp, size: 16),
-        label: Text(l10n.importStatement),
-      ),
       _AccountFilterButton(
         routeFilters: routeFilters,
         currentFilter: filterAccount,
@@ -1467,7 +1464,9 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
                   expectedBalanceLabel: showBalanceCheckSelection
                       ? l10n.balanceCheckSelectedBalance
                       : null,
-                  onReconcile: showBalanceCheckSelection
+                  onReconcile:
+                      showBalanceCheckSelection &&
+                          ref.watch(canWriteFinancialDataProvider)
                       ? () => _reconcileSelectedTransactions(
                           transactions: balanceCheckTxs,
                           filterAccount: filterAccount,
@@ -1683,7 +1682,6 @@ class _CachedTransactionListGroups {
   final String searchQuery;
   final TransactionGroupType groupType;
   final bool isRaccoon;
-  final ReconciledFilter reconciledFilter;
   final Set<TransactionField> missingFields;
   final String? sumAccount;
   final LocaleFormatting format;
@@ -1696,7 +1694,6 @@ class _CachedTransactionListGroups {
     required this.searchQuery,
     required this.groupType,
     required this.isRaccoon,
-    required this.reconciledFilter,
     required this.missingFields,
     required this.sumAccount,
     required this.format,

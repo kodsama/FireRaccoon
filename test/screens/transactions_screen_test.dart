@@ -807,6 +807,45 @@ void main() {
     // View mode lives in the app shell header too, not on this filter bar.
     expect(find.text('Rows'), findsNothing);
   });
+
+  testWidgets('a search hit holding another leg of a split group adds it', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    Transaction leg(String journalId, String description, double amount) =>
+        sampleTransactions.last.copyWith(
+          journalId: journalId,
+          description: description,
+          amount: amount,
+        );
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const TransactionsScreen(),
+        initialLocation: '/transactions?q=Soap',
+        fireflyService: FakeFireflyService(
+          accounts: sampleAccounts,
+          transactionPages: {
+            1: TransactionPageResult(
+              transactions: [leg('j1', 'Bread', 45)],
+              currentPage: 1,
+              totalPages: 1,
+              total: 1,
+            ),
+          },
+          transactions: [leg('j2', 'Soap', 5)],
+        ),
+        viewMode: ViewMode.compact,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final group = tester.widget<SliverCollapsibleTransactionGroup>(
+      find.byType(SliverCollapsibleTransactionGroup).first,
+    );
+    expect(group.transactions.single.resolvedSplits(), hasLength(2));
+    expect(group.transactions.single.amount, 50);
+  });
 }
 
 class _OlivierSelected extends ActivePersonFilterNotifier {

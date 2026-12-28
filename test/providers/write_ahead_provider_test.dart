@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:fireraccoon/providers/auth_provider.dart';
 import 'package:fireraccoon/providers/data_providers.dart';
+import 'package:fireraccoon/providers/people_providers.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -35,6 +38,24 @@ Recurrence _dueRecurrence({bool active = true}) {
       ),
     ],
   );
+}
+
+/// Holds every create until the test releases it, so a pass can be caught
+/// partway through writing.
+class _GatedCreateService extends FakeFireflyService {
+  _GatedCreateService() : super(transactions: []);
+
+  final gate = Completer<void>();
+  int creates = 0;
+  final createdDates = <DateTime>[];
+
+  @override
+  Future<Transaction> createTransaction(Transaction transaction) async {
+    creates++;
+    createdDates.add(transaction.date);
+    await gate.future;
+    return super.createTransaction(transaction);
+  }
 }
 
 void main() {
@@ -122,6 +143,34 @@ void main() {
       );
     });
 
+    test('runner writes nothing for a viewer', () async {
+      SharedPreferences.setMockInitialValues({'recurrenceWriteAheadDays': 7});
+      final prefs = await SharedPreferences.getInstance();
+      final service = _GatedCreateService()..gate.complete();
+      final container = ProviderContainer(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          authProvider.overrideWith(
+            () => StaticAuthNotifier(
+              AuthSettings(
+                serverUrl: 'https://firefly.example',
+                apiToken: 'token',
+                isHydrated: true,
+              ),
+            ),
+          ),
+          apiServiceProvider.overrideWithValue(service),
+          canWriteFinancialDataProvider.overrideWithValue(false),
+          recurrencesProvider.overrideWith((ref) async => [_dueRecurrence()]),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      final result = await container.read(writeAheadRunnerProvider.future);
+      expect((result.created, result.failed), (0, 0));
+      expect(service.creates, 0);
+    });
+
     test('runner returns empty result when there are no recurrences', () async {
       SharedPreferences.setMockInitialValues({'recurrenceWriteAheadDays': 7});
       final prefs = await SharedPreferences.getInstance();
@@ -177,6 +226,62 @@ void main() {
       expect(result.failed, 0);
       expect(result.hasFailures, isFalse);
     });
+
+    test(
+      'a rebuild during a pass waits for it rather than planning again',
+      () async {
+        SharedPreferences.setMockInitialValues({'recurrenceWriteAheadDays': 7});
+        final prefs = await SharedPreferences.getInstance();
+        final service = _GatedCreateService();
+        final container = ProviderContainer(
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(prefs),
+            authProvider.overrideWith(
+              () => StaticAuthNotifier(
+                AuthSettings(
+                  serverUrl: 'https://firefly.example',
+                  apiToken: 'token',
+                  isHydrated: true,
+                ),
+              ),
+            ),
+            apiServiceProvider.overrideWithValue(service),
+            recurrencesProvider.overrideWith((ref) async => [_dueRecurrence()]),
+          ],
+        );
+        addTearDown(container.dispose);
+
+        container.read(writeAheadRunnerProvider.future);
+        for (var i = 0; service.creates == 0; i++) {
+          if (i > 200) fail('the first pass never started creating');
+          await Future<void>.delayed(Duration.zero);
+        }
+
+        // A recurrence refresh rebuilds the runner while the first pass is
+        // still creating.
+        container.invalidate(writeAheadRunnerProvider);
+        final second = container.read(writeAheadRunnerProvider.future);
+        for (var i = 0; i < 20; i++) {
+          await Future<void>.delayed(Duration.zero);
+        }
+        expect(
+          service.getTransactionsCalls,
+          1,
+          reason: 'the second pass read the ledger while the first was writing',
+        );
+
+        service.gate.complete();
+        final result = await second;
+
+        expect(service.createdDates, isNotEmpty);
+        expect(
+          service.createdDates.toSet(),
+          hasLength(service.createdDates.length),
+          reason: 'an occurrence was written twice',
+        );
+        expect(result.created, 0);
+      },
+    );
 
     test('runner reports inactive and failed recurrence outcomes', () async {
       SharedPreferences.setMockInitialValues({'recurrenceWriteAheadDays': 7});

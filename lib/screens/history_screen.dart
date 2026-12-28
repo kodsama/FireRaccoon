@@ -14,6 +14,7 @@ import '../l10n/l10n_extensions.dart';
 import '../providers/undo_history_provider.dart' as undo;
 import '../providers/theme_provider.dart';
 import '../providers/view_mode_provider.dart';
+import '../providers/people_providers.dart';
 import '../router/history_route.dart';
 import '../widgets/history_entry_details.dart';
 import '../widgets/history_entry_row.dart';
@@ -27,13 +28,14 @@ class HistoryScreen extends ConsumerStatefulWidget {
 }
 
 class _HistoryScreenState extends ConsumerState<HistoryScreen> {
-  String _query = '';
   undo.UndoActionType? _typeFilter;
   final _listController = ScrollController();
+  final _searchController = TextEditingController();
 
   @override
   void dispose() {
     _listController.dispose();
+    _searchController.dispose();
     super.dispose();
   }
 
@@ -80,10 +82,8 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   Widget _searchField(String routeQuery, undo.UndoActionType? routeType) {
     final l10n = context.l10n;
     return TextField(
-      controller: TextEditingController(text: routeQuery)
-        ..selection = TextSelection.collapsed(offset: routeQuery.length),
+      controller: _searchController,
       onChanged: (value) {
-        _query = value;
         context.go(
           HistoryRoute.location(
             search: value.isEmpty ? null : value,
@@ -155,6 +155,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   }) {
     final colors = context.colors;
     final l10n = context.l10n;
+    final canWrite = ref.watch(canWriteFinancialDataProvider);
     final pillShape = ElevatedButton.styleFrom(
       minimumSize: const Size(0, 48),
       shape: const StadiumBorder(),
@@ -185,7 +186,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
           children: [
             Expanded(
               child: ElevatedButton.icon(
-                onPressed: history.canUndo ? () => notifier.undo() : null,
+                onPressed: canWrite && history.canUndo
+                    ? () => notifier.undo()
+                    : null,
                 icon: const Icon(LucideIcons.undo2, size: 16),
                 label: Text(l10n.undo),
                 style: pillShape,
@@ -194,7 +197,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             const SizedBox(width: 8),
             Expanded(
               child: ElevatedButton.icon(
-                onPressed: history.canRedo ? () => notifier.redo() : null,
+                onPressed: canWrite && history.canRedo
+                    ? () => notifier.redo()
+                    : null,
                 icon: const Icon(LucideIcons.redo2, size: 16),
                 label: Text(l10n.redo),
                 style: pillShape,
@@ -325,6 +330,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final l10n = context.l10n;
+    final canWrite = ref.watch(canWriteFinancialDataProvider);
     final fun = context.funL10n(ref.watch(themeProvider).isRaccoonMode);
     final history = ref.watch(undo.undoHistoryProvider);
     final notifier = ref.read(undo.undoHistoryProvider.notifier);
@@ -332,9 +338,17 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     final tight = ref.watch(viewModeProvider) == ViewMode.tight;
     final dateFormat = DateFormat('yyyy-MM-dd HH:mm:ss');
     final routeState = GoRouterState.of(context);
-    final routeQuery = HistoryRoute.searchFrom(routeState) ?? _query;
+    final routeQuery = HistoryRoute.searchFrom(routeState) ?? '';
     final routeType = HistoryRoute.typeFrom(routeState) ?? _typeFilter;
     final compact = MediaQuery.sizeOf(context).width < 1100;
+    // Only a query changed from outside differs from the field; writing back
+    // what was just typed would move the caret.
+    if (_searchController.text != routeQuery) {
+      _searchController.value = TextEditingValue(
+        text: routeQuery,
+        selection: TextSelection.collapsed(offset: routeQuery.length),
+      );
+    }
 
     final entries = history.entries
         .where((entry) {
@@ -512,12 +526,16 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                     style: TextStyle(color: colors.text3),
                   ),
                   ElevatedButton.icon(
-                    onPressed: history.canUndo ? () => notifier.undo() : null,
+                    onPressed: canWrite && history.canUndo
+                        ? () => notifier.undo()
+                        : null,
                     icon: const Icon(LucideIcons.undo2, size: 16),
                     label: Text(l10n.undo),
                   ),
                   ElevatedButton.icon(
-                    onPressed: history.canRedo ? () => notifier.redo() : null,
+                    onPressed: canWrite && history.canRedo
+                        ? () => notifier.redo()
+                        : null,
                     icon: const Icon(LucideIcons.redo2, size: 16),
                     label: Text(l10n.redo),
                   ),

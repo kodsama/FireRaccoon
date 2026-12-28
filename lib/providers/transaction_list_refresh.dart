@@ -16,70 +16,106 @@ import 'transaction_search_provider.dart';
 /// re-download the whole lookback window. Live account-filtered list
 /// instances for every account the transaction touches are patched too.
 ///
-/// Without [upsert]/[remove], live lists are refetched from Firefly. Pass
+/// Pass a whole batch as [upserts]: refreshed row by row, importing a year of
+/// statements read every account and balance again for each line.
+///
+/// Without any of them, live lists are refetched from Firefly. Pass
 /// [alsoRefreshAccounts] to include extra account-filtered instances (for
 /// example the payment account after a credit-card payback).
 Future<void> refreshTransactionLists(
   WidgetRef ref,
   String? filterAccount, {
   Transaction? upsert,
+  List<Transaction> upserts = const [],
+  Transaction? remove,
+  Iterable<String> alsoRefreshAccounts = const [],
+}) => refreshTransactionListsIn(
+  ref.container,
+  filterAccount,
+  upsert: upsert,
+  upserts: upserts,
+  remove: remove,
+  alsoRefreshAccounts: alsoRefreshAccounts,
+);
+
+/// [refreshTransactionLists] for callers without a widget. Undo and redo go
+/// through here too, so the accounts and balances they touch follow them.
+Future<void> refreshTransactionListsIn(
+  ProviderContainer container,
+  String? filterAccount, {
+  Transaction? upsert,
+  List<Transaction> upserts = const [],
   Transaction? remove,
   Iterable<String> alsoRefreshAccounts = const [],
 }) async {
-  ref.invalidate(scopedTransactionsProvider);
-  ref.invalidate(filteredTransactionListProvider);
-  ref.invalidate(rangedTransactionsProvider);
-  ref.invalidate(uncategorisedLedgerProvider);
-  ref.invalidate(serverSearchResultsProvider);
-  ref.invalidate(categoriesProvider);
-  ref.invalidate(budgetsProvider);
-  ref.invalidate(counterpartyAccountsProvider);
-  ref.invalidate(tagsProvider);
-  ref.invalidate(accountBalanceHistoriesProvider);
+  container.invalidate(scopedTransactionsProvider);
+  container.invalidate(filteredTransactionListProvider);
+  container.invalidate(rangedTransactionsProvider);
+  container.invalidate(uncategorisedLedgerProvider);
+  container.invalidate(serverSearchResultsProvider);
+  container.invalidate(categoriesProvider);
+  container.invalidate(budgetsProvider);
+  container.invalidate(counterpartyAccountsProvider);
+  container.invalidate(tagsProvider);
+  container.invalidate(accountBalanceHistoriesProvider);
+  container.invalidate(accountBalanceAtDateProvider);
+  container.invalidate(cardPaidInFullStreakProvider);
+  container.invalidate(usualMonthlyPaymentProvider);
 
-  if (ref.exists(accountsProvider)) {
-    final accountsNotifier = ref.read(accountsProvider.notifier);
-    accountsNotifier.applyTransactionDelta(upsert: upsert, remove: remove);
+  final saved = [?upsert, ...upserts];
+  if (container.exists(accountsProvider)) {
+    final accountsNotifier = container.read(accountsProvider.notifier);
+    for (final transaction in saved) {
+      accountsNotifier.applyTransactionDelta(upsert: transaction);
+    }
+    if (remove != null) accountsNotifier.applyTransactionDelta(remove: remove);
     unawaited(accountsNotifier.refresh());
   }
 
-  final patched = upsert ?? remove;
-  if (patched != null) {
-    final transactionsNotifier = ref.read(transactionsProvider.notifier);
-    // Patch the warmed all-accounts instance, the currently viewed instance,
-    // and any live instance for an account the transaction touches — without
-    // instantiating instances nobody is watching.
-    final accountKeys =
-        <String?>{null, filterAccount, ...transactionAccountNames(patched)}
-          ..removeWhere(
+  final patched = [...saved, ?remove];
+  if (patched.isNotEmpty) {
+    final transactionsNotifier = container.read(transactionsProvider.notifier);
+    for (final transaction in patched) {
+      // Patch the warmed all-accounts instance, the currently viewed instance,
+      // and any live instance for an account the transaction touches, without
+      // instantiating instances nobody is watching.
+      final accountKeys =
+          <String?>{
+            null,
+            filterAccount,
+            ...transactionAccountNames(transaction),
+          }..removeWhere(
             (key) =>
-                key != null && !ref.exists(paginatedTransactionsProvider(key)),
+                key != null &&
+                !container.exists(paginatedTransactionsProvider(key)),
           );
-    final paginatedNotifiers = [
-      for (final key in accountKeys)
-        ref.read(paginatedTransactionsProvider(key).notifier),
-    ];
-    if (upsert != null) {
-      transactionsNotifier.upsert(upsert);
-      for (final notifier in paginatedNotifiers) {
-        notifier.upsertTransaction(upsert);
-      }
-    } else {
-      transactionsNotifier.remove(remove!.id);
-      for (final notifier in paginatedNotifiers) {
-        notifier.removeTransaction(remove.id);
+      final paginatedNotifiers = [
+        for (final key in accountKeys)
+          container.read(paginatedTransactionsProvider(key).notifier),
+      ];
+      if (identical(transaction, remove)) {
+        transactionsNotifier.remove(transaction.id);
+        for (final notifier in paginatedNotifiers) {
+          notifier.removeTransaction(transaction.id);
+        }
+      } else {
+        transactionsNotifier.upsert(transaction);
+        for (final notifier in paginatedNotifiers) {
+          notifier.upsertTransaction(transaction);
+        }
       }
     }
     return;
   }
 
-  ref.invalidate(transactionsProvider);
+  container.invalidate(transactionsProvider);
   final refreshAccounts = <String?>{null, filterAccount, ...alsoRefreshAccounts}
     ..removeWhere(
-      (key) => key != null && !ref.exists(paginatedTransactionsProvider(key)),
+      (key) =>
+          key != null && !container.exists(paginatedTransactionsProvider(key)),
     );
   await Future.wait([
     for (final key in refreshAccounts)
-      ref.read(paginatedTransactionsProvider(key).notifier).refresh(),
+      container.read(paginatedTransactionsProvider(key).notifier).refresh(),
   ]);
 }

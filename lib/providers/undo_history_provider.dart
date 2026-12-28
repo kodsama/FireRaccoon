@@ -19,9 +19,7 @@ import '../providers/transaction_page_size_provider.dart';
 import '../providers/view_mode_provider.dart';
 import '../utils/json_file_store.dart';
 import 'data_providers.dart';
-import 'paginated_transactions_provider.dart';
-import 'transaction_analytics_providers.dart';
-import 'transaction_search_provider.dart';
+import 'transaction_list_refresh.dart';
 
 const kUndoHistoryMinLimit = 10;
 const kUndoHistoryDefaultLimit = 10000;
@@ -481,16 +479,12 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
     );
   }
 
-  /// Patches transaction caches in place after an undo/redo mutation so the
-  /// visible lists update without refetching the whole lookback window.
-  void _patchTransactionCaches({Transaction? upsert, String? removeId}) {
-    ref.invalidate(rangedTransactionsProvider);
-    ref.invalidate(uncategorisedLedgerProvider);
-    ref.invalidate(serverSearchResultsProvider);
-    if (upsert == null && removeId == null) {
-      ref.invalidate(transactionsProvider);
-      return;
-    }
+  /// Refreshes the transaction caches after an undo/redo mutation through the
+  /// same path a screen's edit takes, so accounts and balances follow too.
+  Future<void> _refreshTransactionCaches({
+    Transaction? upsert,
+    String? removeId,
+  }) {
     // For removals only the id survives in the payload; recover the row from
     // the shared cache to learn which account-filtered lists it touches.
     final removed = removeId == null
@@ -500,29 +494,12 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
               .value
               ?.where((t) => t.id == removeId)
               .firstOrNull;
-    final patched = upsert ?? removed;
-    final accountKeys =
-        <String?>{
-          null,
-          if (patched != null) ...transactionAccountNames(patched),
-        }..removeWhere(
-          (key) =>
-              key != null && !ref.exists(paginatedTransactionsProvider(key)),
-        );
-    for (final key in accountKeys) {
-      final paginated = ref.read(paginatedTransactionsProvider(key).notifier);
-      if (upsert != null) {
-        paginated.upsertTransaction(upsert);
-      } else {
-        paginated.removeTransaction(removeId!);
-      }
-    }
-    final transactionsNotifier = ref.read(transactionsProvider.notifier);
-    if (upsert != null) {
-      transactionsNotifier.upsert(upsert);
-    } else {
-      transactionsNotifier.remove(removeId!);
-    }
+    return refreshTransactionListsIn(
+      ref.container,
+      null,
+      upsert: upsert,
+      remove: upsert == null ? removed : null,
+    );
   }
 
   /// Applies an undo/redo action. Returns the recreated transaction when the
@@ -690,25 +667,22 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         final transactionId = payload['transactionId'] as String?;
         if (transactionId != null && transactionId.isNotEmpty) {
           await service?.deleteTransaction(transactionId);
-          _patchTransactionCaches(removeId: transactionId);
+          await _refreshTransactionCaches(removeId: transactionId);
         } else {
           final transaction = _transactionFromPayload(payload);
           if (transaction != null) {
             final created = await service?.createTransaction(transaction);
-            _patchTransactionCaches(upsert: created);
-            ref.invalidate(scopedTransactionsProvider);
+            await _refreshTransactionCaches(upsert: created);
             return created;
           }
         }
-        ref.invalidate(scopedTransactionsProvider);
         break;
       case UndoActionType.transactionUpdate:
         final service = ref.read(apiServiceProvider);
         final transaction = _transactionFromPayload(payload);
         if (transaction != null) {
           final saved = await service?.updateTransaction(transaction);
-          _patchTransactionCaches(upsert: saved);
-          ref.invalidate(scopedTransactionsProvider);
+          await _refreshTransactionCaches(upsert: saved);
         }
         break;
       case UndoActionType.transactionDelete:
@@ -718,14 +692,12 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         final transactionId = payload['transactionId'] as String?;
         if (transactionId != null && transactionId.isNotEmpty) {
           await service?.deleteTransaction(transactionId);
-          _patchTransactionCaches(removeId: transactionId);
-          ref.invalidate(scopedTransactionsProvider);
+          await _refreshTransactionCaches(removeId: transactionId);
         } else {
           final transaction = _transactionFromPayload(payload);
           if (transaction != null) {
             final created = await service?.createTransaction(transaction);
-            _patchTransactionCaches(upsert: created);
-            ref.invalidate(scopedTransactionsProvider);
+            await _refreshTransactionCaches(upsert: created);
             return created;
           }
         }
@@ -1025,7 +997,27 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
     );
   }
 
+  /// Payloads saved before legs were kept carry no `splits`, and load as the
+  /// single line they always did.
   Transaction? _transactionFromPayload(Map<String, Object?> payload) {
+    final head = _legFromPayload(payload);
+    if (head == null) return null;
+    final rawLegs = payload['splits'] as List<Object?>?;
+    if (rawLegs == null || rawLegs.length < 2) return head;
+    final legs = <Transaction>[];
+    for (final raw in rawLegs) {
+      final leg = raw is Map
+          ? _legFromPayload(Map<String, Object?>.from(raw))
+          : null;
+      // A leg that cannot be read is not sent at all, and Firefly deletes a
+      // leg it was not sent, so the whole undo is refused instead.
+      if (leg == null) return null;
+      legs.add(leg);
+    }
+    return head.copyWith(splits: legs);
+  }
+
+  Transaction? _legFromPayload(Map<String, Object?> payload) {
     final type = payload['type'] as String?;
     final amount = (payload['amount'] as num?)?.toDouble();
     final description = payload['description'] as String?;
@@ -1044,6 +1036,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
     }
     return Transaction(
       id: payload['id'] as String? ?? '',
+      journalId: payload['journalId'] as String?,
       type: type,
       date: _readDate(payload, 'date', DateTime.now()),
       amount: amount,
@@ -1108,7 +1101,29 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
     );
   }
 
-  Future<void> _persist() async {
+  /// One write runs at a time. A change made while one runs asks for another,
+  /// which is built from the state as it stands when it starts, so the last
+  /// change always lands and two writes never race on the same file.
+  Future<void>? _writing;
+  var _writeQueued = false;
+
+  Future<void> _persist() {
+    _writeQueued = true;
+    return _writing ??= _drainWrites();
+  }
+
+  Future<void> _drainWrites() async {
+    try {
+      while (_writeQueued && ref.mounted) {
+        _writeQueued = false;
+        await _writeSnapshot();
+      }
+    } finally {
+      _writing = null;
+    }
+  }
+
+  Future<void> _writeSnapshot() async {
     final payload = <String, Object?>{
       'cursor': state.cursor,
       'index': state.cursor,
