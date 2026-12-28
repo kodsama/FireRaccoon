@@ -4916,6 +4916,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette version n\'a nulle part où ranger une sauvegarde, aucune ne peut être créée ici.';
 
   @override
+  String get backupKeptInBrowser =>
+      'Les sauvegardes sont conservées dans ce navigateur. Effacer les données du site les supprime : téléchargez celles qui comptent.';
+
+  @override
   String get backupIncomplete => 'Éléments manquants';
 
   @override

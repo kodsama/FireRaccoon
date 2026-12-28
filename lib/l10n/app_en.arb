@@ -3170,6 +3170,7 @@
   },
   "backupNone": "No backups yet",
   "backupUnavailableHere": "This build has nowhere to keep a backup, so none can be taken here.",
+  "backupKeptInBrowser": "Backups are kept in this browser. Clearing its site data deletes them, so download the ones that matter.",
   "backupIncomplete": "Parts missing",
   "backupSize": "{files} files, {kilobytes} kB",
   "@backupSize": {

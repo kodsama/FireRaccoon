@@ -300,8 +300,9 @@ overwriting the other. Inside are three things:
 Where they live depends on the deployment. Local mode writes them beside the
 app's own data; server mode seals them in `DATA_DIR` alongside the rest of its
 state, so every client of one server sees the same list. A standalone web build
-in local mode has nowhere to keep one and says so rather than offering a button
-that writes nothing.
+in local mode keeps them in the browser's IndexedDB and asks the browser not to
+evict them. Clearing the site's data still deletes them, so download the ones
+that matter.
 
 **A password** on a backup seals everything carrying ledger data: the snapshot
 and every CSV, AES-256-GCM under a PBKDF2 key derived from the password and a

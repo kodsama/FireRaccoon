@@ -4874,6 +4874,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This build has nowhere to keep a backup, so none can be taken here.';
 
   @override
+  String get backupKeptInBrowser =>
+      'Backups are kept in this browser. Clearing its site data deletes them, so download the ones that matter.';
+
+  @override
   String get backupIncomplete => 'Parts missing';
 
   @override

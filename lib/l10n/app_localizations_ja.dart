@@ -4716,6 +4716,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get backupUnavailableHere => 'このビルドにはバックアップの置き場所がないため、ここでは取れません。';
 
   @override
+  String get backupKeptInBrowser =>
+      'バックアップはこのブラウザに保存されます。サイトデータを消去すると失われるため、大切なものはダウンロードしてください。';
+
+  @override
   String get backupIncomplete => '欠けている部分があります';
 
   @override

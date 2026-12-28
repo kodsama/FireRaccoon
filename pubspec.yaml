@@ -76,6 +76,7 @@ dependencies:
   material_ui: ^1.12.0
   cupertino_ui: ^1.1.7
   clock: ^1.1.3
+  web: ^1.1.1
 
 
 

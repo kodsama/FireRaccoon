@@ -2328,6 +2328,7 @@
   },
   "backupNone": "Aucune sauvegarde",
   "backupUnavailableHere": "Cette version n'a nulle part où ranger une sauvegarde, aucune ne peut être créée ici.",
+  "backupKeptInBrowser": "Les sauvegardes sont conservées dans ce navigateur. Effacer les données du site les supprime : téléchargez celles qui comptent.",
   "backupIncomplete": "Éléments manquants",
   "backupSize": "{files} fichiers, {kilobytes} ko",
   "@backupSize": {

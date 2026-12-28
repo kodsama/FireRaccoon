@@ -8368,6 +8368,12 @@ abstract class AppLocalizations {
   /// **'This build has nowhere to keep a backup, so none can be taken here.'**
   String get backupUnavailableHere;
 
+  /// No description provided for @backupKeptInBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups are kept in this browser. Clearing its site data deletes them, so download the ones that matter.'**
+  String get backupKeptInBrowser;
+
   /// No description provided for @backupIncomplete.
   ///
   /// In en, this message translates to:

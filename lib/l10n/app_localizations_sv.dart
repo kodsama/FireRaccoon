@@ -4879,6 +4879,10 @@ class AppLocalizationsSv extends AppLocalizations {
       'Den här versionen har ingenstans att lägga en säkerhetskopia, så ingen kan tas här.';
 
   @override
+  String get backupKeptInBrowser =>
+      'Säkerhetskopiorna sparas i den här webbläsaren. Rensas webbplatsdata försvinner de, så ladda ner dem som är viktiga.';
+
+  @override
   String get backupIncomplete => 'Delar saknas';
 
   @override

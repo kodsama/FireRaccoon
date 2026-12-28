@@ -2328,6 +2328,7 @@
   },
   "backupNone": "Inga säkerhetskopior än",
   "backupUnavailableHere": "Den här versionen har ingenstans att lägga en säkerhetskopia, så ingen kan tas här.",
+  "backupKeptInBrowser": "Säkerhetskopiorna sparas i den här webbläsaren. Rensas webbplatsdata försvinner de, så ladda ner dem som är viktiga.",
   "backupIncomplete": "Delar saknas",
   "backupSize": "{files} filer, {kilobytes} kB",
   "@backupSize": {

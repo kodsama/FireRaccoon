@@ -113,5 +113,6 @@ docker compose up -d --build --force-recreate fireraccoon
 |-------|-----|
 | `.env` not found at runtime | Ensure `.env` exists at project root (see `.env.example`) |
 | Secure storage on Linux | Install libsecret / use a supported keyring |
-| Web OAuth redirect fails | OAuth is primarily for desktop/mobile; use token auth on web |
+| Web OAuth redirect fails | Register `<app address>/auth.html` as the redirect URI, and serve the app from Firefly's own origin; see [firefly-connection.md](firefly-connection.md) |
+| `browser_backup_store_test.dart` is skipped | It needs IndexedDB: `flutter test --platform chrome test/store/browser_backup_store_test.dart` |
 | `flutter analyze` errors in `packages/mcp` | Run `dart pub get` inside `packages/mcp` |

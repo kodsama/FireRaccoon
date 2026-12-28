@@ -4703,6 +4703,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupUnavailableHere => '此版本没有存放备份的地方，因此无法在这里创建。';
 
   @override
+  String get backupKeptInBrowser => '备份保存在此浏览器中。清除网站数据会将其删除，请下载重要的备份。';
+
+  @override
   String get backupIncomplete => '有部分缺失';
 
   @override

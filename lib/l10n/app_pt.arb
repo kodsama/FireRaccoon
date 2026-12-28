@@ -2328,6 +2328,7 @@
   },
   "backupNone": "Ainda sem cópias de segurança",
   "backupUnavailableHere": "Esta versão não tem onde guardar uma cópia de segurança, por isso não é possível criar nenhuma aqui.",
+  "backupKeptInBrowser": "As cópias de segurança ficam neste navegador. Limpar os dados do site apaga-as, por isso descarregue as que interessam.",
   "backupIncomplete": "Faltam partes",
   "backupSize": "{files} ficheiros, {kilobytes} kB",
   "@backupSize": {

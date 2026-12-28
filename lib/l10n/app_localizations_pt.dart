@@ -4897,6 +4897,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Esta versão não tem onde guardar uma cópia de segurança, por isso não é possível criar nenhuma aqui.';
 
   @override
+  String get backupKeptInBrowser =>
+      'As cópias de segurança ficam neste navegador. Limpar os dados do site apaga-as, por isso descarregue as que interessam.';
+
+  @override
   String get backupIncomplete => 'Faltam partes';
 
   @override
