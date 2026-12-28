@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Modify this file to customize your launch splash screen -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@android:color/white" />
-
-    <!-- You can insert your own image assets here -->
-    <!-- <item>
-        <bitmap
-            android:gravity="center"
-            android:src="@mipmap/launch_image" />
-    </item> -->
+    <item android:drawable="@color/splash_background" />
+    <!-- The icon carries the transparent margin Android 12 asks for, so the
+         raccoon itself comes out at about 232dp. -->
+    <item
+        android:width="373dp"
+        android:height="373dp"
+        android:drawable="@drawable/splash_icon"
+        android:gravity="center" />
 </layer-list>

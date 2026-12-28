@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The splash screen on phones shows the raccoon, bigger, on the app's own
+  background. Android 12 and later no longer put a white circle behind it.
 - History has one export button. It opens a save dialog on a desktop, the
   share sheet on a phone, and downloads in a browser.
 
