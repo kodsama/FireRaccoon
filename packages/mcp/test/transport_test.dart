@@ -313,6 +313,42 @@ void main() {
       },
     );
 
+    test('a stranger cannot make it hold an endless line', () async {
+      final logs = <String>[];
+      final socket = await start(_StubAuthenticator('good'), logs: logs);
+      final client = await Socket.connect('127.0.0.1', socket.port);
+      addTearDown(client.destroy);
+      client.done.catchError((Object _) {});
+
+      final closed = client.drain<void>().catchError((Object _) {});
+      client.add(List.filled(kMaxUnauthenticatedLine + 1, 0x78));
+      await closed.timeout(const Duration(seconds: 5));
+
+      expect(logs.last, contains('message too long'));
+      // And the next caller is served as usual.
+      final responses = await _exchange(socket, [
+        _initialize('good'),
+      ], expected: 1);
+      expect(responses.single['result'], isNotNull);
+    });
+
+    test('a signed-in agent may send far more in one message', () async {
+      final socket = await start(_StubAuthenticator('good'));
+      final responses = await _exchange(socket, [
+        _initialize('good'),
+        {
+          'jsonrpc': '2.0',
+          'id': 2,
+          'method': 'tools/call',
+          'params': {
+            'name': 'get_capabilities',
+            'arguments': {'pad': 'å' * (kMaxUnauthenticatedLine * 4)},
+          },
+        },
+      ], expected: 2);
+      expect(responses.map((r) => r['id']), containsAll([1, 2]));
+    });
+
     test('an initialize with no key at all is rejected', () async {
       final socket = await start(_StubAuthenticator('good'));
 
