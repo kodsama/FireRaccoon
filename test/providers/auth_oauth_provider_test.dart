@@ -9,6 +9,7 @@ import 'package:flutter_secure_storage/test/test_flutter_secure_storage_platform
 import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_web_auth_2_platform_interface/flutter_web_auth_2_platform_interface.dart';
+import 'package:xml/xml.dart';
 
 class _WebAuthPlatform extends FlutterWebAuth2Platform {
   @override
@@ -31,6 +32,42 @@ class _WebAuthPlatform extends FlutterWebAuth2Platform {
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+
+  test('a browser comes back to a page of the app, an app to its scheme', () {
+    expect(
+      oauthRedirectUrl(
+        isWeb: true,
+        base: Uri.parse('https://money.example/app/#/settings'),
+      ).toString(),
+      'https://money.example/app/auth.html',
+    );
+    expect(File('web/auth.html').existsSync(), isTrue);
+    expect(
+      oauthRedirectUrl(isWeb: false).toString(),
+      'fireraccoon://oauth-callback',
+    );
+  });
+
+  test('Android opens the app on the OAuth redirect', () {
+    // Nothing fails to build without this. The browser simply has nowhere to
+    // go once the person has signed in, and the app waits for ever.
+    final manifest = XmlDocument.parse(
+      File('android/app/src/main/AndroidManifest.xml').readAsStringSync(),
+    );
+    final callback = manifest
+        .findAllElements('activity')
+        .singleWhere(
+          (activity) =>
+              activity.getAttribute('android:name') ==
+              'com.linusu.flutter_web_auth_2.CallbackActivity',
+        );
+
+    expect(
+      callback.findAllElements('data').single.getAttribute('android:scheme'),
+      kOAuthCallbackScheme,
+    );
+    expect(callback.getAttribute('android:exported'), 'true');
+  });
 
   test('authenticateOAuth exchanges the code and stores credentials', () async {
     FlutterSecureStoragePlatform.instance = TestFlutterSecureStoragePlatform(

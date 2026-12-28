@@ -18,15 +18,19 @@ Authorization: Bearer <token>
 Accept: application/vnd.api+json
 ```
 
-### OAuth 2 (desktop / mobile)
+### OAuth 2
 
-On platforms that support `flutter_web_auth_2`, Settings offers OAuth sign-in:
-
-1. Register an OAuth client in Firefly III with redirect URI `fireraccoon://oauth-callback`.
+1. Register an OAuth client in Firefly III. The redirect URI is
+   `fireraccoon://oauth-callback` for an installed app, and `auth.html` beside
+   the app for a web build, e.g. `https://finance.example.com/auth.html`.
 2. Enter your instance URL and client ID in the connection dialog.
 3. Complete the browser authorization flow.
 
 Tokens from OAuth are stored in secure storage the same way as personal access tokens.
+
+In a browser this needs FireRaccoon and Firefly III on the same origin. Firefly
+answers cross-origin requests under `/api` only, so the browser blocks the token
+exchange at `/oauth/token` from anywhere else. Use a personal access token there.
 
 ## Connection settings
 
