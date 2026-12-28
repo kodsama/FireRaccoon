@@ -97,4 +97,19 @@ void main() {
       );
     });
   });
+  // The clock changes in Europe/Stockholm on 2026-03-29, 2026-10-25 and
+  // 2027-03-28, so these fail in a daylight saving zone and pass in UTC.
+  group('across a clock change', () {
+    test('a range one day past a month is weeks, not days, across it', () {
+      expect(
+        autoStatsInterval(
+          DateRangeBounds(
+            start: DateTime(2026, 3, 1),
+            end: DateTime(2026, 4, 2),
+          ),
+        ),
+        StatsInterval.week,
+      );
+    });
+  });
 }

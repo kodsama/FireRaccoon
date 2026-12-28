@@ -2,6 +2,7 @@ import '../models/account_prognosis.dart';
 import '../models/bill.dart';
 import '../models/recurrence.dart';
 import '../models/recurrence_schedule_rule.dart';
+import '../utils/date_range.dart';
 
 /// A cash-flow event derived from a bill or recurrence schedule.
 class ScheduledCashFlow {
@@ -67,13 +68,13 @@ DateTime prognosisAdjustWeekend(DateTime date, RecurrenceWeekendMode mode) {
     RecurrenceWeekendMode.createAnyway => date,
     RecurrenceWeekendMode.skipWeekend => date,
     RecurrenceWeekendMode.previousFriday => switch (date.weekday) {
-      DateTime.saturday => date.subtract(const Duration(days: 1)),
-      DateTime.sunday => date.subtract(const Duration(days: 2)),
+      DateTime.saturday => addCalendarDays(date, -1),
+      DateTime.sunday => addCalendarDays(date, -2),
       _ => date,
     },
     RecurrenceWeekendMode.nextMonday => switch (date.weekday) {
-      DateTime.saturday => date.add(const Duration(days: 2)),
-      DateTime.sunday => date.add(const Duration(days: 1)),
+      DateTime.saturday => addCalendarDays(date, 2),
+      DateTime.sunday => addCalendarDays(date, 1),
       _ => date,
     },
   };
@@ -127,24 +128,35 @@ List<DateTime> expandRecurrenceOccurrences({
     return _expandByScheduleRule(recurrence, rule, rangeStart, rangeEnd);
   }
 
-  final occurrences = <DateTime>[];
-  var day = prognosisStartOfDay(rangeStart);
+  final first = prognosisStartOfDay(recurrence.firstDate);
+  final start = prognosisStartOfDay(rangeStart);
   final end = prognosisStartOfDay(rangeEnd);
+  final repetition = recurrence.primaryRepetition!;
+  final limit = recurrence.nrOfRepetitions;
+
+  // A count is of every date since the first, so the walk starts there when
+  // there is one. Days before the range never need an adjustment of their own.
+  final occurrences = <DateTime>[];
+  var day = limit == null ? start : first;
+  var counted = 0;
 
   while (day.isBefore(end)) {
-    if (_isRecurrenceOccurrence(recurrence, day)) {
-      final repetition = recurrence.primaryRepetition!;
-      var occurrence = prognosisAdjustWeekend(day, repetition.weekend);
-      if (repetition.weekend == RecurrenceWeekendMode.skipWeekend &&
-          prognosisIsWeekend(occurrence)) {
-        day = day.add(const Duration(days: 1));
-        continue;
-      }
-      if (!occurrence.isBefore(rangeStart) && occurrence.isBefore(rangeEnd)) {
-        occurrences.add(occurrence);
+    if (_matchesRecurrenceDay(recurrence, first, day)) {
+      counted++;
+      if (limit != null && counted > limit) break;
+      if (!day.isBefore(start)) {
+        final occurrence = prognosisAdjustWeekend(day, repetition.weekend);
+        final skipped =
+            repetition.weekend == RecurrenceWeekendMode.skipWeekend &&
+            prognosisIsWeekend(occurrence);
+        if (!skipped &&
+            !occurrence.isBefore(rangeStart) &&
+            occurrence.isBefore(rangeEnd)) {
+          occurrences.add(occurrence);
+        }
       }
     }
-    day = day.add(const Duration(days: 1));
+    day = addCalendarDays(day, 1);
   }
 
   return occurrences;
@@ -205,57 +217,13 @@ List<DateTime> _expandByScheduleRule(
   return occurrences;
 }
 
-bool _isRecurrenceOccurrence(Recurrence recurrence, DateTime day) {
-  final first = prognosisStartOfDay(recurrence.firstDate);
-  if (day.isBefore(first)) return false;
-
-  if (recurrence.repeatUntil != null &&
-      day.isAfter(prognosisStartOfDay(recurrence.repeatUntil!))) {
-    return false;
-  }
-
-  if (recurrence.latestDate != null &&
-      !prognosisIsAfterDay(day, recurrence.latestDate!)) {
-    return false;
-  }
-
-  final repetition = recurrence.primaryRepetition!;
-  final matches = switch (repetition.type) {
-    RecurrenceRepetitionType.daily => _matchesDaily(
-      first,
-      day,
-      repetition.skip,
-    ),
-    RecurrenceRepetitionType.weekly => _matchesWeekly(first, day, repetition),
-    RecurrenceRepetitionType.monthly => _matchesMonthly(first, day, repetition),
-    RecurrenceRepetitionType.yearly => _matchesYearly(first, day, repetition),
-    RecurrenceRepetitionType.ndom => _matchesNdom(day, repetition),
-  };
-  if (!matches) return false;
-
-  if (recurrence.nrOfRepetitions != null) {
-    final count = _countOccurrencesUpToIgnoringCount(recurrence, day);
-    if (count > recurrence.nrOfRepetitions!) return false;
-  }
-
-  return true;
-}
-
-int _countOccurrencesUpToIgnoringCount(Recurrence recurrence, DateTime day) {
-  var count = 0;
-  var cursor = prognosisStartOfDay(recurrence.firstDate);
-  final limit = prognosisStartOfDay(day);
-  while (!cursor.isAfter(limit)) {
-    if (_isRecurrenceOccurrenceIgnoringCount(recurrence, cursor)) {
-      count++;
-    }
-    cursor = cursor.add(const Duration(days: 1));
-  }
-  return count;
-}
-
-bool _isRecurrenceOccurrenceIgnoringCount(Recurrence recurrence, DateTime day) {
-  final first = prognosisStartOfDay(recurrence.firstDate);
+/// Whether [day] is a date the recurrence falls on, before any count of
+/// repetitions is applied.
+bool _matchesRecurrenceDay(
+  Recurrence recurrence,
+  DateTime first,
+  DateTime day,
+) {
   if (day.isBefore(first)) return false;
   if (recurrence.repeatUntil != null &&
       day.isAfter(prognosisStartOfDay(recurrence.repeatUntil!))) {
@@ -281,7 +249,7 @@ bool _isRecurrenceOccurrenceIgnoringCount(Recurrence recurrence, DateTime day) {
 
 bool _matchesDaily(DateTime first, DateTime day, int skip) {
   final step = skip + 1;
-  final diff = day.difference(first).inDays;
+  final diff = calendarDaysBetween(first, day);
   return diff >= 0 && diff % step == 0;
 }
 
@@ -293,7 +261,7 @@ bool _matchesWeekly(
   final targetWeekday = int.tryParse(repetition.moment) ?? first.weekday;
   if (day.weekday != targetWeekday) return false;
   final stepWeeks = repetition.skip + 1;
-  final weeks = day.difference(first).inDays ~/ 7;
+  final weeks = calendarDaysBetween(first, day) ~/ 7;
   return weeks >= 0 && weeks % stepWeeks == 0;
 }
 
@@ -429,14 +397,14 @@ List<DateTime> _expandWeeklyBillOccurrences({
   final stepDays = 7 * (bill.skip + 1);
   var cursor = anchor;
   while (cursor.isBefore(rangeStart)) {
-    cursor = cursor.add(Duration(days: stepDays));
+    cursor = addCalendarDays(cursor, stepDays);
   }
   while (cursor.isBefore(rangeEnd)) {
     if (bill.endDate == null ||
         !cursor.isAfter(prognosisStartOfDay(bill.endDate!))) {
       occurrences.add(cursor);
     }
-    cursor = cursor.add(Duration(days: stepDays));
+    cursor = addCalendarDays(cursor, stepDays);
   }
   return occurrences;
 }

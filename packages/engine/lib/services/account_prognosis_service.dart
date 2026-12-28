@@ -6,6 +6,7 @@ import '../models/transaction.dart';
 import '../utils/account_balance.dart';
 import '../utils/card_payment_projection.dart';
 import '../utils/credit_card_payback.dart';
+import '../utils/date_range.dart';
 import '../utils/transaction_filters.dart';
 import 'recurrence_scheduler.dart';
 
@@ -55,10 +56,8 @@ class AccountPrognosisService {
       options.horizon,
       customDate: options.customHorizonDate,
     );
-    final rangeStart = prognosisStartOfDay(reference)
-        .add(const Duration(days: 1));
-    final flowHorizonEnd = prognosisStartOfDay(horizonEnd)
-        .add(const Duration(days: 1));
+    final rangeStart = addCalendarDays(reference, 1);
+    final flowHorizonEnd = addCalendarDays(horizonEnd, 1);
 
     return _computeExpected(
       accounts: accounts,
@@ -544,7 +543,7 @@ List<PrognosisBalancePoint> _buildTimelineRaw({
         optimistic: optimistic,
       ),
     );
-    day = day.add(const Duration(days: 1));
+    day = addCalendarDays(day, 1);
   }
 
   return points;
@@ -565,31 +564,6 @@ List<PrognosisBalancePoint> _sampleTimeline(
   return sampled;
 }
 
-PrognosisBalanceSnapshot _snapshotOnDate(
-  List<PrognosisBalancePoint> timeline,
-  DateTime date,
-  double fallback,
-) {
-  final target = prognosisStartOfDay(date);
-  PrognosisBalancePoint? match;
-  for (final point in timeline) {
-    if (prognosisStartOfDay(point.date).isAfter(target)) break;
-    match = point;
-  }
-  if (match == null) {
-    return PrognosisBalanceSnapshot(
-      expected: fallback,
-      pessimistic: fallback,
-      optimistic: fallback,
-    );
-  }
-  return PrognosisBalanceSnapshot(
-    expected: match.expected,
-    pessimistic: match.pessimistic,
-    optimistic: match.optimistic,
-  );
-}
-
 Map<PrognosisMilestone, PrognosisBalanceSnapshot> _buildMilestones({
   required List<PrognosisBalancePoint> timeline,
   required DateTime reference,
@@ -597,7 +571,7 @@ Map<PrognosisMilestone, PrognosisBalanceSnapshot> _buildMilestones({
 }) {
   return {
     for (final milestone in prognosisDisplayMilestones)
-      milestone: _snapshotOnDate(
+      milestone: prognosisSnapshotOn(
         timeline,
         prognosisMilestoneDate(reference, milestone),
         fallback,

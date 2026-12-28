@@ -216,7 +216,7 @@ sealed class PeriodSelection {
     CustomPeriod(:final from, :final to, :final wholeUnit) =>
       wholeUnit != null
           ? (months: wholeUnit.months, days: 0)
-          : (months: 0, days: _daysBetween(from, _nextDay(to))),
+          : (months: 0, days: calendarDaysBetween(from, _nextDay(to))),
   };
 
   /// The span this period occupies as a step sees it: inclusive start,
@@ -280,7 +280,8 @@ final class CustomPeriod extends PeriodSelection {
 
   /// Seven days from a Monday: the week the arrows step by.
   bool get isWholeWeek =>
-      from.weekday == DateTime.monday && _daysBetween(from, _nextDay(to)) == 7;
+      from.weekday == DateTime.monday &&
+      calendarDaysBetween(from, _nextDay(to)) == 7;
 
   @override
   DashboardPeriod? get length {
@@ -409,12 +410,6 @@ DateTime _previousDay(DateTime day) =>
 /// daylight saving change, so the fields are moved instead.
 DateTime _shift(DateTime day, int months, int days) =>
     DateTime(day.year, day.month + months, day.day + days);
-
-int _daysBetween(DateTime from, DateTime to) => DateTime.utc(
-  to.year,
-  to.month,
-  to.day,
-).difference(DateTime.utc(from.year, from.month, from.day)).inDays;
 
 final _isoDayPattern = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$');
 

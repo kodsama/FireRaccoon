@@ -490,4 +490,40 @@ void main() {
       expect(moves.keys, ['a']);
     });
   });
+  // The clock changes in Europe/Stockholm on 2026-03-29, 2026-10-25 and
+  // 2027-03-28, so these fail in a daylight saving zone and pass in UTC.
+  group('across a clock change', () {
+    test('a row on the day the clocks go back is matched to its rule', () {
+      final rule = Recurrence(
+        id: 'r1',
+        type: RecurrenceTransactionType.withdrawal,
+        title: 'Rent',
+        firstDate: DateTime(2026, 1, 25),
+        repetitions: [
+          RecurrenceRepetition(
+            type: RecurrenceRepetitionType.monthly,
+            moment: '25',
+          ),
+        ],
+        transactions: [
+          RecurrenceTransactionLine(
+            description: 'Rent',
+            amount: 500,
+            currencyCode: 'SEK',
+            sourceName: 'Checking',
+            destinationName: 'Landlord',
+          ),
+        ],
+      );
+      // Written before the rule id was carried, so it is matched by date.
+      final row = _existing(
+        date: DateTime(2026, 10, 25),
+        notes: 'fireraccoon:auto-written',
+      );
+
+      final matched = writeAheadRowsFor(recurrence: rule, transactions: [row]);
+
+      expect(matched, [row]);
+    });
+  });
 }

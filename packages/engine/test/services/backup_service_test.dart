@@ -36,6 +36,18 @@ class _MemoryBackupStore implements BackupStore {
   }
 }
 
+/// Counts how often each part is read back, to hold a check to one read apiece.
+class _CountingBackupStore extends _MemoryBackupStore {
+  final Map<String, int> reads = {};
+
+  @override
+  Future<List<int>?> get(String backupId, String fileName) {
+    final key = '$backupId/$fileName';
+    reads[key] = (reads[key] ?? 0) + 1;
+    return super.get(backupId, fileName);
+  }
+}
+
 FireflyApiService _serviceWith(MockClient client) => FireflyApiService(
   serverUrl: 'https://firefly.test',
   apiToken: 'test-token',
@@ -1025,6 +1037,121 @@ void main() {
 
       expect(check.intact, isFalse);
       expect(check.manifest, isNull);
+    });
+  });
+
+  group('a sealed backup that is not what it says', () {
+    test('a part stored in plain text is refused, not trusted', () async {
+      final store = _MemoryBackupStore();
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
+      final manifest = await service.create(password: 'a good password');
+      store.backups[manifest.id]!['csv/tags.csv'] = utf8.encode(
+        'id,name\n1,forged\n',
+      );
+
+      await expectLater(
+        service.file(manifest.id, 'csv/tags.csv', password: 'a good password'),
+        throwsA(
+          isA<BackupPasswordException>().having(
+            (e) => e.message,
+            'message',
+            contains('is not sealed'),
+          ),
+        ),
+      );
+    });
+
+    test('check does not pass a plain part of a sealed backup', () async {
+      final store = _MemoryBackupStore();
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
+      final manifest = await service.create(password: 'a good password');
+      final json = jsonDecode(
+        utf8.decode(store.backups[manifest.id]![kBackupManifestFile]!),
+      ) as Map<String, Object?>;
+      for (final entry in (json['entries']! as List)) {
+        (entry as Map).remove('sha256');
+      }
+      store.backups[manifest.id]![kBackupManifestFile] = utf8.encode(
+        jsonEncode(json),
+      );
+      final tags = store.backups[manifest.id]!['csv/tags.csv']!;
+      store.backups[manifest.id]!['csv/tags.csv'] = utf8.encode(
+        'x' * tags.length,
+      );
+
+      final check = await service.check(
+        manifest.id,
+        password: 'a good password',
+      );
+
+      expect(check.intact, isFalse);
+      expect(check.problems.single, contains('is not sealed'));
+    });
+
+    test('an unsealed backup still opens without a password', () async {
+      final store = _MemoryBackupStore();
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
+      final manifest = await service.create();
+
+      expect(await service.file(manifest.id, 'csv/tags.csv'), contains('tags'));
+    });
+  });
+
+  group('checking a sealed backup costs one read a part', () {
+    test('each part is read once and opened with the password', () async {
+      final store = _CountingBackupStore();
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
+      final manifest = await service.create(password: 'a good password');
+      store.reads.clear();
+
+      final check = await service.check(
+        manifest.id,
+        password: 'a good password',
+      );
+
+      expect(check.intact, isTrue);
+      final parts = {
+        for (final entry in manifest.entries)
+          '${manifest.id}/${entry.name}': entry.name,
+      };
+      expect(parts, isNotEmpty);
+      for (final key in parts.keys) {
+        expect(store.reads[key], 1, reason: '$key was read more than once');
+      }
+    });
+
+    test('a backup of many takes lists every one, newest first', () async {
+      final store = _MemoryBackupStore();
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
+      for (var day = 1; day <= 8; day++) {
+        _keep(store, _manifest('b$day', DateTime.utc(2026, 9, day)));
+      }
+
+      final manifests = await service.list();
+
+      expect(manifests.map((m) => m.id), [
+        for (var day = 8; day >= 1; day--) 'b$day',
+      ]);
     });
   });
 }

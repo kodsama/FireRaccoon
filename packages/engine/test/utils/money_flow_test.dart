@@ -249,4 +249,40 @@ void main() {
       expect(down.percent, 20);
     });
   });
+
+  test('a journal with two legs in one stream counts once and sums both', () {
+    final journal = Transaction(
+      id: 'journal',
+      type: 'withdrawal',
+      date: DateTime(2026, 11, 6),
+      amount: 100,
+      description: 'Split',
+      sourceName: 'Checking',
+      destinationName: 'ICA',
+      categoryName: '',
+      currencySymbol: 'kr',
+      currencyCode: 'SEK',
+      splits: [
+        _on(DateTime(2026, 11, 6), 'withdrawal', 60, 'Groceries', payee: 'ICA'),
+        _on(
+          DateTime(2026, 11, 6),
+          'withdrawal',
+          40,
+          'Groceries',
+          payee: 'Willys',
+        ),
+      ],
+    );
+
+    final flow = computeMoneyFlow([
+      journal,
+      _on(DateTime(2026, 11, 9), 'withdrawal', 50, 'Groceries', payee: 'ICA'),
+    ], _november);
+
+    final groceries = flow.uses.singleWhere((s) => s.name == 'Groceries');
+    expect(groceries.amount, 150);
+    expect(groceries.count, 2);
+    expect(groceries.payees.map((p) => p.key), ['ICA', 'Willys']);
+    expect(groceries.payees.map((p) => p.value), [110, 40]);
+  });
 }

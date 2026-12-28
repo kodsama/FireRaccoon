@@ -1,5 +1,6 @@
 import '../models/recurrence.dart';
 import '../models/transaction.dart';
+import '../utils/date_range.dart';
 import '../utils/money.dart';
 import 'recurrence_scheduler.dart';
 
@@ -62,7 +63,7 @@ List<Transaction> writeAheadRowsFor({
     final falls = expandRecurrenceOccurrences(
       recurrence: recurrence,
       rangeStart: day,
-      rangeEnd: day.add(const Duration(days: 1)),
+      rangeEnd: addCalendarDays(day, 1),
     );
     if (falls.isNotEmpty) matched.add(transaction);
   }
@@ -94,7 +95,7 @@ Map<String, DateTime?> writeAheadRowMoves({
   final start = DateTime(now.year, now.month, now.day);
   // Past the window the rows themselves were read from, so a row at its far
   // edge still has occurrences either side of it to pair with.
-  final end = start.add(Duration(days: days + 31));
+  final end = addCalendarDays(start, days + 31);
 
   final was = expandRecurrenceOccurrences(
     recurrence: before,
@@ -119,8 +120,8 @@ Map<String, DateTime?> writeAheadRowMoves({
     final day = prognosisStartOfDay(row.date);
     var nearest = 0;
     for (var i = 1; i < free.length; i++) {
-      if (free[i].difference(day).inDays.abs() <
-          free[nearest].difference(day).inDays.abs()) {
+      if (calendarDaysBetween(day, free[i]).abs() <
+          calendarDaysBetween(day, free[nearest]).abs()) {
         nearest = i;
       }
     }
@@ -172,7 +173,7 @@ List<Transaction> planWriteAheadTransactions({
   if (days <= 0) return const [];
   final now = reference ?? DateTime.now();
   final start = DateTime(now.year, now.month, now.day);
-  final end = start.add(Duration(days: days + 1));
+  final end = addCalendarDays(start, days + 1);
 
   final taken = <String>{
     for (final transaction in existing)

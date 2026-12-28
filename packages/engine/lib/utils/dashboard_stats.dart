@@ -289,10 +289,8 @@ List<CashFlowBucket> computeCashFlowBuckets(
   }
 
   final start = range.start!;
-  final end =
-      range.end ??
-      _startOfDay(reference ?? DateTime.now()).add(const Duration(days: 1));
-  final days = end.difference(start).inDays;
+  final end = range.end ?? addCalendarDays(reference ?? DateTime.now(), 1);
+  final days = calendarDaysBetween(start, end);
 
   if (days <= 14) {
     return _bucketByDay(
@@ -387,10 +385,10 @@ List<CashFlowBucket> _bucketByDay(
 }) {
   final bounds = <_BucketBounds>[];
   var cursor = _startOfDay(start);
-  final last = _startOfDay(end.subtract(const Duration(days: 1)));
+  final last = addCalendarDays(end, -1);
 
   while (!cursor.isAfter(last)) {
-    final next = cursor.add(const Duration(days: 1));
+    final next = addCalendarDays(cursor, 1);
     bounds.add((
       start: cursor,
       end: next,
@@ -414,7 +412,7 @@ List<CashFlowBucket> _bucketByWeek(
   final limit = _startOfDay(end);
 
   while (cursor.isBefore(limit)) {
-    final next = cursor.add(const Duration(days: 7));
+    final next = addCalendarDays(cursor, 7);
     bounds.add((
       start: cursor,
       end: next.isAfter(limit) ? limit : next,

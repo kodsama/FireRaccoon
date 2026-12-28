@@ -389,4 +389,47 @@ void main() {
       );
     });
   });
+  // The clock changes in Europe/Stockholm on 2026-03-29, 2026-10-25 and
+  // 2027-03-28, so these fail in a daylight saving zone and pass in UTC.
+  group('across a clock change', () {
+    test('a daily budget counts every day of a month that spans it', () {
+      expect(
+        countBudgetPeriodsInRange(
+          budgetPeriod: AutoBudgetPeriod.daily,
+          viewingRange: DateRangeBounds(
+            start: DateTime(2026, 3, 1),
+            end: DateTime(2026, 4, 1),
+          ),
+        ),
+        31,
+      );
+    });
+
+    test('pace counts the days gone and left across it', () {
+      final pace = budgetPace(
+        spent: 0,
+        limit: 100,
+        range: DateRangeBounds(
+          start: DateTime(2026, 3, 1),
+          end: DateTime(2026, 4, 1),
+        ),
+        now: DateTime(2026, 3, 31, 12),
+      );
+
+      expect(pace.elapsed, closeTo(30 / 31, 1e-9));
+      expect(pace.daysLeft, 1);
+    });
+
+    test('a daily view snaps to a whole day that starts on midnight', () {
+      final range = budgetCoverageRange(
+        budgetPeriod: AutoBudgetPeriod.daily,
+        viewingRange: DateRangeBounds(
+          start: DateTime(2026, 3, 29),
+          end: DateTime(2026, 3, 29, 12),
+        ),
+      );
+
+      expect(range.end, DateTime(2026, 3, 30));
+    });
+  });
 }

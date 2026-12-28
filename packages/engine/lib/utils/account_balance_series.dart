@@ -1,4 +1,5 @@
 import '../models/transaction.dart';
+import 'date_range.dart';
 import 'money.dart';
 import 'transaction_splits.dart';
 
@@ -54,28 +55,20 @@ List<DateTime> balanceSeriesBucketEnds({
   final months = _calendarMonths(period);
   final ends = <DateTime>[];
   if (months != null) {
-    var cursor = DateTime(
-      from.year,
-      from.month + months,
-      1,
-    ).subtract(const Duration(days: 1));
+    var cursor = DateTime(from.year, from.month + months, 0);
     while (cursor.isBefore(to)) {
       ends.add(cursor);
-      cursor = DateTime(
-        cursor.year,
-        cursor.month + 1 + months,
-        1,
-      ).subtract(const Duration(days: 1));
+      cursor = DateTime(cursor.year, cursor.month + 1 + months, 0);
     }
     ends.add(to);
     return ends;
   }
 
   final days = _fixedDays(period);
-  var cursor = from.add(Duration(days: days - 1));
+  var cursor = addCalendarDays(from, days - 1);
   while (cursor.isBefore(to)) {
     ends.add(cursor);
-    cursor = cursor.add(Duration(days: days));
+    cursor = addCalendarDays(cursor, days);
   }
   ends.add(to);
   return ends;

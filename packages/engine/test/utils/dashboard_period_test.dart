@@ -228,4 +228,27 @@ void main() {
       );
     });
   });
+  // The clock changes in Europe/Stockholm on 2026-03-29, 2026-10-25 and
+  // 2027-03-28, so these fail in a daylight saving zone and pass in UTC.
+  group('across a clock change', () {
+    test('this week ends on the next midnight', () {
+      final range = resolveDashboardDateRange(
+        period: DashboardPeriod.thisWeek,
+        reference: DateTime(2026, 3, 29, 12),
+      );
+
+      expect(range.start, DateTime(2026, 3, 23));
+      expect(range.end, DateTime(2026, 3, 30));
+    });
+
+    test('last week starts on a midnight after the change', () {
+      final range = resolveDashboardDateRange(
+        period: DashboardPeriod.lastWeek,
+        reference: DateTime(2026, 4, 1),
+      );
+
+      expect(range.start, DateTime(2026, 3, 23));
+      expect(range.end, DateTime(2026, 3, 30));
+    });
+  });
 }

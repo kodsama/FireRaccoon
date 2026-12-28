@@ -156,31 +156,36 @@ MoneyFlow computeMoneyFlow(
     for (var i = 5; i >= 0; i--) DateTime(anchor.year, anchor.month - i),
   ];
 
-  MoneyFlowStream describe(_Group group, String type) {
-    final measure = _measure(transactions, group, type);
-    final members = group.members.toSet();
-    final trend = [for (final m in months) measure(_monthBounds(m))];
-    final isKept = group.kind == MoneyFlowKind.kept;
-    return MoneyFlowStream(
-      kind: group.kind,
-      name: group.name,
-      amount: group.amount,
-      categories: group.members,
-      trend: trend,
-      previous: comparison == null ? null : measure(comparison),
-      usual: trend.take(5).fold(0.0, (sum, v) => sum + v) / 5,
-      payees: isKept
-          ? const []
-          : _payeesFor(transactions, range, type, members),
-      count: isKept ? 0 : _countFor(transactions, range, type, members),
-    );
-  }
+  final sourceGroups = _groupTop(income, maxSources);
+  final useGroups = _groupTop(spending, maxUses);
+  final tally = _tallyStreams(
+    transactions,
+    sourceGroups: sourceGroups,
+    useGroups: useGroups,
+    months: [for (final m in months) _monthBounds(m)],
+    range: range,
+    comparison: comparison,
+  );
+
+  MoneyFlowStream describe(_Group group, _Sums sums) => MoneyFlowStream(
+    kind: group.kind,
+    name: group.name,
+    amount: group.amount,
+    categories: group.members,
+    trend: sums.trend,
+    previous: comparison == null ? null : sums.previous,
+    usual: sums.trend.take(5).fold(0.0, (sum, v) => sum + v) / 5,
+    payees: _topPayees(sums.payees),
+    count: sums.count,
+  );
 
   final sources = [
-    for (final g in _groupTop(income, maxSources)) describe(g, 'deposit'),
+    for (final (index, group) in sourceGroups.indexed)
+      describe(group, tally.sources[index]),
   ];
   final uses = [
-    for (final g in _groupTop(spending, maxUses)) describe(g, 'withdrawal'),
+    for (final (index, group) in useGroups.indexed)
+      describe(group, tally.uses[index]),
   ];
   if (totalIn > totalOut) {
     // Kept leads the list: it is the stream people look for first.
@@ -188,7 +193,7 @@ MoneyFlow computeMoneyFlow(
       0,
       describe(
         _Group(MoneyFlowKind.kept, '', totalIn - totalOut, const []),
-        'withdrawal',
+        tally.kept,
       ),
     );
   } else if (totalOut > totalIn) {
@@ -247,79 +252,139 @@ List<_Group> _groupTop(List<MapEntry<String, double>> sorted, int limit) {
   return groups;
 }
 
-/// The stream's amount over a range. Kept is money in less money out across
-/// every category, so it has no member list of its own.
-double Function(DateRangeBounds bounds) _measure(
-  List<Transaction> transactions,
-  _Group group,
-  String type,
-) {
-  if (group.kind == MoneyFlowKind.kept) {
-    return (bounds) =>
-        _sumSplits(transactions, bounds, 'deposit', null) -
-        _sumSplits(transactions, bounds, 'withdrawal', null);
+/// What one stream adds up to over the trend months, the comparison range and
+/// the period, with the payees and transactions that make it up.
+class _Sums {
+  _Sums() : trend = List.filled(_trendMonths, 0.0);
+
+  final List<double> trend;
+  double previous = 0;
+  final Map<String, double> payees = {};
+  int count = 0;
+
+  /// The last transaction counted, so two splits of one transaction in the
+  /// same stream count it once.
+  int _lastCounted = -1;
+}
+
+const _trendMonths = 6;
+
+class _Tally {
+  _Tally({
+    required this.sources,
+    required this.uses,
+    required this.inflow,
+    required this.outflow,
+  });
+
+  final List<_Sums> sources;
+  final List<_Sums> uses;
+
+  /// Every deposit and withdrawal, across all categories, for kept.
+  final _Sums inflow;
+  final _Sums outflow;
+
+  /// Money in less money out, which is what kept stands for.
+  _Sums get kept {
+    final net = _Sums();
+    for (var i = 0; i < net.trend.length; i++) {
+      net.trend[i] = inflow.trend[i] - outflow.trend[i];
+    }
+    net.previous = inflow.previous - outflow.previous;
+    return net;
   }
-  final members = group.members.toSet();
-  return (bounds) => _sumSplits(transactions, bounds, type, members);
+}
+
+/// Reads every stream off [transactions] in one walk. Each stream is summed in
+/// ledger order, which keeps the floating-point totals identical to summing
+/// each stream on its own.
+_Tally _tallyStreams(
+  List<Transaction> transactions, {
+  required List<_Group> sourceGroups,
+  required List<_Group> useGroups,
+  required List<DateRangeBounds> months,
+  required DateRangeBounds range,
+  DateRangeBounds? comparison,
+}) {
+  final tally = _Tally(
+    sources: [for (final _ in sourceGroups) _Sums()],
+    uses: [for (final _ in useGroups) _Sums()],
+    inflow: _Sums(),
+    outflow: _Sums(),
+  );
+  final sourceAt = _groupIndex(sourceGroups);
+  final useAt = _groupIndex(useGroups);
+
+  for (var index = 0; index < transactions.length; index++) {
+    final t = transactions[index];
+    final isDeposit = t.type == 'deposit';
+    if (!isDeposit && t.type != 'withdrawal') continue;
+    final all = isDeposit ? tally.inflow : tally.outflow;
+    final sums = isDeposit ? tally.sources : tally.uses;
+    final groupAt = isDeposit ? sourceAt : useAt;
+    final month = _bucketOf(t.date, months);
+    final compared = comparison != null && comparison.contains(t.date);
+    final inPeriod = range.contains(t.date);
+
+    for (final split in t.resolvedSplits()) {
+      final amount = split.amount;
+      if (month >= 0) all.trend[month] += amount;
+      if (compared) all.previous += amount;
+
+      final group = groupAt[categoryGroupKey(split.categoryName)];
+      if (group == null) continue;
+      final stream = sums[group];
+      if (month >= 0) stream.trend[month] += amount;
+      if (compared) stream.previous += amount;
+      if (!inPeriod) continue;
+      // Money out goes to a payee; money in comes from a payer.
+      final name = (isDeposit ? split.sourceName : split.destinationName)
+          .trim();
+      if (name.isNotEmpty) {
+        stream.payees[name] = (stream.payees[name] ?? 0) + amount;
+      }
+      if (stream._lastCounted != index) {
+        stream._lastCounted = index;
+        stream.count++;
+      }
+    }
+  }
+  return tally;
+}
+
+Map<String, int> _groupIndex(List<_Group> groups) => {
+  for (var group = 0; group < groups.length; group++)
+    for (final key in groups[group].members) key: group,
+};
+
+/// The index of the month [date] falls in, or -1 when none of [months] does.
+int _bucketOf(DateTime date, List<DateRangeBounds> months) {
+  for (var i = 0; i < months.length; i++) {
+    if (months[i].contains(date)) return i;
+  }
+  return -1;
 }
 
 double _sumSplits(
   Iterable<Transaction> transactions,
   DateRangeBounds bounds,
   String type,
-  Set<String>? members,
 ) {
   var total = 0.0;
   for (final t in transactions) {
     if (t.type != type || !bounds.contains(t.date)) continue;
     for (final split in t.resolvedSplits()) {
-      if (members == null ||
-          members.contains(categoryGroupKey(split.categoryName))) {
-        total += split.amount;
-      }
+      total += split.amount;
     }
   }
   return total;
 }
 
-List<MapEntry<String, double>> _payeesFor(
-  Iterable<Transaction> transactions,
-  DateRangeBounds range,
-  String type,
-  Set<String> members,
-) {
+List<MapEntry<String, double>> _topPayees(Map<String, double> totals) {
   const shown = 8;
-  final totals = <String, double>{};
-  for (final t in transactions) {
-    if (t.type != type || !range.contains(t.date)) continue;
-    for (final split in t.resolvedSplits()) {
-      if (!members.contains(categoryGroupKey(split.categoryName))) continue;
-      // Money out goes to a payee; money in comes from a payer.
-      final name =
-          (type == 'withdrawal' ? split.destinationName : split.sourceName)
-              .trim();
-      if (name.isEmpty) continue;
-      totals[name] = (totals[name] ?? 0) + split.amount;
-    }
-  }
   final sorted = totals.entries.toList()
     ..sort((a, b) => b.value.compareTo(a.value));
   return sorted.take(shown).toList();
-}
-
-int _countFor(
-  Iterable<Transaction> transactions,
-  DateRangeBounds range,
-  String type,
-  Set<String> members,
-) {
-  return transactions.where((t) {
-    return t.type == type &&
-        range.contains(t.date) &&
-        t.resolvedSplits().any(
-          (split) => members.contains(categoryGroupKey(split.categoryName)),
-        );
-  }).length;
 }
 
 /// The first day of [range] when it is exactly one calendar month, else null.
@@ -348,6 +413,6 @@ DateRangeBounds _monthBounds(DateTime month) =>
   Iterable<Transaction> transactions,
   DateRangeBounds range,
 ) => (
-  income: _sumSplits(transactions, range, 'deposit', null),
-  spending: _sumSplits(transactions, range, 'withdrawal', null),
+  income: _sumSplits(transactions, range, 'deposit'),
+  spending: _sumSplits(transactions, range, 'withdrawal'),
 );

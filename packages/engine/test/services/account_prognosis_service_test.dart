@@ -1161,4 +1161,38 @@ void main() {
       expect(result.forAccount('2')!.endOfMonth.expected, greaterThan(0));
     });
   });
+
+  group('AccountPrognosisService across a clock change', () {
+    test('every event after the change reaches the forecast', () {
+      final transactions = [
+        _tx(
+          id: 't1',
+          type: 'withdrawal',
+          date: DateTime(2026, 3, 30),
+          amount: 100,
+          sourceId: '1',
+          sourceName: 'Checking',
+        ),
+        _tx(
+          id: 't2',
+          type: 'withdrawal',
+          date: DateTime(2026, 4, 10),
+          amount: 200,
+          sourceId: '1',
+          sourceName: 'Checking',
+        ),
+      ];
+      final result = AccountPrognosisService.compute(
+        accounts: [_account(id: '1', name: 'Checking', balance: 1000)],
+        transactions: transactions,
+        bills: const [],
+        recurrences: const [],
+        options: PrognosisOptions(reference: DateTime(2026, 3, 29, 9)),
+      );
+
+      final checking = result.forAccount('1')!;
+      expect(checking.endOfNextMonth.expected, 700);
+      expect(checking.timeline.last.expected, 700);
+    });
+  });
 }

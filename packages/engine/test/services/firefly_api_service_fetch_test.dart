@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:logging/logging.dart';
 import 'package:test/test.dart';
 
 import '../helpers/firefly_fixtures.dart';
@@ -674,5 +675,66 @@ void main() {
 
       expect(requested, containsAll(['expense', 'revenue']));
     });
+  });
+
+  group('budgets, windows and log previews', () {
+    test('getBudgets follows pagination meta across pages', () async {
+      final item =
+          (budgetsBody()['data']! as List<Object?>).single
+              as Map<String, Object?>;
+      final client = MockClient((request) async {
+        final page = int.parse(request.url.queryParameters['page'] ?? '1');
+        return jsonHttpResponse({
+          'data': [
+            {...item, 'id': 'b$page'},
+          ],
+          'meta': {
+            'pagination': {'current_page': page, 'total_pages': 2},
+          },
+        });
+      });
+
+      final budgets = await serviceWith(client).getBudgets();
+
+      expect(budgets.map((b) => b.id).toList(), ['b1', 'b2']);
+    });
+
+    test('a window is asked for through its last day', () async {
+      late Uri uri;
+      final client = MockClient((request) async {
+        uri = request.url;
+        return jsonHttpResponse(budgetsBody());
+      });
+
+      await serviceWith(client)
+          .getBudgets(start: DateTime(2026, 3, 1), end: DateTime(2026, 3, 30));
+
+      expect(uri.queryParameters['end'], '2026-03-29');
+    });
+
+    test(
+      'a secret straddling the cut of a log preview is redacted whole',
+      () async {
+        const secret = 'hunter2-api-token';
+        final lines = <String>[];
+        AppLogger.configure(
+          minLevel: Level.WARNING,
+          sink: lines.add,
+          secrets: const [secret],
+        );
+        addTearDown(AppLogger.resetForTest);
+        final body = '${'a' * 790}$secret${'b' * 40}';
+        final client = MockClient((_) async => http.Response(body, 400));
+
+        await expectLater(
+          serviceWith(client).getBudgets(),
+          throwsA(isA<FireflyApiException>()),
+        );
+
+        final preview = lines.firstWhere((line) => line.contains('body='));
+        expect(preview, contains('***'));
+        expect(preview, isNot(contains('hunter')));
+      },
+    );
   });
 }

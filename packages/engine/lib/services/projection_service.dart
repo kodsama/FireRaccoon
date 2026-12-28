@@ -3,6 +3,7 @@ import 'dart:math';
 import '../models/account.dart';
 import '../models/projection.dart';
 import '../models/transaction.dart';
+import '../utils/date_range.dart';
 
 /// Pure Dart projection engine — server-agnostic, on-device.
 class ProjectionService {
@@ -49,7 +50,7 @@ class ProjectionService {
       if (minDate == null || d.isBefore(minDate)) minDate = d;
       if (maxDate == null || d.isAfter(maxDate)) maxDate = d;
     }
-    final spanDays = maxDate!.difference(minDate!).inDays + 1;
+    final spanDays = calendarDaysBetween(minDate!, maxDate!) + 1;
     return max(1.0, spanDays / _avgDaysPerMonth);
   }
 
