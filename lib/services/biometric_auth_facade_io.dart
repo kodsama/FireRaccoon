@@ -1,12 +1,17 @@
 // coverage:ignore-file — platform channel / conditional import shim
+import 'dart:io';
+
 import 'package:local_auth/local_auth.dart';
 
 import 'biometric_auth_facade_stub.dart';
+import 'fprintd_auth.dart';
 
-export 'biometric_auth_facade_stub.dart';
+export 'biometric_auth_facade_stub.dart' hide defaultLocalAuthenticationFactory;
 
 LocalAuthenticationFacade defaultLocalAuthenticationFactory() =>
-    PluginLocalAuthenticationFacade();
+    Platform.isLinux
+    ? FprintdAuthenticationFacade()
+    : PluginLocalAuthenticationFacade();
 
 class PluginLocalAuthenticationFacade implements LocalAuthenticationFacade {
   PluginLocalAuthenticationFacade({LocalAuthentication? auth})
@@ -25,6 +30,7 @@ class PluginLocalAuthenticationFacade implements LocalAuthenticationFacade {
     required String localizedReason,
     bool biometricOnly = false,
     bool persistAcrossBackgrounding = false,
+    bool enrolling = false,
   }) {
     return _auth.authenticate(
       localizedReason: localizedReason,

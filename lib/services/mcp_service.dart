@@ -206,12 +206,19 @@ class McpService extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> stop() async {
-    _log.info('Stopping MCP service');
-    await _shutdown();
-    _fingerprint = null;
-    _needsAgentKey = false;
-    _notify();
+  /// Queued behind [sync] for the same reason calls to that are serialized: a
+  /// sync arriving while this was still closing the socket would find nothing
+  /// changed, decline to start, and leave the server down.
+  Future<void> stop() {
+    final next = (_queue ?? Future<void>.value()).then((_) async {
+      _log.info('Stopping MCP service');
+      await _shutdown();
+      _fingerprint = null;
+      _needsAgentKey = false;
+      _notify();
+    });
+    _queue = next.catchError((Object _) {});
+    return next;
   }
 
   /// Asks the worker to close its socket, then kills it.
@@ -467,13 +474,6 @@ String mcpStatusLabel(AppLocalizations l10n, McpService service) {
   return l10n.mcpStatusStarting;
 }
 
-bool get mcpServerSupported {
-  if (kIsWeb) return false;
-  return switch (defaultTargetPlatform) {
-    TargetPlatform.android ||
-    TargetPlatform.macOS ||
-    TargetPlatform.windows ||
-    TargetPlatform.linux => true,
-    _ => false,
-  };
-}
+/// Everywhere but a browser, which cannot listen on a port. There the server
+/// deployment answers agents instead.
+bool get mcpServerSupported => !kIsWeb;

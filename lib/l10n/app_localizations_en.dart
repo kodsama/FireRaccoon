@@ -4239,9 +4239,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportJson => 'Export JSON';
 
   @override
-  String get exportAndShare => 'Export & Share';
-
-  @override
   String get jumpToCurrent => 'Jump to current';
 
   @override
@@ -4680,6 +4677,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Biometric unlock was cancelled or failed.';
 
   @override
+  String get biometricTouchReader => 'Touch the fingerprint reader';
+
+  @override
   String get peopleMissingPasswordsTitle => 'Passwords required';
 
   @override
@@ -4875,6 +4875,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get backupUnavailableHere =>
       'This build has nowhere to keep a backup, so none can be taken here.';
+
+  @override
+  String get backupKeptInBrowser =>
+      'Backups are kept in this browser. Clearing its site data deletes them, so download the ones that matter.';
 
   @override
   String get backupIncomplete => 'Parts missing';

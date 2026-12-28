@@ -4270,9 +4270,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportJson => 'Exporter JSON';
 
   @override
-  String get exportAndShare => 'Exporter et partager';
-
-  @override
   String get jumpToCurrent => 'Aller à l\'entrée actuelle';
 
   @override
@@ -4720,6 +4717,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le déverrouillage biométrique a été annulé ou a échoué.';
 
   @override
+  String get biometricTouchReader =>
+      'Posez le doigt sur le lecteur d\'empreintes';
+
+  @override
   String get peopleMissingPasswordsTitle => 'Mots de passe requis';
 
   @override
@@ -4917,6 +4918,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get backupUnavailableHere =>
       'Cette version n\'a nulle part où ranger une sauvegarde, aucune ne peut être créée ici.';
+
+  @override
+  String get backupKeptInBrowser =>
+      'Les sauvegardes sont conservées dans ce navigateur. Effacer les données du site les supprime : téléchargez celles qui comptent.';
 
   @override
   String get backupIncomplete => 'Éléments manquants';

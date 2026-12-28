@@ -54,10 +54,10 @@ class DesktopCosmosLogin implements CosmosLogin {
 
     window
       ..setOnUrlRequestCallback((_) {
-        // Every navigation is a chance the cookie has appeared. False lets the
+        // Every navigation is a chance the cookie has appeared. True lets the
         // request proceed: the flow is Cosmos's to run, not ours to intercept.
         checkForCookie();
-        return false;
+        return true;
       })
       ..onClose.whenComplete(() {
         if (!completer.isCompleted) {

@@ -4092,9 +4092,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get exportJson => 'JSON をエクスポート';
 
   @override
-  String get exportAndShare => 'エクスポートして共有';
-
-  @override
   String get jumpToCurrent => '現在に移動';
 
   @override
@@ -4527,6 +4524,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get biometricUnlockFailed => '生体認証によるロック解除がキャンセルされたか失敗しました。';
 
   @override
+  String get biometricTouchReader => '指紋リーダーに触れてください';
+
+  @override
   String get peopleMissingPasswordsTitle => 'パスワードが必要です';
 
   @override
@@ -4717,6 +4717,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get backupUnavailableHere => 'このビルドにはバックアップの置き場所がないため、ここでは取れません。';
+
+  @override
+  String get backupKeptInBrowser =>
+      'バックアップはこのブラウザに保存されます。サイトデータを消去すると失われるため、大切なものはダウンロードしてください。';
 
   @override
   String get backupIncomplete => '欠けている部分があります';

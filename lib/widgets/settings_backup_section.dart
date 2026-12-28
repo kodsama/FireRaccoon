@@ -16,7 +16,7 @@ import '../models/settings_bundle.dart';
 import '../providers/data_providers.dart';
 import '../providers/people_providers.dart';
 import '../providers/settings_export_import_provider.dart';
-import '../utils/json_file_store.dart';
+import '../utils/file_type_groups.dart';
 import '../utils/settings_secrets_crypto.dart';
 import 'backup_passphrase_dialog.dart';
 import 'confirmation_dialog.dart';
@@ -82,12 +82,8 @@ class SettingsBackupSection extends ConsumerWidget {
     showInfoToast(context, l10n.settingsExportedTo(path));
   }
 
-  /// Writes a snapshot of the Firefly data itself, which the settings bundle
-  /// deliberately leaves out.
-  ///
-  /// No share sheet, unlike the settings export: this is a full financial
-  /// record, and its place is a file on disk rather than whatever the sheet
-  /// happens to offer.
+  /// Hands over a snapshot of the Firefly data itself, which the settings
+  /// bundle deliberately leaves out.
   Future<void> _exportFireflyData(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
     final api = ref.read(apiServiceProvider);
@@ -99,13 +95,13 @@ class SettingsBackupSection extends ConsumerWidget {
     try {
       final snapshot = await DataExportService(api).export();
       final timestamp = DateFormat('yyyyMMdd_HHmmss').format(DateTime.now());
-      final path = await jsonStoreDocumentsPath(
-        'fireraccoon_firefly_data_$timestamp.json',
+      // Delivered like every other export. Written to the documents directory
+      // instead, it landed where a phone never shows it, and nowhere on the web.
+      final path = await deliverExportFile(
+        fileName: 'fireraccoon_firefly_data_$timestamp.json',
+        contents: const JsonEncoder.withIndent('  ').convert(snapshot.toJson()),
       );
-      await jsonStoreWrite(
-        path,
-        const JsonEncoder.withIndent('  ').convert(snapshot.toJson()),
-      );
+      if (path == null) return;
       _log.info('Exported Firefly data snapshot: ${snapshot.counts}');
       if (!context.mounted) return;
       showInfoToast(context, l10n.fireflyDataExportedTo(path));
@@ -127,8 +123,7 @@ class SettingsBackupSection extends ConsumerWidget {
     );
     if (confirmed != true || !context.mounted) return;
 
-    const typeGroup = XTypeGroup(label: 'json', extensions: ['json']);
-    final file = await openFile(acceptedTypeGroups: [typeGroup]);
+    final file = await openFile(acceptedTypeGroups: [kJsonFiles]);
     if (file == null || !context.mounted) return;
 
     try {

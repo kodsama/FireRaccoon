@@ -2883,7 +2883,6 @@
   },
   "historyExportedAndShared": "History exported and share sheet opened",
   "exportJson": "Export JSON",
-  "exportAndShare": "Export & Share",
   "jumpToCurrent": "Jump to current",
   "historyExportSubject": "History export",
   "historyExportText": "FireRaccoon history export",
@@ -3084,6 +3083,7 @@
   "biometricUnlockReason": "Unlock FireRaccoon",
   "biometricEnableReason": "Confirm to enable biometric unlock",
   "biometricUnlockFailed": "Biometric unlock was cancelled or failed.",
+  "biometricTouchReader": "Touch the fingerprint reader",
   "peopleMissingPasswordsTitle": "Passwords required",
   "peopleMissingPasswordsMessage": "Set a password for these people before enabling login with password: {names}.",
   "@peopleMissingPasswordsMessage": {
@@ -3171,6 +3171,7 @@
   },
   "backupNone": "No backups yet",
   "backupUnavailableHere": "This build has nowhere to keep a backup, so none can be taken here.",
+  "backupKeptInBrowser": "Backups are kept in this browser. Clearing its site data deletes them, so download the ones that matter.",
   "backupIncomplete": "Parts missing",
   "backupSize": "{files} files, {kilobytes} kB",
   "@backupSize": {

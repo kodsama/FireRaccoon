@@ -9,7 +9,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fireraccoon/l10n/app_localizations.dart';
-import 'package:fireraccoon/utils/locale_formatting.dart';
 import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/locale_provider.dart';
 import 'package:fireraccoon/providers/people_providers.dart';
@@ -385,42 +384,43 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
 
-    await tester.pumpWidget(
-      await buildTestApp(
-        transactions: [
-          Transaction(
-            id: 'uncat',
-            type: 'withdrawal',
-            date: _sampleDay(4, hour: 9),
-            amount: 80,
-            description: 'Unknown shop',
-            sourceName: 'Checking',
-            destinationName: 'Shop',
-            categoryName: '',
-            currencySymbol: '€',
-            currencyCode: 'EUR',
-          ),
-        ],
-      ),
-    );
-    await tester.pumpAndSettle();
+    // Early in the month: the sample budgets stop being ahead of it by the 28th.
+    await withClock(Clock.fixed(DateTime(2026, 12, 10, 9)), () async {
+      await tester.pumpWidget(
+        await buildTestApp(
+          transactions: [
+            Transaction(
+              id: 'uncat',
+              type: 'withdrawal',
+              date: DateTime(2026, 12, 4, 9),
+              amount: 80,
+              description: 'Unknown shop',
+              sourceName: 'Checking',
+              destinationName: 'Shop',
+              categoryName: '',
+              currencySymbol: '€',
+              currencyCode: 'EUR',
+            ),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    // The sample budgets are running ahead of the month, so their note leads.
-    expect(find.text('Spending runs ahead of the month'), findsOneWidget);
-    await tester.tap(find.text('Next note, 1 of 2'));
-    await tester.pumpAndSettle();
+      // The sample budgets are running ahead of the month, so their note leads.
+      expect(find.text('Spending runs ahead of the month'), findsOneWidget);
+      await tester.tap(find.text('Next note, 1 of 2'));
+      await tester.pumpAndSettle();
 
-    // The row is dated this month, so the banner names it as this month's share.
-    final thisMonth = LocaleFormatting(const Locale('en'))
-        .formatMonthYear(DateTime.now());
-    expect(
-      find.text('1 transaction needs a category, 1 in $thisMonth.'),
-      findsOneWidget,
-    );
-    await tester.tap(find.text('Sort them now'));
-    await tester.pumpAndSettle();
+      // The row is dated this month, so the banner names it as this month's share.
+      expect(
+        find.text('1 transaction needs a category, 1 in December 2026.'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Sort them now'));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Transactions'), findsOneWidget);
+      expect(find.text('Transactions'), findsOneWidget);
+    });
   });
 
   testWidgets('the banner counts the whole ledger and names the period share', (

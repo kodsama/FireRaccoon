@@ -1,4 +1,9 @@
+// The save-dialog seam lives in file_selector's platform interface, which
+// comes in transitively with file_selector itself.
+// ignore: depend_on_referenced_packages
+import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +13,7 @@ import 'package:fireraccoon/screens/history_screen.dart';
 
 import 'package:fireraccoon/providers/view_mode_provider.dart';
 
+import '../helpers/fake_save_dialog.dart';
 import '../helpers/screen_test_app.dart';
 
 void main() {
@@ -308,12 +314,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Clear'), findsOneWidget);
     expect(find.text('Export JSON'), findsOneWidget);
-    expect(find.text('Export & Share'), findsOneWidget);
     expect(find.text('Jump to current'), findsOneWidget);
 
     await tester.tap(find.text('Jump to current'));
     await tester.pumpAndSettle();
     expect(container.read(undoHistoryProvider).entries, isNotEmpty);
+
+    // Export asks where the file goes. It used to write to the documents
+    // directory on its own, which a phone never shows and the web lacks.
+    final original = FileSelectorPlatform.instance;
+    addTearDown(() => FileSelectorPlatform.instance = original);
+    final dialog = FakeSaveDialog(null);
+    FileSelectorPlatform.instance = dialog;
+    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    await tester.tap(find.byType(PopupMenuButton<VoidCallback>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Export JSON'));
+    await tester.pumpAndSettle();
+    debugDefaultTargetPlatformOverride = null;
+    expect(dialog.suggested.single, startsWith('fireraccoon_history_'));
 
     await tester.tap(find.byType(PopupMenuButton<VoidCallback>));
     await tester.pumpAndSettle();

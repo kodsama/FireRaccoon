@@ -2107,7 +2107,6 @@
   "historyExportedTo": "历史已导出至 {path}",
   "historyExportedAndShared": "历史已导出并打开分享面板",
   "exportJson": "导出 JSON",
-  "exportAndShare": "导出并分享",
   "jumpToCurrent": "跳转到当前项",
   "historyExportSubject": "历史导出",
   "historyExportText": "FireRaccoon 历史导出",
@@ -2263,6 +2262,7 @@
   "biometricUnlockReason": "解锁 FireRaccoon",
   "biometricEnableReason": "确认以启用生物识别解锁",
   "biometricUnlockFailed": "生物识别解锁已取消或失败。",
+  "biometricTouchReader": "请触摸指纹识别器",
   "peopleMissingPasswordsTitle": "需要密码",
   "peopleMissingPasswordsMessage": "启用密码登录前，请为这些成员设置密码：{names}。",
   "hasPassword": "已设置密码",
@@ -2329,6 +2329,7 @@
   },
   "backupNone": "还没有备份",
   "backupUnavailableHere": "此版本没有存放备份的地方，因此无法在这里创建。",
+  "backupKeptInBrowser": "备份保存在此浏览器中。清除网站数据会将其删除，请下载重要的备份。",
   "backupIncomplete": "有部分缺失",
   "backupSize": "{files} 个文件，{kilobytes} kB",
   "@backupSize": {

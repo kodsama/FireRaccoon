@@ -4238,9 +4238,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get exportJson => 'Exportera JSON';
 
   @override
-  String get exportAndShare => 'Exportera och dela';
-
-  @override
   String get jumpToCurrent => 'Hoppa till aktuell';
 
   @override
@@ -4683,6 +4680,9 @@ class AppLocalizationsSv extends AppLocalizations {
       'Biometrisk upplåsning avbröts eller misslyckades.';
 
   @override
+  String get biometricTouchReader => 'Lägg fingret på fingeravtrycksläsaren';
+
+  @override
   String get peopleMissingPasswordsTitle => 'Lösenord krävs';
 
   @override
@@ -4880,6 +4880,10 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get backupUnavailableHere =>
       'Den här versionen har ingenstans att lägga en säkerhetskopia, så ingen kan tas här.';
+
+  @override
+  String get backupKeptInBrowser =>
+      'Säkerhetskopiorna sparas i den här webbläsaren. Rensas webbplatsdata försvinner de, så ladda ner dem som är viktiga.';
 
   @override
   String get backupIncomplete => 'Delar saknas';

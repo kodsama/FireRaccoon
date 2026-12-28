@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_secure_storage/test/test_flutter_secure_storage_platform.dart';
 import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage_platform_interface.dart';
 import 'package:fireraccoon/providers/agent_keys_provider.dart';
@@ -129,6 +130,61 @@ void main() {
       (await container.read(agentKeysProvider.future)).single.lastUsedAt,
       at,
     );
+  });
+
+  test('on iOS the server closes with the app and returns with it', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    final container = ProviderContainer(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        authProvider.overrideWith(
+          () => StaticAuthNotifier(
+            AuthSettings(
+              serverUrl: 'https://firefly.test',
+              apiToken: 'token',
+              isHydrated: true,
+            ),
+          ),
+        ),
+        peopleProvider.overrideWith(
+          () => StaticPeopleNotifier([testPerson('p1', 'Ada')]),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    await container.read(agentKeysProvider.future);
+    await container.read(agentKeysProvider.notifier).issue('Agent');
+    final service = container.read(mcpServiceProvider);
+    Future<void> until(bool Function() done) async {
+      for (var i = 0; i < 200 && !done(); i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 25));
+      }
+    }
+
+    void enter(List<AppLifecycleState> states) =>
+        states.forEach(WidgetsBinding.instance.handleAppLifecycleStateChanged);
+
+    await until(() => service.running);
+    expect(service.running, isTrue, reason: service.error);
+
+    // iOS takes the socket of a suspended app, so a server left standing would
+    // still read as running and answer nobody.
+    enter([
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ]);
+    await until(() => !service.running);
+    expect(service.running, isFalse);
+
+    enter([
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]);
+    await until(() => service.running);
+    expect(service.running, isTrue, reason: service.error);
+    await service.stop();
   });
 
   test('mcpServiceProvider stops when auth becomes invalid', () async {

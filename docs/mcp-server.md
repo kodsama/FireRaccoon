@@ -8,7 +8,7 @@ Package: `packages/mcp` · Binary: `fireraccoon_mcp`
 
 Agents authenticate with a **FireRaccoon agent key**, not a Firefly III token. Issue one in Settings under MCP. Its owner can read it back later, so a mislaid key does not force a reissue, and it can be revoked at any time.
 
-Keys live where the Firefly PAT already does: the platform keychain on desktop and Android, the sealed `DATA_DIR` on a server. Both already hold a secret granting strictly more than any agent key, so keeping the key readable there adds no exposure that was not already present. Key material never leaves through a settings export.
+Keys live where the Firefly PAT already does: the platform keychain in an installed app, the sealed `DATA_DIR` on a server. Both already hold a secret granting strictly more than any agent key, so keeping the key readable there adds no exposure that was not already present. Key material never leaves through a settings export.
 
 A key acts as the person who created it. Its role decides what the agent can do:
 
@@ -43,7 +43,7 @@ dart run fireraccoon_mcp schema
 
 The standalone binary runs against a **server-mode** FireRaccoon. It exchanges the key at `/api/me`, then sends every Firefly call through the BFF proxy at `/api/firefly`, so the Firefly PAT never enters the MCP process. On `--tcp`, each connection's own key becomes its Firefly bearer, leaving the backend as the authority on what that key may do.
 
-The desktop and Android apps run their own MCP server on TCP and does not use this binary. There, all agents share the app's saved Firefly connection and the key decides only which tools they may call.
+The desktop, Android and iOS apps run their own MCP server on TCP and do not use this binary. There, all agents share the app's saved Firefly connection and the key decides only which tools they may call.
 
 See also [`openapi.yaml`](../openapi.yaml) and [`AGENTS.md`](../AGENTS.md) at the repo root.
 
@@ -88,9 +88,9 @@ A ready-to-copy config lives at [`docs/mcp-client-config.json`](mcp-client-confi
 
 Adjust paths to your clone location.
 
-## Connecting to the desktop or Android app
+## Connecting to an installed app
 
-The app binds a free port in the dynamic range (49152–65525 by default) on localhost and shows it in Settings under MCP. On Android only clients on the same phone reach it, and only while FireRaccoon runs; Android may stop it once the app is in the background. Clients present their key on `initialize`:
+The app binds a free port in the dynamic range (49152–65525 by default) on localhost and shows it in Settings under MCP. On a phone or tablet only clients on the same device reach it, and only while FireRaccoon runs. Android may stop it once the app is in the background. iOS always does: the server closes when the app leaves the screen and returns on the same port when it comes back, so on an iPad keep the two side by side. Clients present their key on `initialize`:
 
 ```json
 {

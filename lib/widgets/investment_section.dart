@@ -9,6 +9,7 @@ import '../utils/app_feedback.dart';
 import '../l10n/l10n_extensions.dart';
 import '../providers/investment_providers.dart';
 import '../theme/app_theme.dart';
+import '../utils/file_type_groups.dart';
 import '../utils/locale_formatting.dart';
 import 'revalue_dialog.dart';
 
@@ -82,8 +83,7 @@ class InvestmentSection extends ConsumerWidget {
 
   Future<void> _import(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
-    const csv = XTypeGroup(label: 'csv', extensions: ['csv']);
-    final file = await openFile(acceptedTypeGroups: [csv]);
+    final file = await openFile(acceptedTypeGroups: [kCsvFiles]);
     if (file == null || !context.mounted) return;
 
     final AvanzaHoldings holdings;

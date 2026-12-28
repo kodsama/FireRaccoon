@@ -4083,9 +4083,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exportJson => '导出 JSON';
 
   @override
-  String get exportAndShare => '导出并分享';
-
-  @override
   String get jumpToCurrent => '跳转到当前项';
 
   @override
@@ -4515,6 +4512,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get biometricUnlockFailed => '生物识别解锁已取消或失败。';
 
   @override
+  String get biometricTouchReader => '请触摸指纹识别器';
+
+  @override
   String get peopleMissingPasswordsTitle => '需要密码';
 
   @override
@@ -4704,6 +4704,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backupUnavailableHere => '此版本没有存放备份的地方，因此无法在这里创建。';
+
+  @override
+  String get backupKeptInBrowser => '备份保存在此浏览器中。清除网站数据会将其删除，请下载重要的备份。';
 
   @override
   String get backupIncomplete => '有部分缺失';

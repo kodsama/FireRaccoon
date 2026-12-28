@@ -74,6 +74,10 @@ jobs:
         # what it asserts.
         run: flutter test --coverage --timeout 3x
 
+      - name: Test browser storage in Chrome
+        # IndexedDB has no stand-in on the VM, so the run above skips this one.
+        run: flutter test --platform chrome test/store/browser_backup_store_test.dart
+
       - name: Coverage gate
         run: |
           sudo apt-get update && sudo apt-get install -y lcov

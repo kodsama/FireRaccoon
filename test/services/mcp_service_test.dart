@@ -240,7 +240,7 @@ Map<String, Object?> _fireraccoonBlock(Map<String, Object?> response) {
 }
 
 void main() {
-  test('the server runs on Android and the desktops, not on iOS', () {
+  test('the server runs on every installed app', () {
     addTearDown(() => debugDefaultTargetPlatformOverride = null);
     final supported = {
       for (final platform in TargetPlatform.values)
@@ -251,8 +251,8 @@ void main() {
     };
     expect(supported, {
       TargetPlatform.android: true,
-      TargetPlatform.fuchsia: false,
-      TargetPlatform.iOS: false,
+      TargetPlatform.fuchsia: true,
+      TargetPlatform.iOS: true,
       TargetPlatform.linux: true,
       TargetPlatform.macOS: true,
       TargetPlatform.windows: true,
@@ -313,6 +313,34 @@ void main() {
     await service.stop();
     expect(service.running, isFalse);
     expect(service.port, isNull);
+  });
+
+  test('a start asked for during a stop still happens', () async {
+    final service = McpService();
+    addTearDown(service.stop);
+    final issued = _issue();
+    Future<void> sync() => service.sync(
+      fireflyUrl: _url,
+      fireflyToken: _token,
+      agentKeys: [issued.record],
+      people: _people,
+      basePort: 18980,
+    );
+
+    await sync();
+    await _waitUntil(() => service.running || service.error != null);
+    final port = service.port;
+
+    // An iPhone app left and reopened at once: the second call arrives while
+    // the first is still waiting for the socket to close.
+    final stopping = service.stop();
+    await sync();
+    await stopping;
+    await _waitUntil(() => service.running || service.error != null);
+
+    expect(service.error, isNull, reason: service.error);
+    expect(service.running, isTrue);
+    expect(service.port, port);
   });
 
   test('an issued key authenticates and reports its account', () async {

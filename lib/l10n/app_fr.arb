@@ -2107,7 +2107,6 @@
   "historyExportedTo": "Historique exporté vers {path}",
   "historyExportedAndShared": "Historique exporté et feuille de partage ouverte",
   "exportJson": "Exporter JSON",
-  "exportAndShare": "Exporter et partager",
   "jumpToCurrent": "Aller à l'entrée actuelle",
   "historyExportSubject": "Export de l'historique",
   "historyExportText": "Export historique FireRaccoon",
@@ -2263,6 +2262,7 @@
   "biometricUnlockReason": "Déverrouiller FireRaccoon",
   "biometricEnableReason": "Confirmez pour activer le déverrouillage biométrique",
   "biometricUnlockFailed": "Le déverrouillage biométrique a été annulé ou a échoué.",
+  "biometricTouchReader": "Posez le doigt sur le lecteur d'empreintes",
   "peopleMissingPasswordsTitle": "Mots de passe requis",
   "peopleMissingPasswordsMessage": "Définissez un mot de passe pour ces personnes avant d'activer la connexion par mot de passe : {names}.",
   "hasPassword": "Mot de passe défini",
@@ -2329,6 +2329,7 @@
   },
   "backupNone": "Aucune sauvegarde",
   "backupUnavailableHere": "Cette version n'a nulle part où ranger une sauvegarde, aucune ne peut être créée ici.",
+  "backupKeptInBrowser": "Les sauvegardes sont conservées dans ce navigateur. Effacer les données du site les supprime : téléchargez celles qui comptent.",
   "backupIncomplete": "Éléments manquants",
   "backupSize": "{files} fichiers, {kilobytes} ko",
   "@backupSize": {

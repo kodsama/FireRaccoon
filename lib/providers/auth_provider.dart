@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter/foundation.dart' show kIsWeb, visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -490,7 +490,7 @@ class AuthNotifier extends Notifier<AuthSettings> {
     _log.info('Starting OAuth authentication flow');
     final authorizationEndpoint = Uri.parse('$baseUrl/oauth/authorize');
     final tokenEndpoint = Uri.parse('$baseUrl/oauth/token');
-    final redirectUrl = Uri.parse('fireraccoon://oauth-callback');
+    final redirectUrl = oauthRedirectUrl();
 
     final grant = oauth2.AuthorizationCodeGrant(
       clientId,
@@ -502,7 +502,7 @@ class AuthNotifier extends Notifier<AuthSettings> {
 
     final result = await FlutterWebAuth2.authenticate(
       url: authorizationUrl.toString(),
-      callbackUrlScheme: 'fireraccoon',
+      callbackUrlScheme: kOAuthCallbackScheme,
     );
 
     final client = await grant.handleAuthorizationResponse(
@@ -550,6 +550,19 @@ class AuthNotifier extends Notifier<AuthSettings> {
     );
   }
 }
+
+/// Scheme an installed app is called back on. iOS and macOS declare it in
+/// Info.plist, Android in its manifest.
+const kOAuthCallbackScheme = 'fireraccoon';
+
+/// Where Firefly III sends the browser after an OAuth sign-in, and so the
+/// redirect URI its OAuth client has to be registered with.
+///
+/// A web page cannot be opened through a scheme of its own, so there it is
+/// `auth.html` beside the app, which hands the answer to the waiting tab.
+Uri oauthRedirectUrl({bool isWeb = kIsWeb, Uri? base}) => isWeb
+    ? (base ?? Uri.base).resolve('auth.html')
+    : Uri.parse('$kOAuthCallbackScheme://oauth-callback');
 
 final authProvider = NotifierProvider<AuthNotifier, AuthSettings>(
   () => AuthNotifier(),

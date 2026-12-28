@@ -2107,7 +2107,6 @@
   "historyExportedTo": "Historik exporterad till {path}",
   "historyExportedAndShared": "Historik exporterad och delningsvy öppnad",
   "exportJson": "Exportera JSON",
-  "exportAndShare": "Exportera och dela",
   "jumpToCurrent": "Hoppa till aktuell",
   "historyExportSubject": "Historikexport",
   "historyExportText": "FireRaccoon-historikexport",
@@ -2263,6 +2262,7 @@
   "biometricUnlockReason": "Lås upp FireRaccoon",
   "biometricEnableReason": "Bekräfta för att aktivera biometrisk upplåsning",
   "biometricUnlockFailed": "Biometrisk upplåsning avbröts eller misslyckades.",
+  "biometricTouchReader": "Lägg fingret på fingeravtrycksläsaren",
   "peopleMissingPasswordsTitle": "Lösenord krävs",
   "peopleMissingPasswordsMessage": "Ange ett lösenord för dessa personer innan du aktiverar inloggning med lösenord: {names}.",
   "hasPassword": "Lösenord angivet",
@@ -2329,6 +2329,7 @@
   },
   "backupNone": "Inga säkerhetskopior än",
   "backupUnavailableHere": "Den här versionen har ingenstans att lägga en säkerhetskopia, så ingen kan tas här.",
+  "backupKeptInBrowser": "Säkerhetskopiorna sparas i den här webbläsaren. Rensas webbplatsdata försvinner de, så ladda ner dem som är viktiga.",
   "backupIncomplete": "Delar saknas",
   "backupSize": "{files} filer, {kilobytes} kB",
   "@backupSize": {

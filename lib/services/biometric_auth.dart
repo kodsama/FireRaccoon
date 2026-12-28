@@ -10,11 +10,17 @@ abstract class BiometricAuth {
   /// Prompts the system biometric / device-credential UI.
   /// Returns `true` on success, `false` when the user cancels or auth fails
   /// without throwing.
-  Future<bool> authenticate({required String localizedReason});
+  ///
+  /// [enrolling] is for the prompt that turns biometric unlock on. A browser
+  /// has to set something up then that every later unlock asks for.
+  Future<bool> authenticate({
+    required String localizedReason,
+    bool enrolling = false,
+  });
 }
 
-/// Production implementation. Unavailable platforms (web, missing hardware)
-/// report false rather than crashing the UI.
+/// Production implementation. A device without the hardware reports false rather
+/// than crashing the UI.
 class LocalBiometricAuth implements BiometricAuth {
   LocalBiometricAuth({LocalAuthenticationFactory? factory})
     : _factory = factory ?? defaultLocalAuthenticationFactory;
@@ -32,7 +38,10 @@ class LocalBiometricAuth implements BiometricAuth {
   }
 
   @override
-  Future<bool> authenticate({required String localizedReason}) async {
+  Future<bool> authenticate({
+    required String localizedReason,
+    bool enrolling = false,
+  }) async {
     try {
       final auth = _factory();
       final available =
@@ -44,6 +53,7 @@ class LocalBiometricAuth implements BiometricAuth {
         localizedReason: localizedReason,
         biometricOnly: false,
         persistAcrossBackgrounding: true,
+        enrolling: enrolling,
       );
     } on Object {
       return false;

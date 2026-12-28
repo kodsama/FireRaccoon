@@ -44,6 +44,19 @@ flutter run -d macos
 
 **Other platforms:** use `flutter devices` to list available targets, then `flutter run -d <device-id>`.
 
+### Where platforms differ
+
+Every feature is on every platform. These work differently, because the
+platform leaves no other way:
+
+| Feature | Difference |
+|---------|------------|
+| MCP server | A browser cannot listen on a port. A server deployment answers agents instead; a standalone web build has none. On iOS it runs only while the app is on screen |
+| OAuth sign-in | In a browser, only where FireRaccoon and Firefly III share an origin |
+| Cosmos SSO | Nothing to sign in to in a browser, which already holds the Cosmos session |
+| Biometric unlock | A passkey in a browser, over https or on localhost. On Linux a fingerprint only, through `fprintd` |
+| Exports | Save dialog on desktop, share sheet on a phone, download in a browser |
+
 ## 4. Full stack with Docker Compose
 
 **App only** (Firefly already elsewhere):

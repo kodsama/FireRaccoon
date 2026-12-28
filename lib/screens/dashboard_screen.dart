@@ -266,7 +266,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
               ref.watch(uncategorisedLedgerProvider).asData?.value ?? const [],
           piggyBanks: ref.watch(piggyBanksProvider).asData?.value ?? const [],
           budgets: ref.watch(budgetsProvider).asData?.value ?? const [],
-          reference: DateTime.now(),
+          reference: clock.now(),
           period: period.range,
           topUps: ref.watch(topUpNeedsProvider),
         ).notes;

@@ -7210,12 +7210,6 @@ abstract class AppLocalizations {
   /// **'Export JSON'**
   String get exportJson;
 
-  /// No description provided for @exportAndShare.
-  ///
-  /// In en, this message translates to:
-  /// **'Export & Share'**
-  String get exportAndShare;
-
   /// No description provided for @jumpToCurrent.
   ///
   /// In en, this message translates to:
@@ -8020,6 +8014,12 @@ abstract class AppLocalizations {
   /// **'Biometric unlock was cancelled or failed.'**
   String get biometricUnlockFailed;
 
+  /// No description provided for @biometricTouchReader.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch the fingerprint reader'**
+  String get biometricTouchReader;
+
   /// No description provided for @peopleMissingPasswordsTitle.
   ///
   /// In en, this message translates to:
@@ -8373,6 +8373,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This build has nowhere to keep a backup, so none can be taken here.'**
   String get backupUnavailableHere;
+
+  /// No description provided for @backupKeptInBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups are kept in this browser. Clearing its site data deletes them, so download the ones that matter.'**
+  String get backupKeptInBrowser;
 
   /// No description provided for @backupIncomplete.
   ///

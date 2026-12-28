@@ -9,6 +9,7 @@ import '../providers/people_providers.dart';
 import '../providers/server_session_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/auth_card.dart';
+import '../widgets/fingerprint_hint.dart';
 import '../widgets/person_avatar.dart';
 import '../widgets/person_password_dialog.dart';
 
@@ -63,7 +64,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         .isAvailable;
     if (!mounted) return;
     setState(() => _biometricsAvailable = available);
-    if (available && state.canUnlockWithBiometrics) {
+    // Not unasked on Linux. No system prompt comes up there to cancel, and the
+    // password field stays shut for as long as the reader is waited on.
+    if (available &&
+        state.canUnlockWithBiometrics &&
+        !biometricPromptIsSilent) {
       await _unlockWithBiometrics();
     }
   }
@@ -111,6 +116,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _unlockWithBiometrics() async {
     final l10n = context.l10n;
+    showFingerprintHint(context);
     setState(() {
       _isSubmitting = true;
       _error = null;

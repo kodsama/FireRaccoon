@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../deployment/deployment_providers.dart';
+import '../store/browser_backup_store.dart';
 import 'data_providers.dart';
 import 'server_session_provider.dart';
 
@@ -19,8 +20,7 @@ final backupsDirectoryProvider = Provider<String?>((ref) => null);
 ///
 /// Server mode reaches the sealed DATA_DIR over HTTP, so every client of one
 /// server sees the same backups. Local mode writes files beside the app's own
-/// data. The web build in local mode has neither, and says so rather than
-/// offering a button that writes nothing.
+/// data, and a web build with no server uses the browser's storage.
 final backupStoreProvider = Provider<BackupStore?>((ref) {
   if (ref.watch(deploymentConfigProvider).isServer) {
     final session = ref.watch(serverSessionProvider.notifier);
@@ -33,7 +33,7 @@ final backupStoreProvider = Provider<BackupStore?>((ref) {
     );
   }
   final directory = ref.watch(backupsDirectoryProvider);
-  if (directory == null || directory.isEmpty) return null;
+  if (directory == null || directory.isEmpty) return openBrowserBackupStore();
   return FileBackupStore(directory);
 });
 

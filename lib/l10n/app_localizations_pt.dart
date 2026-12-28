@@ -4256,9 +4256,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get exportJson => 'Exportar JSON';
 
   @override
-  String get exportAndShare => 'Exportar e partilhar';
-
-  @override
   String get jumpToCurrent => 'Ir para a entrada atual';
 
   @override
@@ -4701,6 +4698,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'O desbloqueio biométrico foi cancelado ou falhou.';
 
   @override
+  String get biometricTouchReader => 'Toque no leitor de impressões digitais';
+
+  @override
   String get peopleMissingPasswordsTitle => 'Senhas em falta';
 
   @override
@@ -4898,6 +4898,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get backupUnavailableHere =>
       'Esta versão não tem onde guardar uma cópia de segurança, por isso não é possível criar nenhuma aqui.';
+
+  @override
+  String get backupKeptInBrowser =>
+      'As cópias de segurança ficam neste navegador. Limpar os dados do site apaga-as, por isso descarregue as que interessam.';
 
   @override
   String get backupIncomplete => 'Faltam partes';

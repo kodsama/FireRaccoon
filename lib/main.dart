@@ -1,6 +1,8 @@
 // coverage:ignore-file — app bootstrap shell
 import 'dart:ui';
 
+import 'package:desktop_webview_window/desktop_webview_window.dart'
+    show runWebViewTitleBarWidget;
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
@@ -28,7 +30,11 @@ import 'store/secure_storage.dart';
 import 'theme/app_theme.dart';
 import 'widgets/app_text_scale.dart';
 
-Future<void> main() async {
+Future<void> main(List<String> args) async {
+  // On Windows and Linux a sign-in window draws its title bar with a second
+  // engine, which starts here as well. Unanswered, it booted the whole app
+  // again inside that strip, MCP server included.
+  if (runWebViewTitleBarWidget(args)) return;
   WidgetsFlutterBinding.ensureInitialized();
   _configureLogging();
   // Dates can be written in a locale the interface is not translated into, and

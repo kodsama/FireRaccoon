@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'agent_keys_provider.dart';
@@ -15,6 +17,7 @@ final mcpServiceProvider = Provider<McpService>((ref) {
   // listeners below, and apply() would then stop a service that is already
   // gone, which a ChangeNotifier asserts on.
   var disposed = false;
+  var suspended = false;
   ref.onDispose(() {
     disposed = true;
     service.dispose();
@@ -30,7 +33,7 @@ final mcpServiceProvider = Provider<McpService>((ref) {
   // re-synced whenever the connection, the keys, or the people behind them
   // change. sync() restarts only when something it captured actually moved.
   void apply() {
-    if (disposed || !mcpServerSupported) return;
+    if (disposed || suspended || !mcpServerSupported) return;
     final auth = ref.read(authProvider);
     if (!auth.isValid) {
       service.stop();
@@ -56,6 +59,23 @@ final mcpServiceProvider = Provider<McpService>((ref) {
       proxyCookie: ref.read(cosmosSessionProvider)?.cookieHeader,
       basePort: ref.read(mcpBasePortProvider),
     );
+  }
+
+  // iOS takes the listening socket away from an app it suspends, which left a
+  // server that read as running and answered nobody. Closed on the way out and
+  // opened on the way back, it returns on the port clients are configured with.
+  if (defaultTargetPlatform == TargetPlatform.iOS) {
+    final lifecycle = AppLifecycleListener(
+      onPause: () {
+        suspended = true;
+        service.stop();
+      },
+      onResume: () {
+        suspended = false;
+        apply();
+      },
+    );
+    ref.onDispose(lifecycle.dispose);
   }
 
   ref.listen(authProvider, (_, _) => apply(), fireImmediately: true);

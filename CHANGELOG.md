@@ -9,9 +9,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- The Android app runs the MCP server too, on localhost like the desktop
-  apps, so an agent on the same phone can connect with an agent key from
-  Settings.
+- The Android and iOS apps run the MCP server too, on localhost like the
+  desktop apps, so an agent on the same device can connect with an agent key
+  from Settings. On iOS it runs while the app is on screen.
+- Firefly backups work in a web build with no server behind it. They are kept
+  in the browser and can be downloaded.
+- Biometric unlock works in a browser, through a passkey, and on Linux, with a
+  finger enrolled in the desktop's settings.
+- OAuth sign-in works in a browser when FireRaccoon and Firefly III share an
+  origin.
+
+### Changed
+
+- The splash screen on phones shows the raccoon, bigger, on the app's own
+  background. Android 12 and later no longer put a white circle behind it.
+- History has one export button. It opens a save dialog on a desktop, the
+  share sheet on a phone, and downloads in a browser.
+
+### Fixed
+
+- On iOS, importing settings, a bank statement or holdings and picking a
+  profile photo did nothing: the file picker was refused before it opened.
+- On Android, OAuth sign-in never came back to the app.
+- "Back up Firefly data" and the history export reported a file that a phone
+  never shows and a browser never wrote. Both now go where the person chooses.
+- On Windows and Linux, the OAuth sign-in window started a second copy of
+  FireRaccoon in its title bar, MCP server included. The Cosmos window on Linux
+  did the same.
+- A biometric unlock that cannot be turned on says so instead of leaving the
+  switch where it was.
 
 ## [0.22.0] - 2026-12-17
 

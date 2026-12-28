@@ -13,6 +13,7 @@ import '../providers/undo_history_provider.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../utils/app_feedback.dart';
+import '../utils/file_type_groups.dart';
 import '../utils/locale_formatting.dart';
 import '../utils/xlsx_table.dart';
 import 'transaction_entity_card.dart';
@@ -28,11 +29,6 @@ Future<bool?> showStatementImportDialog({
     builder: (_) => _StatementImportDialog(initialAccount: account),
   );
 }
-
-const _exportTypeGroup = XTypeGroup(
-  label: 'Bank export',
-  extensions: ['csv', 'xlsx'],
-);
 
 /// Days before the first line the history reaches, so the payment a line
 /// resembles is found even when it was a year ago.
@@ -92,7 +88,7 @@ class _StatementImportDialogState
   }
 
   Future<void> _chooseFile() async {
-    final file = await openFile(acceptedTypeGroups: [_exportTypeGroup]);
+    final file = await openFile(acceptedTypeGroups: [kBankExportFiles]);
     if (file == null) return;
     final bytes = await file.readAsBytes();
     final isWorkbook = file.name.toLowerCase().endsWith('.xlsx');
