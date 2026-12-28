@@ -163,15 +163,16 @@ class _TransactionsExpandedPanelState
         children: [
           Icon(LucideIcons.arrowLeftRight, size: 14, color: colors.text3),
           const SizedBox(width: 8),
-          Text(
-            count == null ? '' : fun.transactionsCount(count),
-            style: TextStyle(
-              color: colors.text3,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
+          Expanded(
+            child: Text(
+              count == null ? '' : fun.transactionsCount(count),
+              style: TextStyle(
+                color: colors.text3,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
-          const Spacer(),
           if (widget.onRefresh != null)
             Tooltip(
               message: l10n.refreshFromFirefly,

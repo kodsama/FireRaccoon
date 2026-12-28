@@ -15,6 +15,7 @@ import '../router/route_query.dart';
 import '../router/transactions_route.dart';
 import '../theme/app_theme.dart';
 import '../utils/app_feedback.dart';
+import '../utils/layout_breakpoints.dart';
 import '../utils/locale_formatting.dart';
 import '../widgets/category_detail_panel.dart';
 import '../widgets/emergency_settings_section.dart';
@@ -251,7 +252,7 @@ class _CategoryMasterState extends ConsumerState<_CategoryMaster> {
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     final roomy = ref.watch(viewModeProvider) == ViewMode.standard;
-    final wide = roomy && width >= 900;
+    final wide = roomy && width >= kCategoriesSidePanelBreakpoint;
     final now = clock.now();
     final flows = categoryFlowsFor(widget.transactions, now);
     final table = CategoryTable(

@@ -9,14 +9,17 @@ import '../models/side_menu_config.dart';
 import '../providers/data_providers.dart';
 import '../providers/dashboard_stats_providers.dart';
 import '../providers/phone_tab_pin_provider.dart';
+import '../providers/side_menu_config_provider.dart';
 import '../providers/theme_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
 import '../widgets/fun_decorated_surface.dart';
+import '../widgets/sidebar_footer.dart';
 import '../widgets/theme_style_picker.dart';
 
 /// The phone's More page: every destination the tab bar does not hold, each
-/// with a line of its current state, plus the accent quick switch.
+/// with a line of its current state, what the sidebar's footer shows, and the
+/// accent quick switch.
 class MoreScreen extends ConsumerWidget {
   const MoreScreen({super.key});
 
@@ -32,7 +35,13 @@ class MoreScreen extends ConsumerWidget {
     String money(double amount) =>
         format.formatMoney(amount, currency, decimalDigits: 0);
 
-    final pinned = ref.watch(phoneTabPinProvider);
+    final destinations = phoneDestinationsFor(
+      ref.watch(sideMenuConfigProvider),
+    );
+    final pinned = pinnedPhoneDestination(
+      destinations,
+      ref.watch(phoneTabPinProvider),
+    );
     final netWorth = ref.watch(netWorthBreakdownProvider);
     final outlook = ref.watch(ninetyDayOutlookProvider);
     final health = ref.watch(budgetHealthProvider);
@@ -67,8 +76,8 @@ class MoreScreen extends ConsumerWidget {
     };
 
     final tiles = [
-      for (final destination in kPhoneDestinations)
-        if (destination.id != pinned) destination,
+      for (final destination in destinations)
+        if (destination.id != pinned.id) destination,
     ];
 
     return ListView(
@@ -136,6 +145,8 @@ class MoreScreen extends ConsumerWidget {
             ),
           ),
         const SizedBox(height: 6),
+        const SidebarNetWorthCard(),
+        const SidebarProfileRow(isExpanded: true),
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(

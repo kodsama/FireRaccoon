@@ -1,3 +1,12 @@
+import 'dart:math';
+
+// The save and open dialog seam, which comes in with file_selector.
+// ignore: depend_on_referenced_packages
+import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
+import 'package:flutter/services.dart';
+import 'package:image/image.dart' as img;
+import 'package:image_picker_android/image_picker_android.dart';
+import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -137,4 +146,126 @@ void main() {
 
     expect(find.text('Add Person'), findsOneWidget);
   });
+
+  testWidgets(
+    'a phone takes the profile photo from the photo library, re-encoded',
+    (tester) async {
+      final library = _FakeLibrary(_noisyPng());
+      ImagePickerPlatform.instance = library;
+      await pumpDialog(tester);
+
+      await tester.tap(find.text('Upload photo'));
+      // The cropper spins until the engine has decoded, so it never settles.
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(library.sources, [ImageSource.gallery]);
+      // Without a size or a quality the picker may hand back the HEIC itself.
+      final asked = library.options.single;
+      expect(asked.maxWidth, isNotNull);
+      expect(asked.maxHeight, isNotNull);
+      expect(asked.imageQuality, lessThan(100));
+      expect(asked.requestFullMetadata, isFalse);
+      expect(find.byType(Dialog), findsNWidgets(2), reason: 'the cropper');
+    },
+    variant: const TargetPlatformVariant({
+      TargetPlatform.iOS,
+      TargetPlatform.android,
+    }),
+  );
+
+  testWidgets('Android opens its photo picker, not a file chooser', (
+    tester,
+  ) async {
+    final library = _FakeAndroidLibrary();
+    ImagePickerPlatform.instance = library;
+    await pumpDialog(tester);
+
+    await tester.tap(find.text('Upload photo'));
+    await tester.pumpAndSettle();
+
+    expect(library.useAndroidPhotoPicker, isTrue);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+  testWidgets('a photo the library cannot hand over says so', (tester) async {
+    ImagePickerPlatform.instance = _FakeLibrary(null);
+    await pumpDialog(tester);
+
+    await tester.tap(find.text('Upload photo'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.textContaining('Could not read image'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpAndSettle(const Duration(seconds: 10));
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+  testWidgets('a desktop picks the profile photo as a file', (tester) async {
+    final library = _FakeLibrary(null);
+    ImagePickerPlatform.instance = library;
+    final original = FileSelectorPlatform.instance;
+    addTearDown(() => FileSelectorPlatform.instance = original);
+    final dialog = _FakeOpenDialog();
+    FileSelectorPlatform.instance = dialog;
+    await pumpDialog(tester);
+
+    await tester.tap(find.text('Upload photo'));
+    await tester.pumpAndSettle();
+
+    expect(dialog.opened, 1);
+    expect(library.sources, isEmpty);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
+}
+
+/// The photo library. Null [picked] stands for a photo it fails to hand over.
+class _FakeLibrary extends ImagePickerPlatform {
+  _FakeLibrary(this.picked);
+
+  final Uint8List? picked;
+  final sources = <ImageSource>[];
+  final options = <ImagePickerOptions>[];
+
+  @override
+  Future<XFile?> getImageFromSource({
+    required ImageSource source,
+    ImagePickerOptions options = const ImagePickerOptions(),
+  }) async {
+    sources.add(source);
+    this.options.add(options);
+    final bytes = picked;
+    if (bytes == null) throw PlatformException(code: 'invalid_image');
+    return XFile.fromData(bytes, mimeType: 'image/png');
+  }
+}
+
+class _FakeAndroidLibrary extends ImagePickerAndroid {
+  @override
+  Future<XFile?> getImageFromSource({
+    required ImageSource source,
+    ImagePickerOptions options = const ImagePickerOptions(),
+  }) async => null;
+}
+
+class _FakeOpenDialog extends FileSelectorPlatform {
+  int opened = 0;
+
+  @override
+  Future<XFile?> openFile({
+    List<XTypeGroup>? acceptedTypeGroups,
+    String? initialDirectory,
+    String? confirmButtonText,
+  }) async {
+    opened++;
+    return null;
+  }
+}
+
+/// Noise, so the PNG stays over the smallest upload the dialog takes.
+Uint8List _noisyPng() {
+  final random = Random(1);
+  final image = img.Image(width: 96, height: 96);
+  for (final pixel in image) {
+    pixel.setRgb(random.nextInt(256), random.nextInt(256), random.nextInt(256));
+  }
+  return Uint8List.fromList(img.encodePng(image));
 }

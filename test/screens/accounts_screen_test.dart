@@ -1,17 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:go_router/go_router.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
+import 'package:fireraccoon/models/people_models.dart';
 import 'package:fireraccoon/providers/data_providers.dart';
+import 'package:fireraccoon/providers/people_providers.dart';
 import 'package:fireraccoon/providers/view_mode_provider.dart';
 import 'package:fireraccoon/screens/accounts_screen.dart';
 import 'package:fireraccoon/widgets/expandable_entity_shell.dart';
+import 'package:fireraccoon/widgets/investment_section.dart';
 import 'package:fireraccoon/widgets/view_mode_switch.dart';
 import 'package:fireraccoon/utils/locale_formatting.dart';
 
 import '../helpers/mock_firefly_service.dart';
 import '../helpers/screen_test_app.dart';
+import '../helpers/static_people_notifier.dart';
 import '../helpers/test_data.dart';
 
 void main() {
@@ -397,6 +402,157 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('accounts-detail-panel')), findsNothing);
+  });
+
+  Future<void> openDetailsSheet(
+    WidgetTester tester, {
+    required Size size,
+    double textScale = 1,
+    String account = 'Checking',
+    FakeFireflyService? service,
+    List<Override> overrides = const [],
+  }) async {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    tester.platformDispatcher.textScaleFactorTestValue = textScale;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const AccountsScreen(),
+        initialLocation: '/accounts?account=$account',
+        viewMode: ViewMode.compact,
+        fireflyService: service,
+        extraOverrides: overrides,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Account details'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Account details'));
+    await tester.pumpAndSettle();
+  }
+
+  final sheet = find.byKey(const ValueKey('accounts-detail-panel'));
+
+  for (final size in const [Size(360, 740), Size(800, 1000)]) {
+    for (final scale in const [1.0, 2.0]) {
+      testWidgets(
+        'account details open in a sheet at ${size.width}, text x$scale',
+        (tester) async {
+          await openDetailsSheet(tester, size: size, textScale: scale);
+
+          expect(sheet, findsOneWidget);
+          for (final label in ['Enter a balance to compare', 'View all']) {
+            expect(
+              find.descendant(of: sheet, matching: find.text(label)),
+              findsOneWidget,
+              reason: label,
+            );
+          }
+          expect(tester.takeException(), isNull);
+        },
+      );
+    }
+  }
+
+  testWidgets('an investment account keeps its holdings import in the sheet', (
+    tester,
+  ) async {
+    final broker = Account(
+      id: '9',
+      name: 'Broker',
+      type: 'asset',
+      role: 'investmentAsset',
+      currentBalance: 12345,
+      currencySymbol: '€',
+      currencyCode: 'EUR',
+    );
+    await openDetailsSheet(
+      tester,
+      size: const Size(360, 740),
+      textScale: 2,
+      account: 'Broker',
+      service: FakeFireflyService(accounts: [broker]),
+    );
+
+    expect(
+      find.descendant(of: sheet, matching: find.byType(InvestmentSection)),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('leaving for the transactions list closes the sheet', (
+    tester,
+  ) async {
+    await openDetailsSheet(tester, size: const Size(800, 1000));
+
+    await tester.ensureVisible(find.text('View all'));
+    await tester.tap(find.text('View all'));
+    await tester.pumpAndSettle();
+
+    expect(sheet, findsNothing);
+    final uri = GoRouterState.of(tester.element(find.byType(AccountsScreen)))
+        .uri;
+    expect(uri.path, '/transactions');
+    expect(uri.queryParameters['account'], 'Checking');
+  });
+
+  testWidgets('deleting from the sheet closes it and asks first', (
+    tester,
+  ) async {
+    await openDetailsSheet(tester, size: const Size(800, 1000));
+
+    final delete = find.descendant(of: sheet, matching: find.text('Delete'));
+    await tester.ensureVisible(delete);
+    await tester.tap(delete);
+    await tester.pumpAndSettle();
+
+    expect(sheet, findsNothing);
+    expect(
+      find.textContaining('delete the account "Checking"'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a viewer gets the details without edit or delete', (
+    tester,
+  ) async {
+    await openDetailsSheet(
+      tester,
+      size: const Size(800, 1000),
+      overrides: [
+        peopleProvider.overrideWith(
+          () => StaticPeopleNotifier([
+            testPerson('p1', 'Ada', role: PersonRole.viewer),
+          ]),
+        ),
+      ],
+    );
+
+    expect(sheet, findsOneWidget);
+    for (final label in ['Edit', 'Delete']) {
+      expect(
+        find.descendant(of: sheet, matching: find.text(label)),
+        findsNothing,
+        reason: label,
+      );
+    }
+  });
+
+  testWidgets('the side panel width has no details button', (tester) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const AccountsScreen(),
+        initialLocation: '/accounts?account=Checking',
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Account details'), findsNothing);
   });
 
   testWidgets('AccountsScreen hides inactive accounts by default', (

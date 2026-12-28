@@ -17,6 +17,7 @@ import '../router/route_query.dart';
 import '../utils/app_feedback.dart';
 import '../utils/search_filter.dart';
 import '../utils/create_flows.dart';
+import '../utils/layout_breakpoints.dart';
 import '../widgets/access_speed_tiles.dart';
 import '../widgets/account_edit_dialog.dart';
 import '../widgets/emergency_fund_card.dart';
@@ -107,7 +108,8 @@ class AccountsScreen extends ConsumerWidget {
               .where((a) => a.matchesSearch(searchQuery))
               .toList();
 
-          final wide = MediaQuery.sizeOf(context).width >= 1100;
+          final wide =
+              MediaQuery.sizeOf(context).width >= kAccountsSidePanelBreakpoint;
           final isAll = typeFilter == AccountTypeFilter.all;
 
           final showAssets = isAll
@@ -668,34 +670,40 @@ class _BalanceDateChip extends ConsumerWidget {
         ),
       ),
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Tooltip(
-            message: l10n.tooltipBalanceDatePick,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(8),
-              onTap: () async {
-                final now = DateTime.now();
-                final chosen = await showDatePicker(
-                  context: context,
-                  initialDate: showing,
-                  firstDate: DateTime(now.year - 10),
-                  lastDate: DateTime(now.year + 10, 12, 31),
-                );
-                if (chosen == null) return;
-                ref.read(accountBalanceDateProvider.notifier).select(chosen);
-              },
-              child: Row(
-                children: [
-                  Icon(LucideIcons.calendar, size: 14, color: colors.text3),
-                  const SizedBox(width: 8),
-                  Text(
-                    format.formatMediumDate(showing),
-                    style: TextStyle(
-                      color: colors.text,
-                      fontWeight: FontWeight.w500,
+          Flexible(
+            child: Tooltip(
+              message: l10n.tooltipBalanceDatePick,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(8),
+                onTap: () async {
+                  final now = DateTime.now();
+                  final chosen = await showDatePicker(
+                    context: context,
+                    initialDate: showing,
+                    firstDate: DateTime(now.year - 10),
+                    lastDate: DateTime(now.year + 10, 12, 31),
+                  );
+                  if (chosen == null) return;
+                  ref.read(accountBalanceDateProvider.notifier).select(chosen);
+                },
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(LucideIcons.calendar, size: 14, color: colors.text3),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        format.formatMediumDate(showing),
+                        style: TextStyle(
+                          color: colors.text,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

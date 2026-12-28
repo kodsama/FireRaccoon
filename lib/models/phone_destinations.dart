@@ -1,4 +1,5 @@
 import '../l10n/fun_l10n.dart';
+import 'side_menu_config.dart';
 
 /// A page the phone's More grid lists and the tab bar can pin.
 class PhoneDestination {
@@ -15,8 +16,8 @@ class PhoneDestination {
   final String Function(FunL10n fun) title;
 }
 
-/// Every page that is not fixed on the phone tab bar, in the order the More
-/// grid shows them. Home and Activity stay fixed; Budgets is the default pin.
+/// Every page that is not fixed on the phone tab bar. Home and Activity stay
+/// fixed; Budgets is the default pin.
 final List<PhoneDestination> kPhoneDestinations = [
   PhoneDestination(
     id: 'projection',
@@ -97,6 +98,31 @@ final List<PhoneDestination> kPhoneDestinations = [
     title: (fun) => fun.navSettings,
   ),
 ];
+
+/// The pages the More grid and the tab bar's pin choose from, in the order of
+/// the side menu and without what it hides. Settings is not a menu entry, so it
+/// is always there, which is what keeps a hide undoable.
+List<PhoneDestination> phoneDestinationsFor(SideMenuConfig menu) {
+  final items = [
+    for (final node in menu.nodes)
+      if (!node.isHidden)
+        if (node.item case final item?) item else ...node.group!.items,
+  ];
+  return [
+    for (final item in items)
+      if (!item.isHidden) ?phoneDestinationById(item.id),
+    phoneDestinationById('settings')!,
+  ];
+}
+
+/// The pinned page, or the first one left when the side menu hides it.
+PhoneDestination pinnedPhoneDestination(
+  List<PhoneDestination> visible,
+  String pinnedId,
+) => visible.firstWhere(
+  (destination) => destination.id == pinnedId,
+  orElse: () => visible.first,
+);
 
 PhoneDestination? phoneDestinationById(String id) {
   for (final destination in kPhoneDestinations) {

@@ -44,7 +44,7 @@ void main() {
     expect(find.text('€41 a day is safe to spend until 23 Dec'), findsNothing);
   });
 
-  testWidgets('phone shows the safe line and not the savings line', (
+  testWidgets('phone shows the savings line beside the safe line', (
     tester,
   ) async {
     await _pump(tester, width: 300, hero: _hero(compact: true));
@@ -54,7 +54,7 @@ void main() {
       find.text('€41 a day is safe to spend until 23 Dec'),
       findsOneWidget,
     );
-    expect(find.text('€800 saved in the jar'), findsNothing);
+    expect(find.text('€800 saved in the jar'), findsOneWidget);
   });
 
   testWidgets('tapping the card runs its action', (tester) async {
