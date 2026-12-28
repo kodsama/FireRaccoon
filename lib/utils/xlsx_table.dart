@@ -4,6 +4,13 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:xml/xml.dart';
 
+/// As many columns as Excel itself allows.
+const int _maxColumns = 16384;
+
+/// Most one part of a workbook may unpack to. A bank export is a few hundred
+/// kilobytes; past this the file is broken or was built to fill the memory.
+const int _maxPartBytes = 64 * 1024 * 1024;
+
 /// The first worksheet of an .xlsx file as rows of cell text.
 ///
 /// Numbers come back as their stored text, so `46000` stays `46000` for the
@@ -24,6 +31,9 @@ List<List<String>> readXlsxTable(Uint8List bytes) {
     final cells = <String>[];
     for (final cell in _elements(row, 'c')) {
       final column = _columnIndex(cell.getAttribute('r') ?? '');
+      if (column >= _maxColumns) {
+        throw const FormatException('workbook has a cell past the last column');
+      }
       while (cells.length < column) {
         cells.add('');
       }
@@ -67,7 +77,12 @@ int _columnIndex(String reference) {
   return column - 1;
 }
 
-String _text(ArchiveFile file) => utf8.decode(file.content as List<int>);
+String _text(ArchiveFile file) {
+  if (file.size > _maxPartBytes) {
+    throw const FormatException('workbook is too large');
+  }
+  return utf8.decode(file.content as List<int>);
+}
 
 /// SpreadsheetML puts its elements in one namespace, so they are matched on the
 /// local name and any prefix the writer chose is ignored.

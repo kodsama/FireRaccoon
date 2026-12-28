@@ -83,6 +83,13 @@ class SettingsExportImport {
             secrets['requirePasswordLogin'] as bool? ?? requirePasswordLogin;
         people = _peopleWithImportedAuth(people, secrets['peopleAuth']);
       }
+    } else if (!_ref.read(canManagePeopleProvider)) {
+      // Anyone may export their settings, but the token and everyone's password
+      // hashes are an admin's. The backend refuses them in server mode too.
+      people = [
+        for (final person in people) person.copyWith(clearPassword: true),
+      ];
+      requirePasswordLogin = false;
     } else if (auth.serverUrl.isNotEmpty && auth.apiToken.isNotEmpty) {
       firefly = SettingsFireflyBundle(
         serverUrl: auth.serverUrl,

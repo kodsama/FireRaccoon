@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import '../l10n/l10n_extensions.dart';
 import '../providers/agent_keys_provider.dart';
 import '../providers/mcp_provider.dart';
+import '../providers/people_providers.dart';
 import '../store/agent_key_store.dart';
 import 'mcp_port_field.dart';
 import '../services/mcp_service.dart';
@@ -554,6 +555,10 @@ class _KeyTile extends ConsumerWidget {
         .where((person) => person.id == view.personId)
         .firstOrNull;
 
+    final mayEnd =
+        ref.watch(canManagePeopleProvider) ||
+        view.personId == ref.watch(currentPersonProvider)?.id;
+
     final lines = <String>[
       '${view.displayPrefix}…',
       if (owner != null) l10n.mcpKeyOwner(owner.name, owner.role),
@@ -598,22 +603,24 @@ class _KeyTile extends ConsumerWidget {
                     tooltip: l10n.mcpShowKey,
                     onPressed: onReveal,
                   ),
-                TextButton(
-                  onPressed: onRevoke,
-                  child: Text(
-                    l10n.mcpRevokeKey,
-                    style: TextStyle(color: context.colors.danger),
+                if (mayEnd)
+                  TextButton(
+                    onPressed: onRevoke,
+                    child: Text(
+                      l10n.mcpRevokeKey,
+                      style: TextStyle(color: context.colors.danger),
+                    ),
                   ),
-                ),
               ]
             : [
                 // A revoked key is already powerless; this only clears the row.
-                IconButton(
-                  icon: const Icon(Icons.delete_outline, size: 18),
-                  tooltip: l10n.mcpForgetKey,
-                  color: context.colors.danger,
-                  onPressed: onForget,
-                ),
+                if (mayEnd)
+                  IconButton(
+                    icon: const Icon(Icons.delete_outline, size: 18),
+                    tooltip: l10n.mcpForgetKey,
+                    color: context.colors.danger,
+                    onPressed: onForget,
+                  ),
               ],
       ),
     );

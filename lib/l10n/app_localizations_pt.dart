@@ -4819,6 +4819,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'Substitui o que está neste dispositivo por um ficheiro exportado anteriormente: pessoas e as suas funções, atribuições e classificações de contas, disposição, preferências, definições de prognóstico e a ligação ao Firefly, se o ficheiro tiver uma.\n\nDepois, elimina as chaves de agente MCP cujo dono já não exista. Uma chave criada antes de as Pessoas serem configuradas pertence a \"este dispositivo\", por isso importar pessoas remove-a e qualquer agente que a use deixa de funcionar.\n\nNão restaura fotos de perfil personalizadas nem o desbloqueio biométrico. O início de sessão com senha fica desativado, a menos que o ficheiro traga hashes de senha portáteis e introduza a respetiva frase-passe.';
 
   @override
+  String get importConnectionTitle => 'Este é o seu servidor?';
+
+  @override
+  String importConnectionMessage(String url) {
+    return 'Esta cópia foi feita por uma versão mais antiga, que não protegia o endereço a que se liga. O seu token do Firefly III será enviado para:\n\n$url\n\nContinue apenas se for o seu servidor.';
+  }
+
+  @override
   String get importSettingsConfirmTitle => 'Substituir definições?';
 
   @override
@@ -6473,4 +6481,7 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get importStatementNothingNew =>
       'Todas as linhas deste extrato já estão no Firefly.';
+
+  @override
+  String get accountDetails => 'Detalhes da conta';
 }

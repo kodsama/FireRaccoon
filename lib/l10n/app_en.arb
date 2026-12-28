@@ -3127,6 +3127,15 @@
   "exportSettingsDescription": "Saves people and their roles, account assignments and classifications, layout, preferences, prognosis settings, and the Firefly URL to a JSON file.\n\nLeft out: MCP agent keys, which never leave this device; your Firefly data itself (accounts, transactions, budgets), which stays in Firefly III; custom profile photos; and biometric unlock. The Firefly API token and password hashes are only included if you set a backup passphrase, which encrypts them.",
   "importSettings": "Import settings",
   "importSettingsDescription": "Replaces what is on this device with a previously exported file: people and their roles, account assignments and classifications, layout, preferences, prognosis settings, and the Firefly connection if the file has one.\n\nDeletes MCP agent keys whose owner no longer exists afterwards. A key created before People were set up belongs to \"this device\", so importing people removes it and any agent using it stops working.\n\nDoes not restore custom profile photos or biometric unlock. Password login stays off unless the file carries portable password hashes and you enter its passphrase.",
+  "importConnectionTitle": "Is this your server?",
+  "importConnectionMessage": "This backup was made by an older version, which did not protect the address it connects to. Your Firefly III token will be sent to:\n\n{url}\n\nContinue only if that is your server.",
+  "@importConnectionMessage": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
   "importSettingsConfirmTitle": "Overwrite settings?",
   "importSettingsConfirmMessage": "REPLACED on this device:\n• People, their roles, and account assignments\n• Account classifications\n• Layout: side menu, columns, view mode, row density\n• Theme, language, dashboard period, page size, write-ahead days, undo limit\n• Prognosis settings\n• The Firefly connection, if the file carries one\n\nDELETED:\n• MCP agent keys whose owner no longer exists afterwards. A key created before People were set up belongs to \"this device\" and will be removed, so any agent using it stops working and needs a new key.\n\nNOT RESTORED:\n• Custom profile photos and biometric unlock\n• Password login, unless the file carries portable password hashes and you enter its passphrase",
   "backupPassphraseExportTitle": "Protect backup",
@@ -4562,5 +4571,6 @@
       }
     }
   },
-  "importStatementNothingNew": "Every line of this statement is already in Firefly."
+  "importStatementNothingNew": "Every line of this statement is already in Firefly.",
+  "accountDetails": "Account details"
 }

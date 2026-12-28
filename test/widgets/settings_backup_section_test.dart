@@ -10,6 +10,7 @@ import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/people_providers.dart';
 import 'package:fireraccoon/providers/settings_export_import_provider.dart';
 import 'package:fireraccoon/utils/app_feedback.dart';
+import 'package:fireraccoon/utils/settings_secrets_crypto.dart';
 import 'package:fireraccoon/widgets/settings_backup_section.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
@@ -252,6 +253,51 @@ void main() {
     await tester.tap(find.text('Import settings'));
     await settleIgnoringOverflow(tester);
     expect(find.text('Overwrite settings?'), findsNothing);
+    expect(backup.applied, isEmpty);
+  });
+
+  testWidgets('an address no passphrase protected is shown before it is used', (
+    tester,
+  ) async {
+    const bundle = SettingsBundle(
+      schemaVersion: kSettingsBundleSchemaVersion,
+      exportedAtIso: '2026-08-19T09:00:00.000Z',
+      device: {},
+      people: SettingsPeopleBundle(),
+      firefly: SettingsFireflyBundle(
+        serverUrl: 'https://elsewhere.example',
+        apiToken: 'secret-token',
+      ),
+    );
+    final source = (await tester.runAsync(() async {
+      return jsonEncode(
+        bundle.toPublicJson()
+          ..['secrets'] = await SettingsSecretsCrypto.seal(
+            plaintext: bundle.buildSecretsPayload()..remove('settings'),
+            passphrase: 'Correct-Horse9!',
+          ),
+      );
+    }))!;
+    usePicker(_pickedFile(source));
+    final backup = await pumpSection(tester);
+
+    await confirmImport(tester);
+    await tester.enterText(find.byType(TextField).last, 'Correct-Horse9!');
+    await tester.pump();
+    await tester.tap(find.byType(FilledButton).last);
+    // Opening the seal is real key derivation, outside the test's clock.
+    for (var i = 0; i < 100; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      if (find.text('Is this your server?').evaluate().isNotEmpty) break;
+    }
+
+    expect(find.textContaining('https://elsewhere.example'), findsOneWidget);
+    expect(backup.applied, isEmpty);
+    await tester.tap(find.text('Cancel').last);
+    await settleIgnoringOverflow(tester);
     expect(backup.applied, isEmpty);
   });
 

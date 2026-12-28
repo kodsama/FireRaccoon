@@ -97,7 +97,7 @@ class _CosmosLoginDialogState extends State<_CosmosLoginDialog> {
                       // The address is shown because this asks for a password:
                       // nobody should type one into a page whose origin they
                       // cannot see.
-                      _address.isEmpty ? '$widget.routeUrl' : _address,
+                      _address.isEmpty ? '${widget.routeUrl}' : _address,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 12, color: colors.text2),
@@ -127,7 +127,13 @@ class _CosmosLoginDialogState extends State<_CosmosLoginDialog> {
                 ),
                 onLoadStart: (_, url) {
                   _log.fine('Sign-in loading $url');
-                  if (mounted) setState(() => _loading = true);
+                  if (!mounted) return;
+                  // Now rather than once loaded: a page still loading can
+                  // already be typed into.
+                  setState(() {
+                    _loading = true;
+                    if (url != null) _address = url.toString();
+                  });
                 },
                 onLoadStop: (_, url) => _checkForSession(url),
                 onReceivedError: (_, request, error) => _log.severe(

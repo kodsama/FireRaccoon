@@ -83,8 +83,12 @@ class ServerSessionNotifier extends AsyncNotifier<ServerSession?> {
         _applyAuth(session);
         return session;
       } on RemoteServerException catch (error) {
-        await _storage.delete(key: _kServerSessionKey);
         _client!.sessionToken = null;
+        // Only the server saying so ends a session. A proxy answering 502 while
+        // it restarts is not that, and used to sign everyone out.
+        if (error.statusCode == 401 || error.storeLocked) {
+          await _storage.delete(key: _kServerSessionKey);
+        }
         if (error.storeLocked) {
           final session = ServerSession(
             token: '',
@@ -97,7 +101,6 @@ class ServerSessionNotifier extends AsyncNotifier<ServerSession?> {
           return session;
         }
       } on Object {
-        await _storage.delete(key: _kServerSessionKey);
         _client!.sessionToken = null;
       }
     }

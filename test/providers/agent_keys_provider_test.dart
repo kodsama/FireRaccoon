@@ -414,6 +414,43 @@ void main() {
       );
     });
 
+    test('a key is read by its owner and ended by them or an admin', () async {
+      final keys = [
+        for (final owner in ['p1', 'p2'])
+          issueAgentKey(
+            personId: owner,
+            label: owner,
+            id: 'key-$owner',
+            now: DateTime.utc(2026, 12, 1),
+          ).record,
+      ];
+      await AgentKeyStore().save(keys);
+      final viewer = _person('p2', 'Grace', PersonRole.viewer);
+      final admin = _person('p1', 'Ada', PersonRole.admin);
+
+      // The first person listed is the one signed in.
+      final asViewer = containerFor([viewer, admin]);
+      final views = await asViewer.read(agentKeysProvider.future);
+      final notifier = asViewer.read(agentKeysProvider.notifier);
+      expect(
+        {for (final v in views) v.id: v.hasSecret},
+        {'key-p1': false, 'key-p2': true},
+      );
+      expect(await notifier.revealSecret('key-p1'), isNull);
+      expect(await notifier.revealSecret('key-p2'), isNotNull);
+      await expectLater(notifier.revoke('key-p1'), throwsStateError);
+      await expectLater(notifier.forget('key-p1'), throwsStateError);
+      await notifier.revoke('key-p2');
+
+      final asAdmin = containerFor([admin, viewer]);
+      await asAdmin.read(agentKeysProvider.future);
+      await asAdmin.read(agentKeysProvider.notifier).forget('key-p2');
+      expect(
+        asAdmin.read(agentKeysProvider.notifier).localRecords.single.id,
+        'key-p1',
+      );
+    });
+
     test('revealSecret returns null for an unknown key', () async {
       final container = containerFor([_person('p1', 'Ada', PersonRole.admin)]);
       await container.read(agentKeysProvider.future);

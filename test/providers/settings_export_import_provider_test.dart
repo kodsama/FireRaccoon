@@ -8,6 +8,7 @@ import 'package:fireraccoon/models/settings_bundle.dart';
 import 'package:fireraccoon/providers/account_classification_provider.dart';
 import 'package:fireraccoon/providers/agent_keys_provider.dart';
 import 'package:fireraccoon/providers/auth_provider.dart';
+import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/payday_provider.dart';
 import 'package:fireraccoon/providers/selected_period_provider.dart';
 import 'package:fireraccoon/providers/locale_provider.dart';
@@ -110,6 +111,69 @@ void main() {
     img.fill(image, color: img.ColorRgb8(10, 20, 30));
     return Uint8List.fromList(img.encodePng(image));
   }
+
+  test('only an admin exports the token and the password hashes', () async {
+    final container = await buildContainer();
+    addTearDown(container.dispose);
+    await waitHydrated(container);
+    await container
+        .read(authProvider.notifier)
+        .saveSettings('https://firefly.example', 'token', false);
+    final people = container.read(peopleProvider.notifier);
+    await people.addPerson(
+      name: 'Ada',
+      colorValue: 0xFF3B82F6,
+      password: passphrase,
+    );
+    final viewer = await people.addPerson(
+      name: 'Grace',
+      colorValue: 0xFF3B82F6,
+      role: PersonRole.viewer,
+    );
+    final export = container.read(settingsExportImportProvider);
+
+    final asAdmin = await export.buildBundle();
+    expect(asAdmin.firefly?.apiToken, 'token');
+    expect(asAdmin.needsSecretsPassphrase, isTrue);
+
+    expect(await people.selectPerson(viewer.id), isNotNull);
+    final asViewer = await export.buildBundle();
+    expect(asViewer.firefly, isNull);
+    expect(asViewer.needsSecretsPassphrase, isFalse);
+    expect(asViewer.people.people.map((p) => p.name), ['Ada', 'Grace']);
+  });
+
+  test('the service a viewer gets refuses to change the ledger', () async {
+    final container = await buildContainer();
+    addTearDown(container.dispose);
+    await waitHydrated(container);
+    await container
+        .read(authProvider.notifier)
+        .saveSettings('https://firefly.example', 'token', false);
+    final people = container.read(peopleProvider.notifier);
+    await people.addPerson(
+      name: 'Ada',
+      colorValue: 0xFF3B82F6,
+      password: passphrase,
+    );
+    final viewer = await people.addPerson(
+      name: 'Grace',
+      colorValue: 0xFF3B82F6,
+      role: PersonRole.viewer,
+    );
+    final service = container.read(apiServiceProvider)!;
+
+    // The test binding answers 400 to anything that does reach the network.
+    await expectLater(
+      service.deleteTransaction('1'),
+      throwsA(predicate((e) => !'$e'.contains('Viewers cannot'))),
+    );
+    await people.selectPerson(viewer.id);
+    await expectLater(
+      service.deleteTransaction('1'),
+      throwsA(predicate((e) => '$e'.contains('Viewers cannot'))),
+    );
+  });
 
   test('buildBundle captures device, people, and prognosis settings', () async {
     final container = await buildContainer();

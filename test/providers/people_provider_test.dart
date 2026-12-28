@@ -1,12 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_secure_storage/test/test_flutter_secure_storage_platform.dart';
 import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage_platform_interface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fireraccoon/fun_modes/fun_mode.dart';
 import 'package:fireraccoon/models/people_models.dart';
+import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/locale_provider.dart';
 import 'package:fireraccoon/providers/people_providers.dart';
 import 'package:fireraccoon/providers/theme_provider.dart';
@@ -14,6 +17,7 @@ import 'package:fireraccoon/services/biometric_auth.dart';
 import 'package:fireraccoon/utils/password_policy.dart';
 
 import '../helpers/fake_biometric_auth.dart';
+import '../helpers/mock_firefly_service.dart';
 import '../helpers/password_cost.dart';
 
 const String _kStrongPassword = 'Correct-Horse9!';
@@ -40,6 +44,22 @@ class _ThrowingStoragePlatform extends TestFlutterSecureStoragePlatform {
     required String key,
     required Map<String, String> options,
   }) async => throw Exception('storage unavailable');
+}
+
+/// A keychain that can be locked and opened again.
+class _LockableStoragePlatform extends TestFlutterSecureStoragePlatform {
+  _LockableStoragePlatform(super.data);
+
+  bool locked = false;
+
+  @override
+  Future<String?> read({
+    required String key,
+    required Map<String, String> options,
+  }) async {
+    if (locked) throw Exception('keychain is locked');
+    return super.read(key: key, options: options);
+  }
 }
 
 void main() {
@@ -162,6 +182,55 @@ void main() {
       expect(container.read(peopleProvider).people.single.name, 'alex');
       expect(container.read(peopleProvider).currentPerson, isNull);
     });
+  });
+
+  test('a keychain that will not answer does not cost the passwords', () async {
+    final first = await buildContainer();
+    await waitHydrated(first);
+    await addAdmin(first);
+    await first.read(peopleProvider.notifier).setRequirePasswordLogin(true);
+    first.dispose();
+    final stored = secureStorage[kPeopleAuthStorageKey];
+    expect(stored, contains('passwordHash'));
+
+    final keychain = _LockableStoragePlatform(secureStorage)..locked = true;
+    FlutterSecureStoragePlatform.instance = keychain;
+    final service = StateProvider<FireflyService?>((_) => null);
+    final prefs = await SharedPreferences.getInstance();
+    final container = ProviderContainer(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        apiServiceProvider.overrideWith((ref) => ref.watch(service)),
+        peopleProvider.overrideWith(
+          () => PeopleNotifier(
+            storage: const FlutterSecureStorage(),
+            biometricAuth: biometricAuth,
+            pbkdf2Iterations: kTestPbkdf2Iterations,
+          ),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    await waitHydrated(container);
+    keychain.locked = false;
+    // A change made while nobody knows who has a password.
+    await container
+        .read(peopleProvider.notifier)
+        .updatePerson(
+          container.read(peopleProvider).people.single.copyWith(name: 'Alexa'),
+        );
+    expect(secureStorage[kPeopleAuthStorageKey], stored);
+
+    // The credentials arriving is how the app learns the keychain opened.
+    container.read(service.notifier).state = FakeFireflyService();
+    for (var i = 0; i < 40; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      if (container.read(peopleProvider).requirePasswordLogin) break;
+    }
+    final state = container.read(peopleProvider);
+    expect(state.requirePasswordLogin, isTrue);
+    expect(state.people.single.hasPassword, isTrue);
+    expect(state.currentPerson, isNull);
   });
 
   group('login', () {

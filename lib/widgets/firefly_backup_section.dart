@@ -9,6 +9,7 @@ import '../deployment/deployment_providers.dart';
 import '../utils/export_delivery.dart';
 import '../l10n/l10n_extensions.dart';
 import '../providers/backup_providers.dart';
+import '../providers/people_providers.dart';
 import '../utils/app_feedback.dart';
 import '../utils/file_type_groups.dart';
 import 'backup_passphrase_dialog.dart';
@@ -151,15 +152,17 @@ class _FireflyBackupSectionState extends ConsumerState<FireflyBackupSection> {
             icon: const Icon(LucideIcons.download, size: 18),
             onPressed: chosen.isEmpty ? null : () => _download(chosen),
           ),
-          IconButton(
-            tooltip: l10n.delete,
-            icon: const Icon(LucideIcons.trash2, size: 18),
-            onPressed: chosen.isEmpty ? null : () => _deleteAll(chosen),
-          ),
-          TextButton(
-            onPressed: () => _prune(manifests),
-            child: Text(l10n.backupPrune),
-          ),
+          if (ref.watch(canWriteFinancialDataProvider)) ...[
+            IconButton(
+              tooltip: l10n.delete,
+              icon: const Icon(LucideIcons.trash2, size: 18),
+              onPressed: chosen.isEmpty ? null : () => _deleteAll(chosen),
+            ),
+            TextButton(
+              onPressed: () => _prune(manifests),
+              child: Text(l10n.backupPrune),
+            ),
+          ],
         ],
       ),
     );
@@ -579,6 +582,7 @@ class _BackupTile extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final taken = manifest.takenAt.toLocal();
+    final canWrite = ref.watch(canWriteFinancialDataProvider);
     final kilobytes = (manifest.totalBytes / 1024).toStringAsFixed(1);
 
     return ListTile(
@@ -620,9 +624,11 @@ class _BackupTile extends ConsumerWidget {
       trailing: PopupMenuButton<String>(
         itemBuilder: (context) => [
           PopupMenuItem(value: 'verify', child: Text(l10n.backupVerify)),
-          PopupMenuItem(value: 'restore', child: Text(l10n.backupRestore)),
+          if (canWrite)
+            PopupMenuItem(value: 'restore', child: Text(l10n.backupRestore)),
           PopupMenuItem(value: 'save', child: Text(l10n.backupSaveSnapshot)),
-          PopupMenuItem(value: 'delete', child: Text(l10n.delete)),
+          if (canWrite)
+            PopupMenuItem(value: 'delete', child: Text(l10n.delete)),
         ],
         onSelected: (value) => switch (value) {
           'verify' => _verify(context, ref),

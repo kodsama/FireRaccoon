@@ -2299,6 +2299,8 @@
   "exportSettingsDescription": "Sparar personer och deras roller, kontotilldelningar och klassificeringar, layout, inställningar, prognosinställningar och Firefly-adressen till en JSON-fil.\n\nUtelämnas: MCP-agentnycklar, som aldrig lämnar den här enheten; själva Firefly-datan (konton, transaktioner, budgetar), som stannar i Firefly III; egna profilbilder; och biometrisk upplåsning. Firefly API-token och lösenordshashar ingår bara om du anger en lösenfras för säkerhetskopian, som krypterar dem.",
   "importSettings": "Importera inställningar",
   "importSettingsDescription": "Ersätter det som finns på den här enheten med en tidigare exporterad fil: personer och deras roller, kontotilldelningar och klassificeringar, layout, inställningar, prognosinställningar och Firefly-anslutningen om filen har någon.\n\nTar efteråt bort MCP-agentnycklar vars ägare inte längre finns. En nyckel som skapades innan Personer ställdes in tillhör \"den här enheten\", så import av personer tar bort den och alla agenter som använder den slutar fungera.\n\nÅterställer inte egna profilbilder eller biometrisk upplåsning. Inloggning med lösenord förblir avstängd om inte filen innehåller portabla lösenordshashar och du anger dess lösenfras.",
+  "importConnectionTitle": "Är det här din server?",
+  "importConnectionMessage": "Säkerhetskopian gjordes av en äldre version, som inte skyddade adressen den ansluter till. Din Firefly III-token skickas till:\n\n{url}\n\nFortsätt bara om det är din server.",
   "importSettingsConfirmTitle": "Skriva över inställningar?",
   "importSettingsConfirmMessage": "ERSÄTTS på den här enheten:\n• Personer, deras roller och kontotilldelningar\n• Kontoklassificeringar\n• Layout: sidomeny, kolumner, visningsläge, radtäthet\n• Tema, språk, instrumentpanelens period, sidstorlek, dagar framåt, ångragräns\n• Prognosinställningar\n• Firefly-anslutningen, om filen innehåller en\n\nRADERAS:\n• MCP-agentnycklar vars ägare inte längre finns efteråt. En nyckel som skapades innan Personer ställdes in tillhör \"den här enheten\" och tas bort, så alla agenter som använder den slutar fungera och behöver en ny nyckel.\n\nÅTERSTÄLLS INTE:\n• Egna profilbilder och biometrisk upplåsning\n• Inloggning med lösenord, om inte filen innehåller portabla lösenordshashar och du anger dess lösenfras",
   "backupPassphraseExportTitle": "Skydda säkerhetskopian",
@@ -3120,5 +3122,6 @@
   "importStatementAddNew": "Lägg till {count} nya",
   "importStatementAdded": "{count} transaktioner tillagda.",
   "importStatementStopped": "Avbröts efter {added} transaktioner: {error}",
-  "importStatementNothingNew": "Alla rader i kontoutdraget finns redan i Firefly."
+  "importStatementNothingNew": "Alla rader i kontoutdraget finns redan i Firefly.",
+  "accountDetails": "Kontouppgifter"
 }

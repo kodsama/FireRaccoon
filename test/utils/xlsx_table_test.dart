@@ -42,6 +42,22 @@ void main() {
     ]);
   });
 
+  test('a cell placed past the last column is refused, not padded to', () {
+    final bytes = _workbook(
+      sheet:
+          '<worksheet $_sheetNs><sheetData>'
+          '<row r="1"><c r="ZZZZZZ1"><v>1</v></c></row>'
+          '</sheetData></worksheet>',
+    );
+    expect(() => readXlsxTable(bytes), throwsFormatException);
+  });
+
+  test('a part that unpacks to more than any export is refused', () {
+    final bytes = _workbook(sheet: ' ' * (64 * 1024 * 1024 + 1));
+    expect(bytes.length, lessThan(1024 * 1024));
+    expect(() => readXlsxTable(bytes), throwsFormatException);
+  });
+
   test('reads a workbook with no string table, numbers only', () {
     final bytes = _workbook(
       sheet:

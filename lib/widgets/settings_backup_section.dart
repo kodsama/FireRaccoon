@@ -145,6 +145,18 @@ class SettingsBackupSection extends ConsumerWidget {
         '${bundle.people.accountOwnerships.length} ownership(s), '
         'firefly=${bundle.firefly != null}',
       );
+      final firefly = bundle.firefly;
+      if (firefly != null && firefly.isValid && !firefly.addressSealed) {
+        if (!context.mounted) return;
+        final recognised = await showConfirmationDialog(
+          context: context,
+          title: l10n.importConnectionTitle,
+          message: l10n.importConnectionMessage(firefly.serverUrl),
+          confirmLabel: l10n.importSettings,
+          confirmColor: Theme.of(context).colorScheme.error,
+        );
+        if (recognised != true || !context.mounted) return;
+      }
       await ref.read(settingsExportImportProvider).applyBundle(bundle);
       if (!context.mounted) return;
       _log.info('Settings import finished');

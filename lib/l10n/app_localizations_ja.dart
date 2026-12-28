@@ -4640,6 +4640,14 @@ class AppLocalizationsJa extends AppLocalizations {
       'この端末の内容を、以前にエクスポートしたファイルで置き換えます。対象は人物とその役割、口座の割り当てと分類、レイアウト、各種設定、予測の設定、ファイルに含まれていれば Firefly の接続です。\n\n実行後、所有者がいなくなった MCP エージェントキーは削除されます。人物を設定する前に作成したキーは「この端末」のものなので、人物をインポートすると削除され、そのキーを使うエージェントは動かなくなります。\n\nカスタムのプロフィール写真と生体認証によるロック解除は復元されません。ファイルに持ち運べるパスワードのハッシュがあり、そのパスフレーズを入力しない限り、パスワードログインはオフのままです。';
 
   @override
+  String get importConnectionTitle => 'これはあなたのサーバーですか？';
+
+  @override
+  String importConnectionMessage(String url) {
+    return 'このバックアップは、接続先アドレスを保護していなかった古いバージョンで作成されました。Firefly III のトークンは次の宛先に送信されます:\n\n$url\n\nあなたのサーバーである場合のみ続行してください。';
+  }
+
+  @override
   String get importSettingsConfirmTitle => '設定を上書きしますか？';
 
   @override
@@ -6223,4 +6231,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get importStatementNothingNew => 'この明細の行はすべて Firefly に登録済みです。';
+
+  @override
+  String get accountDetails => '口座の詳細';
 }

@@ -1828,7 +1828,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String transactionDateCategory(String category, String date) {
-    return '日期 / 类别';
+    return '$category · $date';
   }
 
   @override
@@ -4628,6 +4628,14 @@ class AppLocalizationsZh extends AppLocalizations {
       '用之前导出的文件替换此设备上的内容：成员及其角色、账户分配和分类、布局、偏好设置、预测设置，以及文件中包含的 Firefly 连接。\n\n之后会删除所有者已不存在的 MCP 代理密钥。在设置成员之前创建的密钥属于“此设备”，因此导入成员会将其移除，使用它的代理将停止工作。\n\n不会恢复自定义头像和生物识别解锁。除非文件带有可移植的密码哈希且您输入其口令，否则密码登录保持关闭。';
 
   @override
+  String get importConnectionTitle => '这是您的服务器吗？';
+
+  @override
+  String importConnectionMessage(String url) {
+    return '此备份由旧版本创建，当时未保护所连接的地址。您的 Firefly III 令牌将发送到：\n\n$url\n\n仅当这是您的服务器时才继续。';
+  }
+
+  @override
   String get importSettingsConfirmTitle => '覆盖设置？';
 
   @override
@@ -6202,4 +6210,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get importStatementNothingNew => '此对账单的每一行都已在 Firefly 中。';
+
+  @override
+  String get accountDetails => '账户详情';
 }

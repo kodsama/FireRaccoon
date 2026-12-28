@@ -4797,6 +4797,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Replaces what is on this device with a previously exported file: people and their roles, account assignments and classifications, layout, preferences, prognosis settings, and the Firefly connection if the file has one.\n\nDeletes MCP agent keys whose owner no longer exists afterwards. A key created before People were set up belongs to \"this device\", so importing people removes it and any agent using it stops working.\n\nDoes not restore custom profile photos or biometric unlock. Password login stays off unless the file carries portable password hashes and you enter its passphrase.';
 
   @override
+  String get importConnectionTitle => 'Is this your server?';
+
+  @override
+  String importConnectionMessage(String url) {
+    return 'This backup was made by an older version, which did not protect the address it connects to. Your Firefly III token will be sent to:\n\n$url\n\nContinue only if that is your server.';
+  }
+
+  @override
   String get importSettingsConfirmTitle => 'Overwrite settings?';
 
   @override
@@ -6439,4 +6447,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get importStatementNothingNew =>
       'Every line of this statement is already in Firefly.';
+
+  @override
+  String get accountDetails => 'Account details';
 }

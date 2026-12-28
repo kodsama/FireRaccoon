@@ -4800,6 +4800,14 @@ class AppLocalizationsSv extends AppLocalizations {
       'Ersätter det som finns på den här enheten med en tidigare exporterad fil: personer och deras roller, kontotilldelningar och klassificeringar, layout, inställningar, prognosinställningar och Firefly-anslutningen om filen har någon.\n\nTar efteråt bort MCP-agentnycklar vars ägare inte längre finns. En nyckel som skapades innan Personer ställdes in tillhör \"den här enheten\", så import av personer tar bort den och alla agenter som använder den slutar fungera.\n\nÅterställer inte egna profilbilder eller biometrisk upplåsning. Inloggning med lösenord förblir avstängd om inte filen innehåller portabla lösenordshashar och du anger dess lösenfras.';
 
   @override
+  String get importConnectionTitle => 'Är det här din server?';
+
+  @override
+  String importConnectionMessage(String url) {
+    return 'Säkerhetskopian gjordes av en äldre version, som inte skyddade adressen den ansluter till. Din Firefly III-token skickas till:\n\n$url\n\nFortsätt bara om det är din server.';
+  }
+
+  @override
   String get importSettingsConfirmTitle => 'Skriva över inställningar?';
 
   @override
@@ -6451,4 +6459,7 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get importStatementNothingNew =>
       'Alla rader i kontoutdraget finns redan i Firefly.';
+
+  @override
+  String get accountDetails => 'Kontouppgifter';
 }

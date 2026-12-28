@@ -6,7 +6,9 @@ import 'package:path_provider/path_provider.dart';
 
 Future<File> _avatarFile(String fileName) async {
   final dir = await getApplicationSupportDirectory();
-  return File('${dir.path}/avatars/$fileName');
+  // Named after a person id, which can come from a settings file or from
+  // Firefly, so it must not be able to name a path.
+  return File('${dir.path}/avatars/${Uri.encodeComponent(fileName)}');
 }
 
 Future<void> avatarFileWrite(String fileName, Uint8List bytes) async {
