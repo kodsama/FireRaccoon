@@ -4512,6 +4512,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get biometricUnlockFailed => '生物识别解锁已取消或失败。';
 
   @override
+  String get biometricTouchReader => '请触摸指纹识别器';
+
+  @override
   String get peopleMissingPasswordsTitle => '需要密码';
 
   @override

@@ -21,6 +21,7 @@ import '../utils/file_type_groups.dart';
 import '../utils/locale_formatting.dart';
 import '../utils/password_policy.dart';
 import '../widgets/avatar_crop_dialog.dart';
+import '../widgets/fingerprint_hint.dart';
 import '../widgets/person_avatar.dart';
 import '../widgets/household_split_section.dart';
 import '../widgets/person_password_dialog.dart';
@@ -998,13 +999,16 @@ class PeopleSettingsSection extends ConsumerWidget {
                   subtitle: Text(l10n.unlockWithBiometricsDescription),
                   value: current.biometricsEnabled,
                   onChanged: (enabled) async {
-                    await ref
+                    if (enabled) showFingerprintHint(context);
+                    final changed = await ref
                         .read(peopleProvider.notifier)
                         .setBiometricsEnabled(
                           current.id,
                           enabled: enabled,
                           localizedReason: l10n.biometricEnableReason,
                         );
+                    if (changed || !context.mounted) return;
+                    showErrorToast(context, l10n.biometricUnlockFailed);
                   },
                 ),
               ListTile(

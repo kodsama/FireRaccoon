@@ -2262,6 +2262,7 @@
   "biometricUnlockReason": "Desbloquear o FireRaccoon",
   "biometricEnableReason": "Confirme para ativar o desbloqueio biométrico",
   "biometricUnlockFailed": "O desbloqueio biométrico foi cancelado ou falhou.",
+  "biometricTouchReader": "Toque no leitor de impressões digitais",
   "peopleMissingPasswordsTitle": "Senhas em falta",
   "peopleMissingPasswordsMessage": "Defina uma senha para estas pessoas antes de ativar o início de sessão com senha: {names}.",
   "hasPassword": "Senha definida",

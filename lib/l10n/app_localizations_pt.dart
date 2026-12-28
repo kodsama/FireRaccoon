@@ -4698,6 +4698,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'O desbloqueio biométrico foi cancelado ou falhou.';
 
   @override
+  String get biometricTouchReader => 'Toque no leitor de impressões digitais';
+
+  @override
   String get peopleMissingPasswordsTitle => 'Senhas em falta';
 
   @override

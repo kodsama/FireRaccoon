@@ -7,6 +7,7 @@ abstract class LocalAuthenticationFacade {
     required String localizedReason,
     bool biometricOnly = false,
     bool persistAcrossBackgrounding = false,
+    bool enrolling = false,
   });
 }
 
@@ -30,5 +31,6 @@ class UnavailableLocalAuthenticationFacade
     required String localizedReason,
     bool biometricOnly = false,
     bool persistAcrossBackgrounding = false,
+    bool enrolling = false,
   }) async => false;
 }

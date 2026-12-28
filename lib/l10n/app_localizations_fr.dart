@@ -4717,6 +4717,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le déverrouillage biométrique a été annulé ou a échoué.';
 
   @override
+  String get biometricTouchReader =>
+      'Posez le doigt sur le lecteur d\'empreintes';
+
+  @override
   String get peopleMissingPasswordsTitle => 'Mots de passe requis';
 
   @override

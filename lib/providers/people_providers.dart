@@ -915,6 +915,7 @@ class PeopleNotifier extends Notifier<PeopleState> {
       if (!await _biometricAuth.isAvailable) return false;
       final ok = await _biometricAuth.authenticate(
         localizedReason: localizedReason,
+        enrolling: true,
       );
       if (!ok) return false;
     }

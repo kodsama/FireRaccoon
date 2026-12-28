@@ -40,9 +40,10 @@ breaches using the Have I Been Pwned "range" service: it sends only the first
 five characters of the password's SHA-1 hash to `api.pwnedpasswords.com`, never
 the password itself, and that service cannot tell which password was checked.
 
-**Fingerprint and face unlock.** Biometric unlock uses your phone's own
-biometric system. FireRaccoon never sees or stores biometric data; it only
-learns whether the check passed.
+**Fingerprint and face unlock.** Biometric unlock uses your device's own
+biometric system, or in a browser a passkey the browser keeps for you.
+FireRaccoon never sees or stores biometric data; it only learns whether the
+check passed.
 
 **Backups.** Backups you take are written to your device, or to the backups
 folder of a FireRaccoon server you run, and can be sealed with a password. They

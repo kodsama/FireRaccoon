@@ -3083,6 +3083,7 @@
   "biometricUnlockReason": "Unlock FireRaccoon",
   "biometricEnableReason": "Confirm to enable biometric unlock",
   "biometricUnlockFailed": "Biometric unlock was cancelled or failed.",
+  "biometricTouchReader": "Touch the fingerprint reader",
   "peopleMissingPasswordsTitle": "Passwords required",
   "peopleMissingPasswordsMessage": "Set a password for these people before enabling login with password: {names}.",
   "@peopleMissingPasswordsMessage": {

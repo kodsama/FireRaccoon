@@ -864,6 +864,10 @@ void main() {
           .read(peopleProvider.notifier)
           .loginWithBiometrics(localizedReason: 'Unlock');
       expect(unlocked?.name, 'alex');
+      // Turning it on sets the browser's passkey up, and an unlock only ever
+      // asks for the one that is there.
+      expect(biometricAuth.enrollments, 1);
+      expect(biometricAuth.authenticateCalls, 2);
       expect(container.read(peopleProvider).requiresLoginGate, isFalse);
     });
 

@@ -2262,6 +2262,7 @@
   "biometricUnlockReason": "Lås upp FireRaccoon",
   "biometricEnableReason": "Bekräfta för att aktivera biometrisk upplåsning",
   "biometricUnlockFailed": "Biometrisk upplåsning avbröts eller misslyckades.",
+  "biometricTouchReader": "Lägg fingret på fingeravtrycksläsaren",
   "peopleMissingPasswordsTitle": "Lösenord krävs",
   "peopleMissingPasswordsMessage": "Ange ett lösenord för dessa personer innan du aktiverar inloggning med lösenord: {names}.",
   "hasPassword": "Lösenord angivet",

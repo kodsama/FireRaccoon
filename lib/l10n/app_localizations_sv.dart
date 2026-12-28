@@ -4680,6 +4680,9 @@ class AppLocalizationsSv extends AppLocalizations {
       'Biometrisk upplåsning avbröts eller misslyckades.';
 
   @override
+  String get biometricTouchReader => 'Lägg fingret på fingeravtrycksläsaren';
+
+  @override
   String get peopleMissingPasswordsTitle => 'Lösenord krävs';
 
   @override

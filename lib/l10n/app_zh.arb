@@ -2262,6 +2262,7 @@
   "biometricUnlockReason": "解锁 FireRaccoon",
   "biometricEnableReason": "确认以启用生物识别解锁",
   "biometricUnlockFailed": "生物识别解锁已取消或失败。",
+  "biometricTouchReader": "请触摸指纹识别器",
   "peopleMissingPasswordsTitle": "需要密码",
   "peopleMissingPasswordsMessage": "启用密码登录前，请为这些成员设置密码：{names}。",
   "hasPassword": "已设置密码",

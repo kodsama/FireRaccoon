@@ -8014,6 +8014,12 @@ abstract class AppLocalizations {
   /// **'Biometric unlock was cancelled or failed.'**
   String get biometricUnlockFailed;
 
+  /// No description provided for @biometricTouchReader.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch the fingerprint reader'**
+  String get biometricTouchReader;
+
   /// No description provided for @peopleMissingPasswordsTitle.
   ///
   /// In en, this message translates to:

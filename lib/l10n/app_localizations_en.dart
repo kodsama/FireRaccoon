@@ -4677,6 +4677,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Biometric unlock was cancelled or failed.';
 
   @override
+  String get biometricTouchReader => 'Touch the fingerprint reader';
+
+  @override
   String get peopleMissingPasswordsTitle => 'Passwords required';
 
   @override

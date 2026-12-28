@@ -2262,6 +2262,7 @@
   "biometricUnlockReason": "Déverrouiller FireRaccoon",
   "biometricEnableReason": "Confirmez pour activer le déverrouillage biométrique",
   "biometricUnlockFailed": "Le déverrouillage biométrique a été annulé ou a échoué.",
+  "biometricTouchReader": "Posez le doigt sur le lecteur d'empreintes",
   "peopleMissingPasswordsTitle": "Mots de passe requis",
   "peopleMissingPasswordsMessage": "Définissez un mot de passe pour ces personnes avant d'activer la connexion par mot de passe : {names}.",
   "hasPassword": "Mot de passe défini",

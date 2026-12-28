@@ -4524,6 +4524,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get biometricUnlockFailed => '生体認証によるロック解除がキャンセルされたか失敗しました。';
 
   @override
+  String get biometricTouchReader => '指紋リーダーに触れてください';
+
+  @override
   String get peopleMissingPasswordsTitle => 'パスワードが必要です';
 
   @override
