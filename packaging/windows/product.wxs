@@ -2,10 +2,8 @@
 <!--
   Minimal WiX v3 manifest for the FireRaccoon .msi installer.
 
-  Compile after building the Windows Release. Invoke candle.exe with -arch x64,
-  this file, -out product.wixobj and -dSourceDir pointing at
-  build\windows\x64\runner\Release, then light.exe to emit
-  FireRaccoon-windows-x64.msi. See .github/workflows/release.yml.
+  Compiled by .github/workflows/release.yml. It names only the exe, which needs
+  a shortcut; heat.exe lists the rest of the Release folder as AppFiles.
 
   UpgradeCode and MainExecutable Guid are permanent. Never change them —
   Windows Installer uses UpgradeCode for in-place upgrades across versions.
@@ -15,7 +13,7 @@
   <Product Id="*"
            Name="FireRaccoon"
            Language="1033"
-           Version="1.0.0.0"
+           Version="$(var.Version)"
            Manufacturer="Kodsama"
            UpgradeCode="F7C0B686-0D05-4F15-8A64-1570ED1AB911">
 
@@ -49,16 +47,6 @@
         </File>
       </Component>
     </DirectoryRef>
-
-    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
-      <!--
-        For a complete install, harvest the Release folder with heat.exe:
-          heat.exe dir build\windows\x64\runner\Release -cg AppFiles -gg ^
-            -srd -sfrag -dr INSTALLFOLDER -var var.SourceDir -out harvested.wxs
-        then add harvested.wxs to the candle invocation. MainExecutable alone
-        is enough for a minimally valid .msi.
-      -->
-    </ComponentGroup>
 
     <Feature Id="MainFeature" Title="FireRaccoon" Level="1">
       <ComponentRef Id="MainExecutable" />

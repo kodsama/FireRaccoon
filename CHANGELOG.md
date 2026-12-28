@@ -18,9 +18,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   finger enrolled in the desktop's settings.
 - OAuth sign-in works in a browser when FireRaccoon and Firefly III share an
   origin.
+- Account details (bank check, currency effect, investment value and holdings,
+  home equity) open on phones and narrow windows, not only on wide ones.
+- On phones: hiding and reordering the menu in Settings applies to More, which
+  also shows connection status and net worth. Transactions show their date, the
+  home card shows the savings line, and a tap on a cash flow month shows its
+  figures.
+- A profile photo can come from the photo library on iOS and Android.
+- With no language picked in the app, it follows the system language, including
+  the per-app setting on iOS, macOS and Android.
 
 ### Changed
 
+- Server: the web app is sent compressed and Firefly answers are streamed, so
+  pages open faster.
+- Checking a protected backup, the money flow chart, long repeating payments,
+  statement imports and reconciling many rows are much faster, and the dashboard
+  no longer downloads the whole ledger to count uncategorised transactions.
 - The splash screen on phones shows the raccoon, bigger, on the app's own
   background. Android 12 and later no longer put a white circle behind it.
 - History has one export button. It opens a save dialog on a desktop, the
@@ -28,6 +42,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Undoing an edit, a reconcile or a delete of a split transaction turned it into
+  one line. Every line now comes back.
+- A split transaction that Firefly returned across two pages lost lines and
+  showed the wrong total.
+- Forecasts dropped every later payment after a clock change, and repeating
+  payments could shift by a day or a week.
+- Budgets past Firefly's first page were missing, also from backups.
+- Recurring payments written ahead could be created twice.
+- Balances and card payment figures went stale after an undo or an edit.
+- A password protected backup is refused when one of its files is not.
+- The installed web app was locked to portrait.
+- Sharing an export on a phone reported success after a cancel.
+- Transactions in Chinese showed a placeholder instead of category and date.
 - On iOS, importing settings, a bank statement or holdings and picking a
   profile photo did nothing: the file picker was refused before it opened.
 - On Android, OAuth sign-in never came back to the app.
@@ -38,6 +65,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   did the same.
 - A biometric unlock that cannot be turned on says so instead of leaving the
   switch where it was.
+- Server: saves that arrived together could corrupt the encrypted state file,
+  after which the server no longer started. They now queue, and each one
+  replaces the file in a single step.
+- Server: a restart or a dropped connection no longer signs everyone out.
+- Windows: the `.msi` installed only the program file, so the app could not
+  start, and a newer `.msi` did not replace an older one.
+- A locked keychain at startup could wipe everyone's FireRaccoon password.
+- The Docker examples and deployment guide pointed at port 80. The container
+  listens on 8080, and serves its own `/api`, which the guide sent to Firefly.
+
+### Security
+
+- Settings backup: the passphrase now covers the server address, people and
+  roles, not only the token. Someone who could edit the file could make an
+  import send the Firefly token to their own server. Backups from older
+  versions show the address and ask first.
+- Settings exported by anyone but an admin no longer contain the Firefly token
+  or password hashes.
+- A viewer could restore or delete backups, import statements and use undo and
+  redo when the app talked to Firefly directly. Those writes are now refused on
+  every platform, as the server already did.
+- Only its owner can read an agent key, and only its owner or an admin can end
+  one. An agent key can no longer end others.
+- Server: sessions end after 30 days without use and when a password changes,
+  and the cookie is `Secure` behind https. Request size and the number of
+  password checks at once are limited, and the web app may load scripts from
+  its own server only.
+- Server: with the Firefly address empty, people and settings could be read
+  without signing in.
+- MCP server: a program on the same machine could fill its memory without a key.
+- Android keeps the app's data out of Google's cloud backup.
+- Disconnecting also forgets the Cosmos sign-in, and the Cosmos window shows the
+  address of the page asking for a password.
+- The demo `compose.yml` publishes Firefly on this machine only.
+
 
 ## [0.22.0] - 2026-12-17
 

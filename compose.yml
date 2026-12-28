@@ -23,7 +23,8 @@ services:
     restart: unless-stopped
     container_name: firefly_app
     ports:
-      - '8081:8080'
+      # Loopback too, or the demo passwords below are open to the whole network.
+      - "127.0.0.1:8081:8080"
     depends_on:
       - firefly-db
     environment:

@@ -93,7 +93,7 @@ Inspect platforms with `docker buildx imagetools inspect ghcr.io/kodsama/firerac
 
 ```bash
 docker build -t fireraccoon .
-docker run -p 8082:80 fireraccoon
+docker run -p 8082:8080 fireraccoon
 ```
 
 Open http://localhost:8082.
@@ -117,7 +117,7 @@ services:
   fireraccoon:
     image: ghcr.io/kodsama/fireraccoon:latest
     ports:
-      - "127.0.0.1:8082:80"
+      - "127.0.0.1:8082:8080"
     restart: unless-stopped
 ```
 
@@ -139,7 +139,7 @@ services:
   fireraccoon:
     image: ghcr.io/kodsama/fireraccoon:latest
     ports:
-      - "127.0.0.1:8082:80"
+      - "127.0.0.1:8082:8080"
     restart: unless-stopped
 
   firefly-app:
@@ -194,8 +194,8 @@ docker compose up --build
 
 | Service | Published port | URL |
 |---------|----------------|-----|
-| FireRaccoon (`fireraccoon`) | `127.0.0.1:8082` → 80 | http://127.0.0.1:8082 |
-| Firefly III (`firefly-app`) | `8081` → 8080 | http://localhost:8081 |
+| FireRaccoon (`fireraccoon`) | `127.0.0.1:8082` → 8080 | http://127.0.0.1:8082 |
+| Firefly III (`firefly-app`) | `127.0.0.1:8081` → 8080 | http://localhost:8081 |
 | MariaDB (`firefly-db`) | none | internal only |
 
 After editing app source, rebuild and recreate the web service:
@@ -203,8 +203,6 @@ After editing app source, rebuild and recreate the web service:
 ```bash
 docker compose up -d --build --force-recreate fireraccoon
 ```
-
-Hard-refresh the browser if an old `main.dart.js` is cached.
 
 ### Deploy on a server with Docker Compose
 
@@ -234,16 +232,17 @@ on the public internet.
 | New matching DB passwords | Placeholders / demo passwords are not secrets |
 | Ports | Keep `127.0.0.1:…` and terminate TLS on the host, or attach services only to the proxy Docker network |
 
-Then proxy `https://finance.example.com` → `127.0.0.1:8082` and
-`https://finance.example.com/api/` → `127.0.0.1:8081/api/` (see nginx example
-below). Same-origin `/api` avoids browser CORS.
+Then proxy the whole of `https://finance.example.com` to `127.0.0.1:8082` (see
+the nginx example below). Do not send `/api` anywhere else: the image serves its
+own API there and passes Firefly calls on itself, so Firefly needs no public
+address of its own unless you use its web pages.
 
 **4. First boot**
 
-1. Open Firefly over HTTPS, finish the installer, create a personal access token.
-2. Open FireRaccoon, set the Firefly URL to the **public** HTTPS origin users will
-   call (same origin as the app if you proxy `/api`), paste the token, test connection.
-3. Confirm volumes exist: `docker volume ls | grep firefly`.
+1. Open Firefly, finish the installer, create a personal access token.
+2. Open FireRaccoon and follow the setup: storage password, admin account, the
+   address the FireRaccoon container reaches Firefly on, and the token.
+3. Confirm volumes exist: `docker volume ls | grep fire`.
 
 **5. Updates**
 
@@ -410,12 +409,12 @@ Serve `build/web/` with any static file server (nginx, Caddy, `dart pub global r
 
 - [ ] Use HTTPS for both FireRaccoon and Firefly III
 - [ ] Put a reverse proxy in front (nginx, Traefik, Caddy)
-- [ ] Same-origin proxy for `/api` to avoid CORS (see [Firefly connection](firefly-connection.md))
+- [ ] Pass `X-Forwarded-Proto` so the session cookie is marked `Secure`
+- [ ] For a static build without the server, proxy `/api` to Firefly on the same origin (see [Firefly connection](firefly-connection.md))
 - [ ] Change `APP_KEY` and database passwords in `compose.yml`
 - [ ] Bind Compose ports to `127.0.0.1` (or omit host publishes) so only the proxy is public
 - [ ] Do not bake production tokens into images
 - [ ] Deploy via image rebuild or GHCR pull; do not bind-mount host `build/web`
-- [ ] Enable HTTP caching headers for static assets (`main.dart.js`, fonts)
 
 ## Example nginx reverse proxy
 
@@ -426,27 +425,27 @@ server {
     listen 443 ssl;
     server_name finance.example.com;
 
-    # FireRaccoon static web app (Compose → 127.0.0.1:8082)
+    # The web app, its own API and the Firefly proxy (Compose → 127.0.0.1:8082)
     location / {
         proxy_pass http://127.0.0.1:8082;
         proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
+        # Marks the session cookie Secure.
+        proxy_set_header X-Forwarded-Proto $scheme;
         proxy_http_version 1.1;
         proxy_set_header Connection "";
-    }
-
-    # Firefly III API (same origin — no CORS)
-    location /api/ {
-        proxy_pass http://127.0.0.1:8081/api/;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
+        # A Firefly backup is uploaded whole; nginx stops at 1 MB by default.
+        client_max_body_size 256m;
     }
 }
 ```
 
-If nginx runs in Docker on the same Compose network, replace the upstreams with
-service names (`http://fireraccoon:80`, `http://firefly-app:8080/api/`) and do not
-publish those container ports on the host.
+If nginx runs in Docker on the same Compose network, replace the upstream with
+the service name (`http://fireraccoon:8080`) and do not publish the container
+port on the host.
+
+A static web build with no FireRaccoon server behind it (`flutter build web`) is
+the one that needs Firefly on the same origin: there, also proxy `/api/` to
+Firefly III. See [Firefly connection](firefly-connection.md).
 
 ## Desktop and mobile
 

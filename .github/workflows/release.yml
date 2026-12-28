@@ -24,6 +24,9 @@ on:
     tags:
       - '[0-9]*.[0-9]*'
 
+permissions:
+  contents: read
+
 env:
   FLUTTER_VERSION: 3.50.1
 
@@ -338,9 +341,23 @@ jobs:
           if (-not (Test-Path $wix)) { $wix = (Get-ChildItem "${env:ProgramFiles(x86)}\WiX Toolset*\bin")[0].FullName }
           $env:Path = "$wix;$env:Path"
           New-Item -ItemType Directory -Force -Path dist | Out-Null
-          candle.exe -arch x64 packaging\windows\product.wxs -out dist\product.wixobj `
-            -dSourceDir=build\windows\x64\runner\Release
-          light.exe dist\product.wixobj -out dist\FireRaccoon-windows-x64.msi
+          $release = 'build\windows\x64\runner\Release'
+          $files = 'build\msi-files'
+          $out = 'build\msi'
+          # product.wxs names the exe itself, for its shortcut. The DLLs and the
+          # data folder it cannot start without are listed by heat.
+          Copy-Item $release $files -Recurse
+          Remove-Item "$files\fireraccoon.exe"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          # Without a new version Windows leaves the installed one in place.
+          $version = (Select-String -Path pubspec.yaml -Pattern '^version:\s*([0-9.]+)').Matches[0].Groups[1].Value
+          heat.exe dir $files -cg AppFiles -dr INSTALLFOLDER -ag -srd -sreg -sfrag -scom `
+            -var var.FilesDir -out "$out\files.wxs"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          candle.exe -arch x64 packaging\windows\product.wxs "$out\files.wxs" -out "$out\" `
+            "-dSourceDir=$release" "-dFilesDir=$files" "-dVersion=$version"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          light.exe "$out\product.wixobj" "$out\files.wixobj" -out dist\FireRaccoon-windows-x64.msi
         continue-on-error: true
 
       - name: Collect installer artifacts
@@ -659,7 +676,7 @@ jobs:
             done
 
       - name: Publish release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           generate_release_notes: true
           fail_on_unmatched_files: false
