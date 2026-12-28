@@ -111,7 +111,8 @@ class SealedStore {
       'mac': base64Encode(wrapped.mac.bytes),
       'wrappedDek': base64Encode(wrapped.cipherText),
     };
-    await headerFile.writeAsString(
+    await _replaceFile(
+      headerFile,
       const JsonEncoder.withIndent('  ').convert(header),
     );
     return SealedStore._(dataDir, SecretKey(dekBytes));
@@ -186,9 +187,26 @@ class SealedStore {
     return File(p.join(_dataDir.path, '$normalized.enc'));
   }
 
+  /// The last write asked for per path, which the next one waits for.
+  final Map<String, Future<void>> _writes = {};
+
   /// Encrypts [bytes] and writes them under [relativePath].enc.
-  Future<void> write(String relativePath, List<int> bytes) async {
+  ///
+  /// Writes to one path run one after another, in the order asked for. Two at
+  /// once interleaved inside the file, and what was left opened as neither.
+  Future<void> write(String relativePath, List<int> bytes) {
     final file = _fileFor(relativePath);
+    final previous = _writes[file.path] ?? Future<void>.value();
+    final next = previous.then((_) => _seal(relativePath, file, bytes));
+    late final Future<void> settled;
+    settled = next.then<void>((_) {}, onError: (Object _) {}).whenComplete(() {
+      if (identical(_writes[file.path], settled)) _writes.remove(file.path);
+    });
+    _writes[file.path] = settled;
+    return next;
+  }
+
+  Future<void> _seal(String relativePath, File file, List<int> bytes) async {
     await file.parent.create(recursive: true);
     final box = await _aes.encrypt(
       bytes,
@@ -200,7 +218,17 @@ class SealedStore {
       'mac': base64Encode(box.mac.bytes),
       'ciphertext': base64Encode(box.cipherText),
     };
-    await file.writeAsString(jsonEncode(payload));
+    await _replaceFile(file, jsonEncode(payload));
+  }
+
+  /// Puts [contents] in place of [file] whole or not at all.
+  ///
+  /// Written beside it and renamed over it, so a crash or a full disk halfway
+  /// leaves the old version rather than half of the new one.
+  static Future<void> _replaceFile(File file, String contents) async {
+    final draft = File('${file.path}.tmp');
+    await draft.writeAsString(contents, flush: true);
+    await draft.rename(file.path);
   }
 
   /// Reads and decrypts [relativePath], or returns null if missing.
@@ -222,10 +250,7 @@ class SealedStore {
   }
 
   Future<void> writeJson(String relativePath, Object? value) {
-    return write(
-      relativePath,
-      utf8.encode(const JsonEncoder.withIndent('  ').convert(value)),
-    );
+    return write(relativePath, utf8.encode(jsonEncode(value)));
   }
 
   Future<Object?> readJson(String relativePath) async {

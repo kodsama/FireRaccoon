@@ -1,12 +1,13 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 import 'package:shelf/shelf.dart';
 import 'package:shelf/shelf_io.dart' as shelf_io;
 import 'package:shelf_router/shelf_router.dart';
-import 'package:shelf_static/shelf_static.dart';
 
 import '../config.dart';
 import 'attempt_limiter.dart';
@@ -14,10 +15,17 @@ import '../crypto/passwords.dart';
 import '../crypto/sealed_store.dart';
 import '../store/sealed_backup_store.dart';
 import '../store/state_repository.dart';
+import 'body_limit.dart';
+import 'web_files.dart';
 
 const _sessionCookie = 'fireraccoon_session';
 const _sessionHeader = 'x-fireraccoon-session';
 const _minDataPasswordLength = 10;
+
+/// Password derivations allowed at once. Each is about a second of one core and
+/// anyone who can reach the sign-in page can ask for one, so past this the
+/// answer is to come back rather than to queue without end.
+const _maxDerivations = 4;
 
 /// Builds and serves the FireRaccoon server-mode HTTP API + static web UI.
 ///
@@ -164,50 +172,63 @@ class AppServer {
       ..all('/api/firefly', _fireflyProxyRoot);
 
     var cascade = Cascade().add(api.call);
-    final webRoot = Directory(config.webRoot);
-    if (webRoot.existsSync()) {
-      cascade = cascade
-          .add(
-            createStaticHandler(
-              config.webRoot,
-              defaultDocument: 'index.html',
-              listDirectories: false,
-            ),
-          )
-          .add((request) async {
-            final index = File(p.join(config.webRoot, 'index.html'));
-            if (!index.existsSync()) {
-              return Response.notFound('Not found');
-            }
-            return Response.ok(
-              await index.readAsBytes(),
-              headers: {'content-type': 'text/html; charset=utf-8'},
-            );
-          });
+    if (Directory(config.webRoot).existsSync()) {
+      cascade = cascade.add(webFiles(config.webRoot));
     }
 
     return Pipeline()
         .addMiddleware(logRequests())
         .addMiddleware(_cors)
-        .addMiddleware(_recordAgentKeyUse)
+        .addMiddleware(limitBodies)
+        .addMiddleware(_recordCredentialUse)
         .addHandler(cascade.handler);
   }
 
-  Future<HttpServer> serve() {
-    return shelf_io.serve(handler, InternetAddress.anyIPv4, config.port);
+  Future<HttpServer> serve() async {
+    final server = await shelf_io.serve(
+      handler,
+      InternetAddress.anyIPv4,
+      config.port,
+    );
+    // Reaches the answers passed on from Firefly, which are streamed: a page of
+    // transactions is mostly repeated field names and shrinks tenfold.
+    server.autoCompress = true;
+    return server;
   }
 
-  /// Stamps `lastUsedAt` on whichever agent key carried this request.
+  int _derivations = 0;
+
+  /// Runs [derive], or answers 503 when enough of them are already running.
+  Future<Response> _derivation(Future<Response> Function() derive) async {
+    if (_derivations >= _maxDerivations) {
+      return _json(
+        {'ok': false, 'error': 'The server is busy. Try again in a moment.'},
+        status: 503,
+        headers: {'retry-after': '2'},
+      );
+    }
+    _derivations++;
+    try {
+      return await derive();
+    } finally {
+      _derivations--;
+    }
+  }
+
+  /// Stamps `lastUsedAt` on whichever agent key carried this request, and keeps
+  /// a session in use from running out.
   ///
   /// One middleware rather than a call per handler, so the Firefly proxy counts
   /// as use too: a long-running agent that only reads should not look idle.
   /// Runs after the handler, so a rejected key leaves no trace.
-  Middleware get _recordAgentKeyUse => (inner) {
+  Middleware get _recordCredentialUse => (inner) {
     return (request) async {
       final response = await inner(request);
       if (isStoreLocked) return response;
       try {
-        await repository.touchAgentKey(_session(request));
+        final session = _session(request);
+        await repository.touchAgentKey(session);
+        await repository.touchSession(session);
       } on Object {
         // A usage stamp is bookkeeping: never fail a served request over it.
       }
@@ -333,7 +354,10 @@ class AppServer {
     });
   }
 
-  Future<Response> _unlock(Request request) async {
+  Future<Response> _unlock(Request request) =>
+      _derivation(() => _unlockNow(request));
+
+  Future<Response> _unlockNow(Request request) async {
     if (!isStoreLocked) {
       return _json({'ok': true, 'alreadyUnlocked': true, ..._storeStatus});
     }
@@ -377,7 +401,10 @@ class AppServer {
     }
   }
 
-  Future<Response> _setup(Request request) async {
+  Future<Response> _setup(Request request) =>
+      _derivation(() => _setupNow(request));
+
+  Future<Response> _setupNow(Request request) async {
     final locked = _lockedResponse();
     if (locked != null) return locked;
     if (repository.state.people.isNotEmpty) {
@@ -419,13 +446,11 @@ class AppServer {
         name: person['name'] as String,
         password: body['adminPassword'] as String,
       );
-      return _json(
-        {'ok': true, 'person': login.person, 'sessionToken': login.token},
-        headers: {
-          'set-cookie':
-              '$_sessionCookie=${login.token}; Path=/; HttpOnly; SameSite=Lax',
-        },
-      );
+      return _json({
+        'ok': true,
+        'person': login.person,
+        'sessionToken': login.token,
+      }, headers: _sessionCookieHeader(request, login.token));
     } on ArgumentError catch (e) {
       return _json({'ok': false, 'error': e.message}, status: 400);
     } on StateError catch (e) {
@@ -458,7 +483,32 @@ class AppServer {
     );
   }
 
-  Future<Response> _login(Request request) async {
+  /// The session cookie, or its removal when [token] is empty.
+  ///
+  /// `Secure` whenever the browser came over https, which only the proxy in
+  /// front can say. Believing it costs nothing: a caller who lies about it is
+  /// only refusing itself the cookie over http.
+  Map<String, String> _sessionCookieHeader(Request request, String token) {
+    final https =
+        request.requestedUri.scheme == 'https' ||
+        request.headers['x-forwarded-proto']?.split(',').first.trim() ==
+            'https';
+    return {
+      'set-cookie': [
+        '$_sessionCookie=$token',
+        'Path=/',
+        if (token.isEmpty) 'Max-Age=0',
+        'HttpOnly',
+        'SameSite=Lax',
+        if (https) 'Secure',
+      ].join('; '),
+    };
+  }
+
+  Future<Response> _login(Request request) =>
+      _derivation(() => _loginNow(request));
+
+  Future<Response> _loginNow(Request request) async {
     final locked = _lockedResponse();
     if (locked != null) return locked;
     final body = jsonDecode(await request.readAsString());
@@ -475,13 +525,11 @@ class AppServer {
         password: body['password'] as String? ?? '',
       );
       _loginAttempts.recordSuccess(identity);
-      return _json(
-        {'ok': true, 'person': login.person, 'sessionToken': login.token},
-        headers: {
-          'set-cookie':
-              '$_sessionCookie=${login.token}; Path=/; HttpOnly; SameSite=Lax',
-        },
-      );
+      return _json({
+        'ok': true,
+        'person': login.person,
+        'sessionToken': login.token,
+      }, headers: _sessionCookieHeader(request, login.token));
     } on StateError catch (e) {
       _loginAttempts.recordFailure(identity, now: _clock());
       return _json({'ok': false, 'error': e.message}, status: 401);
@@ -492,13 +540,7 @@ class AppServer {
     final locked = _lockedResponse();
     if (locked != null) return locked;
     await repository.logout(_session(request));
-    return _json(
-      {'ok': true},
-      headers: {
-        'set-cookie':
-            '$_sessionCookie=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax',
-      },
-    );
+    return _json({'ok': true}, headers: _sessionCookieHeader(request, ''));
   }
 
   Future<Response> _me(Request request) async {
@@ -592,6 +634,8 @@ class AppServer {
     if (repository.personForSession(session) == null) {
       return _json({'ok': false, 'error': 'Unauthorized'}, status: 401);
     }
+    final refused = _refuseAgentKey(session);
+    if (refused != null) return refused;
     final forgotten = await repository.forgetAgentKey(
       sessionToken: session,
       keyId: keyId,
@@ -609,6 +653,10 @@ class AppServer {
     if (repository.personForSession(session) == null) {
       return _json({'ok': false, 'error': 'Unauthorized'}, status: 401);
     }
+    // An admin's key resolves to the admin, so without this one leaked key
+    // could cut off every other agent in the household.
+    final refused = _refuseAgentKey(session);
+    if (refused != null) return refused;
     final revoked = await repository.revokeAgentKey(
       sessionToken: session,
       keyId: keyId,
@@ -870,6 +918,7 @@ class AppServer {
         requirePasswordLogin: body['requirePasswordLogin'] as bool? ?? true,
         passwordUpdates: passwordUpdates,
         authImports: authImports,
+        keepSession: session,
       );
       // A deleted person must not leave working agent keys behind.
       await repository.pruneAgentKeys();
@@ -938,10 +987,7 @@ class AppServer {
     if (!repository.canWrite(session)) {
       return _json({'ok': false, 'error': 'Forbidden'}, status: 403);
     }
-    final bytes = await request.read().fold<List<int>>(
-      <int>[],
-      (prev, chunk) => prev..addAll(chunk),
-    );
+    final bytes = await _bodyBytes(request);
     try {
       await _backups.put(backupId, Uri.decodeComponent(file), bytes);
     } on ArgumentError catch (error) {
@@ -1062,28 +1108,41 @@ class AppServer {
         'content-type': request.headers['content-type']!,
     };
 
-    final bodyBytes = await request.read().fold<List<int>>(
-      <int>[],
-      (prev, chunk) => prev..addAll(chunk),
-    );
+    final bodyBytes = await _bodyBytes(request);
 
-    final upstream = await _http.send(
-      http.Request(method, target)
-        ..headers.addAll(headers)
-        ..bodyBytes = bodyBytes,
-    );
-    final responseBytes = await upstream.stream.toBytes();
+    final http.StreamedResponse upstream;
+    try {
+      upstream = await _http.send(
+        http.Request(method, target)
+          ..headers.addAll(headers)
+          ..bodyBytes = bodyBytes,
+      );
+    } on http.ClientException catch (error) {
+      return _json({
+        'ok': false,
+        'error': 'Firefly III did not answer: ${error.message}',
+      }, status: 502);
+    }
     final responseHeaders = Map<String, String>.from(upstream.headers)
       ..remove('transfer-encoding')
+      // The client undid Firefly's compression on the way in, so neither the
+      // encoding nor the length it announced describes what is passed on.
       ..remove('content-encoding')
+      ..remove('content-length')
       // Firefly's cookies belong to Firefly. Passed on, they land scoped to this
       // origin, where they mean nothing and can only collide with the session
       // cookie this server sets.
       ..remove('set-cookie');
     return Response(
       upstream.statusCode,
-      body: responseBytes,
+      body: upstream.stream,
       headers: responseHeaders,
     );
+  }
+
+  static Future<Uint8List> _bodyBytes(Request request) async {
+    final bytes = BytesBuilder(copy: false);
+    await request.read().forEach(bytes.add);
+    return bytes.takeBytes();
   }
 }

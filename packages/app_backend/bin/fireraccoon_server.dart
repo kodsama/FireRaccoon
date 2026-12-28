@@ -32,6 +32,13 @@ Future<void> main(List<String> args) async {
         : 'DATA_PASSWORD unset; store at ${config.dataDir} stays locked '
               'until env is set (or one-time create / emergency unlock in UI)',
   );
+  if (config.dataPassword?.startsWith('CHANGE_ME') ?? false) {
+    stderr.writeln(
+      'WARNING: DATA_PASSWORD is still the placeholder from the example '
+      'compose file. It encrypts the Firefly token and proves who may set this '
+      'server up. Change it before anyone else can reach this port.',
+    );
+  }
   final server = await AppServer.open(config);
   final httpServer = await server.serve();
   stderr.writeln(

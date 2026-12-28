@@ -25,11 +25,26 @@ class AttemptLimiter {
   /// accumulates into a lockout.
   final Duration window;
 
+  /// Identities remembered before the stale ones are swept out. The caller
+  /// picks the name being tried, so without a sweep anyone who can reach the
+  /// sign-in page decides how much memory this takes.
+  static const int _sweepAbove = 256;
+
+  /// Longest identity told apart from the next, for the same reason.
+  static const int _identityLength = 128;
+
+  static String _key(String identity) => identity.length <= _identityLength
+      ? identity
+      : identity.substring(0, _identityLength);
+
+  int get trackedIdentities => _failures.length;
+
   final Map<String, List<DateTime>> _failures = {};
   final Map<String, DateTime> _lockedUntil = {};
 
-  /// How long [identity] must wait, or null when it may try now.
-  Duration? retryAfter(String identity, {required DateTime now}) {
+  /// How long [rawIdentity] must wait, or null when it may try now.
+  Duration? retryAfter(String rawIdentity, {required DateTime now}) {
+    final identity = _key(rawIdentity);
     final until = _lockedUntil[identity];
     if (until == null) return null;
     if (!until.isAfter(now)) {
@@ -40,8 +55,10 @@ class AttemptLimiter {
     return until.difference(now);
   }
 
-  /// Records a failure, locking [identity] out once the allowance is spent.
-  void recordFailure(String identity, {required DateTime now}) {
+  /// Records a failure, locking [rawIdentity] out once the allowance is spent.
+  void recordFailure(String rawIdentity, {required DateTime now}) {
+    final identity = _key(rawIdentity);
+    if (_failures.length >= _sweepAbove) _sweep(now);
     final recent =
         (_failures[identity] ?? <DateTime>[])
             .where((at) => now.difference(at) < window)
@@ -53,8 +70,18 @@ class AttemptLimiter {
     }
   }
 
-  /// Forgets [identity]'s failures, which is what a success means.
-  void recordSuccess(String identity) {
+  void _sweep(DateTime now) {
+    _lockedUntil.removeWhere((_, until) => !until.isAfter(now));
+    _failures.removeWhere(
+      (identity, at) =>
+          !_lockedUntil.containsKey(identity) &&
+          now.difference(at.last) >= window,
+    );
+  }
+
+  /// Forgets [rawIdentity]'s failures, which is what a success means.
+  void recordSuccess(String rawIdentity) {
+    final identity = _key(rawIdentity);
     _failures.remove(identity);
     _lockedUntil.remove(identity);
   }

@@ -39,6 +39,46 @@ void main() {
     expect((raw! as Map<Object?, Object?>)['hello'], 'world');
   });
 
+  test('saves asked for at once leave the last one, readable', () async {
+    final store = await openTestStore(
+      dataDirPath: tmp.path,
+      password: 'correct-horse-battery',
+    );
+    // Shrinking bodies: written over each other, a shorter one left the tail of
+    // a longer one behind it and the file opened as neither.
+    await Future.wait([
+      for (var i = 0; i < 12; i++)
+        store.writeJson('state', {'n': i, 'pad': 'x' * ((12 - i) * 20000)}),
+    ]);
+
+    final raw = await store.readJson('state');
+    expect((raw! as Map<Object?, Object?>)['n'], 11);
+    expect(
+      tmp.listSync().map((e) => path.basename(e.path)),
+      unorderedEquals(['store.header', 'state.enc']),
+    );
+  });
+
+  test('a repository asked to save repeatedly keeps every change', () async {
+    final store = await openTestStore(
+      dataDirPath: tmp.path,
+      password: 'correct-horse-battery',
+    );
+    final repo = StateRepository(store);
+    await repo.load();
+    await Future.wait([
+      for (var i = 0; i < 20; i++)
+        () {
+          repo.state.avatars['p$i'] = 'x' * 5000;
+          return repo.save();
+        }(),
+    ]);
+
+    final reopened = StateRepository(store);
+    await reopened.load();
+    expect(reopened.state.avatars, hasLength(20));
+  });
+
   test('wrong password fails unlock without wiping data', () async {
     final created = await openTestStore(
       dataDirPath: tmp.path,

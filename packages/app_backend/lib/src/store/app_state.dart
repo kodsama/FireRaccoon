@@ -55,8 +55,12 @@ class AppState {
   /// personId → base64 PNG
   Map<String, String> avatars;
 
-  bool get setupRequired =>
-      people.isEmpty || firefly.url.isEmpty || firefly.token.isEmpty;
+  /// Whether nobody has set this server up yet.
+  ///
+  /// People only. An empty Firefly address used to count as well, and while
+  /// setup is required the state is readable without signing in, so clearing
+  /// the address handed everyone's names and history to whoever asked.
+  bool get setupRequired => people.isEmpty;
 
   bool get requirePasswordLogin {
     final value = peopleAuth['requirePasswordLogin'];
