@@ -503,7 +503,11 @@ DateTime? _optionalDate(Object? raw, String field) {
   final text = '$raw'.trim();
   if (text.isEmpty) return null;
   final parsed = DateTime.tryParse(text);
-  if (parsed == null) {
+  // tryParse rolls 2026-02-30 over to March instead of refusing it.
+  final day = RegExp(r'^\d{4}-\d{2}-(\d{2})').firstMatch(text)?.group(1);
+  if (parsed == null ||
+      (day != null &&
+          DateTime.parse(text.substring(0, 10)).day != int.parse(day))) {
     throw ArgumentError('$field must be a date like 2026-08-19, got "$text"');
   }
   return parsed;
@@ -1210,6 +1214,7 @@ Transaction _transactionFromArgs(
   }
   return Transaction(
     id: id,
+    journalId: id.isEmpty ? null : leadingLeg?.journalId ?? base?.journalId,
     type: type,
     date: date,
     amount: amount,
@@ -1439,8 +1444,9 @@ Map<String, Object?> _budgetLimitJson(BudgetLimit limit) => {
 /// Shared by create and update: both take the same period and amount.
 Future<BudgetLimitInput> _budgetLimitInput(
   Map<String, Object?> args,
-  FireflyService api,
-) async {
+  FireflyService api, {
+  Future<BudgetLimit?> Function()? stored,
+}) async {
   final start = _optionalDate(args['start_date'], 'start_date');
   final inclusiveEnd = _optionalDate(args['end_date'], 'end_date');
   if (start == null) throw ArgumentError('start_date is required');
@@ -1456,8 +1462,11 @@ Future<BudgetLimitInput> _budgetLimitInput(
     start: start,
     end: inclusiveEnd,
     amount: amount,
+    // On an update the limit's own, or naming none would move a limit set in
+    // another currency onto the primary one.
     currencyCode:
         args['currency_code'] as String? ??
+        (await stored?.call())?.currencyCode ??
         (await api.getPrimaryCurrency()).code,
     notes: args['notes'] as String?,
   );
@@ -2047,6 +2056,40 @@ Future<List<RecurrenceTransactionInput>> _recurrenceLegs(
   return legs;
 }
 
+/// The schedule [args] ask for over the [stored] one.
+///
+/// The arguments describe a single repetition, so they change the first. Any
+/// other the rule has is carried as it is, or the update would drop it.
+List<RecurrenceRepetitionInput> _repetitions(
+  Map<String, Object?> args,
+  List<RecurrenceRepetition> stored,
+) {
+  final first = stored.firstOrNull;
+  return [
+    RecurrenceRepetitionInput(
+      type: args.containsKey('repetition_type')
+          ? _requireEnum(
+              RecurrenceRepetitionType.values,
+              args['repetition_type'] as String?,
+              (v) => v.apiValue,
+              'repetition_type',
+            )
+          : first?.type ?? RecurrenceRepetitionType.monthly,
+      moment: (args['moment'] as String?) ?? first?.moment ?? '',
+      skip: (args['skip'] as num?)?.toInt() ?? first?.skip ?? 0,
+      weekend: args.containsKey('weekend')
+          ? _requireEnum(
+              RecurrenceWeekendMode.values,
+              args['weekend'] as String?,
+              (v) => v.name,
+              'weekend',
+            )
+          : first?.weekend ?? RecurrenceWeekendMode.createAnyway,
+    ),
+    for (final other in stored.skip(1)) other.toInput(),
+  ];
+}
+
 /// Builds the complete rule Firefly wants from the arguments and, on an update,
 /// from [current].
 ///
@@ -2058,8 +2101,6 @@ Future<RecurrenceInput> _recurrenceInput(
   FireflyService api, {
   Recurrence? current,
 }) async {
-  final storedRepetition = current?.primaryRepetition;
-
   final title = _mergedText(args, 'title', current?.title);
   if (title == null || title.isEmpty) throw ArgumentError('title is required');
   final firstDate =
@@ -2114,28 +2155,7 @@ Future<RecurrenceInput> _recurrenceInput(
     applyRules: args['apply_rules'] as bool? ?? current?.applyRules ?? true,
     active: args['active'] as bool? ?? current?.active ?? true,
     notes: notes,
-    repetitions: [
-      RecurrenceRepetitionInput(
-        type: args.containsKey('repetition_type')
-            ? _requireEnum(
-                RecurrenceRepetitionType.values,
-                args['repetition_type'] as String?,
-                (v) => v.apiValue,
-                'repetition_type',
-              )
-            : storedRepetition?.type ?? RecurrenceRepetitionType.monthly,
-        moment: (args['moment'] as String?) ?? storedRepetition?.moment ?? '',
-        skip: (args['skip'] as num?)?.toInt() ?? storedRepetition?.skip ?? 0,
-        weekend: args.containsKey('weekend')
-            ? _requireEnum(
-                RecurrenceWeekendMode.values,
-                args['weekend'] as String?,
-                (v) => v.name,
-                'weekend',
-              )
-            : storedRepetition?.weekend ?? RecurrenceWeekendMode.createAnyway,
-      ),
-    ],
+    repetitions: _repetitions(args, current?.repetitions ?? const []),
     transactions: transactions,
   );
 }
@@ -3063,7 +3083,10 @@ List<McpTool> buildTools({
     ),
     McpTool(
       name: 'get_transactions',
-      description: 'Fetch transactions (last 365 days by default). Optionally filter by account and paginate.',
+      description:
+          'Fetch transactions, optionally by account and date range. With no '
+          'arguments: everything from the last 365 days. With page or limit and '
+          'no dates: pages over the whole ledger, newest first.',
       inputSchema: {
         'type': 'object',
         'properties': {
@@ -3108,6 +3131,9 @@ List<McpTool> buildTools({
         final accountId = args['account_id'] as String?;
         final page = (args['page'] as num?)?.toInt() ?? 1;
         final limit = (args['limit'] as num?)?.toInt() ?? 50;
+        if (page < 1 || limit < 1 || limit > 500) {
+          return _badInput('page starts at 1 and limit is 1 to 500');
+        }
         final DateTime? startDate;
         final DateTime? inclusiveEnd;
         try {
@@ -3191,6 +3217,13 @@ List<McpTool> buildTools({
                 .map(_transactionJson)
                 .toList(),
           };
+        }
+
+        // Firefly answers a one-day range with nothing, so the engine asks for
+        // two and drops the second. That takes the whole answer, not a page.
+        if (startDate != null && startDate == inclusiveEnd) {
+          final all = await api.getTransactions(start: startDate, end: endDate);
+          return _paginateClientSide(all, page: page, limit: limit);
         }
 
         if (page > 1 ||
@@ -3498,7 +3531,10 @@ List<McpTool> buildTools({
         final endDateRaw = args['end_date'] as String?;
         final startBalance = (args['start_balance'] as num?)?.toDouble();
         final endBalance = (args['end_balance'] as num?)?.toDouble();
-        final transactionIds = _strList(args['transaction_ids']);
+        // Named twice, a row would count twice in the gap.
+        final transactionIds = _strList(args['transaction_ids'])
+            .toSet()
+            .toList();
         final createCorrection = args['create_correction'] as bool? ?? true;
         final paymentAccountId = args['payment_account_id'] as String?;
         final paybackDateRaw = args['payback_date'] as String?;
@@ -3565,12 +3601,26 @@ List<McpTool> buildTools({
         for (final id in transactionIds) {
           journals.add(await api.getTransaction(id));
         }
+        final elsewhere = [
+          for (final journal in journals)
+            if (!journal.resolvedSplits().any(
+              (leg) =>
+                  leg.sourceId == account.id || leg.destinationId == account.id,
+            ))
+              journal.id,
+        ];
+        if (elsewhere.isNotEmpty) {
+          return _badInput(
+            'not on account ${account.name}: transaction_ids '
+            '${elsewhere.join(', ')}',
+          );
+        }
 
         final gap = computeReconciliationGap(
           startBalance: startBalance,
           endBalance: endBalance,
           selectedTransactions: journals,
-          accountName: account.name,
+          accountId: account.id,
           decimals: account.currencyDecimalPlaces,
         );
         final reconciliation = ReconciliationService(api);
@@ -4924,9 +4974,10 @@ List<McpTool> buildTools({
         // one: `none` is refused with an amount and refused without one, so
         // the keys are omitted and the old schedule survives untouched. Saying
         // that beats reporting the success of a write that changed nothing.
-        if (amount <= 0 &&
+        if ((amount <= 0 || args.containsKey('auto_budget_type')) &&
             autoBudgetType == AutoBudgetType.none &&
-            existing.autoBudgetType != AutoBudgetType.none) {
+            (existing.autoBudgetType != AutoBudgetType.none ||
+                existing.autoBudgetAmount > 0)) {
           return {
             'ok': false,
             'code': 'not_supported',
@@ -5400,7 +5451,14 @@ List<McpTool> buildTools({
         final api = service();
         final BudgetLimitInput input;
         try {
-          input = await _budgetLimitInput(args, api);
+          input = await _budgetLimitInput(
+            args,
+            api,
+            stored: () async =>
+                (await api.getBudgetLimits(id))
+                    .where((limit) => limit.id == limitId)
+                    .firstOrNull,
+          );
         } on ArgumentError catch (e) {
           return _badInput('${e.message}');
         }
@@ -5880,6 +5938,13 @@ List<McpTool> buildTools({
             .where((p) => p.id == id)
             .firstOrNull;
         if (existing == null) return _badInput('No piggy bank with id $id');
+        final code = (args['currency_code'] as String?)?.toUpperCase();
+        if (code != null && code != existing.currencyCode.toUpperCase()) {
+          return _badInput(
+            'A piggy bank keeps the currency it was created with, '
+            '${existing.currencyCode}. Create a new one to change it.',
+          );
+        }
         final PiggyBankInput input;
         try {
           input = await _piggyInput(args, api, base: existing);

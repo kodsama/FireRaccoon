@@ -36,6 +36,15 @@ class _MemoryBackupStore implements BackupStore {
   }
 }
 
+/// Refuses a name that is not one of its own, as the one on disk does.
+class _PickyBackupStore extends _MemoryBackupStore {
+  @override
+  Future<List<int>?> get(String backupId, String fileName) async {
+    if (backupId.contains('/')) throw ArgumentError('not a backup id');
+    return super.get(backupId, fileName);
+  }
+}
+
 /// Counts how often each part is read back, to hold a check to one read apiece.
 class _CountingBackupStore extends _MemoryBackupStore {
   final Map<String, int> reads = {};
@@ -157,6 +166,21 @@ void main() {
         'missing': BackupDeletion.notFound,
       });
       expect(store.backups, isEmpty);
+    });
+
+    test('an id the store refuses does not stop the rest', () async {
+      final store = _PickyBackupStore();
+      _keep(store, _manifest('a', DateTime.utc(2026, 1, 1)));
+      final service = BackupService(
+        _serviceWith(_ledger()),
+        store,
+        sealIterations: _testSealIterations,
+      );
+
+      expect(await service.deleteAll(['bad/id', 'a']), {
+        'bad/id': BackupDeletion.failed,
+        'a': BackupDeletion.deleted,
+      });
     });
 
     test('stored files are the manifest and every part as written', () async {

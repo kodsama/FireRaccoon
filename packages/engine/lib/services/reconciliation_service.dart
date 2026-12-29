@@ -70,15 +70,29 @@ class ReconciliationService {
       );
     }
 
-    final reconciled = await _markReconciled(journalsToReconcile);
-    final payback = await _api.createTransaction(
-      buildCreditCardPaybackTransfer(
-        paymentAccount: paymentAccount,
-        creditCard: creditCard,
-        paybackDate: paybackDate,
-        purchases: journalsToReconcile,
-      ),
+    // Built first: a selection with nothing to pay back is refused before any of
+    // it is marked.
+    final transfer = buildCreditCardPaybackTransfer(
+      paymentAccount: paymentAccount,
+      creditCard: creditCard,
+      paybackDate: paybackDate,
+      purchases: journalsToReconcile,
     );
+    final reconciled = await _markReconciled(journalsToReconcile);
+    final Transaction payback;
+    try {
+      payback = await _api.createTransaction(transfer);
+    } catch (error) {
+      // The marking stands, so a caller has to hear of it to know that only the
+      // transfer is left to make.
+      Error.throwWithStackTrace(
+        StateError(
+          'All ${reconciled.length} journals are reconciled, but the payback '
+          'transfer was not created: $error',
+        ),
+        StackTrace.current,
+      );
+    }
     final corrected = correction == null
         ? const (correction: null, error: null, code: null)
         : await _correct(

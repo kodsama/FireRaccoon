@@ -112,6 +112,12 @@ Account _account({
   );
 }
 
+class _RefusingCreates extends _RecordingApi {
+  @override
+  Future<Transaction> createTransaction(Transaction transaction) =>
+      throw Exception('refused');
+}
+
 void main() {
   test('store skips already-reconciled journals', () async {
     final api = _RecordingApi();
@@ -388,6 +394,46 @@ void main() {
       expect(created.splits, hasLength(2));
       expect(created.totalAmount, 50);
       expect(created.groupTitle, 'Platinum Payback');
+    });
+
+    test('a payback Firefly refuses says the marking stands', () async {
+      final api = _RefusingCreates();
+
+      await expectLater(
+        ReconciliationService(api).storeCreditCardPayback(
+          journalsToReconcile: [
+            _tx(id: 'j1', amount: 40, source: 'Platinum', destination: 'Store'),
+          ],
+          creditCard: card,
+          paymentAccount: payment,
+          paybackDate: DateTime(2026, 7, 31),
+        ),
+        throwsA(
+          isA<StateError>().having(
+            (error) => error.message,
+            'message',
+            contains('All 1 journals are reconciled'),
+          ),
+        ),
+      );
+      expect(api.updates, hasLength(1));
+    });
+
+    test('nothing to pay back is refused before anything is marked', () async {
+      final api = _RecordingApi();
+
+      await expectLater(
+        ReconciliationService(api).storeCreditCardPayback(
+          journalsToReconcile: [
+            _tx(id: 'j1', type: 'transfer', source: 'A', destination: 'B'),
+          ],
+          creditCard: card,
+          paymentAccount: payment,
+          paybackDate: DateTime(2026, 7, 31),
+        ),
+        throwsA(isA<ArgumentError>()),
+      );
+      expect(api.updates, isEmpty);
     });
 
     test('rejects non-credit-card destination', () async {

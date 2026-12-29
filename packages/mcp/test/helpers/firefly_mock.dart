@@ -195,7 +195,10 @@ Map<String, Object?> namedEnvelope(
   },
 };
 
-Map<String, Object?> budgetLimitEnvelope({String amount = '400.00'}) => {
+Map<String, Object?> budgetLimitEnvelope({
+  String amount = '400.00',
+  String currencyCode = 'EUR',
+}) => {
   'data': {
     'id': '11',
     'attributes': {
@@ -203,7 +206,7 @@ Map<String, Object?> budgetLimitEnvelope({String amount = '400.00'}) => {
       'start': '2026-01-01',
       'end': '2026-01-31',
       'amount': amount,
-      'currency_code': 'EUR',
+      'currency_code': currencyCode,
       'currency_symbol': '€',
     },
   },
@@ -257,6 +260,7 @@ Map<String, Object?> recurrenceEnvelope({
   /// Firefly's own interface without them does.
   bool bareLine = false,
   String? notes,
+  List<Map<String, Object?>> extraRepetitions = const [],
 
   /// Legs after the first, for a rule that pays out as a group.
   List<Map<String, Object?>> extraLines = const [],
@@ -275,6 +279,7 @@ Map<String, Object?> recurrenceEnvelope({
       'apply_rules': true,
       'repetitions': [
         {'type': 'monthly', 'moment': '1', 'skip': 0, 'weekend': weekend},
+        ...extraRepetitions,
       ],
       'transactions': [
         {
@@ -561,6 +566,8 @@ MockClient fireflyMockClient({
   bool recurrenceBareLine = false,
   List<Map<String, Object?>> recurrenceExtraLines = const [],
   String? recurrenceNotes,
+  List<Map<String, Object?>> recurrenceExtraRepetitions = const [],
+  String budgetLimitCurrency = 'EUR',
 
   /// The accounts Firefly keeps for corrections. Both mock accounts have one,
   /// as an account reconciled in its interface would.
@@ -587,12 +594,14 @@ MockClient fireflyMockClient({
       description: 'Salary',
       sourceName: 'Employer',
       destinationName: 'Checking',
+      destinationId: '5',
       reconciled: true,
     ),
     '3': transactionItem(
       id: '3',
       amount: '40.00',
       sourceName: 'Credit Card',
+      sourceId: '6',
       destinationName: 'Store',
       reconciled: false,
     ),
@@ -619,6 +628,7 @@ MockClient fireflyMockClient({
     foreignCurrencyCode: recurrenceForeignCurrencyCode,
     bareLine: recurrenceBareLine,
     extraLines: recurrenceExtraLines,
+    extraRepetitions: recurrenceExtraRepetitions,
     notes: recurrenceNotes,
   );
 
@@ -794,7 +804,9 @@ MockClient fireflyMockClient({
         return jsonHttpResponse(budgetLimitEnvelope(), status: 201);
       }
       return jsonHttpResponse({
-        'data': [budgetLimitEnvelope()['data']],
+        'data': [
+          budgetLimitEnvelope(currencyCode: budgetLimitCurrency)['data'],
+        ],
       });
     }
     if (path == '/api/v1/budgets/3/limits/11' && method == 'DELETE') {

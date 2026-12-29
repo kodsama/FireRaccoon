@@ -604,11 +604,11 @@ class BackupService {
   ) async {
     final results = <String, BackupDeletion>{};
     for (final id in backupIds) {
-      if (await read(id) == null) {
-        results[id] = BackupDeletion.notFound;
-        continue;
-      }
       try {
+        if (await read(id) == null) {
+          results[id] = BackupDeletion.notFound;
+          continue;
+        }
         await delete(id);
         results[id] = BackupDeletion.deleted;
       } on Object {
