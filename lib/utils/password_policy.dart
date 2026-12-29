@@ -156,8 +156,8 @@ Future<bool> verifyPassword(
 ///
 /// Lets a successful sign-in rewrite the stored hash at the current count,
 /// which is the only way an old one ever improves.
-bool passwordHashIsStale(String hash) =>
-    decodePasswordHash(hash).iterations < kPbkdf2Iterations;
+bool passwordHashIsStale(String hash, {int iterations = kPbkdf2Iterations}) =>
+    decodePasswordHash(hash).iterations < iterations;
 
 Future<Uint8List> _deriveOffIsolate(
   String password,

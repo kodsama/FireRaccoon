@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:fireraccoon_engine/models/account.dart';
 
+import '../deployment/deployment_providers.dart';
 import '../fun_modes/fun_mode.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n_extensions.dart';
@@ -642,7 +643,10 @@ void _showSwitchPersonDialog(BuildContext context, WidgetRef ref) {
   final state = ref.read(peopleProvider);
   final currentId = state.loggedInPersonId;
 
-  if (state.requirePasswordLogin) {
+  // A server knows people by the session they signed in with, so there is no
+  // moving to someone else without signing in as them.
+  if (state.requirePasswordLogin ||
+      ref.read(deploymentConfigProvider).isServer) {
     ref.read(peopleProvider.notifier).logout();
     return;
   }
@@ -984,6 +988,9 @@ class PeopleSettingsSection extends ConsumerWidget {
     final canManage = ref.watch(canManagePeopleProvider);
     final current = ref.watch(currentPersonProvider);
     final people = config.people;
+    // A server asks for the password every time, so neither the login rule nor
+    // the fingerprint unlock changes anything there.
+    final isServer = ref.watch(deploymentConfigProvider).isServer;
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -1022,7 +1029,7 @@ class PeopleSettingsSection extends ConsumerWidget {
                 ),
                 onTap: () => _showChangePasswordDialog(context, ref, current),
               ),
-              if (current.hasPassword)
+              if (current.hasPassword && !isServer)
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   secondary: const Icon(LucideIcons.fingerprint, size: 20),
@@ -1054,7 +1061,7 @@ class PeopleSettingsSection extends ConsumerWidget {
               ),
               const Divider(),
             ],
-            if (canManage && people.isNotEmpty)
+            if (canManage && people.isNotEmpty && !isServer)
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text(l10n.requireLogin),

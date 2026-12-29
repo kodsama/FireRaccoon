@@ -751,7 +751,34 @@ class PeopleNotifier extends Notifier<PeopleState> {
     final people = state.people
         .map((p) => p.id == updated.id ? updated : p)
         .toList();
-    await _setConfig(state.config.copyWith(people: people));
+    final config = state.config.copyWith(people: people);
+    if (_isServerMode &&
+        updated.id == state.loggedInPersonId &&
+        updated == existing?.copyWith(preferences: updated.preferences)) {
+      return _saveOwnPreferences(config, updated.preferences);
+    }
+    await _setConfig(config);
+  }
+
+  /// Saves only what the signed-in person chose for themselves.
+  ///
+  /// The people list is an admin's to write, so a member's theme sent that way
+  /// was refused and gone by the next launch.
+  Future<void> _saveOwnPreferences(
+    AccountOwnershipConfig config,
+    PersonPreferences preferences,
+  ) async {
+    state = state.copyWith(config: config);
+    await _prefs.setString(kPeopleConfigPreferenceKey, config.encode());
+    if (!ref.mounted) return;
+    try {
+      await ref
+          .read(serverSessionProvider.notifier)
+          .client
+          ?.putOwnPreferences(preferences.toJson());
+    } on Object catch (error, stackTrace) {
+      _log.warning('Failed to save own preferences', error, stackTrace);
+    }
   }
 
   Future<void> removePerson(String personId) async {
@@ -846,15 +873,31 @@ class PeopleNotifier extends Notifier<PeopleState> {
         break;
       }
     }
+    return _signIn(match, password);
+  }
+
+  Future<Person?> _signIn(Person? match, String password) async {
     if (match == null || !match.hasPassword) return null;
-    if (!await verifyPassword(
-      password,
-      hash: match.passwordHash!,
-      salt: match.salt!,
-    )) {
+    final hash = match.passwordHash!;
+    if (!await verifyPassword(password, hash: hash, salt: match.salt!)) {
       return null;
     }
     await _activatePerson(match);
+    // Only a sign-in has the password in hand, so it is the one moment an old
+    // hash can be made again at today's cost.
+    if (passwordHashIsStale(hash, iterations: pbkdf2Iterations)) {
+      final renewed = await hashPassword(
+        password,
+        iterations: pbkdf2Iterations,
+      );
+      if (!ref.mounted) return match;
+      final current = _findPerson(match.id);
+      if (current != null && current.passwordHash == hash) {
+        await updatePerson(
+          current.copyWith(passwordHash: renewed.hash, salt: renewed.salt),
+        );
+      }
+    }
     return match;
   }
 
@@ -887,17 +930,7 @@ class PeopleNotifier extends Notifier<PeopleState> {
     String personId,
     String password,
   ) async {
-    final match = _findPerson(personId);
-    if (match == null || !match.hasPassword) return null;
-    if (!await verifyPassword(
-      password,
-      hash: match.passwordHash!,
-      salt: match.salt!,
-    )) {
-      return null;
-    }
-    await _activatePerson(match);
-    return match;
+    return _signIn(_findPerson(personId), password);
   }
 
   Person? _findPerson(String personId) {
@@ -940,6 +973,12 @@ class PeopleNotifier extends Notifier<PeopleState> {
   }
 
   Future<void> logout() async {
+    if (_isServerMode) {
+      // The session is what the server and the router go by. Clearing only the
+      // person left both signed in, for whoever used the browser next.
+      await ref.read(serverSessionProvider.notifier).logout();
+      if (!ref.mounted) return;
+    }
     if (state.loggedInPersonId == null) return;
     final lastId = state.loggedInPersonId;
     state = state.copyWith(
@@ -960,49 +999,45 @@ class PeopleNotifier extends Notifier<PeopleState> {
       orElse: () => throw ArgumentError('Person not found.'),
     );
     if (!person.hasPassword) return false;
-    // Server-hydrated people keep password material on the server; local
-    // placeholders cannot verify the old password.
-    if (!_isServerMode || person.salt != 'server') {
-      if (!await verifyPassword(
-        oldPassword,
-        hash: person.passwordHash!,
-        salt: person.salt!,
-      )) {
-        return false;
-      }
-    } else {
+    // Only the server holds the password there, and it changes it itself: the
+    // people list is an admin's to write, so a member's change sent that way
+    // was refused and reported as done.
+    if (_isServerMode) {
+      _requirePasswordPolicy(newPassword);
       final client = ref.read(serverSessionProvider.notifier).client;
-      if (client == null) return false;
-      final previousToken = client.sessionToken;
-      try {
-        await client.login(name: person.name, password: oldPassword);
-      } on Object {
-        return false;
-      } finally {
-        client.sessionToken = previousToken;
-      }
+      if (client == null) throw StateError('No server connection.');
+      return client.changeOwnPassword(
+        oldPassword: oldPassword,
+        newPassword: newPassword,
+      );
     }
-    if (!validatePasswordPolicy(newPassword).isValid) {
-      throw ArgumentError('Password does not meet the policy requirements.');
+    if (!await verifyPassword(
+      oldPassword,
+      hash: person.passwordHash!,
+      salt: person.salt!,
+    )) {
+      return false;
     }
+    _requirePasswordPolicy(newPassword);
     final hashed = await hashPassword(
       newPassword,
       iterations: pbkdf2Iterations,
     );
-    if (_isServerMode) {
-      _pendingServerPasswords[personId] = newPassword;
-    }
     await updatePerson(
       person.copyWith(passwordHash: hashed.hash, salt: hashed.salt),
     );
     return true;
   }
 
-  /// Admin or self: set a password when none exists, or replace without old.
-  Future<void> setPassword(String personId, String password) async {
+  void _requirePasswordPolicy(String password) {
     if (!validatePasswordPolicy(password).isValid) {
       throw ArgumentError('Password does not meet the policy requirements.');
     }
+  }
+
+  /// Admin or self: set a password when none exists, or replace without old.
+  Future<void> setPassword(String personId, String password) async {
+    _requirePasswordPolicy(password);
     final person = state.people.firstWhere(
       (p) => p.id == personId,
       orElse: () => throw ArgumentError('Person not found.'),
@@ -1014,6 +1049,11 @@ class PeopleNotifier extends Notifier<PeopleState> {
     await updatePerson(
       person.copyWith(passwordHash: hashed.hash, salt: hashed.salt),
     );
+    // Forgotten only once the server has it. Saying it is set when it is not
+    // leaves the old one working for whoever it was changed to keep out.
+    if (_isServerMode && _pendingServerPasswords.containsKey(personId)) {
+      throw StateError('The server did not save the new password.');
+    }
   }
 
   Future<void> clearPassword(String personId) async {

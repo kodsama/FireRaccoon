@@ -535,6 +535,34 @@ void main() {
       expect(settings.storageUnavailable, isTrue);
     });
 
+    test(
+      'a read that answers late leaves what was typed in meanwhile',
+      () async {
+        FlutterSecureStoragePlatform.instance = _HangingStoragePlatform();
+        final container = ProviderContainer(
+          overrides: [
+            authProvider.overrideWith(
+              () => AuthNotifier(
+                storage: testStorage(),
+                debugEnvLoader: _noEnv,
+                readTimeout: const Duration(milliseconds: 50),
+              ),
+            ),
+          ],
+        );
+        addTearDown(container.dispose);
+        container.read(authProvider);
+
+        container
+            .read(authProvider.notifier)
+            .applyServerSession(url: 'https://firefly.test', token: 'typed');
+        await Future<void>.delayed(const Duration(milliseconds: 150));
+
+        expect(container.read(authProvider).apiToken, 'typed');
+        expect(container.read(authProvider).storageUnavailable, isFalse);
+      },
+    );
+
     test('the token is registered with the logger once it is known', () async {
       // AppLogger.configure runs at startup with nothing, because the token only
       // exists once the keychain answers. Until it is registered, redaction has

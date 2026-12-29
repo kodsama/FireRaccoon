@@ -219,14 +219,13 @@ class ServerSessionNotifier extends AsyncNotifier<ServerSession?> {
   }
 
   Future<void> logout() async {
-    try {
-      await _client?.logout();
-    } on Object {
-      // ignore
-    }
+    // Asked first, while the token is there to send, and waited for last: a
+    // server that hangs must not keep anyone signed in here.
+    final told = _client?.logout().then((_) {}, onError: (Object _) {});
     await _storage.delete(key: _kServerSessionKey);
     state = const AsyncData(null);
     _applyAuth(null);
+    await told;
   }
 }
 

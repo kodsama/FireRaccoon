@@ -1367,46 +1367,33 @@ void main() {
       );
     });
 
-    test('changePassword verifies old password through server login', () async {
+    /// A server with [me] signed in, that keeps what it was sent.
+    Future<({ProviderContainer container, List<http.Request> sent})> signedIn({
+      required String me,
+      http.Response? Function(http.Request request)? answer,
+    }) async {
+      final sent = <http.Request>[];
       final container = await buildServerContainer(
         httpClient: MockClient((request) async {
-          if (request.url.path.endsWith('/api/capabilities')) {
-            return http.Response(
-              jsonEncode({
-                'storeLocked': false,
-                'storeExists': true,
-                'setupRequired': false,
-              }),
-              200,
-            );
-          }
+          if (request.method != 'GET') sent.add(request);
+          final given = answer?.call(request);
+          if (given != null) return given;
           if (request.url.path.endsWith('/api/state')) {
-            return http.Response(jsonEncode(serverPeopleState()), 200);
-          }
-          if (request.url.path.endsWith('/api/login')) {
-            final body = jsonDecode(request.body) as Map<String, dynamic>;
-            if (body['password'] == 'Old-Horse9!') {
-              return http.Response(jsonEncode({'ok': true}), 200);
-            }
-            return http.Response(jsonEncode({'error': 'bad password'}), 401);
-          }
-          if (request.url.path.endsWith('/api/state/people')) {
-            final body = jsonDecode(request.body) as Map<String, dynamic>;
-            final people = (body['people'] as List)
-                .cast<Map<String, dynamic>>();
             return http.Response(
               jsonEncode({
                 ...serverPeopleState(),
-                'people': people
-                    .map(
-                      (p) => {
-                        ...p,
-                        'hasPassword': true,
-                        'createdAt':
-                            p['createdAt'] ?? '2026-08-01T00:00:00.000Z',
-                      },
-                    )
-                    .toList(),
+                'me': {'id': me},
+                'people': [
+                  ...(serverPeopleState()['people'] as List),
+                  {
+                    'id': 'member_1',
+                    'name': 'Sam',
+                    'role': 'viewer',
+                    'createdAt': '2026-08-01T00:00:00.000Z',
+                    'hasPassword': true,
+                    'preferences': {'themeModeName': 'dark'},
+                  },
+                ],
               }),
               200,
             );
@@ -1417,25 +1404,95 @@ void main() {
       await waitHydrated(container);
       await container
           .read(peopleProvider.notifier)
-          .syncFromServerStore(loggedInPersonId: 'admin_1');
+          .syncFromServerStore(loggedInPersonId: me);
+      sent.clear();
+      return (container: container, sent: sent);
+    }
 
-      final ok = await container
-          .read(peopleProvider.notifier)
-          .changePassword(
+    test('a member changes their own password on the server', () async {
+      final (:container, :sent) = await signedIn(
+        me: 'member_1',
+        answer: (request) => request.url.path.endsWith('/api/me/password')
+            ? (jsonDecode(request.body) as Map)['oldPassword'] == 'Old-Horse9!'
+                  ? http.Response('{"ok":true}', 200)
+                  : http.Response('{"code":"wrong_password"}', 403)
+            : null,
+      );
+      final notifier = container.read(peopleProvider.notifier);
+      Future<bool> change(String old) => notifier.changePassword(
+        'member_1',
+        oldPassword: old,
+        newPassword: 'New-Horse9!',
+      );
+
+      expect(await change('Old-Horse9!'), isTrue);
+      expect(await change('nope'), isFalse);
+      expect(
+        [for (final request in sent) request.url.path],
+        isNot(contains('/api/state/people')),
+        reason: 'the people list is an admin\'s to write',
+      );
+    });
+
+    test(
+      'a password the server did not take is never called changed',
+      () async {
+        final (:container, sent: _) = await signedIn(
+          me: 'admin_1',
+          answer: (request) => request.method == 'GET'
+              ? null
+              : http.Response('{"error":"down"}', 502),
+        );
+        final notifier = container.read(peopleProvider.notifier);
+
+        await expectLater(
+          notifier.changePassword(
             'admin_1',
             oldPassword: 'Old-Horse9!',
             newPassword: 'New-Horse9!',
-          );
-      expect(ok, isTrue);
+          ),
+          throwsA(isA<RemoteServerException>()),
+        );
+        await expectLater(
+          notifier.setPassword('member_1', 'New-Horse9!'),
+          throwsStateError,
+        );
+      },
+    );
 
-      final bad = await container
+    test('a viewer keeps their own theme on the server', () async {
+      final (:container, :sent) = await signedIn(me: 'member_1');
+
+      final me = container.read(peopleProvider).currentPerson!;
+      await container
           .read(peopleProvider.notifier)
-          .changePassword(
-            'admin_1',
-            oldPassword: 'nope',
-            newPassword: 'New-Horse9!',
+          .updatePerson(
+            me.copyWith(
+              preferences: me.preferences.copyWith(themeModeName: 'light'),
+            ),
           );
-      expect(bad, isFalse);
+
+      expect(sent.map((r) => r.url.path).toSet(), {'/api/me/preferences'});
+      expect((jsonDecode(sent.last.body) as Map)['themeModeName'], 'light');
+    });
+
+    test('logging out ends the session, here and on the server', () async {
+      final (:container, :sent) = await signedIn(me: 'member_1');
+      expect(
+        container.read(serverSessionProvider).asData?.value?.isAuthenticated,
+        isTrue,
+      );
+
+      await container.read(peopleProvider.notifier).logout();
+
+      final told = sent.singleWhere((r) => r.url.path == '/api/logout');
+      expect(told.headers['x-fireraccoon-session'], 'sess');
+      expect(container.read(serverSessionProvider).asData?.value, isNull);
+      expect(
+        await const FlutterSecureStorage().read(key: 'serverSessionToken'),
+        isNull,
+      );
+      expect(container.read(peopleProvider).loggedInPersonId, isNull);
     });
 
     test('setPassword queues server password updates', () async {

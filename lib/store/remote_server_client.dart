@@ -14,8 +14,12 @@ class _TimedClient extends http.BaseClient {
   final Duration _timeout;
 
   @override
-  Future<http.StreamedResponse> send(http.BaseRequest request) =>
-      _inner.send(request).timeout(_timeout);
+  Future<http.StreamedResponse> send(http.BaseRequest request) {
+    // The wait takes in sending the body, and a long undo history on a slow
+    // uplink needs more of it than the answer does.
+    final upload = Duration(seconds: (request.contentLength ?? 0) ~/ 50000);
+    return _inner.send(request).timeout(_timeout + upload);
+  }
 
   @override
   void close() => _inner.close();
@@ -117,12 +121,43 @@ class RemoteServerClient {
   }
 
   Future<void> logout() async {
+    // Out is out, whether or not the server hears. Dropped before it answers,
+    // so an answer that comes late cannot drop the next person's token.
+    final headers = _headers();
+    sessionToken = null;
+    await _http.post(_uri('/api/logout'), headers: headers);
+  }
+
+  /// Saves the signed-in person's own preferences, which any role may.
+  Future<void> putOwnPreferences(Map<String, dynamic> preferences) async {
+    final response = await _http.put(
+      _uri('/api/me/preferences'),
+      headers: _headers(jsonBody: true),
+      body: jsonEncode(preferences),
+    );
+    _decode(response);
+  }
+
+  /// Changes the signed-in person's own password. False when [oldPassword] is
+  /// not the one they have.
+  Future<bool> changeOwnPassword({
+    required String oldPassword,
+    required String newPassword,
+  }) async {
+    final response = await _http.post(
+      _uri('/api/me/password'),
+      headers: _headers(jsonBody: true),
+      body: jsonEncode({
+        'oldPassword': oldPassword,
+        'newPassword': newPassword,
+      }),
+    );
     try {
-      await _http.post(_uri('/api/logout'), headers: _headers());
-    } finally {
-      // Out is out, whether or not the server heard. Kept, the token went on
-      // signing every later call.
-      sessionToken = null;
+      _decode(response);
+      return true;
+    } on RemoteServerException catch (error) {
+      if (error.body['code'] == 'wrong_password') return false;
+      rethrow;
     }
   }
 

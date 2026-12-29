@@ -70,6 +70,24 @@ void main() {
     expect(client.sessionToken, isNull);
   });
 
+  test('a large upload is given the time it takes to send', () async {
+    // 60 KB at the slowest uplink allowed for is over a second.
+    final client = RemoteServerClient(
+      baseUrl: 'http://example.test',
+      httpClient: MockClient((_) async {
+        await Future<void>.delayed(const Duration(milliseconds: 60));
+        return http.Response('{}', 200);
+      }),
+      timeout: const Duration(milliseconds: 10),
+    );
+
+    await client.putUndo({'entries': 'x' * 60000});
+    await expectLater(
+      client.putUndo(const {}),
+      throwsA(isA<TimeoutException>()),
+    );
+  });
+
   test('a server that never answers is given up on', () async {
     final client = RemoteServerClient(
       baseUrl: 'http://example.test',

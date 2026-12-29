@@ -14,10 +14,16 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_secure_storage/test/test_flutter_secure_storage_platform.dart';
 import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:fireraccoon/deployment/deployment_providers.dart';
+import 'package:fireraccoon/deployment/fireraccoon_mode.dart';
 import 'package:fireraccoon/models/people_models.dart';
 import 'package:fireraccoon/providers/people_providers.dart';
+import 'package:fireraccoon/providers/server_session_provider.dart';
 import 'package:fireraccoon/providers/theme_provider.dart';
+import 'package:fireraccoon/store/remote_server_client.dart';
 import 'package:fireraccoon/widgets/people_settings_section.dart';
 
 import '../helpers/dialog_test_helpers.dart';
@@ -122,6 +128,64 @@ void main() {
     expect(find.text('Delete Person'), findsOneWidget);
     expect(find.byType(TextField), findsWidgets);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a server offers no switch that would do nothing', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    const person = Person(
+      id: 'p1',
+      name: 'Alex',
+      colorValue: 0xFF3B82F6,
+      role: PersonRole.admin,
+      passwordHash: 'server',
+      salt: 'server',
+      createdAtIso: '2026-01-01T00:00:00.000Z',
+    );
+    SharedPreferences.setMockInitialValues({
+      kPeopleConfigPreferenceKey: const AccountOwnershipConfig(people: [person])
+          .encode(),
+    });
+    final prefs = await SharedPreferences.getInstance();
+
+    Future<void> open(FireraccoonMode mode) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          key: ValueKey(mode),
+          overrides: [
+            ..._peopleOverrides(prefs),
+            deploymentConfigProvider.overrideWithValue(
+              DeploymentConfig(mode: mode, apiBase: 'http://example.test'),
+            ),
+            serverSessionProvider.overrideWith(
+              () => ServerSessionNotifier(
+                clientFactory: (base) => RemoteServerClient(
+                  baseUrl: base,
+                  httpClient: MockClient((_) async => http.Response('{}', 200)),
+                ),
+              ),
+            ),
+            currentPersonProvider.overrideWithValue(person),
+            canManagePeopleProvider.overrideWithValue(true),
+          ],
+          child: buildLocalizedTestApp(child: const PeopleSettingsSection()),
+        ),
+      );
+      await _waitHydrated(tester);
+      await settleIgnoringOverflow(tester);
+      await tester.tap(find.text('People'));
+      await settleIgnoringOverflow(tester);
+    }
+
+    await open(FireraccoonMode.local);
+    expect(find.byType(SwitchListTile), findsNWidgets(2));
+    expect(find.text('Log out'), findsOneWidget);
+
+    await open(FireraccoonMode.server);
+    expect(find.byType(SwitchListTile), findsNothing);
+    expect(find.text('Log out'), findsOneWidget);
   });
 
   testWidgets('PeopleSettingsSection renders when hydrated', (tester) async {

@@ -163,6 +163,10 @@ class AuthNotifier extends Notifier<AuthSettings> {
   final Duration _readTimeout;
   final _log = AppLogger.scoped('providers.auth');
 
+  /// How often the credentials were set, so a read that answers late can tell
+  /// that somebody typed them in meanwhile.
+  var _changes = 0;
+
   /// Deadlines currently running, so they die with the notifier rather than
   /// outliving it.
   final Set<Timer> _deadlines = {};
@@ -177,6 +181,7 @@ class AuthNotifier extends Notifier<AuthSettings> {
   @override
   set state(AuthSettings value) {
     AppLogger.addSecret(value.apiToken);
+    _changes++;
     super.state = value;
   }
 
@@ -235,6 +240,7 @@ class AuthNotifier extends Notifier<AuthSettings> {
   /// once its password had been typed. A read that does not answer now says so
   /// instead of passing for an empty one, and the connection poll reads again.
   Future<void> _loadFromStorage() async {
+    final before = _changes;
     final stored = await _readStoredCredentials();
     if (!ref.mounted) return;
 
@@ -245,6 +251,7 @@ class AuthNotifier extends Notifier<AuthSettings> {
       if (!ref.mounted) return;
     }
 
+    if (_changes != before) return;
     if (next != state) state = next;
     _log.info(
       'Auth settings hydrated '
