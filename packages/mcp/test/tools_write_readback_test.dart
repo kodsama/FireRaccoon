@@ -1661,6 +1661,13 @@ void main() {
           transactionsPageBody(items: carrying, total: carrying.length),
         );
       }
+      if (request.method == 'GET' && path.startsWith('/api/v1/transactions/')) {
+        return jsonHttpResponse(
+          transactionEnvelope(
+            carrying.firstWhere((row) => row['id'] == path.split('/').last),
+          ),
+        );
+      }
       if (request.method == 'PUT' && path.startsWith('/api/v1/transactions/')) {
         final body = jsonDecode(request.body) as Map<String, Object?>;
         writes?.add(body);

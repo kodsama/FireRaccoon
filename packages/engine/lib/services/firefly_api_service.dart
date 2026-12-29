@@ -328,6 +328,11 @@ class FireflyApiService implements FireflyService {
     int maxAttempts = 1,
   }) async {
     final uri = Uri.parse('$_baseUrl$path');
+    // Ids reach these paths as a caller gave them, an agent included. Resolving
+    // must not have moved the request somewhere else.
+    if (uri.hasFragment || !uri.path.endsWith(path.split('?').first)) {
+      throw ArgumentError('Not a Firefly III id');
+    }
     final requestId = ++_requestCounter;
     final query = uri.query.isEmpty ? '' : '?${uri.query}';
     final contentType = (headers ?? _headers)['Content-Type'] ?? 'none';
@@ -1226,13 +1231,52 @@ class FireflyApiService implements FireflyService {
     return items;
   }
 
+  /// Adds to [payload] every leg Firefly holds that [transaction] neither
+  /// carries nor removes. Firefly deletes the legs an update leaves out, and
+  /// takes one sent as its id alone to mean no change.
+  Future<void> _keepUnmentionedLegs(
+    Transaction transaction,
+    Map<String, dynamic> payload,
+  ) async {
+    final whole = await getTransaction(transaction.id);
+    final live = {for (final leg in whole.resolvedSplits()) ?leg.journalId};
+    final legs = payload['transactions'] as List<Map<String, dynamic>>;
+    for (final leg in legs) {
+      // Undoing the removal of a leg names one that is gone. Without the id it
+      // is written as a new leg; with it Firefly refuses the whole update.
+      if (!live.contains(leg['transaction_journal_id'])) {
+        leg.remove('transaction_journal_id');
+      }
+    }
+    final unmentioned = live
+        .difference({for (final leg in legs) leg['transaction_journal_id']})
+        .difference(transaction.removedJournalIds);
+    if (unmentioned.isEmpty) return;
+    if (legs.every((leg) => leg['transaction_journal_id'] == null)) {
+      throw FireflyApiException(
+        'Not saved: Firefly holds ${live.length} lines for this split '
+        'transaction and this change names none of them, so saving it would '
+        'delete them.',
+        operation: 'update transaction',
+      );
+    }
+    legs.addAll([
+      for (final id in unmentioned) {'transaction_journal_id': id},
+    ]);
+    payload['group_title'] ??= whole.groupTitle ?? whole.description;
+  }
+
   Future<Transaction> _mutateTransaction(
     String method,
     String path,
     Transaction transaction,
   ) async {
     final isUpdate = method == 'PUT';
-    final body = jsonEncode(transaction.toApiPayload(isUpdate: isUpdate));
+    final payload = transaction.toApiPayload(isUpdate: isUpdate);
+    if (isUpdate && transaction.mayMissLegs) {
+      await _keepUnmentionedLegs(transaction, payload);
+    }
+    final body = jsonEncode(payload);
     final response = await _send(
       method,
       path,

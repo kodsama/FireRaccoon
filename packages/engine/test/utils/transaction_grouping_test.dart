@@ -206,6 +206,22 @@ void _mergeGroupTests() {
       ]);
     });
 
+    test('a leg met on two pages counts once', () {
+      final group = _group(
+        groupId: '1',
+        legs: [
+          _leg(groupId: '1', journalId: '10', amount: 5),
+          _leg(groupId: '1', journalId: '11', amount: 7),
+        ],
+      );
+      final again = _group(
+        groupId: '1',
+        legs: [_leg(groupId: '1', journalId: '11', amount: 7)],
+      );
+
+      expect(mergeTransactionGroups([group, again]).single.totalAmount, 12);
+    });
+
     test('a walk with no fragmented group is handed back as it is', () {
       final whole = [
         _group(

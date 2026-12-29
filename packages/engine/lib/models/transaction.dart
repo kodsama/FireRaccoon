@@ -56,6 +56,14 @@ class Transaction {
   /// intent keeps omission meaning "leave alone" for every existing caller.
   final Set<String> clearedFields;
 
+  /// Legs of the group this edit takes out, by journal id.
+  ///
+  /// A row can hold part of its group: Firefly pages and searches by leg, so a
+  /// list filtered on a payee answers with the matching leg alone. A leg that
+  /// is merely absent is therefore left as it is, and one that is meant to go
+  /// is named here.
+  final Set<String> removedJournalIds;
+
   Transaction({
     required this.id,
     this.journalId,
@@ -91,9 +99,64 @@ class Transaction {
     this.reconciled = false,
     this.createdAt,
     this.clearedFields = const {},
+    this.removedJournalIds = const {},
   });
 
   bool get isSplitGroup => splits.length > 1;
+
+  /// Whether Firefly may hold more legs than this row does. Only a group that
+  /// was split has a title, so an ordinary transaction answers no.
+  bool get mayMissLegs => isSplitGroup || (groupTitle ?? '').isNotEmpty;
+
+  /// This transaction as an edit of [before]: what [before] has and this has
+  /// not is named as cleared or removed, because on the wire leaving a thing
+  /// out means leaving it alone.
+  Transaction asEditOf(Transaction before) {
+    final priorLegs = before.resolvedSplits();
+    final prior = {for (final leg in priorLegs) ?leg.journalId: leg};
+    final single = priorLegs.length == 1 && !isSplitGroup;
+    Transaction edited(Transaction leg) {
+      final was = prior[leg.journalId] ?? (single ? priorLegs.single : null);
+      return was == null
+          ? leg
+          : leg.copyWith(clearedFields: leg._emptiedSince(was));
+    }
+
+    final legs = [for (final leg in resolvedSplits()) edited(leg)];
+    final kept = {for (final leg in legs) ?leg.journalId};
+    return copyWith(
+      clearedFields: legs.first.clearedFields,
+      splits: splits.isEmpty ? null : legs,
+      removedJournalIds: single
+          ? const {}
+          : prior.keys.toSet().difference(kept),
+    );
+  }
+
+  /// The fields [was] carries and this does not, by their API name. Both halves
+  /// of a name and id pair, since Firefly resolves whichever still has a value.
+  Set<String> _emptiedSince(Transaction was) {
+    bool has(String? value) => value != null && value.isNotEmpty;
+    return {
+      if ((has(was.categoryName) || has(was.categoryId)) &&
+          !has(categoryName) &&
+          !has(categoryId)) ...[
+        'category_id',
+        'category_name',
+      ],
+      if ((has(was.budgetName) || has(was.budgetId)) &&
+          !has(budgetName) &&
+          !has(budgetId)) ...[
+        'budget_id',
+        'budget_name',
+      ],
+      if (has(was.notes) && !has(notes)) 'notes',
+      if (has(was.billId) && !has(billId)) 'bill_id',
+      if (has(was.piggyBankId) && !has(piggyBankId)) 'piggy_bank_id',
+      if (was.tags.isNotEmpty && tags.isEmpty) 'tags',
+      if (was.foreignAmount != null && foreignAmount == null) 'foreign_amount',
+    };
+  }
 
   /// Sum of all split amounts (equals [amount] for a single-line journal).
   /// Memoized: the model is immutable and this is read in tight loops.
@@ -131,15 +194,20 @@ class Transaction {
     final byJournal = {
       for (final leg in priorLegs) ?leg.journalId: leg.reconciled,
     };
+    bool flagOf(int index, Transaction leg) {
+      final known = byJournal[leg.journalId];
+      if (known != null) return known;
+      if (index >= priorLegs.length) return leg.reconciled;
+      // Position only speaks where a side had no id to go by. A leg with one
+      // that [before] never held keeps its own flag.
+      final unnamed =
+          (leg.journalId ?? '').isEmpty || priorLegs[index].journalId == null;
+      return unnamed ? priorLegs[index].reconciled : leg.reconciled;
+    }
+
     final legs = [
       for (final (index, leg) in resolvedSplits().indexed)
-        leg.copyWith(
-          reconciled:
-              byJournal[leg.journalId] ??
-              (index < priorLegs.length
-                  ? priorLegs[index].reconciled
-                  : before.reconciled),
-        ),
+        leg.copyWith(reconciled: flagOf(index, leg)),
     ];
     return copyWith(
       reconciled: legs.first.reconciled,
@@ -304,6 +372,7 @@ class Transaction {
     bool? reconciled,
     DateTime? createdAt,
     Set<String>? clearedFields,
+    Set<String>? removedJournalIds,
     bool clearForeignAmount = false,
     bool clearBudget = false,
     bool clearBill = false,
@@ -355,6 +424,7 @@ class Transaction {
       reconciled: reconciled ?? this.reconciled,
       createdAt: createdAt ?? this.createdAt,
       clearedFields: clearedFields ?? this.clearedFields,
+      removedJournalIds: removedJournalIds ?? this.removedJournalIds,
     );
   }
 
@@ -437,6 +507,9 @@ class Transaction {
         if (foreignCurrencyCode != null && foreignCurrencyCode!.isNotEmpty) {
           split['foreign_currency_code'] = foreignCurrencyCode;
         }
+      } else if (clearedFields.contains('foreign_amount')) {
+        // Zero is how Firefly is told to drop it; an empty one is refused.
+        split['foreign_amount'] = '0';
       }
     }
 
