@@ -33,6 +33,7 @@ class BudgetActivity extends ConsumerStatefulWidget {
 class _BudgetActivityState extends ConsumerState<BudgetActivity> {
   DateTime? _month;
   List<Transaction>? _transactions;
+  Object? _loadError;
   bool _loading = false;
 
   // Picking months quickly starts overlapping reads; only the latest may land.
@@ -69,6 +70,7 @@ class _BudgetActivityState extends ConsumerState<BudgetActivity> {
     setState(() {
       _loading = true;
       _transactions = null;
+      _loadError = null;
     });
     List<Transaction> rows;
     try {
@@ -80,8 +82,13 @@ class _BudgetActivityState extends ConsumerState<BudgetActivity> {
               start: range.start,
               end: range.end,
             );
-    } catch (_) {
-      rows = const [];
+    } catch (error) {
+      if (!mounted || request != _request) return;
+      setState(() {
+        _loadError = error;
+        _loading = false;
+      });
+      return;
     }
     if (!mounted || request != _request) return;
     setState(() {
@@ -115,6 +122,7 @@ class _BudgetActivityState extends ConsumerState<BudgetActivity> {
         TransactionsExpandedPanel(
           loading: _loading,
           transactions: _transactions,
+          loadError: _loadError,
           emptyLabel: l10n.noTransactionsForBudget,
           onTransactionMutated: _load,
           headerWidget: month == null

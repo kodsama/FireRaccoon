@@ -301,6 +301,12 @@ class _StackedYear extends StatelessWidget {
                     Flexible(child: BudgetOverLine(budgetId: budget.id)),
                   ],
                 ),
+                _YearTotal(
+                  budgetId: budget.id,
+                  year: year,
+                  currencySymbol: currencySymbol,
+                  format: format,
+                ),
                 const SizedBox(height: 6),
                 Row(
                   children: [

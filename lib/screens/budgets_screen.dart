@@ -266,9 +266,11 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
     );
     if (confirmed == true) {
       try {
-        final service = ref.read(apiServiceProvider);
+        // Outlives the screen, so leaving mid-request still records the undo.
+        final container = ref.container;
+        final service = container.read(apiServiceProvider);
         await service?.deleteBudget(widget.budget.id);
-        ref
+        container
             .read(undoHistoryProvider.notifier)
             .record(
               title: 'Budget deleted',
@@ -279,14 +281,18 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
                 'amount': widget.budget.autoBudgetAmount,
                 'currencyCode':
                     widget.budget.currencyCode ??
-                    ref.read(primaryCurrencyProvider).asData?.value.code ??
+                    container
+                        .read(primaryCurrencyProvider)
+                        .asData
+                        ?.value
+                        .code ??
                     '',
               },
               redoPayload: {'budgetId': widget.budget.id},
             );
-        ref.invalidate(budgetsProvider);
-        ref.invalidate(budgetPeriodMetricsProvider);
-        ref.invalidate(budgetMonthReadsProvider);
+        container.invalidate(budgetsProvider);
+        container.invalidate(budgetPeriodMetricsProvider);
+        container.invalidate(budgetMonthReadsProvider);
         if (mounted) {
           showInfoToast(
             context,
@@ -534,9 +540,11 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
     );
     if (confirmed == true) {
       try {
-        final service = ref.read(apiServiceProvider);
+        // Outlives the screen, so leaving mid-request still records the undo.
+        final container = ref.container;
+        final service = container.read(apiServiceProvider);
         await service?.deleteBudget(widget.budget.id);
-        ref
+        container
             .read(undoHistoryProvider.notifier)
             .record(
               title: 'Budget deleted',
@@ -547,14 +555,18 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
                 'amount': widget.budget.autoBudgetAmount,
                 'currencyCode':
                     widget.budget.currencyCode ??
-                    ref.read(primaryCurrencyProvider).asData?.value.code ??
+                    container
+                        .read(primaryCurrencyProvider)
+                        .asData
+                        ?.value
+                        .code ??
                     '',
               },
               redoPayload: {'budgetId': widget.budget.id},
             );
-        ref.invalidate(budgetsProvider);
-        ref.invalidate(budgetPeriodMetricsProvider);
-        ref.invalidate(budgetMonthReadsProvider);
+        container.invalidate(budgetsProvider);
+        container.invalidate(budgetPeriodMetricsProvider);
+        container.invalidate(budgetMonthReadsProvider);
         if (mounted) {
           showInfoToast(
             context,

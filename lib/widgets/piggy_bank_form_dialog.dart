@@ -127,12 +127,14 @@ class _PiggyBankFormDialogState extends ConsumerState<_PiggyBankFormDialog> {
 
     setState(() => _saving = true);
     try {
-      final service = ref.read(apiServiceProvider);
+      // Outlives the screen, so leaving mid-request still records the undo.
+      final container = ref.container;
+      final service = container.read(apiServiceProvider);
       final input = _buildInput();
       if (widget.isEditing) {
         await service?.updatePiggyBank(widget.piggyBank!.id, input);
         final previous = widget.piggyBank!;
-        ref
+        container
             .read(undoHistoryProvider.notifier)
             .record(
               title: 'Piggy bank updated',
@@ -159,7 +161,7 @@ class _PiggyBankFormDialogState extends ConsumerState<_PiggyBankFormDialog> {
       } else {
         final created = await service?.createPiggyBank(input);
         if (created != null) {
-          ref
+          container
               .read(undoHistoryProvider.notifier)
               .record(
                 title: 'Piggy bank created',

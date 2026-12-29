@@ -212,7 +212,9 @@ class _BudgetFormDialogState extends ConsumerState<_BudgetFormDialog> {
 
     setState(() => _saving = true);
     try {
-      final service = ref.read(apiServiceProvider);
+      // Outlives the screen, so leaving mid-request still records the undo.
+      final container = ref.container;
+      final service = container.read(apiServiceProvider);
       final input = _buildBudgetInput();
       final limitInput = _buildLimitInput();
 
@@ -231,7 +233,7 @@ class _BudgetFormDialogState extends ConsumerState<_BudgetFormDialog> {
           }
         }
 
-        ref
+        container
             .read(undoHistoryProvider.notifier)
             .record(
               title: 'Budget updated',
@@ -262,7 +264,7 @@ class _BudgetFormDialogState extends ConsumerState<_BudgetFormDialog> {
           await service?.createBudgetLimit(created.id, limitInput);
         }
         if (created != null) {
-          ref
+          container
               .read(undoHistoryProvider.notifier)
               .record(
                 title: 'Budget created',

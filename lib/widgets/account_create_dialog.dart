@@ -93,14 +93,16 @@ class _AccountCreateDialogState extends ConsumerState<_AccountCreateDialog> {
 
     try {
       final currency = await ref.read(primaryCurrencyProvider.future);
-      final service = ref.read(apiServiceProvider);
+      // Outlives the screen, so leaving mid-request still records the undo.
+      final container = ref.container;
+      final service = container.read(apiServiceProvider);
       final created = await service?.createAccount(
         name: name,
         type: widget.accountType,
         currencyCode: currency.code,
       );
       if (created != null) {
-        ref
+        container
             .read(undoHistoryProvider.notifier)
             .record(
               title: 'Account created',

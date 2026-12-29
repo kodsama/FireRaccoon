@@ -115,7 +115,9 @@ class _BudgetSuggestionCardState extends ConsumerState<_BudgetSuggestionCard> {
 
     setState(() => _saving = true);
     try {
-      final service = ref.read(apiServiceProvider);
+      // Outlives the screen, so leaving mid-request still records the undo.
+      final container = ref.container;
+      final service = container.read(apiServiceProvider);
       await service?.updateBudget(
         budget.id,
         BudgetInput(
@@ -128,7 +130,7 @@ class _BudgetSuggestionCardState extends ConsumerState<_BudgetSuggestionCard> {
           currencyCode: currencyCode,
         ),
       );
-      ref
+      container
           .read(undoHistoryProvider.notifier)
           .record(
             title: 'Budget updated',
@@ -145,9 +147,9 @@ class _BudgetSuggestionCardState extends ConsumerState<_BudgetSuggestionCard> {
               'autoBudgetAmount': suggestion.suggestedLimit,
             },
           );
-      ref.invalidate(budgetsProvider);
-      ref.invalidate(budgetPeriodMetricsProvider);
-      ref.invalidate(budgetMonthReadsProvider);
+      container.invalidate(budgetsProvider);
+      container.invalidate(budgetPeriodMetricsProvider);
+      container.invalidate(budgetMonthReadsProvider);
     } catch (e) {
       if (mounted) {
         reportError(

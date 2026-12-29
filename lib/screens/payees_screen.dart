@@ -22,6 +22,14 @@ import '../widgets/payee_tile.dart';
 
 enum _PayeeSort { spent, recent, name }
 
+/// Held apart from the screen, which rebuilds on every letter typed in the
+/// search, so the ledger is walked once.
+final _payeeStatsProvider = Provider.autoDispose<Map<String, PayeeStats>>(
+  (ref) => PayeeStats.byPayee(
+    ref.watch(transactionsProvider).value ?? const <Transaction>[],
+  ),
+);
+
 class PayeesScreen extends ConsumerStatefulWidget {
   const PayeesScreen({super.key});
 
@@ -84,9 +92,7 @@ class _PayeesScreenState extends ConsumerState<PayeesScreen> {
     final uri = GoRouterState.of(context).uri;
     final searchQuery = RouteQuery.searchFrom(uri) ?? '';
     final payeesAsync = ref.watch(payeesProvider);
-    final stats = PayeeStats.byPayee(
-      ref.watch(transactionsProvider).value ?? const <Transaction>[],
-    );
+    final stats = ref.watch(_payeeStatsProvider);
     final width = MediaQuery.sizeOf(context).width;
     final viewMode = ref.watch(viewModeProvider);
     final roomy = viewMode == ViewMode.standard;
@@ -282,9 +288,7 @@ class _PayeeSheet extends ConsumerWidget {
       });
       return const SizedBox.shrink();
     }
-    final stats = PayeeStats.byPayee(
-      ref.watch(transactionsProvider).value ?? const <Transaction>[],
-    );
+    final stats = ref.watch(_payeeStatsProvider);
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

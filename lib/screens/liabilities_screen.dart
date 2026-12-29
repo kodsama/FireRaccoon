@@ -122,6 +122,9 @@ class LiabilitiesScreen extends ConsumerWidget {
                         children: [
                           for (final account in liabilities)
                             SizedBox(
+                              // The card holds the extra payment being tried,
+                              // which belongs to this debt wherever it sits.
+                              key: ValueKey(account.id),
                               width: width,
                               child: LiabilityCard(
                                 account: account,
@@ -209,9 +212,11 @@ class LiabilitiesScreen extends ConsumerWidget {
     if (!confirmed || !context.mounted) return;
 
     try {
-      final service = ref.read(apiServiceProvider);
+      // Outlives the screen, so leaving mid-request still records the undo.
+      final container = ref.container;
+      final service = container.read(apiServiceProvider);
       await service?.deleteAccount(account.id);
-      ref
+      container
           .read(undoHistoryProvider.notifier)
           .record(
             title: 'Liability deleted',
@@ -224,7 +229,7 @@ class LiabilitiesScreen extends ConsumerWidget {
             },
             redoPayload: {'accountId': account.id},
           );
-      ref.invalidate(accountsProvider);
+      container.invalidate(accountsProvider);
       if (context.mounted) {
         showInfoToast(context, l10n.accountDeleted(account.name));
       }

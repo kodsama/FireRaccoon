@@ -1,3 +1,6 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fireraccoon/router/liabilities_route.dart';
 import 'package:fireraccoon/screens/liabilities_screen.dart';
@@ -124,6 +127,47 @@ void main() {
 
     expect(find.text('Pay a little extra each month'), findsOneWidget);
     expect(find.text('You owe'), findsOneWidget);
+  });
+
+  testWidgets('a payoff plan stays with the debt it was tried on', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    Account loan(String id, String name) => Account(
+      id: id,
+      name: name,
+      type: 'liability',
+      role: 'defaultAsset',
+      liabilityType: 'loan',
+      currentBalance: -98400,
+      currencySymbol: 'kr',
+      currencyCode: 'SEK',
+      openingBalance: -160000,
+      interest: 1.5,
+      interestPeriod: 'yearly',
+    );
+    final accounts = [loan('4', 'Student loan'), loan('5', 'Zebra loan')];
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const LiabilitiesScreen(),
+        fireflyService: FakeFireflyService(accounts: accounts),
+      ),
+    );
+    await tester.pumpAndSettle();
+    double extra(int index) =>
+        tester.widget<Slider>(find.byType(Slider).at(index)).value;
+    await tester.drag(find.byType(Slider).first, const Offset(60, 0));
+    await tester.pumpAndSettle();
+    expect(extra(0), greaterThan(0));
+
+    accounts.removeAt(0);
+    ProviderScope.containerOf(tester.element(find.byType(LiabilitiesScreen)))
+        .invalidate(accountsProvider);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Zebra loan'), findsWidgets);
+    expect(extra(0), 0);
   });
 
   testWidgets('LiabilitiesScreen lists recent rows for the selected loan', (

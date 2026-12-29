@@ -386,9 +386,11 @@ class AccountsScreen extends ConsumerWidget {
     if (!confirmed || !context.mounted) return;
 
     try {
-      final service = ref.read(apiServiceProvider);
+      // Outlives the screen, so leaving mid-request still records the undo.
+      final container = ref.container;
+      final service = container.read(apiServiceProvider);
       await service?.deleteAccount(account.id);
-      ref
+      container
           .read(undoHistoryProvider.notifier)
           .record(
             title: 'Account deleted',
@@ -401,7 +403,7 @@ class AccountsScreen extends ConsumerWidget {
             },
             redoPayload: {'accountId': account.id},
           );
-      ref.invalidate(accountsProvider);
+      container.invalidate(accountsProvider);
       if (context.mounted) {
         showInfoToast(context, l10n.accountDeleted(account.name));
       }

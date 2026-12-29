@@ -114,11 +114,13 @@ class _LiabilityCreateDialogState
 
     setState(() => _saving = true);
     try {
-      final service = ref.read(apiServiceProvider);
+      // Outlives the screen, so leaving mid-request still records the undo.
+      final container = ref.container;
+      final service = container.read(apiServiceProvider);
       final input = _buildInput();
       final created = await service?.createLiability(input);
       if (created != null) {
-        ref
+        container
             .read(undoHistoryProvider.notifier)
             .record(
               title: 'Liability created',
