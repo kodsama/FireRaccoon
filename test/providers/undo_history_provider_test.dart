@@ -60,8 +60,16 @@ void main() {
   tearDown(() async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(pathProviderChannel, null);
-    if (await tempDir.exists()) {
-      await tempDir.delete(recursive: true);
+    // `record` saves without being waited for, so a save can still be adding a
+    // file here while the folder goes.
+    final deadline = DateTime.now().add(const Duration(seconds: 10));
+    while (await tempDir.exists()) {
+      try {
+        await tempDir.delete(recursive: true);
+      } on FileSystemException {
+        if (DateTime.now().isAfter(deadline)) rethrow;
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
     }
   });
 
