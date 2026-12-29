@@ -114,4 +114,18 @@ void main() {
 
     expect(await _ids(container), ['2', '1']);
   });
+
+  test('a split cut across two pages is one row', () async {
+    final container = await _container(
+      _OneRowPerPageService(
+        transactions: [
+          _spend('1').copyWith(journalId: '10', groupTitle: 'Trip'),
+          _spend('1').copyWith(journalId: '11', groupTitle: 'Trip'),
+        ],
+      ),
+    );
+
+    final rows = await container.read(uncategorisedLedgerProvider.future);
+    expect(rows.single.totalAmount, 20);
+  });
 }

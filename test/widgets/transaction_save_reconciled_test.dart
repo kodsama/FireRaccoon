@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/theme_provider.dart';
 import 'package:fireraccoon/providers/undo_history_provider.dart';
@@ -41,8 +43,10 @@ final _reconciled = Transaction(
 Future<void> _save(
   WidgetTester tester,
   FakeFireflyService api,
-  Transaction updated,
-) async {
+  Transaction updated, {
+  Transaction? previous,
+  _MemoryStore? history,
+}) async {
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(
@@ -50,13 +54,18 @@ Future<void> _save(
       overrides: [
         apiServiceProvider.overrideWithValue(api),
         sharedPreferencesProvider.overrideWithValue(prefs),
-        undoHistoryStoreProvider.overrideWithValue(_MemoryStore()),
+        undoHistoryStoreProvider.overrideWithValue(history ?? _MemoryStore()),
       ],
       child: buildLocalizedTestApp(
         child: Consumer(
           builder: (context, ref, _) => TextButton(
-            onPressed: () =>
-                saveTransactionEntity(context, ref, null, _reconciled, updated),
+            onPressed: () => saveTransactionEntity(
+              context,
+              ref,
+              null,
+              previous ?? _reconciled,
+              updated,
+            ),
             child: const Text('Save'),
           ),
         ),
@@ -98,5 +107,60 @@ void main() {
 
     expect(api.updatedTransactions, hasLength(1));
     expect(api.updatedTransactions.single.reconciled, isTrue);
+  });
+
+  testWidgets('emptied fields are told to Firefly, not left out', (
+    tester,
+  ) async {
+    final api = FakeFireflyService();
+    final noted = _reconciled.copyWith(
+      notes: 'ask for the receipt',
+      categoryName: 'Travel',
+      tags: const ['trip'],
+    );
+    await _save(
+      tester,
+      api,
+      noted.copyWith(notes: '', categoryName: '', tags: const []),
+      previous: noted,
+    );
+
+    final leg =
+        api.updatedTransactions.single.toApiPayload(
+              isUpdate: true,
+            )['transactions'][0]
+            as Map;
+    expect(leg['notes'], '');
+    expect(leg['category_name'], '');
+    expect(leg['tags'], isEmpty);
+  });
+
+  testWidgets('the undo of a row holding part of a split knows every leg', (
+    tester,
+  ) async {
+    // A list filtered on a payee holds the leg that names it and no other.
+    Transaction leg(String journal) => _reconciled.copyWith(
+      journalId: journal,
+      reconciled: false,
+      groupTitle: 'Trip',
+    );
+    final whole = leg('1').copyWith(splits: [leg('1'), leg('2')]);
+    final api = FakeFireflyService(transactions: [whole]);
+    final history = _MemoryStore();
+
+    await _save(
+      tester,
+      api,
+      leg('2').copyWith(description: 'Hotel stay'),
+      previous: leg('2'),
+      history: history,
+    );
+
+    final entry =
+        ((jsonDecode((await history.read())!) as Map)['entries'] as List).single
+            as Map;
+    final legs = (entry['undoPayload'] as Map)['splits'] as List;
+    expect(legs.map((leg) => (leg as Map)['journalId']), ['1', '2']);
+    expect(api.updatedTransactions.single.removedJournalIds, isEmpty);
   });
 }

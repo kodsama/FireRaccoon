@@ -215,6 +215,7 @@ void main() {
             ),
           ),
           apiServiceProvider.overrideWithValue(service),
+          canWriteFinancialDataProvider.overrideWithValue(true),
           recurrencesProvider.overrideWith((ref) async => [_dueRecurrence()]),
         ],
       );
@@ -246,17 +247,22 @@ void main() {
               ),
             ),
             apiServiceProvider.overrideWithValue(service),
+            canWriteFinancialDataProvider.overrideWithValue(true),
             recurrencesProvider.overrideWith((ref) async => [_dueRecurrence()]),
           ],
         );
         addTearDown(container.dispose);
 
-        container.read(writeAheadRunnerProvider.future);
+        final first = container.read(writeAheadRunnerProvider.future);
+        final subscription = container.listen(transactionsProvider, (_, _) {});
+        addTearDown(subscription.close);
+        await container.read(transactionsProvider.future);
         for (var i = 0; service.creates == 0; i++) {
           if (i > 200) fail('the first pass never started creating');
           await Future<void>.delayed(Duration.zero);
         }
 
+        final ledgerReads = service.getTransactionsCalls;
         // A recurrence refresh rebuilds the runner while the first pass is
         // still creating.
         container.invalidate(writeAheadRunnerProvider);
@@ -266,13 +272,19 @@ void main() {
         }
         expect(
           service.getTransactionsCalls,
-          1,
+          ledgerReads,
           reason: 'the second pass read the ledger while the first was writing',
         );
 
         service.gate.complete();
         final result = await second;
+        await first;
 
+        expect(
+          container.read(transactionsProvider).value!.map((t) => t.date),
+          containsAll(service.createdDates),
+          reason: 'rows the replaced pass wrote never reached the list',
+        );
         expect(service.createdDates, isNotEmpty);
         expect(
           service.createdDates.toSet(),
@@ -300,6 +312,7 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(prefs),
           authOverride,
           apiServiceProvider.overrideWithValue(FakeFireflyService()),
+          canWriteFinancialDataProvider.overrideWithValue(true),
           recurrencesProvider.overrideWith(
             (ref) async => [_dueRecurrence(active: false)],
           ),
@@ -323,6 +336,7 @@ void main() {
             ),
           ),
           apiServiceProvider.overrideWithValue(service),
+          canWriteFinancialDataProvider.overrideWithValue(true),
           recurrencesProvider.overrideWith((ref) async => [_dueRecurrence()]),
         ],
       );
@@ -355,6 +369,7 @@ void main() {
               ),
             ),
             apiServiceProvider.overrideWithValue(FakeFireflyService()),
+            canWriteFinancialDataProvider.overrideWithValue(true),
             recurrencesProvider.overrideWith((ref) async => [_dueRecurrence()]),
             accountsProvider.overrideWith(
               () => FixedAccountsNotifier(sampleAccounts),

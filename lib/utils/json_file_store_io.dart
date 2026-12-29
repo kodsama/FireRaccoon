@@ -16,8 +16,12 @@ Future<String?> jsonStoreRead(String path) async {
   return file.readAsString();
 }
 
+/// Written beside the file and renamed over it, so an app killed halfway leaves
+/// the old contents rather than half of the new.
 Future<void> jsonStoreWrite(String path, String contents) async {
-  await File(path).writeAsString(contents, flush: true);
+  final next = File('$path.tmp');
+  await next.writeAsString(contents, flush: true);
+  await next.rename(path);
 }
 
 Future<void> jsonStoreWriteBytes(String path, List<int> bytes) async {

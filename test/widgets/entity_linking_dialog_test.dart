@@ -12,6 +12,66 @@ import '../helpers/ui_test_data.dart';
 void main() {
   setUp(allowDialogLayoutOverflow);
 
+  testWidgets('linking a split reaches the lines that match, and only those', (
+    tester,
+  ) async {
+    configureDialogTestSurface(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    Transaction leg(String journal, String shop) => Transaction(
+      id: '99',
+      journalId: journal,
+      type: 'withdrawal',
+      date: DateTime(2026, 7, 10),
+      amount: 45,
+      description: 'Line $journal',
+      sourceName: 'Checking',
+      destinationName: shop,
+      categoryName: '',
+      currencySymbol: '€',
+      currencyCode: 'EUR',
+    );
+    final split = leg('1', 'Elsewhere').copyWith(
+      groupTitle: 'Errands',
+      splits: [leg('1', 'Elsewhere'), leg('2', 'Store')],
+    );
+    final fake = buildDialogFireflyService(transactions: [split]);
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: Consumer(
+          builder: (context, ref, _) => ElevatedButton(
+            onPressed: () => showEntityLinkingDialog(
+              context: context,
+              ref: ref,
+              sourceType: EntityLinkingSourceType.payee,
+              sourceName: 'Store',
+            ),
+            child: const Text('Open Dialog'),
+          ),
+        ),
+        fireflyService: fake,
+        authSettings: AuthSettings(
+          serverUrl: 'https://firefly.test',
+          apiToken: 'token',
+        ),
+      ),
+    );
+    await settleIgnoringOverflow(tester);
+    await tester.tap(find.text('Open Dialog'));
+    await settleIgnoringOverflow(tester);
+    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await settleIgnoringOverflow(tester);
+    await tester.tap(find.text('Food').last);
+    await settleIgnoringOverflow(tester);
+    await tester.tap(find.text('Apply Link'));
+    await settleIgnoringOverflow(tester);
+    await confirmDialogWithChallenge(tester);
+
+    expect(
+      fake.updatedTransactions.single.splits.map((leg) => leg.categoryName),
+      ['', 'Food'],
+    );
+  });
+
   testWidgets('showEntityLinkingDialog links payee transactions to category', (
     tester,
   ) async {

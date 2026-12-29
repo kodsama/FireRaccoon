@@ -10,6 +10,7 @@ import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:fireraccoon/utils/recurrence_payload.dart';
 import 'package:fireraccoon/deployment/deployment_providers.dart';
 import 'package:fireraccoon/deployment/fireraccoon_mode.dart';
 import 'package:fireraccoon/providers/locale_provider.dart';
@@ -694,6 +695,23 @@ void main() {
     expect(state.cursor, 9);
   });
 
+  test('an undo that went through is not failed by a full disk', () async {
+    final (container, _) = await _recordingContainer(store: _FullDiskStore());
+    final notifier = container.read(undoHistoryProvider.notifier);
+    await waitHydrated(container);
+    notifier.record(
+      title: 'Theme',
+      details: 'dark',
+      type: UndoActionType.themeMode,
+      undoPayload: const {'mode': 'light'},
+      redoPayload: const {'mode': 'dark'},
+    );
+
+    await notifier.undo();
+
+    expect(container.read(undoHistoryProvider).canRedo, isTrue);
+  });
+
   test('theme palette/fun mode undo payloads are applied', () async {
     final container = await createContainer();
     final notifier = container.read(undoHistoryProvider.notifier);
@@ -912,6 +930,31 @@ void main() {
       );
     },
   );
+
+  test('undoing a repeating edit keeps every line, or refuses', () async {
+    final (container, fake) = await _recordingContainer();
+    final notifier = container.read(undoHistoryProvider.notifier);
+    await waitHydrated(container);
+    void record(Map<String, Object?> payload) => notifier.record(
+      title: 'Recurring transaction updated',
+      details: 'd',
+      type: UndoActionType.recurrenceUpdate,
+      undoPayload: {'recurrenceId': 'r2', ...payload},
+      redoPayload: {'recurrenceId': 'r2', ...payload},
+    );
+
+    record(recurrenceInputPayload(_gym('r2', lines: 2).toInput()));
+    await notifier.undo();
+    expect(fake.updateRecurrenceCalls, 1);
+
+    // Saved by a version that kept only the first line: sent alone, Firefly
+    // deletes the second.
+    record(_recurrencePayload());
+    try {
+      await notifier.undo();
+    } on StateError catch (_) {}
+    expect(fake.updateRecurrenceCalls, 1);
+  });
 
   test(
     'undoing a delete recreates every leg without its old journal ids',
@@ -1302,6 +1345,27 @@ Map<String, Object?> _billPayload({String name = 'Rent'}) => {
   'repeatFrequency': BillRepeatFrequency.monthly.name,
 };
 
+Recurrence _gym(String id, {int lines = 1}) => Recurrence(
+  id: id,
+  type: RecurrenceTransactionType.withdrawal,
+  title: 'Gym',
+  firstDate: DateTime(2026, 1, 1),
+  repetitions: const [
+    RecurrenceRepetition(type: RecurrenceRepetitionType.monthly, moment: '1'),
+  ],
+  transactions: [
+    for (var i = 0; i < lines; i++)
+      RecurrenceTransactionLine(
+        id: 'line-$i',
+        description: 'Line $i',
+        amount: 10,
+        currencyCode: 'EUR',
+        sourceId: '1',
+        destinationId: '2',
+      ),
+  ],
+);
+
 Map<String, Object?> _recurrencePayload({String title = 'Gym'}) => {
   'title': title,
   'type': RecurrenceTransactionType.withdrawal.name,
@@ -1337,6 +1401,7 @@ class _RecordingFireflyService extends FakeFireflyService {
         balancesByDate: {
           '1': {'*': 2500},
         },
+        recurrences: [_gym('r1'), _gym('r2', lines: 2)],
       );
 
   Transaction? lastCreated;
@@ -1583,6 +1648,15 @@ class _CountingUndoHistoryStore implements UndoHistoryStore {
     await gate.future;
     _inFlight--;
   }
+}
+
+class _FullDiskStore implements UndoHistoryStore {
+  @override
+  Future<String?> read() async => null;
+
+  @override
+  Future<void> write(String contents) async =>
+      throw const FileSystemException('No space left on device');
 }
 
 Future<void> _settle() async {

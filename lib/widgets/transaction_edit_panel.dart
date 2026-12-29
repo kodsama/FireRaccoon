@@ -67,6 +67,7 @@ class _SplitDraft {
     required this.billId,
     required this.piggyBankId,
     required this.interestDate,
+    this.journalId,
     this.reconciled = false,
   }) : descriptionController = TextEditingController(text: description),
        amountController = TextEditingController(text: amount),
@@ -108,6 +109,9 @@ class _SplitDraft {
   DateTime? interestDate;
   bool reconciled;
 
+  /// Which leg of the saved transaction this is. Null for one added here.
+  final String? journalId;
+
   factory _SplitDraft.fromTransaction(
     Transaction t, {
     bool blankAmount = false,
@@ -129,6 +133,7 @@ class _SplitDraft {
       piggyBankId: t.piggyBankId,
       interestDate: t.interestDate,
       reconciled: t.reconciled,
+      journalId: t.journalId,
     );
   }
 
@@ -563,6 +568,7 @@ class _TransactionEditPanelState extends ConsumerState<TransactionEditPanel> {
       splits.add(
         Transaction(
           id: widget.transaction.id,
+          journalId: draft.journalId,
           type: _type,
           date: _date,
           amount: amount,

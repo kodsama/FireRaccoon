@@ -74,16 +74,26 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
   bool _applyToRecurring = true;
   bool _isSaving = false;
 
-  bool _matchesSource(Transaction tx) {
+  bool _matchesSource(Transaction tx) => tx.resolvedSplits().any(_legMatches);
+
+  /// [tx] with [change] made to the legs that match. A split group is saved
+  /// from its legs, so a change to the group alone never reaches Firefly.
+  Transaction _changeMatching(
+    Transaction tx,
+    Transaction Function(Transaction leg) change,
+  ) => tx.isSplitGroup
+      ? tx.copyWith(
+          splits: [
+            for (final leg in tx.splits) _legMatches(leg) ? change(leg) : leg,
+          ],
+        )
+      : change(tx);
+
+  bool _legMatches(Transaction tx) {
     switch (widget.sourceType) {
       case EntityLinkingSourceType.payee:
         return tx.sourceName == widget.sourceName ||
-            tx.destinationName == widget.sourceName ||
-            tx.resolvedSplits().any(
-              (s) =>
-                  s.sourceName == widget.sourceName ||
-                  s.destinationName == widget.sourceName,
-            );
+            tx.destinationName == widget.sourceName;
       case EntityLinkingSourceType.category:
         return categoryGroupKey(tx.categoryName) ==
             categoryGroupKey(widget.sourceName);
@@ -187,22 +197,27 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
         Transaction updated;
         switch (_targetType) {
           case EntityLinkingTargetType.category:
-            updated = tx.copyWith(
-              categoryName: targetName,
-              categoryId: _selectedTargetId,
+            updated = _changeMatching(
+              tx,
+              (leg) => leg.copyWith(
+                categoryName: targetName,
+                categoryId: _selectedTargetId,
+              ),
             );
             break;
           case EntityLinkingTargetType.tag:
-            final updatedTags = List<String>.from(tx.tags);
-            if (!updatedTags.contains(targetName)) {
-              updatedTags.add(targetName);
-            }
-            updated = tx.copyWith(tags: updatedTags);
+            updated = _changeMatching(
+              tx,
+              (leg) => leg.copyWith(tags: {...leg.tags, targetName}.toList()),
+            );
             break;
           case EntityLinkingTargetType.budget:
-            updated = tx.copyWith(
-              budgetName: targetName,
-              budgetId: _selectedTargetId,
+            updated = _changeMatching(
+              tx,
+              (leg) => leg.copyWith(
+                budgetName: targetName,
+                budgetId: _selectedTargetId,
+              ),
             );
             break;
         }

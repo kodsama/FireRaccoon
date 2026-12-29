@@ -637,6 +637,7 @@ void main() {
   Transaction splitTransaction() {
     final food = Transaction(
       id: 'split-1',
+      journalId: 'journal-1',
       type: 'withdrawal',
       date: DateTime(2026, 7, 1),
       amount: 40,
@@ -649,6 +650,7 @@ void main() {
     );
     final clothes = Transaction(
       id: 'split-1',
+      journalId: 'journal-2',
       type: 'withdrawal',
       date: DateTime(2026, 7, 1),
       amount: 60,
@@ -787,6 +789,12 @@ void main() {
 
     expect(saved, isNotNull);
     expect(saved!.totalAmount, 120);
+    // Without them Firefly replaces every line, attachments and all.
+    expect(
+      saved!.splits.map((leg) => leg.journalId),
+      splitTransaction().splits.map((leg) => leg.journalId),
+    );
+    expect(saved!.splits.map((leg) => leg.journalId), everyElement(isNotNull));
   });
 
   testWidgets('an expense counterparty does not make a spend foreign', (

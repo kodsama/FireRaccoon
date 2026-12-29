@@ -1242,6 +1242,9 @@ final currentPersonProvider = Provider<Person?>((ref) {
 
 final canWriteFinancialDataProvider = Provider<bool>((ref) {
   final state = ref.watch(peopleProvider);
+  // Nobody is known yet, and an app with no people is one where everybody may
+  // write. Launch work asks before the read has finished.
+  if (!state.isHydrated) return false;
   return permissions.canWriteFinancialData(
     peopleEnabled: state.isEnabled,
     role: state.currentPerson?.role,

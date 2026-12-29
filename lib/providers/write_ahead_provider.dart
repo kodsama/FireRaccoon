@@ -70,6 +70,9 @@ final writeAheadRunnerProvider = FutureProvider<WriteAheadRunResult>((
     return const WriteAheadRunResult(created: 0, failed: 0);
   }
 
+  // A pass outlives this run of the provider when the rules change under it, and
+  // a ref that has been replaced refuses to be used.
+  final container = ref.container;
   return ref.read(_writeAheadLaneProvider).run(() async {
     final now = DateTime.now();
     final existing = await service.getTransactions(
@@ -93,8 +96,8 @@ final writeAheadRunnerProvider = FutureProvider<WriteAheadRunResult>((
       try {
         final saved = await service.createTransaction(transaction);
         created++;
-        ref.read(transactionsProvider.notifier).upsert(saved);
-        ref
+        container.read(transactionsProvider.notifier).upsert(saved);
+        container
             .read(paginatedTransactionsProvider(null).notifier)
             .upsertTransaction(saved);
       } catch (error) {
@@ -105,7 +108,7 @@ final writeAheadRunnerProvider = FutureProvider<WriteAheadRunResult>((
         );
       }
     }
-    ref.invalidate(uncategorisedLedgerProvider);
+    container.invalidate(uncategorisedLedgerProvider);
     _log.info(
       'Write-ahead materialized $created transaction(s)'
       '${failed > 0 ? ', $failed failed' : ''}',
