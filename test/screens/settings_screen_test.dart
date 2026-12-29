@@ -1,3 +1,5 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fireraccoon/providers/undo_history_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_secure_storage/test/test_flutter_secure_storage_platform.dart';
@@ -260,10 +262,17 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.byType(Slider).first);
+    await tester.pumpAndSettle();
     await tester.drag(find.byType(Slider).first, const Offset(100, 0));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('per page'), findsWidgets);
+    final entry = ProviderScope.containerOf(
+      tester.element(find.byType(SettingsScreen)),
+    ).read(undoHistoryProvider).entries.single;
+    expect(entry.undoPayload['pageSize'], 50);
+    expect(entry.redoPayload['pageSize'], isNot(50));
   });
 
   testWidgets('SettingsScreen opens auth dialog', (tester) async {

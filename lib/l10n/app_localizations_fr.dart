@@ -3909,6 +3909,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible de joindre ce serveur. Vérifiez l\'adresse et qu\'il fonctionne.';
 
   @override
+  String connectionFailedServer(String status) {
+    return 'Le serveur a répondu par une erreur (HTTP $status). Consultez ses journaux, puis réessayez.';
+  }
+
+  @override
   String get connectionFailedInsecure =>
       'C\'est une adresse http:// non sécurisée. Activez Autoriser les connexions HTTP si c\'est voulu.';
 

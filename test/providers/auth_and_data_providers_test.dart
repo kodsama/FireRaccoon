@@ -400,6 +400,40 @@ void main() {
 
       final gone = await attempt(http.Response('nope', 404));
       expect(gone.failure, ConnectionFailure.notFirefly);
+
+      final broken = await attempt(http.Response('bad gateway', 502));
+      expect(broken.failure, ConnectionFailure.serverError);
+      expect(broken.statusCode, 502);
+    });
+
+    testWidgets('testConnection gives up on a server that never answers', (
+      tester,
+    ) async {
+      final container = ProviderContainer(
+        overrides: [
+          authProvider.overrideWith(
+            () => AuthNotifier(
+              httpClient: MockClient((_) => Completer<http.Response>().future),
+              storage: testStorage(),
+              debugEnvLoader: _noEnv,
+            ),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      ConnectionTestResult? result;
+      unawaited(
+        container
+            .read(authProvider.notifier)
+            .testConnection('https://firefly.test', 'token', false)
+            .then((value) => result = value),
+      );
+      await tester.pump(kConnectionTestTimeout);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(kConnectionTestTimeout);
+
+      expect(result?.failure, ConnectionFailure.unreachable);
     });
 
     test('testConnection reports a refused insecure address', () async {
@@ -422,6 +456,11 @@ void main() {
 
       expect(result.ok, isFalse);
       expect(result.failure, ConnectionFailure.insecureRefused);
+
+      final capitals = await container
+          .read(authProvider.notifier)
+          .testConnection('HTTP://firefly.test', 'token', false);
+      expect(capitals.failure, ConnectionFailure.insecureRefused);
     });
 
     /// Pumps until hydration settles, or gives up so a failure reads as a
@@ -846,9 +885,20 @@ void main() {
           false,
         );
         fail('expected exception');
-      } on Exception catch (e) {
-        expect(e.toString(), contains('Insecure HTTP'));
+      } on InsecureTransportRefused catch (e) {
+        expect(e.url, 'http://firefly.test');
       }
+    });
+
+    test('authenticateOAuth refuses HTTP however it is spelled', () async {
+      final notifier = AuthNotifier(
+        storage: testStorage(),
+        debugEnvLoader: _noEnv,
+      );
+      await expectLater(
+        notifier.authenticateOAuth('HTTP://firefly.test', 'client-id', false),
+        throwsA(isA<InsecureTransportRefused>()),
+      );
     });
 
     test('loads oauth settings from storage', () async {
@@ -1160,8 +1210,12 @@ void main() {
     });
 
     test('AccountsNotifier applyTransactionDelta updates account balance immediately', () async {
+      final accounts = [
+        ...sampleAccounts,
+        sampleAccounts.first.copyWith(id: '2', name: 'Savings'),
+      ];
       final fake = FakeFireflyService(
-        accounts: sampleAccounts,
+        accounts: accounts,
         transactions: sampleTransactions,
       );
       final container = ProviderContainer(
@@ -1200,6 +1254,12 @@ void main() {
           .value!
           .firstWhere((a) => a.name == 'Checking');
       expect(updatedChecking.currentBalance, 2495.0);
+      // Nobody else paid for the coffee.
+      Map<String, double> others(List<Account> of) => {
+        for (final account in of)
+          if (account.name != 'Checking') account.name: account.currentBalance,
+      };
+      expect(others(container.read(accountsProvider).value!), others(accounts));
 
       final existing = sampleTransactions.first;
       container

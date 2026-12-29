@@ -6,7 +6,7 @@ void main() {
     expect(PiggyBanksRoute.location(), '/piggy-banks');
     expect(
       PiggyBanksRoute.location(search: 'holiday fund'),
-      '/piggy-banks?search=holiday+fund',
+      '/piggy-banks?q=holiday+fund',
     );
   });
 }

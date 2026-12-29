@@ -3763,6 +3763,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get connectionFailedUnreachable => '无法连接该服务器。请检查地址以及它是否在运行。';
 
   @override
+  String connectionFailedServer(String status) {
+    return '服务器返回了错误（HTTP $status）。请查看服务器日志后重试。';
+  }
+
+  @override
   String get connectionFailedInsecure =>
       '这是明文 http:// 地址。如果确实需要，请开启“允许 HTTP 连接”。';
 

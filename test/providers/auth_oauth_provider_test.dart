@@ -12,13 +12,19 @@ import 'package:flutter_web_auth_2_platform_interface/flutter_web_auth_2_platfor
 import 'package:xml/xml.dart';
 
 class _WebAuthPlatform extends FlutterWebAuth2Platform {
+  _WebAuthPlatform({this.forgedState});
+
+  /// Answers with this instead of the state the app sent, the way a callback
+  /// opened by somebody else would.
+  final String? forgedState;
+
   @override
   Future<String> authenticate({
     required String url,
     required String callbackUrlScheme,
     required Map<String, dynamic> options,
   }) async {
-    final state = Uri.parse(url).queryParameters['state'];
+    final state = forgedState ?? Uri.parse(url).queryParameters['state'];
     return Uri(
       scheme: callbackUrlScheme,
       host: 'oauth-callback',
@@ -112,5 +118,30 @@ void main() {
     expect(settings.apiToken, 'oauth-token');
     expect(settings.authMode, AuthMode.oauth2);
     expect(settings.allowInsecure, isTrue);
+  });
+
+  test('authenticateOAuth refuses an answer to a sign-in it did not start', () {
+    FlutterSecureStoragePlatform.instance = TestFlutterSecureStoragePlatform(
+      {},
+    );
+    FlutterWebAuth2Platform.instance = _WebAuthPlatform(forgedState: 'forged');
+    final container = ProviderContainer(
+      overrides: [
+        authProvider.overrideWith(
+          () => AuthNotifier(
+            storage: const FlutterSecureStorage(),
+            debugEnvLoader: () async => const {},
+          ),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    return expectLater(
+      container
+          .read(authProvider.notifier)
+          .authenticateOAuth('https://firefly.test', 'client-id', false),
+      throwsFormatException,
+    );
   });
 }

@@ -2,13 +2,33 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+/// How long the server may take to answer. A sign-in derives a key and the undo
+/// history can be megabytes over a phone's uplink, so this is long; without it a
+/// server that stopped answering left a spinner for good.
+const kServerTimeout = Duration(seconds: 60);
+
+class _TimedClient extends http.BaseClient {
+  _TimedClient(this._inner, this._timeout);
+
+  final http.Client _inner;
+  final Duration _timeout;
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) =>
+      _inner.send(request).timeout(_timeout);
+
+  @override
+  void close() => _inner.close();
+}
+
 /// Thin HTTP client for FireRaccoon server-mode APIs.
 class RemoteServerClient {
   RemoteServerClient({
     required this.baseUrl,
     http.Client? httpClient,
     this.sessionToken,
-  }) : _http = httpClient ?? http.Client();
+    Duration timeout = kServerTimeout,
+  }) : _http = _TimedClient(httpClient ?? http.Client(), timeout);
 
   final String baseUrl;
   final http.Client _http;
@@ -97,8 +117,13 @@ class RemoteServerClient {
   }
 
   Future<void> logout() async {
-    await _http.post(_uri('/api/logout'), headers: _headers());
-    sessionToken = null;
+    try {
+      await _http.post(_uri('/api/logout'), headers: _headers());
+    } finally {
+      // Out is out, whether or not the server heard. Kept, the token went on
+      // signing every later call.
+      sessionToken = null;
+    }
   }
 
   Future<Map<String, dynamic>> fetchState() async {

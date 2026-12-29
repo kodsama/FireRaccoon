@@ -3771,6 +3771,11 @@ class AppLocalizationsJa extends AppLocalizations {
       'そのサーバーに接続できませんでした。アドレスと稼働状況を確認してください。';
 
   @override
+  String connectionFailedServer(String status) {
+    return 'サーバーがエラーを返しました（HTTP $status）。ログを確認してから、もう一度お試しください。';
+  }
+
+  @override
   String get connectionFailedInsecure =>
       'これは平文の http:// アドレスです。意図している場合は「HTTP 接続を許可」を有効にしてください。';
 

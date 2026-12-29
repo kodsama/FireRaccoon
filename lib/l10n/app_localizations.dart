@@ -6622,6 +6622,12 @@ abstract class AppLocalizations {
   /// **'Could not reach that server. Check the address and that it is running.'**
   String get connectionFailedUnreachable;
 
+  /// No description provided for @connectionFailedServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server answered with an error (HTTP {status}). Look at its logs, then try again.'**
+  String connectionFailedServer(String status);
+
   /// No description provided for @connectionFailedInsecure.
   ///
   /// In en, this message translates to:

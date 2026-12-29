@@ -2692,6 +2692,12 @@
   "connectionFailedNotFirefly": "That address answered, but not with the Firefly III API. Check the server URL: a user interface address, or one behind a sign-in page, answers every path with a web page.",
   "connectionFailedUnauthorized": "The server answered and refused the token. Check the personal access token.",
   "connectionFailedUnreachable": "Could not reach that server. Check the address and that it is running.",
+  "connectionFailedServer": "The server answered with an error (HTTP {status}). Look at its logs, then try again.",
+  "@connectionFailedServer": {
+    "placeholders": {
+      "status": {"type": "String"}
+    }
+  },
   "connectionFailedInsecure": "That is a plain http:// address. Turn on Allow HTTP connections if you mean it.",
   "disconnectConfirmMessage": "This deletes the server URL and the personal access token from this device's keychain. You will have to enter them again to reconnect.",
   "tooltipFieldDate": "Date and time of the transaction.",

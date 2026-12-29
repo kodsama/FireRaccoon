@@ -3900,6 +3900,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'Não foi possível alcançar esse servidor. Verifique o endereço e se está a funcionar.';
 
   @override
+  String connectionFailedServer(String status) {
+    return 'O servidor respondeu com um erro (HTTP $status). Verifique os registos dele e tente novamente.';
+  }
+
+  @override
   String get connectionFailedInsecure =>
       'Esse é um endereço http:// simples. Ative Permitir ligações HTTP se for intencional.';
 

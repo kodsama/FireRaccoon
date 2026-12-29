@@ -1,3 +1,10 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:fireraccoon/deployment/deployment_providers.dart';
+import 'package:fireraccoon/deployment/fireraccoon_mode.dart';
+import 'package:fireraccoon/providers/server_session_provider.dart';
+import 'package:fireraccoon/store/remote_server_client.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:fireraccoon/l10n/app_localizations.dart';
@@ -38,10 +45,24 @@ class _FixedPeopleNotifier extends PeopleNotifier {
   );
 }
 
+class _RefusingServerSession extends ServerSessionNotifier {
+  _RefusingServerSession(this.error);
+
+  final Object error;
+
+  @override
+  Future<ServerSession?> build() async => null;
+
+  @override
+  Future<void> login({required String name, required String password}) async =>
+      throw error;
+}
+
 Future<void> _pump(
   WidgetTester tester, {
   required List<Person> people,
   required bool requirePassword,
+  List<Override> extraOverrides = const [],
 }) async {
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
@@ -55,6 +76,7 @@ Future<void> _pump(
         peopleProvider.overrideWith(
           () => _FixedPeopleNotifier(people, requirePassword: requirePassword),
         ),
+        ...extraOverrides,
       ],
       child: MaterialApp(
         locale: const Locale('en'),
@@ -189,6 +211,44 @@ void main() {
       expect(container.read(peopleProvider).loggedInPersonId, isNull);
     },
   );
+
+  testWidgets('only a refusal reads as a wrong password', (tester) async {
+    for (final (error, message) in [
+      (
+        RemoteServerException(message: 'Unauthorized', statusCode: 401),
+        'Incorrect name or password.',
+      ),
+      (
+        RemoteServerException(message: 'Too many attempts', statusCode: 429),
+        'Too many attempts',
+      ),
+      (TimeoutException('no answer'), 'Could not reach that server.'),
+    ]) {
+      await _pump(
+        tester,
+        people: passwordPeople,
+        requirePassword: true,
+        extraOverrides: [
+          deploymentConfigProvider.overrideWithValue(
+            const DeploymentConfig(
+              mode: FireraccoonMode.server,
+              apiBase: 'http://example.test',
+            ),
+          ),
+          serverSessionProvider.overrideWith(
+            () => _RefusingServerSession(error),
+          ),
+        ],
+      );
+      await tester.enterText(find.byType(TextField).first, 'Alex');
+      await tester.enterText(find.byType(TextField).last, 'whatever');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining(message), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
 
   testWidgets('switching back clears a typed password', (tester) async {
     final people = passwordPeople;

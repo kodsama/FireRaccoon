@@ -49,6 +49,7 @@ class SettingsScreen extends ConsumerStatefulWidget {
 }
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
+  int? _pageSizeBeforeDrag;
   void _showLanguagePicker(BuildContext context) {
     final l10n = context.l10n;
     final current = ref.read(localeProvider);
@@ -168,7 +169,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       ConnectionFailure.notFirefly => l10n.connectionFailedNotFirefly,
       ConnectionFailure.cosmosLoginRequired => l10n.connectionFailedCosmos,
       ConnectionFailure.unreachable => l10n.connectionFailedUnreachable,
-      ConnectionFailure.serverError || null => l10n.connectionFailed,
+      ConnectionFailure.serverError => l10n.connectionFailedServer(
+        '${result.statusCode}',
+      ),
+      null => l10n.connectionFailed,
     };
   }
 
@@ -914,6 +918,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                       label: l10n.transactionPageSizeValue(
                                         pageSize,
                                       ),
+                                      onChangeStart: (_) =>
+                                          _pageSizeBeforeDrag = pageSize,
                                       onChanged: (value) => pageSizeNotifier
                                           .setPageSizeFromSliderIndex(
                                             value.round(),
@@ -923,15 +929,19 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                             transactionPageSizeFromSliderIndex(
                                               value.round(),
                                             );
-                                        if (next == pageSize) return;
+                                        // The drag has already moved pageSize.
+                                        final before =
+                                            _pageSizeBeforeDrag ?? pageSize;
+                                        _pageSizeBeforeDrag = null;
+                                        if (next == before) return;
                                         undoNotifier.record(
                                           title:
                                               'Transaction page size changed',
                                           details:
-                                              'Transaction page size: $pageSize -> $next',
+                                              'Transaction page size: $before -> $next',
                                           type: UndoActionType
                                               .transactionPageSize,
-                                          undoPayload: {'pageSize': pageSize},
+                                          undoPayload: {'pageSize': before},
                                           redoPayload: {'pageSize': next},
                                         );
                                       },

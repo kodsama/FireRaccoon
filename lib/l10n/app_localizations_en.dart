@@ -3887,6 +3887,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not reach that server. Check the address and that it is running.';
 
   @override
+  String connectionFailedServer(String status) {
+    return 'The server answered with an error (HTTP $status). Look at its logs, then try again.';
+  }
+
+  @override
   String get connectionFailedInsecure =>
       'That is a plain http:// address. Turn on Allow HTTP connections if you mean it.';
 

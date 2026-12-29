@@ -3890,6 +3890,11 @@ class AppLocalizationsSv extends AppLocalizations {
       'Kunde inte nå servern. Kontrollera adressen och att den körs.';
 
   @override
+  String connectionFailedServer(String status) {
+    return 'Servern svarade med ett fel (HTTP $status). Titta i dess loggar och försök igen.';
+  }
+
+  @override
   String get connectionFailedInsecure =>
       'Det är en oskyddad http://-adress. Slå på Tillåt HTTP-anslutningar om det är meningen.';
 

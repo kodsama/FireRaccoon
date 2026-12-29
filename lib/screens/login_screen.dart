@@ -7,6 +7,7 @@ import '../l10n/l10n_extensions.dart';
 import '../models/people_models.dart';
 import '../providers/people_providers.dart';
 import '../providers/server_session_provider.dart';
+import '../store/remote_server_client.dart';
 import '../theme/app_theme.dart';
 import '../widgets/auth_card.dart';
 import '../widgets/fingerprint_hint.dart';
@@ -94,11 +95,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             .login(name: name, password: password);
         if (!mounted) return;
         setState(() => _isSubmitting = false);
-      } on Object {
+      } on Object catch (error) {
         if (!mounted) return;
         setState(() {
           _isSubmitting = false;
-          _error = l10n.loginInvalidCredentials;
+          _error = switch (error) {
+            RemoteServerException(statusCode: 401) =>
+              l10n.loginInvalidCredentials,
+            RemoteServerException() => l10n.errorGeneric(error.message),
+            _ => l10n.connectionFailedUnreachable,
+          };
         });
       }
       return;

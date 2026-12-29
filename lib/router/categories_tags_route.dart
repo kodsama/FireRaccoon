@@ -13,7 +13,7 @@ class CategoriesTagsRoute {
   }) {
     return RouteQuery.build(path, {
       'tab': tab != CategoriesTagsTab.categories ? tab.name : null,
-      'search': search,
+      RouteQuery.searchKey: search,
     });
   }
 
