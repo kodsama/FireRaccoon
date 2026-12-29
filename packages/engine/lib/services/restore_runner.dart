@@ -1,5 +1,6 @@
 import '../models/bill.dart';
 import '../models/budget.dart';
+import '../models/currency.dart';
 import '../models/liability.dart';
 import '../models/piggy_bank.dart';
 import '../models/recurrence.dart';
@@ -46,10 +47,16 @@ class RestoreRunner {
   RestoreRunner(this._api);
 
   final FireflyService _api;
-  final Map<String, String> _remapped = {};
 
-  /// Old id to new id, for rows this run recreated.
-  Map<String, String> get remappedIds => Map.unmodifiable(_remapped);
+  /// Kept per type: Firefly numbers each table on its own, so account 3 and
+  /// category 3 are different rows with the same id.
+  final Map<String, Map<String, String>> _remapped = {};
+
+  List<FireflyCurrency>? _currencies;
+
+  /// Old id to new id by type, for rows this run recreated.
+  Map<String, Map<String, String>> get remappedIds =>
+      Map.unmodifiable(_remapped);
 
   /// Runs [plan], reporting each step as it finishes.
   ///
@@ -63,7 +70,7 @@ class RestoreRunner {
     for (final step in plan.steps) {
       try {
         final newId = await _applyStep(step);
-        if (newId != null) _remapped[step.id] = newId;
+        if (newId != null) (_remapped[step.type] ??= {})[step.id] = newId;
         outcomes.add(RestoreOutcome(step: step, applied: true, newId: newId));
       } on Object catch (error) {
         outcomes.add(
@@ -93,13 +100,15 @@ class RestoreRunner {
         final created = await _api.createTag(_string(row['name']));
         return created.id;
       case 'budgets':
-        final created = await _api.createBudget(_budgetInput(row));
+        final created = await _api.createBudget(await _budgetInput(row));
         return created.id;
       case 'bills':
         final created = await _api.createBill(_billInput(row));
         return created.id;
       case 'piggy_banks':
-        final created = await _api.createPiggyBank(_piggyInput(row));
+        final created = await _api.createPiggyBank(
+          _piggyInput(row, withSavings: true),
+        );
         return created.id;
       case 'recurrences':
         final created = await _api.createRecurrence(_recurrenceInput(row));
@@ -114,7 +123,8 @@ class RestoreRunner {
 
   Future<String?> _update(RestoreStep step) async {
     final row = step.row;
-    final id = _live(step.id);
+    // A row being updated is still in the ledger, under the id it always had.
+    final id = step.id;
     switch (step.type) {
       case 'accounts':
         await _api.updateAccount(
@@ -141,15 +151,18 @@ class RestoreRunner {
       case 'tags':
         await _api.updateTag(id, _string(row['name']));
       case 'budgets':
-        await _api.updateBudget(id, _budgetInput(row));
+        await _api.updateBudget(id, await _budgetInput(row));
       case 'bills':
         await _api.updateBill(id, _billInput(row));
       case 'piggy_banks':
         await _api.updatePiggyBank(id, _piggyInput(row));
       case 'recurrences':
-        await _api.updateRecurrence(id, _recurrenceInput(row));
+        // Given the live rule, only a schedule that changed is sent. Firefly
+        // refuses some of the schedules it holds when they are sent back.
+        final live = await _api.getRecurrence(id);
+        await _api.updateRecurrence(id, _recurrenceInput(row), current: live);
       case 'transactions':
-        await _api.updateTransaction(_transaction(row, id));
+        await _updateTransaction(_transaction(row, id));
       default:
         throw ArgumentError('cannot update a ${step.type} row');
     }
@@ -157,7 +170,7 @@ class RestoreRunner {
   }
 
   Future<String?> _delete(RestoreStep step) async {
-    final id = _live(step.id);
+    final id = step.id;
     switch (step.type) {
       case 'accounts':
         await _api.deleteAccount(id);
@@ -179,6 +192,49 @@ class RestoreRunner {
         throw ArgumentError('cannot delete a ${step.type} row');
     }
     return null;
+  }
+
+  /// The backup is the whole of what the group should be, so a leg added since
+  /// goes.
+  ///
+  /// A reconciled leg is written open and closed again afterwards. Firefly will
+  /// not take an amount or an account on one that stays reconciled, so sent as
+  /// it was, the figures stayed wrong and the step still counted as applied.
+  Future<void> _updateTransaction(Transaction wanted) async {
+    final live = await _api.getTransaction(wanted.id);
+    final written = await _api.updateTransaction(
+      wanted.withReconciled(false).asEditOf(live),
+    );
+    final closed = [
+      for (final leg in wanted.resolvedSplits())
+        if (leg.reconciled) leg,
+    ];
+    if (closed.isEmpty) return;
+    // Matched on what the leg says, since Firefly gave each a new journal and
+    // need not answer in the order it was asked.
+    bool takeClosed(Transaction leg) {
+      final index = closed.indexWhere(
+        (other) =>
+            other.description == leg.description &&
+            (other.amount - leg.amount).abs() < 0.005,
+      );
+      if (index < 0) return false;
+      closed.removeAt(index);
+      return true;
+    }
+
+    final legs = [
+      for (final leg in written.resolvedSplits())
+        leg.copyWith(reconciled: takeClosed(leg)),
+    ];
+    if (closed.isNotEmpty) {
+      throw StateError('restored, but could not be marked reconciled again');
+    }
+    await _api.updateTransaction(
+      written.isSplitGroup
+          ? written.copyWith(splits: legs)
+          : written.withReconciled(true),
+    );
   }
 
   /// A liability carries fields `createAccount` has nowhere to put, so it goes
@@ -235,20 +291,31 @@ class RestoreRunner {
     return created.id;
   }
 
-  BudgetInput _budgetInput(Map<String, Object?> row) => BudgetInput(
-    name: _string(row['name']),
-    active: row['active'] as bool? ?? true,
-    notes: row['notes'] as String?,
-    autoBudgetType: AutoBudgetType.values.firstWhere(
-      (type) => type.apiValue == row['auto_budget_type'],
-      orElse: () => AutoBudgetType.none,
-    ),
-    autoBudgetAmount: _double(row['auto_budget_amount']),
-    autoBudgetPeriod: AutoBudgetPeriod.values
-        .where((period) => period.apiValue == row['auto_budget_period'])
-        .firstOrNull,
-    currencyCode: _string(row['currency_code'], fallback: 'EUR'),
-  );
+  /// Firefly reads an auto-budget's currency by id and ignores the code.
+  Future<String?> _currencyId(String? code) async {
+    if (code == null || code.isEmpty) return null;
+    final currencies = _currencies ??= await _api.getCurrencies();
+    return currencies.where((c) => c.code == code).firstOrNull?.id;
+  }
+
+  Future<BudgetInput> _budgetInput(Map<String, Object?> row) async =>
+      BudgetInput(
+        currencyId: row['auto_budget_type'] == null
+            ? null
+            : await _currencyId(row['currency_code'] as String?),
+        name: _string(row['name']),
+        active: row['active'] as bool? ?? true,
+        notes: row['notes'] as String?,
+        autoBudgetType: AutoBudgetType.values.firstWhere(
+          (type) => type.apiValue == row['auto_budget_type'],
+          orElse: () => AutoBudgetType.none,
+        ),
+        autoBudgetAmount: _double(row['auto_budget_amount']),
+        autoBudgetPeriod: AutoBudgetPeriod.values
+            .where((period) => period.apiValue == row['auto_budget_period'])
+            .firstOrNull,
+        currencyCode: _string(row['currency_code'], fallback: 'EUR'),
+      );
 
   BillInput _billInput(Map<String, Object?> row) => BillInput(
     name: _string(row['name']),
@@ -268,14 +335,27 @@ class RestoreRunner {
     objectGroupTitle: row['object_group_title'] as String?,
   );
 
-  PiggyBankInput _piggyInput(Map<String, Object?> row) => PiggyBankInput(
+  /// [withSavings] puts back what each account held for the piggy bank, which
+  /// only a recreated one has lost. An existing one keeps its own.
+  PiggyBankInput _piggyInput(
+    Map<String, Object?> row, {
+    bool withSavings = false,
+  }) => PiggyBankInput(
+    currentAmounts: withSavings
+        ? {
+            for (final link in (row['accounts'] as List? ?? const []))
+              if (link is Map && link['account_id'] != null)
+                _live('accounts', '${link['account_id']}'):
+                    _double(link['current_amount']) ?? 0,
+          }
+        : null,
     name: _string(row['name']),
     targetAmount: _double(row['target_amount']) ?? 0,
     currencyCode: _string(row['currency_code'], fallback: 'EUR'),
     accountIds: [
       for (final link in (row['accounts'] as List? ?? const []))
         if (link is Map && link['account_id'] != null)
-          _live('${link['account_id']}'),
+          _live('accounts', '${link['account_id']}'),
     ],
     startDate: _date(row['start_date']) ?? DateTime.now(),
     targetDate: _date(row['target_date']),
@@ -316,11 +396,12 @@ class RestoreRunner {
             currencyCode: '${line['currency_code'] ?? 'EUR'}',
             foreignAmount: _double(line['foreign_amount']),
             foreignCurrencyCode: line['foreign_currency_code'] as String?,
-            sourceId: _liveOrNull(line['source_id']) ?? '',
-            destinationId: _liveOrNull(line['destination_id']) ?? '',
-            budgetId: _liveOrNull(line['budget_id']),
-            categoryId: _liveOrNull(line['category_id']),
-            billId: _liveOrNull(line['bill_id']),
+            sourceId: _liveOrNull('accounts', line['source_id']) ?? '',
+            destinationId:
+                _liveOrNull('accounts', line['destination_id']) ?? '',
+            budgetId: _liveOrNull('budgets', line['budget_id']),
+            categoryId: _liveOrNull('categories', line['category_id']),
+            billId: _liveOrNull('bills', line['bill_id']),
             tags: [
               for (final tag in (line['tags'] as List? ?? const [])) '$tag',
             ],
@@ -392,26 +473,26 @@ class RestoreRunner {
     currencyCode: _string(leg['currency_code'], fallback: 'EUR'),
     foreignAmount: _double(leg['foreign_amount']),
     foreignCurrencyCode: leg['foreign_currency_code'] as String?,
-    sourceId: _liveOrNull(leg['source_id']),
-    destinationId: _liveOrNull(leg['destination_id']),
-    categoryId: _liveOrNull(leg['category_id']),
-    budgetId: _liveOrNull(leg['budget_id']),
+    sourceId: _liveOrNull('accounts', leg['source_id']),
+    destinationId: _liveOrNull('accounts', leg['destination_id']),
+    categoryId: _liveOrNull('categories', leg['category_id']),
+    budgetId: _liveOrNull('budgets', leg['budget_id']),
     budgetName: leg['budget_name'] as String?,
-    billId: _liveOrNull(leg['bill_id']),
+    billId: _liveOrNull('bills', leg['bill_id']),
     billName: leg['bill_name'] as String?,
-    piggyBankId: _liveOrNull(leg['piggy_bank_id']),
+    piggyBankId: _liveOrNull('piggy_banks', leg['piggy_bank_id']),
     notes: leg['notes'] as String?,
     tags: [for (final tag in (leg['tags'] as List? ?? const [])) '$tag'],
     reconciled: leg['reconciled'] as bool? ?? false,
   );
 
   /// The id this row has now, which is the recreated one when this run made it.
-  String _live(String id) => _remapped[id] ?? id;
+  String _live(String type, String id) => _remapped[type]?[id] ?? id;
 
-  String? _liveOrNull(Object? id) {
+  String? _liveOrNull(String type, Object? id) {
     if (id == null) return null;
     final text = '$id';
-    return text.isEmpty ? null : _live(text);
+    return text.isEmpty ? null : _live(type, text);
   }
 
   String _string(Object? value, {String fallback = ''}) =>

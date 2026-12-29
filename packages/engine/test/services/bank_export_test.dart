@@ -153,6 +153,34 @@ void main() {
       },
     );
 
+    test('counts the fee Revolut charges on top of the amount', () {
+      List<String> row(String type, String text) => [
+        type,
+        'Current',
+        '45660',
+        '45660',
+        text,
+        '-100.00',
+        '2.50',
+        'SEK',
+        'COMPLETED',
+        '0',
+      ];
+      final export = readBankExport([
+        _revolut().first,
+        row('Card Payment', 'Shop abroad'),
+        row('Transfer', 'To a friend'),
+      ])!;
+
+      // Part of a purchase's price, a line of its own beside a transfer.
+      expect(export.rows.map((r) => (r.text, r.rawAmount)), [
+        ('Shop abroad', '-102.50'),
+        ('To a friend', '-100.00'),
+        ('Bank transfer fee', '-2.50'),
+      ]);
+      expect(export.rows.map((r) => r.rowId).toSet(), hasLength(3));
+    });
+
     test('keeps every currency when none is asked for', () {
       final export = readBankExport(_revolut())!;
 

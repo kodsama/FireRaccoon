@@ -206,6 +206,53 @@ void main() {
       expect(suggestion?.id, 'near');
     });
 
+    test('a line like a past transfer is written as a transfer', () {
+      final past = _payment(
+        id: '1',
+        date: DateTime(2026, 7, 3),
+        amount: -500,
+        payee: 'Savings',
+      ).copyWith(type: 'transfer');
+      final row = _row(
+        rowId: 'a',
+        date: DateTime(2026, 8, 3),
+        amount: -500,
+        text: 'Savings',
+      );
+      final suggestion = suggestPastTransaction(
+        row: row,
+        accountId: _accountId,
+        history: [past],
+      );
+
+      final written = newTransactionForStatementRow(
+        row: row,
+        account: _account(),
+        suggestion: suggestion,
+      );
+
+      // Firefly refuses a withdrawal into an account of one's own.
+      expect(written.type, 'transfer');
+      expect(written.destinationId, '9');
+    });
+
+    test('never models a line on a reconciliation entry', () {
+      expect(
+        suggestPastTransaction(
+          row: _row(rowId: 'a', date: DateTime(2026, 8, 3), amount: -500),
+          accountId: _accountId,
+          history: [
+            _payment(
+              id: '1',
+              date: DateTime(2026, 7, 3),
+              amount: -500,
+            ).copyWith(type: 'reconciliation'),
+          ],
+        ),
+        isNull,
+      );
+    });
+
     test('returns null when nothing is close enough', () {
       final distant = _payment(
         id: '1',

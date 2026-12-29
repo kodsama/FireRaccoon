@@ -74,6 +74,13 @@ class RecurrenceRepetition {
     this.description,
   });
 
+  RecurrenceRepetitionInput toInput() => RecurrenceRepetitionInput(
+    type: type,
+    moment: moment,
+    skip: skip,
+    weekend: weekend,
+  );
+
   factory RecurrenceRepetition.fromJson(Map<String, dynamic> json) {
     return RecurrenceRepetition(
       id: json['id']?.toString(),
@@ -126,6 +133,21 @@ class RecurrenceTransactionLine {
     this.billName,
     this.tags = const [],
   });
+
+  RecurrenceTransactionInput toInput() => RecurrenceTransactionInput(
+    id: id,
+    description: description,
+    amount: amount,
+    currencyCode: currencyCode,
+    foreignAmount: foreignAmount,
+    foreignCurrencyCode: foreignCurrencyCode,
+    sourceId: sourceId ?? '',
+    destinationId: destinationId ?? '',
+    budgetId: budgetId,
+    categoryId: categoryId,
+    billId: billId,
+    tags: tags,
+  );
 
   factory RecurrenceTransactionLine.fromJson(Map<String, dynamic> json) {
     final tagsRaw = json['tags'];
@@ -205,6 +227,24 @@ class Recurrence {
 
   RecurrenceTransactionLine? get primaryTransaction =>
       transactions.isEmpty ? null : transactions.first;
+
+  /// This rule as a write, every schedule and line with it.
+  ///
+  /// Firefly deletes a stored line an update leaves out, so a change to one
+  /// field still has to carry them all.
+  RecurrenceInput toInput({bool? active}) => RecurrenceInput(
+    type: type,
+    title: title,
+    description: description,
+    firstDate: firstDate,
+    repeatUntil: repeatUntil,
+    nrOfRepetitions: nrOfRepetitions,
+    applyRules: applyRules,
+    active: active ?? this.active,
+    notes: notes,
+    repetitions: [for (final repetition in repetitions) repetition.toInput()],
+    transactions: [for (final line in transactions) line.toInput()],
+  );
 
   factory Recurrence.fromJson(Map<String, dynamic> json) {
     final attrs = json['attributes'] as Map<String, dynamic>? ?? {};

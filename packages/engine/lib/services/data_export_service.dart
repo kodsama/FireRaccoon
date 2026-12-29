@@ -261,6 +261,12 @@ Map<String, dynamic> _recurrenceJson(Recurrence r) => {
         'description': line.description,
         'amount': line.amount,
         'currency_code': line.currencyCode,
+        // Left out when there is none, so a backup from before these were
+        // written still compares equal.
+        if (line.foreignAmount != null) ...{
+          'foreign_amount': line.foreignAmount,
+          'foreign_currency_code': line.foreignCurrencyCode,
+        },
         'source_id': line.sourceId,
         'source_name': line.sourceName,
         'destination_id': line.destinationId,

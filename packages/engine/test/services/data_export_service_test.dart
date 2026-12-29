@@ -260,6 +260,8 @@ void main() {
                       'source_name': 'Checking',
                       'destination_id': '9',
                       'destination_name': 'Landlord',
+                      'foreign_amount': '1300.00',
+                      'foreign_currency_code': 'USD',
                       'category_name': 'Housing',
                       'budget_name': 'Fixed',
                       'tags': ['standing'],
@@ -312,6 +314,8 @@ void main() {
       final line = (rule['transactions'] as List).single;
       expect(line['amount'], 1200.0);
       expect(line['destination_name'], 'Landlord');
+      expect(line['foreign_amount'], 1300.0);
+      expect(line['foreign_currency_code'], 'USD');
       expect(line['tags'], ['standing']);
 
       final currency = (json['currencies'] as List).single;

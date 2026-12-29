@@ -59,6 +59,8 @@ class _Layout {
     this.fallbackDate,
     this.state,
     this.currency,
+    this.fee,
+    this.kind,
   });
 
   final BankExportFormat format;
@@ -70,7 +72,17 @@ class _Layout {
   final String text;
   final String? state;
   final String? currency;
+
+  /// Charged on top of the amount, so the account moved by both.
+  final String? fee;
+  final String? kind;
 }
+
+/// A transfer's fee is a line of its own, as the ledger books it. Any other fee
+/// is part of what the purchase cost. The import-bank-statement skill reads the
+/// export the same way.
+const _separateFeeKind = 'transfer';
+const _separateFeeText = 'Bank transfer fee';
 
 _Layout? _layoutFor(Map<String, int> columns) {
   bool has(String label) => columns.containsKey(label);
@@ -94,6 +106,8 @@ _Layout? _layoutFor(Map<String, int> columns) {
       text: 'Description',
       state: 'State',
       currency: 'Currency',
+      fee: 'Fee',
+      kind: 'Type',
     );
   }
   if (has('Datum') && has('Belopp') && has('Värdepapper/beskrivning')) {
@@ -157,15 +171,33 @@ BankExport _read(
       skipped++;
       continue;
     }
+    final fee = double.tryParse(_stripSpaces(cell(line, layout.fee))) ?? 0;
+    final amount = double.tryParse(rawAmount);
+    final separateFee =
+        cell(line, layout.kind).toLowerCase() == _separateFeeKind;
+    final bookDate = _readDate(cell(line, layout.bookDate));
     rows.add(
       RawStatementRow(
         rowId: '$index',
         date: date,
-        bookDate: _readDate(cell(line, layout.bookDate)),
-        rawAmount: rawAmount,
+        bookDate: bookDate,
+        rawAmount: fee == 0 || amount == null || separateFee
+            ? rawAmount
+            : (amount - fee).toStringAsFixed(2),
         text: cell(line, layout.text),
       ),
     );
+    if (fee != 0 && separateFee) {
+      rows.add(
+        RawStatementRow(
+          rowId: '$index-fee',
+          date: date,
+          bookDate: bookDate,
+          rawAmount: (-fee).toStringAsFixed(2),
+          text: _separateFeeText,
+        ),
+      );
+    }
   }
 
   return BankExport(
