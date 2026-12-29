@@ -102,65 +102,63 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
     }
   }
 
-  bool _matchesSourceRecurrence(Recurrence rec) {
-    final tx = rec.primaryTransaction;
-    if (tx == null) return false;
-    switch (widget.sourceType) {
-      case EntityLinkingSourceType.payee:
-        return tx.sourceName == widget.sourceName ||
-            tx.destinationName == widget.sourceName;
-      case EntityLinkingSourceType.category:
-        return categoryGroupKey(tx.categoryName) ==
-            categoryGroupKey(widget.sourceName);
-      case EntityLinkingSourceType.tag:
-        return tx.tags.contains(widget.sourceName);
+  bool _matchesSourceRecurrence(Recurrence rec) =>
+      rec.transactions.any(_lineMatches);
+
+  bool _lineMatches(RecurrenceTransactionLine line) =>
+      switch (widget.sourceType) {
+        EntityLinkingSourceType.payee =>
+          line.sourceName == widget.sourceName ||
+              line.destinationName == widget.sourceName,
+        EntityLinkingSourceType.category =>
+          categoryGroupKey(line.categoryName) ==
+              categoryGroupKey(widget.sourceName),
+        EntityLinkingSourceType.tag => line.tags.contains(widget.sourceName),
+      };
+
+  /// [rec] with the target on the lines that match. Every line is sent, since
+  /// Firefly deletes the ones an update leaves out.
+  RecurrenceInput _linkedRecurrence(Recurrence rec, String targetName) {
+    RecurrenceTransactionInput linked(RecurrenceTransactionLine line) {
+      final kept = line.toInput();
+      return RecurrenceTransactionInput(
+        id: kept.id,
+        description: kept.description,
+        amount: kept.amount,
+        currencyCode: kept.currencyCode,
+        foreignAmount: kept.foreignAmount,
+        foreignCurrencyCode: kept.foreignCurrencyCode,
+        sourceId: kept.sourceId,
+        destinationId: kept.destinationId,
+        budgetId: _targetType == EntityLinkingTargetType.budget
+            ? _selectedTargetId
+            : kept.budgetId,
+        categoryId: _targetType == EntityLinkingTargetType.category
+            ? _selectedTargetId
+            : kept.categoryId,
+        billId: kept.billId,
+        tags: _targetType == EntityLinkingTargetType.tag
+            ? {...kept.tags, targetName}.toList()
+            : kept.tags,
+      );
     }
-  }
 
-  RecurrenceInput _buildRecurrenceInput(
-    Recurrence rec, {
-    String? categoryId,
-    String? budgetId,
-    List<String>? tags,
-  }) {
-    final primaryTx = rec.primaryTransaction;
-    final updatedTags = tags ?? primaryTx?.tags ?? const <String>[];
-
-    final txInput = RecurrenceTransactionInput(
-      id: primaryTx?.id,
-      description: primaryTx?.description ?? rec.title,
-      amount: primaryTx?.amount ?? 0,
-      currencyCode: primaryTx?.currencyCode ?? 'EUR',
-      sourceId: primaryTx?.sourceId ?? '',
-      destinationId: primaryTx?.destinationId ?? '',
-      categoryId: categoryId ?? primaryTx?.categoryId,
-      budgetId: budgetId ?? primaryTx?.budgetId,
-      tags: updatedTags,
-    );
-
-    final repInputs = rec.repetitions
-        .map(
-          (r) => RecurrenceRepetitionInput(
-            type: r.type,
-            moment: r.moment,
-            skip: r.skip,
-            weekend: r.weekend,
-          ),
-        )
-        .toList();
-
+    final whole = rec.toInput();
     return RecurrenceInput(
-      type: rec.type,
-      title: rec.title,
-      description: rec.description,
-      firstDate: rec.firstDate,
-      repeatUntil: rec.repeatUntil,
-      nrOfRepetitions: rec.nrOfRepetitions,
-      applyRules: rec.applyRules,
-      active: rec.active,
-      notes: rec.notes,
-      repetitions: repInputs,
-      transactions: [txInput],
+      type: whole.type,
+      title: whole.title,
+      description: whole.description,
+      firstDate: whole.firstDate,
+      repeatUntil: whole.repeatUntil,
+      nrOfRepetitions: whole.nrOfRepetitions,
+      applyRules: whole.applyRules,
+      active: whole.active,
+      notes: whole.notes,
+      repetitions: whole.repetitions,
+      transactions: [
+        for (final line in rec.transactions)
+          _lineMatches(line) ? linked(line) : line.toInput(),
+      ],
     );
   }
 
@@ -184,6 +182,8 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
     if (confirmed != true) return;
 
     setState(() => _isSaving = true);
+    // The dialog can be gone before Firefly has answered for every row.
+    final container = ref.container;
     final service = ref.read(apiServiceProvider);
     if (service == null) {
       if (mounted) setState(() => _isSaving = false);
@@ -229,38 +229,14 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
       int recUpdatedCount = 0;
       if (_applyToRecurring) {
         for (final rec in impactedRecs) {
-          RecurrenceInput input;
-          switch (_targetType) {
-            case EntityLinkingTargetType.category:
-              input = _buildRecurrenceInput(rec, categoryId: _selectedTargetId);
-              break;
-            case EntityLinkingTargetType.tag:
-              final currentTags =
-                  rec.primaryTransaction?.tags ?? const <String>[];
-              final updatedTags = List<String>.from(currentTags);
-              if (!updatedTags.contains(targetName)) {
-                updatedTags.add(targetName);
-              }
-              input = _buildRecurrenceInput(rec, tags: updatedTags);
-              break;
-            case EntityLinkingTargetType.budget:
-              input = _buildRecurrenceInput(rec, budgetId: _selectedTargetId);
-              break;
-          }
-          await service.updateRecurrence(rec.id, input, current: rec);
+          await service.updateRecurrence(
+            rec.id,
+            _linkedRecurrence(rec, targetName),
+            current: rec,
+          );
           recUpdatedCount++;
         }
       }
-
-      ref.invalidate(transactionsProvider);
-      ref.invalidate(uncategorisedLedgerProvider);
-      ref.invalidate(paginatedTransactionsProvider);
-      ref.invalidate(counterpartyAccountsProvider);
-      ref.invalidate(payeesProvider);
-      ref.invalidate(categoriesProvider);
-      ref.invalidate(tagsProvider);
-      ref.invalidate(budgetsProvider);
-      ref.invalidate(recurrencesProvider);
 
       if (mounted) {
         Navigator.of(context).pop();
@@ -279,6 +255,17 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
         setState(() => _isSaving = false);
         reportError(context, 'Failed to apply link: $e');
       }
+    } finally {
+      // The rows before one that failed were saved all the same.
+      container.invalidate(transactionsProvider);
+      container.invalidate(uncategorisedLedgerProvider);
+      container.invalidate(paginatedTransactionsProvider);
+      container.invalidate(counterpartyAccountsProvider);
+      container.invalidate(payeesProvider);
+      container.invalidate(categoriesProvider);
+      container.invalidate(tagsProvider);
+      container.invalidate(budgetsProvider);
+      container.invalidate(recurrencesProvider);
     }
   }
 
