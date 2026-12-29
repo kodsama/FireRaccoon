@@ -94,7 +94,9 @@ String resolveCurrency(
     return primaryCurrencySymbol;
   }
   if (transactions.isNotEmpty) return transactions.first.currencySymbol;
-  return '€';
+  // Not known yet. A figure with no symbol is unfinished, one with the wrong
+  // symbol is false.
+  return '';
 }
 
 NetWorthBreakdown computeNetWorthBreakdown(List<Account> accounts) {
@@ -497,9 +499,19 @@ List<Transaction> recentTransactions(
   DateRangeBounds range, {
   int limit = 6,
 }) {
-  final periodTxs = _transactionsInRange(transactions, range);
-  final sorted = [...periodTxs]..sort((a, b) => b.date.compareTo(a.date));
-  return sorted.take(limit).toList();
+  // Read on every build of the dashboard, so it keeps the few it needs rather
+  // than sorting a period that can be the whole ledger.
+  final newest = <Transaction>[];
+  for (final transaction in _transactionsInRange(transactions, range)) {
+    var at = newest.length;
+    while (at > 0 && transaction.date.isAfter(newest[at - 1].date)) {
+      at--;
+    }
+    if (at >= limit) continue;
+    newest.insert(at, transaction);
+    if (newest.length > limit) newest.removeLast();
+  }
+  return newest;
 }
 
 List<Transaction> transactionsInRange(

@@ -29,6 +29,21 @@ import '../widgets/entity_linking_dialog.dart';
 import '../widgets/entity_list_layout.dart';
 import '../widgets/entity_screen_header.dart';
 
+/// Both read the whole ledger, and the screen builds on every letter typed in
+/// its search.
+final _uncategorisedCountProvider = Provider.autoDispose<int>(
+  (ref) => uncategorisedTransactions(
+    ref.watch(transactionsProvider).value ?? const [],
+  ).length,
+);
+final _categoryMonthlyBudgetsProvider =
+    Provider.autoDispose<Map<String, double>>(
+      (ref) => categoryMonthlyBudgetsFor(
+        ref.watch(transactionsProvider).value ?? const [],
+        ref.watch(budgetsProvider).value ?? const [],
+      ),
+    );
+
 class CategoriesTagsScreen extends ConsumerWidget {
   const CategoriesTagsScreen({super.key});
 
@@ -150,8 +165,7 @@ class CategoriesTagsScreen extends ConsumerWidget {
                     );
                   }
                   final all = ref.watch(transactionsProvider).value ?? const [];
-                  final budgets = ref.watch(budgetsProvider).value ?? const [];
-                  final missing = uncategorisedTransactions(all).length;
+                  final missing = ref.watch(_uncategorisedCountProvider);
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -168,7 +182,9 @@ class CategoriesTagsScreen extends ConsumerWidget {
                       ],
                       _CategoryMaster(
                         categories: filtered,
-                        monthlyBudgets: categoryMonthlyBudgetsFor(all, budgets),
+                        monthlyBudgets: ref.watch(
+                          _categoryMonthlyBudgetsProvider,
+                        ),
                         transactions: all,
                         currencySymbol:
                             ref.watch(primaryCurrencyProvider).value?.symbol ??

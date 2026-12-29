@@ -389,26 +389,20 @@ class _PrognosisBandPainter extends CustomPainter {
   }
 
   void _dashed(Canvas canvas, Path path, Paint paint) {
+    // One path for every dash: a ten year forecast has thousands of them.
+    final dashes = Path();
     for (final metric in path.computeMetrics()) {
       for (var d = 0.0; d < metric.length; d += 10) {
-        canvas.drawPath(metric.extractPath(d, d + 5), paint);
+        dashes.addPath(metric.extractPath(d, d + 5), Offset.zero);
       }
     }
+    canvas.drawPath(dashes, paint);
   }
 
   int _indexOnOrBefore(DateTime marker) {
-    final target = DateTime(marker.year, marker.month, marker.day);
-    var bestIndex = 0;
-    for (var i = 0; i < timeline.length; i++) {
-      final pointDay = DateTime(
-        timeline[i].date.year,
-        timeline[i].date.month,
-        timeline[i].date.day,
-      );
-      if (pointDay.isAfter(target)) break;
-      bestIndex = i;
-    }
-    return bestIndex;
+    final nextDay = DateTime(marker.year, marker.month, marker.day + 1);
+    final after = timeline.indexWhere((p) => !p.date.isBefore(nextDay));
+    return after < 0 ? timeline.length - 1 : max(after - 1, 0);
   }
 
   @override
