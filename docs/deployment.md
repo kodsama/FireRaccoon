@@ -335,6 +335,10 @@ Firefly III has no built-in backup. For this Compose stack, use
 it archives the `firefly_db` and `firefly_upload` volumes plus a copy of
 `compose.yml`.
 
+Firefly III is paused for the seconds the copy takes, since a database copied
+while it writes may not open again. A restore checks the archive first and
+changes nothing when it is damaged.
+
 ```bash
 # Show volume names this project will use
 bash tool/firefly_backup.sh volumes
