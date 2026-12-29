@@ -39,16 +39,65 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   background. Android 12 and later no longer put a white circle behind it.
 - History has one export button. It opens a save dialog on a desktop, the
   share sheet on a phone, and downloads in a browser.
+- The dashboard, forecasts, categories and the change history do less work on a
+  large ledger.
 
 ### Fixed
 
 - Undoing an edit, a reconcile or a delete of a split transaction turned it into
   one line. Every line now comes back.
+- Saving a split transaction from a list that showed only some of its lines
+  deleted the others in Firefly. Lines the edit does not mention now stay as
+  they are, in the app, in undo, in tag merges and through MCP.
+- Editing a split replaced every one of its lines with a new one, which lost
+  their attachments and links.
+- Emptying a note, category, budget, subscription or tags said saved and changed
+  nothing.
+- Linking a payee to a category, tag or budget skipped split transactions.
 - A split transaction that Firefly returned across two pages lost lines and
   showed the wrong total.
 - Forecasts dropped every later payment after a clock change, and repeating
   payments could shift by a day or a week.
 - Budgets past Firefly's first page were missing, also from backups.
+- MCP: `store_reconciliation` accepted transactions of another account and
+  counted one named twice, both of which wrote a wrong correction.
+- MCP: `get_transactions` for a single day also returned the next one.
+- MCP: `delete_backups` stopped at the first id it could not read.
+- A saved withdrawal moved the balance of every account in the sidebar until the
+  next refresh.
+- A server that stopped answering left the app waiting for good. Calls now give
+  up after a minute, and the server after two when Firefly hangs.
+- Amounts showed a euro sign until the ledger's own currency was read.
+- Restoring a backup could change or delete the wrong row when a recreated
+  account, category or budget shared its number with something else. It also left
+  the old amount on reconciled transactions, brought piggy banks back empty, put
+  automatic budgets in the ledger's main currency, and failed on repeating
+  payments due after the 10th.
+- Pausing a repeating transaction with several lines deleted all but the first,
+  and undoing an edit of one did the same. Undoing its deletion did nothing.
+- Importing a statement wrote a line that looked like a past transfer as a
+  withdrawal, and left out the fee Revolut charges on top of an amount.
+- MCP: `update_recurrence` dropped every schedule after the first,
+  `update_budget_limit` moved a limit to the ledger's main currency,
+  `update_budget` turned an automatic budget asked off into another kind, and
+  `update_piggy_bank` accepted a currency it could not change. Dates that do not
+  exist are refused instead of rolling into the next month.
+- Leaving a page or closing a form while it saved or deleted lost the undo entry.
+- An open subscription, or an extra payment tried on a debt, jumped to another
+  entry when the list changed.
+- A budget whose transactions could not be read said it had none.
+- Undoing a change of the page size did nothing.
+- On a server, any failed sign-in said the password was wrong.
+- The budget year view shows each budget's total on phones too.
+- The forecast's lowest point could miss the day it fell on.
+- A credit card payback that failed halfway showed rows as open that Firefly had
+  already reconciled.
+- Leaving Transactions while rows were being reconciled lost their undo entries.
+- Links to a search on payees, categories, piggy banks and subscriptions opened
+  the page without the search.
+- The connection test could hang, and called a Firefly server error a wrong
+  address.
+- A crash or a full disk while saving the change history could lose all of it.
 - Recurring payments written ahead could be created twice.
 - Balances and card payment figures went stale after an undo or an edit.
 - A password protected backup is refused when one of its files is not.
@@ -77,6 +126,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- Signing out while the server did not answer left the app sending the old
+  session with every later call.
+- Server: a very long password no longer costs minutes of processor time, which
+  let anyone who could reach the sign-in page keep everyone else out.
+- Server: behind a reverse proxy, anyone could lock a member out by guessing
+  their password. Set `TRUSTED_PROXIES` to count wrong guesses per caller.
+- Server: only the ledger part of Firefly's API can be written through
+  FireRaccoon. Its users, configuration, webhooks and data removal cannot.
+- Server: a person can hold 50 agent keys, with labels up to 200 characters.
+- OAuth sign-in checks that the answer belongs to the sign-in it started, and
+  refuses plain http outside the home network before the browser opens.
+- Nothing is written to Firefly before the app knows who is signed in. Recurring
+  payments written ahead could run at launch for a viewer.
 - Settings backup: the passphrase now covers the server address, people and
   roles, not only the token. Someone who could edit the file could make an
   import send the Firefly token to their own server. Backups from older
