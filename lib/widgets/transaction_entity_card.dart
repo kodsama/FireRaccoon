@@ -243,6 +243,16 @@ Future<void> saveTransactionEntity(
     final whole = previous.mayMissLegs
         ? await service?.getTransaction(previous.id)
         : null;
+    void remember(Transaction written) => container
+        .read(undoHistoryProvider.notifier)
+        .record(
+          title: 'Transaction updated',
+          details: 'Updated transaction "${updated.description}"',
+          type: UndoActionType.transactionUpdate,
+          // Every leg, or undoing would take out the ones this row never held.
+          undoPayload: transactionUndoPayload(whole ?? previous),
+          redoPayload: transactionUndoPayload(written),
+        );
     var saved = await service?.updateTransaction(
       releasing ? updated.withReconciled(false) : updated,
     );
@@ -253,6 +263,8 @@ Future<void> saveTransactionEntity(
           changed.withReconciledFrom(updated),
         );
       } catch (e) {
+        // The change itself went through, so it can be taken back.
+        remember(changed);
         await refreshTransactionListsIn(
           container,
           filterAccount,
@@ -268,16 +280,7 @@ Future<void> saveTransactionEntity(
         return;
       }
     }
-    container
-        .read(undoHistoryProvider.notifier)
-        .record(
-          title: 'Transaction updated',
-          details: 'Updated transaction "${updated.description}"',
-          type: UndoActionType.transactionUpdate,
-          // Every leg, or undoing would take out the ones this row never held.
-          undoPayload: transactionUndoPayload(whole ?? previous),
-          redoPayload: transactionUndoPayload(saved ?? updated),
-        );
+    remember(saved ?? updated);
     await refreshTransactionListsIn(container, filterAccount, upsert: saved);
     if (context.mounted) {
       showInfoToast(context, l10n.transactionSaved);

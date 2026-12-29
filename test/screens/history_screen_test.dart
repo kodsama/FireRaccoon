@@ -13,7 +13,10 @@ import 'package:fireraccoon/screens/history_screen.dart';
 
 import 'package:fireraccoon/providers/view_mode_provider.dart';
 
+import 'package:fireraccoon/widgets/history_entry_details.dart';
+
 import '../helpers/fake_save_dialog.dart';
+import '../helpers/localized_test_app.dart';
 import '../helpers/screen_test_app.dart';
 
 void main() {
@@ -476,5 +479,25 @@ void main() {
         .go(HistoryRoute.location());
     await tester.pumpAndSettle();
     expect(first.text, isEmpty);
+  });
+
+  testWidgets('an undo that Firefly refuses says so', (tester) async {
+    await tester.pumpWidget(
+      buildLocalizedTestApp(
+        child: Builder(
+          builder: (context) => ElevatedButton(
+            onPressed: () => takeHistoryStep(
+              context,
+              () async => throw StateError('Not undone: more lines'),
+            ),
+            child: const Text('Undo it'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Undo it'));
+    await tester.pump();
+
+    expect(find.textContaining('Not undone: more lines'), findsOneWidget);
   });
 }

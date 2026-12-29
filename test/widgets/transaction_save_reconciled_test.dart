@@ -40,6 +40,15 @@ final _reconciled = Transaction(
   reconciled: true,
 );
 
+/// Takes the change and then refuses to mark the row reconciled again.
+class _RefusesToClose extends FakeFireflyService {
+  @override
+  Future<Transaction> updateTransaction(Transaction transaction) async {
+    if (updatedTransactions.isNotEmpty) throw Exception('no');
+    return super.updateTransaction(transaction);
+  }
+}
+
 Future<void> _save(
   WidgetTester tester,
   FakeFireflyService api,
@@ -97,6 +106,24 @@ void main() {
     expect(split['destination_id'], 'B');
     expect(change.reconciled, isFalse);
     expect(api.updatedTransactions.last.reconciled, isTrue);
+  });
+
+  testWidgets('a change left open can still be undone', (tester) async {
+    final history = _MemoryStore();
+    final api = _RefusesToClose();
+    await _save(
+      tester,
+      api,
+      _reconciled.copyWith(destinationName: 'Payee B', destinationId: 'B'),
+      history: history,
+    );
+
+    expect(api.updatedTransactions, hasLength(1));
+    final entry =
+        ((jsonDecode((await history.read())!) as Map)['entries'] as List).single
+            as Map;
+    expect((entry['undoPayload'] as Map)['destinationName'], 'Payee A');
+    expect((entry['redoPayload'] as Map)['destinationName'], 'Payee B');
   });
 
   testWidgets('a description edit on a reconciled row stays one write', (

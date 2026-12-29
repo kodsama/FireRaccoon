@@ -187,7 +187,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             Expanded(
               child: ElevatedButton.icon(
                 onPressed: canWrite && history.canUndo
-                    ? () => notifier.undo()
+                    ? () => takeHistoryStep(context, notifier.undo)
                     : null,
                 icon: const Icon(LucideIcons.undo2, size: 16),
                 label: Text(l10n.undo),
@@ -198,7 +198,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             Expanded(
               child: ElevatedButton.icon(
                 onPressed: canWrite && history.canRedo
-                    ? () => notifier.redo()
+                    ? () => takeHistoryStep(context, notifier.redo)
                     : null,
                 icon: const Icon(LucideIcons.redo2, size: 16),
                 label: Text(l10n.redo),
@@ -527,14 +527,14 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   ),
                   ElevatedButton.icon(
                     onPressed: canWrite && history.canUndo
-                        ? () => notifier.undo()
+                        ? () => takeHistoryStep(context, notifier.undo)
                         : null,
                     icon: const Icon(LucideIcons.undo2, size: 16),
                     label: Text(l10n.undo),
                   ),
                   ElevatedButton.icon(
                     onPressed: canWrite && history.canRedo
-                        ? () => notifier.redo()
+                        ? () => takeHistoryStep(context, notifier.redo)
                         : null,
                     icon: const Icon(LucideIcons.redo2, size: 16),
                     label: Text(l10n.redo),

@@ -18,6 +18,7 @@ import '../providers/write_ahead_provider.dart';
 import '../l10n/l10n_extensions.dart';
 import '../utils/app_feedback.dart';
 import '../widgets/firefly_refresh_button.dart';
+import '../widgets/history_entry_details.dart';
 import '../widgets/view_mode_switch.dart';
 import '../widgets/person_selector_widget.dart';
 import '../widgets/fun_decorated_surface.dart';
@@ -1166,7 +1167,10 @@ class _HeaderState extends ConsumerState<_Header> {
                   child: IconButton(
                     onPressed:
                         canWrite && ref.watch(undoHistoryProvider).canUndo
-                        ? () => ref.read(undoHistoryProvider.notifier).undo()
+                        ? () => takeHistoryStep(
+                            context,
+                            ref.read(undoHistoryProvider.notifier).undo,
+                          )
                         : null,
                     icon: Icon(
                       LucideIcons.undo2,
@@ -1181,7 +1185,10 @@ class _HeaderState extends ConsumerState<_Header> {
                   child: IconButton(
                     onPressed:
                         canWrite && ref.watch(undoHistoryProvider).canRedo
-                        ? () => ref.read(undoHistoryProvider.notifier).redo()
+                        ? () => takeHistoryStep(
+                            context,
+                            ref.read(undoHistoryProvider.notifier).redo,
+                          )
                         : null,
                     icon: Icon(
                       LucideIcons.redo2,
@@ -1282,7 +1289,10 @@ class _HeaderState extends ConsumerState<_Header> {
                 message: l10n.tooltipUndo,
                 child: IconButton(
                   onPressed: canWrite && ref.watch(undoHistoryProvider).canUndo
-                      ? () => ref.read(undoHistoryProvider.notifier).undo()
+                      ? () => takeHistoryStep(
+                          context,
+                          ref.read(undoHistoryProvider.notifier).undo,
+                        )
                       : null,
                   icon: Icon(LucideIcons.undo2, size: 20, color: colors.text2),
                   splashRadius: 20,
@@ -1292,7 +1302,10 @@ class _HeaderState extends ConsumerState<_Header> {
                 message: l10n.tooltipRedo,
                 child: IconButton(
                   onPressed: canWrite && ref.watch(undoHistoryProvider).canRedo
-                      ? () => ref.read(undoHistoryProvider.notifier).redo()
+                      ? () => takeHistoryStep(
+                          context,
+                          ref.read(undoHistoryProvider.notifier).redo,
+                        )
                       : null,
                   icon: Icon(LucideIcons.redo2, size: 20, color: colors.text2),
                   splashRadius: 20,
