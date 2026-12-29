@@ -2,9 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
 
-/// Balance of the main accounts, with what sits in savings under it on
-/// desktop, or with the safe-to-spend line on phone where that line is the
-/// point of the card.
+/// Balance of the main accounts, with what sits in savings under it. A phone
+/// adds the safe-to-spend line, which is the point of the card there.
 class EverydayBalanceHero extends StatelessWidget {
   const EverydayBalanceHero({
     super.key,
@@ -60,7 +59,7 @@ class EverydayBalanceHero extends StatelessWidget {
                     color: colors.text,
                   ),
                 ),
-                if (!compact && savingsLine != null) ...[
+                if (savingsLine != null) ...[
                   const SizedBox(height: 8),
                   Text(
                     savingsLine!,

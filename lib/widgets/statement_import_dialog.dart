@@ -10,6 +10,7 @@ import '../l10n/app_localizations.dart';
 import '../l10n/l10n_extensions.dart';
 import '../providers/data_providers.dart';
 import '../providers/undo_history_provider.dart';
+import '../providers/transaction_list_refresh.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../utils/app_feedback.dart';
@@ -187,7 +188,9 @@ class _StatementImportDialogState
     ];
 
     setState(() => _adding = true);
-    var added = 0;
+    // Held here because the dialog can be gone before the last row is saved.
+    final container = ref.container;
+    final added = <Transaction>[];
     String? failure;
     for (final line in chosen) {
       try {
@@ -198,7 +201,7 @@ class _StatementImportDialogState
             suggestion: line.suggestion,
           ),
         );
-        ref
+        container
             .read(undoHistoryProvider.notifier)
             .record(
               title: 'Transaction created',
@@ -207,27 +210,28 @@ class _StatementImportDialogState
               undoPayload: {'transactionId': created.id},
               redoPayload: transactionUndoPayload(created),
             );
-        await refreshTransactionLists(ref, null, upsert: created);
-        added++;
+        added.add(created);
       } catch (error) {
         failure = readableError(error);
         break;
       }
     }
 
+    if (added.isNotEmpty) {
+      await refreshTransactionListsIn(container, null, upserts: added);
+    }
     if (!mounted) return;
     setState(() => _adding = false);
-    if (added > 0) ref.invalidate(accountsProvider);
     if (failure != null) {
       reportError(
         context,
-        l10n.importStatementStopped(added, failure),
+        l10n.importStatementStopped(added.length, failure),
         error: failure,
       );
     } else {
-      showInfoToast(context, l10n.importStatementAdded(added));
+      showInfoToast(context, l10n.importStatementAdded(added.length));
     }
-    if (added > 0) Navigator.of(context).pop(true);
+    if (added.isNotEmpty) Navigator.of(context).pop(true);
   }
 
   @override

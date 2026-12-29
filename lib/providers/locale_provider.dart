@@ -1,3 +1,5 @@
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -41,7 +43,9 @@ class LocaleNotifier extends Notifier<AppLocale> {
   @override
   AppLocale build() {
     _prefs = ref.watch(sharedPreferencesProvider);
-    return AppLocale.fromCode(_prefs.getString('locale'));
+    return AppLocale.fromCode(
+      _prefs.getString('locale') ?? ref.watch(systemLanguageProvider),
+    );
   }
 
   Future<void> setLocale(AppLocale locale) async {
@@ -49,6 +53,12 @@ class LocaleNotifier extends Notifier<AppLocale> {
     await _prefs.setString('locale', locale.storageKey());
   }
 }
+
+/// The language the operating system asks this app for, which is where its
+/// per-app language setting shows up. A language chosen in the app wins.
+final systemLanguageProvider = Provider<String>(
+  (ref) => PlatformDispatcher.instance.locale.languageCode,
+);
 
 final localeProvider = NotifierProvider<LocaleNotifier, AppLocale>(
   LocaleNotifier.new,

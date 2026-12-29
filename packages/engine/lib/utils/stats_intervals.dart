@@ -10,7 +10,7 @@ StatsInterval autoStatsInterval(DateRangeBounds range) {
   final start = range.start;
   final end = range.end;
   if (start == null || end == null) return StatsInterval.year;
-  final days = end.difference(start).inDays;
+  final days = calendarDaysBetween(start, end);
   if (days <= 31) return StatsInterval.day;
   if (days <= 92) return StatsInterval.week;
   if (days <= 3 * 366) return StatsInterval.month;

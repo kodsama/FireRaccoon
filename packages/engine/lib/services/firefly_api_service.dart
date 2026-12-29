@@ -150,9 +150,9 @@ class FireflyApiService implements FireflyService {
         : DateTime(start.year, start.month, start.day);
     var inclusiveEnd = end == null
         ? kFireflyLedgerEnd
-        : end.subtract(const Duration(days: 1));
+        : addCalendarDays(end, -1);
     if (!inclusiveEnd.isAfter(startDay)) {
-      inclusiveEnd = startDay.add(const Duration(days: 1));
+      inclusiveEnd = addCalendarDays(startDay, 1);
     }
     return 'start=${_formatApiDate(startDay)}'
         '&end=${_formatApiDate(inclusiveEnd)}';
@@ -171,7 +171,7 @@ class FireflyApiService implements FireflyService {
   }) {
     if (start == null || end == null) return transactions;
     final from = DateTime(start.year, start.month, start.day);
-    if (end.subtract(const Duration(days: 1)).isAfter(from)) {
+    if (addCalendarDays(end, -1).isAfter(from)) {
       return transactions;
     }
     return transactions
@@ -197,8 +197,9 @@ class FireflyApiService implements FireflyService {
     Object? context,
   }) async {
     final startedAt = DateTime.now();
-    final contextPart = context == null ? '' : ' context=${_preview(context)}';
-    _log.fine('Operation start: $operation$contextPart');
+    String contextPart() =>
+        context == null ? '' : ' context=${_preview(context)}';
+    _log.fine(() => 'Operation start: $operation${contextPart()}');
     try {
       final result = await action();
       final elapsedMs = DateTime.now().difference(startedAt).inMilliseconds;
@@ -210,7 +211,7 @@ class FireflyApiService implements FireflyService {
       // the log never mentioned.
       final elapsedMs = DateTime.now().difference(startedAt).inMilliseconds;
       _log.severe(
-        'Operation refused: $operation (${elapsedMs}ms)$contextPart',
+        () => 'Operation refused: $operation (${elapsedMs}ms)${contextPart()}',
         error,
         stackTrace,
       );
@@ -218,7 +219,7 @@ class FireflyApiService implements FireflyService {
     } on Object catch (error, stackTrace) {
       final elapsedMs = DateTime.now().difference(startedAt).inMilliseconds;
       _log.severe(
-        'Operation failed: $operation (${elapsedMs}ms)$contextPart',
+        () => 'Operation failed: $operation (${elapsedMs}ms)${contextPart()}',
         error,
         stackTrace,
       );
@@ -338,8 +339,9 @@ class FireflyApiService implements FireflyService {
     for (var attempt = 1; attempt <= attempts; attempt++) {
       final startedAt = DateTime.now();
       _log.finer(
-        '[#$requestId] -> $method ${uri.path}$query '
-        '(attempt=$attempt/$attempts, contentType=$contentType, body=${_preview(body)})',
+        () =>
+            '[#$requestId] -> $method ${uri.path}$query '
+            '(attempt=$attempt/$attempts, contentType=$contentType, body=${_preview(body)})',
       );
       try {
         // _send is private and only ever called with these four methods.
@@ -356,12 +358,11 @@ class FireflyApiService implements FireflyService {
         final message =
             '[#$requestId] <- $method ${uri.path}$query '
             '${response.statusCode} (${elapsedMs}ms, attempt=$attempt/$attempts)';
-        final responsePreview = _preview(response.body);
         if (response.statusCode >= 500 || response.statusCode == 429) {
           if (response.statusCode >= 500) {
-            _log.severe('$message body=$responsePreview');
+            _log.severe(() => '$message body=${_preview(response.body)}');
           } else {
-            _log.warning('$message body=$responsePreview');
+            _log.warning(() => '$message body=${_preview(response.body)}');
           }
           if (attempt < attempts) {
             var delayMs = _computeRetryDelayMs(attempt);
@@ -382,10 +383,12 @@ class FireflyApiService implements FireflyService {
             continue;
           }
         } else if (response.statusCode >= 400) {
-          _log.warning('$message body=$responsePreview');
+          _log.warning(() => '$message body=${_preview(response.body)}');
         } else {
           _log.fine(message);
-          _log.finer('[#$requestId] response body=$responsePreview');
+          _log.finer(
+            () => '[#$requestId] response body=${_preview(response.body)}',
+          );
         }
         _refuseWebPage(response, uri);
         return response;
@@ -749,7 +752,8 @@ class FireflyApiService implements FireflyService {
     void Function(int loadedPages, int totalPages)? onPageProgress,
   }) async {
     final effectiveStart =
-        start ?? DateTime.now().subtract(defaultTransactionLookback);
+        start ??
+        addCalendarDays(DateTime.now(), -defaultTransactionLookback.inDays);
     return _runLogged(
       'getTransactions',
       () async => _trimToWindow(
@@ -867,16 +871,7 @@ class FireflyApiService implements FireflyService {
     final range = _rangeQuery(start: start, end: end);
     final path = range.isEmpty ? '/api/v1/budgets' : '/api/v1/budgets?$range';
     try {
-      final response = await _send('GET', path, maxAttempts: _readMaxAttempts);
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        final list = data['data'] as List<dynamic>;
-        return list
-            .map((e) => Budget.fromJson(e as Map<String, dynamic>))
-            .toList();
-      } else {
-        throw Exception('Failed to load budgets: ${_status(response)}');
-      }
+      return await _fetchList(path, Budget.fromJson);
     } catch (e) {
       throw FireflyApiException('$e', cause: e);
     }

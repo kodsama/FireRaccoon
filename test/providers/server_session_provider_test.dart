@@ -284,7 +284,7 @@ void main() {
     });
 
     test(
-      'uses Uri.base when apiBase empty and clears corrupt saved session',
+      'uses Uri.base when apiBase empty; a garbled answer ends no session',
       () async {
         secureStorage['serverSessionToken'] = 'saved';
         final c = ProviderContainer(
@@ -320,7 +320,8 @@ void main() {
         );
         addTearDown(c.dispose);
         final session = await c.read(serverSessionProvider.future);
-        expect(secureStorage.containsKey('serverSessionToken'), isFalse);
+        // A proxy's own error page says nothing about the session.
+        expect(secureStorage['serverSessionToken'], 'saved');
         expect(session?.isAuthenticated, isFalse);
       },
     );
@@ -348,6 +349,39 @@ void main() {
       expect(session?.token, 'saved');
       expect(session?.isAuthenticated, isTrue);
       expect(c.read(authProvider).apiToken, 'saved');
+    });
+
+    for (final (status, kept) in [(502, true), (401, false)]) {
+      test('a $status ${kept ? 'keeps' : 'ends'} the saved session', () async {
+        secureStorage['serverSessionToken'] = 'saved';
+        final c = container(
+          factory: (_) => RemoteServerClient(
+            baseUrl: 'http://example.test',
+            httpClient: MockClient(
+              (_) async => http.Response('{"ok": false}', status),
+            ),
+          ),
+        );
+        addTearDown(c.dispose);
+        final session = await c.read(serverSessionProvider.future);
+        expect(session?.isAuthenticated ?? false, isFalse);
+        expect(secureStorage.containsKey('serverSessionToken'), kept);
+      });
+    }
+
+    test('an unreachable server does not end the saved session', () async {
+      secureStorage['serverSessionToken'] = 'saved';
+      final c = container(
+        factory: (_) => RemoteServerClient(
+          baseUrl: 'http://example.test',
+          httpClient: MockClient(
+            (_) async => throw http.ClientException('no route to host'),
+          ),
+        ),
+      );
+      addTearDown(c.dispose);
+      expect(await c.read(serverSessionProvider.future), isNull);
+      expect(secureStorage['serverSessionToken'], 'saved');
     });
 
     test('clears saved session when store reports locked', () async {

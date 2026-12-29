@@ -551,4 +551,76 @@ void main() {
       expect(flows.first.amount, 10);
     });
   });
+
+  // The clock changes in Europe/Stockholm on 2026-03-29 and 2026-10-25. The
+  // tests read as written in UTC and fail in a daylight saving zone.
+  group('across a clock change', () {
+    test('an every-other-day rule keeps its phase past the change', () {
+      final dates = expandRecurrenceOccurrences(
+        recurrence: _recurrence(
+          type: RecurrenceRepetitionType.daily,
+          skip: 1,
+          firstDate: DateTime(2026, 3, 1),
+        ),
+        rangeStart: DateTime(2026, 3, 27),
+        rangeEnd: DateTime(2026, 4, 3),
+      );
+
+      expect(dates, [
+        DateTime(2026, 3, 27),
+        DateTime(2026, 3, 29),
+        DateTime(2026, 3, 31),
+        DateTime(2026, 4, 2),
+      ]);
+    });
+
+    test('a every-other-week rule keeps its phase past the change', () {
+      final dates = expandRecurrenceOccurrences(
+        recurrence: _recurrence(
+          type: RecurrenceRepetitionType.weekly,
+          moment: '1',
+          skip: 1,
+          firstDate: DateTime(2026, 3, 2),
+        ),
+        rangeStart: DateTime(2026, 3, 14),
+        rangeEnd: DateTime(2026, 4, 14),
+      );
+
+      expect(dates, [
+        DateTime(2026, 3, 16),
+        DateTime(2026, 3, 30),
+        DateTime(2026, 4, 13),
+      ]);
+    });
+
+    test('a weekend moved to Monday lands on midnight', () {
+      final dates = expandRecurrenceOccurrences(
+        recurrence: _recurrence(
+          type: RecurrenceRepetitionType.monthly,
+          moment: '28',
+          weekend: RecurrenceWeekendMode.nextMonday,
+          firstDate: DateTime(2026, 1, 28),
+        ),
+        rangeStart: DateTime(2026, 3, 1),
+        rangeEnd: DateTime(2026, 4, 1),
+      );
+
+      expect(dates, [DateTime(2026, 3, 30)]);
+    });
+
+    test('a count of repetitions holds past the change', () {
+      final dates = expandRecurrenceOccurrences(
+        recurrence: _recurrence(
+          type: RecurrenceRepetitionType.daily,
+          firstDate: DateTime(2026, 3, 26),
+          nrOfRepetitions: 5,
+        ),
+        rangeStart: DateTime(2026, 3, 25),
+        rangeEnd: DateTime(2026, 4, 10),
+      );
+
+      expect(dates, hasLength(5));
+      expect(dates.last, DateTime(2026, 3, 30));
+    });
+  });
 }

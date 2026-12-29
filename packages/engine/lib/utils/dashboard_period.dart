@@ -20,7 +20,7 @@ DateTime _startOfDay(DateTime date) =>
 
 DateTime _startOfWeek(DateTime date) {
   final day = _startOfDay(date);
-  return day.subtract(Duration(days: day.weekday - 1));
+  return addCalendarDays(day, 1 - day.weekday);
 }
 
 DateTime _startOfMonth(DateTime date) => DateTime(date.year, date.month, 1);
@@ -39,9 +39,7 @@ DateRangeBounds resolveDashboardDateRange({
   DateTime? reference,
 }) {
   if (customFrom != null || customTo != null) {
-    final end = customTo != null
-        ? _startOfDay(customTo).add(const Duration(days: 1))
-        : null;
+    final end = customTo != null ? addCalendarDays(customTo, 1) : null;
     final start = customFrom != null ? _startOfDay(customFrom) : null;
     return DateRangeBounds(start: start, end: end);
   }
@@ -57,12 +55,12 @@ DateRangeBounds resolveDashboardDateRange({
     case DashboardPeriod.thisWeek:
       return DateRangeBounds(
         start: _startOfWeek(today),
-        end: today.add(const Duration(days: 1)),
+        end: addCalendarDays(today, 1),
       );
     case DashboardPeriod.lastWeek:
       final thisWeekStart = _startOfWeek(today);
       return DateRangeBounds(
-        start: thisWeekStart.subtract(const Duration(days: 7)),
+        start: addCalendarDays(thisWeekStart, -7),
         end: thisWeekStart,
       );
     case DashboardPeriod.thisMonth:
@@ -104,17 +102,17 @@ DateRangeBounds resolveDashboardDateRange({
     case DashboardPeriod.last2Years:
       return DateRangeBounds(
         start: DateTime(today.year - 2, today.month, today.day),
-        end: today.add(const Duration(days: 1)),
+        end: addCalendarDays(today, 1),
       );
     case DashboardPeriod.last5Years:
       return DateRangeBounds(
         start: DateTime(today.year - 5, today.month, today.day),
-        end: today.add(const Duration(days: 1)),
+        end: addCalendarDays(today, 1),
       );
     case DashboardPeriod.last10Years:
       return DateRangeBounds(
         start: DateTime(today.year - 10, today.month, today.day),
-        end: today.add(const Duration(days: 1)),
+        end: addCalendarDays(today, 1),
       );
     case DashboardPeriod.all:
       return const DateRangeBounds();
@@ -149,8 +147,8 @@ DateRangeBounds? previousDashboardPeriodRange({
     case DashboardPeriod.lastWeek:
       final thisWeekStart = _startOfWeek(today);
       return DateRangeBounds(
-        start: thisWeekStart.subtract(const Duration(days: 14)),
-        end: thisWeekStart.subtract(const Duration(days: 7)),
+        start: addCalendarDays(thisWeekStart, -14),
+        end: addCalendarDays(thisWeekStart, -7),
       );
     case DashboardPeriod.thisMonth:
       return resolveDashboardDateRange(
@@ -201,14 +199,12 @@ DateRangeBounds? previousRangeForBounds(
 }) {
   if (current.start == null) return null;
 
-  final end =
-      current.end ??
-      _startOfDay(reference ?? DateTime.now()).add(const Duration(days: 1));
-  final duration = end.difference(current.start!);
-  if (duration.inDays <= 0) return null;
+  final end = current.end ?? addCalendarDays(reference ?? DateTime.now(), 1);
+  final days = calendarDaysBetween(current.start!, end);
+  if (days <= 0) return null;
 
   return DateRangeBounds(
-    start: current.start!.subtract(duration),
+    start: addCalendarDays(current.start!, -days),
     end: current.start,
   );
 }

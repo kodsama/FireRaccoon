@@ -24,7 +24,9 @@ bool get _savesToAFolder =>
 
 /// Puts [contents] in the person's hands as a file called [fileName].
 ///
-/// Returns where it went, or null when the person dismissed the save dialog.
+/// Returns what to tell them it is called: the path where they chose it, and
+/// the bare file name where the app is never told or the folder is one they
+/// cannot open. Null when they dismissed the dialog or the share sheet.
 Future<String?> deliverExportFile({
   required String fileName,
   required String contents,
@@ -75,29 +77,14 @@ Future<String?> deliverExportBytes({
     return location.path;
   }
 
-  // The phone path, unchanged from what every export used to do.
-  // Driving it in a test means mocking path_provider's channel and
-  // share_plus's, after which the only thing left to assert is that share_plus
-  // was called. The branch above it, which is the change, is covered.
-  // coverage:ignore-start
-  //
-  // Written first so the share sheet has a real file behind it and the person
-  // keeps a copy whether or not they pick a destination.
-  final path = await jsonStoreDocumentsPath(fileName);
-  await jsonStoreWriteBytes(path, bytes);
-  await SharePlus.instance.share(
+  final result = await SharePlus.instance.share(
     ShareParams(
       text: text,
       subject: subject,
-      files: [
-        XFile.fromData(
-          Uint8List.fromList(bytes),
-          mimeType: mimeType,
-          name: fileName,
-        ),
-      ],
+      files: [XFile.fromData(Uint8List.fromList(bytes), mimeType: mimeType)],
+      // XFile.fromData drops its name outside the web.
+      fileNameOverrides: [fileName],
     ),
   );
-  return path;
-  // coverage:ignore-end
+  return result.status == ShareResultStatus.dismissed ? null : fileName;
 }

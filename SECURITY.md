@@ -39,3 +39,6 @@ Out of scope:
 - `.env` is gitignored — never commit Firefly tokens
 - Web builds must not embed credentials; users connect via Settings
 - The Docker Compose stack ships **demo-only** passwords — change them before any network exposure (see [Deployment](docs/deployment.md))
+- The server marks its session cookie `Secure` when the proxy in front sends
+  `X-Forwarded-Proto: https`, ends sessions after 30 idle days or a password
+  change, and lets pages load scripts from itself only

@@ -664,4 +664,19 @@ void main() {
       expect(health.progress, 0);
     });
   });
+  // The clock changes in Europe/Stockholm on 2026-03-29, 2026-10-25 and
+  // 2027-03-28, so these fail in a daylight saving zone and pass in UTC.
+  group('across a clock change', () {
+    test('weekly buckets start on midnights after the change', () {
+      final buckets = computeCashFlowBuckets(
+        [
+          _tx(type: 'withdrawal', date: DateTime(2026, 4, 4), amount: 10),
+          _tx(type: 'withdrawal', date: DateTime(2026, 4, 5), amount: 20),
+        ],
+        DateRangeBounds(start: DateTime(2026, 3, 1), end: DateTime(2026, 6, 1)),
+      );
+
+      expect(buckets.map((b) => b.spending), [10, 20]);
+    });
+  });
 }

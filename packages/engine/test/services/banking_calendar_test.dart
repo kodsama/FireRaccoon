@@ -90,4 +90,32 @@ void main() {
       expect(BankingCalendar.names, ['weekend', 'SE']);
     });
   });
+  // The clock changes in Europe/Stockholm on 2026-03-29, 2026-10-25 and
+  // 2027-03-28, so these fail in a daylight saving zone and pass in UTC.
+  group('across a clock change', () {
+    // Easter Sunday 2027 is 28 March, the day the clocks move in Sweden.
+    test(
+      'Easter Monday is a bank holiday in a year it lands on the change',
+      () {
+        expect(
+          BankingCalendar.sweden.isBankingDay(DateTime(2027, 3, 29)),
+          isFalse,
+        );
+      },
+    );
+
+    test('the banking day before a holiday run is found on its midnight', () {
+      expect(
+        BankingCalendar.sweden.onOrBefore(DateTime(2027, 3, 29)),
+        DateTime(2027, 3, 25),
+      );
+    });
+
+    test('the banking day after a holiday run is found on its midnight', () {
+      expect(
+        BankingCalendar.sweden.onOrAfter(DateTime(2027, 3, 26)),
+        DateTime(2027, 3, 30),
+      );
+    });
+  });
 }

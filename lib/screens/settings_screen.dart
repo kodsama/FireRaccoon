@@ -9,6 +9,7 @@ import '../l10n/l10n_extensions.dart';
 import '../fun_modes/fun_mode.dart';
 import '../providers/app_info_provider.dart';
 import '../providers/auth_provider.dart';
+import '../providers/cosmos_session_provider.dart';
 import '../providers/data_providers.dart';
 import '../providers/locale_provider.dart';
 import '../providers/people_providers.dart';
@@ -1146,6 +1147,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                       await ref
                                           .read(authProvider.notifier)
                                           .clearSettings();
+                                      // Left behind, the single sign-on cookie would
+                                      // still open the server this just forgot.
+                                      await ref
+                                          .read(cosmosSessionProvider.notifier)
+                                          .signedOut();
                                     },
                                   ),
                                 ),

@@ -22,7 +22,7 @@
           "name": "FireRaccoon",
           "description": "FireRaccoon web UI",
           "useHost": true,
-          "target": "http://FireRaccoon:80",
+          "target": "http://FireRaccoon:8080",
           "mode": "SERVAPP",
           "Timeout": 14400000,
           "ThrottlePerMinute": 12000,

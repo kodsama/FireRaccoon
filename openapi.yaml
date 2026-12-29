@@ -480,6 +480,12 @@ paths:
           description: Password under 10 characters, or confirmation missing or mismatched
         '401':
           description: Wrong password for an existing store
+        '413':
+          description: Body over 64 KiB
+        '503':
+          description: >
+            Enough passwords are being checked already. Carries retry-after.
+
 
   /api/setup:
     post:
@@ -514,8 +520,12 @@ paths:
           description: Blank name, password under 10 characters, or missing Firefly url or token
         '409':
           description: A person already exists, so setup has already run
+        '413':
+          description: Body over 64 KiB
         '503':
-          description: Encrypted store is locked
+          description: >
+            Encrypted store is locked, or enough passwords are being checked
+            already. The second carries retry-after.
 
   /api/login:
     post:
@@ -538,11 +548,16 @@ paths:
         '200':
           description: >
             ok, the Person, and sessionToken. Also sets the fireraccoon_session
-            cookie.
+            cookie, Secure when x-forwarded-proto says https. A session ends
+            after 30 days without a request, and when its password changes.
         '401':
           description: Invalid credentials, whether the name is unknown or the password is wrong
+        '413':
+          description: Body over 64 KiB
         '503':
-          description: Encrypted store is locked
+          description: >
+            Encrypted store is locked, or enough passwords are being checked
+            already. The second carries retry-after.
 
   /api/logout:
     post:
@@ -1009,7 +1024,7 @@ paths:
       summary: Delete a revoked key's record
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }, { agentKeyBearer: [] }]
+      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }]
       parameters:
         - name: keyId
           in: path
@@ -1020,6 +1035,8 @@ paths:
           description: ok and the remaining keys as AgentKey entries
         '401':
           description: No credential resolves to a person
+        '403':
+          description: The credential was an agent key
         '404':
           description: >
             No such key, not yours and you are not an admin, or the key is still
@@ -1034,7 +1051,7 @@ paths:
       summary: Revoke an agent key
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }, { agentKeyBearer: [] }]
+      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }]
       parameters:
         - name: keyId
           in: path
@@ -1047,6 +1064,8 @@ paths:
             already revoked key answers the same way.
         '401':
           description: No credential resolves to a person
+        '403':
+          description: The credential was an agent key
         '404':
           description: No such key, or it is not yours and you are not an admin
         '503':

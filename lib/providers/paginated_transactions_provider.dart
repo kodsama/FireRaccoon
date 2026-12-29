@@ -427,34 +427,59 @@ class PaginatedTransactionsNotifier
     // First page of a (re)load replaces any placeholder rows outright, even
     // when the server now returns nothing.
     if (current.isEmpty || loadedPages.isEmpty) {
-      return List<Transaction>.from(incoming)
+      return mergeJournalFragments(incoming)
         ..sort((a, b) => b.date.compareTo(a.date));
     }
     if (incoming.isEmpty) return current;
+    final rows = mergeJournalFragments(incoming);
 
     // Fast path for the common scroll case: the next page is disjoint and
     // strictly older than everything loaded, so append without a full
     // map rebuild + O(n log n) sort.
     final currentIds = {for (final t in current) t.id};
-    final disjoint = incoming.every((t) => !currentIds.contains(t.id));
-    if (disjoint && !incoming.first.date.isAfter(current.last.date)) {
+    final disjoint = rows.every((t) => !currentIds.contains(t.id));
+    if (disjoint && !rows.first.date.isAfter(current.last.date)) {
       var ordered = true;
-      for (var i = 1; i < incoming.length; i++) {
-        if (incoming[i].date.isAfter(incoming[i - 1].date)) {
+      for (var i = 1; i < rows.length; i++) {
+        if (rows[i].date.isAfter(rows[i - 1].date)) {
           ordered = false;
           break;
         }
       }
-      if (ordered) return [...current, ...incoming];
+      if (ordered) return [...current, ...rows];
     }
 
-    final byId = {for (final t in current) t.id: t};
-    for (final t in incoming) {
-      byId[t.id] = t;
-    }
-
-    return byId.values.toList()..sort((a, b) => b.date.compareTo(a.date));
+    return mergeJournalFragments([...current, ...rows])
+      ..sort((a, b) => b.date.compareTo(a.date));
   }
+}
+
+/// Firefly pages journals, so one split group can arrive as several rows that
+/// share a group id, each carrying some of its legs. Joins them into one row
+/// per group, keeping each leg once by journal id, in the order first seen.
+List<Transaction> mergeJournalFragments(Iterable<Transaction> rows) {
+  final heads = <String, Transaction>{};
+  final legs = <String, List<Transaction>>{};
+  final journalIds = <String, Set<String>>{};
+  for (final row in rows) {
+    heads.putIfAbsent(row.id, () => row);
+    final groupLegs = legs.putIfAbsent(row.id, () => []);
+    final seen = journalIds.putIfAbsent(row.id, () => {});
+    for (final leg in row.resolvedSplits()) {
+      final journalId = leg.journalId;
+      if (journalId != null && !seen.add(journalId)) continue;
+      groupLegs.add(leg);
+    }
+  }
+  return [
+    for (final entry in heads.entries) _joinLegs(entry.value, legs[entry.key]!),
+  ];
+}
+
+Transaction _joinLegs(Transaction head, List<Transaction> legs) {
+  if (legs.length == head.resolvedSplits().length) return head;
+  final joined = head.copyWith(splits: legs);
+  return joined.copyWith(amount: joined.totalAmount);
 }
 
 final paginatedTransactionsProvider = NotifierProvider.autoDispose

@@ -32,13 +32,16 @@ COPY --chown=builder:builder packages/app_backend packages/app_backend
 RUN flutter pub get --no-example
 
 COPY --chown=builder:builder . .
-RUN flutter build web --release --no-pub --dart-define=FIRERACCOON_MODE=server
+# --csp and the engine served from here: the server's content security policy
+# allows neither generated code nor scripts from another host.
+RUN flutter build web --release --no-pub --csp --no-web-resources-cdn \
+      --dart-define=FIRERACCOON_MODE=server
 
-RUN find build/web -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.wasm' -o -name '*.json' -o -name '*.css' -o -name '*.html' \) -exec gzip -k -9 {} +
+RUN find build/web -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.wasm' -o -name '*.json' -o -name '*.css' -o -name '*.html' -o -name '*.ttf' -o -name '*.otf' \) -exec gzip -k -9 {} +
 
 # Native (or QEMU) compile for linux/amd64 or linux/arm64.
 # Pinned for the same reason, and to the Dart the pinned Flutter carries.
-FROM dart:3.13 AS server-build
+FROM dart:3.14 AS server-build
 WORKDIR /app
 # app_backend depends on the engine by path, so ../engine has to exist before
 # pub can resolve anything at all. Manifests first, both packages, so a change

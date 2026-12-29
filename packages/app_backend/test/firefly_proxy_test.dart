@@ -123,6 +123,19 @@ void main() {
     expect(response.headers.containsKey('set-cookie'), isFalse);
   });
 
+  test('the length Firefly announced does not outlive its encoding', () async {
+    final (app: app, session: session, asked: _) = await ready(
+      upstreamHeaders: {
+        'content-type': 'application/json',
+        'content-encoding': 'gzip',
+        'content-length': '5',
+      },
+    );
+    final response = await proxy(app, session, 'api/v1/about');
+    expect(response.headers['content-length'], isNot('5'));
+    expect(await response.readAsString(), '{"data":[]}');
+  });
+
   test('an unauthenticated caller reaches nothing', () async {
     final (app: app, session: _, asked: asked) = await ready();
 

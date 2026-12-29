@@ -182,6 +182,42 @@ DateTime prognosisMilestoneDate(
   return _monthEnd(prognosisStartOfDay(reference), milestone.monthsAhead);
 }
 
+/// The forecast for the end of [date] from [timeline], which is in date order:
+/// the last point on or before [date], or [fallback] when none has started.
+///
+/// A binary search, because a long-term scenario asks for many dates of every
+/// account and each ask would otherwise walk the whole timeline.
+PrognosisBalanceSnapshot prognosisSnapshotOn(
+  List<PrognosisBalancePoint> timeline,
+  DateTime date,
+  double fallback,
+) {
+  final target = prognosisStartOfDay(date);
+  var low = 0;
+  var high = timeline.length;
+  while (low < high) {
+    final mid = (low + high) ~/ 2;
+    if (prognosisStartOfDay(timeline[mid].date).isAfter(target)) {
+      high = mid;
+    } else {
+      low = mid + 1;
+    }
+  }
+  if (low == 0) {
+    return PrognosisBalanceSnapshot(
+      expected: fallback,
+      pessimistic: fallback,
+      optimistic: fallback,
+    );
+  }
+  final match = timeline[low - 1];
+  return PrognosisBalanceSnapshot(
+    expected: match.expected,
+    pessimistic: match.pessimistic,
+    optimistic: match.optimistic,
+  );
+}
+
 class AccountPrognosis {
   final String accountId;
   final String accountName;
@@ -221,33 +257,8 @@ class AccountPrognosis {
   /// Before the timeline starts there is nothing forecast yet, so the current
   /// balance stands; after it ends the last point does, since the forecast
   /// simply does not reach further.
-  PrognosisBalanceSnapshot snapshotOn(DateTime date) {
-    if (timeline.isEmpty) {
-      return PrognosisBalanceSnapshot(
-        expected: currentBalance,
-        pessimistic: currentBalance,
-        optimistic: currentBalance,
-      );
-    }
-    final target = prognosisStartOfDay(date);
-    PrognosisBalancePoint? match;
-    for (final point in timeline) {
-      if (prognosisStartOfDay(point.date).isAfter(target)) break;
-      match = point;
-    }
-    if (match == null) {
-      return PrognosisBalanceSnapshot(
-        expected: currentBalance,
-        pessimistic: currentBalance,
-        optimistic: currentBalance,
-      );
-    }
-    return PrognosisBalanceSnapshot(
-      expected: match.expected,
-      pessimistic: match.pessimistic,
-      optimistic: match.optimistic,
-    );
-  }
+  PrognosisBalanceSnapshot snapshotOn(DateTime date) =>
+      prognosisSnapshotOn(timeline, date, currentBalance);
 
   /// True when [date] is past the end of the forecast, so [snapshotOn] is
   /// answering with its last point rather than a figure for that day.

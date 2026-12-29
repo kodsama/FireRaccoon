@@ -79,25 +79,10 @@
       class="splash-logo"
       src="icons/Icon-192.png"
       alt=""
-      onerror="this.onerror=null;this.src='favicon.png'"
     />
     <div class="splash-title">FireRaccoon</div>
   </div>
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(function(registrations) {
-        for (var registration of registrations) {
-          registration.unregister();
-        }
-      });
-    }
-    window.addEventListener('flutter-first-frame', function () {
-      var splash = document.getElementById('splash');
-      if (!splash) return;
-      splash.style.opacity = '0';
-      setTimeout(function () { splash.remove(); }, 300);
-    });
-  </script>
+  <script src="splash.js"></script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

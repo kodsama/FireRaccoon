@@ -11,6 +11,7 @@ import '../providers/data_providers.dart';
 import '../providers/dashboard_stats_providers.dart';
 import '../providers/people_providers.dart';
 import '../theme/app_theme.dart';
+import '../utils/layout_breakpoints.dart';
 import '../utils/locale_formatting.dart';
 import '../widgets/confirmation_dialog.dart';
 import '../widgets/entity_header_actions.dart';
@@ -73,17 +74,31 @@ mixin _AccountTransactionsPreview<T extends ConsumerStatefulWidget>
   bool loadingTx = false;
   Object? loadError;
 
+  /// Numbers the latest load, so an older answer landing late is dropped.
+  int _generation = 0;
+
   /// The account whose rows to preview.
   Account get previewAccount;
 
   void resetPreview() {
+    _generation++;
     posted = null;
     upcoming = null;
     loadingTx = false;
     loadError = null;
   }
 
+  /// Follows the parent's rebuild. A failed load waits for a refresh or a
+  /// reopen: retrying here would hit the server on every rebuild.
+  void syncPreview({required bool expanded, required String previousId}) {
+    if (!expanded || previousId != previewAccount.id) resetPreview();
+    if (expanded && posted == null && !loadingTx && loadError == null) {
+      loadTransactions();
+    }
+  }
+
   Future<void> loadTransactions() async {
+    final generation = ++_generation;
     setState(() {
       loadingTx = true;
       loadError = null;
@@ -123,7 +138,7 @@ mixin _AccountTransactionsPreview<T extends ConsumerStatefulWidget>
             end: beyondAnyForecast,
           ),
         ]);
-        if (mounted) {
+        if (mounted && generation == _generation) {
           setState(() {
             posted = fetched[0].transactions;
             upcoming = fetched[1].transactions;
@@ -133,7 +148,7 @@ mixin _AccountTransactionsPreview<T extends ConsumerStatefulWidget>
         }
       }
     } catch (error) {
-      if (mounted) {
+      if (mounted && generation == _generation) {
         setState(() {
           loadingTx = false;
           posted = null;
@@ -278,36 +293,81 @@ class AccountListPanel extends ConsumerWidget {
   }
 }
 
-/// The reconcile tile with the statement import beneath it, shown at the top of
-/// an asset account's expanded panel.
-class _AccountPanelActions extends StatelessWidget {
+bool _canReconcileAccount(Account account) =>
+    account.type == 'asset' && account.active;
+
+/// What sits at the top of an expanded account, or null when there is nothing
+/// to put there.
+Widget? _accountPanelHeader(
+  BuildContext context, {
+  required Account account,
+  required double currentBalance,
+  required LocaleFormatting format,
+  required VoidCallback onDelete,
+}) {
+  final needsDetails =
+      MediaQuery.sizeOf(context).width < kAccountsSidePanelBreakpoint;
+  if (!needsDetails && !_canReconcileAccount(account)) return null;
+  return _AccountPanelActions(
+    account: account,
+    currentBalance: currentBalance,
+    format: format,
+    onDetails: needsDetails
+        ? () => showAccountDetailsSheet(
+            context: context,
+            account: account,
+            onDelete: onDelete,
+          )
+        : null,
+  );
+}
+
+/// The way into the account's details where the side panel does not fit, then
+/// the reconcile tile with the statement import beneath it for an asset
+/// account.
+class _AccountPanelActions extends ConsumerWidget {
   const _AccountPanelActions({
     required this.account,
     required this.currentBalance,
     required this.format,
+    required this.onDetails,
   });
 
   final Account account;
   final double currentBalance;
   final LocaleFormatting format;
+  final VoidCallback? onDetails;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final canReconcile = _canReconcileAccount(account);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _AccountReconcileTile(
-          account: account,
-          currentBalance: currentBalance,
-          format: format,
-        ),
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          onPressed: () =>
-              showStatementImportDialog(context: context, account: account),
-          icon: const Icon(LucideIcons.fileUp, size: 16),
-          label: Text(context.l10n.importStatement),
-        ),
+        if (onDetails != null) ...[
+          OutlinedButton.icon(
+            onPressed: onDetails,
+            icon: const Icon(LucideIcons.info, size: 16),
+            label: Text(context.l10n.accountDetails),
+          ),
+          if (canReconcile) const SizedBox(height: 8),
+        ],
+        if (canReconcile) ...[
+          _AccountReconcileTile(
+            account: account,
+            currentBalance: currentBalance,
+            format: format,
+          ),
+          if (ref.watch(canWriteFinancialDataProvider)) ...[
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: () =>
+                  showStatementImportDialog(context: context, account: account),
+              icon: const Icon(LucideIcons.fileUp, size: 16),
+              label: Text(context.l10n.importStatement),
+            ),
+          ],
+        ],
       ],
     );
   }
@@ -428,11 +488,7 @@ class _AccountEntityCardState extends ConsumerState<AccountEntityCard>
   @override
   void didUpdateWidget(covariant AccountEntityCard oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.isExpanded && posted == null && !loadingTx) {
-      loadTransactions();
-    } else if (!widget.isExpanded) {
-      resetPreview();
-    }
+    syncPreview(expanded: widget.isExpanded, previousId: oldWidget.account.id);
   }
 
   @override
@@ -470,13 +526,13 @@ class _AccountEntityCardState extends ConsumerState<AccountEntityCard>
         filterAccount: acc.name,
         onTransactionMutated: loadTransactions,
         onTransactionPatched: patchTransaction,
-        headerWidget: (acc.type == 'asset' && acc.active)
-            ? _AccountPanelActions(
-                account: acc,
-                currentBalance: currentBalance,
-                format: widget.format,
-              )
-            : null,
+        headerWidget: _accountPanelHeader(
+          context,
+          account: acc,
+          currentBalance: currentBalance,
+          format: widget.format,
+          onDelete: widget.onDelete,
+        ),
       ),
       header: Padding(
         padding: const EdgeInsets.all(20),
@@ -727,11 +783,7 @@ class _AccountEntityCompactRowState
   @override
   void didUpdateWidget(covariant AccountEntityCompactRow oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.isExpanded && posted == null && !loadingTx) {
-      loadTransactions();
-    } else if (!widget.isExpanded) {
-      resetPreview();
-    }
+    syncPreview(expanded: widget.isExpanded, previousId: oldWidget.account.id);
   }
 
   @override
@@ -767,13 +819,13 @@ class _AccountEntityCompactRowState
         filterAccount: acc.name,
         onTransactionMutated: loadTransactions,
         onTransactionPatched: patchTransaction,
-        headerWidget: (acc.type == 'asset' && acc.active)
-            ? _AccountPanelActions(
-                account: acc,
-                currentBalance: currentBalance,
-                format: widget.format,
-              )
-            : null,
+        headerWidget: _accountPanelHeader(
+          context,
+          account: acc,
+          currentBalance: currentBalance,
+          format: widget.format,
+          onDelete: widget.onDelete,
+        ),
       ),
       header: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
@@ -1085,11 +1137,7 @@ class _AccountEntityTightRowState extends ConsumerState<AccountEntityTightRow>
   @override
   void didUpdateWidget(covariant AccountEntityTightRow oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.isExpanded && posted == null && !loadingTx) {
-      loadTransactions();
-    } else if (!widget.isExpanded) {
-      resetPreview();
-    }
+    syncPreview(expanded: widget.isExpanded, previousId: oldWidget.account.id);
   }
 
   @override
@@ -1125,13 +1173,13 @@ class _AccountEntityTightRowState extends ConsumerState<AccountEntityTightRow>
         filterAccount: acc.name,
         onTransactionMutated: loadTransactions,
         onTransactionPatched: patchTransaction,
-        headerWidget: (acc.type == 'asset' && acc.active)
-            ? _AccountPanelActions(
-                account: acc,
-                currentBalance: currentBalance,
-                format: widget.format,
-              )
-            : null,
+        headerWidget: _accountPanelHeader(
+          context,
+          account: acc,
+          currentBalance: currentBalance,
+          format: widget.format,
+          onDelete: widget.onDelete,
+        ),
       ),
       header: Consumer(
         builder: (context, ref, _) {

@@ -193,6 +193,12 @@ class PeopleNotifier extends Notifier<PeopleState> {
   /// faster one.
   bool _remoteFetchInFlight = false;
 
+  /// Whether the keychain refused to say who has a password.
+  ///
+  /// A locked keychain and an empty one used to look the same, and the repairs
+  /// below then wrote the empty answer back over every password on file.
+  bool _authUnread = false;
+
   /// Plaintext passwords awaiting a successful server `putPeople` (server mode).
   final Map<String, String> _pendingServerPasswords = {};
 
@@ -216,7 +222,9 @@ class PeopleNotifier extends Notifier<PeopleState> {
     // already resolved, and a first run is never that.
     ref.listen(apiServiceProvider, (_, next) {
       if (next == null || !state.isHydrated) return;
-      unawaited(_fetchRemote());
+      // Credentials live in the same keychain, so their arrival says it answers
+      // now. Hydrating reads Firefly as well.
+      unawaited(_authUnread ? _hydrate() : _fetchRemote());
     });
     ref.listen(serverSessionProvider, (previous, next) {
       final session = next.asData?.value;
@@ -256,7 +264,9 @@ class PeopleNotifier extends Notifier<PeopleState> {
       lastUserId = await _storage.read(key: kPeopleLastUserKey);
       sessionId ??= await _storage.read(key: _kLegacyAppUsersSessionKey);
       lastUserId ??= await _storage.read(key: _kLegacyAppUsersLastUserKey);
+      _authUnread = false;
     } on Object catch (error, stackTrace) {
+      _authUnread = true;
       _log.warning(
         'Secure storage unavailable while loading people',
         error,
@@ -271,6 +281,10 @@ class PeopleNotifier extends Notifier<PeopleState> {
         ? const AccountOwnershipConfig()
         : AccountOwnershipConfig.decode(localRaw, auth: auth);
 
+    // Server mode: sealed store is source of truth, so local hydrate repairs
+    // are never pushed (default requirePasswordLogin: false would lock out).
+    final keepRepairs = !_isServerMode && !_authUnread;
+
     final migration = migrateAppUsersIntoPeople(
       existingPeople: config.people,
       legacyUsers: legacyUsers,
@@ -281,9 +295,7 @@ class PeopleNotifier extends Notifier<PeopleState> {
         (legacyUsers != null && legacyUsers.users.isNotEmpty)) {
       config = config.copyWith(people: migration.people);
       auth = migration.auth;
-      // Server mode: sealed store is source of truth — never push local
-      // hydrate repairs (default requirePasswordLogin: false would lock out).
-      if (!_isServerMode) {
+      if (keepRepairs) {
         await _persistConfig(config);
         await _persistAuth(auth);
       }
@@ -297,7 +309,7 @@ class PeopleNotifier extends Notifier<PeopleState> {
       final people = migration.people;
       config = config.copyWith(people: people);
       auth = migration.auth;
-      if (!_isServerMode) {
+      if (keepRepairs) {
         await _persistConfig(config);
         await _persistAuth(auth);
       }
@@ -312,7 +324,7 @@ class PeopleNotifier extends Notifier<PeopleState> {
         },
         requirePasswordLogin: auth.requirePasswordLogin,
       );
-      if (!_isServerMode) {
+      if (keepRepairs) {
         await _persistConfig(config);
         await _persistAuth(auth);
       }
@@ -599,6 +611,10 @@ class PeopleNotifier extends Notifier<PeopleState> {
   }
 
   Future<void> _persistAuth(PeopleAuthStorage auth) async {
+    if (_authUnread) {
+      _log.warning('Kept the stored people auth: it could not be read first');
+      return;
+    }
     try {
       await _storage.write(key: kPeopleAuthStorageKey, value: auth.encode());
     } on Object catch (error, stackTrace) {

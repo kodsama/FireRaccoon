@@ -1,8 +1,12 @@
 import '../utils/app_feedback.dart';
 
-import 'dart:typed_data';
-
 import 'package:file_selector/file_selector.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:image_picker_android/image_picker_android.dart';
+import 'package:image_picker_platform_interface/image_picker_platform_interface.dart'
+    show ImagePickerPlatform;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -66,9 +70,36 @@ Future<String?> _validateNewPassword(
   return null;
 }
 
+/// Phones keep photos in a library rather than in folders.
+Future<XFile?> _pickAvatarFile() {
+  final hasLibrary =
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.iOS ||
+          defaultTargetPlatform == TargetPlatform.android);
+  if (!hasLibrary) return openFile(acceptedTypeGroups: [kImageFiles]);
+  // The plugin's default on Android is a file chooser, not the photo picker.
+  final library = ImagePickerPlatform.instance;
+  if (library is ImagePickerAndroid) library.useAndroidPhotoPicker = true;
+  return ImagePicker().pickImage(
+    source: ImageSource.gallery,
+    // Asking for a size makes the picker hand back a re-encoded image, which
+    // is how a HEIC photo arrives as something the cropper can read.
+    maxWidth: 2048,
+    maxHeight: 2048,
+    imageQuality: 90,
+    requestFullMetadata: false,
+  );
+}
+
 Future<Uint8List?> _pickAndCropAvatar(BuildContext context) async {
   final l10n = context.l10n;
-  final file = await openFile(acceptedTypeGroups: [kImageFiles]);
+  final XFile? file;
+  try {
+    file = await _pickAvatarFile();
+  } on PlatformException {
+    if (context.mounted) showInfoToast(context, l10n.avatarInvalidFormat);
+    return null;
+  }
   if (file == null || !context.mounted) return null;
 
   final bytes = await file.readAsBytes();

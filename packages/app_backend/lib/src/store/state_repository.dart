@@ -4,9 +4,22 @@ import '../crypto/passwords.dart';
 import '../crypto/sealed_store.dart';
 import 'app_state.dart';
 
+/// How long a session survives without being used.
+///
+/// Sessions used to last forever: a token copied off a machine once opened the
+/// household's finances for good, and nothing short of editing the store ended
+/// it.
+const Duration kSessionIdleLimit = Duration(days: 30);
+
 /// Loads and persists [AppState] through [SealedStore].
 class StateRepository {
-  StateRepository(this._store, {this.passwordIterations = kPbkdf2Iterations});
+  StateRepository(
+    this._store, {
+    this.passwordIterations = kPbkdf2Iterations,
+    DateTime Function()? clock,
+  }) : _clock = clock ?? DateTime.now;
+
+  final DateTime Function() _clock;
 
   /// Cost of hashing a password here. Tests lower it; nothing else should.
   final int passwordIterations;
@@ -19,6 +32,9 @@ class StateRepository {
   AppState get state => _state;
   SealedStore get store => _store;
 
+  Future<void>? _saving;
+  Future<void>? _nextSave;
+
   Future<void> load() async {
     final raw = await _store.readJson(statePath);
     if (raw is Map<String, dynamic>) {
@@ -29,9 +45,54 @@ class StateRepository {
       _state = AppState();
       await save();
     }
+    _startSessionClock();
   }
 
-  Future<void> save() => _store.writeJson(statePath, _state.toJson());
+  /// Persists the state as it is when the write starts.
+  ///
+  /// Everyone who asks while a write is running shares the next one: it carries
+  /// all their changes, and a client restoring its layout asks half a dozen
+  /// times at once.
+  Future<void> save() {
+    final running = _saving;
+    if (running != null) {
+      return _nextSave ??= running.then((_) {}, onError: (Object _) {}).then((
+        _,
+      ) {
+        _nextSave = null;
+        return save();
+      });
+    }
+    return _saving = _store
+        .writeJson(statePath, _state.toJson())
+        .whenComplete(() => _saving = null);
+  }
+
+  /// Gives sessions from before they expired a full allowance to start with.
+  void _startSessionClock() {
+    final now = _clock().toUtc().toIso8601String();
+    for (final session in _state.sessions.values) {
+      if (session is Map) session['lastSeenAt'] ??= now;
+    }
+  }
+
+  bool _sessionExpired(Map<Object?, Object?> session) {
+    final seen = DateTime.tryParse(session['lastSeenAt'] as String? ?? '');
+    return seen == null || _clock().difference(seen) >= kSessionIdleLimit;
+  }
+
+  /// Keeps a session in use from expiring. Written at most once a day, since
+  /// the limit is counted in weeks.
+  Future<void> touchSession(String? sessionToken) async {
+    if (sessionToken == null) return;
+    final session = _state.sessions[hashSessionToken(sessionToken)];
+    if (session is! Map || _sessionExpired(session)) return;
+    final now = _clock().toUtc();
+    final seen = DateTime.parse(session['lastSeenAt'] as String);
+    if (now.difference(seen) < const Duration(days: 1)) return;
+    session['lastSeenAt'] = now.toIso8601String();
+    await save();
+  }
 
   Future<void> applyBootstrap({
     String? fireflyUrl,
@@ -138,12 +199,18 @@ class StateRepository {
   /// Existing password hashes are kept unless [passwordUpdates] supplies a
   /// new plaintext password for that person id, or [authImports] supplies a
   /// portable hash/salt pair (settings import from local or another server).
+  ///
+  /// A person whose password changed, or who is gone, is signed out everywhere.
+  /// Changing a password is what someone does when they think it is known, and
+  /// it has to end the sessions that came from it. [keepSession] is spared: it
+  /// belongs to whoever is making the change.
   Future<void> replacePeopleConfig({
     required List<Map<String, dynamic>> people,
     required List<Map<String, dynamic>> accountOwnerships,
     required bool requirePasswordLogin,
     Map<String, String> passwordUpdates = const {},
     Map<String, Map<String, String>> authImports = const {},
+    String? keepSession,
   }) async {
     if (people.isEmpty) {
       throw ArgumentError('At least one person is required');
@@ -257,8 +324,18 @@ class StateRepository {
       'requirePasswordLogin': requirePasswordLogin,
     };
     _state.accountOwnerships = accountOwnerships;
+
+    final spared = keepSession == null ? null : hashSessionToken(keepSession);
+    _state.sessions.removeWhere((tokenHash, session) {
+      if (tokenHash == spared || session is! Map) return false;
+      final id = session['personId'];
+      return _passwordHashOf(previousAuth[id]) != _passwordHashOf(nextAuth[id]);
+    });
     await save();
   }
+
+  static Object? _passwordHashOf(Object? auth) =>
+      auth is Map ? auth['passwordHash'] : null;
 
   static bool _authEntryHasPassword(Map<String, dynamic> auth) {
     final hash = auth['passwordHash'];
@@ -307,10 +384,10 @@ class StateRepository {
 
     final token = newSessionToken();
     final tokenHash = hashSessionToken(token);
-    _state.sessions[tokenHash] = {
-      'personId': id,
-      'createdAt': DateTime.now().toUtc().toIso8601String(),
-    };
+    final now = _clock().toUtc().toIso8601String();
+    _state.sessions
+      ..removeWhere((_, session) => session is! Map || _sessionExpired(session))
+      ..[tokenHash] = {'personId': id, 'createdAt': now, 'lastSeenAt': now};
     await save();
     return (token: token, person: _publicPerson(person, auth));
   }
@@ -330,6 +407,7 @@ class StateRepository {
       final identity = identityForAgentKey(sessionToken);
       return identity == null ? null : _personById(identity.personId);
     }
+    if (_sessionExpired(session)) return null;
     final personId = session['personId'] as String?;
     if (personId == null) return null;
     return _personById(personId);

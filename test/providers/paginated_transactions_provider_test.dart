@@ -48,6 +48,24 @@ Future<ProviderContainer> _readyContainer(FakeFireflyService fake) async {
 }
 
 void main() {
+  group('mergeJournalFragments', () {
+    test('a row whose legs are all known comes back as the same object', () {
+      final row = _tx('group', DateTime(2026, 7, 1)).copyWith(journalId: 'j1');
+
+      expect(identical(mergeJournalFragments([row]).single, row), isTrue);
+    });
+
+    test('legs without a journal id cannot be matched, so all are kept', () {
+      final first = _tx('group', DateTime(2026, 7, 1)).copyWith(amount: 1);
+      final second = _tx('group', DateTime(2026, 7, 1)).copyWith(amount: 2);
+
+      final merged = mergeJournalFragments([first, second]).single;
+
+      expect(merged.resolvedSplits(), hasLength(2));
+      expect(merged.totalAmount, 3);
+    });
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
@@ -367,6 +385,39 @@ void main() {
 
     expect(state.error, isNotNull);
     expect(state.error, contains('Not connected'));
+  });
+
+  test('legs of one split group on different pages stay together', () async {
+    final date = DateTime(2026, 7, 10);
+    final first = _tx('group', date).copyWith(journalId: 'j1', amount: 10.1);
+    final second = _tx('group', date).copyWith(journalId: 'j2', amount: 20.2);
+    final fake = FakeFireflyService(
+      transactionPages: {
+        1: TransactionPageResult(
+          transactions: [first],
+          currentPage: 1,
+          totalPages: 2,
+          total: 2,
+        ),
+        2: TransactionPageResult(
+          transactions: [second, first],
+          currentPage: 2,
+          totalPages: 2,
+          total: 2,
+        ),
+      },
+    );
+
+    final container = await _readyContainer(fake);
+    addTearDown(container.dispose);
+
+    container.read(paginatedTransactionsProvider(null));
+    final state = await waitForPaginatedLoad(container, null);
+
+    expect(state.transactions, hasLength(1));
+    final group = state.transactions.single;
+    expect(group.resolvedSplits().map((leg) => leg.journalId), ['j1', 'j2']);
+    expect(group.totalAmount, closeTo(30.3, 0.001));
   });
 
   test('deduplicates transactions when pages overlap', () async {

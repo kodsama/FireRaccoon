@@ -7,10 +7,12 @@ import 'package:http/http.dart' as http;
 
 import '../store/cosmos_session_client.dart';
 import '../store/credential_store_locked_exception.dart';
+import '../store/viewer_guard_client.dart';
 import '../deployment/deployment_providers.dart';
 import '../utils/web_backend_proxy.dart';
 import 'auth_provider.dart';
 import 'cosmos_session_provider.dart';
+import 'people_providers.dart';
 
 final _log = AppLogger.scoped('providers.data');
 
@@ -75,6 +77,9 @@ final apiServiceProvider = Provider<FireflyService?>((ref) {
     // the next request carries the cookie rather than waiting for something
     // else to invalidate the provider.
     ref.watch(cosmosSessionProvider);
+    final httpClient = http.Client();
+    final container = ref.container;
+    ref.onDispose(httpClient.close);
     return FireflyApiService(
       serverUrl: resolveBackendUrlForHttp(
         authSettings.serverUrl,
@@ -88,11 +93,17 @@ final apiServiceProvider = Provider<FireflyService?>((ref) {
       readRetryJitterMs: readRetryJitterMs ?? 0,
       // Only wraps when there is a session to carry, so a connection that
       // never goes through Cosmos is left exactly as it was.
-      client: CosmosSessionClient(
-        inner: http.Client(),
-        session: () => ref.read(cosmosSessionProvider),
-        onSessionExpired: () =>
-            ref.read(cosmosSessionProvider.notifier).expired(),
+      client: ViewerGuardClient(
+        // Asked per request: the role is not known until People have loaded.
+        // Through the container, because People listen to this service and a
+        // read from it counts as a circle.
+        canWrite: () => container.read(canWriteFinancialDataProvider),
+        inner: CosmosSessionClient(
+          inner: httpClient,
+          session: () => ref.read(cosmosSessionProvider),
+          onSessionExpired: () =>
+              ref.read(cosmosSessionProvider.notifier).expired(),
+        ),
       ),
     );
   } else {
@@ -276,8 +287,8 @@ final rangedTransactionsProvider = FutureProvider.autoDispose
 
 /// Withdrawals and deposits with no category across all time, newest first.
 /// The dashboard banner counts this and the Transactions list shows it, so
-/// the two cannot disagree. Only the uncategorised rows are kept, not the
-/// ledger they were read from.
+/// the two cannot disagree. Firefly picks out the rows, because this is read
+/// again after every edit and refresh, far too often to page the whole ledger.
 final uncategorisedLedgerProvider = FutureProvider<List<Transaction>>((
   ref,
 ) async {
@@ -286,9 +297,19 @@ final uncategorisedLedgerProvider = FutureProvider<List<Transaction>>((
     'uncategorisedLedgerProvider',
   );
   _log.fine('Loading the uncategorised ledger');
-  final transactions = await service.getTransactions(
-    start: kFireflyLedgerStart,
-  );
+  final transactions = <Transaction>[];
+  var page = 1;
+  var totalPages = 1;
+  do {
+    final result = await service.searchTransactionsPage(
+      'has_no_category:true',
+      page: page,
+      limit: 200,
+    );
+    transactions.addAll(result.transactions);
+    totalPages = result.totalPages;
+  } while (page++ < totalPages);
+  // The search matches transfers too, which are not work to categorise.
   return uncategorisedTransactions(transactions).toList()
     ..sort((a, b) => b.date.compareTo(a.date));
 });

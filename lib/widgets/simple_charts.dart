@@ -6,7 +6,7 @@ import 'chart_zero_line.dart';
 
 import 'dart:math';
 
-class GroupedBarChart extends StatelessWidget {
+class GroupedBarChart extends StatefulWidget {
   final List<String> labels;
   final List<double> incomeValues;
   final List<double> spendingValues;
@@ -14,6 +14,9 @@ class GroupedBarChart extends StatelessWidget {
   final Color spendingColor;
   final double height;
   final int? highlightedGroupIndex;
+
+  /// The group being read, whether the pointer is over it or it was tapped,
+  /// which is the only way to pick one by touch. Null when neither.
   final ValueChanged<int?>? onGroupHover;
 
   const GroupedBarChart({
@@ -29,7 +32,30 @@ class GroupedBarChart extends StatelessWidget {
   });
 
   @override
+  State<GroupedBarChart> createState() => _GroupedBarChartState();
+}
+
+class _GroupedBarChartState extends State<GroupedBarChart> {
+  int? _tapped;
+
+  void _tap(int? index) {
+    final next = index == _tapped ? null : index;
+    setState(() => _tapped = next);
+    widget.onGroupHover?.call(next);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final GroupedBarChart(
+      :labels,
+      :incomeValues,
+      :spendingValues,
+      :incomeColor,
+      :spendingColor,
+      :height,
+      :highlightedGroupIndex,
+      :onGroupHover,
+    ) = widget;
     if (labels.isEmpty) return SizedBox(height: height);
 
     const labelAreaHeight = 24.0;
@@ -39,7 +65,7 @@ class GroupedBarChart extends StatelessWidget {
       ...spendingValues,
     ].fold(0.0, (current, value) => max(current, value));
 
-    return SizedBox(
+    final chart = SizedBox(
       height: height,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -63,71 +89,80 @@ class GroupedBarChart extends StatelessWidget {
           return Expanded(
             child: MouseRegion(
               onEnter: (_) => onGroupHover?.call(index),
-              onExit: (_) => onGroupHover?.call(null),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    SizedBox(
-                      height: barAreaHeight,
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Expanded(
-                            child: Container(
-                              height: incomeHeight,
-                              margin: const EdgeInsets.only(right: 2),
-                              decoration: BoxDecoration(
-                                color: incomeColor.withValues(
-                                  alpha: barOpacity,
-                                ),
-                                borderRadius: const BorderRadius.vertical(
-                                  top: Radius.circular(4),
-                                ),
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            child: Container(
-                              height: spendingHeight,
-                              margin: const EdgeInsets.only(left: 2),
-                              decoration: BoxDecoration(
-                                color: spendingColor.withValues(
-                                  alpha: barOpacity,
-                                ),
-                                borderRadius: const BorderRadius.vertical(
-                                  top: Radius.circular(4),
+              onExit: (_) => onGroupHover?.call(_tapped),
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                // A chart nobody listens to leaves the tap to whatever holds it.
+                onTap: onGroupHover == null ? null : () => _tap(index),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      SizedBox(
+                        height: barAreaHeight,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Expanded(
+                              child: Container(
+                                height: incomeHeight,
+                                margin: const EdgeInsets.only(right: 2),
+                                decoration: BoxDecoration(
+                                  color: incomeColor.withValues(
+                                    alpha: barOpacity,
+                                  ),
+                                  borderRadius: const BorderRadius.vertical(
+                                    top: Radius.circular(4),
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      labels[index],
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: AppTypography.headingFont,
-                        fontSize: 10,
-                        color: context.colors.text3.withValues(
-                          alpha: isHighlighted ? 1 : 0.45,
+                            Expanded(
+                              child: Container(
+                                height: spendingHeight,
+                                margin: const EdgeInsets.only(left: 2),
+                                decoration: BoxDecoration(
+                                  color: spendingColor.withValues(
+                                    alpha: barOpacity,
+                                  ),
+                                  borderRadius: const BorderRadius.vertical(
+                                    top: Radius.circular(4),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                        fontWeight: isHighlighted
-                            ? FontWeight.w700
-                            : FontWeight.w500,
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 8),
+                      Text(
+                        labels[index],
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: AppTypography.headingFont,
+                          fontSize: 10,
+                          color: context.colors.text3.withValues(
+                            alpha: isHighlighted ? 1 : 0.45,
+                          ),
+                          fontWeight: isHighlighted
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
           );
         }),
       ),
+    );
+    return TapRegion(
+      onTapOutside: _tapped == null ? null : (_) => _tap(null),
+      child: chart,
     );
   }
 }

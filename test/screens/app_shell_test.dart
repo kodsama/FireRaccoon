@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
@@ -12,10 +14,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fireraccoon/l10n/app_localizations.dart';
 import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/locale_provider.dart';
+import 'package:fireraccoon/providers/suggestion_providers.dart';
 import 'package:fireraccoon/providers/firefly_connection_provider.dart';
 import 'package:fireraccoon/providers/auth_provider.dart';
 import 'package:fireraccoon/providers/theme_provider.dart';
 import 'package:fireraccoon/models/account.dart';
+import 'package:fireraccoon/models/side_menu_config.dart';
 import 'package:fireraccoon/screens/app_shell.dart';
 import 'package:fireraccoon/widgets/firefly_refresh_button.dart';
 import 'package:fireraccoon/widgets/view_mode_switch.dart';
@@ -292,6 +296,34 @@ void main() {
     await tester.tap(find.text('Move down'));
     await tester.pumpAndSettle();
     expect(top('Liabilities'), greaterThan(top('Piggy banks')));
+  });
+
+  testWidgets('a page hidden in Settings leaves the phone tab bar', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    final menu = SideMenuConfig(
+      nodes: [
+        SideMenuNode.item(SideMenuConfig.defaultItems['accounts']!),
+        SideMenuNode.item(
+          SideMenuConfig.defaultItems['budgets']!.copyWith(isHidden: true),
+        ),
+      ],
+    );
+
+    await tester.pumpWidget(
+      await buildTestApp({
+        'fireraccoon_side_menu_config': jsonEncode(menu.toJson()),
+      }),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Budgets'), findsNothing);
+    await tester.tap(find.text('Accounts'));
+    await tester.pumpAndSettle();
+    expect(find.text('Accounts Content'), findsOneWidget);
   });
 
   testWidgets('the view-mode control shows only where it changes a list', (
@@ -588,6 +620,29 @@ void main() {
     expect(
       tester.getTopLeft(find.byIcon(LucideIcons.menu)).dy,
       greaterThanOrEqualTo(48.0),
+    );
+  });
+
+  testWidgets('a typed query does not add a suggestion corpus', (tester) async {
+    tester.view.physicalSize = const Size(1200, 1000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      await buildTestApp(const {}, '/transactions?q=rent'),
+    );
+    await tester.pumpAndSettle();
+
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(AppShell)),
+    );
+    expect(
+      container.exists(contextualSearchTermsProvider('/transactions')),
+      isTrue,
+    );
+    expect(
+      container.exists(contextualSearchTermsProvider('/transactions?q=rent')),
+      isFalse,
     );
   });
 }

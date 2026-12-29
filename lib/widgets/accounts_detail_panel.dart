@@ -10,9 +10,11 @@ import '../providers/account_classification_provider.dart';
 import '../providers/currency_effect_provider.dart';
 import '../providers/dashboard_stats_providers.dart';
 import '../providers/data_providers.dart';
+import '../providers/people_providers.dart';
 import '../router/transactions_route.dart';
 import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
+import 'account_edit_dialog.dart';
 import 'home_equity_section.dart';
 import 'investment_section.dart';
 import 'simple_charts.dart';
@@ -26,14 +28,70 @@ IconData accountCategoryIcon(AccountCategory category) => switch (category) {
   AccountCategory.liability => LucideIcons.landmark,
 };
 
-/// Desktop side panel for the account picked on the board: balance, trend,
-/// the latest rows and the account's actions.
+/// The side panel as a sheet, for windows too narrow to hold it beside the
+/// list.
+Future<void> showAccountDetailsSheet({
+  required BuildContext context,
+  required Account account,
+  required VoidCallback onDelete,
+}) {
+  return showModalBottomSheet<void>(
+    context: context,
+    useRootNavigator: true,
+    isScrollControlled: true,
+    useSafeArea: true,
+    showDragHandle: true,
+    builder: (sheetContext) => Consumer(
+      builder: (context, ref, _) {
+        // Read again so an edit made from the sheet shows in it.
+        final current =
+            ref
+                .watch(ownedAccountsProvider)
+                .where((a) => a.id == account.id)
+                .firstOrNull ??
+            account;
+        void close() => Navigator.of(sheetContext).pop();
+        return SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(
+            12,
+            0,
+            12,
+            12 + MediaQuery.viewInsetsOf(context).bottom,
+          ),
+          child: AccountsDetailPanel(
+            account: current,
+            prognosis: ref
+                .watch(accountPrognosisProvider)
+                .forAccount(current.id),
+            format: ref.watch(localeFormattingProvider),
+            onEdit: () => showAccountEditDialog(
+              context: context,
+              ref: ref,
+              account: current,
+            ),
+            onDelete: () {
+              close();
+              onDelete();
+            },
+            onLeave: close,
+          ),
+        );
+      },
+    ),
+  );
+}
+
+/// The account picked on the board: balance, trend, the latest rows and the
+/// account's actions.
 class AccountsDetailPanel extends ConsumerStatefulWidget {
   final Account account;
   final AccountPrognosis? prognosis;
   final LocaleFormatting format;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
+
+  /// Called before the panel navigates elsewhere, so a sheet can close.
+  final VoidCallback? onLeave;
 
   const AccountsDetailPanel({
     super.key,
@@ -42,6 +100,7 @@ class AccountsDetailPanel extends ConsumerStatefulWidget {
     required this.format,
     required this.onEdit,
     required this.onDelete,
+    this.onLeave,
   });
 
   @override
@@ -94,6 +153,12 @@ class _AccountsDetailPanelState extends ConsumerState<AccountsDetailPanel> {
       // The list is a preview; the full ledger is one tap away.
       if (mounted && widget.account.id == id) setState(() => _latest = []);
     }
+  }
+
+  void _leaveFor(String location) {
+    final router = GoRouter.of(context);
+    widget.onLeave?.call();
+    router.go(location);
   }
 
   List<double> _sparkline(double balance) {
@@ -176,13 +241,18 @@ class _AccountsDetailPanelState extends ConsumerState<AccountsDetailPanel> {
               fontWeight: FontWeight.w700,
             ),
           ),
-          Text(
-            format.formatMoney(balance, acc.currencySymbol),
-            style: TextStyle(
-              fontFamily: AppTypography.figureFont,
-              fontSize: 34,
-              fontWeight: FontWeight.w700,
-              color: balance >= 0 ? colors.text : colors.danger,
+          // Money split over two lines reads as two amounts.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              format.formatMoney(balance, acc.currencySymbol),
+              style: TextStyle(
+                fontFamily: AppTypography.figureFont,
+                fontSize: 34,
+                fontWeight: FontWeight.w700,
+                color: balance >= 0 ? colors.text : colors.danger,
+              ),
             ),
           ),
           const SizedBox(height: 12),
@@ -238,37 +308,34 @@ class _AccountsDetailPanelState extends ConsumerState<AccountsDetailPanel> {
             icon: LucideIcons.list,
             label: l10n.viewAll,
             onPressed: () =>
-                context.go(TransactionsRoute.location(account: acc.name)),
+                _leaveFor(TransactionsRoute.location(account: acc.name)),
           ),
           if (canReconcile) ...[
             const SizedBox(height: 10),
             _PillButton(
               icon: LucideIcons.listChecks,
               label: l10n.reconcile,
-              onPressed: () => context.go(
+              onPressed: () => _leaveFor(
                 TransactionsRoute.location(account: acc.name, reconcile: true),
               ),
             ),
           ],
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: _PillButton(
-                  icon: LucideIcons.pencil,
-                  label: l10n.editAction,
-                  onPressed: widget.onEdit,
-                ),
+          if (ref.watch(canWriteFinancialDataProvider)) ...[
+            const SizedBox(height: 16),
+            _EditDeleteButtons(
+              edit: _PillButton(
+                icon: LucideIcons.pencil,
+                label: l10n.editAction,
+                onPressed: widget.onEdit,
               ),
-              const SizedBox(width: 10),
-              _PillButton(
+              delete: _PillButton(
                 icon: LucideIcons.trash2,
                 label: l10n.delete,
                 color: colors.danger,
                 onPressed: widget.onDelete,
               ),
-            ],
-          ),
+            ),
+          ],
         ],
       ),
     );
@@ -612,6 +679,31 @@ class _LatestRow extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Side by side, or stacked once large text leaves the second one no room.
+class _EditDeleteButtons extends StatelessWidget {
+  const _EditDeleteButtons({required this.edit, required this.delete});
+
+  final Widget edit;
+  final Widget delete;
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.textScalerOf(context).scale(10) > 13) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [edit, const SizedBox(height: 10), delete],
+      );
+    }
+    return Row(
+      children: [
+        Expanded(child: edit),
+        const SizedBox(width: 10),
+        delete,
+      ],
     );
   }
 }

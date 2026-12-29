@@ -48,14 +48,16 @@ class ShowInactiveAccountsToggle extends StatelessWidget {
                   color: showInactive ? colors.accent.acc : colors.text3,
                 ),
                 const SizedBox(width: 8),
-                Text(
-                  statusText,
-                  style: TextStyle(
-                    color: showInactive ? colors.accent.acc : colors.text,
-                    fontWeight: showInactive
-                        ? FontWeight.w600
-                        : FontWeight.w500,
-                    fontSize: 13,
+                Flexible(
+                  child: Text(
+                    statusText,
+                    style: TextStyle(
+                      color: showInactive ? colors.accent.acc : colors.text,
+                      fontWeight: showInactive
+                          ? FontWeight.w600
+                          : FontWeight.w500,
+                      fontSize: 13,
+                    ),
                   ),
                 ),
               ],

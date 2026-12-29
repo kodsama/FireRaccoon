@@ -54,6 +54,10 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
       .read(sharedPreferencesProvider)
       .getDouble(_cushionKey);
   AheadWhatIf? _whatIf;
+
+  /// The margin under the thumb, saved only once the slider is let go so one
+  /// drag is one undo entry.
+  double? _marginDraft;
   final _inclusionKey = GlobalKey();
 
   void _selectAccount(String? id) {
@@ -194,11 +198,14 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                   horizonEnd: prognosis.horizonEnd,
                 ),
                 whatIf: _whatIf,
-                marginPercent: settings.marginPercent,
+                marginPercent: _marginDraft ?? settings.marginPercent,
                 horizon: settings.horizon,
                 customHorizonDate: settings.customHorizonDate,
                 onAccountChanged: (id) => _selectAccount(id),
-                onMarginChanged: (value) {
+                onMarginChanged: (value) =>
+                    setState(() => _marginDraft = value),
+                onMarginChangeEnd: (value) {
+                  setState(() => _marginDraft = null);
                   final previous = settings.marginPercent;
                   final next = value.clamp(0, 50).toDouble();
                   ref
@@ -391,6 +398,7 @@ class _ChartPanel extends StatelessWidget {
   final DateTime? customHorizonDate;
   final ValueChanged<String?> onAccountChanged;
   final ValueChanged<double> onMarginChanged;
+  final ValueChanged<double> onMarginChangeEnd;
   final ValueChanged<PrognosisHorizon> onHorizonChanged;
   final ValueChanged<DateTime> onCustomDateChanged;
 
@@ -409,6 +417,7 @@ class _ChartPanel extends StatelessWidget {
     required this.customHorizonDate,
     required this.onAccountChanged,
     required this.onMarginChanged,
+    required this.onMarginChangeEnd,
     required this.onHorizonChanged,
     required this.onCustomDateChanged,
   });
@@ -494,6 +503,7 @@ class _ChartPanel extends StatelessWidget {
                 divisions: 10,
                 label: '${marginPercent.round()}%',
                 onChanged: onMarginChanged,
+                onChangeEnd: onMarginChangeEnd,
               ),
             ),
             const SizedBox(height: 4),

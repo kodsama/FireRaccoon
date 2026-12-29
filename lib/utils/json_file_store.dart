@@ -7,9 +7,6 @@ import 'json_file_store_stub.dart'
 Future<String> jsonStoreSupportPath(String fileName) =>
     store.jsonStoreSupportPath(fileName);
 
-Future<String> jsonStoreDocumentsPath(String fileName) =>
-    store.jsonStoreDocumentsPath(fileName);
-
 Future<bool> jsonStoreExists(String path) => store.jsonStoreExists(path);
 
 Future<String?> jsonStoreRead(String path) => store.jsonStoreRead(path);

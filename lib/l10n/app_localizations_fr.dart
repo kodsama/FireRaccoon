@@ -4839,6 +4839,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Remplace le contenu de cet appareil par un fichier exporté précédemment : personnes et leurs rôles, attribution et classification des comptes, mise en page, préférences, réglages de prévision, et connexion Firefly si le fichier en contient une.\n\nSupprime ensuite les clés d\'agent MCP dont le propriétaire n\'existe plus. Une clé créée avant la configuration des personnes appartient à « cet appareil » : importer des personnes la supprime, et tout agent qui l\'utilise cesse de fonctionner.\n\nNe restaure pas les photos de profil personnalisées ni le déverrouillage biométrique. La connexion par mot de passe reste désactivée sauf si le fichier contient des empreintes de mots de passe portables et que vous saisissez sa phrase secrète.';
 
   @override
+  String get importConnectionTitle => 'Est-ce votre serveur ?';
+
+  @override
+  String importConnectionMessage(String url) {
+    return 'Cette sauvegarde vient d\'une version plus ancienne, qui ne protégeait pas l\'adresse de connexion. Votre jeton Firefly III sera envoyé à :\n\n$url\n\nNe continuez que s\'il s\'agit de votre serveur.';
+  }
+
+  @override
   String get importSettingsConfirmTitle => 'Écraser les réglages ?';
 
   @override
@@ -6491,4 +6499,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get importStatementNothingNew =>
       'Chaque ligne de ce relevé est déjà dans Firefly.';
+
+  @override
+  String get accountDetails => 'Détails du compte';
 }

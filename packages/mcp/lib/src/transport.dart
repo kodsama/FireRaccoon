@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
@@ -62,70 +63,95 @@ Future<ServerSocket> serveTcp({
     // The sink reports a broken pipe here as well as at the write site; both
     // paths have to be dead ends or the isolate dies.
     client.done.catchError((Object _) => client.destroy());
-    AgentIdentity? identity;
-    McpServer? connectionServer;
-    const splitter = LineSplitter();
-    var buffer = '';
-    var tail = Future<void>.value();
-    utf8.decoder
-        .bind(client)
-        .listen(
-          (chunk) {
-            buffer += chunk;
-            final parts = buffer.split('\n');
-            buffer = parts.removeLast();
-            for (final raw in parts) {
-              for (final line in splitter.convert(raw)) {
-                if (line.trim().isEmpty) continue;
-                final captured = line;
-                tail = tail
-                    .then((_) async {
-                      if (identity == null) {
-                        final admission = await admitConnection(
-                          captured,
-                          authenticator,
-                        );
-                        if (admission.rejection != null) {
-                          client.writeln(jsonEncode(admission.rejection));
-                          return;
-                        }
-                        if (admission.silent) return;
-                        identity = admission.identity;
-                        connectionServer = server(
-                          admission.identity!,
-                          admission.agentKey!,
-                        );
-                        onLog?.call(
-                          'client authenticated as ${identity!.personName} '
-                          '(${identity!.role})',
-                        );
-                      }
-                      final response = await processLine(
-                        connectionServer!,
-                        captured,
-                        identity: identity,
-                      );
-                      if (response != null) {
-                        client.writeln(jsonEncode(response));
-                      }
-                      // A client that hangs up mid-exchange makes the next write
-                      // throw. Unhandled, that error escapes this chain and takes
-                      // the whole server down with one rude disconnect, so every
-                      // failure ends at this connection.
-                    })
-                    .catchError((Object error) {
-                      onLog?.call('dropping client after failure: $error');
-                      client.destroy();
-                    });
-              }
-            }
-          },
-          onDone: () => onLog?.call('client disconnected'),
-          onError: (Object _) => client.destroy(),
-          cancelOnError: true,
-        );
+    unawaited(_serveClient(client, server, authenticator, onLog));
   });
   return socket;
+}
+
+/// Longest message accepted from a connection that has not signed in, which has
+/// only an `initialize` to send.
+const int kMaxUnauthenticatedLine = 64 * 1024;
+
+/// Longest message accepted from an agent. A whole year of transactions written
+/// in one call stays well under it.
+const int kMaxLine = 16 * 1024 * 1024;
+
+/// Answers one connection until it closes.
+///
+/// A client that hangs up mid-exchange makes the next write throw. Unhandled,
+/// that error would take the whole server down with one rude disconnect, so
+/// every failure ends here, at this connection.
+Future<void> _serveClient(
+  Socket client,
+  McpServerForConnection server,
+  McpAuthenticator authenticator,
+  void Function(String message)? onLog,
+) async {
+  AgentIdentity? identity;
+  McpServer? connectionServer;
+  final lines = _boundedLines(
+    client,
+    () => identity == null ? kMaxUnauthenticatedLine : kMaxLine,
+  );
+  try {
+    await for (final line in lines) {
+      if (line.trim().isEmpty) continue;
+      if (identity == null) {
+        final admission = await admitConnection(line, authenticator);
+        if (admission.rejection != null) {
+          client.writeln(jsonEncode(admission.rejection));
+          continue;
+        }
+        if (admission.silent) continue;
+        identity = admission.identity;
+        connectionServer = server(admission.identity!, admission.agentKey!);
+        onLog?.call(
+          'client authenticated as ${identity!.personName} '
+          '(${identity.role})',
+        );
+      }
+      final response = await processLine(
+        connectionServer!,
+        line,
+        identity: identity,
+      );
+      if (response != null) client.writeln(jsonEncode(response));
+    }
+    onLog?.call('client disconnected');
+  } on Object catch (error) {
+    onLog?.call('dropping client after failure: $error');
+    client.destroy();
+  }
+}
+
+/// [source] split at newlines, failing once a line passes [limit].
+///
+/// Any local process can open the port, so what it may make this one hold in
+/// memory has to end somewhere. Read one line at a time, a client that sends
+/// faster than it is answered waits in the socket rather than here.
+Stream<String> _boundedLines(
+  Stream<Uint8List> source,
+  int Function() limit,
+) async* {
+  final pending = BytesBuilder(copy: false);
+  void hold(Uint8List bytes) {
+    pending.add(bytes);
+    if (pending.length > limit()) {
+      throw const FormatException('message too long');
+    }
+  }
+
+  await for (final chunk in source) {
+    var start = 0;
+    var end = chunk.indexOf(0x0a);
+    while (end >= 0) {
+      hold(Uint8List.sublistView(chunk, start, end));
+      yield utf8.decode(pending.takeBytes());
+      start = end + 1;
+      end = chunk.indexOf(0x0a, start);
+    }
+    hold(Uint8List.sublistView(chunk, start));
+  }
 }
 
 /// Outcome of vetting the first message on an unauthenticated connection.

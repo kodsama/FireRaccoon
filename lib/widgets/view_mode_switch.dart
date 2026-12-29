@@ -5,6 +5,9 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../l10n/app_localizations.dart';
 import '../providers/view_mode_provider.dart';
+import '../router/categories_tags_route.dart';
+import '../router/transactions_route.dart';
+import '../utils/layout_breakpoints.dart';
 import '../widgets/fun_decorated_surface.dart';
 
 /// Pages whose lists change with the view mode. Elsewhere the switcher would
@@ -18,8 +21,20 @@ const _viewModePages = [
   '/history',
 ];
 
-bool pageHonoursViewMode(String path) =>
-    _viewModePages.any((p) => path == p || path.startsWith('$p/'));
+bool pageHonoursViewMode(Uri uri, {required double width}) {
+  final path = uri.path;
+  if (!_viewModePages.any((p) => path == p || path.startsWith('$p/'))) {
+    return false;
+  }
+  // A phone's transaction list is always compact rows, and the categories
+  // table only changes where there is room for the panel beside it.
+  if (path == TransactionsRoute.path) return width >= kPhoneBreakpoint;
+  if (path == CategoriesTagsRoute.path) {
+    return CategoriesTagsRoute.tabFromUri(uri) == CategoriesTagsTab.tags ||
+        width >= kCategoriesSidePanelBreakpoint;
+  }
+  return true;
+}
 
 /// A widget that displays a dropdown menu to switch between view modes.
 /// The UI shows an icon and the label of the currently selected mode.

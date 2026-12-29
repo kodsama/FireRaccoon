@@ -7,7 +7,10 @@ class HistoryRoute {
   static const path = '/history';
 
   static String location({String? search, UndoActionType? type}) {
-    return RouteQuery.build(path, {'search': search, 'type': type?.name});
+    return RouteQuery.build(path, {
+      RouteQuery.searchKey: search,
+      'type': type?.name,
+    });
   }
 
   static String? searchFrom(GoRouterState state) =>

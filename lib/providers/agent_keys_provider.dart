@@ -29,16 +29,17 @@ class AgentKeyView {
     this.hasSecret = false,
   });
 
-  factory AgentKeyView.of(AgentKey key) => AgentKeyView(
-    id: key.id,
-    personId: key.personId,
-    label: key.label,
-    displayPrefix: key.displayPrefix,
-    createdAt: key.createdAt,
-    lastUsedAt: key.lastUsedAt,
-    revokedAt: key.revokedAt,
-    hasSecret: key.secret != null,
-  );
+  factory AgentKeyView.of(AgentKey key, {required bool mayReveal}) =>
+      AgentKeyView(
+        id: key.id,
+        personId: key.personId,
+        label: key.label,
+        displayPrefix: key.displayPrefix,
+        createdAt: key.createdAt,
+        lastUsedAt: key.lastUsedAt,
+        revokedAt: key.revokedAt,
+        hasSecret: mayReveal && key.secret != null,
+      );
 
   static AgentKeyView? fromPublicJson(Map<String, dynamic> json) {
     final id = json['id'] as String?;
@@ -129,8 +130,21 @@ class AgentKeysNotifier extends AsyncNotifier<List<AgentKeyView>> {
     ];
   }
 
-  List<AgentKeyView> _localViews() =>
-      _ordered([for (final key in _records) AgentKeyView.of(key)]);
+  List<AgentKeyView> _localViews() => _ordered([
+    for (final key in _records) AgentKeyView.of(key, mayReveal: _isOwner(key)),
+  ]);
+
+  /// The rules the backend applies in server mode: a secret is its owner's
+  /// alone, and ending a key takes its owner or an admin.
+  bool _isOwner(AgentKey key) {
+    final people = ref.read(peopleProvider);
+    return !people.isEnabled || key.personId == people.currentPerson?.id;
+  }
+
+  void _requireOwnerOrAdmin(AgentKey key) {
+    if (_isOwner(key) || ref.read(canManagePeopleProvider)) return;
+    throw StateError('Only its owner or an admin may change this key');
+  }
 
   /// Issues a key for the signed-in person and returns its secret, which stays
   /// readable afterwards through [revealSecret].
@@ -194,7 +208,7 @@ class AgentKeysNotifier extends AsyncNotifier<List<AgentKeyView>> {
       }
     }
     for (final key in _records) {
-      if (key.id == keyId) return key.secret;
+      if (key.id == keyId && _isOwner(key)) return key.secret;
     }
     return null;
   }
@@ -210,6 +224,7 @@ class AgentKeysNotifier extends AsyncNotifier<List<AgentKeyView>> {
       return;
     }
 
+    _records.where((key) => key.id == keyId).forEach(_requireOwnerOrAdmin);
     final now = DateTime.now().toUtc();
     _records = [
       for (final key in _records)
@@ -238,6 +253,7 @@ class AgentKeysNotifier extends AsyncNotifier<List<AgentKeyView>> {
 
     final match = _records.where((key) => key.id == keyId).firstOrNull;
     if (match == null) return;
+    _requireOwnerOrAdmin(match);
     if (match.isActive) {
       throw StateError('Revoke the key before forgetting it');
     }

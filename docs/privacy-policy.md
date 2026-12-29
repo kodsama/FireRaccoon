@@ -47,7 +47,12 @@ check passed.
 
 **Backups.** Backups you take are written to your device, or to the backups
 folder of a FireRaccoon server you run, and can be sealed with a password. They
-are not uploaded anywhere by FireRaccoon.
+are not uploaded anywhere by FireRaccoon. On Android the app keeps its data out of
+Google's cloud backup.
+
+**Profile photos.** On a phone you pick one with the system's photo picker, so
+FireRaccoon sees only the photo you choose. It stays on your device, or on the
+FireRaccoon server you run.
 
 **Bank statements.** A statement file you import is read on your device to
 match its rows against Firefly III. The matched transactions are written to

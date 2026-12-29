@@ -1,5 +1,6 @@
 import '../models/account.dart';
 import '../models/transaction.dart';
+import 'date_range.dart';
 import 'money.dart';
 import 'transaction_filters.dart';
 import 'transaction_grouping.dart';
@@ -177,8 +178,8 @@ List<Transaction> transactionsForReconciliationView({
   required DateTime endDate,
   int bufferDays = 7,
 }) {
-  final bufferedStart = startDate.subtract(Duration(days: bufferDays));
-  final bufferedEnd = endDate.add(Duration(days: bufferDays));
+  final bufferedStart = addCalendarDays(startDate, -bufferDays);
+  final bufferedEnd = addCalendarDays(endDate, bufferDays);
   final visible = transactions
       .where(
         (transaction) => transactionAffectsAccount(transaction, accountName),

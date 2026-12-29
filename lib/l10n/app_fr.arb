@@ -2299,6 +2299,8 @@
   "exportSettingsDescription": "Enregistre les personnes et leurs rôles, l'attribution et la classification des comptes, la mise en page, les préférences, les réglages de prévision et l'URL de Firefly dans un fichier JSON.\n\nNon inclus : les clés d'agent MCP, qui ne quittent jamais cet appareil ; vos données Firefly elles-mêmes (comptes, transactions, budgets), qui restent dans Firefly III ; les photos de profil personnalisées ; et le déverrouillage biométrique. Le jeton d'API Firefly et les empreintes de mots de passe ne sont inclus que si vous définissez une phrase secrète de sauvegarde, qui les chiffre.",
   "importSettings": "Importer les réglages",
   "importSettingsDescription": "Remplace le contenu de cet appareil par un fichier exporté précédemment : personnes et leurs rôles, attribution et classification des comptes, mise en page, préférences, réglages de prévision, et connexion Firefly si le fichier en contient une.\n\nSupprime ensuite les clés d'agent MCP dont le propriétaire n'existe plus. Une clé créée avant la configuration des personnes appartient à « cet appareil » : importer des personnes la supprime, et tout agent qui l'utilise cesse de fonctionner.\n\nNe restaure pas les photos de profil personnalisées ni le déverrouillage biométrique. La connexion par mot de passe reste désactivée sauf si le fichier contient des empreintes de mots de passe portables et que vous saisissez sa phrase secrète.",
+  "importConnectionTitle": "Est-ce votre serveur ?",
+  "importConnectionMessage": "Cette sauvegarde vient d'une version plus ancienne, qui ne protégeait pas l'adresse de connexion. Votre jeton Firefly III sera envoyé à :\n\n{url}\n\nNe continuez que s'il s'agit de votre serveur.",
   "importSettingsConfirmTitle": "Écraser les réglages ?",
   "importSettingsConfirmMessage": "REMPLACÉ sur cet appareil :\n• Les personnes, leurs rôles et l'attribution des comptes\n• La classification des comptes\n• La mise en page : menu latéral, colonnes, mode d'affichage, densité des lignes\n• Thème, langue, période du tableau de bord, taille de page, jours d'avance d'écriture, limite d'annulation\n• Les réglages de prévision\n• La connexion Firefly, si le fichier en contient une\n\nSUPPRIMÉ :\n• Les clés d'agent MCP dont le propriétaire n'existe plus. Une clé créée avant la configuration des personnes appartient à « cet appareil » et sera supprimée : tout agent qui l'utilise cesse de fonctionner et a besoin d'une nouvelle clé.\n\nNON RESTAURÉ :\n• Les photos de profil personnalisées et le déverrouillage biométrique\n• La connexion par mot de passe, sauf si le fichier contient des empreintes de mots de passe portables et que vous saisissez sa phrase secrète",
   "backupPassphraseExportTitle": "Protéger la sauvegarde",
@@ -3120,5 +3122,6 @@
   "importStatementAddNew": "Ajouter {count}",
   "importStatementAdded": "{count} transactions ajoutées.",
   "importStatementStopped": "Arrêté après {added} transactions : {error}",
-  "importStatementNothingNew": "Chaque ligne de ce relevé est déjà dans Firefly."
+  "importStatementNothingNew": "Chaque ligne de ce relevé est déjà dans Firefly.",
+  "accountDetails": "Détails du compte"
 }

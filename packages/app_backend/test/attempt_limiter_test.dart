@@ -71,6 +71,23 @@ void main() {
       expect(limiter.retryAfter('b', now: start), isNull);
     });
 
+    test('names made up by a caller are forgotten again', () {
+      final limiter = AttemptLimiter(
+        maxAttempts: 5,
+        lockout: const Duration(minutes: 15),
+        window: const Duration(minutes: 15),
+      );
+      final start = DateTime.utc(2026, 12, 1);
+      for (var i = 0; i < 1000; i++) {
+        limiter.recordFailure('peer|$i', now: start);
+      }
+      limiter.recordFailure(
+        'peer|later',
+        now: start.add(const Duration(minutes: 16)),
+      );
+      expect(limiter.trackedIdentities, 1);
+    });
+
     test('a success clears the failures behind it', () {
       final limiter = AttemptLimiter(
         maxAttempts: 2,

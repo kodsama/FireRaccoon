@@ -49,7 +49,7 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.text('Weekly shop'), findsOneWidget);
-    expect(find.text('Groceries'), findsOneWidget);
+    expect(find.textContaining(' · Groceries'), findsOneWidget);
     expect(find.text('Unreconciled'), findsOneWidget);
   });
 

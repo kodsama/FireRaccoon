@@ -233,16 +233,16 @@ SafeToSpend computeSafeToSpend({
       break;
     }
   }
-  final end = until ?? today.add(Duration(days: horizonDays));
+  final end = until ?? addCalendarDays(today, horizonDays);
   final committed = -dated
       .where((e) => e.value < 0 && e.key.$1.isBefore(end))
       .fold(0.0, (sum, e) => sum + e.value);
-  final days = end.difference(today).inDays;
+  final days = calendarDaysBetween(today, end);
   final free = balance - committed;
   final untilIncome = days > 0 && free > 0 ? free / days : 0.0;
   // Fixed costs are what the forecast dates over the month ahead, whether or
   // not income lands first: they are the commitments that come with income.
-  final horizonEnd = today.add(Duration(days: horizonDays));
+  final horizonEnd = addCalendarDays(today, horizonDays);
   final fixedOutflows = -dated
       .where((e) => e.value < 0 && e.key.$1.isBefore(horizonEnd))
       .fold(0.0, (sum, e) => sum + e.value);

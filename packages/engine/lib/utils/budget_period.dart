@@ -70,7 +70,7 @@ int countBudgetPeriodsInRange({
   final end = viewingRange.end;
   if (start == null || end == null) return 1;
 
-  final days = end.difference(start).inDays;
+  final days = calendarDaysBetween(start, end);
   if (days <= 0) return 1;
 
   return switch (budgetPeriod) {
@@ -125,15 +125,12 @@ DateRangeBounds _calendarPeriodAround(
   return switch (budgetPeriod) {
     AutoBudgetPeriod.daily => DateRangeBounds(
       start: day,
-      end: day.add(const Duration(days: 1)),
+      end: addCalendarDays(day, 1),
     ),
     // Monday to Monday, which is what a week means to a ledger kept in Europe.
     AutoBudgetPeriod.weekly => () {
-      final monday = day.subtract(Duration(days: day.weekday - 1));
-      return DateRangeBounds(
-        start: monday,
-        end: monday.add(const Duration(days: 7)),
-      );
+      final monday = addCalendarDays(day, 1 - day.weekday);
+      return DateRangeBounds(start: monday, end: addCalendarDays(monday, 7));
     }(),
     AutoBudgetPeriod.monthly => DateRangeBounds(
       start: DateTime(day.year, day.month, 1),
@@ -322,8 +319,8 @@ BudgetPace budgetPace({
   // A pace only means something while the period is under way. A past or
   // future period has no days to project from, so it shows its figures alone.
   final underway = !today.isBefore(start) && today.isBefore(end);
-  final totalDays = end.difference(start).inDays;
-  final gone = today.difference(start).inDays.clamp(0, totalDays);
+  final totalDays = calendarDaysBetween(start, end);
+  final gone = calendarDaysBetween(start, today).clamp(0, totalDays);
   final elapsed = !underway
       ? null
       : totalDays == 0

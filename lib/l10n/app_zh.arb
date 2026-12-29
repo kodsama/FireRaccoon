@@ -838,7 +838,7 @@
   "toAccount": "转到",
   "payee": "收款人",
   "savingNotSupported": "只读模式下不支持保存。",
-  "transactionDateCategory": "日期 / 类别",
+  "transactionDateCategory": "{category} · {date}",
   "@transactionDateCategory": {
     "placeholders": {
       "category": {
@@ -2299,6 +2299,8 @@
   "exportSettingsDescription": "将成员及其角色、账户分配和分类、布局、偏好设置、预测设置和 Firefly 网址保存为 JSON 文件。\n\n不包含：MCP 代理密钥，它们不会离开此设备；Firefly 数据本身（账户、交易、预算），保留在 Firefly III 中；自定义头像；以及生物识别解锁。Firefly API 令牌和密码哈希仅在您设置备份口令（用于加密）时才会包含。",
   "importSettings": "导入设置",
   "importSettingsDescription": "用之前导出的文件替换此设备上的内容：成员及其角色、账户分配和分类、布局、偏好设置、预测设置，以及文件中包含的 Firefly 连接。\n\n之后会删除所有者已不存在的 MCP 代理密钥。在设置成员之前创建的密钥属于“此设备”，因此导入成员会将其移除，使用它的代理将停止工作。\n\n不会恢复自定义头像和生物识别解锁。除非文件带有可移植的密码哈希且您输入其口令，否则密码登录保持关闭。",
+  "importConnectionTitle": "这是您的服务器吗？",
+  "importConnectionMessage": "此备份由旧版本创建，当时未保护所连接的地址。您的 Firefly III 令牌将发送到：\n\n{url}\n\n仅当这是您的服务器时才继续。",
   "importSettingsConfirmTitle": "覆盖设置？",
   "importSettingsConfirmMessage": "此设备上将被替换：\n• 成员、其角色和账户分配\n• 账户分类\n• 布局：侧边菜单、列、视图模式、行密度\n• 主题、语言、仪表盘周期、页面大小、提前写入天数、撤销上限\n• 预测设置\n• Firefly 连接（如果文件中包含）\n\n将被删除：\n• 所有者已不存在的 MCP 代理密钥。在设置成员之前创建的密钥属于“此设备”，将被移除，使用它的代理将停止工作并需要新密钥。\n\n不会恢复：\n• 自定义头像和生物识别解锁\n• 密码登录，除非文件带有可移植的密码哈希且您输入其口令",
   "backupPassphraseExportTitle": "保护备份",
@@ -3120,5 +3122,6 @@
   "importStatementAddNew": "添加 {count} 笔",
   "importStatementAdded": "已添加 {count} 笔交易。",
   "importStatementStopped": "在 {added} 笔之后停止：{error}",
-  "importStatementNothingNew": "此对账单的每一行都已在 Firefly 中。"
+  "importStatementNothingNew": "此对账单的每一行都已在 Firefly 中。",
+  "accountDetails": "账户详情"
 }

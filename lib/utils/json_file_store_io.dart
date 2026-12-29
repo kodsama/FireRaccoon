@@ -8,11 +8,6 @@ Future<String> jsonStoreSupportPath(String fileName) async {
   return '${dir.path}/$fileName';
 }
 
-Future<String> jsonStoreDocumentsPath(String fileName) async {
-  final dir = await getApplicationDocumentsDirectory();
-  return '${dir.path}/$fileName';
-}
-
 Future<bool> jsonStoreExists(String path) async => File(path).exists();
 
 Future<String?> jsonStoreRead(String path) async {

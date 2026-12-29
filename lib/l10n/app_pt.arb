@@ -2299,6 +2299,8 @@
   "exportSettingsDescription": "Guarda as pessoas e as suas funções, atribuições e classificações de contas, disposição, preferências, definições de prognóstico e o URL do Firefly num ficheiro JSON.\n\nFicam de fora: as chaves de agente MCP, que nunca saem deste dispositivo; os seus dados do Firefly (contas, transações, orçamentos), que ficam no Firefly III; as fotos de perfil personalizadas; e o desbloqueio biométrico. O token da API do Firefly e os hashes das senhas só são incluídos se definir uma frase-passe de cópia, que os cifra.",
   "importSettings": "Importar definições",
   "importSettingsDescription": "Substitui o que está neste dispositivo por um ficheiro exportado anteriormente: pessoas e as suas funções, atribuições e classificações de contas, disposição, preferências, definições de prognóstico e a ligação ao Firefly, se o ficheiro tiver uma.\n\nDepois, elimina as chaves de agente MCP cujo dono já não exista. Uma chave criada antes de as Pessoas serem configuradas pertence a \"este dispositivo\", por isso importar pessoas remove-a e qualquer agente que a use deixa de funcionar.\n\nNão restaura fotos de perfil personalizadas nem o desbloqueio biométrico. O início de sessão com senha fica desativado, a menos que o ficheiro traga hashes de senha portáteis e introduza a respetiva frase-passe.",
+  "importConnectionTitle": "Este é o seu servidor?",
+  "importConnectionMessage": "Esta cópia foi feita por uma versão mais antiga, que não protegia o endereço a que se liga. O seu token do Firefly III será enviado para:\n\n{url}\n\nContinue apenas se for o seu servidor.",
   "importSettingsConfirmTitle": "Substituir definições?",
   "importSettingsConfirmMessage": "SUBSTITUÍDO neste dispositivo:\n• Pessoas, as suas funções e atribuições de contas\n• Classificações de contas\n• Disposição: menu lateral, colunas, modo de vista, densidade das linhas\n• Tema, idioma, período do painel, tamanho da página, dias de escrita antecipada, limite de anulações\n• Definições de prognóstico\n• A ligação ao Firefly, se o ficheiro tiver uma\n\nELIMINADO:\n• Chaves de agente MCP cujo dono já não exista depois. Uma chave criada antes de as Pessoas serem configuradas pertence a \"este dispositivo\" e será removida, por isso qualquer agente que a use deixa de funcionar e precisa de uma chave nova.\n\nNÃO RESTAURADO:\n• Fotos de perfil personalizadas e desbloqueio biométrico\n• Início de sessão com senha, a menos que o ficheiro traga hashes de senha portáteis e introduza a respetiva frase-passe",
   "backupPassphraseExportTitle": "Proteger cópia",
@@ -3120,5 +3122,6 @@
   "importStatementAddNew": "Adicionar {count} novas",
   "importStatementAdded": "{count} transações adicionadas.",
   "importStatementStopped": "Interrompido após {added} transações: {error}",
-  "importStatementNothingNew": "Todas as linhas deste extrato já estão no Firefly."
+  "importStatementNothingNew": "Todas as linhas deste extrato já estão no Firefly.",
+  "accountDetails": "Detalhes da conta"
 }

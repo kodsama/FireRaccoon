@@ -23,22 +23,21 @@ final globalSearchTermsProvider = Provider<List<String>>((ref) {
   );
 });
 
-final contextualSearchTermsProvider = Provider.family<List<String>, String>((
-  ref,
-  location,
-) {
-  return AutocompleteSuggestions.contextualSearchTerms(
-    location: location,
-    accounts: ref.watch(accountsProvider).value ?? const [],
-    transactions: ref.watch(transactionsProvider).value ?? const [],
-    budgets: ref.watch(budgetsProvider).value ?? const [],
-    categories: ref.watch(categoriesProvider).value ?? const [],
-    tags: ref.watch(tagsProvider).value ?? const [],
-    bills: ref.watch(billsProvider).value ?? const [],
-    piggyBanks: ref.watch(piggyBanksProvider).value ?? const [],
-    recurrences: ref.watch(recurrencesProvider).value ?? const [],
-  );
-});
+/// Keyed on the route path alone, so typing a query does not rescan the ledger.
+final contextualSearchTermsProvider = Provider.autoDispose
+    .family<List<String>, String>((ref, path) {
+      return AutocompleteSuggestions.contextualSearchTerms(
+        location: path,
+        accounts: ref.watch(accountsProvider).value ?? const [],
+        transactions: ref.watch(transactionsProvider).value ?? const [],
+        budgets: ref.watch(budgetsProvider).value ?? const [],
+        categories: ref.watch(categoriesProvider).value ?? const [],
+        tags: ref.watch(tagsProvider).value ?? const [],
+        bills: ref.watch(billsProvider).value ?? const [],
+        piggyBanks: ref.watch(piggyBanksProvider).value ?? const [],
+        recurrences: ref.watch(recurrencesProvider).value ?? const [],
+      );
+    });
 
 final transactionDescriptionSuggestionsProvider = Provider<List<String>>((ref) {
   return AutocompleteSuggestions.transactionDescriptions(

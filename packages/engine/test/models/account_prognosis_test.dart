@@ -209,6 +209,57 @@ void main() {
     });
   });
 
+  group('AccountPrognosis.snapshotOn', () {
+    AccountPrognosis withTimeline(List<PrognosisBalancePoint> timeline) =>
+        AccountPrognosis(
+          accountId: '1',
+          accountName: 'Checking',
+          accountType: 'asset',
+          currencySymbol: '€',
+          currentBalance: 1000,
+          endOfMonth: snapshot,
+          endOfNextMonth: snapshot,
+          milestones: const {},
+          showWarning: false,
+          events: const [],
+          timeline: timeline,
+        );
+
+    PrognosisBalancePoint point(DateTime date, double expected) =>
+        PrognosisBalancePoint(
+          date: date,
+          expected: expected,
+          pessimistic: expected - 10,
+          optimistic: expected + 10,
+        );
+
+    test('answers the last point on or before the date', () {
+      final prognosis = withTimeline([
+        point(DateTime(2026, 7, 1), 100),
+        point(DateTime(2026, 7, 10), 200),
+        point(DateTime(2026, 7, 20), 300),
+      ]);
+
+      expect(prognosis.snapshotOn(DateTime(2026, 6, 30)).expected, 1000);
+      expect(prognosis.snapshotOn(DateTime(2026, 7, 1)).expected, 100);
+      expect(prognosis.snapshotOn(DateTime(2026, 7, 9, 23)).expected, 100);
+      expect(prognosis.snapshotOn(DateTime(2026, 7, 10, 15)).expected, 200);
+      expect(prognosis.snapshotOn(DateTime(2026, 7, 20)).expected, 300);
+      expect(prognosis.snapshotOn(DateTime(2026, 8, 5)).expected, 300);
+      expect(prognosis.snapshotOn(DateTime(2026, 7, 10)).pessimistic, 190);
+    });
+
+    test('a single point and an empty timeline both answer', () {
+      final single = withTimeline([point(DateTime(2026, 7, 1), 100)]);
+      expect(single.snapshotOn(DateTime(2026, 6, 1)).expected, 1000);
+      expect(single.snapshotOn(DateTime(2026, 7, 1)).expected, 100);
+      expect(single.snapshotOn(DateTime(2026, 9, 1)).expected, 100);
+
+      final empty = withTimeline(const []);
+      expect(empty.snapshotOn(DateTime(2026, 7, 1)).expected, 1000);
+    });
+  });
+
   group('PrognosisInclusionOptions', () {
     test('copyWith toggles inclusion flags', () {
       const base = PrognosisInclusionOptions();

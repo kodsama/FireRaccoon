@@ -7,23 +7,17 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:confetti/confetti.dart';
 
 import '../theme/app_theme.dart';
-import '../providers/firefly_connection_provider.dart';
 import '../providers/theme_provider.dart';
 import '../providers/undo_history_provider.dart';
 import '../fun_modes/fun_mode.dart';
-import '../providers/data_providers.dart';
 import '../providers/firefly_data_refresh.dart';
 import '../providers/firefly_live_refresh_provider.dart';
 import '../providers/suggestion_providers.dart';
-import '../providers/dashboard_stats_providers.dart';
 import '../providers/transactions_warmup_provider.dart';
 import '../providers/write_ahead_provider.dart';
 import '../l10n/l10n_extensions.dart';
-import '../utils/locale_formatting.dart';
-import '../providers/auth_provider.dart';
 import '../utils/app_feedback.dart';
 import '../widgets/firefly_refresh_button.dart';
-import '../widgets/insecure_connection_notice.dart';
 import '../widgets/view_mode_switch.dart';
 import '../widgets/person_selector_widget.dart';
 import '../widgets/fun_decorated_surface.dart';
@@ -34,12 +28,14 @@ import '../models/side_menu_config.dart';
 import '../providers/phone_tab_pin_provider.dart';
 import '../providers/side_menu_config_provider.dart';
 import '../providers/stats_layout_provider.dart';
+import '../providers/people_providers.dart';
 import '../router/budgets_route.dart';
 import '../router/dashboard_route.dart';
 import '../router/stats_route.dart';
 import '../router/transactions_route.dart';
 import '../router/wealth_route.dart';
 import '../widgets/period_selector.dart';
+import '../widgets/sidebar_footer.dart';
 import '../router/route_query.dart';
 import '../utils/layout_breakpoints.dart';
 import 'more_screen.dart';
@@ -300,7 +296,10 @@ class _PhoneTabBar extends ConsumerWidget {
     final path = GoRouterState.of(context).uri.path;
     final primary = Theme.of(context).colorScheme.primary;
     final fun = context.funL10n(ref.watch(themeProvider).isRaccoonMode);
-    final pinned = phoneDestinationById(ref.watch(phoneTabPinProvider))!;
+    final pinned = pinnedPhoneDestination(
+      phoneDestinationsFor(ref.watch(sideMenuConfigProvider)),
+      ref.watch(phoneTabPinProvider),
+    );
 
     Widget tab(String label, IconData icon, VoidCallback onTap, bool active) {
       final fg = active
@@ -443,24 +442,8 @@ class _Sidebar extends ConsumerWidget {
     // accent text, which reads at every accent instead of white on a mid tone.
     final activeFg = colors.isDark ? colors.text : colors.accent.deep;
     final fun = context.funL10n(ref.watch(themeProvider).isRaccoonMode);
-    final format = ref.watch(localeFormattingProvider);
     final String path = GoRouterState.of(context).uri.path;
     final isExpanded = inDrawer || ref.watch(sidebarExpandedProvider);
-    final connectionStatus = ref.watch(fireflyConnectionProvider);
-    final connectionLabel = switch (connectionStatus) {
-      FireflyConnectionStatus.connected => l10n.fireflyConnected,
-      FireflyConnectionStatus.checking => l10n.fireflyConnectionChecking,
-      _ => l10n.fireflyDisconnected,
-    };
-    final serverUrl = ref.watch(authProvider).serverUrl;
-    final connectionColor = switch (connectionStatus) {
-      FireflyConnectionStatus.connected => colors.text3,
-      FireflyConnectionStatus.checking => colors.text3,
-      _ => colors.danger,
-    };
-    final accountsAsync = ref.watch(accountsProvider);
-    final currencyAsync = ref.watch(primaryCurrencyProvider);
-    final userAsync = ref.watch(currentUserProvider);
     final expandedGroups = ref.watch(expandedSidebarGroupsProvider);
 
     final sideMenuConfig = ref.watch(sideMenuConfigProvider);
@@ -936,181 +919,13 @@ class _Sidebar extends ConsumerWidget {
               ),
             ),
           ),
-          // Net worth mini-card
           if (isExpanded)
-            accountsAsync.when(
-              data: (accounts) {
-                final netWorth = ref.watch(netWorthBreakdownProvider);
-                final currency = currencyAsync.value?.symbol ?? '€';
-                return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: FunDecoratedSurface(
-                    decorationKey: 'sidebar-net-worth',
-                    borderRadius: BorderRadius.circular(14),
-                    child: Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: colors.surface2,
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            fun.netWorth,
-                            style: TextStyle(
-                              fontFamily: AppTypography.headingFont,
-                              fontSize: 12,
-                              color: colors.text2,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            format.formatMoney(netWorth.netWorth, currency),
-                            style: TextStyle(
-                              fontFamily: AppTypography.figureFont,
-                              fontSize: 16,
-                              color: colors.text,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          _SidebarNetWorthLine(
-                            label: l10n.filterAssetsShort,
-                            value: format.formatMoney(
-                              netWorth.assets,
-                              currency,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          _SidebarNetWorthLine(
-                            label: l10n.filterLiabilitiesShort,
-                            value: format.formatMoney(
-                              netWorth.liabilities,
-                              currency,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                );
-              },
-              loading: () => const SizedBox(),
-              error: (e, st) => const SizedBox(),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: SidebarNetWorthCard(),
             ),
           const SizedBox(height: 12),
-          // Profile row button (Settings)
-          Tooltip(
-            message: l10n.tooltipOpenSettings,
-            child: InkWell(
-              onTap: () => context.go('/settings'),
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: isExpanded ? 16 : 0,
-                  vertical: 12,
-                ),
-                child: Row(
-                  mainAxisAlignment: isExpanded
-                      ? MainAxisAlignment.start
-                      : MainAxisAlignment.center,
-                  children: [
-                    Container(
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.primary,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Center(
-                        child: Text(
-                          userAsync.value?.displayName.isNotEmpty == true
-                              ? userAsync.value!.displayName[0].toUpperCase()
-                              : 'F',
-                          style: TextStyle(
-                            fontFamily: AppTypography.headingFont,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                    ),
-                    if (isExpanded) ...[
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            userAsync.when(
-                              loading: () => Text(
-                                l10n.loading,
-                                style: TextStyle(
-                                  fontFamily: AppTypography.headingFont,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 13,
-                                  color: colors.text,
-                                ),
-                              ),
-                              error: (e, st) => Text(
-                                l10n.fireflyUser,
-                                style: TextStyle(
-                                  fontFamily: AppTypography.headingFont,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 13,
-                                  color: colors.text,
-                                ),
-                              ),
-                              data: (user) => Text(
-                                user.displayName,
-                                style: TextStyle(
-                                  fontFamily: AppTypography.headingFont,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 13,
-                                  color: colors.text,
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                // Flexible so a long status never pushes the
-                                // lock off the edge: the lock is the part that
-                                // has to stay visible.
-                                Flexible(
-                                  child: Text(
-                                    connectionLabel,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontFamily: AppTypography.headingFont,
-                                      fontSize: 11,
-                                      color: connectionColor,
-                                    ),
-                                  ),
-                                ),
-                                // Only once there is a server to describe.
-                                // Before that the lock would be answering a
-                                // question nobody has asked yet.
-                                if (serverUrl.isNotEmpty) ...[
-                                  const SizedBox(width: 5),
-                                  TransportLockIcon(url: serverUrl),
-                                ],
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                      Icon(
-                        LucideIcons.settings,
-                        size: 18,
-                        color: path == '/settings' ? activeFg : colors.text2,
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ),
-          ),
+          SidebarProfileRow(isExpanded: isExpanded),
           const SizedBox(height: 16),
         ],
       ),
@@ -1139,41 +954,6 @@ const _periodRoutes = {
   StatsRoute.path,
   WealthRoute.path,
 };
-
-class _SidebarNetWorthLine extends StatelessWidget {
-  final String label;
-  final String value;
-
-  const _SidebarNetWorthLine({required this.label, required this.value});
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Row(
-      children: [
-        Expanded(
-          child: Text(
-            label,
-            style: TextStyle(
-              fontFamily: AppTypography.headingFont,
-              fontSize: 10,
-              color: colors.text2,
-            ),
-          ),
-        ),
-        Text(
-          value,
-          style: TextStyle(
-            fontFamily: AppTypography.figureFont,
-            fontSize: 11,
-            color: colors.text,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
-    );
-  }
-}
 
 class _HeaderState extends ConsumerState<_Header> {
   late final TextEditingController _searchController;
@@ -1218,8 +998,9 @@ class _HeaderState extends ConsumerState<_Header> {
     final showPeriod = _periodRoutes.contains(uri.path);
     final wideHeader = MediaQuery.sizeOf(context).width >= 1100;
     final query = RouteQuery.searchFrom(uri) ?? '';
+    final canWrite = ref.watch(canWriteFinancialDataProvider);
     final searchSuggestions = ref.watch(
-      contextualSearchTermsProvider(location),
+      contextualSearchTermsProvider(uri.path),
     );
 
     String contextualHintSubtitle = l10n.searchHintSubtitle;
@@ -1383,7 +1164,8 @@ class _HeaderState extends ConsumerState<_Header> {
                 Tooltip(
                   message: l10n.tooltipUndo,
                   child: IconButton(
-                    onPressed: ref.watch(undoHistoryProvider).canUndo
+                    onPressed:
+                        canWrite && ref.watch(undoHistoryProvider).canUndo
                         ? () => ref.read(undoHistoryProvider.notifier).undo()
                         : null,
                     icon: Icon(
@@ -1397,7 +1179,8 @@ class _HeaderState extends ConsumerState<_Header> {
                 Tooltip(
                   message: l10n.tooltipRedo,
                   child: IconButton(
-                    onPressed: ref.watch(undoHistoryProvider).canRedo
+                    onPressed:
+                        canWrite && ref.watch(undoHistoryProvider).canRedo
                         ? () => ref.read(undoHistoryProvider.notifier).redo()
                         : null,
                     icon: Icon(
@@ -1416,7 +1199,10 @@ class _HeaderState extends ConsumerState<_Header> {
                       .uri
                       .queryParameters['account'],
                 ),
-                if (pageHonoursViewMode(GoRouterState.of(context).uri.path))
+                if (pageHonoursViewMode(
+                  GoRouterState.of(context).uri,
+                  width: MediaQuery.sizeOf(context).width,
+                ))
                   ViewModeSwitcher(showLabel: wideHeader),
               ],
             ),
@@ -1495,7 +1281,7 @@ class _HeaderState extends ConsumerState<_Header> {
               Tooltip(
                 message: l10n.tooltipUndo,
                 child: IconButton(
-                  onPressed: ref.watch(undoHistoryProvider).canUndo
+                  onPressed: canWrite && ref.watch(undoHistoryProvider).canUndo
                       ? () => ref.read(undoHistoryProvider.notifier).undo()
                       : null,
                   icon: Icon(LucideIcons.undo2, size: 20, color: colors.text2),
@@ -1505,7 +1291,7 @@ class _HeaderState extends ConsumerState<_Header> {
               Tooltip(
                 message: l10n.tooltipRedo,
                 child: IconButton(
-                  onPressed: ref.watch(undoHistoryProvider).canRedo
+                  onPressed: canWrite && ref.watch(undoHistoryProvider).canRedo
                       ? () => ref.read(undoHistoryProvider.notifier).redo()
                       : null,
                   icon: Icon(LucideIcons.redo2, size: 20, color: colors.text2),
@@ -1520,7 +1306,10 @@ class _HeaderState extends ConsumerState<_Header> {
                     .uri
                     .queryParameters['account'],
               ),
-              if (pageHonoursViewMode(GoRouterState.of(context).uri.path))
+              if (pageHonoursViewMode(
+                GoRouterState.of(context).uri,
+                width: MediaQuery.sizeOf(context).width,
+              ))
                 ViewModeSwitcher(showLabel: width >= 1300),
             ],
           ),

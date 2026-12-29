@@ -376,6 +376,8 @@ class BackupService {
   final FireflyService _api;
   final BackupStore _store;
 
+  static const _manifestReadsAtOnce = 6;
+
   /// How many times a new backup's password is derived. Tests lower it: at
   /// the real count under coverage a single derivation takes minutes, which
   /// timed the gate out on a busy machine.
@@ -502,10 +504,13 @@ class BackupService {
   /// local time, so a backup taken at 00:30+02:00 would otherwise come out ahead
   /// of one taken half an hour earlier at 23:30+01:00.
   Future<List<BackupManifest>> list() async {
+    final ids = await _store.listBackupIds();
     final manifests = <BackupManifest>[];
-    for (final id in await _store.listBackupIds()) {
-      final manifest = await read(id);
-      if (manifest != null) manifests.add(manifest);
+    for (var start = 0; start < ids.length; start += _manifestReadsAtOnce) {
+      final found = await Future.wait([
+        for (final id in ids.skip(start).take(_manifestReadsAtOnce)) read(id),
+      ]);
+      manifests.addAll(found.nonNulls);
     }
     manifests.sort((a, b) => b.takenAt.compareTo(a.takenAt));
     return manifests;
@@ -556,8 +561,27 @@ class BackupService {
   }) async {
     final bytes = await _store.get(backupId, fileName);
     if (bytes == null) return null;
-    if (!isSealedBackupFile(bytes)) return utf8.decode(bytes);
     final manifest = await read(backupId);
+    if (!isSealedBackupFile(bytes)) {
+      // A part of a sealed backup stored in the clear was put there after it
+      // was sealed, and nothing vouches for it.
+      if (manifest?.seal != null) {
+        throw BackupPasswordException(
+          '$fileName is not sealed, but this backup is, so it is not trusted.',
+        );
+      }
+      return utf8.decode(bytes);
+    }
+    final cipher = await _cipherFor(manifest, password);
+    return utf8.decode(await cipher.open(fileName, bytes));
+  }
+
+  /// The key a sealed part opens with. Derived from the password, which is the
+  /// slow step, so a caller reading several parts derives it once.
+  Future<BackupCipher> _cipherFor(
+    BackupManifest? manifest,
+    String? password,
+  ) async {
     final seal = manifest?.seal;
     if (seal == null) {
       throw const BackupPasswordException(
@@ -568,8 +592,7 @@ class BackupService {
     if (password == null || password.isEmpty) {
       throw const BackupPasswordException('This backup is password protected.');
     }
-    final cipher = await BackupCipher.derive(password, seal);
-    return utf8.decode(await cipher.open(fileName, bytes));
+    return BackupCipher.derive(password, seal);
   }
 
   Future<void> delete(String backupId) => _store.deleteBackup(backupId);
@@ -625,6 +648,8 @@ class BackupService {
     final problems = <String>[];
     final neverWritten = <String>[];
     var readable = 0;
+    // Derived at most once, by the first sealed part, and then used for the rest.
+    BackupCipher? cipher;
     for (final entry in manifest.entries) {
       if (!entry.ok) {
         neverWritten.add('${entry.name}: ${entry.error}');
@@ -648,12 +673,17 @@ class BackupService {
         continue;
       }
       if (!isSealedBackupFile(bytes)) {
-        readable++;
+        if (manifest.seal != null) {
+          problems.add('${entry.name} is not sealed, but this backup is');
+        } else {
+          readable++;
+        }
         continue;
       }
       // Sealed: the only way to know it opens is to open it.
       try {
-        await file(backupId, entry.name, password: password);
+        cipher ??= await _cipherFor(manifest, password);
+        await cipher.open(entry.name, bytes);
         readable++;
       } on BackupPasswordException catch (error) {
         problems.add('${entry.name} would not open: ${error.message}');

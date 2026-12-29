@@ -431,4 +431,50 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(tester.getTopLeft(card).dx, lessThan(390 - 16));
   });
+
+  testWidgets('the search field keeps its caret and follows the route', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const HistoryScreen(),
+        initialLocation: HistoryRoute.location(),
+        extraRoutes: [
+          GoRoute(
+            path: HistoryRoute.path,
+            builder: (context, state) => const HistoryScreen(),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    TextEditingController controller() =>
+        tester.widget<TextField>(find.byType(TextField)).controller!;
+    final first = controller();
+
+    await tester.showKeyboard(find.byType(TextField));
+    tester.testTextInput.updateEditingValue(
+      const TextEditingValue(
+        text: 'piggy',
+        selection: TextSelection.collapsed(offset: 2),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(controller(), same(first));
+    expect(first.selection, const TextSelection.collapsed(offset: 2));
+
+    GoRouter.of(tester.element(find.byType(HistoryScreen)))
+        .go(HistoryRoute.location(search: 'rent'));
+    await tester.pumpAndSettle();
+    expect(controller(), same(first));
+    expect(first.text, 'rent');
+
+    GoRouter.of(tester.element(find.byType(HistoryScreen)))
+        .go(HistoryRoute.location());
+    await tester.pumpAndSettle();
+    expect(first.text, isEmpty);
+  });
 }

@@ -31,11 +31,18 @@ class SettingsFireflyBundle {
   final String authMode;
   final bool allowInsecure;
 
+  /// Whether the passphrase protected [serverUrl] as well as the token.
+  ///
+  /// Files written before it did can be edited to send a real token to another
+  /// server, so those have to be checked by eye before they are applied.
+  final bool addressSealed;
+
   const SettingsFireflyBundle({
     required this.serverUrl,
     this.apiToken = '',
     this.authMode = 'token',
     this.allowInsecure = false,
+    this.addressSealed = false,
   });
 
   bool get hasServerUrl => serverUrl.isNotEmpty;
@@ -60,12 +67,13 @@ class SettingsFireflyBundle {
     );
   }
 
-  SettingsFireflyBundle copyWith({String? apiToken}) {
+  SettingsFireflyBundle copyWith({String? apiToken, bool? addressSealed}) {
     return SettingsFireflyBundle(
       serverUrl: serverUrl,
       apiToken: apiToken ?? this.apiToken,
       authMode: authMode,
       allowInsecure: allowInsecure,
+      addressSealed: addressSealed ?? this.addressSealed,
     );
   }
 }
@@ -148,6 +156,10 @@ class SettingsBundle {
       }
     }
     return {
+      // Everything else in the file as well, because where the token goes and
+      // who is an admin need protecting as much as the token does. The readable
+      // copy outside is what older versions open.
+      'settings': toPublicJson(),
       if (firefly != null && firefly!.apiToken.isNotEmpty)
         'apiToken': firefly!.apiToken,
       'requirePasswordLogin': people.requirePasswordLogin,
@@ -254,10 +266,10 @@ class SettingsBundle {
       throw FormatException('Settings file must be a JSON object.');
     }
 
-    final public = SettingsBundle.fromPublicJson(decoded);
+    final readable = SettingsBundle.fromPublicJson(decoded);
     final secretsRaw = decoded['secrets'];
     if (secretsRaw is! Map) {
-      return public;
+      return readable;
     }
 
     final secrets = await SettingsSecretsCrypto.unseal(
@@ -265,9 +277,17 @@ class SettingsBundle {
       passphrase: passphrase ?? '',
     );
 
+    final sealed = secrets['settings'];
+    final public = sealed is Map
+        ? SettingsBundle.fromPublicJson(Map<String, dynamic>.from(sealed))
+        : readable;
+
     final token = (secrets['apiToken'] as String? ?? '').trim();
     final firefly = public.firefly != null && token.isNotEmpty
-        ? public.firefly!.copyWith(apiToken: token)
+        ? public.firefly!.copyWith(
+            apiToken: token,
+            addressSealed: sealed is Map,
+          )
         : public.firefly;
 
     final peopleAuthRaw = secrets['peopleAuth'];

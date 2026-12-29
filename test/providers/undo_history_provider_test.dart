@@ -14,6 +14,7 @@ import 'package:fireraccoon/deployment/deployment_providers.dart';
 import 'package:fireraccoon/deployment/fireraccoon_mode.dart';
 import 'package:fireraccoon/providers/locale_provider.dart';
 import 'package:fireraccoon/providers/prognosis_settings_provider.dart';
+import 'package:fireraccoon/providers/dashboard_stats_providers.dart';
 import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/auth_provider.dart';
 import 'package:fireraccoon/providers/server_session_provider.dart';
@@ -24,10 +25,13 @@ import 'package:fireraccoon/fun_modes/fun_mode.dart';
 import 'package:fireraccoon/store/remote_server_client.dart';
 import 'package:fireraccoon/theme/app_colors.dart';
 import 'package:fireraccoon/theme/theme_palette.dart';
+import 'package:fireraccoon/widgets/transaction_entity_card.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import '../helpers/fixed_accounts_notifier.dart';
 import '../helpers/mock_firefly_service.dart';
+import '../helpers/test_data.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -882,6 +886,204 @@ void main() {
     expect(fake.createLiabilityCalls, greaterThanOrEqualTo(1));
   });
 
+  test(
+    'undoing an edit of a split group sends every leg with its journal id',
+    () async {
+      final (container, fake) = await _recordingContainer();
+      final notifier = container.read(undoHistoryProvider.notifier);
+      await waitHydrated(container);
+
+      final group = _splitGroup();
+      notifier.record(
+        title: 'Transaction reconciled',
+        details: 'Reconciled "Split shop"',
+        type: UndoActionType.transactionUpdate,
+        undoPayload: transactionUndoPayload(group),
+        redoPayload: transactionUndoPayload(group.withReconciled(true)),
+      );
+      await notifier.undo();
+
+      final legs =
+          fake.lastUpdated!.toApiPayload(isUpdate: true)['transactions']
+              as List<Object?>;
+      expect(
+        [for (final leg in legs) (leg as Map)['transaction_journal_id']],
+        ['j1', 'j2'],
+      );
+    },
+  );
+
+  test(
+    'undoing a delete recreates every leg without its old journal ids',
+    () async {
+      final (container, fake) = await _recordingContainer();
+      final notifier = container.read(undoHistoryProvider.notifier);
+      await waitHydrated(container);
+
+      final group = _splitGroup();
+      notifier.record(
+        title: 'Transaction deleted',
+        details: 'Deleted "Split shop"',
+        type: UndoActionType.transactionDelete,
+        undoPayload: transactionUndoPayload(group),
+        redoPayload: {'transactionId': group.id},
+      );
+      await notifier.undo();
+
+      final legs =
+          fake.lastCreated!.toApiPayload()['transactions'] as List<Object?>;
+      expect(legs, hasLength(2));
+      expect(
+        [for (final leg in legs) (leg as Map)['amount']],
+        ['10.00', '20.00'],
+      );
+      expect(
+        legs.every(
+          (leg) => !(leg as Map).containsKey('transaction_journal_id'),
+        ),
+        isTrue,
+      );
+    },
+  );
+
+  test(
+    'a split payload with an unreadable leg is refused, not sent short',
+    () async {
+      final (container, fake) = await _recordingContainer();
+      final notifier = container.read(undoHistoryProvider.notifier);
+      await waitHydrated(container);
+
+      final payload = transactionUndoPayload(_splitGroup());
+      final legs = payload['splits']! as List<Object?>;
+      payload['splits'] = [
+        ...legs.take(1),
+        <String, Object?>{'id': 'group-1'},
+      ];
+      notifier.record(
+        title: 'Transaction updated',
+        details: 'd',
+        type: UndoActionType.transactionUpdate,
+        undoPayload: payload,
+        redoPayload: payload,
+      );
+      await notifier.undo();
+
+      expect(fake.updateTransactionCalls, 0);
+    },
+  );
+
+  test('a queued write is dropped once the notifier is disposed', () async {
+    final store = _CountingUndoHistoryStore();
+    final prefs = await SharedPreferences.getInstance();
+    final container = ProviderContainer(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        undoHistoryStoreProvider.overrideWithValue(store),
+      ],
+    );
+    final notifier = container.read(undoHistoryProvider.notifier);
+    await waitHydrated(container);
+
+    for (final title in ['first', 'second']) {
+      notifier.record(
+        title: title,
+        details: 'd',
+        type: UndoActionType.themeMode,
+        undoPayload: const {'mode': 'light'},
+        redoPayload: const {'mode': 'dark'},
+      );
+    }
+    await _settle();
+    container.dispose();
+    store.releaseOldest();
+    await _settle();
+
+    expect(store.written, hasLength(1));
+  });
+
+  test(
+    'a payload saved before legs were kept still loads as one line',
+    () async {
+      final (container, fake) = await _recordingContainer();
+      final notifier = container.read(undoHistoryProvider.notifier);
+      await waitHydrated(container);
+
+      notifier.record(
+        title: 'Transaction updated',
+        details: 'd',
+        type: UndoActionType.transactionUpdate,
+        undoPayload: _txPayload(id: 'g1'),
+        redoPayload: _txPayload(id: 'g1', amount: 11),
+      );
+      await notifier.undo();
+
+      final sent = fake.lastUpdated!;
+      expect(sent.resolvedSplits(), hasLength(1));
+      expect(sent.journalId, isNull);
+    },
+  );
+
+  test('writes never overlap and the last change always lands', () async {
+    final store = _CountingUndoHistoryStore();
+    final (container, _) = await _recordingContainer(store: store);
+    final notifier = container.read(undoHistoryProvider.notifier);
+    await waitHydrated(container);
+
+    for (final title in ['first', 'second', 'third']) {
+      notifier.record(
+        title: title,
+        details: 'd',
+        type: UndoActionType.themeMode,
+        undoPayload: const {'mode': 'light'},
+        redoPayload: const {'mode': 'dark'},
+      );
+    }
+    await _settle();
+    expect(
+      store.written,
+      hasLength(1),
+      reason: 'a second write started while the first was still running',
+    );
+
+    while (store.hasBlockedWrite) {
+      store.releaseOldest();
+      await _settle();
+    }
+
+    expect(store.maxInFlight, 1);
+    final last = jsonDecode(store.written.last) as Map<String, Object?>;
+    expect(last['entries'] as List<Object?>, hasLength(3));
+  });
+
+  test('undo refreshes the balances an edit changes', () async {
+    final (container, fake) = await _recordingContainer();
+    final notifier = container.read(undoHistoryProvider.notifier);
+    await waitHydrated(container);
+
+    final balanceKey = AccountBalanceDateKey(
+      accountId: '1',
+      date: DateTime(2026, 1, 1),
+    );
+    await container.read(accountBalanceAtDateProvider(balanceKey).future);
+    await container.read(accountBalanceHistoriesProvider.future);
+    final balanceReads = fake.balanceAtDateCalls;
+    final historyReads = fake.balanceHistoryCalls;
+
+    notifier.record(
+      title: 'Transaction updated',
+      details: 'd',
+      type: UndoActionType.transactionUpdate,
+      undoPayload: _txPayload(id: 't2'),
+      redoPayload: _txPayload(id: 't2', amount: 11),
+    );
+    await notifier.undo();
+    await container.read(accountBalanceAtDateProvider(balanceKey).future);
+    await container.read(accountBalanceHistoriesProvider.future);
+
+    expect(fake.balanceAtDateCalls, greaterThan(balanceReads));
+    expect(fake.balanceHistoryCalls, greaterThan(historyReads));
+  });
+
   test('fallback enum/date parsing paths apply safe defaults', () async {
     final prefs = await SharedPreferences.getInstance();
     final fake = _RecordingFireflyService();
@@ -1129,6 +1331,18 @@ Map<String, Object?> _liabilityPayload() => {
 };
 
 class _RecordingFireflyService extends FakeFireflyService {
+  _RecordingFireflyService()
+    : super(
+        accounts: sampleAccounts,
+        balancesByDate: {
+          '1': {'*': 2500},
+        },
+      );
+
+  Transaction? lastCreated;
+  Transaction? lastUpdated;
+  int balanceAtDateCalls = 0;
+  int balanceHistoryCalls = 0;
   int createAccountCalls = 0;
   int deleteAccountCalls = 0;
   int updateAccountCalls = 0;
@@ -1236,13 +1450,37 @@ class _RecordingFireflyService extends FakeFireflyService {
   @override
   Future<Transaction> createTransaction(Transaction transaction) async {
     createTransactionCalls++;
+    lastCreated = transaction;
     return super.createTransaction(transaction);
   }
 
   @override
   Future<Transaction> updateTransaction(Transaction transaction) async {
     updateTransactionCalls++;
+    lastUpdated = transaction;
     return super.updateTransaction(transaction);
+  }
+
+  @override
+  Future<double> getAccountBalanceAtDate(String accountId, DateTime date) {
+    balanceAtDateCalls++;
+    return super.getAccountBalanceAtDate(accountId, date);
+  }
+
+  @override
+  Future<Map<String, List<double>>> getAccountBalanceHistories({
+    required List<Account> accounts,
+    required DateTime start,
+    required DateTime end,
+    String period = '1M',
+  }) {
+    balanceHistoryCalls++;
+    return super.getAccountBalanceHistories(
+      accounts: accounts,
+      start: start,
+      end: end,
+      period: period,
+    );
   }
 
   @override
@@ -1318,6 +1556,77 @@ class _RecordingFireflyService extends FakeFireflyService {
     createLiabilityCalls++;
     return super.createLiability(input);
   }
+}
+
+/// A store whose writes stay open until the test releases them, counting how
+/// many run at once.
+class _CountingUndoHistoryStore implements UndoHistoryStore {
+  final List<String> written = [];
+  int maxInFlight = 0;
+  int _inFlight = 0;
+  final List<Completer<void>> _gates = [];
+
+  bool get hasBlockedWrite => _gates.isNotEmpty;
+
+  void releaseOldest() => _gates.removeAt(0).complete();
+
+  @override
+  Future<String?> read() async => null;
+
+  @override
+  Future<void> write(String contents) async {
+    _inFlight++;
+    if (_inFlight > maxInFlight) maxInFlight = _inFlight;
+    written.add(contents);
+    final gate = Completer<void>();
+    _gates.add(gate);
+    await gate.future;
+    _inFlight--;
+  }
+}
+
+Future<void> _settle() async {
+  for (var i = 0; i < 20; i++) {
+    await Future<void>.delayed(Duration.zero);
+  }
+}
+
+Future<(ProviderContainer, _RecordingFireflyService)> _recordingContainer({
+  UndoHistoryStore? store,
+}) async {
+  final prefs = await SharedPreferences.getInstance();
+  final fake = _RecordingFireflyService();
+  final container = ProviderContainer(
+    overrides: [
+      sharedPreferencesProvider.overrideWithValue(prefs),
+      apiServiceProvider.overrideWithValue(fake),
+      accountsProvider.overrideWith(
+        () => FixedAccountsNotifier(sampleAccounts),
+      ),
+      if (store != null) undoHistoryStoreProvider.overrideWithValue(store),
+    ],
+  );
+  addTearDown(container.dispose);
+  return (container, fake);
+}
+
+Transaction _splitLeg(String journalId, double amount) => Transaction(
+  id: 'group-1',
+  journalId: journalId,
+  type: 'withdrawal',
+  date: DateTime(2026, 1, 1),
+  amount: amount,
+  description: 'Split $journalId',
+  sourceName: 'Checking',
+  destinationName: 'Shop $journalId',
+  categoryName: 'Food',
+  currencySymbol: '€',
+  currencyCode: 'EUR',
+);
+
+Transaction _splitGroup() {
+  final legs = [_splitLeg('j1', 10), _splitLeg('j2', 20)];
+  return legs.first.copyWith(splits: legs, groupTitle: 'Split shop');
 }
 
 /// A store whose read waits until the test lets it through, so a change can

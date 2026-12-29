@@ -118,6 +118,52 @@ void main() {
     },
   );
 
+  test('editing the file does not redirect the token or the roles', () async {
+    final hashed = await hashTestPassword(passphrase);
+    final sealed = await sampleBundle(hashed: hashed).encodeSealed(passphrase);
+    final edited = jsonDecode(sealed) as Map<String, dynamic>;
+    (edited['firefly'] as Map)
+      ..['serverUrl'] = 'https://attacker.example'
+      ..['allowInsecure'] = false;
+    for (final person in (edited['people'] as Map)['people'] as List) {
+      (person as Map)['role'] = 'admin';
+    }
+
+    final original = await SettingsBundle.decode(
+      sealed,
+      passphrase: passphrase,
+    );
+    final restored = await SettingsBundle.decode(
+      jsonEncode(edited),
+      passphrase: passphrase,
+    );
+
+    expect(restored.firefly?.serverUrl, 'https://firefly.example');
+    expect(restored.firefly?.allowInsecure, isTrue);
+    expect(restored.firefly?.addressSealed, isTrue);
+    expect(
+      restored.people.people.map((p) => p.role),
+      original.people.people.map((p) => p.role),
+    );
+  });
+
+  test('a file that never sealed its address says so', () async {
+    final hashed = await hashTestPassword(passphrase);
+    final bundle = sampleBundle(hashed: hashed);
+    final older = bundle.toPublicJson()
+      ..['secrets'] = await SettingsSecretsCrypto.seal(
+        plaintext: bundle.buildSecretsPayload()..remove('settings'),
+        passphrase: passphrase,
+      );
+
+    final restored = await SettingsBundle.decode(
+      jsonEncode(older),
+      passphrase: passphrase,
+    );
+    expect(restored.firefly?.isValid, isTrue);
+    expect(restored.firefly?.addressSealed, isFalse);
+  });
+
   test('wrong passphrase fails unlock', () async {
     final hashed = await hashTestPassword(passphrase);
     final sealed = await sampleBundle(hashed: hashed).encodeSealed(passphrase);
@@ -294,9 +340,13 @@ void main() {
 
   test('secrets without firefly URL keep token offline', () async {
     final hashed = await hashTestPassword(passphrase);
-    final sealed = await sampleBundle(hashed: hashed).encodeSealed(passphrase);
-    final json = jsonDecode(sealed) as Map<String, dynamic>;
-    json.remove('firefly');
+    final bundle = sampleBundle(hashed: hashed);
+    final json = bundle.toPublicJson()
+      ..remove('firefly')
+      ..['secrets'] = await SettingsSecretsCrypto.seal(
+        plaintext: bundle.buildSecretsPayload()..remove('settings'),
+        passphrase: passphrase,
+      );
     final restored = await SettingsBundle.decode(
       jsonEncode(json),
       passphrase: passphrase,

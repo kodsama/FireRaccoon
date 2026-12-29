@@ -3,6 +3,7 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 import 'auth_provider.dart';
 import 'data_providers.dart';
+import 'people_providers.dart';
 import 'paginated_transactions_provider.dart';
 import 'theme_provider.dart';
 import 'transaction_list_refresh.dart';
@@ -51,7 +52,8 @@ final writeAheadRunnerProvider = FutureProvider<WriteAheadRunResult>((
   ref,
 ) async {
   final days = ref.watch(writeAheadDaysProvider);
-  if (days <= 0) {
+  // A viewer's writes are refused, so there is nothing for a pass to do.
+  if (days <= 0 || !ref.watch(canWriteFinancialDataProvider)) {
     return const WriteAheadRunResult(created: 0, failed: 0);
   }
   final auth = ref.watch(authProvider);
@@ -68,47 +70,66 @@ final writeAheadRunnerProvider = FutureProvider<WriteAheadRunResult>((
     return const WriteAheadRunResult(created: 0, failed: 0);
   }
 
-  final now = DateTime.now();
-  final existing = await service.getTransactions(
-    start: DateTime(now.year, now.month, now.day),
-    end: DateTime(now.year, now.month, now.day + days + 2),
-  );
-  final planned = planWriteAheadTransactions(
-    recurrences: recurrences,
-    existing: existing,
-    days: days,
-    reference: now,
-  );
-  if (planned.isEmpty) {
-    _log.fine('Write-ahead: nothing to materialize (horizon=$days days)');
-    return const WriteAheadRunResult(created: 0, failed: 0);
-  }
-
-  var created = 0;
-  var failed = 0;
-  for (final transaction in planned) {
-    try {
-      final saved = await service.createTransaction(transaction);
-      created++;
-      ref.read(transactionsProvider.notifier).upsert(saved);
-      ref
-          .read(paginatedTransactionsProvider(null).notifier)
-          .upsertTransaction(saved);
-    } catch (error) {
-      failed++;
-      _log.warning(
-        'Write-ahead failed for "${transaction.description}" '
-        'on ${transaction.date}: $error',
-      );
+  return ref.read(_writeAheadLaneProvider).run(() async {
+    final now = DateTime.now();
+    final existing = await service.getTransactions(
+      start: DateTime(now.year, now.month, now.day),
+      end: DateTime(now.year, now.month, now.day + days + 2),
+    );
+    final planned = planWriteAheadTransactions(
+      recurrences: recurrences,
+      existing: existing,
+      days: days,
+      reference: now,
+    );
+    if (planned.isEmpty) {
+      _log.fine('Write-ahead: nothing to materialize (horizon=$days days)');
+      return const WriteAheadRunResult(created: 0, failed: 0);
     }
-  }
-  ref.invalidate(uncategorisedLedgerProvider);
-  _log.info(
-    'Write-ahead materialized $created transaction(s)'
-    '${failed > 0 ? ', $failed failed' : ''}',
-  );
-  return WriteAheadRunResult(created: created, failed: failed);
+
+    var created = 0;
+    var failed = 0;
+    for (final transaction in planned) {
+      try {
+        final saved = await service.createTransaction(transaction);
+        created++;
+        ref.read(transactionsProvider.notifier).upsert(saved);
+        ref
+            .read(paginatedTransactionsProvider(null).notifier)
+            .upsertTransaction(saved);
+      } catch (error) {
+        failed++;
+        _log.warning(
+          'Write-ahead failed for "${transaction.description}" '
+          'on ${transaction.date}: $error',
+        );
+      }
+    }
+    ref.invalidate(uncategorisedLedgerProvider);
+    _log.info(
+      'Write-ahead materialized $created transaction(s)'
+      '${failed > 0 ? ', $failed failed' : ''}',
+    );
+    return WriteAheadRunResult(created: created, failed: failed);
+  });
 });
+
+/// Runs write-ahead passes one after another. A recurrence refresh rebuilds the
+/// runner while a pass is still creating, and a second pass that read the
+/// ledger then would plan the same occurrences again.
+final _writeAheadLaneProvider = Provider<_WriteAheadLane>(
+  (ref) => _WriteAheadLane(),
+);
+
+class _WriteAheadLane {
+  Future<void> _tail = Future<void>.value();
+
+  Future<T> run<T>(Future<T> Function() pass) {
+    final result = _tail.then((_) => pass());
+    _tail = result.then<void>((_) {}, onError: (Object _) {});
+    return result;
+  }
+}
 
 /// Convenience used by settings/screens to trigger a fresh write-ahead pass
 /// and refresh the visible lists afterwards.

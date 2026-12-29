@@ -386,4 +386,16 @@ void main() {
       expect(projections[2].predicted, lessThan(-480));
     });
   });
+  // The clock changes in Europe/Stockholm on 2026-03-29, 2026-10-25 and
+  // 2027-03-28, so these fail in a daylight saving zone and pass in UTC.
+  group('across a clock change', () {
+    test('a span of a month and a day counts both ends whole', () {
+      final stats = ProjectionService.cashFlowStats([
+        _tx(type: 'deposit', amount: 100, date: DateTime(2026, 3, 1)),
+        _tx(type: 'deposit', amount: 100, date: DateTime(2026, 4, 1)),
+      ]);
+
+      expect(stats.income, closeTo(200 / (32 / 30.437), 1e-9));
+    });
+  });
 }

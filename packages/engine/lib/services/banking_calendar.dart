@@ -1,3 +1,4 @@
+import '../utils/date_range.dart';
 import 'recurrence_scheduler.dart';
 
 /// Easter Sunday in the Gregorian calendar, by the anonymous computus.
@@ -25,7 +26,7 @@ DateTime easterSunday(int year) {
 DateTime _midsummerEve(int year) {
   var day = DateTime(year, 6, 19);
   while (day.weekday != DateTime.friday) {
-    day = day.add(const Duration(days: 1));
+    day = addCalendarDays(day, 1);
   }
   return day;
 }
@@ -41,10 +42,10 @@ List<DateTime> swedishBankHolidays(int year) {
   return [
     DateTime(year, 1, 1), // Nyårsdagen
     DateTime(year, 1, 6), // Trettondedag jul
-    easter.subtract(const Duration(days: 2)), // Långfredagen
-    easter.add(const Duration(days: 1)), // Annandag påsk
+    addCalendarDays(easter, -2), // Långfredagen
+    addCalendarDays(easter, 1), // Annandag påsk
     DateTime(year, 5, 1), // Första maj
-    easter.add(const Duration(days: 39)), // Kristi himmelsfärdsdag
+    addCalendarDays(easter, 39), // Kristi himmelsfärdsdag
     DateTime(year, 6, 6), // Sveriges nationaldag
     _midsummerEve(year), // Midsommarafton
     DateTime(year, 12, 24), // Julafton
@@ -96,7 +97,7 @@ class BankingCalendar {
   DateTime onOrBefore(DateTime date) {
     var day = prognosisStartOfDay(date);
     while (!isBankingDay(day)) {
-      day = day.subtract(const Duration(days: 1));
+      day = addCalendarDays(day, -1);
     }
     return day;
   }
@@ -105,7 +106,7 @@ class BankingCalendar {
   DateTime onOrAfter(DateTime date) {
     var day = prognosisStartOfDay(date);
     while (!isBankingDay(day)) {
-      day = day.add(const Duration(days: 1));
+      day = addCalendarDays(day, 1);
     }
     return day;
   }
