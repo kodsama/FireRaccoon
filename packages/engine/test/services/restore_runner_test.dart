@@ -51,6 +51,10 @@ _recordingService({Map<String, String> ids = const {}}) {
             'id': '12',
             'attributes': {'code': 'USD', 'name': 'Dollar', 'symbol': r'$'},
           },
+          {
+            'id': '1',
+            'attributes': {'code': 'EUR', 'name': 'Euro', 'symbol': '€'},
+          },
         ],
       });
     }
@@ -275,6 +279,53 @@ void main() {
       );
     },
   );
+
+  test('category notes and tag descriptions come back', () async {
+    Future<Map<String, Object?>> restored(
+      String type,
+      RestoreAction action,
+      Map<String, Object?> row,
+    ) async {
+      final service = _recordingService();
+      await RestoreRunner(service.api).apply(
+        RestorePlan(
+          steps: [_step(type: type, action: action, id: '7', row: row)],
+          unrestorable: const [],
+        ),
+      );
+      return jsonDecode(service.calls.last.body) as Map<String, Object?>;
+    }
+
+    const category = {'id': '7', 'name': 'Food', 'notes': 'eating out too'};
+    const tag = {'id': '7', 'name': 'trip', 'description': 'Lisbon'};
+    for (final action in [RestoreAction.create, RestoreAction.update]) {
+      expect(
+        await restored('categories', action, category),
+        containsPair('notes', 'eating out too'),
+      );
+      expect(
+        await restored('tags', action, tag),
+        containsPair('description', 'Lisbon'),
+      );
+    }
+    // Written on since the backup, which had nothing there.
+    expect(
+      await restored('categories', RestoreAction.update, const {
+        'id': '7',
+        'name': 'Food',
+        'notes': null,
+      }),
+      containsPair('notes', ''),
+    );
+    // Too old a backup to say.
+    expect(
+      await restored('categories', RestoreAction.update, const {
+        'id': '7',
+        'name': 'Food',
+      }),
+      isNot(contains('notes')),
+    );
+  });
 
   test('an update writes the backup values over the live row', () async {
     final service = _recordingService();
@@ -523,6 +574,84 @@ void main() {
     );
   });
 
+  test('of two lines that read alike the reconciled one is closed', () async {
+    Map<String, Object?> leg(String id, String category) => {
+      'transaction_journal_id': id,
+      'type': 'withdrawal',
+      'date': '2026-01-15',
+      'amount': '20.00',
+      'description': 'Food',
+      'category_name': category,
+      'currency_code': 'EUR',
+    };
+    final bodies = <Map<String, Object?>>[];
+    final client = MockClient((request) async {
+      if (request.method == 'PUT') {
+        bodies.add(jsonDecode(request.body) as Map<String, Object?>);
+      }
+      // Answered in the other order than the backup holds them.
+      return jsonHttpResponse({
+        'data': {
+          'id': '1',
+          'type': 'transactions',
+          'attributes': {
+            'group_title': 'Shop',
+            'transactions': [leg('91', 'Treats'), leg('92', 'Groceries')],
+          },
+        },
+      });
+    });
+
+    final outcomes =
+        await RestoreRunner(
+          FireflyApiService(
+            serverUrl: 'https://firefly.test',
+            apiToken: 'test-token',
+            client: client,
+            readRetryBaseDelayMs: 0,
+          ),
+        ).apply(
+          RestorePlan(
+            steps: [
+              _step(
+                type: 'transactions',
+                action: RestoreAction.update,
+                row: {
+                  'id': '1',
+                  'group_title': 'Shop',
+                  'splits': [
+                    {
+                      'type': 'withdrawal',
+                      'date': '2026-01-15',
+                      'amount': 20.0,
+                      'description': 'Food',
+                      'category_name': 'Groceries',
+                      'reconciled': true,
+                    },
+                    {
+                      'type': 'withdrawal',
+                      'date': '2026-01-15',
+                      'amount': 20.0,
+                      'description': 'Food',
+                      'category_name': 'Treats',
+                      'reconciled': false,
+                    },
+                  ],
+                },
+              ),
+            ],
+            unrestorable: const [],
+          ),
+        );
+
+    expect(outcomes.single.error, isNull);
+    final legs = (bodies.last['transactions'] as List).cast<Map>();
+    expect(
+      {for (final l in legs) l['transaction_journal_id']: l['reconciled']},
+      {'91': false, '92': true},
+    );
+  });
+
   test('a recreated piggy bank holds what it held', () async {
     final service = _recordingService(ids: {'accounts': '50'});
 
@@ -582,6 +711,32 @@ void main() {
 
     final body = jsonDecode(service.calls.last.body) as Map;
     expect(body['auto_budget_currency_id'], '12');
+  });
+
+  test('an auto-budget in a currency Firefly lacks is reported', () async {
+    final service = _recordingService();
+
+    final outcomes = await RestoreRunner(service.api).apply(
+      RestorePlan(
+        steps: [
+          _step(
+            type: 'budgets',
+            action: RestoreAction.create,
+            row: const {
+              'id': '1',
+              'name': 'Travel',
+              'currency_code': 'XAU',
+              'auto_budget_type': 'reset',
+              'auto_budget_amount': 100.0,
+            },
+          ),
+        ],
+        unrestorable: const [],
+      ),
+    );
+
+    expect(outcomes.single.error, contains('XAU'));
+    expect(service.calls.where((call) => call.method == 'POST'), isEmpty);
   });
 
   test('a rule whose schedule did not change does not resend it', () async {

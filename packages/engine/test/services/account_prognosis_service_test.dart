@@ -283,6 +283,48 @@ void main() {
       expect(result.forAccount('1')!.endOfMonth.expected, 1380);
     });
 
+    test('a row split up since still counts whole, a bill only its part', () {
+      Transaction split(String id, {String? recurrenceId, String? billId}) {
+        Transaction leg(double amount, String? billId) => _tx(
+          id: id,
+          type: 'withdrawal',
+          date: DateTime(2026, 6, 15),
+          amount: amount,
+          billId: billId,
+          recurrenceId: recurrenceId,
+        );
+        final legs = [leg(400, billId), leg(220, null)];
+        return legs.first.copyWith(splits: legs);
+      }
+
+      double endOfMonth({
+        required Transaction last,
+        List<Bill> bills = const [],
+        List<Recurrence> recurrences = const [],
+      }) => AccountPrognosisService.compute(
+        accounts: [_account(id: '1', name: 'Checking', balance: 2000)],
+        transactions: [last],
+        bills: bills,
+        recurrences: recurrences,
+        options: PrognosisOptions(reference: reference),
+      ).forAccount('1')!.endOfMonth.expected;
+
+      expect(
+        endOfMonth(
+          last: split('rent', recurrenceId: 'r1'),
+          recurrences: [_monthlyRecurrence(id: 'r1', day: 15, amount: 500)],
+        ),
+        1380,
+      );
+      expect(
+        endOfMonth(
+          last: split('phone', billId: 'b1'),
+          bills: [_monthlyBill(id: 'b1', name: 'Phone', day: 15, amount: 40)],
+        ),
+        1600,
+      );
+    });
+
     test('a bill goes by what it last drew, not its average', () {
       final result = AccountPrognosisService.compute(
         accounts: [_account(id: '1', name: 'Checking', balance: 1000)],

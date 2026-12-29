@@ -94,10 +94,16 @@ class RestoreRunner {
       case 'accounts':
         return _createAccount(row);
       case 'categories':
-        final created = await _api.createCategory(_string(row['name']));
+        final created = await _api.createCategory(
+          _string(row['name']),
+          notes: row['notes'] as String?,
+        );
         return created.id;
       case 'tags':
-        final created = await _api.createTag(_string(row['name']));
+        final created = await _api.createTag(
+          _string(row['name']),
+          description: row['description'] as String?,
+        );
         return created.id;
       case 'budgets':
         final created = await _api.createBudget(await _budgetInput(row));
@@ -133,7 +139,7 @@ class RestoreRunner {
           iban: row['iban'] as String?,
           bic: row['bic'] as String?,
           accountNumber: row['account_number'] as String?,
-          notes: row['notes'] as String?,
+          notes: _emptied(row, 'notes'),
           active: row['active'] as bool?,
           role: row['role'] as String?,
           currencyCode: row['currency_code'] as String?,
@@ -147,15 +153,29 @@ class RestoreRunner {
           interestPeriod: row['interest_period'] as String?,
         );
       case 'categories':
-        await _api.updateCategory(id, _string(row['name']));
+        await _api.updateCategory(
+          id,
+          _string(row['name']),
+          notes: _emptied(row, 'notes'),
+        );
       case 'tags':
-        await _api.updateTag(id, _string(row['name']));
+        await _api.updateTag(
+          id,
+          _string(row['name']),
+          description: _emptied(row, 'description'),
+        );
       case 'budgets':
         await _api.updateBudget(id, await _budgetInput(row));
       case 'bills':
-        await _api.updateBill(id, _billInput(row));
+        final saved = await _api.updateBill(id, _billInput(row));
+        _refuseKept(row, {
+          'notes': saved.notes,
+          'end_date': saved.endDate,
+          'extension_date': saved.extensionDate,
+        });
       case 'piggy_banks':
-        await _api.updatePiggyBank(id, _piggyInput(row));
+        final saved = await _api.updatePiggyBank(id, _piggyInput(row));
+        _refuseKept(row, {'object_group_title': saved.objectGroupTitle});
       case 'recurrences':
         // Given the live rule, only a schedule that changed is sent. Firefly
         // refuses some of the schedules it holds when they are sent back.
@@ -211,22 +231,25 @@ class RestoreRunner {
     ];
     if (closed.isEmpty) return;
     // Matched on what the leg says, since Firefly gave each a new journal and
-    // need not answer in the order it was asked.
-    bool takeClosed(Transaction leg) {
-      final index = closed.indexWhere(
-        (other) =>
-            other.description == leg.description &&
-            (other.amount - leg.amount).abs() < 0.005,
-      );
-      if (index < 0) return false;
-      closed.removeAt(index);
-      return true;
+    // need not answer in the order it was asked. Two lines may share a text and
+    // an amount, so the ones that agree on everything are taken first.
+    bool alike(Transaction a, Transaction b) =>
+        a.description == b.description && (a.amount - b.amount).abs() < 0.005;
+    bool same(Transaction a, Transaction b) =>
+        alike(a, b) &&
+        a.sourceId == b.sourceId &&
+        a.destinationId == b.destinationId &&
+        a.categoryName == b.categoryName;
+    final legs = [...written.resolvedSplits()];
+    for (final matches in [same, alike]) {
+      for (var i = 0; i < legs.length; i++) {
+        if (legs[i].reconciled) continue;
+        final index = closed.indexWhere((other) => matches(other, legs[i]));
+        if (index < 0) continue;
+        closed.removeAt(index);
+        legs[i] = legs[i].copyWith(reconciled: true);
+      }
     }
-
-    final legs = [
-      for (final leg in written.resolvedSplits())
-        leg.copyWith(reconciled: takeClosed(leg)),
-    ];
     if (closed.isNotEmpty) {
       throw StateError('restored, but could not be marked reconciled again');
     }
@@ -265,7 +288,7 @@ class RestoreRunner {
           iban: row['iban'] as String?,
           bic: row['bic'] as String?,
           accountNumber: row['account_number'] as String?,
-          notes: row['notes'] as String?,
+          notes: _emptied(row, 'notes'),
         ),
       );
       return created.id;
@@ -281,7 +304,7 @@ class RestoreRunner {
       iban: row['iban'] as String?,
       bic: row['bic'] as String?,
       accountNumber: row['account_number'] as String?,
-      notes: row['notes'] as String?,
+      notes: _emptied(row, 'notes'),
       active: row['active'] as bool?,
       includeNetWorth: row['include_net_worth'] as bool?,
       openingBalance: _double(row['opening_balance']),
@@ -295,7 +318,10 @@ class RestoreRunner {
   Future<String?> _currencyId(String? code) async {
     if (code == null || code.isEmpty) return null;
     final currencies = _currencies ??= await _api.getCurrencies();
-    return currencies.where((c) => c.code == code).firstOrNull?.id;
+    final id = currencies.where((c) => c.code == code).firstOrNull?.id;
+    // Left out, the budget would count in whatever currency Firefly defaults to.
+    if (id == null) throw StateError('Firefly has no currency $code');
+    return id;
   }
 
   Future<BudgetInput> _budgetInput(Map<String, Object?> row) async =>
@@ -305,7 +331,7 @@ class RestoreRunner {
             : await _currencyId(row['currency_code'] as String?),
         name: _string(row['name']),
         active: row['active'] as bool? ?? true,
-        notes: row['notes'] as String?,
+        notes: _emptied(row, 'notes'),
         autoBudgetType: AutoBudgetType.values.firstWhere(
           (type) => type.apiValue == row['auto_budget_type'],
           orElse: () => AutoBudgetType.none,
@@ -316,6 +342,26 @@ class RestoreRunner {
             .firstOrNull,
         currencyCode: _string(row['currency_code'], fallback: 'EUR'),
       );
+
+  /// Firefly (6.6.6) has no way to empty these, so a row that had none and has
+  /// one now is not back to what the backup says.
+  void _refuseKept(Map<String, Object?> row, Map<String, Object?> saved) {
+    final kept = [
+      for (final MapEntry(:key, :value) in saved.entries)
+        if ('${value ?? ''}'.trim().isNotEmpty && _emptied(row, key) == '') key,
+    ];
+    if (kept.isEmpty) return;
+    throw StateError(
+      'Firefly III cannot empty ${kept.join(', ')} through its API. '
+      'Everything else on this row was restored.',
+    );
+  }
+
+  /// What the backup says of [key], with nothing there as empty rather than
+  /// null, which an update takes as not mentioned. Null when the backup is from
+  /// a version that did not keep the field.
+  String? _emptied(Map<String, Object?> row, String key) =>
+      row.containsKey(key) ? row[key] as String? ?? '' : null;
 
   BillInput _billInput(Map<String, Object?> row) => BillInput(
     name: _string(row['name']),
@@ -331,8 +377,8 @@ class RestoreRunner {
     active: row['active'] as bool? ?? true,
     endDate: _date(row['end_date']),
     extensionDate: _date(row['extension_date']),
-    notes: row['notes'] as String?,
-    objectGroupTitle: row['object_group_title'] as String?,
+    notes: _emptied(row, 'notes'),
+    objectGroupTitle: _emptied(row, 'object_group_title'),
   );
 
   /// [withSavings] puts back what each account held for the piggy bank, which
@@ -359,8 +405,8 @@ class RestoreRunner {
     ],
     startDate: _date(row['start_date']) ?? DateTime.now(),
     targetDate: _date(row['target_date']),
-    notes: row['notes'] as String?,
-    objectGroupTitle: row['object_group_title'] as String?,
+    notes: _emptied(row, 'notes'),
+    objectGroupTitle: _emptied(row, 'object_group_title'),
   );
 
   RecurrenceInput _recurrenceInput(Map<String, Object?> row) => RecurrenceInput(
@@ -372,7 +418,7 @@ class RestoreRunner {
     nrOfRepetitions: (row['nr_of_repetitions'] as num?)?.toInt(),
     applyRules: row['apply_rules'] as bool? ?? true,
     active: row['active'] as bool? ?? true,
-    notes: row['notes'] as String?,
+    notes: _emptied(row, 'notes'),
     repetitions: [
       for (final repetition in (row['repetitions'] as List? ?? const []))
         if (repetition is Map)

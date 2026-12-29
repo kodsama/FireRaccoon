@@ -7,6 +7,7 @@ import '../utils/account_balance.dart';
 import '../utils/card_payment_projection.dart';
 import '../utils/credit_card_payback.dart';
 import '../utils/date_range.dart';
+import '../utils/money.dart';
 import '../utils/transaction_filters.dart';
 import 'recurrence_scheduler.dart';
 
@@ -645,9 +646,19 @@ List<ScheduledCashFlow> _scheduledTransactionFlows({
     keep(byRecurrence, row.recurrenceId, row);
     keep(byBill, row.billId, row);
   }
+  // The rule wrote the whole group, however it was split up since. A bill may
+  // share one with other spending, so only its own lines are its price.
+  double billed(String id, Transaction row) => roundMoney(
+    row
+        .resolvedSplits()
+        .where((leg) => leg.billId == id)
+        .fold(0, (sum, leg) => sum + leg.amount),
+  );
   return (
-    byRecurrence: {for (final e in byRecurrence.entries) e.key: e.value.amount},
-    byBill: {for (final e in byBill.entries) e.key: e.value.amount},
+    byRecurrence: {
+      for (final e in byRecurrence.entries) e.key: e.value.totalAmount,
+    },
+    byBill: {for (final e in byBill.entries) e.key: billed(e.key, e.value)},
   );
 }
 
