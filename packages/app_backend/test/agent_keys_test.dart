@@ -443,6 +443,19 @@ void main() {
       );
     });
 
+    test('keys and their labels stay within bounds', () async {
+      final repo = await repository();
+      final login = await repo.login(name: 'Alex', password: 'Password1!');
+      Future<void> issue(String label) =>
+          repo.issueAgentKey(sessionToken: login.token, label: label);
+
+      await expectLater(issue('a' * 201), throwsA(isA<ArgumentError>()));
+      for (var i = 0; i < 50; i++) {
+        await issue('key $i');
+      }
+      await expectLater(issue('one more'), throwsA(isA<ArgumentError>()));
+    });
+
     test('touchAgentKey records the first use', () async {
       final repo = await repository();
       final login = await repo.login(name: 'Alex', password: 'Password1!');

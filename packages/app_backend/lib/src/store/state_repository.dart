@@ -11,6 +11,9 @@ import 'app_state.dart';
 /// it.
 const Duration kSessionIdleLimit = Duration(days: 30);
 
+const int _maxAgentKeyLabel = 200;
+const int _maxAgentKeysPerPerson = 50;
+
 /// Loads and persists [AppState] through [SealedStore].
 class StateRepository {
   StateRepository(
@@ -497,6 +500,19 @@ class StateRepository {
     }
     if (label.trim().isEmpty) {
       throw ArgumentError('label is required');
+    }
+    if (label.length > _maxAgentKeyLabel) {
+      throw ArgumentError('label is longer than $_maxAgentKeyLabel characters');
+    }
+    // Every request looks through all the keys, and any signed-in person can
+    // make them.
+    final live = _state.agentKeys.where(
+      (raw) => raw['personId'] == personId && raw['revokedAt'] == null,
+    );
+    if (live.length >= _maxAgentKeysPerPerson) {
+      throw ArgumentError(
+        'You have $_maxAgentKeysPerPerson agent keys. Revoke one first.',
+      );
     }
     final issued = keys.issueAgentKey(
       personId: personId,

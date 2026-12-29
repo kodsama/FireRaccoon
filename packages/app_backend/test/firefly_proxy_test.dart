@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -26,10 +27,12 @@ void main() {
     Map<String, String> upstreamHeaders = const {
       'content-type': 'application/vnd.api+json',
     },
+    bool hangs = false,
   }) async {
     final asked = <Uri>[];
     final client = MockClient((request) async {
       asked.add(request.url);
+      if (hangs) await Completer<void>().future;
       return http.Response('{"data":[]}', 200, headers: upstreamHeaders);
     });
     final app = AppServer(
@@ -41,6 +44,7 @@ void main() {
         webRoot: tmp.path,
       ),
       httpClient: client,
+      fireflyTimeout: Duration(milliseconds: hangs ? 10 : 60000),
       passwordIterations: kTestPbkdf2Iterations,
       storeIterations: kTestPbkdf2Iterations,
     );
@@ -105,6 +109,42 @@ void main() {
     expect(response.statusCode, 404);
     expect(asked, isEmpty);
   });
+
+  test('only the ledger can be written through the proxy', () async {
+    final (app: app, session: session, asked: asked) = await ready();
+
+    for (final (method, path) in [
+      ('POST', 'api/v1/webhooks'),
+      ('PUT', 'api/v1/configuration/configuration.is_demo_site'),
+      ('DELETE', 'api/v1/data/destroy'),
+      ('POST', 'api/v1/users'),
+      ('POST', 'api/v1/transactions/../webhooks'),
+    ]) {
+      final response = await proxy(app, session, path, method: method);
+      expect(response.statusCode, 403, reason: '$method $path');
+    }
+    expect(asked, isEmpty);
+
+    final write = await proxy(
+      app,
+      session,
+      'api/v1/transactions/5',
+      method: 'DELETE',
+    );
+    expect(write.statusCode, 200);
+    expect(write.headers['content-security-policy'], 'sandbox');
+  });
+
+  test(
+    'a Firefly that never answers is a 504, not a held connection',
+    () async {
+      final (app: app, session: session, asked: _) = await ready(hangs: true);
+
+      final response = await proxy(app, session, 'api/v1/accounts');
+
+      expect(response.statusCode, 504);
+    },
+  );
 
   test('an upstream cookie is not passed on', () async {
     // Firefly's cookies belong to Firefly. Forwarded, they land scoped to this

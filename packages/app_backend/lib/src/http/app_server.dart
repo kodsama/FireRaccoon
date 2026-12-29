@@ -16,6 +16,7 @@ import '../crypto/sealed_store.dart';
 import '../store/sealed_backup_store.dart';
 import '../store/state_repository.dart';
 import 'body_limit.dart';
+import 'caller_address.dart';
 import 'web_files.dart';
 
 const _sessionCookie = 'fireraccoon_session';
@@ -26,6 +27,18 @@ const _minDataPasswordLength = 10;
 /// anyone who can reach the sign-in page can ask for one, so past this the
 /// answer is to come back rather than to queue without end.
 const _maxDerivations = 4;
+
+/// The part of Firefly's API that is the ledger, which is all that may be
+/// written through here.
+///
+/// The token attached is the installation owner's, and Firefly lets it change
+/// configuration and users, empty the ledger, and register webhooks that go on
+/// sending data out after the person who made one has lost their access.
+final _writableFireflyPath = RegExp(
+  '^/api/v1/(accounts|attachments|bills|budgets|categories|currencies|'
+  'object-groups|piggy-banks|preferences|recurrences|rule-groups|rules|tags|'
+  r'transaction-journals|transaction-links|transactions)(/|$)',
+);
 
 /// Builds and serves the FireRaccoon server-mode HTTP API + static web UI.
 ///
@@ -38,6 +51,7 @@ class AppServer {
     http.Client? httpClient,
     DateTime Function()? clock,
     this.passwordIterations = kPbkdf2Iterations,
+    this.fireflyTimeout = const Duration(minutes: 2),
     this.storeIterations = kStorePbkdf2Iterations,
   }) : _http = httpClient ?? http.Client(),
        _clock = clock ?? DateTime.now;
@@ -45,6 +59,10 @@ class AppServer {
   /// Derivation costs, lowered by tests so a suite does not pay production
   /// price for every store it opens and every password it sets.
   final int passwordIterations;
+
+  /// How long Firefly may take before the caller is told. A proxied call would
+  /// otherwise hold its connection for as long as Firefly hung.
+  final Duration fireflyTimeout;
   final int storeIterations;
 
   final ServerConfig config;
@@ -469,7 +487,12 @@ class AppServer {
             ?.remoteAddress
             .address ??
         'unknown';
-    return '$peer|${name.trim().toLowerCase()}';
+    final caller = callerAddress(
+      peer: peer,
+      forwardedFor: request.headers['x-forwarded-for'],
+      trustedProxies: config.trustedProxies,
+    );
+    return '$caller|${name.trim().toLowerCase()}';
   }
 
   Response _tooManyAttempts(Duration wait) {
@@ -1095,6 +1118,13 @@ class AppServer {
       }, status: 404);
     }
 
+    if (isWrite && !_writableFireflyPath.hasMatch(normalized)) {
+      return _json({
+        'ok': false,
+        'error': 'This Firefly III path cannot be written to from here',
+      }, status: 403);
+    }
+
     final base = conn.url.endsWith('/')
         ? conn.url.substring(0, conn.url.length - 1)
         : conn.url;
@@ -1112,11 +1142,18 @@ class AppServer {
 
     final http.StreamedResponse upstream;
     try {
-      upstream = await _http.send(
-        http.Request(method, target)
-          ..headers.addAll(headers)
-          ..bodyBytes = bodyBytes,
-      );
+      upstream = await _http
+          .send(
+            http.Request(method, target)
+              ..headers.addAll(headers)
+              ..bodyBytes = bodyBytes,
+          )
+          .timeout(fireflyTimeout);
+    } on TimeoutException {
+      return _json({
+        'ok': false,
+        'error': 'Firefly III took too long to answer',
+      }, status: 504);
     } on http.ClientException catch (error) {
       return _json({
         'ok': false,
@@ -1132,7 +1169,10 @@ class AppServer {
       // Firefly's cookies belong to Firefly. Passed on, they land scoped to this
       // origin, where they mean nothing and can only collide with the session
       // cookie this server sets.
-      ..remove('set-cookie');
+      ..remove('set-cookie')
+      // An attachment is whatever somebody uploaded. Opened from this origin as
+      // a page, it must not run as one.
+      ..['content-security-policy'] = 'sandbox';
     return Response(
       upstream.statusCode,
       body: upstream.stream,

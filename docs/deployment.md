@@ -393,6 +393,12 @@ Credentials are never embedded in builds or images. Users connect once via
   `./data/fireraccoon:/data`.
 - Do not put the storage password inside `DATA_DIR`. Back up the volume and
   keep `DATA_PASSWORD` safe separately.
+- Behind a reverse proxy, set `TRUSTED_PROXIES` to the address the server sees
+  the proxy on, or an IPv4 range (`172.16.0.0/12` covers the default Docker
+  networks), and have the proxy send `X-Forwarded-For`. Five wrong passwords
+  lock a name for that caller only. Without this every caller looks like the
+  proxy, so anyone can lock a member out by guessing. Leave it unset when the
+  port is reachable without the proxy.
 - After unlock, first visit runs admin setup (URL + token + admin user) unless
   you bootstrap `FIREFLY_URL` / `FIREFLY_TOKEN`.
 
@@ -409,6 +415,7 @@ Serve `build/web/` with any static file server (nginx, Caddy, `dart pub global r
 
 - [ ] Use HTTPS for both FireRaccoon and Firefly III
 - [ ] Put a reverse proxy in front (nginx, Traefik, Caddy)
+- [ ] Set `TRUSTED_PROXIES` and pass `X-Forwarded-For` so nobody can lock others out
 - [ ] Pass `X-Forwarded-Proto` so the session cookie is marked `Secure`
 - [ ] For a static build without the server, proxy `/api` to Firefly on the same origin (see [Firefly connection](firefly-connection.md))
 - [ ] Change `APP_KEY` and database passwords in `compose.yml`
@@ -431,6 +438,8 @@ server {
         proxy_set_header Host $host;
         # Marks the session cookie Secure.
         proxy_set_header X-Forwarded-Proto $scheme;
+        # Who is calling, for the sign-in limit (see TRUSTED_PROXIES).
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_http_version 1.1;
         proxy_set_header Connection "";
         # A Firefly backup is uploaded whole; nginx stops at 1 MB by default.

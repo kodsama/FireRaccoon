@@ -79,6 +79,17 @@ Future<bool> verifyPassword({
   return diff == 0;
 }
 
+/// [password] as the key of a derivation, at most one HMAC block long.
+///
+/// HMAC hashes a longer key down before using it, and the library does so again
+/// on every round, so a sign-in sent 64 KB of password cost minutes of a core.
+/// Hashing it once here is the same key and the same result, at the price of a
+/// short one.
+List<int> derivationKey(String password) {
+  final bytes = utf8.encode(password);
+  return bytes.length > 64 ? crypto_pkg.sha256.convert(bytes).bytes : bytes;
+}
+
 Future<List<int>> _pbkdf2(
   String password,
   List<int> salt,
@@ -91,7 +102,7 @@ Future<List<int>> _pbkdf2(
     bits: _kDerivedKeyLength * 8,
   );
   final key = await pbkdf2.deriveKey(
-    secretKey: SecretKey(utf8.encode(password)),
+    secretKey: SecretKey(derivationKey(password)),
     nonce: salt,
   );
   final data = await key.extract();

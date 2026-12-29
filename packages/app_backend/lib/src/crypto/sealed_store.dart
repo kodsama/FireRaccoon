@@ -6,6 +6,8 @@ import 'dart:typed_data';
 import 'package:cryptography/cryptography.dart';
 import 'package:path/path.dart' as p;
 
+import 'passwords.dart';
+
 /// Production cost of turning DATA_PASSWORD into the key-encrypting key.
 const int kStorePbkdf2Iterations = 210000;
 
@@ -174,7 +176,7 @@ class SealedStore {
       bits: 256,
     );
     return pbkdf2.deriveKey(
-      secretKey: SecretKey(utf8.encode(password)),
+      secretKey: SecretKey(derivationKey(password)),
       nonce: salt,
     );
   }
