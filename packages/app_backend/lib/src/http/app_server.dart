@@ -40,6 +40,15 @@ final _writableFireflyPath = RegExp(
   r'transaction-journals|transaction-links|transactions)(/|$)',
 );
 
+/// Two dots standing alone between separators, encoded or not.
+///
+/// Encoded ones survive normalising here. Whatever stands in front of Firefly
+/// may decode them, and climb out of the part [_writableFireflyPath] allows.
+final _climbingPath = RegExp(
+  r'(^|/|\\|%2f|%5c)(\.|%2e){2}(/|\\|%2f|%5c|$)',
+  caseSensitive: false,
+);
+
 /// Builds and serves the FireRaccoon server-mode HTTP API + static web UI.
 ///
 /// When [DATA_PASSWORD] is unset, the process starts **locked** and the UI
@@ -163,6 +172,8 @@ class AppServer {
       ..post('/api/login', _login)
       ..post('/api/logout', _logout)
       ..get('/api/me', _me)
+      ..put('/api/me/preferences', _putOwnPreferences)
+      ..post('/api/me/password', _changeOwnPassword)
       ..get('/api/state', _state)
       ..get('/api/state/backup-secrets', _backupSecrets)
       ..put('/api/state/device-prefs', _putDevicePrefs)
@@ -214,17 +225,15 @@ class AppServer {
     return server;
   }
 
+  /// Whether the store is being opened. Two people creating it at once would
+  /// each write a header, and what one key seals the other cannot open.
+  bool _unlocking = false;
+
   int _derivations = 0;
 
   /// Runs [derive], or answers 503 when enough of them are already running.
   Future<Response> _derivation(Future<Response> Function() derive) async {
-    if (_derivations >= _maxDerivations) {
-      return _json(
-        {'ok': false, 'error': 'The server is busy. Try again in a moment.'},
-        status: 503,
-        headers: {'retry-after': '2'},
-      );
-    }
+    if (_derivations >= _maxDerivations) return _busy();
     _derivations++;
     try {
       return await derive();
@@ -232,6 +241,12 @@ class AppServer {
       _derivations--;
     }
   }
+
+  Response _busy() => _json(
+    {'ok': false, 'error': 'The server is busy. Try again in a moment.'},
+    status: 503,
+    headers: {'retry-after': '2'},
+  );
 
   /// Stamps `lastUsedAt` on whichever agent key carried this request, and keeps
   /// a session in use from running out.
@@ -329,6 +344,11 @@ class AppServer {
   }
 
   /// Where a session can arrive, in the order they are trusted.
+  ///
+  /// The cookie only reads. A browser attaches it for every app on the same
+  /// host, whatever its port, and SameSite does not tell those apart, so a form
+  /// posted from one of them would otherwise write as whoever is signed in.
+  /// FireRaccoon's own clients all send the header.
   Iterable<String> _sessionCandidates(Request request) {
     final candidates = <String>[];
     final header = request.headers[_sessionHeader];
@@ -339,6 +359,7 @@ class AppServer {
       candidates.add(auth.substring(7).trim());
     }
 
+    if (request.method != 'GET' && request.method != 'HEAD') return candidates;
     for (final part in (request.headers['cookie'] ?? '').split(';')) {
       final trimmed = part.trim();
       if (trimmed.startsWith('$_sessionCookie=')) {
@@ -356,7 +377,12 @@ class AppServer {
     return Response(
       status,
       body: const JsonEncoder.withIndent('  ').convert(body),
-      headers: {'content-type': 'application/json; charset=utf-8', ...?headers},
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        // Some of these carry tokens, and all of them someone's finances.
+        'cache-control': 'no-store',
+        ...?headers,
+      },
     );
   }
 
@@ -384,6 +410,8 @@ class AppServer {
     final identity = _attemptIdentity(request, 'store');
     final wait = _unlockAttempts.retryAfter(identity, now: _clock());
     if (wait != null) return _tooManyAttempts(wait);
+    if (_unlocking) return _busy();
+    _unlocking = true;
     try {
       final body =
           jsonDecode(await request.readAsString()) as Map<String, dynamic>;
@@ -398,6 +426,8 @@ class AppServer {
     } on StateError catch (e) {
       _unlockAttempts.recordFailure(identity, now: _clock());
       return _json({'ok': false, 'error': e.message}, status: 401);
+    } finally {
+      _unlocking = false;
     }
   }
 
@@ -582,6 +612,64 @@ class AppServer {
       'person': person,
       if (identity != null) 'agentKeyId': identity.keyId,
     });
+  }
+
+  /// A person's own preferences, which every role may change.
+  Future<Response> _putOwnPreferences(Request request) async {
+    final session = _session(request);
+    final refused = _refuseAgentKey(session);
+    if (refused != null) return refused;
+    return _requireAuthPut(request, (body) async {
+      final person = repository.personForSession(session)!;
+      repository.setPreferences(person['id'] as String, body);
+    }, write: false);
+  }
+
+  Future<Response> _changeOwnPassword(Request request) =>
+      _derivation(() => _changeOwnPasswordNow(request));
+
+  /// Changes the password of whoever is signed in.
+  ///
+  /// The people list is an admin's to write, so without this a member could not
+  /// change a password they thought was known. Wrong guesses count against the
+  /// sign-in limit, or a stolen session could be used to find the password.
+  Future<Response> _changeOwnPasswordNow(Request request) async {
+    final locked = _lockedResponse();
+    if (locked != null) return locked;
+    final session = _session(request);
+    final person = repository.personForSession(session);
+    if (session == null || person == null) {
+      return _json({'ok': false, 'error': 'Unauthorized'}, status: 401);
+    }
+    final refused = _refuseAgentKey(session);
+    if (refused != null) return refused;
+    final body = jsonDecode(await request.readAsString());
+    if (body is! Map<String, dynamic>) {
+      return _json({'ok': false, 'error': 'Expected JSON object'}, status: 400);
+    }
+    final identity = _attemptIdentity(request, person['name'] as String);
+    final wait = _loginAttempts.retryAfter(identity, now: _clock());
+    if (wait != null) return _tooManyAttempts(wait);
+    try {
+      final changed = await repository.changePassword(
+        personId: person['id'] as String,
+        oldPassword: body['oldPassword'] as String? ?? '',
+        newPassword: body['newPassword'] as String? ?? '',
+        keepSession: session,
+      );
+      if (!changed) {
+        _loginAttempts.recordFailure(identity, now: _clock());
+        return _json({
+          'ok': false,
+          'error': 'The current password is wrong',
+          'code': 'wrong_password',
+        }, status: 403);
+      }
+      _loginAttempts.recordSuccess(identity);
+      return _json({'ok': true});
+    } on ArgumentError catch (e) {
+      return _json({'ok': false, 'error': e.message}, status: 400);
+    }
   }
 
   Future<Response> _listAgentKeys(Request request) async {
@@ -1111,7 +1199,7 @@ class AppServer {
     // in here reach any address on the Firefly host carrying it, and a `..`
     // would climb out of the API entirely.
     final normalized = p.posix.normalize('/${path.replaceAll('\\', '/')}');
-    if (!normalized.startsWith('/api/')) {
+    if (!normalized.startsWith('/api/') || _climbingPath.hasMatch(path)) {
       return _json({
         'ok': false,
         'error': 'Only Firefly III API paths can be proxied',
@@ -1150,9 +1238,14 @@ class AppServer {
           )
           .timeout(fireflyTimeout);
     } on TimeoutException {
+      // Giving up here does not stop Firefly, and a write sent again because it
+      // looked refused is a second transaction.
       return _json({
         'ok': false,
-        'error': 'Firefly III took too long to answer',
+        'error': isWrite
+            ? 'Firefly III took too long to answer. The change may still have '
+                  'been saved: check before sending it again.'
+            : 'Firefly III took too long to answer',
       }, status: 504);
     } on http.ClientException catch (error) {
       return _json({
@@ -1172,7 +1265,8 @@ class AppServer {
       ..remove('set-cookie')
       // An attachment is whatever somebody uploaded. Opened from this origin as
       // a page, it must not run as one.
-      ..['content-security-policy'] = 'sandbox';
+      ..['content-security-policy'] = 'sandbox'
+      ..['x-content-type-options'] = 'nosniff';
     return Response(
       upstream.statusCode,
       body: upstream.stream,

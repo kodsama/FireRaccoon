@@ -80,6 +80,7 @@ Handler webFiles(String root) {
         'vary': 'accept-encoding',
         'content-security-policy': kWebContentSecurityPolicy,
         'referrer-policy': 'same-origin',
+        'x-content-type-options': 'nosniff',
       },
     );
   };
