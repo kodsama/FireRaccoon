@@ -133,8 +133,8 @@ class _BudgetSuggestionCardState extends ConsumerState<_BudgetSuggestionCard> {
       container
           .read(undoHistoryProvider.notifier)
           .record(
-            title: 'Budget updated',
-            details: 'Updated budget "${budget.name}"',
+            title: container.l10n.undoActionTypeBudgetUpdate,
+            details: container.l10n.historyDetailBudgetUpdated(budget.name),
             type: UndoActionType.budgetUpdate,
             undoPayload: {
               ...payload,

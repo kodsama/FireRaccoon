@@ -904,7 +904,7 @@
     }
   },
   "deleteSubscription": "サブスクリプションを削除",
-  "deleteSubscriptionConfirmBody": "サブスクリプション「{name}」を削除してもよろしいですか？この操作は元に戻せません。",
+  "deleteSubscriptionConfirmBody": "サブスクリプション「{name}」を削除してもよろしいですか？履歴から元に戻せます。",
   "@deleteSubscriptionConfirmBody": {
     "placeholders": {
       "name": {
@@ -1018,7 +1018,7 @@
     }
   },
   "deleteRecurringTransaction": "定期取引を削除",
-  "deleteRecurringTransactionConfirmBody": "定期取引「{name}」を削除してもよろしいですか？この操作は元に戻せません。",
+  "deleteRecurringTransactionConfirmBody": "定期取引「{name}」を削除してもよろしいですか？履歴から元に戻せます。",
   "@deleteRecurringTransactionConfirmBody": {
     "placeholders": {
       "name": {
@@ -1102,7 +1102,7 @@
     }
   },
   "deletePiggyBank": "貯金箱を削除",
-  "deletePiggyBankConfirmBody": "貯金箱「{name}」を削除してもよろしいですか？この操作は元に戻せません。",
+  "deletePiggyBankConfirmBody": "貯金箱「{name}」を削除してもよろしいですか？履歴から元に戻せます。",
   "@deletePiggyBankConfirmBody": {
     "placeholders": {
       "name": {
@@ -1603,7 +1603,7 @@
     }
   },
   "oneTransaction": "1 件の取引",
-  "deleteBudgetConfirmBody": "予算「{name}」を削除してもよろしいですか？この操作は元に戻せません。",
+  "deleteBudgetConfirmBody": "予算「{name}」を削除してもよろしいですか？履歴から元に戻せます。",
   "@deleteBudgetConfirmBody": {
     "placeholders": {
       "name": {
@@ -1665,8 +1665,8 @@
   "noTransactionsForBudget": "この予算の取引はありません。",
   "noTransactionsForAccount": "この口座の取引はありません。",
   "deleteAccount": "口座を削除",
-  "deletePayeeConfirmBody": "支払先「{name}」を削除しますか？Firefly III は、この支払先とのすべての取引と、この支払先を使う定期取引も削除します。この操作は元に戻せません。",
-  "deleteAccountConfirmBody": "口座「{name}」を削除しますか？Firefly III は、この口座に関わるすべての取引と、この口座を使う定期取引も削除します。この操作は元に戻せません。",
+  "deletePayeeConfirmBody": "支払先「{name}」を削除しますか？Firefly III は、この支払先とのすべての取引と、この支払先を使う定期取引も削除します。履歴から元に戻せます。",
+  "deleteAccountConfirmBody": "口座「{name}」を削除しますか？Firefly III は、この口座に関わるすべての取引と、この口座を使う定期取引も削除します。履歴から元に戻せます。",
   "@deleteAccountConfirmBody": {
     "placeholders": {
       "name": {
@@ -1773,7 +1773,7 @@
   "none": "（なし）",
   "attachmentsNotSupported": "このアプリでは添付ファイルはまだサポートされていません。",
   "deleteTransaction": "取引を削除",
-  "deleteTransactionConfirmBody": "「{description}」を削除してもよろしいですか？この操作は元に戻せません。",
+  "deleteTransactionConfirmBody": "「{description}」を削除してもよろしいですか？履歴から元に戻せます。",
   "@deleteTransactionConfirmBody": {
     "placeholders": {
       "description": {
@@ -2274,8 +2274,8 @@
   "roleUser": "ユーザー",
   "roleViewer": "閲覧者",
   "roleAdminDescription": "Full access, including Firefly settings and user management.",
-  "roleUserDescription": "Can add and edit financial data.",
-  "roleViewerDescription": "Read-only access.",
+  "roleUserDescription": "財務データを追加・編集できます。",
+  "roleViewerDescription": "閲覧のみ可能です。",
   "requireLogin": "起動のたびにログインを要求する",
   "requireLoginDescription": "When off, signed-in users stay signed in between launches.",
   "switchUser": "Switch user",
@@ -2300,9 +2300,9 @@
   "loginInvalidCredentials": "ユーザー名またはパスワードが正しくありません。",
   "signInWithPassword": "パスワードでログインする",
   "backToProfiles": "プロフィール一覧に戻る",
-  "passwordTooWeak": "Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.",
-  "passwordRequirements": "At least 10 characters, with uppercase, lowercase, a digit, and a special character.",
-  "passwordMissingRequirements": "Password is missing {requirements}.",
+  "passwordTooWeak": "パスワードは 10 文字以上で、大文字、小文字、数字、記号をそれぞれ含める必要があります。",
+  "passwordRequirements": "10 文字以上で、大文字、小文字、数字、記号を含めてください。",
+  "passwordMissingRequirements": "パスワードに不足しているもの: {requirements}。",
   "@passwordMissingRequirements": {
     "placeholders": {
       "requirements": {
@@ -2310,12 +2310,12 @@
       }
     }
   },
-  "passwordReqMinLength": "at least 10 characters",
-  "passwordReqUpper": "an uppercase letter",
-  "passwordReqLower": "a lowercase letter",
-  "passwordReqDigit": "a digit",
-  "passwordReqSpecial": "a special character",
-  "passwordPwned": "This password has appeared in a known data breach. Please choose another one.",
+  "passwordReqMinLength": "10 文字以上",
+  "passwordReqUpper": "大文字",
+  "passwordReqLower": "小文字",
+  "passwordReqDigit": "数字",
+  "passwordReqSpecial": "記号",
+  "passwordPwned": "このパスワードは既知の情報漏えいに含まれています。別のものを選んでください。",
   "passwordsDoNotMatch": "パスワードが一致しません。",
   "usernameTaken": "このユーザー名はすでに使用されています。",
   "currentPasswordIncorrect": "現在のパスワードが正しくありません。",
@@ -3209,6 +3209,667 @@
   "importStatementStopped": "{added} 件の後で中断: {error}",
   "importStatementNothingNew": "この明細の行はすべて Firefly に登録済みです。",
   "accountDetails": "口座の詳細",
+  "categoriesTagsTitle": "カテゴリとタグ",
+  "categoriesTagsSubtitle": "支出をカテゴリとカスタムタグで整理します。",
+  "categoriesTabLabel": "カテゴリ",
+  "sideMenuAddContainer": "新しいコンテナ",
+  "sideMenuEditContainer": "コンテナを編集",
+  "sideMenuContainerName": "コンテナ名",
+  "sideMenuContainerNameHint": "例: レポート、個人、ツール",
+  "sideMenuContainerIcon": "コンテナのアイコン",
+  "sideMenuCollapsibleContainer": "折りたたみ可能なコンテナ",
+  "sideMenuCollapsibleHelp": "シェブロンの矢印で項目を折りたたんだり展開したりできます",
+  "sideMenuReset": "リセット",
+  "sideMenuResetTitle": "サイドメニューのレイアウトをリセット",
+  "sideMenuResetMessage": "サイドメニューのレイアウトを初期設定に戻しますか？",
+  "sideMenuLayoutTitle": "サイドメニューのレイアウト",
+  "sideMenuLayoutSubtitle": "項目を長押しするか、行をドラッグしてコンテナに入れたり出したりして並べ替えます",
+  "sideMenuAddContainerAction": "コンテナを追加",
+  "sideMenuDeleteContainer": "コンテナを削除",
+  "sideMenuMoveOutOfContainer": "コンテナから出す",
+  "sideMenuMoveIntoContainer": "コンテナに入れる",
+  "sideMenuBadgeCollapsible": "折りたたみ可",
+  "sideMenuBadgeStatic": "固定セクション",
+  "sideMenuIconFolder": "フォルダ",
+  "sideMenuIconDashboard": "ダッシュボード",
+  "sideMenuIconWallet": "ウォレット",
+  "sideMenuIconScale": "はかり",
+  "sideMenuIconArrows": "矢印",
+  "sideMenuIconTarget": "ターゲット",
+  "sideMenuIconPiggyBank": "貯金箱",
+  "sideMenuIconRepeat": "繰り返し",
+  "sideMenuIconPieChart": "円グラフ",
+  "sideMenuIconIncome": "収入",
+  "sideMenuIconStore": "ストア",
+  "sideMenuIconSparkles": "きらめき",
+  "sideMenuIconHistory": "履歴",
+  "sideMenuIconLayers": "レイヤー",
+  "sideMenuIconList": "リスト",
+  "sideMenuIconBookmark": "ブックマーク",
+  "sideMenuIconStar": "星",
+  "sideMenuIconBox": "箱",
+  "sideMenuIconBriefcase": "ブリーフケース",
+  "sideMenuIconBank": "銀行",
+  "sideMenuIconCoins": "コイン",
+  "sideMenuIconGrid": "グリッド",
+  "undoTitleLiabilityDeleted": "負債を削除",
+  "navPayeesSubtitle": "お金の支払先となる店舗、個人、会社",
+  "newPayeeLabel": "新しい支払先",
+  "deleteCategoryTitle": "カテゴリを削除",
+  "deleteCategoryMessage": "カテゴリ「{name}」を削除しますか？すべての取引から外れます。",
+  "@deleteCategoryMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteTagTitle": "タグを削除",
+  "deleteTagMessage": "タグ「{name}」を削除しますか？すべての取引から外れます。",
+  "@deleteTagMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToDeleteCategory": "カテゴリの削除に失敗しました: {error}",
+  "@failedToDeleteCategory": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToDeleteTag": "タグの削除に失敗しました: {error}",
+  "@failedToDeleteTag": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryNameLabel": "カテゴリ名",
+  "tagNameLabel": "タグ名",
+  "payeeNameLabel": "支払先・宛先の名前",
+  "notesOptional": "メモ（任意）",
+  "descriptionOptional": "説明（任意）",
+  "accountTypeLabel": "口座の種類",
+  "accountTypeAsset": "資産口座",
+  "accountTypeExpense": "支出口座",
+  "accountTypeRevenue": "収入口座",
+  "accountTypeLiability": "負債口座",
+  "currencyLabel": "通貨",
+  "fireflyAssetRoleLabel": "Firefly の資産ロール",
+  "liabilitySubtypeLabel": "負債のサブタイプ",
+  "creditCardSubtype": "クレジットカード",
+  "directionLabel": "方向",
+  "directionOwe": "借りている（貸方）",
+  "directionOwed": "貸している（借方）",
+  "customClassificationLabel": "カスタム分類",
+  "customClassificationHelp": "アカウントが表示されるセクションを決めます",
+  "savingsAccountsGroup": "貯蓄口座",
+  "creditCardsGroup": "クレジットカード",
+  "investmentAccountsGroup": "投資口座",
+  "loansLiabilitiesGroup": "ローン（負債）",
+  "openingBalanceLabel": "期首残高",
+  "virtualBalanceLabel": "仮想残高",
+  "virtualBalanceHelp": "計算に使うカスタム残高",
+  "accountNumberField": "口座番号",
+  "activeAccountTitle": "有効な口座",
+  "includeInNetWorthTitle": "純資産に含める",
+  "interestRateLabel": "金利（%）",
+  "interestPeriodLabel": "金利期間",
+  "accountOwnerLabel": "口座の所有者",
+  "inactiveAccountsHelp": "無効な口座はデフォルトの表示から隠れます",
+  "netWorthHelp": "この口座を純資産の合計に含めます",
+  "bulkLinkConfirmTitle": "一括リンクと割り当てを確認",
+  "bulkLinkConfirmBody": "{sourceType}「{source}」に一致する{txCount}件の取引に{targetType}「{target}」を割り当てます。",
+  "@bulkLinkConfirmBody": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "sourceType": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "targetType": {
+        "type": "String"
+      },
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkLinkConfirmBodyRecurring": "{sourceType}「{source}」に一致する{txCount}件の取引と{recCount}件の定期取引に{targetType}「{target}」を割り当てます。",
+  "@bulkLinkConfirmBodyRecurring": {
+    "placeholders": {
+      "recCount": {
+        "type": "int"
+      },
+      "source": {
+        "type": "String"
+      },
+      "sourceType": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "targetType": {
+        "type": "String"
+      },
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkLinkApplyAction": "一括リンクを適用",
+  "bulkLinkSuccess": "{txCount}件の取引をリンクして更新しました！",
+  "@bulkLinkSuccess": {
+    "placeholders": {
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkLinkSuccessRecurring": "{txCount}件の取引と{recCount}件の定期取引をリンクして更新しました！",
+  "@bulkLinkSuccessRecurring": {
+    "placeholders": {
+      "recCount": {
+        "type": "int"
+      },
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "targetAttributeToAssign": "割り当てる対象の属性",
+  "linkApplyAction": "リンクを適用",
+  "linkApplyingAction": "適用中...",
+  "linkSelectTarget": "対象の{type}を選択",
+  "@linkSelectTarget": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "linkChooseCategory": "カテゴリを選択...",
+  "linkChooseTag": "タグを選択...",
+  "linkChooseBudget": "予算を選択...",
+  "failedToLoadCategories": "カテゴリの読み込みに失敗しました: {error}",
+  "@failedToLoadCategories": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToLoadTags": "タグの読み込みに失敗しました: {error}",
+  "@failedToLoadTags": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToLoadBudgets": "予算の読み込みに失敗しました: {error}",
+  "@failedToLoadBudgets": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "linkNotSelected": "未選択",
+  "linkTargetToAssign": "割り当てる対象:",
+  "linkImpactSummary": "影響の概要",
+  "linkMatchingTransactions": "一致する取引:",
+  "linkMatchingRecurring": "一致する定期取引:",
+  "linkRecurringDisabled": "0（無効）",
+  "linkApplyToRecurring": "定期取引・サブスクリプションにも適用",
+  "linkEntityTitle": "{type}をリンク: 「{name}」",
+  "@linkEntityTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "linkAutoAssignTooltip": "リンク / 自動割り当て...",
+  "personNameHint": "例: アレックス、サム、レオ",
+  "customSplitTitle": "カスタム分割: {name}",
+  "@customSplitTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resetEqualSplit": "均等割りに戻す",
+  "saveSplit": "分割を保存",
+  "filterChipAccountPayee": "口座・支払先: {value}",
+  "@filterChipAccountPayee": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "filterChipSearch": "検索: 「{query}」",
+  "@filterChipSearch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "filterChipType": "種類: {type}",
+  "@filterChipType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "chartMarkerEndOfMonth": "月末",
+  "chartMarkerEndOfNextMonth": "翌月末",
+  "chartMarkerEnd": "終了",
+  "searchHintAccounts": "口座名、種類、ロール、IBAN、番号で検索します。",
+  "searchHintTransactions": "説明、口座、カテゴリ、タグ、メモで検索します。",
+  "fileTypeBankExport": "銀行明細",
+  "fileTypeImages": "画像",
+  "historyDetailSubscriptionDeleted": "サブスクリプション「{name}」を削除",
+  "@historyDetailSubscriptionDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailSubscriptionCreated": "サブスクリプション「{name}」を作成",
+  "@historyDetailSubscriptionCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailSubscriptionUpdated": "サブスクリプション「{name}」を更新",
+  "@historyDetailSubscriptionUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailRecurrenceDeleted": "定期取引「{name}」を削除",
+  "@historyDetailRecurrenceDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailRecurrenceCreated": "定期取引「{name}」を作成",
+  "@historyDetailRecurrenceCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailRecurrenceUpdated": "定期取引「{name}」を更新",
+  "@historyDetailRecurrenceUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailAccountDeleted": "口座「{name}」を削除",
+  "@historyDetailAccountDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailAccountCreated": "口座「{name}」を作成",
+  "@historyDetailAccountCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailAccountRenamed": "口座名: {from} -> {to}",
+  "@historyDetailAccountRenamed": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailBudgetDeleted": "予算「{name}」を削除",
+  "@historyDetailBudgetDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailBudgetCreated": "予算「{name}」を作成",
+  "@historyDetailBudgetCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailBudgetUpdated": "予算「{name}」を更新",
+  "@historyDetailBudgetUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailLiabilityDeleted": "負債「{name}」を削除",
+  "@historyDetailLiabilityDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailLiabilityCreated": "負債「{name}」を作成",
+  "@historyDetailLiabilityCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailPiggyBankCreated": "貯金箱「{name}」を作成",
+  "@historyDetailPiggyBankCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailPiggyBankUpdated": "貯金箱「{name}」を更新",
+  "@historyDetailPiggyBankUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailPiggyBankDeleted": "貯金箱「{name}」を削除",
+  "@historyDetailPiggyBankDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionCreated": "取引「{description}」を作成",
+  "@historyDetailTransactionCreated": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionUpdated": "取引「{description}」を更新",
+  "@historyDetailTransactionUpdated": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionDeleted": "取引「{description}」を削除",
+  "@historyDetailTransactionDeleted": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailReconciled": "「{description}」を照合済みにしました",
+  "@historyDetailReconciled": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailUnreconciled": "「{description}」を照合解除しました",
+  "@historyDetailUnreconciled": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailProjectionMargin": "予測の余裕: {from} -> {to}",
+  "@historyDetailProjectionMargin": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailProjectionHorizon": "予測期間: {from} -> {to}",
+  "@historyDetailProjectionHorizon": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailProjectionInclusion": "予測の対象オプションを更新しました",
+  "historyDetailLanguage": "言語: {from} -> {to}",
+  "@historyDetailLanguage": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailFunMode": "お楽しみモード: {from} -> {to}",
+  "@historyDetailFunMode": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionPageSize": "取引の1ページあたりの件数: {from} -> {to}",
+  "@historyDetailTransactionPageSize": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailThemeMode": "テーマモード: {from} -> {to}",
+  "@historyDetailThemeMode": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailThemePalette": "テーマパレット: {from} -> {to}",
+  "@historyDetailThemePalette": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailThemeAccent": "テーマのアクセント: {from} -> {to}",
+  "@historyDetailThemeAccent": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyRevertedText": "元に戻しました: {text}",
+  "@historyRevertedText": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHintBudgets": "予算名またはカテゴリで検索します。",
+  "searchHintSubscriptions": "サブスクリプション名またはカテゴリで検索します。",
+  "searchHintPiggyBanks": "貯金箱の名前で検索します。",
+  "deletePayeeTitle": "支払先を削除",
+  "editPayeeTitle": "支払先を編集",
+  "accountMismatchLiability": "このアカウントは Firefly III では負債です。資産口座または投資口座に分類するには、口座の種類を変更してください。",
+  "accountMismatchAsset": "このアカウントは Firefly III では資産です。ローン（負債）に分類するには、口座の種類を変更してください。",
+  "accountTabBasic": "基本",
+  "accountTabBanking": "銀行",
+  "accountTabSettings": "設定",
+  "openingDateLabel": "開始日",
+  "noPeopleConfiguredYet": "まだ人が設定されていません。設定 → 人と所有者 で追加してください。",
+  "failedToApplyLink": "リンクの適用に失敗しました: {error}",
+  "@failedToApplyLink": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "activeFiltersLabel": "有効なフィルタ:",
+  "filterChipReconciled": "照合: {value}",
+  "@filterChipReconciled": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "undoRepeatingMoreLines": "元に戻しません: この定期取引は、履歴に残っている行より多くの行があり、元に戻すと削除されてしまいます。",
+  "undoAccountHoldsTransactions": "この口座には取引があり、削除するとそれも削除されます。削除したい場合は、口座のページから削除してください。",
+  "undoCannotEmptyFields": "元に戻しません: Firefly III は API 経由で {fields} を空にできません。Firefly III 本体で削除してください。",
+  "@undoCannotEmptyFields": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "noPayeesCreateFirst": "支払先が見つかりません。最初の支払先を作成してください。",
+  "noPayeesMatching": "「{query}」に一致する支払先はありません。",
+  "@noPayeesMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "newCategoryLabel": "新しいカテゴリ",
+  "newTagLabel": "新しいタグ",
+  "noCategoriesCreateFirst": "カテゴリが見つかりません。最初のカテゴリを作成してください。",
+  "noCategoriesMatching": "「{query}」に一致するカテゴリはありません。",
+  "@noCategoriesMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "noTagsCreateFirst": "タグが見つかりません。最初のタグを作成してください。",
+  "noTagsMatching": "「{query}」に一致するタグはありません。",
+  "@noTagsMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "noPiggyBanksMatching": "「{query}」に一致する貯金箱はありません。",
+  "@noPiggyBanksMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToDeletePayee": "支払先の削除に失敗しました: {error}",
+  "@failedToDeletePayee": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmUnreconcileBody": "この取引を照合解除にしますか？",
+  "confirmReconcileBody": "この取引を照合済みにしますか？",
+  "loadMcpKeysFailed": "MCP エージェントキーの読み込みに失敗しました: {error}",
+  "@loadMcpKeysFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "inactiveShownStatus": "無効: 表示中",
+  "inactiveHiddenStatus": "無効: 非表示",
+  "ownerSharePercentHint": "所有者ごとの割合を設定してください（合計は 100% にする必要があります）:",
+  "writeAheadResultFailed": "先行書き込み: {created} 件作成、{failed} 件失敗",
+  "@writeAheadResultFailed": {
+    "placeholders": {
+      "created": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
   "passwordChangeEndsKeys": "変更すると、以前のパスワードで作成されたエージェントキーも無効になります。",
   "mcpKeyIssuedBodyServer": "このキーをベアラートークンとしてサーバーに送信します。下の接続情報には入力済みです。後でこの一覧から再表示できます。",
   "mcpServerHint": "このサーバーがエージェントに直接応答するため、ブラウザーでも利用できます。",

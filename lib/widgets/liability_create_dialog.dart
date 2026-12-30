@@ -129,8 +129,10 @@ class _LiabilityCreateDialogState
         container
             .read(undoHistoryProvider.notifier)
             .record(
-              title: 'Liability created',
-              details: 'Created liability "${created.name}"',
+              title: container.l10n.undoActionTypeLiabilityCreate,
+              details: container.l10n.historyDetailLiabilityCreated(
+                created.name,
+              ),
               type: UndoActionType.liabilityCreate,
               undoPayload: {'accountId': created.id},
               redoPayload: {

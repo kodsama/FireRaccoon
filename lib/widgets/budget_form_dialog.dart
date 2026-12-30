@@ -245,8 +245,8 @@ class _BudgetFormDialogState extends ConsumerState<_BudgetFormDialog> {
         container
             .read(undoHistoryProvider.notifier)
             .record(
-              title: 'Budget updated',
-              details: 'Updated budget "${budget.name}"',
+              title: container.l10n.undoActionTypeBudgetUpdate,
+              details: container.l10n.historyDetailBudgetUpdated(budget.name),
               type: UndoActionType.budgetUpdate,
               undoPayload: {
                 'budgetId': budget.id,
@@ -276,8 +276,10 @@ class _BudgetFormDialogState extends ConsumerState<_BudgetFormDialog> {
           container
               .read(undoHistoryProvider.notifier)
               .record(
-                title: 'Budget created',
-                details: 'Created budget "${created.name}"',
+                title: container.l10n.undoActionTypeBudgetCreate,
+                details: container.l10n.historyDetailBudgetCreated(
+                  created.name,
+                ),
                 type: UndoActionType.budgetCreate,
                 undoPayload: {'budgetId': created.id},
                 redoPayload: _budgetPayload(input),

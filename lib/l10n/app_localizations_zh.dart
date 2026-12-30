@@ -1884,7 +1884,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String deleteSubscriptionConfirmBody(String name) {
-    return '确定要删除订阅「$name」吗？此操作无法撤销。';
+    return '确定要删除订阅「$name」吗？您可以从历史记录中撤销。';
   }
 
   @override
@@ -2127,7 +2127,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String deleteRecurringTransactionConfirmBody(String name) {
-    return '确定要删除定期交易「$name」吗？此操作无法撤销。';
+    return '确定要删除定期交易「$name」吗？您可以从历史记录中撤销。';
   }
 
   @override
@@ -2265,7 +2265,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String deletePiggyBankConfirmBody(String name) {
-    return '确定要删除存钱罐「$name」吗？此操作无法撤销。';
+    return '确定要删除存钱罐「$name」吗？您可以从历史记录中撤销。';
   }
 
   @override
@@ -2996,7 +2996,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String deleteBudgetConfirmBody(String name) {
-    return '确定要删除预算「$name」吗？此操作无法撤销。';
+    return '确定要删除预算「$name」吗？您可以从历史记录中撤销。';
   }
 
   @override
@@ -3129,12 +3129,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String deletePayeeConfirmBody(String name) {
-    return '删除收款方“$name”？Firefly III 还会删除与该收款方有关的所有交易，以及使用该收款方的定期交易。此操作无法撤销。';
+    return '删除收款方“$name”？Firefly III 还会删除与该收款方有关的所有交易，以及使用该收款方的定期交易。您可以从历史记录中撤销。';
   }
 
   @override
   String deleteAccountConfirmBody(String name) {
-    return '删除账户“$name”？Firefly III 还会删除与该账户有关的所有交易，以及使用该账户的定期交易。此操作无法撤销。';
+    return '删除账户“$name”？Firefly III 还会删除与该账户有关的所有交易，以及使用该账户的定期交易。您可以从历史记录中撤销。';
   }
 
   @override
@@ -3367,7 +3367,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String deleteTransactionConfirmBody(String description) {
-    return '确定要删除「$description」吗？此操作无法撤销。';
+    return '确定要删除「$description」吗？您可以从历史记录中撤销。';
   }
 
   @override
@@ -3424,7 +3424,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String splitLabel(int number) {
-    return 'Split $number';
+    return '拆分 $number';
   }
 
   @override
@@ -3432,12 +3432,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String splitCount(int count) {
-    return '$count splits';
+    return '$count 个拆分';
   }
 
   @override
   String splitCategoriesCount(int count) {
-    return '$count categories';
+    return '$count 个分类';
   }
 
   @override
@@ -3448,12 +3448,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String splitTotalLabel(String amount) {
-    return 'Split total: $amount';
+    return '拆分合计：$amount';
   }
 
   @override
   String splitRemainder(String amount) {
-    return 'Remainder: $amount';
+    return '剩余：$amount';
   }
 
   @override
@@ -4359,10 +4359,10 @@ class AppLocalizationsZh extends AppLocalizations {
       'Full access, including Firefly settings and user management.';
 
   @override
-  String get roleUserDescription => 'Can add and edit financial data.';
+  String get roleUserDescription => '可以添加和编辑财务数据。';
 
   @override
-  String get roleViewerDescription => 'Read-only access.';
+  String get roleViewerDescription => '仅可查看。';
 
   @override
   String get requireLogin => '每次启动都需要登录';
@@ -4440,36 +4440,33 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backToProfiles => '返回用户列表';
 
   @override
-  String get passwordTooWeak =>
-      'Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.';
+  String get passwordTooWeak => '密码至少需要 10 个字符，并包含大写字母、小写字母、数字和特殊字符。';
 
   @override
-  String get passwordRequirements =>
-      'At least 10 characters, with uppercase, lowercase, a digit, and a special character.';
+  String get passwordRequirements => '至少 10 个字符，包含大写字母、小写字母、数字和特殊字符。';
 
   @override
   String passwordMissingRequirements(String requirements) {
-    return 'Password is missing $requirements.';
+    return '密码缺少：$requirements。';
   }
 
   @override
-  String get passwordReqMinLength => 'at least 10 characters';
+  String get passwordReqMinLength => '至少 10 个字符';
 
   @override
-  String get passwordReqUpper => 'an uppercase letter';
+  String get passwordReqUpper => '大写字母';
 
   @override
-  String get passwordReqLower => 'a lowercase letter';
+  String get passwordReqLower => '小写字母';
 
   @override
-  String get passwordReqDigit => 'a digit';
+  String get passwordReqDigit => '数字';
 
   @override
-  String get passwordReqSpecial => 'a special character';
+  String get passwordReqSpecial => '特殊字符';
 
   @override
-  String get passwordPwned =>
-      'This password has appeared in a known data breach. Please choose another one.';
+  String get passwordPwned => '此密码曾出现在已知的数据泄露中，请换一个。';
 
   @override
   String get passwordsDoNotMatch => '两次输入的密码不一致。';
@@ -6228,6 +6225,714 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get accountDetails => '账户详情';
+
+  @override
+  String get categoriesTagsTitle => '分类和标签';
+
+  @override
+  String get categoriesTagsSubtitle => '按类别和自定义标签整理你的支出。';
+
+  @override
+  String get categoriesTabLabel => '类别';
+
+  @override
+  String get sideMenuAddContainer => '新建容器';
+
+  @override
+  String get sideMenuEditContainer => '编辑容器';
+
+  @override
+  String get sideMenuContainerName => '容器名称';
+
+  @override
+  String get sideMenuContainerNameHint => '例如：报表、个人、工具';
+
+  @override
+  String get sideMenuContainerIcon => '容器图标';
+
+  @override
+  String get sideMenuCollapsibleContainer => '可折叠容器';
+
+  @override
+  String get sideMenuCollapsibleHelp => '通过箭头图标折叠和展开项目';
+
+  @override
+  String get sideMenuReset => '重置';
+
+  @override
+  String get sideMenuResetTitle => '重置侧边菜单布局';
+
+  @override
+  String get sideMenuResetMessage => '确定要将侧边菜单布局恢复为默认设置吗？';
+
+  @override
+  String get sideMenuLayoutTitle => '侧边菜单布局';
+
+  @override
+  String get sideMenuLayoutSubtitle => '长按或拖动菜单项，直接将其移入或移出容器以重新排列';
+
+  @override
+  String get sideMenuAddContainerAction => '添加容器';
+
+  @override
+  String get sideMenuDeleteContainer => '删除容器';
+
+  @override
+  String get sideMenuMoveOutOfContainer => '移出容器';
+
+  @override
+  String get sideMenuMoveIntoContainer => '移入容器';
+
+  @override
+  String get sideMenuBadgeCollapsible => '可折叠';
+
+  @override
+  String get sideMenuBadgeStatic => '固定分组';
+
+  @override
+  String get sideMenuIconFolder => '文件夹';
+
+  @override
+  String get sideMenuIconDashboard => '仪表盘';
+
+  @override
+  String get sideMenuIconWallet => '钱包';
+
+  @override
+  String get sideMenuIconScale => '天平';
+
+  @override
+  String get sideMenuIconArrows => '箭头';
+
+  @override
+  String get sideMenuIconTarget => '目标';
+
+  @override
+  String get sideMenuIconPiggyBank => '存钱罐';
+
+  @override
+  String get sideMenuIconRepeat => '重复';
+
+  @override
+  String get sideMenuIconPieChart => '饼图';
+
+  @override
+  String get sideMenuIconIncome => '收入';
+
+  @override
+  String get sideMenuIconStore => '商店';
+
+  @override
+  String get sideMenuIconSparkles => '闪光';
+
+  @override
+  String get sideMenuIconHistory => '历史';
+
+  @override
+  String get sideMenuIconLayers => '图层';
+
+  @override
+  String get sideMenuIconList => '列表';
+
+  @override
+  String get sideMenuIconBookmark => '书签';
+
+  @override
+  String get sideMenuIconStar => '星标';
+
+  @override
+  String get sideMenuIconBox => '盒子';
+
+  @override
+  String get sideMenuIconBriefcase => '公文包';
+
+  @override
+  String get sideMenuIconBank => '银行';
+
+  @override
+  String get sideMenuIconCoins => '硬币';
+
+  @override
+  String get sideMenuIconGrid => '网格';
+
+  @override
+  String get undoTitleLiabilityDeleted => '负债已删除';
+
+  @override
+  String get navPayeesSubtitle => '您的钱流向的商店、个人和公司';
+
+  @override
+  String get newPayeeLabel => '新建收款方';
+
+  @override
+  String get deleteCategoryTitle => '删除类别';
+
+  @override
+  String deleteCategoryMessage(String name) {
+    return '确定要删除类别“$name”吗？它将从所有交易中移除。';
+  }
+
+  @override
+  String get deleteTagTitle => '删除标签';
+
+  @override
+  String deleteTagMessage(String name) {
+    return '确定要删除标签“$name”吗？它将从所有交易中移除。';
+  }
+
+  @override
+  String failedToDeleteCategory(String error) {
+    return '删除类别失败：$error';
+  }
+
+  @override
+  String failedToDeleteTag(String error) {
+    return '删除标签失败：$error';
+  }
+
+  @override
+  String get categoryNameLabel => '类别名称';
+
+  @override
+  String get tagNameLabel => '标签名称';
+
+  @override
+  String get payeeNameLabel => '收款方/目标名称';
+
+  @override
+  String get notesOptional => '备注（可选）';
+
+  @override
+  String get descriptionOptional => '描述（可选）';
+
+  @override
+  String get accountTypeLabel => '账户类型';
+
+  @override
+  String get accountTypeAsset => '资产账户';
+
+  @override
+  String get accountTypeExpense => '支出账户';
+
+  @override
+  String get accountTypeRevenue => '收入账户';
+
+  @override
+  String get accountTypeLiability => '负债账户';
+
+  @override
+  String get currencyLabel => '货币';
+
+  @override
+  String get fireflyAssetRoleLabel => 'Firefly 资产角色';
+
+  @override
+  String get liabilitySubtypeLabel => '负债子类型';
+
+  @override
+  String get creditCardSubtype => '信用卡';
+
+  @override
+  String get directionLabel => '方向';
+
+  @override
+  String get directionOwe => '我欠款（贷方）';
+
+  @override
+  String get directionOwed => '欠我的钱（借方）';
+
+  @override
+  String get customClassificationLabel => '自定义分类';
+
+  @override
+  String get customClassificationHelp => '决定此账户显示在哪个分区';
+
+  @override
+  String get savingsAccountsGroup => '储蓄账户';
+
+  @override
+  String get creditCardsGroup => '信用卡';
+
+  @override
+  String get investmentAccountsGroup => '投资账户';
+
+  @override
+  String get loansLiabilitiesGroup => '贷款（负债）';
+
+  @override
+  String get openingBalanceLabel => '期初余额';
+
+  @override
+  String get virtualBalanceLabel => '虚拟余额';
+
+  @override
+  String get virtualBalanceHelp => '计算中使用的自定义余额';
+
+  @override
+  String get accountNumberField => '账号';
+
+  @override
+  String get activeAccountTitle => '活跃账户';
+
+  @override
+  String get includeInNetWorthTitle => '计入净资产';
+
+  @override
+  String get interestRateLabel => '利率（%）';
+
+  @override
+  String get interestPeriodLabel => '计息周期';
+
+  @override
+  String get accountOwnerLabel => '账户所有者';
+
+  @override
+  String get inactiveAccountsHelp => '停用的账户会在默认视图中隐藏';
+
+  @override
+  String get netWorthHelp => '将此账户计入总净资产';
+
+  @override
+  String get bulkLinkConfirmTitle => '确认批量关联与分配';
+
+  @override
+  String bulkLinkConfirmBody(
+    String source,
+    String sourceType,
+    String target,
+    String targetType,
+    int txCount,
+  ) {
+    return '即将把$targetType“$target”分配给与$sourceType“$source”匹配的 $txCount 笔交易。';
+  }
+
+  @override
+  String bulkLinkConfirmBodyRecurring(
+    int recCount,
+    String source,
+    String sourceType,
+    String target,
+    String targetType,
+    int txCount,
+  ) {
+    return '即将把$targetType“$target”分配给与$sourceType“$source”匹配的 $txCount 笔交易和 $recCount 笔定期交易。';
+  }
+
+  @override
+  String get bulkLinkApplyAction => '应用批量关联';
+
+  @override
+  String bulkLinkSuccess(int txCount) {
+    return '已成功关联并更新 $txCount 笔交易！';
+  }
+
+  @override
+  String bulkLinkSuccessRecurring(int recCount, int txCount) {
+    return '已成功关联并更新 $txCount 笔交易和 $recCount 笔定期交易！';
+  }
+
+  @override
+  String get targetAttributeToAssign => '要分配的目标属性';
+
+  @override
+  String get linkApplyAction => '应用关联';
+
+  @override
+  String get linkApplyingAction => '应用中...';
+
+  @override
+  String linkSelectTarget(String type) {
+    return '选择目标$type';
+  }
+
+  @override
+  String get linkChooseCategory => '选择类别...';
+
+  @override
+  String get linkChooseTag => '选择标签...';
+
+  @override
+  String get linkChooseBudget => '选择预算...';
+
+  @override
+  String failedToLoadCategories(String error) {
+    return '加载类别失败：$error';
+  }
+
+  @override
+  String failedToLoadTags(String error) {
+    return '加载标签失败：$error';
+  }
+
+  @override
+  String failedToLoadBudgets(String error) {
+    return '加载预算失败：$error';
+  }
+
+  @override
+  String get linkNotSelected => '未选择';
+
+  @override
+  String get linkTargetToAssign => '要分配的目标：';
+
+  @override
+  String get linkImpactSummary => '影响摘要';
+
+  @override
+  String get linkMatchingTransactions => '匹配的交易：';
+
+  @override
+  String get linkMatchingRecurring => '匹配的定期交易：';
+
+  @override
+  String get linkRecurringDisabled => '0（已禁用）';
+
+  @override
+  String get linkApplyToRecurring => '应用于定期交易和订阅';
+
+  @override
+  String linkEntityTitle(String name, String type) {
+    return '关联$type：“$name”';
+  }
+
+  @override
+  String get linkAutoAssignTooltip => '关联 / 自动分配...';
+
+  @override
+  String get personNameHint => '例如：Alex、Sam、Leo';
+
+  @override
+  String customSplitTitle(String name) {
+    return '自定义分摊：$name';
+  }
+
+  @override
+  String get resetEqualSplit => '重置为均分';
+
+  @override
+  String get saveSplit => '保存分摊';
+
+  @override
+  String filterChipAccountPayee(String value) {
+    return '账户/收款方：$value';
+  }
+
+  @override
+  String filterChipSearch(String query) {
+    return '搜索：“$query”';
+  }
+
+  @override
+  String filterChipType(String type) {
+    return '类型：$type';
+  }
+
+  @override
+  String get chartMarkerEndOfMonth => '月末';
+
+  @override
+  String get chartMarkerEndOfNextMonth => '次月末';
+
+  @override
+  String get chartMarkerEnd => '结束';
+
+  @override
+  String get searchHintAccounts => '按账户名称、类型、角色、IBAN 或账号搜索。';
+
+  @override
+  String get searchHintTransactions => '按描述、账户、类别、标签或备注搜索。';
+
+  @override
+  String get fileTypeBankExport => '银行导出文件';
+
+  @override
+  String get fileTypeImages => '图片';
+
+  @override
+  String historyDetailSubscriptionDeleted(String name) {
+    return '已删除订阅“$name”';
+  }
+
+  @override
+  String historyDetailSubscriptionCreated(String name) {
+    return '已创建订阅“$name”';
+  }
+
+  @override
+  String historyDetailSubscriptionUpdated(String name) {
+    return '已更新订阅“$name”';
+  }
+
+  @override
+  String historyDetailRecurrenceDeleted(String name) {
+    return '已删除定期交易“$name”';
+  }
+
+  @override
+  String historyDetailRecurrenceCreated(String name) {
+    return '已创建定期交易“$name”';
+  }
+
+  @override
+  String historyDetailRecurrenceUpdated(String name) {
+    return '已更新定期交易“$name”';
+  }
+
+  @override
+  String historyDetailAccountDeleted(String name) {
+    return '已删除账户“$name”';
+  }
+
+  @override
+  String historyDetailAccountCreated(String name) {
+    return '已创建账户“$name”';
+  }
+
+  @override
+  String historyDetailAccountRenamed(String from, String to) {
+    return '账户名称：$from -> $to';
+  }
+
+  @override
+  String historyDetailBudgetDeleted(String name) {
+    return '已删除预算“$name”';
+  }
+
+  @override
+  String historyDetailBudgetCreated(String name) {
+    return '已创建预算“$name”';
+  }
+
+  @override
+  String historyDetailBudgetUpdated(String name) {
+    return '已更新预算“$name”';
+  }
+
+  @override
+  String historyDetailLiabilityDeleted(String name) {
+    return '已删除负债“$name”';
+  }
+
+  @override
+  String historyDetailLiabilityCreated(String name) {
+    return '已创建负债“$name”';
+  }
+
+  @override
+  String historyDetailPiggyBankCreated(String name) {
+    return '已创建存钱罐“$name”';
+  }
+
+  @override
+  String historyDetailPiggyBankUpdated(String name) {
+    return '已更新存钱罐“$name”';
+  }
+
+  @override
+  String historyDetailPiggyBankDeleted(String name) {
+    return '已删除存钱罐“$name”';
+  }
+
+  @override
+  String historyDetailTransactionCreated(String description) {
+    return '已创建交易“$description”';
+  }
+
+  @override
+  String historyDetailTransactionUpdated(String description) {
+    return '已更新交易“$description”';
+  }
+
+  @override
+  String historyDetailTransactionDeleted(String description) {
+    return '已删除交易“$description”';
+  }
+
+  @override
+  String historyDetailReconciled(String description) {
+    return '已核对“$description”';
+  }
+
+  @override
+  String historyDetailUnreconciled(String description) {
+    return '已取消核对“$description”';
+  }
+
+  @override
+  String historyDetailProjectionMargin(String from, String to) {
+    return '预测余量：$from -> $to';
+  }
+
+  @override
+  String historyDetailProjectionHorizon(String from, String to) {
+    return '预测期限：$from -> $to';
+  }
+
+  @override
+  String get historyDetailProjectionInclusion => '预测包含选项已更新';
+
+  @override
+  String historyDetailLanguage(String from, String to) {
+    return '语言：$from -> $to';
+  }
+
+  @override
+  String historyDetailFunMode(String from, String to) {
+    return '趣味模式：$from -> $to';
+  }
+
+  @override
+  String historyDetailTransactionPageSize(String from, String to) {
+    return '每页交易数：$from -> $to';
+  }
+
+  @override
+  String historyDetailThemeMode(String from, String to) {
+    return '主题模式：$from -> $to';
+  }
+
+  @override
+  String historyDetailThemePalette(String from, String to) {
+    return '主题配色：$from -> $to';
+  }
+
+  @override
+  String historyDetailThemeAccent(String from, String to) {
+    return '主题强调色：$from -> $to';
+  }
+
+  @override
+  String historyRevertedText(String text) {
+    return '已撤销：$text';
+  }
+
+  @override
+  String get searchHintBudgets => '按预算名称或类别搜索。';
+
+  @override
+  String get searchHintSubscriptions => '按订阅名称或类别搜索。';
+
+  @override
+  String get searchHintPiggyBanks => '按存钱罐名称搜索。';
+
+  @override
+  String get deletePayeeTitle => '删除收款方';
+
+  @override
+  String get editPayeeTitle => '编辑收款方';
+
+  @override
+  String get accountMismatchLiability =>
+      '此账户在 Firefly III 中是负债。要将其归类为资产或投资账户，请更改账户类型。';
+
+  @override
+  String get accountMismatchAsset =>
+      '此账户在 Firefly III 中是资产。要将其归类为贷款（负债），请更改账户类型。';
+
+  @override
+  String get accountTabBasic => '基本';
+
+  @override
+  String get accountTabBanking => '银行';
+
+  @override
+  String get accountTabSettings => '设置';
+
+  @override
+  String get openingDateLabel => '开户日期';
+
+  @override
+  String get noPeopleConfiguredYet => '尚未设置任何人。请在 设置 → 人员与归属 中添加。';
+
+  @override
+  String failedToApplyLink(String error) {
+    return '应用关联失败：$error';
+  }
+
+  @override
+  String get activeFiltersLabel => '当前筛选：';
+
+  @override
+  String filterChipReconciled(String value) {
+    return '核对：$value';
+  }
+
+  @override
+  String get undoRepeatingMoreLines => '未撤销：此定期交易的行数多于历史记录中保存的行数，撤销会将它们删除。';
+
+  @override
+  String get undoAccountHoldsTransactions =>
+      '该账户包含交易，删除账户也会删除这些交易。如果确实要删除，请在账户自己的页面中操作。';
+
+  @override
+  String undoCannotEmptyFields(String fields) {
+    return '未撤销：Firefly III 无法通过其 API 清空 $fields。请在 Firefly III 本身中移除。';
+  }
+
+  @override
+  String get noPayeesCreateFirst => '未找到收款方。创建你的第一个收款方吧！';
+
+  @override
+  String noPayeesMatching(String query) {
+    return '没有与“$query”匹配的收款方。';
+  }
+
+  @override
+  String get newCategoryLabel => '新建类别';
+
+  @override
+  String get newTagLabel => '新建标签';
+
+  @override
+  String get noCategoriesCreateFirst => '未找到类别。创建你的第一个类别吧！';
+
+  @override
+  String noCategoriesMatching(String query) {
+    return '没有与“$query”匹配的类别。';
+  }
+
+  @override
+  String get noTagsCreateFirst => '未找到标签。创建你的第一个标签吧！';
+
+  @override
+  String noTagsMatching(String query) {
+    return '没有与“$query”匹配的标签。';
+  }
+
+  @override
+  String noPiggyBanksMatching(String query) {
+    return '没有与“$query”匹配的存钱罐。';
+  }
+
+  @override
+  String failedToDeletePayee(String error) {
+    return '删除收款方失败：$error';
+  }
+
+  @override
+  String get confirmUnreconcileBody => '确定要将此交易标记为未核对吗？';
+
+  @override
+  String get confirmReconcileBody => '确定要将此交易标记为已核对吗？';
+
+  @override
+  String loadMcpKeysFailed(String error) {
+    return '加载 MCP 代理密钥失败：$error';
+  }
+
+  @override
+  String get inactiveShownStatus => '停用账户：已显示';
+
+  @override
+  String get inactiveHiddenStatus => '停用账户：已隐藏';
+
+  @override
+  String get ownerSharePercentHint => '设置每位所有者的百分比份额（总计必须为 100%）：';
+
+  @override
+  String writeAheadResultFailed(String created, String failed) {
+    return '提前写入：已创建 $created，失败 $failed';
+  }
 
   @override
   String get passwordChangeEndsKeys => '更改密码后，使用旧密码期间创建的代理密钥也会失效。';

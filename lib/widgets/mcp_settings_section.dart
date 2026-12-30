@@ -71,11 +71,7 @@ class McpSettingsSection extends ConsumerWidget {
           ),
           error: (error, stackTrace) {
             final described = describeAgentKeyFailure(error);
-            _log.severe(
-              'Loading MCP agent keys failed: $described',
-              error,
-              stackTrace,
-            );
+            _log.severe(l10n.loadMcpKeysFailed(described), error, stackTrace);
             return Padding(
               padding: const EdgeInsets.all(16),
               child: Text(

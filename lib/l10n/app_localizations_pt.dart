@@ -43,19 +43,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get navCategoriesTags => 'Categorias e etiquetas';
 
   @override
-  String get navSubscriptions => 'Subscriptions & Recurring';
+  String get navSubscriptions => 'Subscrições e recorrências';
 
   @override
-  String get navPiggyBanks => 'Piggy banks';
+  String get navPiggyBanks => 'Mealheiros';
 
   @override
-  String get navLiabilities => 'Liabilities';
+  String get navLiabilities => 'Passivos';
 
   @override
   String get navProjection => 'Projeção';
 
   @override
-  String get navPrognosis => 'Prognosis';
+  String get navPrognosis => 'Previsão';
 
   @override
   String get navSettings => 'Definições';
@@ -494,16 +494,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get navBudgetsRaccoon => 'Planos de tesouro';
 
   @override
-  String get navSubscriptionsRaccoon => 'Recurring Raids';
+  String get navSubscriptionsRaccoon => 'Assaltos recorrentes';
 
   @override
-  String get navPiggyBanksRaccoon => 'Mini Stashes';
+  String get navPiggyBanksRaccoon => 'Mini esconderijos';
 
   @override
   String get navProjectionRaccoon => 'Tesouro de cristal';
 
   @override
-  String get navPrognosisRaccoon => 'Month-end loot';
+  String get navPrognosisRaccoon => 'Saque do fim do mês';
 
   @override
   String get navSettingsRaccoon => 'Regras do ninho';
@@ -664,16 +664,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get totalIncomePeriodRaccoon => 'Total apanhado no período';
 
   @override
-  String get totalTransferredPeriodRaccoon => 'Total shuffled this period';
+  String get totalTransferredPeriodRaccoon => 'Total movido neste período';
 
   @override
-  String get newAccount => 'New Account';
+  String get newAccount => 'Nova conta';
 
   @override
-  String get newLiability => 'New Liability';
+  String get newLiability => 'Novo passivo';
 
   @override
-  String get newExpense => 'New Expense';
+  String get newExpense => 'Nova despesa';
 
   @override
   String get newAccountRaccoon => 'Novo esconderijo';
@@ -932,48 +932,48 @@ class AppLocalizationsPt extends AppLocalizations {
   String get viewAllAccounts => 'Ver todas as contas';
 
   @override
-  String get ninetyDayOutlook => '90-day outlook';
+  String get ninetyDayOutlook => 'Perspetiva a 90 dias';
 
   @override
-  String get whatIsComing => 'What\'s coming';
+  String get whatIsComing => 'O que aí vem';
 
   @override
-  String get nothingScheduledAhead => 'Nothing scheduled in the next month';
+  String get nothingScheduledAhead => 'Nada agendado para o próximo mês';
 
   @override
-  String get budgetsInANutshell => 'Budgets in a nutshell';
+  String get budgetsInANutshell => 'Orçamentos em resumo';
 
   @override
-  String get budgetsNoneSet => 'No budget amounts set';
+  String get budgetsNoneSet => 'Nenhum valor de orçamento definido';
 
   @override
   String outlookDeltaFromToday(String amount) {
-    return '$amount from today';
+    return '$amount em relação a hoje';
   }
 
   @override
   String outlookLowOn(String amount, String date) {
-    return 'Low $amount on $date';
+    return 'Mínimo de $amount em $date';
   }
 
   @override
   String outlookNegativeFrom(String date) {
-    return 'Below zero from $date';
+    return 'Abaixo de zero a partir de $date';
   }
 
   @override
   String budgetsWithinCount(int within, int total) {
-    return '$within of $total within budget';
+    return '$within de $total dentro do orçamento';
   }
 
   @override
   String budgetsAheadOfPace(String amount) {
-    return '$amount ahead of the month';
+    return '$amount acima do ritmo do mês';
   }
 
   @override
   String budgetsWithinPace(String amount) {
-    return '$amount in hand for the month';
+    return '$amount de folga para o mês';
   }
 
   @override
@@ -1004,115 +1004,115 @@ class AppLocalizationsPt extends AppLocalizations {
   String get prognosisDebtWarning => 'A dívida prevista pode aumentar';
 
   @override
-  String get openPrognosis => 'Open prognosis';
+  String get openPrognosis => 'Abrir previsão';
 
   @override
-  String get prognosisMarginLabel => 'Margin of error';
+  String get prognosisMarginLabel => 'Margem de erro';
 
   @override
   String prognosisMarginDetail(String percent) {
-    return '±$percent% uncertainty on amounts';
+    return '±$percent% de incerteza nos valores';
   }
 
   @override
-  String get prognosisIncludeScheduled => 'Scheduled transactions';
+  String get prognosisIncludeScheduled => 'Transações agendadas';
 
   @override
-  String get prognosisIncludeRecurring => 'Recurring transactions';
+  String get prognosisIncludeRecurring => 'Transações recorrentes';
 
   @override
-  String get prognosisIncludeBills => 'Subscriptions';
+  String get prognosisIncludeBills => 'Subscrições';
 
   @override
-  String get prognosisIncludeIncome => 'Income';
+  String get prognosisIncludeIncome => 'Rendimentos';
 
   @override
-  String get prognosisIncludeExpenses => 'Expenses';
+  String get prognosisIncludeExpenses => 'Despesas';
 
   @override
-  String get prognosisIncludeTransfers => 'Transfers';
+  String get prognosisIncludeTransfers => 'Transferências';
 
   @override
   String get prognosisIncludeCreditCards => 'Cartões de crédito';
 
   @override
-  String get prognosisEndOfNextMonth => 'End of next month';
+  String get prognosisEndOfNextMonth => 'Fim do próximo mês';
 
   @override
-  String get prognosisMinBalance => 'Min prognosis';
+  String get prognosisMinBalance => 'Previsão mín.';
 
   @override
-  String get prognosisMaxBalance => 'Max prognosis';
+  String get prognosisMaxBalance => 'Previsão máx.';
 
   @override
-  String get prognosisExpectedBalance => 'Expected';
+  String get prognosisExpectedBalance => 'Esperado';
 
   @override
-  String get prognosisSelectAccount => 'Account';
+  String get prognosisSelectAccount => 'Conta';
 
   @override
   String get prognosisBandLegend =>
-      'Shaded band shows min–max range; line is expected';
+      'A faixa sombreada mostra o intervalo mín.–máx.; a linha é o esperado';
 
   @override
   String get prognosisSummaryHint =>
-      'Month-end balances from current balances, scheduled transactions, recurring items, and bills';
+      'Saldos de fim de mês a partir dos saldos atuais, transações agendadas, itens recorrentes e faturas';
 
   @override
-  String get prognosisHorizonLabel => 'Horizon';
+  String get prognosisHorizonLabel => 'Horizonte';
 
   @override
-  String get prognosisHorizonTwoWeeks => '2 weeks';
+  String get prognosisHorizonTwoWeeks => '2 semanas';
 
   @override
-  String get prognosisHorizonEndOfMonth => 'End of month';
+  String get prognosisHorizonEndOfMonth => 'Fim do mês';
 
   @override
-  String get prognosisHorizonMidNextMonth => 'Mid next month';
+  String get prognosisHorizonMidNextMonth => 'Meio do próximo mês';
 
   @override
-  String get prognosisHorizonEndOfNextMonth => 'Next month';
+  String get prognosisHorizonEndOfNextMonth => 'Próximo mês';
 
   @override
-  String get prognosisHorizonTwoMonths => '2 months';
+  String get prognosisHorizonTwoMonths => '2 meses';
 
   @override
-  String get prognosisHorizonThreeMonths => '3 months';
+  String get prognosisHorizonThreeMonths => '3 meses';
 
   @override
-  String get prognosisHorizonSixMonths => '6 months';
+  String get prognosisHorizonSixMonths => '6 meses';
 
   @override
-  String get prognosisHorizonOneYear => '1 year';
+  String get prognosisHorizonOneYear => '1 ano';
 
   @override
-  String get prognosisHorizonThreeYears => '3 years';
+  String get prognosisHorizonThreeYears => '3 anos';
 
   @override
-  String get prognosisHorizonFiveYears => '5 years';
+  String get prognosisHorizonFiveYears => '5 anos';
 
   @override
-  String get prognosisHorizonTenYears => '10 years';
+  String get prognosisHorizonTenYears => '10 anos';
 
   @override
-  String get prognosisHorizonCustomDate => 'Pick a date';
+  String get prognosisHorizonCustomDate => 'Escolher uma data';
 
   @override
   String prognosisHorizonUntil(String date) {
-    return 'Until $date';
+    return 'Até $date';
   }
 
   @override
-  String get prognosisMilestoneThreeMonths => 'End of 3 months';
+  String get prognosisMilestoneThreeMonths => 'Ao fim de 3 meses';
 
   @override
-  String get prognosisMilestoneSixMonths => 'End of 6 months';
+  String get prognosisMilestoneSixMonths => 'Ao fim de 6 meses';
 
   @override
-  String get prognosisMilestoneOneYear => 'End of 1 year';
+  String get prognosisMilestoneOneYear => 'Ao fim de 1 ano';
 
   @override
-  String get prognosisIncludeSources => 'Include in forecast';
+  String get prognosisIncludeSources => 'Incluir na previsão';
 
   @override
   String get prognosisIncludeLiabilities => 'Empréstimos e dívidas';
@@ -1132,11 +1132,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String prognosisNegativeOn(String date) {
-    return 'Negative on $date';
+    return 'Negativo em $date';
   }
 
   @override
-  String get prognosisCurrentBalance => 'Current balance';
+  String get prognosisCurrentBalance => 'Saldo atual';
 
   @override
   String get aheadTitle => 'Adiante';
@@ -1208,7 +1208,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get prognosisWhereItEnds => 'Saldo final';
 
   @override
-  String get prognosisPredictedBalances => 'Predicted balances';
+  String get prognosisPredictedBalances => 'Saldos previstos';
 
   @override
   String get noChangeVsLastMonth => 'Sem alteração face ao mês passado';
@@ -1901,71 +1901,71 @@ class AppLocalizationsPt extends AppLocalizations {
   String get budgetsTitle => 'Orçamentos';
 
   @override
-  String get subscriptionsTitle => 'Subscriptions & Recurring';
+  String get subscriptionsTitle => 'Subscrições e recorrências';
 
   @override
-  String get newSubscription => 'New Subscription';
+  String get newSubscription => 'Nova subscrição';
 
   @override
-  String get createSubscription => 'Create Subscription';
+  String get createSubscription => 'Criar subscrição';
 
   @override
-  String get editSubscription => 'Edit Subscription';
+  String get editSubscription => 'Editar subscrição';
 
   @override
-  String get subscriptionCreated => 'Subscription created.';
+  String get subscriptionCreated => 'Subscrição criada.';
 
   @override
   String subscriptionDeleted(String name) {
-    return 'Subscription \"$name\" deleted.';
+    return 'Subscrição \"$name\" eliminada.';
   }
 
   @override
   String failedToCreateSubscription(String error) {
-    return 'Failed to create subscription: $error';
+    return 'Falha ao criar a subscrição: $error';
   }
 
   @override
   String failedToUpdateSubscription(String error) {
-    return 'Failed to update subscription: $error';
+    return 'Falha ao atualizar a subscrição: $error';
   }
 
   @override
   String failedToDeleteSubscription(String error) {
-    return 'Failed to delete subscription: $error';
+    return 'Falha ao eliminar a subscrição: $error';
   }
 
   @override
-  String get deleteSubscription => 'Delete Subscription';
+  String get deleteSubscription => 'Eliminar subscrição';
 
   @override
   String deleteSubscriptionConfirmBody(String name) {
-    return 'Are you sure you want to delete the subscription \"$name\"? This action cannot be undone.';
+    return 'Eliminar a subscrição \"$name\"? Pode anular isto no histórico.';
   }
 
   @override
-  String get noSubscriptionsFound => 'No subscriptions found.';
+  String get noSubscriptionsFound => 'Nenhuma subscrição encontrada.';
 
   @override
-  String get subscriptionInactive => 'Inactive';
+  String get subscriptionInactive => 'Inativa';
 
   @override
-  String get subscriptionActive => 'Active';
+  String get subscriptionActive => 'Ativa';
 
   @override
-  String get mandatoryFields => 'Mandatory fields';
+  String get mandatoryFields => 'Campos obrigatórios';
 
   @override
-  String get optionalFields => 'Optional fields';
+  String get optionalFields => 'Campos opcionais';
 
   @override
-  String get minimumAmount => 'Minimum amount';
+  String get minimumAmount => 'Valor mínimo';
 
   @override
-  String get maximumAmount => 'Maximum amount';
+  String get maximumAmount => 'Valor máximo';
 
   @override
-  String get startDate => 'Start date';
+  String get startDate => 'Data de início';
 
   @override
   String get nextPayment => 'Próximo pagamento';
@@ -2045,49 +2045,49 @@ class AppLocalizationsPt extends AppLocalizations {
   String get subscriptionsCalendarLegend => 'Dinheiro que sai';
 
   @override
-  String get repeats => 'Repeats';
+  String get repeats => 'Repetição';
 
   @override
-  String get skip => 'Skip';
+  String get skip => 'Saltar';
 
   @override
   String get skipHelp =>
-      'Use skip to create bi-monthly (skip = 1) or other custom intervals.';
+      'Salte períodos para criar um ritmo bimestral (saltar = 1) ou outro intervalo.';
 
   @override
-  String get endDate => 'End date';
+  String get endDate => 'Data de fim';
 
   @override
   String get endDateHelp =>
-      'Optional. The subscription is expected to end on this date.';
+      'Opcional. A subscrição deverá terminar nesta data.';
 
   @override
-  String get extensionDate => 'Extension date';
+  String get extensionDate => 'Data de renovação';
 
   @override
   String get extensionDateHelp =>
-      'Optional. The subscription must be extended (or cancelled) on or before this date.';
+      'Opcional. A subscrição tem de ser renovada (ou cancelada) até esta data.';
 
   @override
-  String get group => 'Group';
+  String get group => 'Grupo';
 
   @override
-  String get notesMarkdownHint => 'This field supports Markdown.';
+  String get notesMarkdownHint => 'Este campo aceita Markdown.';
 
   @override
-  String get repeatWeekly => 'Weekly';
+  String get repeatWeekly => 'Semanal';
 
   @override
-  String get repeatMonthly => 'Monthly';
+  String get repeatMonthly => 'Mensal';
 
   @override
-  String get repeatQuarterly => 'Quarterly';
+  String get repeatQuarterly => 'Trimestral';
 
   @override
-  String get repeatHalfYear => 'Half-year';
+  String get repeatHalfYear => 'Semestral';
 
   @override
-  String get repeatYearly => 'Yearly';
+  String get repeatYearly => 'Anual';
 
   @override
   String subscriptionAmountRange(String min, String max) {
@@ -2095,16 +2095,16 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get tabSubscriptions => 'Subscriptions';
+  String get tabSubscriptions => 'Subscrições';
 
   @override
-  String get tabRecurringTransactions => 'Recurring transactions';
+  String get tabRecurringTransactions => 'Transações recorrentes';
 
   @override
-  String get badgeSubscription => 'Subscription';
+  String get badgeSubscription => 'Subscrição';
 
   @override
-  String get badgeRecurringTransaction => 'Recurring transaction';
+  String get badgeRecurringTransaction => 'Transação recorrente';
 
   @override
   String get subscriptionsShowLabel => 'Mostrar';
@@ -2144,139 +2144,142 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get addSubscription => 'Subscription';
+  String get addSubscription => 'Subscrição';
 
   @override
-  String get addRecurringTransaction => 'Recurring';
+  String get addRecurringTransaction => 'Recorrente';
 
   @override
   String get noSubscriptionsOrRecurrencesFound =>
-      'No subscriptions or recurring transactions found.';
+      'Nenhuma subscrição ou transação recorrente encontrada.';
 
   @override
-  String get newRecurringTransaction => 'New Recurring Transaction';
+  String get newRecurringTransaction => 'Nova transação recorrente';
 
   @override
-  String get createRecurringTransaction => 'Create Recurring Transaction';
+  String get createRecurringTransaction => 'Criar transação recorrente';
 
   @override
-  String get editRecurringTransaction => 'Edit Recurring Transaction';
+  String get editRecurringTransaction => 'Editar transação recorrente';
 
   @override
-  String get recurringTransactionCreated => 'Recurring transaction created.';
+  String get recurringTransactionCreated => 'Transação recorrente criada.';
 
   @override
   String recurringTransactionDeleted(String name) {
-    return 'Recurring transaction \"$name\" deleted.';
+    return 'Transação recorrente \"$name\" eliminada.';
   }
 
   @override
   String failedToCreateRecurringTransaction(String error) {
-    return 'Failed to create recurring transaction: $error';
+    return 'Falha ao criar a transação recorrente: $error';
   }
 
   @override
   String failedToUpdateRecurringTransaction(String error) {
-    return 'Failed to update recurring transaction: $error';
+    return 'Falha ao atualizar a transação recorrente: $error';
   }
 
   @override
   String failedToDeleteRecurringTransaction(String error) {
-    return 'Failed to delete recurring transaction: $error';
+    return 'Falha ao eliminar a transação recorrente: $error';
   }
 
   @override
-  String get deleteRecurringTransaction => 'Delete Recurring Transaction';
+  String get deleteRecurringTransaction => 'Eliminar transação recorrente';
 
   @override
   String deleteRecurringTransactionConfirmBody(String name) {
-    return 'Are you sure you want to delete the recurring transaction \"$name\"? This action cannot be undone.';
+    return 'Eliminar a transação recorrente \"$name\"? Pode anular isto no histórico.';
   }
 
   @override
-  String get noRecurringTransactionsFound => 'No recurring transactions found.';
+  String get noRecurringTransactionsFound =>
+      'Nenhuma transação recorrente encontrada.';
 
   @override
-  String get recurringTransactionInactive => 'Inactive';
+  String get recurringTransactionInactive => 'Inativa';
 
   @override
-  String get mandatoryRecurrenceFields => 'Mandatory recurrence information';
+  String get mandatoryRecurrenceFields =>
+      'Informação obrigatória da recorrência';
 
   @override
-  String get optionalRecurrenceFields => 'Optional recurrence information';
+  String get optionalRecurrenceFields => 'Informação opcional da recorrência';
 
   @override
-  String get mandatoryTransactionFields => 'Mandatory transaction information';
+  String get mandatoryTransactionFields =>
+      'Informação obrigatória da transação';
 
   @override
-  String get optionalTransactionFields => 'Optional transaction information';
+  String get optionalTransactionFields => 'Informação opcional da transação';
 
   @override
-  String get recurrenceTitle => 'Title';
+  String get recurrenceTitle => 'Título';
 
   @override
-  String get firstDate => 'First date';
+  String get firstDate => 'Primeira data';
 
   @override
   String get firstDateHelp =>
-      'Indicate the first expected recurrence. This must be in the future.';
+      'Indique a primeira recorrência esperada. Tem de ser no futuro.';
 
   @override
-  String get typeOfRepetition => 'Type of repetition';
+  String get typeOfRepetition => 'Tipo de repetição';
 
   @override
   String get typeOfRepetitionHelp =>
-      'Change the first date to see more options.';
+      'Altere a primeira data para ver mais opções.';
 
   @override
-  String get weekendHandling => 'Weekend';
+  String get weekendHandling => 'Fim de semana';
 
   @override
-  String get weekendCreateAnyway => 'Just create the transaction';
+  String get weekendCreateAnyway => 'Criar a transação na mesma';
 
   @override
-  String get weekendSkip => 'Do not create a transaction';
+  String get weekendSkip => 'Não criar a transação';
 
   @override
-  String get weekendPreviousFriday => 'Skip to the previous Friday';
+  String get weekendPreviousFriday => 'Passar para a sexta-feira anterior';
 
   @override
-  String get weekendNextMonday => 'Skip to the next Monday';
+  String get weekendNextMonday => 'Passar para a segunda-feira seguinte';
 
   @override
   String get weekendHelp =>
-      'What should Firefly III do when the recurring transaction falls on a Saturday or Sunday?';
+      'O que deve o Firefly III fazer quando a transação recorrente calha a um sábado ou domingo?';
 
   @override
-  String get repetitionEnds => 'Repetition ends';
+  String get repetitionEnds => 'Fim da repetição';
 
   @override
-  String get repeatForever => 'Repeat forever';
+  String get repeatForever => 'Repetir para sempre';
 
   @override
-  String get repeatUntilDate => 'Repeat until date';
+  String get repeatUntilDate => 'Repetir até uma data';
 
   @override
-  String get repeatCount => 'Repeat a fixed number of times';
+  String get repeatCount => 'Repetir um número fixo de vezes';
 
   @override
-  String get numberOfRepetitions => 'Number of repetitions';
+  String get numberOfRepetitions => 'Número de repetições';
 
   @override
-  String get applyRules => 'Apply rules';
+  String get applyRules => 'Aplicar regras';
 
   @override
   String get applyRulesHelp =>
-      'Whether to fire rules after creating each transaction.';
+      'Executar as regras depois de criar cada transação.';
 
   @override
-  String get recurrenceDescription => 'Recurring transaction description';
+  String get recurrenceDescription => 'Descrição da transação recorrente';
 
   @override
-  String get repeatDaily => 'Daily';
+  String get repeatDaily => 'Diária';
 
   @override
-  String get repeatNdom => 'Monthly on nth weekday';
+  String get repeatNdom => 'Mensal, no enésimo dia da semana';
 
   @override
   String recurrenceAmount(String amount) {
@@ -2288,91 +2291,91 @@ class AppLocalizationsPt extends AppLocalizations {
       'Abrir subscrições e faturas recorrentes.';
 
   @override
-  String get subscriptionsTitleRaccoon => 'Recurring Raids & Schedules';
+  String get subscriptionsTitleRaccoon => 'Assaltos recorrentes e agenda';
 
   @override
-  String get newSubscriptionRaccoon => 'New Recurring Raid';
+  String get newSubscriptionRaccoon => 'Novo assalto recorrente';
 
   @override
-  String get piggyBanksTitle => 'Piggy banks';
+  String get piggyBanksTitle => 'Mealheiros';
 
   @override
-  String get newPiggyBank => 'New piggy bank';
+  String get newPiggyBank => 'Novo mealheiro';
 
   @override
-  String get createPiggyBank => 'Create piggy bank';
+  String get createPiggyBank => 'Criar mealheiro';
 
   @override
-  String get editPiggyBank => 'Edit piggy bank';
+  String get editPiggyBank => 'Editar mealheiro';
 
   @override
-  String get piggyBankCreated => 'Piggy bank created.';
+  String get piggyBankCreated => 'Mealheiro criado.';
 
   @override
   String piggyBankDeleted(String name) {
-    return 'Piggy bank \"$name\" deleted.';
+    return 'Mealheiro \"$name\" eliminado.';
   }
 
   @override
   String failedToCreatePiggyBank(String error) {
-    return 'Failed to create piggy bank: $error';
+    return 'Falha ao criar o mealheiro: $error';
   }
 
   @override
   String failedToUpdatePiggyBank(String error) {
-    return 'Failed to update piggy bank: $error';
+    return 'Falha ao atualizar o mealheiro: $error';
   }
 
   @override
   String failedToDeletePiggyBank(String error) {
-    return 'Failed to delete piggy bank: $error';
+    return 'Falha ao eliminar o mealheiro: $error';
   }
 
   @override
-  String get deletePiggyBank => 'Delete piggy bank';
+  String get deletePiggyBank => 'Eliminar mealheiro';
 
   @override
   String deletePiggyBankConfirmBody(String name) {
-    return 'Are you sure you want to delete the piggy bank \"$name\"? This action cannot be undone.';
+    return 'Eliminar o mealheiro \"$name\"? Pode anular isto no histórico.';
   }
 
   @override
-  String get noPiggyBanksFound => 'No piggy banks found.';
+  String get noPiggyBanksFound => 'Nenhum mealheiro encontrado.';
 
   @override
-  String get targetAmount => 'Target amount';
+  String get targetAmount => 'Valor pretendido';
 
   @override
   String get piggyBankCurrencyHelp =>
-      'Piggy banks can only save money in a single currency.';
+      'Um mealheiro só pode poupar numa única moeda.';
 
   @override
-  String get saveOnAccounts => 'Save on account(s)';
+  String get saveOnAccounts => 'Poupar na(s) conta(s)';
 
   @override
   String get piggyBankAccountsHelp =>
-      'Only accounts that use the previously selected currency will be accepted.';
+      'Só são aceites contas na moeda escolhida acima.';
 
   @override
-  String get targetDate => 'Target date';
+  String get targetDate => 'Data pretendida';
 
   @override
-  String get targetDateHelp => 'The date you intend to finish saving money.';
+  String get targetDateHelp => 'A data em que pretende terminar de poupar.';
 
   @override
-  String get accountGroupDefaultAssets => 'Default asset accounts';
+  String get accountGroupDefaultAssets => 'Contas de ativos predefinidas';
 
   @override
-  String get accountGroupSavings => 'Savings accounts';
+  String get accountGroupSavings => 'Contas poupança';
 
   @override
-  String get accountGroupCash => 'Cash wallets';
+  String get accountGroupCash => 'Carteiras de dinheiro';
 
   @override
-  String get accountGroupLiabilities => 'Liabilities';
+  String get accountGroupLiabilities => 'Passivos';
 
   @override
-  String get selectAtLeastOneAccount => 'Select at least one account.';
+  String get selectAtLeastOneAccount => 'Selecione pelo menos uma conta.';
 
   @override
   String piggyBankProgress(String current, String target) {
@@ -2472,10 +2475,10 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get piggyBanksTitleRaccoon => 'Mini Stashes';
+  String get piggyBanksTitleRaccoon => 'Mini esconderijos';
 
   @override
-  String get newPiggyBankRaccoon => 'New Mini Stash';
+  String get newPiggyBankRaccoon => 'Novo mini esconderijo';
 
   @override
   String get newBudget => 'Novo orçamento';
@@ -3087,7 +3090,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String deleteBudgetConfirmBody(String name) {
-    return 'Tem a certeza de que quer eliminar o orçamento \"$name\"? Esta ação não pode ser desfeita.';
+    return 'Tem a certeza de que quer eliminar o orçamento \"$name\"? Pode anular isto no histórico.';
   }
 
   @override
@@ -3119,31 +3122,31 @@ class AppLocalizationsPt extends AppLocalizations {
   String get editTransaction => 'Editar transação';
 
   @override
-  String get newDeposit => 'Create new deposit';
+  String get newDeposit => 'Criar novo depósito';
 
   @override
-  String get editDeposit => 'Edit deposit';
+  String get editDeposit => 'Editar depósito';
 
   @override
-  String get newWithdrawal => 'Create new withdrawal';
+  String get newWithdrawal => 'Criar novo levantamento';
 
   @override
-  String get editWithdrawal => 'Edit withdrawal';
+  String get editWithdrawal => 'Editar levantamento';
 
   @override
-  String get newTransfer => 'Create new transfer';
+  String get newTransfer => 'Criar nova transferência';
 
   @override
-  String get editTransfer => 'Edit transfer';
+  String get editTransfer => 'Editar transferência';
 
   @override
-  String get revenueAccount => 'Revenue account';
+  String get revenueAccount => 'Conta de receitas';
 
   @override
-  String get assetAccount => 'Asset account';
+  String get assetAccount => 'Conta de ativos';
 
   @override
-  String get expenseAccount => 'Expense account';
+  String get expenseAccount => 'Conta de despesas';
 
   @override
   String get expenseLabel => 'Despesa';
@@ -3236,12 +3239,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String deletePayeeConfirmBody(String name) {
-    return 'Eliminar o beneficiário \"$name\"? O Firefly III elimina também todas as transações com este beneficiário e as transações recorrentes que o usam. Esta ação não pode ser anulada.';
+    return 'Eliminar o beneficiário \"$name\"? O Firefly III elimina também todas as transações com este beneficiário e as transações recorrentes que o usam. Pode anular isto no histórico.';
   }
 
   @override
   String deleteAccountConfirmBody(String name) {
-    return 'Eliminar a conta \"$name\"? O Firefly III elimina também todas as transações de ou para esta conta e as transações recorrentes que a usam. Esta ação não pode ser anulada.';
+    return 'Eliminar a conta \"$name\"? O Firefly III elimina também todas as transações de ou para esta conta e as transações recorrentes que a usam. Pode anular isto no histórico.';
   }
 
   @override
@@ -3404,16 +3407,16 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get transactionDate => 'Date';
+  String get transactionDate => 'Data';
 
   @override
-  String get moreOptions => 'More';
+  String get moreOptions => 'Mais';
 
   @override
-  String get foreignAmountLabel => 'Foreign amount';
+  String get foreignAmountLabel => 'Valor em moeda estrangeira';
 
   @override
-  String get budgetLabel => 'Budget';
+  String get budgetLabel => 'Orçamento';
 
   @override
   String addedAt(String time) {
@@ -3442,54 +3445,54 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get piggyBank => 'Piggy bank';
+  String get piggyBank => 'Mealheiro';
 
   @override
-  String get noPiggyBank => '(no piggy bank)';
+  String get noPiggyBank => '(nenhum mealheiro)';
 
   @override
-  String get tags => 'Tags';
+  String get tags => 'Etiquetas';
 
   @override
   String get addTag => 'Adicionar uma etiqueta';
 
   @override
-  String get subscription => 'Subscription';
+  String get subscription => 'Subscrição';
 
   @override
-  String get interestDate => 'Interest date';
+  String get interestDate => 'Data de juros';
 
   @override
-  String get attachments => 'Attachments';
+  String get attachments => 'Anexos';
 
   @override
-  String get notes => 'Notes';
+  String get notes => 'Notas';
 
   @override
-  String get none => '(none)';
+  String get none => '(nenhum)';
 
   @override
   String get attachmentsNotSupported =>
-      'Attachments are not supported in this app yet.';
+      'A aplicação ainda não permite adicionar anexos.';
 
   @override
-  String get deleteTransaction => 'Delete Transaction';
+  String get deleteTransaction => 'Eliminar transação';
 
   @override
   String deleteTransactionConfirmBody(String description) {
-    return 'Are you sure you want to delete \"$description\"? This action cannot be undone.';
+    return 'Eliminar \"$description\"? Pode anular isto no histórico.';
   }
 
   @override
-  String get transactionDeleted => 'Transaction deleted.';
+  String get transactionDeleted => 'Transação eliminada.';
 
   @override
   String failedToDeleteTransaction(String error) {
-    return 'Failed to delete transaction: $error';
+    return 'Falha ao eliminar a transação: $error';
   }
 
   @override
-  String get transactionSaved => 'Transaction saved.';
+  String get transactionSaved => 'Transação guardada.';
 
   @override
   String savedButLeftUnreconciled(String error) {
@@ -3498,57 +3501,57 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String failedToSaveTransaction(String error) {
-    return 'Failed to save transaction: $error';
+    return 'Falha ao guardar a transação: $error';
   }
 
   @override
-  String get transactionDuplicated => 'Transaction duplicated.';
+  String get transactionDuplicated => 'Transação duplicada.';
 
   @override
   String failedToDuplicateTransaction(String error) {
-    return 'Failed to duplicate transaction: $error';
+    return 'Falha ao duplicar a transação: $error';
   }
 
   @override
-  String get duplicate => 'Duplicate';
+  String get duplicate => 'Duplicar';
 
   @override
-  String get newTransaction => 'New Transaction';
+  String get newTransaction => 'Nova transação';
 
   @override
-  String get transactionCreated => 'Transaction created.';
+  String get transactionCreated => 'Transação criada.';
 
   @override
   String failedToCreateTransaction(String error) {
-    return 'Failed to create transaction: $error';
+    return 'Falha ao criar a transação: $error';
   }
 
   @override
   String get transactionFormIncomplete =>
-      'Please fill in description, amount, and both accounts.';
+      'Preencha a descrição, o valor e as duas contas.';
 
   @override
-  String get transactionInformation => 'Transaction information';
+  String get transactionInformation => 'Informação da transação';
 
   @override
-  String get addAnotherSplit => 'Add another split';
+  String get addAnotherSplit => 'Adicionar outra divisão';
 
   @override
   String splitLabel(int number) {
-    return 'Split $number';
+    return 'Divisão $number';
   }
 
   @override
-  String get removeSplit => 'Remove split';
+  String get removeSplit => 'Remover divisão';
 
   @override
   String splitCount(int count) {
-    return '$count splits';
+    return '$count divisões';
   }
 
   @override
   String splitCategoriesCount(int count) {
-    return '$count categories';
+    return '$count categorias';
   }
 
   @override
@@ -3560,65 +3563,65 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String splitTotalLabel(String amount) {
-    return 'Split total: $amount';
+    return 'Total dividido: $amount';
   }
 
   @override
   String splitRemainder(String amount) {
-    return 'Remainder: $amount';
+    return 'Restante: $amount';
   }
 
   @override
   String splitsTotalMismatch(String expected) {
-    return 'Split amounts must total $expected.';
+    return 'As divisões têm de somar $expected.';
   }
 
   @override
-  String get splitOptionalFields => 'Optional fields';
+  String get splitOptionalFields => 'Campos opcionais';
 
   @override
-  String get foreignCurrency => 'Foreign currency';
+  String get foreignCurrency => 'Moeda estrangeira';
 
   @override
   String get noSubscriptionsHint =>
-      'You have no subscriptions yet. Create some on the Subscriptions page to link recurring expenses.';
+      'Ainda não tem subscrições. Crie algumas na página Subscrições para associar despesas recorrentes.';
 
   @override
-  String get newTransferAction => 'New Transfer';
+  String get newTransferAction => 'Nova transferência';
 
   @override
-  String get liabilitiesTitle => 'Liabilities';
+  String get liabilitiesTitle => 'Passivos';
 
   @override
-  String get newIncome => 'New Income';
+  String get newIncome => 'Novo rendimento';
 
   @override
-  String get newIncomeRaccoon => 'New Snatch';
+  String get newIncomeRaccoon => 'Novo furto';
 
   @override
-  String get create => 'Create';
+  String get create => 'Criar';
 
   @override
-  String get accountCreated => 'Account created.';
+  String get accountCreated => 'Conta criada.';
 
   @override
-  String get liabilityCreated => 'Liability created.';
+  String get liabilityCreated => 'Passivo criado.';
 
   @override
-  String get budgetCreated => 'Budget created.';
+  String get budgetCreated => 'Orçamento criado.';
 
   @override
   String failedToCreateAccount(String error) {
-    return 'Failed to create account: $error';
+    return 'Falha ao criar a conta: $error';
   }
 
   @override
   String failedToCreateBudget(String error) {
-    return 'Failed to create budget: $error';
+    return 'Falha ao criar o orçamento: $error';
   }
 
   @override
-  String get noLiabilitiesFound => 'No liabilities found.';
+  String get noLiabilitiesFound => 'Nenhum passivo encontrado.';
 
   @override
   String get liabilityOwe => 'Você deve';
@@ -3700,46 +3703,46 @@ class AppLocalizationsPt extends AppLocalizations {
       'Informe uma taxa de juros para ver o plano de quitação.';
 
   @override
-  String get liabilityType => 'Liability type';
+  String get liabilityType => 'Tipo de passivo';
 
   @override
-  String get liabilityTypeDebt => 'Debt';
+  String get liabilityTypeDebt => 'Dívida';
 
   @override
-  String get liabilityTypeLoan => 'Loan';
+  String get liabilityTypeLoan => 'Empréstimo';
 
   @override
-  String get liabilityTypeMortgage => 'Mortgage';
+  String get liabilityTypeMortgage => 'Crédito à habitação';
 
   @override
-  String get liabilityDirection => 'Liability in/out';
+  String get liabilityDirection => 'Direção do passivo';
 
   @override
-  String get liabilityDirectionOwe => 'I owe this debt to somebody else';
+  String get liabilityDirectionOwe => 'Devo esta dívida a outra pessoa';
 
   @override
-  String get liabilityDirectionOwed => 'Somebody owes this debt to me';
+  String get liabilityDirectionOwed => 'Alguém me deve esta dívida';
 
   @override
-  String get amountOwed => 'I owe amount';
+  String get amountOwed => 'Valor em dívida';
 
   @override
-  String get debtStartDate => 'Start date of debt';
+  String get debtStartDate => 'Data de início da dívida';
 
   @override
-  String get interestRate => 'Interest';
+  String get interestRate => 'Juros';
 
   @override
-  String get interestPeriod => 'Interest period';
+  String get interestPeriod => 'Período de juros';
 
   @override
-  String get interestPeriodDaily => 'Per day';
+  String get interestPeriodDaily => 'Por dia';
 
   @override
-  String get includeInNetWorth => 'Include in net worth';
+  String get includeInNetWorth => 'Incluir no património líquido';
 
   @override
-  String get accountNumber => 'Account number';
+  String get accountNumber => 'Número de conta';
 
   @override
   String get iban => 'IBAN';
@@ -3749,25 +3752,25 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get liabilityCurrencyHelp =>
-      'Default currency for this liability account.';
+      'Moeda predefinida desta conta de passivo.';
 
   @override
   String get interestPeriodHelp =>
-      'Cosmetic only — Firefly III does not calculate interest automatically.';
+      'Apenas informativo: o Firefly III não calcula juros automaticamente.';
 
   @override
   String failedToCreateLiability(String error) {
-    return 'Failed to create liability: $error';
+    return 'Falha ao criar o passivo: $error';
   }
 
   @override
-  String get navLiabilitiesRaccoon => 'Debts';
+  String get navLiabilitiesRaccoon => 'Dívidas';
 
   @override
-  String get newTransferActionRaccoon => 'New Stash Shuffle';
+  String get newTransferActionRaccoon => 'Nova mudança de esconderijo';
 
   @override
-  String get liabilitiesTitleRaccoon => 'Debts Owed';
+  String get liabilitiesTitleRaccoon => 'Dívidas a pagar';
 
   @override
   String tooltipOpenSection(String section) {
@@ -3812,7 +3815,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Abrir o prognóstico de saldo no fim do mês.';
 
   @override
-  String get projectionTabLongTerm => 'Long-term forecast';
+  String get projectionTabLongTerm => 'Previsão a longo prazo';
 
   @override
   String get tooltipOpenSettings => 'Abrir definições e ligação ao Firefly.';
@@ -4540,10 +4543,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'Full access, including Firefly settings and user management.';
 
   @override
-  String get roleUserDescription => 'Can add and edit financial data.';
+  String get roleUserDescription =>
+      'Pode adicionar e editar dados financeiros.';
 
   @override
-  String get roleViewerDescription => 'Read-only access.';
+  String get roleViewerDescription => 'Acesso apenas de leitura.';
 
   @override
   String get requireLogin => 'Exigir login a cada inicialização';
@@ -4624,35 +4628,35 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get passwordTooWeak =>
-      'Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.';
+      'A senha tem de ter pelo menos 10 caracteres e incluir uma maiúscula, uma minúscula, um algarismo e um carácter especial.';
 
   @override
   String get passwordRequirements =>
-      'At least 10 characters, with uppercase, lowercase, a digit, and a special character.';
+      'Pelo menos 10 caracteres, com maiúscula, minúscula, algarismo e carácter especial.';
 
   @override
   String passwordMissingRequirements(String requirements) {
-    return 'Password is missing $requirements.';
+    return 'Falta à senha: $requirements.';
   }
 
   @override
-  String get passwordReqMinLength => 'at least 10 characters';
+  String get passwordReqMinLength => 'pelo menos 10 caracteres';
 
   @override
-  String get passwordReqUpper => 'an uppercase letter';
+  String get passwordReqUpper => 'uma maiúscula';
 
   @override
-  String get passwordReqLower => 'a lowercase letter';
+  String get passwordReqLower => 'uma minúscula';
 
   @override
-  String get passwordReqDigit => 'a digit';
+  String get passwordReqDigit => 'um algarismo';
 
   @override
-  String get passwordReqSpecial => 'a special character';
+  String get passwordReqSpecial => 'um carácter especial';
 
   @override
   String get passwordPwned =>
-      'This password has appeared in a known data breach. Please choose another one.';
+      'Esta senha apareceu numa fuga de dados conhecida. Escolha outra.';
 
   @override
   String get passwordsDoNotMatch => 'As senhas não coincidem.';
@@ -6499,6 +6503,737 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get accountDetails => 'Detalhes da conta';
+
+  @override
+  String get categoriesTagsTitle => 'Categorias e etiquetas';
+
+  @override
+  String get categoriesTagsSubtitle =>
+      'Organize as despesas por categoria e por etiquetas personalizadas.';
+
+  @override
+  String get categoriesTabLabel => 'Categorias';
+
+  @override
+  String get sideMenuAddContainer => 'Novo contentor';
+
+  @override
+  String get sideMenuEditContainer => 'Editar contentor';
+
+  @override
+  String get sideMenuContainerName => 'Nome do contentor';
+
+  @override
+  String get sideMenuContainerNameHint =>
+      'ex. Relatórios, Pessoal, Ferramentas';
+
+  @override
+  String get sideMenuContainerIcon => 'Ícone do contentor';
+
+  @override
+  String get sideMenuCollapsibleContainer => 'Contentor recolhível';
+
+  @override
+  String get sideMenuCollapsibleHelp =>
+      'Permite recolher e expandir itens com uma seta';
+
+  @override
+  String get sideMenuReset => 'Repor';
+
+  @override
+  String get sideMenuResetTitle => 'Repor a disposição do menu lateral';
+
+  @override
+  String get sideMenuResetMessage =>
+      'Tem a certeza de que quer repor a disposição do menu lateral para o padrão?';
+
+  @override
+  String get sideMenuLayoutTitle => 'Disposição do menu lateral';
+
+  @override
+  String get sideMenuLayoutSubtitle =>
+      'Reorganize os itens mantendo premido ou arrastando as linhas para dentro ou para fora dos contentores';
+
+  @override
+  String get sideMenuAddContainerAction => 'Adicionar contentor';
+
+  @override
+  String get sideMenuDeleteContainer => 'Eliminar contentor';
+
+  @override
+  String get sideMenuMoveOutOfContainer => 'Mover para fora do contentor';
+
+  @override
+  String get sideMenuMoveIntoContainer => 'Mover para um contentor';
+
+  @override
+  String get sideMenuBadgeCollapsible => 'Recolhível';
+
+  @override
+  String get sideMenuBadgeStatic => 'Secção fixa';
+
+  @override
+  String get sideMenuIconFolder => 'Pasta';
+
+  @override
+  String get sideMenuIconDashboard => 'Painel';
+
+  @override
+  String get sideMenuIconWallet => 'Carteira';
+
+  @override
+  String get sideMenuIconScale => 'Balança';
+
+  @override
+  String get sideMenuIconArrows => 'Setas';
+
+  @override
+  String get sideMenuIconTarget => 'Alvo';
+
+  @override
+  String get sideMenuIconPiggyBank => 'Mealheiro';
+
+  @override
+  String get sideMenuIconRepeat => 'Repetir';
+
+  @override
+  String get sideMenuIconPieChart => 'Gráfico circular';
+
+  @override
+  String get sideMenuIconIncome => 'Rendimento';
+
+  @override
+  String get sideMenuIconStore => 'Loja';
+
+  @override
+  String get sideMenuIconSparkles => 'Brilhos';
+
+  @override
+  String get sideMenuIconHistory => 'Histórico';
+
+  @override
+  String get sideMenuIconLayers => 'Camadas';
+
+  @override
+  String get sideMenuIconList => 'Lista';
+
+  @override
+  String get sideMenuIconBookmark => 'Marcador';
+
+  @override
+  String get sideMenuIconStar => 'Estrela';
+
+  @override
+  String get sideMenuIconBox => 'Caixa';
+
+  @override
+  String get sideMenuIconBriefcase => 'Pasta de trabalho';
+
+  @override
+  String get sideMenuIconBank => 'Banco';
+
+  @override
+  String get sideMenuIconCoins => 'Moedas';
+
+  @override
+  String get sideMenuIconGrid => 'Grelha';
+
+  @override
+  String get undoTitleLiabilityDeleted => 'Passivo eliminado';
+
+  @override
+  String get navPayeesSubtitle =>
+      'Lojas, pessoas e empresas para onde vai o seu dinheiro';
+
+  @override
+  String get newPayeeLabel => 'Novo beneficiário';
+
+  @override
+  String get deleteCategoryTitle => 'Eliminar categoria';
+
+  @override
+  String deleteCategoryMessage(String name) {
+    return 'Tem a certeza de que quer eliminar a categoria \"$name\"? Será removida de todas as transações.';
+  }
+
+  @override
+  String get deleteTagTitle => 'Eliminar etiqueta';
+
+  @override
+  String deleteTagMessage(String name) {
+    return 'Tem a certeza de que quer eliminar a etiqueta \"$name\"? Será removida de todas as transações.';
+  }
+
+  @override
+  String failedToDeleteCategory(String error) {
+    return 'Falha ao eliminar a categoria: $error';
+  }
+
+  @override
+  String failedToDeleteTag(String error) {
+    return 'Falha ao eliminar a etiqueta: $error';
+  }
+
+  @override
+  String get categoryNameLabel => 'Nome da categoria';
+
+  @override
+  String get tagNameLabel => 'Nome da etiqueta';
+
+  @override
+  String get payeeNameLabel => 'Nome do beneficiário ou destino';
+
+  @override
+  String get notesOptional => 'Notas (opcional)';
+
+  @override
+  String get descriptionOptional => 'Descrição (opcional)';
+
+  @override
+  String get accountTypeLabel => 'Tipo de conta';
+
+  @override
+  String get accountTypeAsset => 'Conta de ativos';
+
+  @override
+  String get accountTypeExpense => 'Conta de despesas';
+
+  @override
+  String get accountTypeRevenue => 'Conta de receitas';
+
+  @override
+  String get accountTypeLiability => 'Conta de passivo';
+
+  @override
+  String get currencyLabel => 'Moeda';
+
+  @override
+  String get fireflyAssetRoleLabel => 'Função do ativo no Firefly';
+
+  @override
+  String get liabilitySubtypeLabel => 'Subtipo de passivo';
+
+  @override
+  String get creditCardSubtype => 'Cartão de crédito';
+
+  @override
+  String get directionLabel => 'Sentido';
+
+  @override
+  String get directionOwe => 'Devo (crédito)';
+
+  @override
+  String get directionOwed => 'Devem-me (débito)';
+
+  @override
+  String get customClassificationLabel => 'Classificação personalizada';
+
+  @override
+  String get customClassificationHelp =>
+      'Determina em que secção esta conta aparece';
+
+  @override
+  String get savingsAccountsGroup => 'Contas poupança';
+
+  @override
+  String get creditCardsGroup => 'Cartões de crédito';
+
+  @override
+  String get investmentAccountsGroup => 'Contas de investimento';
+
+  @override
+  String get loansLiabilitiesGroup => 'Empréstimos (passivos)';
+
+  @override
+  String get openingBalanceLabel => 'Saldo inicial';
+
+  @override
+  String get virtualBalanceLabel => 'Saldo virtual';
+
+  @override
+  String get virtualBalanceHelp => 'Saldo personalizado usado nos cálculos';
+
+  @override
+  String get accountNumberField => 'Número de conta';
+
+  @override
+  String get activeAccountTitle => 'Conta ativa';
+
+  @override
+  String get includeInNetWorthTitle => 'Incluir no património líquido';
+
+  @override
+  String get interestRateLabel => 'Taxa de juro (%)';
+
+  @override
+  String get interestPeriodLabel => 'Período de juro';
+
+  @override
+  String get accountOwnerLabel => 'Titular da conta';
+
+  @override
+  String get inactiveAccountsHelp =>
+      'As contas inativas ficam ocultas nas vistas predefinidas';
+
+  @override
+  String get netWorthHelp => 'Calcular esta conta no património líquido total';
+
+  @override
+  String get bulkLinkConfirmTitle =>
+      'Confirmar associação e atribuição em massa';
+
+  @override
+  String bulkLinkConfirmBody(
+    String source,
+    String sourceType,
+    String target,
+    String targetType,
+    int txCount,
+  ) {
+    return 'Está prestes a atribuir $targetType \"$target\" a $txCount transação(ões) correspondente(s) a $sourceType \"$source\".';
+  }
+
+  @override
+  String bulkLinkConfirmBodyRecurring(
+    int recCount,
+    String source,
+    String sourceType,
+    String target,
+    String targetType,
+    int txCount,
+  ) {
+    return 'Está prestes a atribuir $targetType \"$target\" a $txCount transação(ões) e $recCount transação(ões) recorrente(s) correspondente(s) a $sourceType \"$source\".';
+  }
+
+  @override
+  String get bulkLinkApplyAction => 'Aplicar associação em massa';
+
+  @override
+  String bulkLinkSuccess(int txCount) {
+    return '$txCount transação(ões) associada(s) e atualizada(s)!';
+  }
+
+  @override
+  String bulkLinkSuccessRecurring(int recCount, int txCount) {
+    return '$txCount transação(ões) e $recCount transação(ões) recorrente(s) associada(s) e atualizada(s)!';
+  }
+
+  @override
+  String get targetAttributeToAssign => 'Atributo de destino a atribuir';
+
+  @override
+  String get linkApplyAction => 'Aplicar associação';
+
+  @override
+  String get linkApplyingAction => 'A aplicar...';
+
+  @override
+  String linkSelectTarget(String type) {
+    return 'Selecionar destino: $type';
+  }
+
+  @override
+  String get linkChooseCategory => 'Escolher categoria...';
+
+  @override
+  String get linkChooseTag => 'Escolher etiqueta...';
+
+  @override
+  String get linkChooseBudget => 'Escolher orçamento...';
+
+  @override
+  String failedToLoadCategories(String error) {
+    return 'Falha ao carregar categorias: $error';
+  }
+
+  @override
+  String failedToLoadTags(String error) {
+    return 'Falha ao carregar etiquetas: $error';
+  }
+
+  @override
+  String failedToLoadBudgets(String error) {
+    return 'Falha ao carregar orçamentos: $error';
+  }
+
+  @override
+  String get linkNotSelected => 'Não selecionado';
+
+  @override
+  String get linkTargetToAssign => 'Destino a atribuir:';
+
+  @override
+  String get linkImpactSummary => 'Resumo do impacto';
+
+  @override
+  String get linkMatchingTransactions => 'Transações correspondentes:';
+
+  @override
+  String get linkMatchingRecurring => 'Transações recorrentes correspondentes:';
+
+  @override
+  String get linkRecurringDisabled => '0 (desativado)';
+
+  @override
+  String get linkApplyToRecurring =>
+      'Aplicar a transações recorrentes e subscrições';
+
+  @override
+  String linkEntityTitle(String name, String type) {
+    return 'Associar $type: \"$name\"';
+  }
+
+  @override
+  String get linkAutoAssignTooltip => 'Associar / atribuir automaticamente...';
+
+  @override
+  String get personNameHint => 'ex. Alex, Sam, Leo';
+
+  @override
+  String customSplitTitle(String name) {
+    return 'Divisão personalizada: $name';
+  }
+
+  @override
+  String get resetEqualSplit => 'Repor divisão igual';
+
+  @override
+  String get saveSplit => 'Guardar divisão';
+
+  @override
+  String filterChipAccountPayee(String value) {
+    return 'Conta/beneficiário: $value';
+  }
+
+  @override
+  String filterChipSearch(String query) {
+    return 'Pesquisa: \"$query\"';
+  }
+
+  @override
+  String filterChipType(String type) {
+    return 'Tipo: $type';
+  }
+
+  @override
+  String get chartMarkerEndOfMonth => 'FdM';
+
+  @override
+  String get chartMarkerEndOfNextMonth => 'FdM+1';
+
+  @override
+  String get chartMarkerEnd => 'FIM';
+
+  @override
+  String get searchHintAccounts =>
+      'Pesquisar por nome da conta, tipo, função, IBAN ou número.';
+
+  @override
+  String get searchHintTransactions =>
+      'Pesquisar por descrição, conta, categoria, etiqueta ou nota.';
+
+  @override
+  String get fileTypeBankExport => 'Extrato bancário';
+
+  @override
+  String get fileTypeImages => 'Imagens';
+
+  @override
+  String historyDetailSubscriptionDeleted(String name) {
+    return 'Subscrição \"$name\" eliminada';
+  }
+
+  @override
+  String historyDetailSubscriptionCreated(String name) {
+    return 'Subscrição \"$name\" criada';
+  }
+
+  @override
+  String historyDetailSubscriptionUpdated(String name) {
+    return 'Subscrição \"$name\" atualizada';
+  }
+
+  @override
+  String historyDetailRecurrenceDeleted(String name) {
+    return 'Transação recorrente \"$name\" eliminada';
+  }
+
+  @override
+  String historyDetailRecurrenceCreated(String name) {
+    return 'Transação recorrente \"$name\" criada';
+  }
+
+  @override
+  String historyDetailRecurrenceUpdated(String name) {
+    return 'Transação recorrente \"$name\" atualizada';
+  }
+
+  @override
+  String historyDetailAccountDeleted(String name) {
+    return 'Conta \"$name\" eliminada';
+  }
+
+  @override
+  String historyDetailAccountCreated(String name) {
+    return 'Conta \"$name\" criada';
+  }
+
+  @override
+  String historyDetailAccountRenamed(String from, String to) {
+    return 'Nome da conta: $from -> $to';
+  }
+
+  @override
+  String historyDetailBudgetDeleted(String name) {
+    return 'Orçamento \"$name\" eliminado';
+  }
+
+  @override
+  String historyDetailBudgetCreated(String name) {
+    return 'Orçamento \"$name\" criado';
+  }
+
+  @override
+  String historyDetailBudgetUpdated(String name) {
+    return 'Orçamento \"$name\" atualizado';
+  }
+
+  @override
+  String historyDetailLiabilityDeleted(String name) {
+    return 'Passivo \"$name\" eliminado';
+  }
+
+  @override
+  String historyDetailLiabilityCreated(String name) {
+    return 'Passivo \"$name\" criado';
+  }
+
+  @override
+  String historyDetailPiggyBankCreated(String name) {
+    return 'Mealheiro \"$name\" criado';
+  }
+
+  @override
+  String historyDetailPiggyBankUpdated(String name) {
+    return 'Mealheiro \"$name\" atualizado';
+  }
+
+  @override
+  String historyDetailPiggyBankDeleted(String name) {
+    return 'Mealheiro \"$name\" eliminado';
+  }
+
+  @override
+  String historyDetailTransactionCreated(String description) {
+    return 'Transação \"$description\" criada';
+  }
+
+  @override
+  String historyDetailTransactionUpdated(String description) {
+    return 'Transação \"$description\" atualizada';
+  }
+
+  @override
+  String historyDetailTransactionDeleted(String description) {
+    return 'Transação \"$description\" eliminada';
+  }
+
+  @override
+  String historyDetailReconciled(String description) {
+    return '\"$description\" conciliada';
+  }
+
+  @override
+  String historyDetailUnreconciled(String description) {
+    return '\"$description\" por conciliar';
+  }
+
+  @override
+  String historyDetailProjectionMargin(String from, String to) {
+    return 'Margem de projeção: $from -> $to';
+  }
+
+  @override
+  String historyDetailProjectionHorizon(String from, String to) {
+    return 'Horizonte de projeção: $from -> $to';
+  }
+
+  @override
+  String get historyDetailProjectionInclusion =>
+      'Opções de inclusão da projeção atualizadas';
+
+  @override
+  String historyDetailLanguage(String from, String to) {
+    return 'Idioma: $from -> $to';
+  }
+
+  @override
+  String historyDetailFunMode(String from, String to) {
+    return 'Modo divertido: $from -> $to';
+  }
+
+  @override
+  String historyDetailTransactionPageSize(String from, String to) {
+    return 'Tamanho da página de transações: $from -> $to';
+  }
+
+  @override
+  String historyDetailThemeMode(String from, String to) {
+    return 'Modo do tema: $from -> $to';
+  }
+
+  @override
+  String historyDetailThemePalette(String from, String to) {
+    return 'Paleta do tema: $from -> $to';
+  }
+
+  @override
+  String historyDetailThemeAccent(String from, String to) {
+    return 'Destaque do tema: $from -> $to';
+  }
+
+  @override
+  String historyRevertedText(String text) {
+    return 'Revertido: $text';
+  }
+
+  @override
+  String get searchHintBudgets =>
+      'Pesquisar por nome do orçamento ou categoria.';
+
+  @override
+  String get searchHintSubscriptions =>
+      'Pesquisar por nome da subscrição ou categoria.';
+
+  @override
+  String get searchHintPiggyBanks => 'Pesquisar por nome do mealheiro.';
+
+  @override
+  String get deletePayeeTitle => 'Eliminar beneficiário';
+
+  @override
+  String get editPayeeTitle => 'Editar beneficiário';
+
+  @override
+  String get accountMismatchLiability =>
+      'Esta conta é um passivo no Firefly III. Para a classificar como conta de ativos ou de investimento, altere o tipo de conta.';
+
+  @override
+  String get accountMismatchAsset =>
+      'Esta conta é um ativo no Firefly III. Para a classificar como empréstimo (passivo), altere o tipo de conta.';
+
+  @override
+  String get accountTabBasic => 'Básico';
+
+  @override
+  String get accountTabBanking => 'Bancário';
+
+  @override
+  String get accountTabSettings => 'Definições';
+
+  @override
+  String get openingDateLabel => 'Data de abertura';
+
+  @override
+  String get noPeopleConfiguredYet =>
+      'Ainda não há pessoas configuradas. Adicione-as em Definições → Pessoas e propriedade.';
+
+  @override
+  String failedToApplyLink(String error) {
+    return 'Falha ao aplicar a associação: $error';
+  }
+
+  @override
+  String get activeFiltersLabel => 'Filtros ativos:';
+
+  @override
+  String filterChipReconciled(String value) {
+    return 'Conciliação: $value';
+  }
+
+  @override
+  String get undoRepeatingMoreLines =>
+      'Não anulado: esta transação recorrente tem mais linhas do que as guardadas, e anulá-la eliminaria-as.';
+
+  @override
+  String get undoAccountHoldsTransactions =>
+      'A conta tem transações, e eliminá-la eliminaria também essas transações. Elimine-a a partir da sua própria página se for isso que pretende.';
+
+  @override
+  String undoCannotEmptyFields(String fields) {
+    return 'Não anulado: o Firefly III não consegue esvaziar $fields através da sua API. Remova-o no próprio Firefly III.';
+  }
+
+  @override
+  String get noPayeesCreateFirst =>
+      'Não foram encontrados beneficiários. Crie o seu primeiro beneficiário!';
+
+  @override
+  String noPayeesMatching(String query) {
+    return 'Nenhum beneficiário corresponde a \"$query\".';
+  }
+
+  @override
+  String get newCategoryLabel => 'Nova categoria';
+
+  @override
+  String get newTagLabel => 'Nova etiqueta';
+
+  @override
+  String get noCategoriesCreateFirst =>
+      'Não foram encontradas categorias. Crie a sua primeira categoria!';
+
+  @override
+  String noCategoriesMatching(String query) {
+    return 'Nenhuma categoria corresponde a \"$query\".';
+  }
+
+  @override
+  String get noTagsCreateFirst =>
+      'Não foram encontradas etiquetas. Crie a sua primeira etiqueta!';
+
+  @override
+  String noTagsMatching(String query) {
+    return 'Nenhuma etiqueta corresponde a \"$query\".';
+  }
+
+  @override
+  String noPiggyBanksMatching(String query) {
+    return 'Nenhum mealheiro corresponde a \"$query\".';
+  }
+
+  @override
+  String failedToDeletePayee(String error) {
+    return 'Falha ao eliminar o beneficiário: $error';
+  }
+
+  @override
+  String get confirmUnreconcileBody =>
+      'Tem a certeza de que quer marcar esta transação como não conciliada?';
+
+  @override
+  String get confirmReconcileBody =>
+      'Tem a certeza de que quer marcar esta transação como conciliada?';
+
+  @override
+  String loadMcpKeysFailed(String error) {
+    return 'Falha ao carregar as chaves de agente MCP: $error';
+  }
+
+  @override
+  String get inactiveShownStatus => 'Inativas: mostradas';
+
+  @override
+  String get inactiveHiddenStatus => 'Inativas: ocultas';
+
+  @override
+  String get ownerSharePercentHint =>
+      'Defina a percentagem de cada titular (o total tem de ser 100%):';
+
+  @override
+  String writeAheadResultFailed(String created, String failed) {
+    return 'Escrita antecipada criou $created, falhou $failed';
+  }
 
   @override
   String get passwordChangeEndsKeys =>

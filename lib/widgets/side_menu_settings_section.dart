@@ -31,7 +31,9 @@ class SideMenuSettingsSection extends ConsumerWidget {
           builder: (context, setState) {
             return AlertDialog(
               title: Text(
-                existingGroup == null ? 'Add New Container' : 'Edit Container',
+                existingGroup == null
+                    ? context.l10n.sideMenuAddContainer
+                    : context.l10n.sideMenuEditContainer,
               ),
               content: SingleChildScrollView(
                 child: Column(
@@ -40,15 +42,15 @@ class SideMenuSettingsSection extends ConsumerWidget {
                   children: [
                     TextField(
                       controller: titleController,
-                      decoration: const InputDecoration(
-                        labelText: 'Container Name',
-                        hintText: 'e.g. Reports, Personal, Tools',
+                      decoration: InputDecoration(
+                        labelText: context.l10n.sideMenuContainerName,
+                        hintText: context.l10n.sideMenuContainerNameHint,
                       ),
                       autofocus: true,
                     ),
                     const SizedBox(height: 16),
-                    const Text(
-                      'Container Icon',
+                    Text(
+                      context.l10n.sideMenuContainerIcon,
                       style: TextStyle(fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: 8),
@@ -61,7 +63,9 @@ class SideMenuSettingsSection extends ConsumerWidget {
                         final bool isSelected = selectedIcon == name;
                         return ChoiceChip(
                           avatar: Icon(icon, size: 16),
-                          label: Text(iconData['label'] as String),
+                          label: Text(
+                            localizedSideMenuIconLabel(context.l10n, name),
+                          ),
                           selected: isSelected,
                           onSelected: (val) {
                             if (val) {
@@ -74,10 +78,8 @@ class SideMenuSettingsSection extends ConsumerWidget {
                     const SizedBox(height: 16),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('Collapsible Container'),
-                      subtitle: const Text(
-                        'Allows collapsing and expanding items with a chevron arrow',
-                      ),
+                      title: Text(context.l10n.sideMenuCollapsibleContainer),
+                      subtitle: Text(context.l10n.sideMenuCollapsibleHelp),
                       value: isCollapsible,
                       onChanged: (val) => setState(() => isCollapsible = val),
                     ),
@@ -87,7 +89,7 @@ class SideMenuSettingsSection extends ConsumerWidget {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(ctx),
-                  child: const Text('Cancel'),
+                  child: Text(context.l10n.cancel),
                 ),
                 ElevatedButton(
                   onPressed: () {
@@ -108,7 +110,7 @@ class SideMenuSettingsSection extends ConsumerWidget {
                     }
                     Navigator.pop(ctx);
                   },
-                  child: const Text('Save'),
+                  child: Text(context.l10n.save),
                 ),
               ],
             );
@@ -121,10 +123,9 @@ class SideMenuSettingsSection extends ConsumerWidget {
   void _confirmReset(BuildContext context, WidgetRef ref) {
     showConfirmationDialog(
       context: context,
-      title: 'Reset Side Menu Layout',
-      message:
-          'Are you sure you want to reset the side menu layout to default?',
-      confirmLabel: 'Reset',
+      title: context.l10n.sideMenuResetTitle,
+      message: context.l10n.sideMenuResetMessage,
+      confirmLabel: context.l10n.sideMenuReset,
     ).then((confirmed) {
       if (confirmed == true) {
         ref.read(sideMenuConfigProvider.notifier).resetToDefault();
@@ -165,9 +166,9 @@ class SideMenuSettingsSection extends ConsumerWidget {
         case 'navStats':
           return fun.navStats;
         case 'payees':
-          return 'Payees';
+          return context.l10n.navPayees;
         case 'categoriesTags':
-          return 'Categories & Tags';
+          return context.l10n.categoriesTagsTitle;
         case 'navProjection':
           return fun.navProjection;
         case 'navHistory':
@@ -187,13 +188,11 @@ class SideMenuSettingsSection extends ConsumerWidget {
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
           leading: const Icon(LucideIcons.menu, size: 20),
           title: Text(
-            'Side Menu Layout',
+            context.l10n.sideMenuLayoutTitle,
             style: Theme.of(context).textTheme.titleMedium
                 ?.copyWith(fontSize: 16),
           ),
-          subtitle: const Text(
-            'Reorganize menu items by long-pressing or dragging rows directly into or out of containers',
-          ),
+          subtitle: Text(context.l10n.sideMenuLayoutSubtitle),
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
@@ -201,13 +200,13 @@ class SideMenuSettingsSection extends ConsumerWidget {
                 TextButton.icon(
                   onPressed: () => _showContainerDialog(context, ref),
                   icon: const Icon(LucideIcons.folderPlus, size: 16),
-                  label: const Text('Add Container'),
+                  label: Text(context.l10n.sideMenuAddContainerAction),
                 ),
                 const SizedBox(width: 8),
                 TextButton.icon(
                   onPressed: () => _confirmReset(context, ref),
                   icon: const Icon(Icons.restore, size: 16),
-                  label: const Text('Reset'),
+                  label: Text(context.l10n.sideMenuReset),
                 ),
               ],
             ),
@@ -307,7 +306,7 @@ class _GroupHeaderTile extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  group.title,
+                  localizedSideMenuGroupTitle(context.l10n, group),
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     color: group.isHidden ? colors.text3 : null,
@@ -324,7 +323,9 @@ class _GroupHeaderTile extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
-                  group.isCollapsible ? 'Collapsible' : 'Static Section',
+                  group.isCollapsible
+                      ? context.l10n.sideMenuBadgeCollapsible
+                      : context.l10n.sideMenuBadgeStatic,
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
@@ -340,14 +341,14 @@ class _GroupHeaderTile extends StatelessWidget {
             dragIndex: flatIndex,
             onToggleVisibility: () => notifier.toggleNodeVisibility(group.id),
             slot4Action: IconButton(
-              tooltip: 'Edit Container',
+              tooltip: context.l10n.sideMenuEditContainer,
               icon: const Icon(Icons.edit, size: 18),
               onPressed: onEditGroup,
               constraints: const BoxConstraints.tightFor(width: 36, height: 36),
               padding: EdgeInsets.zero,
             ),
             slot5Action: IconButton(
-              tooltip: 'Delete Container',
+              tooltip: context.l10n.sideMenuDeleteContainer,
               icon: Icon(Icons.delete_outline, size: 18, color: colors.danger),
               onPressed: () => notifier.deleteGroup(group.id),
               constraints: const BoxConstraints.tightFor(width: 36, height: 36),
@@ -428,7 +429,7 @@ class _ChildItemTile extends StatelessWidget {
             onToggleVisibility: () =>
                 notifier.toggleGroupItemVisibility(group.id, item.id),
             slot4Action: IconButton(
-              tooltip: 'Move out of container',
+              tooltip: context.l10n.sideMenuMoveOutOfContainer,
               icon: const Icon(LucideIcons.folderOutput, size: 18),
               onPressed: () => notifier.moveItemToGroup(item.id, null),
               constraints: const BoxConstraints.tightFor(width: 36, height: 36),
@@ -467,7 +468,7 @@ class _StandaloneItemTile extends StatelessWidget {
     Widget slot4;
     if (availableGroups.isNotEmpty) {
       slot4 = PopupMenuButton<String>(
-        tooltip: 'Move into Container',
+        tooltip: context.l10n.sideMenuMoveIntoContainer,
         icon: const Icon(LucideIcons.folderInput, size: 18),
         constraints: const BoxConstraints(minWidth: 160),
         padding: EdgeInsets.zero,
@@ -482,7 +483,7 @@ class _StandaloneItemTile extends StatelessWidget {
                 children: [
                   Icon(getLucideIcon(g.iconName), size: 16),
                   const SizedBox(width: 8),
-                  Text(g.title),
+                  Text(localizedSideMenuGroupTitle(context.l10n, g)),
                 ],
               ),
             );

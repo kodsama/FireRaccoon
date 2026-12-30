@@ -132,7 +132,7 @@ class _TagFormDialogState extends ConsumerState<_TagFormDialog> {
                 autofocus: true,
                 style: TextStyle(color: colors.text),
                 decoration: InputDecoration(
-                  labelText: 'Tag Name',
+                  labelText: l10n.tagNameLabel,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -144,7 +144,7 @@ class _TagFormDialogState extends ConsumerState<_TagFormDialog> {
                 maxLines: 2,
                 style: TextStyle(color: colors.text),
                 decoration: InputDecoration(
-                  labelText: 'Description (optional)',
+                  labelText: l10n.descriptionOptional,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),

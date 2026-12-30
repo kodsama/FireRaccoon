@@ -297,7 +297,7 @@ class AccountsScreen extends ConsumerWidget {
                       ],
                       if (showInvestment) ...[
                         const SizedBox(height: 32),
-                        EntitySectionTitle(title: 'Investment Accounts'),
+                        EntitySectionTitle(title: l10n.investmentAccountsGroup),
                         const SizedBox(height: 16),
                         if (investmentAccounts.isEmpty)
                           Text(l10n.noAccountsFound)
@@ -389,8 +389,8 @@ class AccountsScreen extends ConsumerWidget {
       await deleteAccountWithUndo(
         ref.container,
         account,
-        title: 'Account deleted',
-        details: 'Deleted account "${account.name}"',
+        title: ref.container.l10n.undoActionTypeAccountDelete,
+        details: ref.container.l10n.historyDetailAccountDeleted(account.name),
       );
       if (context.mounted) {
         showInfoToast(context, l10n.accountDeleted(account.name));
@@ -434,7 +434,7 @@ class _AccountTypeFilter extends StatelessWidget {
       AccountTypeFilter.all => l10n.filterAllShort,
       AccountTypeFilter.asset => l10n.filterAssetsShort,
       AccountTypeFilter.savings => 'Savings',
-      AccountTypeFilter.creditCard => 'Credit Cards',
+      AccountTypeFilter.creditCard => l10n.creditCardsGroup,
       AccountTypeFilter.investment => 'Investments',
       AccountTypeFilter.liability => l10n.filterLiabilitiesShort,
     };
@@ -496,7 +496,7 @@ class _AccountTypeFilter extends StatelessWidget {
             children: [
               Icon(LucideIcons.trendingUp, size: 16, color: colors.text3),
               const SizedBox(width: 8),
-              const Text('Investment Accounts'),
+              Text(l10n.investmentAccountsGroup),
             ],
           ),
         ),
@@ -506,7 +506,7 @@ class _AccountTypeFilter extends StatelessWidget {
             children: [
               Icon(LucideIcons.landmark, size: 16, color: colors.text3),
               const SizedBox(width: 8),
-              const Text('Loans (liabilities)'),
+              Text(l10n.loansLiabilitiesGroup),
             ],
           ),
         ),

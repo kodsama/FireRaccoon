@@ -215,8 +215,8 @@ class LiabilitiesScreen extends ConsumerWidget {
       await deleteAccountWithUndo(
         ref.container,
         account,
-        title: 'Liability deleted',
-        details: 'Deleted liability "${account.name}"',
+        title: ref.container.l10n.undoTitleLiabilityDeleted,
+        details: ref.container.l10n.historyDetailLiabilityDeleted(account.name),
       );
       if (context.mounted) {
         showInfoToast(context, l10n.accountDeleted(account.name));

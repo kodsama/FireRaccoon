@@ -57,9 +57,11 @@ class _ThemeStylePickerSheetState extends ConsumerState<ThemeStylePickerSheet> {
       ref
           .read(undoHistoryProvider.notifier)
           .record(
-            title: 'Theme mode changed',
-            details:
-                'Theme mode: ${previous.themeMode.name} -> ${next.themeMode.name}',
+            title: ref.container.l10n.undoActionTypeThemeMode,
+            details: ref.container.l10n.historyDetailThemeMode(
+              previous.themeMode.name,
+              next.themeMode.name,
+            ),
             type: UndoActionType.themeMode,
             undoPayload: {'mode': previous.themeMode.name},
             redoPayload: {'mode': next.themeMode.name},
@@ -69,9 +71,11 @@ class _ThemeStylePickerSheetState extends ConsumerState<ThemeStylePickerSheet> {
       ref
           .read(undoHistoryProvider.notifier)
           .record(
-            title: 'Theme palette changed',
-            details:
-                'Theme palette: ${previous.paletteType.name} -> ${next.paletteType.name}',
+            title: ref.container.l10n.undoActionTypeThemePalette,
+            details: ref.container.l10n.historyDetailThemePalette(
+              previous.paletteType.name,
+              next.paletteType.name,
+            ),
             type: UndoActionType.themePalette,
             undoPayload: {'palette': previous.paletteType.name},
             redoPayload: {'palette': next.paletteType.name},
@@ -532,8 +536,11 @@ void recordAccentChange(
   ref
       .read(undoHistoryProvider.notifier)
       .record(
-        title: 'Theme accent changed',
-        details: 'Theme accent: ${previous.name} -> ${next.name}',
+        title: ref.container.l10n.undoActionTypeThemeAccent,
+        details: ref.container.l10n.historyDetailThemeAccent(
+          previous.name,
+          next.name,
+        ),
         type: UndoActionType.themeAccent,
         undoPayload: {'accent': previous.name},
         redoPayload: {'accent': next.name},

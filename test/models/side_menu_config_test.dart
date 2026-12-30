@@ -37,7 +37,7 @@ void main() {
       expect(getLucideIcon('unknown-icon'), LucideIcons.folder);
     });
 
-    test('kAvailableIcons has labels and icons', () {
+    test('kAvailableIcons has names and icons', () {
       expect(kAvailableIcons, isNotEmpty);
       expect(kAvailableIcons.first['name'], 'folder');
       expect(kAvailableIcons.first['icon'], LucideIcons.folder);

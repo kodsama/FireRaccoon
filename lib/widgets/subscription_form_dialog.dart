@@ -175,8 +175,10 @@ class _SubscriptionFormDialogState
         container
             .read(undoHistoryProvider.notifier)
             .record(
-              title: 'Subscription updated',
-              details: 'Updated subscription "${widget.bill!.name}"',
+              title: container.l10n.undoActionTypeBillUpdate,
+              details: container.l10n.historyDetailSubscriptionUpdated(
+                widget.bill!.name,
+              ),
               type: UndoActionType.billUpdate,
               undoPayload: {
                 'billId': widget.bill!.id,
@@ -193,8 +195,10 @@ class _SubscriptionFormDialogState
           container
               .read(undoHistoryProvider.notifier)
               .record(
-                title: 'Subscription created',
-                details: 'Created subscription "${created.name}"',
+                title: container.l10n.undoActionTypeBillCreate,
+                details: container.l10n.historyDetailSubscriptionCreated(
+                  created.name,
+                ),
                 type: UndoActionType.billCreate,
                 undoPayload: {'billId': created.id},
                 redoPayload: _billInputPayload(input),

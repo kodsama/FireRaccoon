@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fireraccoon/l10n/app_localizations.dart';
 import 'package:fireraccoon/models/account_prognosis.dart';
 import 'package:fireraccoon/theme/app_colors.dart';
 import 'package:fireraccoon/theme/app_theme.dart';
@@ -53,6 +54,11 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: AppTheme.buildTheme(true, AppAccent.violet),
         home: Scaffold(
           body: PrognosisBandChart(
@@ -74,6 +80,11 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: AppTheme.buildTheme(true, AppAccent.violet),
         home: Scaffold(
           body: PrognosisBandChart(

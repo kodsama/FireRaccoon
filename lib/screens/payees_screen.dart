@@ -154,8 +154,8 @@ class _PayeesScreenState extends ConsumerState<PayeesScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 40),
                 child: Text(
                   searchQuery.isEmpty
-                      ? 'No payees found. Create your first payee!'
-                      : 'No payees matching "$searchQuery".',
+                      ? l10n.noPayeesCreateFirst
+                      : l10n.noPayeesMatching(searchQuery),
                   style: TextStyle(color: colors.text3, fontSize: 14),
                 ),
               ),
@@ -234,9 +234,9 @@ class _PayeesScreenState extends ConsumerState<PayeesScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 EntityScreenHeader(
-                  title: 'Payees',
-                  subtitle: 'Shops, people and companies your money goes to',
-                  createLabel: 'New Payee',
+                  title: l10n.navPayees,
+                  subtitle: l10n.navPayeesSubtitle,
+                  createLabel: l10n.newPayeeLabel,
                   onCreate: () =>
                       showPayeeFormDialog(context: context, ref: ref),
                 ),

@@ -481,8 +481,8 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
       UndoEntry(
         id: DateTime.now().microsecondsSinceEpoch.toString(),
         timestampUtc: DateTime.now().toUtc(),
-        title: 'Reverted: ${reverted.title}',
-        details: 'Reverted: ${reverted.details}',
+        title: _l10n.historyRevertedText(reverted.title),
+        details: _l10n.historyRevertedText(reverted.details),
         type: reverted.type,
         // Undoing a revert is doing the thing again, so the two sides swap.
         undoPayload: latest?.redoPayload ?? reverted.redoPayload,
@@ -1046,10 +1046,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
           // sending that alone would delete the others.
           if (live != null &&
               live.transactions.length > input.transactions.length) {
-            throw StateError(
-              'Not undone: this repeating transaction has more lines than the '
-              'entry kept, and undoing it would delete them.',
-            );
+            throw StateError(_l10n.undoRepeatingMoreLines);
           }
           await service?.updateRecurrence(recurrenceId, input, current: live);
           ref.invalidate(recurrencesProvider);
@@ -1202,10 +1199,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
       limit: own.length + 1,
     );
     if (page.transactions.any((row) => !own.contains(row.type))) {
-      throw StateError(
-        'The account holds transactions, and deleting it would delete them '
-        'too. Delete it from its own page if that is what you want.',
-      );
+      throw StateError(_l10n.undoAccountHoldsTransactions);
     }
     await service.deleteAccount(id);
   }
@@ -1218,10 +1212,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
   ) {
     final fields = emptiedFields(keys, replacing, payload);
     if (fields.isEmpty) return;
-    throw StateError(
-      'Not undone: Firefly III cannot empty ${fields.join(', ')} through its '
-      'API. Remove it in Firefly III itself.',
-    );
+    throw StateError(_l10n.undoCannotEmptyFields(fields.join(', ')));
   }
 
   /// What the entry says of [key], with nothing there as empty rather than

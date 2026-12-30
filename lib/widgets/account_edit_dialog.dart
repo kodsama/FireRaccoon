@@ -159,9 +159,9 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
 
   String get _mismatchMessage {
     if (_type == 'liability') {
-      return 'This account is a Liability in Firefly III. To classify it as an Asset or Investment account, please change the account type.';
+      return context.l10n.accountMismatchLiability;
     } else {
-      return 'This account is an Asset in Firefly III. To classify it as a Loan (liability), please change the account type.';
+      return context.l10n.accountMismatchAsset;
     }
   }
 
@@ -241,8 +241,11 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
         ref
             .read(undoHistoryProvider.notifier)
             .record(
-              title: 'Account updated',
-              details: 'Account name: ${acc.name} -> $name',
+              title: ref.container.l10n.undoActionTypeAccountUpdate,
+              details: ref.container.l10n.historyDetailAccountRenamed(
+                acc.name,
+                name,
+              ),
               type: UndoActionType.accountUpdate,
               undoPayload: {'accountId': acc.id, 'name': acc.name},
               redoPayload: {'accountId': acc.id, 'name': name},
@@ -313,8 +316,10 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
       await deleteAccountWithUndo(
         ref.container,
         widget.account,
-        title: 'Account deleted',
-        details: 'Deleted account "${widget.account.name}"',
+        title: ref.container.l10n.undoActionTypeAccountDelete,
+        details: ref.container.l10n.historyDetailAccountDeleted(
+          widget.account.name,
+        ),
       );
       if (mounted) {
         showInfoToast(context, l10n.accountDeleted(widget.account.name));
@@ -401,15 +406,18 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                   unselectedLabelColor: colors.text3,
                   indicatorColor: colors.accent.acc,
                   indicatorWeight: 2,
-                  tabs: const [
-                    Tab(icon: Icon(LucideIcons.info, size: 16), text: 'Basic'),
+                  tabs: [
                     Tab(
-                      icon: Icon(LucideIcons.landmark, size: 16),
-                      text: 'Banking',
+                      icon: const Icon(LucideIcons.info, size: 16),
+                      text: l10n.accountTabBasic,
                     ),
                     Tab(
-                      icon: Icon(LucideIcons.settings, size: 16),
-                      text: 'Settings',
+                      icon: const Icon(LucideIcons.landmark, size: 16),
+                      text: l10n.accountTabBanking,
+                    ),
+                    Tab(
+                      icon: const Icon(LucideIcons.settings, size: 16),
+                      text: l10n.accountTabSettings,
                     ),
                   ],
                 ),
@@ -435,11 +443,11 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                     ),
                                 decoration: InputDecoration(
                                   labelText: l10n.accountName,
-                                  border: const OutlineInputBorder(),
+                                  border: OutlineInputBorder(),
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 14),
+                            SizedBox(height: 14),
                             Row(
                               children: [
                                 Expanded(
@@ -454,26 +462,26 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                         ].contains(_type)
                                         ? _type
                                         : 'asset',
-                                    decoration: const InputDecoration(
-                                      labelText: 'Account Type',
+                                    decoration: InputDecoration(
+                                      labelText: l10n.accountTypeLabel,
                                       border: OutlineInputBorder(),
                                     ),
-                                    items: const [
+                                    items: [
                                       DropdownMenuItem(
                                         value: 'asset',
-                                        child: Text('Asset Account'),
+                                        child: Text(l10n.accountTypeAsset),
                                       ),
                                       DropdownMenuItem(
                                         value: 'expense',
-                                        child: Text('Expense Account'),
+                                        child: Text(l10n.accountTypeExpense),
                                       ),
                                       DropdownMenuItem(
                                         value: 'revenue',
-                                        child: Text('Revenue Account'),
+                                        child: Text(l10n.accountTypeRevenue),
                                       ),
                                       DropdownMenuItem(
                                         value: 'liability',
-                                        child: Text('Liability Account'),
+                                        child: Text(l10n.accountTypeLiability),
                                       ),
                                     ],
                                     onChanged: (val) {
@@ -495,8 +503,8 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                         initialValue: validCode
                                             ? _currencyCode
                                             : null,
-                                        decoration: const InputDecoration(
-                                          labelText: 'Currency',
+                                        decoration: InputDecoration(
+                                          labelText: l10n.currencyLabel,
                                           border: OutlineInputBorder(),
                                         ),
                                         items: currencies
@@ -523,8 +531,8 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                       controller: TextEditingController(
                                         text: _currencyCode,
                                       ),
-                                      decoration: const InputDecoration(
-                                        labelText: 'Currency',
+                                      decoration: InputDecoration(
+                                        labelText: l10n.currencyLabel,
                                         border: OutlineInputBorder(),
                                       ),
                                     ),
@@ -545,8 +553,8 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                     ].contains(_selectedRole)
                                     ? _selectedRole
                                     : 'defaultAsset',
-                                decoration: const InputDecoration(
-                                  labelText: 'Firefly Asset Role',
+                                decoration: InputDecoration(
+                                  labelText: l10n.fireflyAssetRoleLabel,
                                   border: OutlineInputBorder(),
                                 ),
                                 items: [
@@ -584,7 +592,7 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                   }
                                 },
                               ),
-                              const SizedBox(height: 14),
+                              SizedBox(height: 14),
                             ],
                             if (_type == 'liability') ...[
                               Row(
@@ -601,26 +609,28 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                           ].contains(_liabilityType)
                                           ? _liabilityType
                                           : 'debt',
-                                      decoration: const InputDecoration(
-                                        labelText: 'Liability Subtype',
+                                      decoration: InputDecoration(
+                                        labelText: l10n.liabilitySubtypeLabel,
                                         border: OutlineInputBorder(),
                                       ),
-                                      items: const [
+                                      items: [
                                         DropdownMenuItem(
                                           value: 'debt',
-                                          child: Text('Debt'),
+                                          child: Text(l10n.liabilityTypeDebt),
                                         ),
                                         DropdownMenuItem(
                                           value: 'loan',
-                                          child: Text('Loan'),
+                                          child: Text(l10n.liabilityTypeLoan),
                                         ),
                                         DropdownMenuItem(
                                           value: 'mortgage',
-                                          child: Text('Mortgage'),
+                                          child: Text(
+                                            l10n.liabilityTypeMortgage,
+                                          ),
                                         ),
                                         DropdownMenuItem(
                                           value: 'creditCard',
-                                          child: Text('Credit Card'),
+                                          child: Text(l10n.creditCardSubtype),
                                         ),
                                       ],
                                       onChanged: (val) {
@@ -630,7 +640,7 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                       },
                                     ),
                                   ),
-                                  const SizedBox(width: 12),
+                                  SizedBox(width: 12),
                                   Expanded(
                                     child: DropdownButtonFormField<String>(
                                       isExpanded: true,
@@ -641,18 +651,18 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                           ].contains(_liabilityDirection)
                                           ? _liabilityDirection
                                           : 'credit',
-                                      decoration: const InputDecoration(
-                                        labelText: 'Direction',
+                                      decoration: InputDecoration(
+                                        labelText: l10n.directionLabel,
                                         border: OutlineInputBorder(),
                                       ),
-                                      items: const [
+                                      items: [
                                         DropdownMenuItem(
                                           value: 'credit',
-                                          child: Text('I owe (Credit)'),
+                                          child: Text(l10n.directionOwe),
                                         ),
                                         DropdownMenuItem(
                                           value: 'debit',
-                                          child: Text('Owed to me (Debit)'),
+                                          child: Text(l10n.directionOwed),
                                         ),
                                       ],
                                       onChanged: (val) {
@@ -666,36 +676,36 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 14),
+                              SizedBox(height: 14),
                             ],
                             DropdownButtonFormField<AccountCategory>(
                               isExpanded: true,
                               initialValue: _selectedCategory,
-                              decoration: const InputDecoration(
-                                labelText: 'Custom Classification',
-                                helperText: 'Determines which section this account appears in',
+                              decoration: InputDecoration(
+                                labelText: l10n.customClassificationLabel,
+                                helperText: l10n.customClassificationHelp,
                                 border: OutlineInputBorder(),
                               ),
-                              items: const [
+                              items: [
                                 DropdownMenuItem(
                                   value: AccountCategory.asset,
-                                  child: Text('Asset Accounts'),
+                                  child: Text(l10n.assetAccounts),
                                 ),
                                 DropdownMenuItem(
                                   value: AccountCategory.savings,
-                                  child: Text('Savings Accounts'),
+                                  child: Text(l10n.savingsAccountsGroup),
                                 ),
                                 DropdownMenuItem(
                                   value: AccountCategory.creditCard,
-                                  child: Text('Credit Cards'),
+                                  child: Text(l10n.creditCardsGroup),
                                 ),
                                 DropdownMenuItem(
                                   value: AccountCategory.investment,
-                                  child: Text('Investment Accounts'),
+                                  child: Text(l10n.investmentAccountsGroup),
                                 ),
                                 DropdownMenuItem(
                                   value: AccountCategory.liability,
-                                  child: Text('Loans (liabilities)'),
+                                  child: Text(l10n.loansLiabilitiesGroup),
                                 ),
                               ],
                               onChanged: (val) {
@@ -786,8 +796,8 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                           signed: true,
                                           decimal: true,
                                         ),
-                                    decoration: const InputDecoration(
-                                      labelText: 'Opening Balance',
+                                    decoration: InputDecoration(
+                                      labelText: l10n.openingBalanceLabel,
                                       border: OutlineInputBorder(),
                                     ),
                                   ),
@@ -807,7 +817,7 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                           ? formatter.formatMonth(
                                               _openingBalanceDate!,
                                             )
-                                          : 'Opening Date',
+                                          : l10n.openingDateLabel,
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                     onPressed: () async {
@@ -837,9 +847,9 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                     signed: true,
                                     decimal: true,
                                   ),
-                              decoration: const InputDecoration(
-                                labelText: 'Virtual Balance',
-                                helperText: 'Custom balance overlay used in calculations',
+                              decoration: InputDecoration(
+                                labelText: l10n.virtualBalanceLabel,
+                                helperText: l10n.virtualBalanceHelp,
                                 border: OutlineInputBorder(),
                               ),
                             ),
@@ -870,8 +880,8 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                             const SizedBox(height: 14),
                             TextField(
                               controller: _accountNumberController,
-                              decoration: const InputDecoration(
-                                labelText: 'Account Number',
+                              decoration: InputDecoration(
+                                labelText: l10n.accountNumberField,
                                 border: OutlineInputBorder(),
                               ),
                             ),
@@ -885,20 +895,16 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             SwitchListTile(
-                              title: const Text('Active Account'),
-                              subtitle: const Text(
-                                'Inactive accounts are hidden from default views',
-                              ),
+                              title: Text(l10n.activeAccountTitle),
+                              subtitle: Text(l10n.inactiveAccountsHelp),
                               value: _active,
                               contentPadding: EdgeInsets.zero,
                               onChanged: (val) => setState(() => _active = val),
                             ),
                             const Divider(),
                             SwitchListTile(
-                              title: const Text('Include in Net Worth'),
-                              subtitle: const Text(
-                                'Calculate this account in total net worth',
-                              ),
+                              title: Text(l10n.includeInNetWorthTitle),
+                              subtitle: Text(l10n.netWorthHelp),
                               value: _includeNetWorth,
                               contentPadding: EdgeInsets.zero,
                               onChanged: (val) =>
@@ -921,7 +927,7 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Account Owner',
+                                      l10n.accountOwnerLabel,
                                       style: TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w600,
@@ -931,7 +937,7 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                     const SizedBox(height: 8),
                                     if (people.isEmpty)
                                       Text(
-                                        'No people configured yet. Add people in Settings → People & Ownership.',
+                                        l10n.noPeopleConfiguredYet,
                                         style: TextStyle(
                                           color: colors.text3,
                                           fontSize: 12,
@@ -998,16 +1004,16 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                     child: TextField(
                                       controller: _interestController,
                                       keyboardType:
-                                          const TextInputType.numberWithOptions(
+                                          TextInputType.numberWithOptions(
                                             decimal: true,
                                           ),
-                                      decoration: const InputDecoration(
-                                        labelText: 'Interest Rate (%)',
+                                      decoration: InputDecoration(
+                                        labelText: l10n.interestRateLabel,
                                         border: OutlineInputBorder(),
                                       ),
                                     ),
                                   ),
-                                  const SizedBox(width: 12),
+                                  SizedBox(width: 12),
                                   Expanded(
                                     child: DropdownButtonFormField<String>(
                                       initialValue:
@@ -1021,34 +1027,34 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                           ].contains(_interestPeriod)
                                           ? _interestPeriod
                                           : 'monthly',
-                                      decoration: const InputDecoration(
-                                        labelText: 'Interest Period',
+                                      decoration: InputDecoration(
+                                        labelText: l10n.interestPeriodLabel,
                                         border: OutlineInputBorder(),
                                       ),
-                                      items: const [
+                                      items: [
                                         DropdownMenuItem(
                                           value: 'daily',
-                                          child: Text('Daily'),
+                                          child: Text(l10n.repeatDaily),
                                         ),
                                         DropdownMenuItem(
                                           value: 'weekly',
-                                          child: Text('Weekly'),
+                                          child: Text(l10n.repeatWeekly),
                                         ),
                                         DropdownMenuItem(
                                           value: 'monthly',
-                                          child: Text('Monthly'),
+                                          child: Text(l10n.repeatMonthly),
                                         ),
                                         DropdownMenuItem(
                                           value: 'quarterly',
-                                          child: Text('Quarterly'),
+                                          child: Text(l10n.repeatQuarterly),
                                         ),
                                         DropdownMenuItem(
                                           value: 'half-year',
-                                          child: Text('Half-year'),
+                                          child: Text(l10n.repeatHalfYear),
                                         ),
                                         DropdownMenuItem(
                                           value: 'yearly',
-                                          child: Text('Yearly'),
+                                          child: Text(l10n.repeatYearly),
                                         ),
                                       ],
                                       onChanged: (val) {
@@ -1121,8 +1127,8 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                             TextField(
                               controller: _notesController,
                               maxLines: 3,
-                              decoration: const InputDecoration(
-                                labelText: 'Notes',
+                              decoration: InputDecoration(
+                                labelText: l10n.notes,
                                 border: OutlineInputBorder(),
                               ),
                             ),

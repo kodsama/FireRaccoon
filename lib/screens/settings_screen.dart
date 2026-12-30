@@ -67,9 +67,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ref
                   .read(undoHistoryProvider.notifier)
                   .record(
-                    title: 'Language changed',
-                    details:
-                        'Language: ${previous.languageCode.toUpperCase()} -> ${option.languageCode.toUpperCase()}',
+                    title: ref.container.l10n.undoActionTypeLocale,
+                    details: ref.container.l10n.historyDetailLanguage(
+                      previous.languageCode.toUpperCase(),
+                      option.languageCode.toUpperCase(),
+                    ),
                     type: UndoActionType.locale,
                     undoPayload: {'locale': previous.languageCode},
                     redoPayload: {'locale': option.languageCode},
@@ -613,9 +615,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                         : FunMode.none;
                                     themeNotifier.setRaccoonMode(val);
                                     undoNotifier.record(
-                                      title: 'Fun mode changed',
-                                      details:
-                                          'Fun mode: ${previous.name} -> ${next.name}',
+                                      title: l10n.undoActionTypeThemeFunMode,
+                                      details: l10n.historyDetailFunMode(
+                                        previous.name,
+                                        next.name,
+                                      ),
                                       type: UndoActionType.themeFunMode,
                                       undoPayload: {'funMode': previous.name},
                                       redoPayload: {'funMode': next.name},
@@ -888,8 +892,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                           if (result.hasFailures) {
                                             reportError(
                                               context,
-                                              'Write-ahead created ${result.created}, '
-                                              'failed ${result.failed}',
+                                              context.l10n
+                                                  .writeAheadResultFailed(
+                                                    '${result.created}',
+                                                    '${result.failed}',
+                                                  ),
                                             );
                                           }
                                         }
@@ -935,10 +942,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                         _pageSizeBeforeDrag = null;
                                         if (next == before) return;
                                         undoNotifier.record(
-                                          title:
-                                              'Transaction page size changed',
-                                          details:
-                                              'Transaction page size: $before -> $next',
+                                          title: l10n
+                                              .undoActionTypeTransactionPageSize,
+                                          details: l10n
+                                              .historyDetailTransactionPageSize(
+                                                '$before',
+                                                '$next',
+                                              ),
                                           type: UndoActionType
                                               .transactionPageSize,
                                           undoPayload: {'pageSize': before},

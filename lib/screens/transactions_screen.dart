@@ -403,11 +403,14 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
       container
           .read(undoHistoryProvider.notifier)
           .record(
-            title: wasReconciled
-                ? 'Transaction reconciled'
-                : 'Transaction unreconciled',
-            details:
-                '${wasReconciled ? 'Reconciled' : 'Unreconciled'} "${transaction.description}"',
+            title: container.l10n.undoActionTypeTransactionUpdate,
+            details: wasReconciled
+                ? container.l10n.historyDetailReconciled(
+                    transaction.description,
+                  )
+                : container.l10n.historyDetailUnreconciled(
+                    transaction.description,
+                  ),
             type: UndoActionType.transactionUpdate,
             undoPayload: transactionUndoPayload(
               transaction.withReconciled(!wasReconciled),
@@ -533,8 +536,10 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
             ref
                 .read(undoHistoryProvider.notifier)
                 .record(
-                  title: 'Transaction created',
-                  details: 'Created transaction "${created.description}"',
+                  title: ref.container.l10n.undoActionTypeTransactionCreate,
+                  details: ref.container.l10n.historyDetailTransactionCreated(
+                    created.description,
+                  ),
                   type: UndoActionType.transactionCreate,
                   undoPayload: {'transactionId': created.id},
                   redoPayload: transactionUndoPayload(created),
@@ -1359,7 +1364,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
-                      'Active Filters:',
+                      l10n.activeFiltersLabel,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -1369,7 +1374,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
                     if (filterAccount != null)
                       _ActiveFilterBubble(
                         icon: LucideIcons.store,
-                        label: 'Account/Payee: $filterAccount',
+                        label: l10n.filterChipAccountPayee(filterAccount),
                         onRemove: () => context.goPreservingSearch(
                           TransactionsRoute.location(
                             tags: routeFilters.tags,
@@ -1418,7 +1423,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
                     if (searchQuery.isNotEmpty)
                       _ActiveFilterBubble(
                         icon: LucideIcons.search,
-                        label: 'Search: "$searchQuery"',
+                        label: l10n.filterChipSearch(searchQuery),
                         onRemove: () => context.go(
                           RouteQuery.withSearch(
                             GoRouterState.of(context).uri,
@@ -1429,7 +1434,9 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
                     if (routeFilters.type != TransactionTypeFilter.all)
                       _ActiveFilterBubble(
                         icon: LucideIcons.arrowUpRight,
-                        label: 'Type: ${routeFilters.type.name}',
+                        label: l10n.filterChipType(
+                          routeFilters.type.localizedLabel(l10n),
+                        ),
                         onRemove: () => context.goPreservingSearch(
                           TransactionsRoute.location(
                             tags: routeFilters.tags,
@@ -1446,8 +1453,15 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
                     if (routeFilters.reconciledFilter != ReconciledFilter.all)
                       _ActiveFilterBubble(
                         icon: LucideIcons.circleCheck,
-                        label:
-                            'Reconciled: ${routeFilters.reconciledFilter.name}',
+                        label: l10n.filterChipReconciled(
+                          switch (routeFilters.reconciledFilter) {
+                            ReconciledFilter.all => l10n.reconciledFilterAll,
+                            ReconciledFilter.reconciled =>
+                              l10n.reconciledFilterReconciled,
+                            ReconciledFilter.unreconciled =>
+                              l10n.reconciledFilterUnreconciled,
+                          },
+                        ),
                         onRemove: () => context.goPreservingSearch(
                           TransactionsRoute.location(
                             tags: routeFilters.tags,

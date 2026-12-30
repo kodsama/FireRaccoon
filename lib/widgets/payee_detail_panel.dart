@@ -24,9 +24,9 @@ Future<void> deletePayee(
 ) async {
   final confirmed = await showConfirmationDialog(
     context: context,
-    title: 'Delete Payee',
+    title: context.l10n.deletePayeeTitle,
     message: context.l10n.deletePayeeConfirmBody(payee.name),
-    confirmLabel: 'Delete Payee',
+    confirmLabel: context.l10n.deletePayeeTitle,
   );
   if (confirmed != true) return;
   // Outlives the panel, which closes with the payee it shows.
@@ -35,12 +35,12 @@ Future<void> deletePayee(
     await deleteAccountWithUndo(
       container,
       payee,
-      title: 'Payee deleted',
-      details: 'Deleted payee "${payee.name}"',
+      title: ref.container.l10n.undoActionTypeAccountDelete,
+      details: ref.container.l10n.historyDetailAccountDeleted(payee.name),
     );
   } catch (e) {
     if (context.mounted) {
-      reportError(context, 'Failed to delete payee: $e');
+      reportError(context, context.l10n.failedToDeletePayee('$e'));
     }
   }
 }

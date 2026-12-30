@@ -89,7 +89,9 @@ class _StatementImportDialogState
   }
 
   Future<void> _chooseFile() async {
-    final file = await openFile(acceptedTypeGroups: [kBankExportFiles]);
+    final file = await openFile(
+      acceptedTypeGroups: [bankExportFiles(context.l10n)],
+    );
     if (file == null) return;
     final bytes = await file.readAsBytes();
     final isWorkbook = file.name.toLowerCase().endsWith('.xlsx');
@@ -204,8 +206,10 @@ class _StatementImportDialogState
         container
             .read(undoHistoryProvider.notifier)
             .record(
-              title: 'Transaction created',
-              details: 'Created transaction "${created.description}"',
+              title: container.l10n.undoActionTypeTransactionCreate,
+              details: container.l10n.historyDetailTransactionCreated(
+                created.description,
+              ),
               type: UndoActionType.transactionCreate,
               undoPayload: {'transactionId': created.id},
               redoPayload: transactionUndoPayload(created),

@@ -144,8 +144,10 @@ class _PiggyBankFormDialogState extends ConsumerState<_PiggyBankFormDialog> {
         container
             .read(undoHistoryProvider.notifier)
             .record(
-              title: 'Piggy bank updated',
-              details: 'Updated piggy bank "${previous.name}"',
+              title: container.l10n.undoActionTypePiggyBankUpdate,
+              details: container.l10n.historyDetailPiggyBankUpdated(
+                previous.name,
+              ),
               type: UndoActionType.piggyBankUpdate,
               undoPayload: {
                 'piggyBankId': previous.id,
@@ -171,8 +173,10 @@ class _PiggyBankFormDialogState extends ConsumerState<_PiggyBankFormDialog> {
           container
               .read(undoHistoryProvider.notifier)
               .record(
-                title: 'Piggy bank created',
-                details: 'Created piggy bank "${created.name}"',
+                title: container.l10n.undoActionTypePiggyBankCreate,
+                details: container.l10n.historyDetailPiggyBankCreated(
+                  created.name,
+                ),
                 type: UndoActionType.piggyBankCreate,
                 undoPayload: {'piggyBankId': created.id},
                 redoPayload: _piggyPayload(input),
