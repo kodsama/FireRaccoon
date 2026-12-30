@@ -3226,8 +3226,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get deleteAccount => 'Ta bort konto';
 
   @override
+  String deletePayeeConfirmBody(String name) {
+    return 'Ta bort betalningsmottagaren \"$name\"? Firefly III tar också bort alla transaktioner med mottagaren, och de återkommande transaktioner som använder den. Detta kan inte ångras.';
+  }
+
+  @override
   String deleteAccountConfirmBody(String name) {
-    return 'Är du säker på att du vill ta bort kontot \"$name\"? Detta kan inte ångras.';
+    return 'Ta bort kontot \"$name\"? Firefly III tar också bort alla transaktioner till och från kontot, och de återkommande transaktioner som använder det. Detta kan inte ångras.';
   }
 
   @override

@@ -20,6 +20,7 @@ import '../widgets/show_inactive_accounts_toggle.dart';
 import '../l10n/l10n_extensions.dart';
 import '../providers/account_classification_provider.dart';
 import '../providers/data_providers.dart';
+import '../providers/firefly_data_refresh.dart';
 import '../providers/fixed_rate_provider.dart';
 import '../providers/undo_history_provider.dart';
 import '../theme/app_theme.dart';
@@ -229,7 +230,8 @@ class LiabilitiesScreen extends ConsumerWidget {
             },
             redoPayload: {'accountId': account.id},
           );
-      container.invalidate(accountsProvider);
+      // The account took its transactions with it.
+      refreshFireflyData(container).ignore();
       if (context.mounted) {
         showInfoToast(context, l10n.accountDeleted(account.name));
       }

@@ -1665,7 +1665,8 @@
   "noTransactionsForBudget": "Inga transaktioner för denna budget.",
   "noTransactionsForAccount": "Inga transaktioner för detta konto.",
   "deleteAccount": "Ta bort konto",
-  "deleteAccountConfirmBody": "Är du säker på att du vill ta bort kontot \"{name}\"? Detta kan inte ångras.",
+  "deletePayeeConfirmBody": "Ta bort betalningsmottagaren \"{name}\"? Firefly III tar också bort alla transaktioner med mottagaren, och de återkommande transaktioner som använder den. Detta kan inte ångras.",
+  "deleteAccountConfirmBody": "Ta bort kontot \"{name}\"? Firefly III tar också bort alla transaktioner till och från kontot, och de återkommande transaktioner som använder det. Detta kan inte ångras.",
   "@deleteAccountConfirmBody": {
     "placeholders": {
       "name": {

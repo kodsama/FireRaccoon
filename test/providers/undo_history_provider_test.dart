@@ -774,6 +774,41 @@ void main() {
     expect(after, before - 1);
   });
 
+  test('an account that holds transactions is not deleted by an undo', () async {
+    // Firefly deletes them with it, and one an import or an agent added is not
+    // in the history to be put back.
+    for (final type in [
+      UndoActionType.accountCreate,
+      UndoActionType.liabilityCreate,
+    ]) {
+      final (container, fake) = await _recordingContainer();
+      final notifier = container.read(undoHistoryProvider.notifier);
+      await waitHydrated(container);
+      notifier.record(
+        title: 'Account created',
+        details: 'Savings',
+        type: type,
+        undoPayload: const {'accountId': 'a1'},
+        redoPayload: const {
+          'name': 'Savings',
+          'type': 'asset',
+          'currencyCode': 'EUR',
+        },
+      );
+
+      fake.held = [
+        _splitLeg('j1', 10).copyWith(type: 'opening balance'),
+        _splitLeg('j2', 10),
+      ];
+      await expectLater(notifier.undo(), throwsStateError);
+      expect(fake.deleteAccountCalls, 0);
+
+      fake.held = [fake.held.first];
+      await notifier.undo();
+      expect(fake.deleteAccountCalls, 1);
+    }
+  });
+
   test('entity undo/redo actions call service operations', () async {
     final prefs = await SharedPreferences.getInstance();
     final fake = _RecordingFireflyService();
@@ -1451,6 +1486,24 @@ class _RecordingFireflyService extends FakeFireflyService {
   int balanceHistoryCalls = 0;
   int createAccountCalls = 0;
   int deleteAccountCalls = 0;
+
+  /// What every account holds.
+  List<Transaction> held = const [];
+
+  @override
+  Future<TransactionPageResult> getAccountTransactionsPage(
+    String accountId, {
+    required int page,
+    required int limit,
+    DateTime? start,
+    DateTime? end,
+  }) async => TransactionPageResult(
+    transactions: held.take(limit).toList(),
+    currentPage: 1,
+    totalPages: 1,
+    total: held.length,
+  );
+
   int updateAccountCalls = 0;
   int createBudgetCalls = 0;
   int updateBudgetCalls = 0;

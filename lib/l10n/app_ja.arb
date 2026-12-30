@@ -1665,7 +1665,8 @@
   "noTransactionsForBudget": "この予算の取引はありません。",
   "noTransactionsForAccount": "この口座の取引はありません。",
   "deleteAccount": "口座を削除",
-  "deleteAccountConfirmBody": "口座「{name}」を削除してもよろしいですか？この操作は元に戻せません。",
+  "deletePayeeConfirmBody": "支払先「{name}」を削除しますか？Firefly III は、この支払先とのすべての取引と、この支払先を使う定期取引も削除します。この操作は元に戻せません。",
+  "deleteAccountConfirmBody": "口座「{name}」を削除しますか？Firefly III は、この口座に関わるすべての取引と、この口座を使う定期取引も削除します。この操作は元に戻せません。",
   "@deleteAccountConfirmBody": {
     "placeholders": {
       "name": {

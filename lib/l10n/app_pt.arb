@@ -1665,7 +1665,8 @@
   "noTransactionsForBudget": "Sem transações para este orçamento.",
   "noTransactionsForAccount": "Sem transações para esta conta.",
   "deleteAccount": "Eliminar conta",
-  "deleteAccountConfirmBody": "Tem a certeza de que pretende eliminar a conta \"{name}\"? Esta ação não pode ser anulada.",
+  "deletePayeeConfirmBody": "Eliminar o beneficiário \"{name}\"? O Firefly III elimina também todas as transações com este beneficiário e as transações recorrentes que o usam. Esta ação não pode ser anulada.",
+  "deleteAccountConfirmBody": "Eliminar a conta \"{name}\"? O Firefly III elimina também todas as transações de ou para esta conta e as transações recorrentes que a usam. Esta ação não pode ser anulada.",
   "@deleteAccountConfirmBody": {
     "placeholders": {
       "name": {

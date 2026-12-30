@@ -3128,8 +3128,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deleteAccount => '删除账户';
 
   @override
+  String deletePayeeConfirmBody(String name) {
+    return '删除收款方“$name”？Firefly III 还会删除与该收款方有关的所有交易，以及使用该收款方的定期交易。此操作无法撤销。';
+  }
+
+  @override
   String deleteAccountConfirmBody(String name) {
-    return '确定要删除账户“$name”吗？此操作无法撤销。';
+    return '删除账户“$name”？Firefly III 还会删除与该账户有关的所有交易，以及使用该账户的定期交易。此操作无法撤销。';
   }
 
   @override

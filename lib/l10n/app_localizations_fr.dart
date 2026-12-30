@@ -3239,8 +3239,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteAccount => 'Supprimer le compte';
 
   @override
+  String deletePayeeConfirmBody(String name) {
+    return 'Supprimer le bénéficiaire « $name » ? Firefly III supprime aussi toutes les transactions avec ce bénéficiaire, ainsi que les transactions récurrentes qui l\'utilisent. Cette action est irréversible.';
+  }
+
+  @override
   String deleteAccountConfirmBody(String name) {
-    return 'Voulez-vous vraiment supprimer le compte « $name » ? Cette action est irréversible.';
+    return 'Supprimer le compte « $name » ? Firefly III supprime aussi toutes les transactions vers ou depuis ce compte, ainsi que les transactions récurrentes qui l\'utilisent. Cette action est irréversible.';
   }
 
   @override

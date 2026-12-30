@@ -511,7 +511,10 @@ void main() {
 
     expect(sheet, findsNothing);
     expect(
-      find.textContaining('delete the account "Checking"'),
+      find.textContaining(
+        'Delete the account "Checking"? Firefly III also deletes every '
+        'transaction to or from it',
+      ),
       findsOneWidget,
     );
   });

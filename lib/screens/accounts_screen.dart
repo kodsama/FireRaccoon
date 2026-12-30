@@ -7,6 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../theme/app_theme.dart';
 import '../providers/dashboard_stats_providers.dart';
 import '../providers/data_providers.dart';
+import '../providers/firefly_data_refresh.dart';
 import '../providers/people_providers.dart';
 import '../providers/account_classification_provider.dart';
 import '../providers/theme_provider.dart';
@@ -403,7 +404,8 @@ class AccountsScreen extends ConsumerWidget {
             },
             redoPayload: {'accountId': account.id},
           );
-      container.invalidate(accountsProvider);
+      // The account took its transactions with it.
+      refreshFireflyData(container).ignore();
       if (context.mounted) {
         showInfoToast(context, l10n.accountDeleted(account.name));
       }

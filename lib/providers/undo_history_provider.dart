@@ -744,7 +744,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         final service = ref.read(apiServiceProvider);
         final accountId = payload['accountId'] as String?;
         if (accountId != null && accountId.isNotEmpty) {
-          await service?.deleteAccount(accountId);
+          await _deleteUnusedAccount(service, accountId);
         } else {
           final name = payload['name'] as String?;
           final accountType = payload['type'] as String?;
@@ -773,7 +773,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         final service = ref.read(apiServiceProvider);
         final accountId = payload['accountId'] as String?;
         if (accountId != null && accountId.isNotEmpty) {
-          await service?.deleteAccount(accountId);
+          await _deleteUnusedAccount(service, accountId);
         } else {
           final name = payload['name'] as String?;
           final accountType = payload['type'] as String?;
@@ -1001,7 +1001,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         final service = ref.read(apiServiceProvider);
         final accountId = payload['accountId'] as String?;
         if (accountId != null && accountId.isNotEmpty) {
-          await service?.deleteAccount(accountId);
+          await _deleteUnusedAccount(service, accountId);
         } else {
           final input = _liabilityInputFromPayload(payload);
           if (input != null) {
@@ -1013,6 +1013,26 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         break;
     }
     return renamed;
+  }
+
+  /// Firefly deletes every transaction of an account along with it, and those
+  /// may have come from an import or an agent the history knows nothing about.
+  Future<void> _deleteUnusedAccount(FireflyService? service, String id) async {
+    if (service == null) return;
+    // An account can bring its own opening balance, and that one goes with it.
+    const own = {'opening balance', 'liability credit'};
+    final page = await service.getAccountTransactionsPage(
+      id,
+      page: 1,
+      limit: own.length + 1,
+    );
+    if (page.transactions.any((row) => !own.contains(row.type))) {
+      throw StateError(
+        'The account holds transactions, and deleting it would delete them '
+        'too. Delete it from its own page if that is what you want.',
+      );
+    }
+    await service.deleteAccount(id);
   }
 
   /// Undoing such a change would answer as if it had been taken back.

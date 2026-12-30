@@ -79,6 +79,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   external id and link, SEPA fields, location, link to its recurring transaction,
   and book, process, due, payment and invoice dates. A backup also left out the
   interest date. Backups taken from now on hold all of these.
+- Deleting an account or a payee deletes every transaction it has in Firefly III.
+  The app did not say so, and for a payee it read as if only the name would go.
+  The question now says what is deleted, and the lists are read again after.
+- Undoing the creation of an account deleted it together with anything an import
+  or an agent had put on it since. That undo is refused while the account holds
+  transactions.
 - An interest date can be taken off a transaction again, and undoing the change
   that set one removes it.
 - The transaction form kept spinning when the accounts could not be loaded, and

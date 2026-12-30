@@ -3235,8 +3235,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get deleteAccount => 'Eliminar conta';
 
   @override
+  String deletePayeeConfirmBody(String name) {
+    return 'Eliminar o beneficiário \"$name\"? O Firefly III elimina também todas as transações com este beneficiário e as transações recorrentes que o usam. Esta ação não pode ser anulada.';
+  }
+
+  @override
   String deleteAccountConfirmBody(String name) {
-    return 'Tem a certeza de que pretende eliminar a conta \"$name\"? Esta ação não pode ser anulada.';
+    return 'Eliminar a conta \"$name\"? O Firefly III elimina também todas as transações de ou para esta conta e as transações recorrentes que a usam. Esta ação não pode ser anulada.';
   }
 
   @override

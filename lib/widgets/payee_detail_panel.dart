@@ -6,6 +6,7 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 import '../l10n/l10n_extensions.dart';
 import '../providers/data_providers.dart';
+import '../providers/firefly_data_refresh.dart';
 import '../router/transactions_route.dart';
 import '../theme/app_theme.dart';
 import '../utils/app_feedback.dart';
@@ -25,17 +26,17 @@ Future<void> deletePayee(
   final confirmed = await showConfirmationDialog(
     context: context,
     title: 'Delete Payee',
-    message:
-        'Are you sure you want to delete the payee "${payee.name}"? It will be deleted from all associated transactions.',
+    message: context.l10n.deletePayeeConfirmBody(payee.name),
     confirmLabel: 'Delete Payee',
   );
   if (confirmed != true) return;
-  final service = ref.read(apiServiceProvider);
+  // Outlives the panel, which closes with the payee it shows.
+  final container = ref.container;
+  final service = container.read(apiServiceProvider);
   if (service == null) return;
   try {
     await service.deleteAccount(payee.id);
-    ref.invalidate(payeesProvider);
-    ref.invalidate(counterpartyAccountsProvider);
+    refreshFireflyData(container).ignore();
   } catch (e) {
     if (context.mounted) {
       reportError(context, 'Failed to delete payee: $e');

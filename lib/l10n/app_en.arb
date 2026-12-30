@@ -2236,7 +2236,15 @@
   "noTransactionsForBudget": "No transactions for this budget.",
   "noTransactionsForAccount": "No transactions for this account.",
   "deleteAccount": "Delete Account",
-  "deleteAccountConfirmBody": "Are you sure you want to delete the account \"{name}\"? This action cannot be undone.",
+  "deletePayeeConfirmBody": "Delete the payee \"{name}\"? Firefly III also deletes every transaction with this payee, and the recurring transactions that use it. This action cannot be undone.",
+  "@deletePayeeConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteAccountConfirmBody": "Delete the account \"{name}\"? Firefly III also deletes every transaction to or from it, and the recurring transactions that use it. This action cannot be undone.",
   "@deleteAccountConfirmBody": {
     "placeholders": {
       "name": {

@@ -3226,8 +3226,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteAccount => 'Delete Account';
 
   @override
+  String deletePayeeConfirmBody(String name) {
+    return 'Delete the payee \"$name\"? Firefly III also deletes every transaction with this payee, and the recurring transactions that use it. This action cannot be undone.';
+  }
+
+  @override
   String deleteAccountConfirmBody(String name) {
-    return 'Are you sure you want to delete the account \"$name\"? This action cannot be undone.';
+    return 'Delete the account \"$name\"? Firefly III also deletes every transaction to or from it, and the recurring transactions that use it. This action cannot be undone.';
   }
 
   @override

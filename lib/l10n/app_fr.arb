@@ -1665,7 +1665,8 @@
   "noTransactionsForBudget": "Aucune transaction pour ce budget.",
   "noTransactionsForAccount": "Aucune transaction pour ce compte.",
   "deleteAccount": "Supprimer le compte",
-  "deleteAccountConfirmBody": "Voulez-vous vraiment supprimer le compte « {name} » ? Cette action est irréversible.",
+  "deletePayeeConfirmBody": "Supprimer le bénéficiaire « {name} » ? Firefly III supprime aussi toutes les transactions avec ce bénéficiaire, ainsi que les transactions récurrentes qui l'utilisent. Cette action est irréversible.",
+  "deleteAccountConfirmBody": "Supprimer le compte « {name} » ? Firefly III supprime aussi toutes les transactions vers ou depuis ce compte, ainsi que les transactions récurrentes qui l'utilisent. Cette action est irréversible.",
   "@deleteAccountConfirmBody": {
     "placeholders": {
       "name": {

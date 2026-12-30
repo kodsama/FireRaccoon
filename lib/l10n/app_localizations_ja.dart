@@ -3132,8 +3132,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get deleteAccount => '口座を削除';
 
   @override
+  String deletePayeeConfirmBody(String name) {
+    return '支払先「$name」を削除しますか？Firefly III は、この支払先とのすべての取引と、この支払先を使う定期取引も削除します。この操作は元に戻せません。';
+  }
+
+  @override
   String deleteAccountConfirmBody(String name) {
-    return '口座「$name」を削除してもよろしいですか？この操作は元に戻せません。';
+    return '口座「$name」を削除しますか？Firefly III は、この口座に関わるすべての取引と、この口座を使う定期取引も削除します。この操作は元に戻せません。';
   }
 
   @override

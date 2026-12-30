@@ -5524,10 +5524,16 @@ abstract class AppLocalizations {
   /// **'Delete Account'**
   String get deleteAccount;
 
+  /// No description provided for @deletePayeeConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the payee \"{name}\"? Firefly III also deletes every transaction with this payee, and the recurring transactions that use it. This action cannot be undone.'**
+  String deletePayeeConfirmBody(String name);
+
   /// No description provided for @deleteAccountConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to delete the account \"{name}\"? This action cannot be undone.'**
+  /// **'Delete the account \"{name}\"? Firefly III also deletes every transaction to or from it, and the recurring transactions that use it. This action cannot be undone.'**
   String deleteAccountConfirmBody(String name);
 
   /// No description provided for @accountDeleted.
