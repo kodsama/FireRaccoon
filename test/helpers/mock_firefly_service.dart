@@ -406,6 +406,7 @@ class FakeFireflyService implements FireflyService {
     required String type,
     required String currencyCode,
     String? role,
+    String? notes,
   }) async {
     _maybeThrow();
     return Account(

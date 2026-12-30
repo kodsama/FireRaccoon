@@ -4,6 +4,7 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../l10n/l10n_extensions.dart';
+import '../utils/app_feedback.dart';
 import '../providers/data_providers.dart';
 import '../theme/app_theme.dart';
 import 'tooltip_helpers.dart';
@@ -49,7 +50,7 @@ class _CategoryFormDialogState extends ConsumerState<_CategoryFormDialog> {
     _nameController = TextEditingController(
       text: widget.category?.name ?? widget.initialName ?? '',
     );
-    _notesController = TextEditingController();
+    _notesController = TextEditingController(text: widget.category?.notes);
   }
 
   @override
@@ -90,32 +91,21 @@ class _CategoryFormDialogState extends ConsumerState<_CategoryFormDialog> {
       if (service == null) throw Exception('Firefly API disconnected');
 
       if (widget.category == null) {
-        await service.createCategory(
-          name,
-          notes: _notesController.text.trim().isEmpty
-              ? null
-              : _notesController.text.trim(),
-        );
+        await service.createCategory(name, notes: _notesController.text.trim());
       } else {
         await service.updateCategory(
           widget.category!.id,
           name,
-          notes: _notesController.text.trim().isEmpty
-              ? null
-              : _notesController.text.trim(),
+          notes: _notesController.text.trim(),
         );
       }
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
       if (mounted) {
         final errStr = e.toString();
-        final isDuplicate =
-            errStr.contains('422') ||
-            errStr.contains('already been taken') ||
-            errStr.toLowerCase().contains('already exists');
         setState(() {
           _saving = false;
-          _errorMessage = isDuplicate
+          _errorMessage = saysNameIsTaken(e)
               ? 'A category named "$name" already exists.'
               : 'Failed to save category: ${errStr.replaceAll('Exception: ', '')}';
         });

@@ -137,6 +137,18 @@ class _SubscriptionFormDialogState
 
   Future<void> _save() async {
     if (!_validate()) return;
+    final l10n = context.l10n;
+    final bill = widget.bill;
+    if (refuseEmptying(context, [
+      if ((bill?.notes ?? '').trim().isNotEmpty &&
+          _notesController.text.trim().isEmpty)
+        l10n.notes,
+      if (bill?.endDate != null && _endDate == null) l10n.endDate,
+      if (bill?.extensionDate != null && _extensionDate == null)
+        l10n.extensionDate,
+    ])) {
+      return;
+    }
 
     setState(() => _saving = true);
     try {

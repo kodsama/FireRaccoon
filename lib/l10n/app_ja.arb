@@ -584,6 +584,14 @@
   "accountRoleCreditCard": "クレジットカード",
   "holdingAccountFundLabel": "(投信)",
   "holdingAccountStockLabel": "(株式)",
+  "fireflyCannotEmpty": "Firefly III の API では次の項目を空にできません: {fields}。元に戻して保存するか、Firefly III で削除してください。",
+  "@fireflyCannotEmpty": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
   "failedToUpdate": "更新に失敗しました: {error}",
   "@failedToUpdate": {
     "placeholders": {

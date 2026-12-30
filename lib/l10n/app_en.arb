@@ -845,6 +845,14 @@
   "accountRoleCreditCard": "Credit card",
   "holdingAccountFundLabel": "(Fund)",
   "holdingAccountStockLabel": "(Stock)",
+  "fireflyCannotEmpty": "Firefly III cannot empty this through its API: {fields}. Put it back to save, or remove it in Firefly III.",
+  "@fireflyCannotEmpty": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
   "failedToUpdate": "Failed to update: {error}",
   "@failedToUpdate": {
     "placeholders": {

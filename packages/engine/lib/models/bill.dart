@@ -112,7 +112,10 @@ class BillInput {
     this.objectGroupTitle,
   });
 
-  Map<String, dynamic> toJson() {
+  /// On an update an empty [objectGroupTitle] takes the bill out of its group.
+  /// Notes and the two dates cannot be emptied: Firefly (6.6.6) refuses both an
+  /// empty string and null for them, so they are left out.
+  Map<String, dynamic> toJson({bool isUpdate = false}) {
     final body = <String, dynamic>{
       'name': name,
       'amount_min': amountMin.toStringAsFixed(2),
@@ -130,7 +133,7 @@ class BillInput {
     }
 
     final trimmedGroup = objectGroupTitle?.trim();
-    if (trimmedGroup != null && trimmedGroup.isNotEmpty) {
+    if (trimmedGroup != null && (isUpdate || trimmedGroup.isNotEmpty)) {
       body['object_group_title'] = trimmedGroup;
     }
 

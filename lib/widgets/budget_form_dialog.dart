@@ -209,6 +209,15 @@ class _BudgetFormDialogState extends ConsumerState<_BudgetFormDialog> {
 
   Future<void> _save() async {
     if (!_validate()) return;
+    final l10n = context.l10n;
+    if (refuseEmptying(context, [
+      if (_amountMode == BudgetAmountMode.none &&
+          widget.budget != null &&
+          widget.budget!.autoBudgetType != AutoBudgetType.none)
+        l10n.budgetAmountModeAuto,
+    ])) {
+      return;
+    }
 
     setState(() => _saving = true);
     try {

@@ -330,7 +330,8 @@ class _RecurringTransactionFormDialogState
           : null,
       applyRules: _applyRules,
       active: _active,
-      notes: notesWithScheduleRule(_notesController.text, _scheduleRule()),
+      notes:
+          notesWithScheduleRule(_notesController.text, _scheduleRule()) ?? '',
       repetitions: [
         RecurrenceRepetitionInput(
           type: _repetitionType,
@@ -393,6 +394,13 @@ class _RecurringTransactionFormDialogState
 
   Future<void> _save() async {
     if (!_validate()) return;
+    if (refuseEmptying(context, [
+      if ((widget.recurrence?.description ?? '').trim().isNotEmpty &&
+          _recurrenceDescriptionController.text.trim().isEmpty)
+        context.l10n.description,
+    ])) {
+      return;
+    }
 
     // Outlives the screen, so leaving mid-request still records the undo.
     final container = ref.container;

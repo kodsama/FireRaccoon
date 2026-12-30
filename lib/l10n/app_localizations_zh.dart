@@ -1250,6 +1250,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get holdingAccountStockLabel => '(股票)';
 
   @override
+  String fireflyCannotEmpty(String fields) {
+    return 'Firefly III 无法通过 API 清空以下内容：$fields。请恢复后再保存，或在 Firefly III 中删除。';
+  }
+
+  @override
   String failedToUpdate(String error) {
     return '更新失败：$error';
   }

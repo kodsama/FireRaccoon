@@ -1250,6 +1250,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get holdingAccountStockLabel => '(株式)';
 
   @override
+  String fireflyCannotEmpty(String fields) {
+    return 'Firefly III の API では次の項目を空にできません: $fields。元に戻して保存するか、Firefly III で削除してください。';
+  }
+
+  @override
   String failedToUpdate(String error) {
     return '更新に失敗しました: $error';
   }

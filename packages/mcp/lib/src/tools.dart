@@ -1519,6 +1519,16 @@ Future<BillInput> _billInput(
   if (max < min) throw ArgumentError('amount_max must not be below amount_min');
   final date = _optionalDate(args['date'], 'date') ?? base?.date;
   if (date == null) throw ArgumentError('date is required');
+  final kept = [
+    if (args['notes'] == '' && (base?.notes ?? '').isNotEmpty) 'notes',
+    if (args['end_date'] == '' && base?.endDate != null) 'end_date',
+  ];
+  if (kept.isNotEmpty) {
+    throw ArgumentError(
+      'Firefly III cannot empty ${kept.join(' or ')} of a bill through its '
+      'API, so nothing was saved. Remove it in the Firefly III interface.',
+    );
+  }
   return BillInput(
     name: name,
     amountMin: min,
@@ -1567,9 +1577,12 @@ Map<String, Object?> _piggyFieldSchema() => {
     'description': 'Asset accounts the piggy bank saves from.',
   },
   'start_date': {'type': 'string', 'description': 'YYYY-MM-DD.'},
-  'target_date': {'type': 'string'},
+  'target_date': {
+    'type': 'string',
+    'description': 'YYYY-MM-DD. Empty removes it.',
+  },
   'currency_code': {'type': 'string'},
-  'notes': {'type': 'string'},
+  'notes': {'type': 'string', 'description': 'Empty removes them.'},
 };
 
 Future<PiggyBankInput> _piggyInput(
@@ -1608,11 +1621,10 @@ Future<PiggyBankInput> _piggyInput(
     startDate: start,
     // Both fall back to what is already there. Without it an update that
     // never mentioned them wiped them, against this tool's own promise that an
-    // omitted field keeps its value. Clearing one is not expressible: an empty
-    // string parses to null and falls through to the stored value, and piggy
-    // banks have no cleared-fields set the way transactions do.
-    targetDate:
-        _optionalDate(args['target_date'], 'target_date') ?? base?.targetDate,
+    // omitted field keeps its value. An empty string is how one is emptied.
+    targetDate: args['target_date'] == ''
+        ? null
+        : _optionalDate(args['target_date'], 'target_date') ?? base?.targetDate,
     notes: args['notes'] as String? ?? base?.notes,
   );
 }
@@ -2132,6 +2144,13 @@ Future<RecurrenceInput> _recurrenceInput(
     );
   }
 
+  if (args['description'] == '' && (current?.description ?? '').isNotEmpty) {
+    throw ArgumentError(
+      'Firefly III cannot empty the description of a recurring transaction '
+      'through its API, so nothing was saved.',
+    );
+  }
+
   return RecurrenceInput(
     type: args.containsKey('type') || current == null
         ? _requireEnum(
@@ -2154,7 +2173,8 @@ Future<RecurrenceInput> _recurrenceInput(
         : current?.nrOfRepetitions,
     applyRules: args['apply_rules'] as bool? ?? current?.applyRules ?? true,
     active: args['active'] as bool? ?? current?.active ?? true,
-    notes: notes,
+    // Null is left as it is, and a rule just dropped may have been all of it.
+    notes: notes ?? '',
     repetitions: _repetitions(args, current?.repetitions ?? const []),
     transactions: transactions,
   );

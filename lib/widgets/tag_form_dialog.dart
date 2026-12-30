@@ -43,7 +43,7 @@ class _TagFormDialogState extends ConsumerState<_TagFormDialog> {
   void initState() {
     super.initState();
     _nameController = TextEditingController(text: widget.tag?.name ?? '');
-    _descController = TextEditingController();
+    _descController = TextEditingController(text: widget.tag?.description);
   }
 
   @override
@@ -65,17 +65,13 @@ class _TagFormDialogState extends ConsumerState<_TagFormDialog> {
       if (widget.tag == null) {
         await service.createTag(
           tagName,
-          description: _descController.text.trim().isEmpty
-              ? null
-              : _descController.text.trim(),
+          description: _descController.text.trim(),
         );
       } else {
         await service.updateTag(
           widget.tag!.id,
           tagName,
-          description: _descController.text.trim().isEmpty
-              ? null
-              : _descController.text.trim(),
+          description: _descController.text.trim(),
         );
       }
       if (mounted) Navigator.of(context).pop(true);

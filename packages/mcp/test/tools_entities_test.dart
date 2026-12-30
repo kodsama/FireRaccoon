@@ -1697,6 +1697,18 @@ void main() {
       expect(sent['target_date'], '2026-12-24');
     });
 
+    test('an empty target date and empty notes are emptied', () async {
+      final bodies = <String>[];
+      await _tool(
+        'update_piggy_bank',
+        client: fireflyMockClient(recordBodies: bodies),
+      ).run({'piggy_bank_id': '4', 'target_date': '', 'notes': ''});
+
+      final sent = jsonDecode(bodies.single) as Map<String, Object?>;
+      expect(sent, containsPair('target_date', null));
+      expect(sent, containsPair('notes', ''));
+    });
+
     test('delete_piggy_bank deletes', () async {
       final result = await _tool(
         'delete_piggy_bank',
@@ -2521,6 +2533,20 @@ void main() {
       ).run({'recurrence_id': '12', 'schedule_rule': ''});
 
       expect((jsonDecode(bodies.single) as Map)['notes'], 'kept');
+    });
+
+    test('a rule that was all of the notes is dropped too', () async {
+      final bodies = <String>[];
+      await _tool(
+        'update_recurrence',
+        client: fireflyMockClient(
+          recordBodies: bodies,
+          recurrenceNotes: 'fireraccoon:schedule:anchor=day:1',
+        ),
+      ).run({'recurrence_id': '12', 'schedule_rule': ''});
+
+      // Left out, Firefly keeps the notes, and the rule in them.
+      expect(jsonDecode(bodies.single) as Map, containsPair('notes', ''));
     });
 
     test('a rule written into the notes by hand wins', () async {

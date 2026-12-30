@@ -1028,12 +1028,14 @@ class FireflyApiService implements FireflyService {
     required String type,
     required String currencyCode,
     String? role,
+    String? notes,
   }) async {
     try {
       final body = <String, dynamic>{
         'name': name,
         'type': type,
         'currency_code': currencyCode,
+        if (notes != null && notes.isNotEmpty) 'notes': notes,
       };
       // Firefly refuses an asset account without a role: "The account role
       // field is required when type is asset." Default it rather than fail.
@@ -1100,7 +1102,7 @@ class FireflyApiService implements FireflyService {
         'PUT',
         '/api/v1/budgets/$budgetId',
         headers: {..._headers, 'Content-Type': 'application/json'},
-        body: jsonEncode(input.toJson()),
+        body: jsonEncode(input.toJson(isUpdate: true)),
       );
       if (response.statusCode != 200) {
         throw Exception('Failed to update budget: ${_status(response)}');
@@ -1248,6 +1250,9 @@ class FireflyApiService implements FireflyService {
         leg.remove('transaction_journal_id');
       }
     }
+    // One line for one line: Firefly writes it over the one it holds, id or
+    // not, so there is nothing to lose.
+    if (live.length <= 1 && legs.length == 1) return;
     final unmentioned = live
         .difference({for (final leg in legs) leg['transaction_journal_id']})
         .difference(transaction.removedJournalIds);
@@ -1539,7 +1544,7 @@ class FireflyApiService implements FireflyService {
         'PUT',
         '/api/v1/bills/$billId',
         headers: {..._headers, 'Content-Type': 'application/json'},
-        body: jsonEncode(input.toJson()),
+        body: jsonEncode(input.toJson(isUpdate: true)),
       );
       if (response.statusCode != 200) {
         throw Exception('Failed to update bill: ${_status(response)}');

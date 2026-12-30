@@ -584,6 +584,14 @@
   "accountRoleCreditCard": "Carte de crédit",
   "holdingAccountFundLabel": "(Fonds)",
   "holdingAccountStockLabel": "(Action)",
+  "fireflyCannotEmpty": "Firefly III ne peut pas vider ceci par son API : {fields}. Remettez-le pour enregistrer, ou supprimez-le dans Firefly III.",
+  "@fireflyCannotEmpty": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
   "failedToUpdate": "Échec de la mise à jour : {error}",
   "@failedToUpdate": {
     "placeholders": {

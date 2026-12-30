@@ -584,6 +584,14 @@
   "accountRoleCreditCard": "信用卡",
   "holdingAccountFundLabel": "(基金)",
   "holdingAccountStockLabel": "(股票)",
+  "fireflyCannotEmpty": "Firefly III 无法通过 API 清空以下内容：{fields}。请恢复后再保存，或在 Firefly III 中删除。",
+  "@fireflyCannotEmpty": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
   "failedToUpdate": "更新失败：{error}",
   "@failedToUpdate": {
     "placeholders": {

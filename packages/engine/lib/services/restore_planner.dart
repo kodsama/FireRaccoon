@@ -227,7 +227,9 @@ List<String> _changedFields(
   List<String> ignored,
 ) {
   final fields = <String>[];
-  for (final key in {...backup.keys, ...live.keys}) {
+  // A field only the live row has came with a later version of the app. The
+  // backup says nothing about it, so there is nothing to put back.
+  for (final key in backup.keys) {
     if (key == 'id' || ignored.contains(key)) continue;
     if (!_sameValue(backup[key], live[key])) fields.add(key);
   }

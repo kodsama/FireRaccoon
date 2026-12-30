@@ -242,6 +242,23 @@ void main() {
     expect(plan.isEmpty, isTrue);
   });
 
+  test('a field the backup never kept is not a difference', () {
+    final plan = planRestore(
+      backup: _snapshot(
+        categories: [
+          {'id': '7', 'name': 'Food'},
+        ],
+      ),
+      current: _snapshot(
+        categories: [
+          {'id': '7', 'name': 'Food', 'notes': 'eating out too'},
+        ],
+      ),
+    );
+
+    expect(plan.isEmpty, isTrue);
+  });
+
   test('a row falls back to its id when it has no name to show', () {
     final plan = planRestore(
       backup: _snapshot(

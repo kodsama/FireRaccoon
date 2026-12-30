@@ -452,7 +452,9 @@ class RecurrenceInput {
     }
 
     final trimmedNotes = notes?.trim();
-    if (trimmedNotes != null && trimmedNotes.isNotEmpty) {
+    // The schedule rule is a line of the notes, so notes left out when emptied
+    // kept a rule that had been taken off.
+    if (trimmedNotes != null && (isUpdate || trimmedNotes.isNotEmpty)) {
       body['notes'] = trimmedNotes;
     }
 

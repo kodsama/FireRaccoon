@@ -1284,6 +1284,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get holdingAccountStockLabel => '(Action)';
 
   @override
+  String fireflyCannotEmpty(String fields) {
+    return 'Firefly III ne peut pas vider ceci par son API : $fields. Remettez-le pour enregistrer, ou supprimez-le dans Firefly III.';
+  }
+
+  @override
   String failedToUpdate(String error) {
     return 'Échec de la mise à jour : $error';
   }

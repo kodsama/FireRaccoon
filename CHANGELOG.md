@@ -53,7 +53,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   their attachments and links.
 - Emptying a note, category, budget, subscription or tags said saved and changed
   nothing.
+- Taking the banking-day rule off a repeating transaction said saved, but the
+  rule stayed and went on deciding the date. The same went for emptied notes on
+  budgets, savings goals, categories and payees, a tag's description, a savings
+  goal's target date and a subscription's group. All are emptied now, in the
+  app, in undo, in a restore and through MCP.
+- Where Firefly has no way to empty a field, the app says so instead of saying
+  saved: a subscription's notes and end dates, a savings goal's group, and a
+  budget's repeating amount.
+- Editing a category, tag or payee showed an empty note when there was one.
+- Backups left out category notes and tag descriptions.
+- One message with a field of the wrong type ended a standalone MCP server.
+- `tool/firefly_backup.sh` copied the database while it was being written, which
+  can give a backup that does not open, and a restore emptied the volumes before
+  finding out that the archive was damaged. Its archives are now readable by
+  their owner only.
+- A name Firefly refused for any reason was reported as already in use.
 - Linking a payee to a category, tag or budget skipped split transactions.
+- Linking a payee, category or tag kept only the first line of a repeating
+  transaction and deleted the others in Firefly.
+- A second tap on undo while the first was still running took the change back
+  twice. An undo Firefly refuses now says why instead of doing nothing.
+- Undo stopped working on a row that had been deleted and brought back, because
+  older entries still named the old one.
+- Reverting an older change also took back everything done to that row since.
+- A change made while an undo was running was missing from the history.
 - A split transaction that Firefly returned across two pages lost lines and
   showed the wrong total.
 - Forecasts dropped every later payment after a clock change, and repeating
@@ -88,6 +112,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A budget whose transactions could not be read said it had none.
 - Undoing a change of the page size did nothing.
 - On a server, any failed sign-in said the password was wrong.
+- On a server, a member who changed their own password was told it worked while
+  the server had refused it. Members can now change their password and
+  preferences themselves.
+- On a server, Settings showed switches for requiring a login and for
+  fingerprints that did nothing there.
 - The budget year view shows each budget's total on phones too.
 - The forecast's lowest point could miss the day it fell on.
 - A credit card payback that failed halfway showed rows as open that Firefly had
@@ -128,6 +157,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Signing out while the server did not answer left the app sending the old
   session with every later call.
+- Server: "Log out" and "Switch user" did not end the session, so whoever opened
+  the app next was still signed in.
+- Server: another site on the same host could send changes with a signed-in
+  browser's cookie. The cookie now only reads; changes need the session itself.
+- Server: an encoded path could reach parts of Firefly's API that are closed off.
+- Server: the time a failed sign-in took told which names exist.
+- Server: two people setting up the same new server at once could leave it with a
+  storage password neither of them knew.
+- Password hashes made by older versions are strengthened at the next sign-in.
 - Server: a very long password no longer costs minutes of processor time, which
   let anyone who could reach the sign-in page keep everyone else out.
 - Server: behind a reverse proxy, anyone could lock a member out by guessing

@@ -115,6 +115,28 @@ void main() {
     expect(calls, isNot(contains('PUT')));
   });
 
+  test('the last line of a split that was cut down can be written', () async {
+    // Firefly leaves the title on a group of one, so this still reads as a
+    // split. A backup names no journal, and it was refused for good.
+    final backedUp = Transaction(
+      id: '42',
+      type: 'withdrawal',
+      date: DateTime(2026, 7, 7),
+      amount: 20,
+      description: 'Weekly shop',
+      sourceName: 'Checking',
+      destinationName: 'Shop',
+      categoryName: '',
+      currencySymbol: '€',
+      currencyCode: 'EUR',
+      groupTitle: 'Weekly shop',
+    );
+
+    await holding(['1']).updateTransaction(backedUp);
+
+    expect(sentLegs().single['amount'], '20.00');
+  });
+
   test('an ordinary transaction costs no extra read', () async {
     final single = Transaction(
       id: '42',

@@ -131,11 +131,12 @@ class BudgetInput {
     this.currencyId,
   });
 
-  Map<String, dynamic> toJson() {
+  /// On an update, null [notes] are left as they are and empty ones emptied.
+  Map<String, dynamic> toJson({bool isUpdate = false}) {
     final body = <String, dynamic>{'name': name, 'active': active};
 
     final trimmedNotes = notes?.trim();
-    if (trimmedNotes != null && trimmedNotes.isNotEmpty) {
+    if (trimmedNotes != null && (isUpdate || trimmedNotes.isNotEmpty)) {
       body['notes'] = trimmedNotes;
     }
 

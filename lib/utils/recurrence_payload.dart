@@ -51,7 +51,10 @@ RecurrenceInput? recurrenceInputFromPayload(Map<String, Object?> payload) {
     nrOfRepetitions: payload['nrOfRepetitions'] as int?,
     applyRules: payload['applyRules'] as bool? ?? true,
     active: payload['active'] as bool? ?? true,
-    notes: payload['notes'] as String?,
+    // Empty rather than null, which an update takes as not mentioned.
+    notes: payload.containsKey('notes')
+        ? payload['notes'] as String? ?? ''
+        : null,
     repetitions: [
       for (final raw in [payload, ..._maps(payload['moreRepetitions'])])
         RecurrenceRepetitionInput(

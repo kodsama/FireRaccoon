@@ -2278,6 +2278,12 @@ abstract class AppLocalizations {
   /// **'(Stock)'**
   String get holdingAccountStockLabel;
 
+  /// No description provided for @fireflyCannotEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Firefly III cannot empty this through its API: {fields}. Put it back to save, or remove it in Firefly III.'**
+  String fireflyCannotEmpty(String fields);
+
   /// No description provided for @failedToUpdate.
   ///
   /// In en, this message translates to:

@@ -1443,6 +1443,7 @@ class _RecordingFireflyService extends FakeFireflyService {
     required String type,
     required String currencyCode,
     String? role,
+    String? notes,
   }) async {
     createAccountCalls++;
     return super.createAccount(

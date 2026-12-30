@@ -124,6 +124,13 @@ class _PiggyBankFormDialogState extends ConsumerState<_PiggyBankFormDialog> {
 
   Future<void> _save() async {
     if (!_validate()) return;
+    if (refuseEmptying(context, [
+      if ((widget.piggyBank?.objectGroupTitle ?? '').trim().isNotEmpty &&
+          _groupController.text.trim().isEmpty)
+        context.l10n.group,
+    ])) {
+      return;
+    }
 
     setState(() => _saving = true);
     try {

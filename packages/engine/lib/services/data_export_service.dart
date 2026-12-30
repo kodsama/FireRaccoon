@@ -103,10 +103,12 @@ class FireflyDataExport {
     'transactions': [for (final t in transactions) _transactionJson(t)],
     'budgets': [for (final b in budgets) _budgetJson(b)],
     'categories': [
-      for (final c in categories) {'id': c.id, 'name': c.name},
+      for (final c in categories)
+        {'id': c.id, 'name': c.name, 'notes': c.notes},
     ],
     'tags': [
-      for (final t in tags) {'id': t.id, 'name': t.name},
+      for (final t in tags)
+        {'id': t.id, 'name': t.name, 'description': t.description},
     ],
     'bills': [for (final b in bills) _billJson(b)],
     'piggy_banks': [for (final p in piggyBanks) _piggyBankJson(p)],

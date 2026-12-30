@@ -584,6 +584,14 @@
   "accountRoleCreditCard": "Kreditkort",
   "holdingAccountFundLabel": "(Fond)",
   "holdingAccountStockLabel": "(Aktie)",
+  "fireflyCannotEmpty": "Firefly III kan inte tömma detta via sitt API: {fields}. Lägg tillbaka det för att spara, eller ta bort det i Firefly III.",
+  "@fireflyCannotEmpty": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
   "failedToUpdate": "Kunde inte uppdatera: {error}",
   "@failedToUpdate": {
     "placeholders": {

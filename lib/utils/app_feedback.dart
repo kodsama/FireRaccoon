@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/l10n_extensions.dart';
+
 final _log = AppLogger.scoped('ui');
 
 /// How long a confirmation stays before it fades on its own.
@@ -44,6 +46,22 @@ void reportError(
   _log.severe(message, error, stackTrace);
   showErrorToast(context, message);
 }
+
+/// Whether [fields], by the names on the form, stop it from saving.
+///
+/// Firefly has no way to empty them. Saved anyway they stay as they were, and
+/// the form said they were gone.
+bool refuseEmptying(BuildContext context, List<String> fields) {
+  if (fields.isEmpty) return false;
+  showErrorToast(context, context.l10n.fireflyCannotEmpty(fields.join(', ')));
+  return true;
+}
+
+/// Whether Firefly turned the write down because the name is in use.
+bool saysNameIsTaken(Object error) => RegExp(
+  'already (in use|been taken|exists)',
+  caseSensitive: false,
+).hasMatch('$error');
 
 /// The message to put in front of somebody, for [error].
 ///
