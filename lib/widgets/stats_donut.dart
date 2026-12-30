@@ -63,19 +63,23 @@ class _StatsDonutState extends State<StatsDonut> {
         final geometry = DonutGeometry(size, hasInner: widget.inner.isNotEmpty);
         (bool, int)? hitAt(Offset position) =>
             geometry.hit(position, outer: widget.outer, inner: widget.inner);
+        void pointAt(Offset position) => setState(() {
+          _hovered = hitAt(position);
+          _pointer = position;
+        });
+        void leave() => setState(() => _hovered = null);
         return MouseRegion(
-          onHover: (event) {
-            final found = hitAt(event.localPosition);
-            setState(() {
-              _hovered = found;
-              _pointer = event.localPosition;
-            });
-          },
-          onExit: (_) => setState(() => _hovered = null),
+          onHover: (event) => pointAt(event.localPosition),
+          onExit: (_) => leave(),
           cursor: _hovered == null
               ? MouseCursor.defer
               : SystemMouseCursors.click,
           child: GestureDetector(
+            // A finger cannot hover, and a tap opens the slice.
+            onLongPressStart: (details) => pointAt(details.localPosition),
+            onLongPressMoveUpdate: (details) => pointAt(details.localPosition),
+            onLongPressEnd: (_) => leave(),
+            onLongPressCancel: leave,
             onTapUp: (details) {
               final found = hitAt(details.localPosition);
               if (found == null) return;

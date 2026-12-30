@@ -73,6 +73,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   stayed silent when the categories, budgets or subscriptions could not.
 - The search box took back a trailing space, so a second word stuck to the
   first, and could drop letters typed while a page was loading.
+- The full name, share and amount of a slice in the statistics ring needed a
+  mouse. Holding a finger on the slice now shows them.
 - One message with a field of the wrong type ended a standalone MCP server.
 - `tool/firefly_backup.sh` copied the database while it was being written, which
   can give a backup that does not open, and a restore emptied the volumes before

@@ -152,4 +152,46 @@ void main() {
     await tester.pump();
     expect(find.textContaining('25.0%'), findsNothing);
   });
+
+  testWidgets('holding a slice names it, and lifting the finger clears it', (
+    tester,
+  ) async {
+    var opened = 0;
+    await tester.pumpWidget(
+      buildLocalizedTestApp(
+        child: SizedBox(
+          width: 800,
+          child: StatsDonut(
+            formatPercent: (value) => '${value.round()}%',
+            outer: [
+              _slice('Groceries', 3, () => opened++),
+              _slice('Sliver', 1),
+            ],
+            height: 400,
+          ),
+        ),
+      ),
+    );
+    final box = tester.getRect(find.byType(StatsDonut));
+    final geometry = DonutGeometry(box.size, hasInner: false);
+    final (from, to) = geometry.outerRing;
+    Offset at(double angle) =>
+        box.topLeft +
+        geometry.center +
+        Offset(math.sin(angle), -math.cos(angle)) * ((from + to) / 2);
+
+    final finger = await tester.startGesture(at(1));
+    await tester.pump(kLongPressTimeout + kPressTimeout);
+    expect(find.text('Groceries'), findsOneWidget);
+
+    await finger.moveTo(at(-0.4));
+    await tester.pump();
+    expect(find.text('Sliver'), findsOneWidget);
+    expect(find.text('25% · 1.0'), findsOneWidget);
+
+    await finger.up();
+    await tester.pump();
+    expect(find.text('Sliver'), findsNothing);
+    expect(opened, 0);
+  });
 }
