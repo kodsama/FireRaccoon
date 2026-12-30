@@ -3208,5 +3208,8 @@
   "importStatementAdded": "{count} 件の取引を追加しました。",
   "importStatementStopped": "{added} 件の後で中断: {error}",
   "importStatementNothingNew": "この明細の行はすべて Firefly に登録済みです。",
-  "accountDetails": "口座の詳細"
+  "accountDetails": "口座の詳細",
+  "passwordChangeEndsKeys": "変更すると、以前のパスワードで作成されたエージェントキーも無効になります。",
+  "mcpKeyIssuedBodyServer": "このキーをベアラートークンとしてサーバーに送信します。下の接続情報には入力済みです。後でこの一覧から再表示できます。",
+  "mcpServerHint": "このサーバーがエージェントに直接応答するため、ブラウザーでも利用できます。"
 }

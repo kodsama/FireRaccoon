@@ -3133,5 +3133,8 @@
   "importStatementAdded": "{count} transactions ajoutées.",
   "importStatementStopped": "Arrêté après {added} transactions : {error}",
   "importStatementNothingNew": "Chaque ligne de ce relevé est déjà dans Firefly.",
-  "accountDetails": "Détails du compte"
+  "accountDetails": "Détails du compte",
+  "passwordChangeEndsKeys": "Le changer met aussi fin aux clés d'agent créées avec l'ancien mot de passe.",
+  "mcpKeyIssuedBodyServer": "Envoyez cette clé au serveur comme jeton bearer. Elle est déjà remplie dans les détails ci-dessous. Vous pourrez la rouvrir plus tard depuis cette liste.",
+  "mcpServerHint": "Ce serveur répond lui-même aux agents, y compris si vous utilisez un navigateur."
 }

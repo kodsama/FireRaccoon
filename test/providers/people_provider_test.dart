@@ -9,6 +9,8 @@ import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fireraccoon/fun_modes/fun_mode.dart';
 import 'package:fireraccoon/models/people_models.dart';
+import 'package:fireraccoon/providers/agent_keys_provider.dart';
+import 'package:fireraccoon/store/agent_key_store.dart';
 import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/locale_provider.dart';
 import 'package:fireraccoon/providers/people_providers.dart';
@@ -603,6 +605,27 @@ void main() {
         );
       },
     );
+
+    test('a new password ends the agent keys made under the old one', () async {
+      final container = await buildContainer();
+      addTearDown(container.dispose);
+      await waitHydrated(container);
+      final admin = await addAdmin(container);
+      final keys = container.read(agentKeysProvider.notifier);
+      await container.read(agentKeysProvider.future);
+      await keys.issue('Claude Code');
+      Future<bool> change(String from, String to) => container
+          .read(peopleProvider.notifier)
+          .changePassword(admin.id, oldPassword: from, newPassword: to);
+
+      expect(await change('Wrong-pass1!', 'Brand-new-pass9!'), isFalse);
+      expect(keys.localRecords.single.isActive, isTrue);
+
+      expect(await change(_kStrongPassword, 'Brand-new-pass9!'), isTrue);
+      await container.read(agentKeysProvider.future);
+      expect(keys.localRecords.single.isActive, isFalse);
+      expect((await AgentKeyStore().load()).single.isActive, isFalse);
+    });
 
     test('setPassword and clearPassword round-trip', () async {
       final container = await buildContainer();

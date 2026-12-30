@@ -6465,4 +6465,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountDetails => 'Account details';
+
+  @override
+  String get passwordChangeEndsKeys =>
+      'Changing it also ends the agent keys made under the old password.';
+
+  @override
+  String get mcpKeyIssuedBodyServer =>
+      'Send this to the server as a bearer token. The details below have it filled in. You can reopen it later from this list.';
+
+  @override
+  String get mcpServerHint =>
+      'This server answers agents itself, so it works from a browser too.';
 }

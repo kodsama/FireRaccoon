@@ -3133,5 +3133,8 @@
   "importStatementAdded": "{count} transações adicionadas.",
   "importStatementStopped": "Interrompido após {added} transações: {error}",
   "importStatementNothingNew": "Todas as linhas deste extrato já estão no Firefly.",
-  "accountDetails": "Detalhes da conta"
+  "accountDetails": "Detalhes da conta",
+  "passwordChangeEndsKeys": "Alterá-la também encerra as chaves de agente criadas com a senha antiga.",
+  "mcpKeyIssuedBodyServer": "Envie esta chave ao servidor como token bearer. Os detalhes abaixo já a incluem. Você pode reabri-la depois nesta lista.",
+  "mcpServerHint": "Este servidor responde aos agentes por conta própria, inclusive quando você usa um navegador."
 }

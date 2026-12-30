@@ -6499,4 +6499,16 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get accountDetails => 'Detalhes da conta';
+
+  @override
+  String get passwordChangeEndsKeys =>
+      'Alterá-la também encerra as chaves de agente criadas com a senha antiga.';
+
+  @override
+  String get mcpKeyIssuedBodyServer =>
+      'Envie esta chave ao servidor como token bearer. Os detalhes abaixo já a incluem. Você pode reabri-la depois nesta lista.';
+
+  @override
+  String get mcpServerHint =>
+      'Este servidor responde aos agentes por conta própria, inclusive quando você usa um navegador.';
 }

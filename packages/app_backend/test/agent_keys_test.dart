@@ -300,6 +300,40 @@ void main() {
       expect(repo.personForSession(issued.secret), isNull);
     });
 
+    test('a new password ends the keys of that person only', () async {
+      final repo = await repository();
+      final alex = await repo.login(name: 'Alex', password: 'Password1!');
+      Future<void> save(Map<String, String> passwords) =>
+          repo.replacePeopleConfig(
+            people: [repo.state.people.first, _person('user-1', 'Robin')],
+            accountOwnerships: const [],
+            requirePasswordLogin: true,
+            passwordUpdates: passwords,
+          );
+      await save(const {'user-1': 'Password1!'});
+      final robin = await repo.login(name: 'Robin', password: 'Password1!');
+      Future<String> key(String token) async =>
+          (await repo.issueAgentKey(sessionToken: token, label: 'x')).secret;
+      final alexKey = await key(alex.token);
+      final robinKey = await key(robin.token);
+
+      await save(const {});
+      expect(repo.identityForAgentKey(robinKey), isNotNull);
+
+      await save(const {'user-1': 'Password2!'});
+      expect(repo.identityForAgentKey(robinKey), isNull);
+      expect(repo.identityForAgentKey(alexKey), isNotNull);
+
+      await repo.changePassword(
+        personId: repo.state.people.first['id'] as String,
+        oldPassword: 'Password1!',
+        newPassword: 'Password3!',
+        keepSession: alex.token,
+      );
+      expect(repo.identityForAgentKey(alexKey), isNull);
+      expect(repo.personForSession(alex.token), isNotNull);
+    });
+
     test('revocation survives a reload', () async {
       final repo = await repository();
       final login = await repo.login(name: 'Alex', password: 'Password1!');

@@ -6249,4 +6249,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get accountDetails => '口座の詳細';
+
+  @override
+  String get passwordChangeEndsKeys => '変更すると、以前のパスワードで作成されたエージェントキーも無効になります。';
+
+  @override
+  String get mcpKeyIssuedBodyServer =>
+      'このキーをベアラートークンとしてサーバーに送信します。下の接続情報には入力済みです。後でこの一覧から再表示できます。';
+
+  @override
+  String get mcpServerHint => 'このサーバーがエージェントに直接応答するため、ブラウザーでも利用できます。';
 }

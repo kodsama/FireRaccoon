@@ -6228,4 +6228,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get accountDetails => '账户详情';
+
+  @override
+  String get passwordChangeEndsKeys => '更改密码后，使用旧密码期间创建的代理密钥也会失效。';
+
+  @override
+  String get mcpKeyIssuedBodyServer =>
+      '将此密钥作为 Bearer 令牌发送给服务器。下方的连接信息中已填好。之后可从此列表再次查看。';
+
+  @override
+  String get mcpServerHint => '此服务器会直接响应代理，因此在浏览器中也能使用。';
 }

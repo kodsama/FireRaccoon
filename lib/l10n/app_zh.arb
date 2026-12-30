@@ -3133,5 +3133,8 @@
   "importStatementAdded": "已添加 {count} 笔交易。",
   "importStatementStopped": "在 {added} 笔之后停止：{error}",
   "importStatementNothingNew": "此对账单的每一行都已在 Firefly 中。",
-  "accountDetails": "账户详情"
+  "accountDetails": "账户详情",
+  "passwordChangeEndsKeys": "更改密码后，使用旧密码期间创建的代理密钥也会失效。",
+  "mcpKeyIssuedBodyServer": "将此密钥作为 Bearer 令牌发送给服务器。下方的连接信息中已填好。之后可从此列表再次查看。",
+  "mcpServerHint": "此服务器会直接响应代理，因此在浏览器中也能使用。"
 }

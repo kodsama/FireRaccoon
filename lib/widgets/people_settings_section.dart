@@ -742,6 +742,13 @@ Future<void> _showChangePasswordDialog(
                 obscureText: true,
                 decoration: InputDecoration(labelText: l10n.confirmNewPassword),
               ),
+              if (person.hasPassword) ...[
+                const SizedBox(height: 12),
+                Text(
+                  l10n.passwordChangeEndsKeys,
+                  style: Theme.of(ctx).textTheme.bodySmall,
+                ),
+              ],
               if (error != null) ...[
                 const SizedBox(height: 12),
                 Text(error!, style: TextStyle(color: context.colors.danger)),

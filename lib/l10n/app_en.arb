@@ -4594,5 +4594,8 @@
     }
   },
   "importStatementNothingNew": "Every line of this statement is already in Firefly.",
-  "accountDetails": "Account details"
+  "accountDetails": "Account details",
+  "passwordChangeEndsKeys": "Changing it also ends the agent keys made under the old password.",
+  "mcpKeyIssuedBodyServer": "Send this to the server as a bearer token. The details below have it filled in. You can reopen it later from this list.",
+  "mcpServerHint": "This server answers agents itself, so it works from a browser too."
 }

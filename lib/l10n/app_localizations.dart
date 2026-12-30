@@ -10934,6 +10934,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account details'**
   String get accountDetails;
+
+  /// No description provided for @passwordChangeEndsKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing it also ends the agent keys made under the old password.'**
+  String get passwordChangeEndsKeys;
+
+  /// No description provided for @mcpKeyIssuedBodyServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this to the server as a bearer token. The details below have it filled in. You can reopen it later from this list.'**
+  String get mcpKeyIssuedBodyServer;
+
+  /// No description provided for @mcpServerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This server answers agents itself, so it works from a browser too.'**
+  String get mcpServerHint;
 }
 
 class _AppLocalizationsDelegate

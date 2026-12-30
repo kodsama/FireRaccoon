@@ -6477,4 +6477,16 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get accountDetails => 'Kontouppgifter';
+
+  @override
+  String get passwordChangeEndsKeys =>
+      'När du byter upphör även agentnycklarna som skapades med det gamla lösenordet.';
+
+  @override
+  String get mcpKeyIssuedBodyServer =>
+      'Skicka nyckeln till servern som bearer-token. Den är redan ifylld i uppgifterna nedan. Du kan öppna den igen senare från listan.';
+
+  @override
+  String get mcpServerHint =>
+      'Servern svarar agenter själv, så det fungerar även från en webbläsare.';
 }

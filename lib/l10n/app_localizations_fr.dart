@@ -6517,4 +6517,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accountDetails => 'Détails du compte';
+
+  @override
+  String get passwordChangeEndsKeys =>
+      'Le changer met aussi fin aux clés d\'agent créées avec l\'ancien mot de passe.';
+
+  @override
+  String get mcpKeyIssuedBodyServer =>
+      'Envoyez cette clé au serveur comme jeton bearer. Elle est déjà remplie dans les détails ci-dessous. Vous pourrez la rouvrir plus tard depuis cette liste.';
+
+  @override
+  String get mcpServerHint =>
+      'Ce serveur répond lui-même aux agents, y compris si vous utilisez un navigateur.';
 }

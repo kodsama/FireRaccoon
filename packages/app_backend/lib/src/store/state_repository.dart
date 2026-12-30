@@ -334,7 +334,24 @@ class StateRepository {
       final id = session['personId'];
       return _passwordHashOf(previousAuth[id]) != _passwordHashOf(nextAuth[id]);
     });
+    _revokeKeysOf({
+      for (final id in previousAuth.keys)
+        if (_passwordHashOf(previousAuth[id]) != null &&
+            _passwordHashOf(previousAuth[id]) != _passwordHashOf(nextAuth[id]))
+          id,
+    });
     await save();
+  }
+
+  /// Ends the live agent keys of [personIds], whose password was replaced.
+  ///
+  /// Whoever knew the old one could sign in and read those keys, so leaving
+  /// them working would leave that person in.
+  void _revokeKeysOf(Set<Object?> personIds) {
+    final now = DateTime.now().toUtc().toIso8601String();
+    for (final raw in _state.agentKeys) {
+      if (personIds.contains(raw['personId'])) raw['revokedAt'] ??= now;
+    }
   }
 
   /// Saves how [personId] likes the app, whatever their role. The rest of a
@@ -350,8 +367,8 @@ class StateRepository {
   /// Gives [personId] a new password, or answers false when [oldPassword] is
   /// not the one they have.
   ///
-  /// Ends every session of theirs but [keepSession], as an admin changing it
-  /// does.
+  /// Ends every session of theirs but [keepSession] and their agent keys, as an
+  /// admin changing it does.
   Future<bool> changePassword({
     required String personId,
     required String oldPassword,
@@ -386,6 +403,7 @@ class StateRepository {
           session is Map &&
           session['personId'] == personId,
     );
+    _revokeKeysOf({personId});
     await save();
     return true;
   }
