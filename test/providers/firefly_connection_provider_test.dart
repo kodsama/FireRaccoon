@@ -1,3 +1,5 @@
+import 'package:fake_async/fake_async.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -174,4 +176,50 @@ void main() {
       expect(await waitForStatus(container), FireflyConnectionStatus.connected);
     },
   );
+
+  test('asks nothing while the app is hidden, and at once on return', () {
+    fakeAsync((async) {
+      var requests = 0;
+      final container = ProviderContainer(
+        overrides: [
+          authProvider.overrideWith(
+            () => StaticAuthNotifier(
+              AuthSettings(
+                serverUrl: 'https://firefly.test',
+                apiToken: 'token',
+              ),
+              storage: testStorage(),
+              httpClient: MockClient((_) async {
+                requests++;
+                return http.Response('{"data":{"version":"6.6.6"}}', 200);
+              }),
+            ),
+          ),
+        ],
+      );
+      void lifecycle(AppLifecycleState state) =>
+          WidgetsBinding.instance.handleAppLifecycleStateChanged(state);
+
+      lifecycle(AppLifecycleState.resumed);
+      container.read(fireflyConnectionProvider);
+      async.elapse(const Duration(seconds: 1));
+      final before = requests;
+      expect(before, greaterThan(0));
+
+      lifecycle(AppLifecycleState.inactive);
+      lifecycle(AppLifecycleState.hidden);
+      async.elapse(const Duration(minutes: 30));
+      expect(requests, before);
+
+      lifecycle(AppLifecycleState.inactive);
+      lifecycle(AppLifecycleState.resumed);
+      async.elapse(const Duration(seconds: 1));
+      expect(requests, greaterThan(before));
+
+      final back = requests;
+      async.elapse(const Duration(minutes: 2));
+      expect(requests, greaterThan(back), reason: 'and keeps asking');
+      container.dispose();
+    });
+  });
 }

@@ -1284,6 +1284,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get holdingAccountStockLabel => '(Action)';
 
   @override
+  String fireflyCannotEmpty(String fields) {
+    return 'Firefly III ne peut pas vider ceci par son API : $fields. Remettez-le pour enregistrer, ou supprimez-le dans Firefly III.';
+  }
+
+  @override
   String failedToUpdate(String error) {
     return 'Échec de la mise à jour : $error';
   }
@@ -3234,8 +3239,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteAccount => 'Supprimer le compte';
 
   @override
+  String deletePayeeConfirmBody(String name) {
+    return 'Supprimer le bénéficiaire « $name » ? Firefly III supprime aussi toutes les transactions avec ce bénéficiaire, ainsi que les transactions récurrentes qui l\'utilisent. Cette action est irréversible.';
+  }
+
+  @override
   String deleteAccountConfirmBody(String name) {
-    return 'Voulez-vous vraiment supprimer le compte « $name » ? Cette action est irréversible.';
+    return 'Supprimer le compte « $name » ? Firefly III supprime aussi toutes les transactions vers ou depuis ce compte, ainsi que les transactions récurrentes qui l\'utilisent. Cette action est irréversible.';
   }
 
   @override
@@ -3907,6 +3917,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get connectionFailedUnreachable =>
       'Impossible de joindre ce serveur. Vérifiez l\'adresse et qu\'il fonctionne.';
+
+  @override
+  String connectionFailedServer(String status) {
+    return 'Le serveur a répondu par une erreur (HTTP $status). Consultez ses journaux, puis réessayez.';
+  }
 
   @override
   String get connectionFailedInsecure =>

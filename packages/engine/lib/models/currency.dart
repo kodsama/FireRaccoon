@@ -1,3 +1,5 @@
+import '../utils/money.dart';
+
 String _decodeHtmlEntities(String value) {
   return value
       .replaceAll('&amp;', '&')
@@ -14,6 +16,7 @@ class FireflyCurrency {
   final String name;
   final String symbol;
   final bool enabled;
+  final int decimalPlaces;
 
   const FireflyCurrency({
     required this.id,
@@ -21,6 +24,7 @@ class FireflyCurrency {
     required this.name,
     required this.symbol,
     this.enabled = true,
+    this.decimalPlaces = defaultCurrencyDecimals,
   });
 
   factory FireflyCurrency.fromJson(Map<String, dynamic> json) {
@@ -31,6 +35,7 @@ class FireflyCurrency {
       name: _decodeHtmlEntities(attrs['name'] as String? ?? 'Euro'),
       symbol: _decodeHtmlEntities(attrs['symbol'] as String? ?? '€'),
       enabled: attrs['enabled'] as bool? ?? true,
+      decimalPlaces: attrs['decimal_places'] as int? ?? defaultCurrencyDecimals,
     );
   }
 }

@@ -845,6 +845,14 @@
   "accountRoleCreditCard": "Credit card",
   "holdingAccountFundLabel": "(Fund)",
   "holdingAccountStockLabel": "(Stock)",
+  "fireflyCannotEmpty": "Firefly III cannot empty this through its API: {fields}. Put it back to save, or remove it in Firefly III.",
+  "@fireflyCannotEmpty": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
   "failedToUpdate": "Failed to update: {error}",
   "@failedToUpdate": {
     "placeholders": {
@@ -2228,7 +2236,15 @@
   "noTransactionsForBudget": "No transactions for this budget.",
   "noTransactionsForAccount": "No transactions for this account.",
   "deleteAccount": "Delete Account",
-  "deleteAccountConfirmBody": "Are you sure you want to delete the account \"{name}\"? This action cannot be undone.",
+  "deletePayeeConfirmBody": "Delete the payee \"{name}\"? Firefly III also deletes every transaction with this payee, and the recurring transactions that use it. This action cannot be undone.",
+  "@deletePayeeConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteAccountConfirmBody": "Delete the account \"{name}\"? Firefly III also deletes every transaction to or from it, and the recurring transactions that use it. This action cannot be undone.",
   "@deleteAccountConfirmBody": {
     "placeholders": {
       "name": {
@@ -2692,6 +2708,12 @@
   "connectionFailedNotFirefly": "That address answered, but not with the Firefly III API. Check the server URL: a user interface address, or one behind a sign-in page, answers every path with a web page.",
   "connectionFailedUnauthorized": "The server answered and refused the token. Check the personal access token.",
   "connectionFailedUnreachable": "Could not reach that server. Check the address and that it is running.",
+  "connectionFailedServer": "The server answered with an error (HTTP {status}). Look at its logs, then try again.",
+  "@connectionFailedServer": {
+    "placeholders": {
+      "status": {"type": "String"}
+    }
+  },
   "connectionFailedInsecure": "That is a plain http:// address. Turn on Allow HTTP connections if you mean it.",
   "disconnectConfirmMessage": "This deletes the server URL and the personal access token from this device's keychain. You will have to enter them again to reconnect.",
   "tooltipFieldDate": "Date and time of the transaction.",

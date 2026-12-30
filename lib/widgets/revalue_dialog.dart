@@ -40,9 +40,7 @@ class _ValueDialogState extends State<_ValueDialog> {
   @override
   void initState() {
     super.initState();
-    _controller = TextEditingController(
-      text: widget.current.toStringAsFixed(2),
-    );
+    _controller = TextEditingController(text: amountText(widget.current));
   }
 
   @override

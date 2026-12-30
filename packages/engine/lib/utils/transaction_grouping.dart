@@ -113,15 +113,19 @@ bool shouldSelectAllForIds({
 /// all its legs into a false finding.
 ///
 /// Keyed by id rather than merged run by run, so the order Firefly answers in
-/// does not matter. Groups keep the order they were first seen in, and their
-/// legs the order they arrived in.
+/// does not matter. A leg met twice, which is what a row added while the pages
+/// were being read does to the next page, counts once. Groups keep the order
+/// they were first seen in, and their legs the order they arrived in.
 List<Transaction> mergeTransactionGroups(List<Transaction> transactions) {
   final legsById = <String, List<Transaction>>{};
+  final seenJournals = <String>{};
   final firstSeen = <String, Transaction>{};
   for (final transaction in transactions) {
-    (legsById[transaction.id] ??= <Transaction>[]).addAll(
-      transaction.resolvedSplits(),
-    );
+    final legs = legsById[transaction.id] ??= <Transaction>[];
+    for (final leg in transaction.resolvedSplits()) {
+      final journal = leg.journalId;
+      if ((journal ?? '').isEmpty || seenJournals.add(journal!)) legs.add(leg);
+    }
     firstSeen.putIfAbsent(transaction.id, () => transaction);
   }
   return [

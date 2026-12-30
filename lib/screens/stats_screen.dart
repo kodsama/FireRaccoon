@@ -208,7 +208,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                       monthly: monthly,
                       currency:
                           ref.watch(primaryCurrencyProvider).value?.symbol ??
-                          '€',
+                          '',
                       format: format,
                       fun: fun,
                     )
@@ -312,7 +312,7 @@ class _StatsBodyState extends State<_StatsBody> {
       '${type.name}|$group';
 
   String _money(double amount) =>
-      widget.format.formatMoney(amount, widget.currency ?? '€');
+      widget.format.formatMoney(amount, widget.currency ?? '');
 
   String _typeLabel(TransactionTypeFilter type) =>
       type.localizedLabel(widget.l10n, isRaccoon: widget.fun.isRaccoon);

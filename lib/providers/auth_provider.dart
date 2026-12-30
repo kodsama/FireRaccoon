@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart' show kIsWeb, visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -83,6 +84,10 @@ class AuthSettings {
 @visibleForTesting
 const Duration kCredentialReadTimeout = Duration(seconds: 5);
 
+/// How long one attempt of [AuthNotifier.testConnection] may take in all.
+@visibleForTesting
+const Duration kConnectionTestTimeout = Duration(seconds: 10);
+
 /// Loads debug-only fallback credentials (see [loadDebugEnvCredentials]).
 typedef DebugEnvLoader = Future<Map<String, String>> Function();
 
@@ -158,6 +163,10 @@ class AuthNotifier extends Notifier<AuthSettings> {
   final Duration _readTimeout;
   final _log = AppLogger.scoped('providers.auth');
 
+  /// How often the credentials were set, so a read that answers late can tell
+  /// that somebody typed them in meanwhile.
+  var _changes = 0;
+
   /// Deadlines currently running, so they die with the notifier rather than
   /// outliving it.
   final Set<Timer> _deadlines = {};
@@ -172,6 +181,7 @@ class AuthNotifier extends Notifier<AuthSettings> {
   @override
   set state(AuthSettings value) {
     AppLogger.addSecret(value.apiToken);
+    _changes++;
     super.state = value;
   }
 
@@ -230,6 +240,7 @@ class AuthNotifier extends Notifier<AuthSettings> {
   /// once its password had been typed. A read that does not answer now says so
   /// instead of passing for an empty one, and the connection poll reads again.
   Future<void> _loadFromStorage() async {
+    final before = _changes;
     final stored = await _readStoredCredentials();
     if (!ref.mounted) return;
 
@@ -240,6 +251,7 @@ class AuthNotifier extends Notifier<AuthSettings> {
       if (!ref.mounted) return;
     }
 
+    if (_changes != before) return;
     if (next != state) state = next;
     _log.info(
       'Auth settings hydrated '
@@ -402,7 +414,7 @@ class AuthNotifier extends Notifier<AuthSettings> {
     // Refusing plain http here only ever spoke for a request this process was
     // about to make. Proxied, it is the server that dials, and the address it
     // dials is the one this refusal made unsaveable.
-    if (!insecure && !proxied && baseUrl.startsWith('http://')) {
+    if (!insecure && !proxied && isUnencryptedUrl(baseUrl)) {
       return const ConnectionTestResult.failed(
         ConnectionFailure.insecureRefused,
       );
@@ -412,6 +424,9 @@ class AuthNotifier extends Notifier<AuthSettings> {
     _log.fine('Testing Firefly connection endpoint');
     // Two bounded attempts: a stalled request must not hang the status
     // indicator, and a single transient blip must not flap it to unreachable.
+    var failure = const ConnectionTestResult.failed(
+      ConnectionFailure.unreachable,
+    );
     for (var attempt = 1; attempt <= 2; attempt++) {
       try {
         // Redirects are not followed, so a Cosmos route's 302 to its sign-in
@@ -426,9 +441,12 @@ class AuthNotifier extends Notifier<AuthSettings> {
           'Authorization': 'Bearer $token',
           'Accept': 'application/json',
         });
-        final response = await http.Response.fromStream(
-          await _testClient().send(probe),
-        ).timeout(const Duration(seconds: 10));
+        // Over the whole exchange: a server that accepts the connection and
+        // then says nothing stalls in send, before there is a body to time.
+        final response = await _testClient()
+            .send(probe)
+            .then(http.Response.fromStream)
+            .timeout(kConnectionTestTimeout);
         if (isCosmosLoginRedirect(response.statusCode, response.headers)) {
           _log.warning('Connection test met a Cosmos sign-in');
           return const ConnectionTestResult.failed(
@@ -463,7 +481,14 @@ class AuthNotifier extends Notifier<AuthSettings> {
             statusCode: response.statusCode,
           );
         }
+        failure = ConnectionTestResult.failed(
+          ConnectionFailure.serverError,
+          statusCode: response.statusCode,
+        );
       } on Object catch (error, stackTrace) {
+        failure = const ConnectionTestResult.failed(
+          ConnectionFailure.unreachable,
+        );
         _log.warning(
           'Connection test failed (attempt $attempt/2): $error',
           error,
@@ -474,7 +499,7 @@ class AuthNotifier extends Notifier<AuthSettings> {
         await Future<void>.delayed(const Duration(milliseconds: 500));
       }
     }
-    return const ConnectionTestResult.failed(ConnectionFailure.unreachable);
+    return failure;
   }
 
   Future<void> authenticateOAuth(
@@ -483,9 +508,8 @@ class AuthNotifier extends Notifier<AuthSettings> {
     bool insecure,
   ) async {
     final baseUrl = url.endsWith('/') ? url.substring(0, url.length - 1) : url;
-    if (!insecure && baseUrl.startsWith('http://')) {
-      throw Exception('Insecure HTTP connections are disabled.');
-    }
+    // Before the browser opens, since the code is exchanged over this address.
+    requireEncryptedTransport(baseUrl, allowInsecure: insecure);
 
     _log.info('Starting OAuth authentication flow');
     final authorizationEndpoint = Uri.parse('$baseUrl/oauth/authorize');
@@ -498,7 +522,12 @@ class AuthNotifier extends Notifier<AuthSettings> {
       tokenEndpoint,
     );
 
-    final authorizationUrl = grant.getAuthorizationUrl(redirectUrl);
+    // Any app or page can open the callback address. The state ties the answer
+    // to this sign-in, so one that nobody here asked for is refused.
+    final authorizationUrl = grant.getAuthorizationUrl(
+      redirectUrl,
+      state: _randomState(),
+    );
 
     final result = await FlutterWebAuth2.authenticate(
       url: authorizationUrl.toString(),
@@ -510,24 +539,20 @@ class AuthNotifier extends Notifier<AuthSettings> {
     );
 
     final token = client.credentials.accessToken;
+    client.close();
 
-    requireEncryptedTransport(baseUrl, allowInsecure: insecure);
-    await _storage.write(key: 'serverUrl', value: baseUrl);
-    await _storage.write(key: 'apiToken', value: token);
-    await _storage.write(key: 'authMode', value: 'oauth2');
-    await _storage.write(
-      key: 'allowInsecure',
-      value: insecure ? 'true' : 'false',
-    );
-
-    state = AuthSettings(
+    await applyImportedCredentials(
       serverUrl: baseUrl,
       apiToken: token,
       authMode: AuthMode.oauth2,
       allowInsecure: insecure,
-      isHydrated: true,
     );
     _log.info('OAuth authentication completed successfully');
+  }
+
+  static String _randomState() {
+    final random = Random.secure();
+    return base64Url.encode([for (var i = 0; i < 24; i++) random.nextInt(256)]);
   }
 
   Future<void> clearSettings() async {

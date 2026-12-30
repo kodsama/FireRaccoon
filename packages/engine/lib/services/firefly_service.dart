@@ -140,6 +140,7 @@ abstract class FireflyService {
     required String type,
     required String currencyCode,
     String? role,
+    String? notes,
   });
   Future<Account> createLiability(LiabilityInput input);
   Future<List<Category>> getCategories();

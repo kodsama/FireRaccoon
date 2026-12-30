@@ -74,7 +74,7 @@ class _BudgetFormDialogState extends ConsumerState<_BudgetFormDialog> {
     );
     _amountController = TextEditingController(
       text: budget != null && budget.autoBudgetAmount > 0
-          ? budget.autoBudgetAmount.toStringAsFixed(2)
+          ? amountText(budget.autoBudgetAmount)
           : '',
     );
     _notesController = TextEditingController(text: budget?.notes ?? '');
@@ -131,7 +131,7 @@ class _BudgetFormDialogState extends ConsumerState<_BudgetFormDialog> {
         _existingLimitId = selected.id;
         _limitStart = selected.start;
         _limitEnd = selected.end;
-        _amountController.text = selected.amount.toStringAsFixed(2);
+        _amountController.text = amountText(selected.amount);
         _currencyCode = selected.currencyCode;
       });
     } catch (_) {
@@ -153,12 +153,12 @@ class _BudgetFormDialogState extends ConsumerState<_BudgetFormDialog> {
     final name = _nameController.text.trim();
     if (name.isEmpty) return false;
     if (_amountMode == BudgetAmountMode.none) return true;
-    final amount = double.tryParse(_amountController.text.trim()) ?? 0;
+    final amount = parseBalanceAmount(_amountController.text) ?? 0;
     return amount > 0;
   }
 
   BudgetInput _buildBudgetInput() {
-    final amount = double.tryParse(_amountController.text.trim());
+    final amount = parseBalanceAmount(_amountController.text);
     return BudgetInput(
       name: _nameController.text.trim(),
       active: _active,
@@ -186,7 +186,7 @@ class _BudgetFormDialogState extends ConsumerState<_BudgetFormDialog> {
 
   BudgetLimitInput? _buildLimitInput() {
     if (_amountMode != BudgetAmountMode.dateRange) return null;
-    final amount = double.tryParse(_amountController.text.trim()) ?? 0;
+    final amount = parseBalanceAmount(_amountController.text) ?? 0;
     return BudgetLimitInput(
       start: _limitStart,
       end: _limitEnd,
@@ -209,10 +209,21 @@ class _BudgetFormDialogState extends ConsumerState<_BudgetFormDialog> {
 
   Future<void> _save() async {
     if (!_validate()) return;
+    final l10n = context.l10n;
+    if (refuseEmptying(context, [
+      if (_amountMode == BudgetAmountMode.none &&
+          widget.budget != null &&
+          widget.budget!.autoBudgetType != AutoBudgetType.none)
+        l10n.budgetAmountModeAuto,
+    ])) {
+      return;
+    }
 
     setState(() => _saving = true);
     try {
-      final service = ref.read(apiServiceProvider);
+      // Outlives the screen, so leaving mid-request still records the undo.
+      final container = ref.container;
+      final service = container.read(apiServiceProvider);
       final input = _buildBudgetInput();
       final limitInput = _buildLimitInput();
 
@@ -231,7 +242,7 @@ class _BudgetFormDialogState extends ConsumerState<_BudgetFormDialog> {
           }
         }
 
-        ref
+        container
             .read(undoHistoryProvider.notifier)
             .record(
               title: 'Budget updated',
@@ -262,7 +273,7 @@ class _BudgetFormDialogState extends ConsumerState<_BudgetFormDialog> {
           await service?.createBudgetLimit(created.id, limitInput);
         }
         if (created != null) {
-          ref
+          container
               .read(undoHistoryProvider.notifier)
               .record(
                 title: 'Budget created',

@@ -7,6 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../theme/app_theme.dart';
 import '../providers/dashboard_stats_providers.dart';
 import '../providers/data_providers.dart';
+import '../providers/firefly_data_refresh.dart';
 import '../providers/people_providers.dart';
 import '../providers/account_classification_provider.dart';
 import '../providers/theme_provider.dart';
@@ -386,9 +387,11 @@ class AccountsScreen extends ConsumerWidget {
     if (!confirmed || !context.mounted) return;
 
     try {
-      final service = ref.read(apiServiceProvider);
+      // Outlives the screen, so leaving mid-request still records the undo.
+      final container = ref.container;
+      final service = container.read(apiServiceProvider);
       await service?.deleteAccount(account.id);
-      ref
+      container
           .read(undoHistoryProvider.notifier)
           .record(
             title: 'Account deleted',
@@ -401,7 +404,8 @@ class AccountsScreen extends ConsumerWidget {
             },
             redoPayload: {'accountId': account.id},
           );
-      ref.invalidate(accountsProvider);
+      // The account took its transactions with it.
+      refreshFireflyData(container).ignore();
       if (context.mounted) {
         showInfoToast(context, l10n.accountDeleted(account.name));
       }

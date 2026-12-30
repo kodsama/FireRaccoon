@@ -9,6 +9,28 @@ import '../theme/app_theme.dart';
 import '../utils/app_feedback.dart';
 import '../utils/history_entry_changes.dart';
 
+/// Runs an undo or a redo, and says so when it does not go through.
+///
+/// Nothing was shown before: the button did nothing, and the reason why went to
+/// the log.
+Future<void> takeHistoryStep(
+  BuildContext context,
+  Future<void> Function() step,
+) async {
+  final l10n = context.l10n;
+  try {
+    await step();
+  } on Object catch (error, stackTrace) {
+    if (!context.mounted) return;
+    reportError(
+      context,
+      l10n.errorGeneric(readableError(error)),
+      error: error,
+      stackTrace: stackTrace,
+    );
+  }
+}
+
 /// What one history entry did, field by field, with the offer to take it back.
 Future<void> showHistoryEntryDetails({
   required BuildContext context,

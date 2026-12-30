@@ -584,6 +584,14 @@
   "accountRoleCreditCard": "信用卡",
   "holdingAccountFundLabel": "(基金)",
   "holdingAccountStockLabel": "(股票)",
+  "fireflyCannotEmpty": "Firefly III 无法通过 API 清空以下内容：{fields}。请恢复后再保存，或在 Firefly III 中删除。",
+  "@fireflyCannotEmpty": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
   "failedToUpdate": "更新失败：{error}",
   "@failedToUpdate": {
     "placeholders": {
@@ -1657,7 +1665,8 @@
   "noTransactionsForBudget": "此预算暂无交易。",
   "noTransactionsForAccount": "此账户暂无交易。",
   "deleteAccount": "删除账户",
-  "deleteAccountConfirmBody": "确定要删除账户“{name}”吗？此操作无法撤销。",
+  "deletePayeeConfirmBody": "删除收款方“{name}”？Firefly III 还会删除与该收款方有关的所有交易，以及使用该收款方的定期交易。此操作无法撤销。",
+  "deleteAccountConfirmBody": "删除账户“{name}”？Firefly III 还会删除与该账户有关的所有交易，以及使用该账户的定期交易。此操作无法撤销。",
   "@deleteAccountConfirmBody": {
     "placeholders": {
       "name": {
@@ -1995,6 +2004,7 @@
   "connectionFailedNotFirefly": "该地址有响应，但不是 Firefly III API。请检查服务器地址：界面地址或登录页面会对所有路径返回网页。",
   "connectionFailedUnauthorized": "服务器有响应但拒绝了令牌。请检查个人访问令牌。",
   "connectionFailedUnreachable": "无法连接该服务器。请检查地址以及它是否在运行。",
+  "connectionFailedServer": "服务器返回了错误（HTTP {status}）。请查看服务器日志后重试。",
   "connectionFailedInsecure": "这是明文 http:// 地址。如果确实需要，请开启“允许 HTTP 连接”。",
   "disconnectConfirmMessage": "这将从本设备的钥匙串中删除服务器地址和个人访问令牌。重新连接时需要再次输入。",
   "tooltipFieldDate": "交易日期和时间。",

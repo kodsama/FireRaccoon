@@ -1250,6 +1250,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get holdingAccountStockLabel => '(股票)';
 
   @override
+  String fireflyCannotEmpty(String fields) {
+    return 'Firefly III 无法通过 API 清空以下内容：$fields。请恢复后再保存，或在 Firefly III 中删除。';
+  }
+
+  @override
   String failedToUpdate(String error) {
     return '更新失败：$error';
   }
@@ -3123,8 +3128,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deleteAccount => '删除账户';
 
   @override
+  String deletePayeeConfirmBody(String name) {
+    return '删除收款方“$name”？Firefly III 还会删除与该收款方有关的所有交易，以及使用该收款方的定期交易。此操作无法撤销。';
+  }
+
+  @override
   String deleteAccountConfirmBody(String name) {
-    return '确定要删除账户“$name”吗？此操作无法撤销。';
+    return '删除账户“$name”？Firefly III 还会删除与该账户有关的所有交易，以及使用该账户的定期交易。此操作无法撤销。';
   }
 
   @override
@@ -3761,6 +3771,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get connectionFailedUnreachable => '无法连接该服务器。请检查地址以及它是否在运行。';
+
+  @override
+  String connectionFailedServer(String status) {
+    return '服务器返回了错误（HTTP $status）。请查看服务器日志后重试。';
+  }
 
   @override
   String get connectionFailedInsecure =>

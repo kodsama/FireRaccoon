@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
@@ -25,11 +26,28 @@ class FireflyConnectionNotifier extends Notifier<FireflyConnectionStatus> {
   int _consecutiveSuccesses = 0;
   Duration _pollInterval = kFireflyConnectionPollInterval;
   bool _rereadingCredentials = false;
+  bool _hidden = false;
 
   @override
   FireflyConnectionStatus build() {
+    // Nobody reads the status while the app is out of sight, and on a phone
+    // every probe wakes the radio.
+    final lifecycle = AppLifecycleListener(
+      onHide: () {
+        _hidden = true;
+        _timer?.cancel();
+        _timer = null;
+      },
+      onShow: () {
+        _hidden = false;
+        _startTimer(_pollInterval);
+        _probe(showChecking: false);
+      },
+    );
     ref.onDispose(() {
       _log.finer('Disposing connection notifier and stopping poll timer');
+      lifecycle.dispose();
+      _checkGeneration++;
       _timer?.cancel();
       _timer = null;
     });
@@ -57,6 +75,7 @@ class FireflyConnectionNotifier extends Notifier<FireflyConnectionStatus> {
   void _startTimer(Duration interval) {
     _timer?.cancel();
     _pollInterval = interval;
+    if (_hidden) return;
     _timer = Timer.periodic(interval, (_) => _probe(showChecking: false));
   }
 

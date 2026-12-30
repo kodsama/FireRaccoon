@@ -7,6 +7,7 @@ import '../utils/account_balance.dart';
 import '../utils/card_payment_projection.dart';
 import '../utils/credit_card_payback.dart';
 import '../utils/date_range.dart';
+import '../utils/money.dart';
 import '../utils/transaction_filters.dart';
 import 'recurrence_scheduler.dart';
 
@@ -181,7 +182,7 @@ class AccountPrognosisService {
           final currentBalance = balances[account.id] ?? account.currentBalance;
           final events = eventsByAccount[account.id] ?? const [];
           final sorted = [...events]..sort((a, b) => a.date.compareTo(b.date));
-          final rawTimeline = _buildTimelineRaw(
+          final timeline = _buildTimelineRaw(
             startBalance: currentBalance,
             events: [
               for (final event in sorted)
@@ -190,9 +191,8 @@ class AccountPrognosisService {
             rangeStart: prognosisStartOfDay(reference),
             rangeEnd: horizonEnd,
           );
-          final timeline = _sampleTimeline(rawTimeline);
           final milestones = _buildMilestones(
-            timeline: rawTimeline,
+            timeline: timeline,
             reference: reference,
             fallback: currentBalance,
           );
@@ -200,7 +200,7 @@ class AccountPrognosisService {
           final endOfNextMonthSnapshot =
               milestones[PrognosisMilestone.endOfNextMonth]!;
           final firstNegativeDate = _firstNegativeDate(
-            timeline: rawTimeline,
+            timeline: timeline,
             accountType: account.type,
           );
           final showWarning = account.type == 'asset'
@@ -549,21 +549,6 @@ List<PrognosisBalancePoint> _buildTimelineRaw({
   return points;
 }
 
-List<PrognosisBalancePoint> _sampleTimeline(
-  List<PrognosisBalancePoint> points,
-) {
-  if (points.length <= 48) return points;
-  final sampled = <PrognosisBalancePoint>[];
-  final step = (points.length / 48).ceil();
-  for (var i = 0; i < points.length; i += step) {
-    sampled.add(points[i]);
-  }
-  if (sampled.last != points.last) {
-    sampled.add(points.last);
-  }
-  return sampled;
-}
-
 Map<PrognosisMilestone, PrognosisBalanceSnapshot> _buildMilestones({
   required List<PrognosisBalancePoint> timeline,
   required DateTime reference,
@@ -600,7 +585,15 @@ List<ScheduledCashFlow> _scheduledTransactionFlows({
   required Map<String, Account> accountsByName,
 }) {
   final flows = <ScheduledCashFlow>[];
+  // Making a day out of a date is the dear part, and nearly every row of a long
+  // ledger is nowhere near the range. Two days leave room for any time zone.
+  final earliest = rangeStart.subtract(const Duration(days: 2));
+  final latest = rangeEnd.add(const Duration(days: 2));
   for (final transaction in transactions) {
+    if (transaction.date.isBefore(earliest) ||
+        transaction.date.isAfter(latest)) {
+      continue;
+    }
     final day = prognosisStartOfDay(transaction.date);
     if (day.isBefore(rangeStart) || !day.isBefore(rangeEnd)) continue;
     if (!_transactionTouchesKnownAccount(
@@ -648,13 +641,24 @@ List<ScheduledCashFlow> _scheduledTransactionFlows({
   }
 
   for (final row in transactions) {
+    if (row.recurrenceId == null && row.billId == null) continue;
     if (prognosisStartOfDay(row.date).isAfter(latest)) continue;
     keep(byRecurrence, row.recurrenceId, row);
     keep(byBill, row.billId, row);
   }
+  // The rule wrote the whole group, however it was split up since. A bill may
+  // share one with other spending, so only its own lines are its price.
+  double billed(String id, Transaction row) => roundMoney(
+    row
+        .resolvedSplits()
+        .where((leg) => leg.billId == id)
+        .fold(0, (sum, leg) => sum + leg.amount),
+  );
   return (
-    byRecurrence: {for (final e in byRecurrence.entries) e.key: e.value.amount},
-    byBill: {for (final e in byBill.entries) e.key: e.value.amount},
+    byRecurrence: {
+      for (final e in byRecurrence.entries) e.key: e.value.totalAmount,
+    },
+    byBill: {for (final e in byBill.entries) e.key: billed(e.key, e.value)},
   );
 }
 

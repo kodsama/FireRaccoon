@@ -307,6 +307,100 @@ void main() {
     expect(fake.savedRecurrences.single.title, 'Weekly groceries');
   });
 
+  testWidgets('pause sends back every line and schedule the rule has', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final fake = buildDialogFireflyService(
+      recurrences: [
+        Recurrence(
+          id: 'rec-2',
+          type: RecurrenceTransactionType.withdrawal,
+          title: 'Loan',
+          firstDate: DateTime(2026, 8, 1),
+          repetitions: [
+            ...sampleRecurrence.repetitions,
+            const RecurrenceRepetition(
+              type: RecurrenceRepetitionType.monthly,
+              moment: '5',
+            ),
+          ],
+          transactions: [
+            ...sampleRecurrence.transactions,
+            const RecurrenceTransactionLine(
+              id: 'tx-line-2',
+              description: 'Interest',
+              amount: 5,
+              currencyCode: 'EUR',
+              sourceId: '1',
+              destinationId: '2',
+            ),
+          ],
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const SubscriptionsScreen(),
+        fireflyService: fake,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(TextButton, 'Pause'));
+    await tester.pumpAndSettle();
+
+    // Firefly deletes a stored line the update leaves out.
+    final saved = fake.savedRecurrences.single;
+    expect(saved.transactions.map((t) => t.id), ['tx-line-1', 'tx-line-2']);
+    expect(saved.repetitions.map((r) => r.moment), ['1', '5']);
+  });
+
+  testWidgets('an open row does not pass its transactions to the next', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    final bills = [
+      sampleBills.single,
+      Bill(
+        id: '2',
+        name: 'Zoo pass',
+        amountMin: 10,
+        amountMax: 10,
+        amountAvg: 10,
+        currencyCode: 'EUR',
+        currencySymbol: '€',
+        date: DateTime(2021, 3, 1),
+        repeatFrequency: BillRepeatFrequency.monthly,
+        active: true,
+      ),
+    ];
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const SubscriptionsScreen(),
+        fireflyService: FakeFireflyService(
+          bills: bills,
+          transactions: [billTransaction],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Monthly Rent').last);
+    await tester.pumpAndSettle();
+    expect(find.text('July rent payment'), findsWidgets);
+
+    bills.removeAt(0);
+    ProviderScope.containerOf(tester.element(find.byType(SubscriptionsScreen)))
+        .invalidate(billsProvider);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Zoo pass'), findsWidgets);
+    expect(find.text('July rent payment'), findsNothing);
+  });
+
   testWidgets('resume writes an inactive rule back active', (tester) async {
     configureLargeScreen(tester);
     addTearDown(tester.view.resetPhysicalSize);

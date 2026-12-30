@@ -1,3 +1,4 @@
+import '../utils/money.dart';
 import 'firefly_date.dart';
 
 class PiggyBankAccountLink {
@@ -132,34 +133,41 @@ class PiggyBankInput {
     this.currentAmounts,
   });
 
-  Map<String, dynamic> toCreateJson() => _toJson(includeCurrency: true);
+  Map<String, dynamic> toCreateJson({AmountFormat format = centsFormat}) =>
+      _toJson(format);
 
-  Map<String, dynamic> toUpdateJson() => _toJson(includeCurrency: false);
+  /// Empties the target date when there is none, and [notes] when they are
+  /// empty rather than null. Firefly (6.6.6) refuses to empty the group.
+  Map<String, dynamic> toUpdateJson({AmountFormat format = centsFormat}) =>
+      _toJson(format, isUpdate: true);
 
-  Map<String, dynamic> _toJson({required bool includeCurrency}) {
+  Map<String, dynamic> _toJson(AmountFormat format, {bool isUpdate = false}) {
     final body = <String, dynamic>{
       'name': name,
-      'target_amount': targetAmount.toStringAsFixed(2),
+      'target_amount': format(targetAmount, currencyCode),
       'start_date': _formatDate(startDate),
       'accounts': accountIds.map((id) {
         final held = currentAmounts?[id];
         return {
           'account_id': id,
-          if (held != null) 'current_amount': held.toStringAsFixed(2),
+          if (held != null) 'current_amount': format(held, currencyCode),
         };
       }).toList(),
     };
 
-    if (includeCurrency) {
+    // A piggy bank keeps the currency it was created in.
+    if (!isUpdate) {
       body['transaction_currency_code'] = currencyCode;
     }
 
-    if (targetDate != null) {
-      body['target_date'] = _formatDate(targetDate!);
+    if (targetDate != null || isUpdate) {
+      body['target_date'] = targetDate == null
+          ? null
+          : _formatDate(targetDate!);
     }
 
     final trimmedNotes = notes?.trim();
-    if (trimmedNotes != null && trimmedNotes.isNotEmpty) {
+    if (trimmedNotes != null && (isUpdate || trimmedNotes.isNotEmpty)) {
       body['notes'] = trimmedNotes;
     }
 

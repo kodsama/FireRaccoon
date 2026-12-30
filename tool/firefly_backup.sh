@@ -3,6 +3,9 @@
 # Follows https://docs.firefly-iii.org/how-to/firefly-iii/advanced/backup/
 set -euo pipefail
 
+# The archives hold the whole ledger.
+umask 077
+
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 COMPOSE_FILE="${COMPOSE_FILE:-$ROOT/compose.yml}"
 PROJECT_NAME="${COMPOSE_PROJECT_NAME:-$(basename "$ROOT" | tr '[:upper:]' '[:lower:]')}"
@@ -34,6 +37,28 @@ require_docker() {
 volume_exists() {
   docker volume inspect "$1" >/dev/null 2>&1
 }
+
+# Containers that are up with either volume mounted, narrowed by any arguments.
+users_of_volumes() {
+  { docker ps -q --filter "volume=$DB_VOLUME" "$@"
+    docker ps -q --filter "volume=$UPLOAD_VOLUME" "$@"
+  } | sort -u
+}
+
+PAUSED=()
+WORK=""
+
+cleanup() {
+  if [[ ${#PAUSED[@]} -gt 0 ]]; then
+    docker unpause "${PAUSED[@]}" >/dev/null || echo "Unpause by hand: ${PAUSED[*]}" >&2
+    PAUSED=()
+  fi
+  if [[ -n "$WORK" ]]; then
+    rm -rf "$WORK"
+    WORK=""
+  fi
+}
+trap cleanup EXIT
 
 assert_volumes_exist() {
   local missing=0
@@ -68,10 +93,18 @@ cmd_backup() {
   local archive="$out_dir/firefly-backup-$stamp.tar.gz"
   local work
   work="$(mktemp -d "${TMPDIR:-/tmp}/fireraccoon-backup.XXXXXX")"
-  # shellcheck disable=SC2064
-  trap "rm -rf '$work'" EXIT
+  WORK="$work"
 
   mkdir -p "$work/volumes/db" "$work/volumes/upload" "$work/meta"
+
+  # Copied while the database writes, its files come from different moments and
+  # may not open again. Held still, they are what a power cut would have left,
+  # which it recovers from.
+  local id
+  for id in $(users_of_volumes --filter status=running); do
+    docker pause "$id" >/dev/null
+    PAUSED+=("$id")
+  done
 
   echo "Backing up $DB_VOLUME..."
   docker run --rm \
@@ -86,6 +119,11 @@ cmd_backup() {
     -v "$work/volumes/upload:/backup" \
     alpine:3.20 \
     tar -czf /backup/upload.tar.gz -C /volume .
+
+  if [[ ${#PAUSED[@]} -gt 0 ]]; then
+    docker unpause "${PAUSED[@]}" >/dev/null
+    PAUSED=()
+  fi
 
   # Capture launch config the Firefly docs require for a usable restore.
   cp "$COMPOSE_FILE" "$work/meta/compose.yml"
@@ -102,6 +140,28 @@ cmd_backup() {
   echo "Keep APP_KEY and database passwords with this archive."
 }
 
+# Unpacks beside what is there and swaps once it is all out, so a full disk
+# leaves the volume as it was.
+restore_volume() {
+  local volume="$1" dir="$2" payload="$3"
+  echo "Restoring $volume..."
+  docker run --rm \
+    -v "$volume:/volume" \
+    -v "$dir:/backup:ro" \
+    alpine:3.20 \
+    sh -ec '
+      new=/volume/.fireraccoon-restore
+      rm -rf "$new"
+      mkdir "$new"
+      tar -xzf "/backup/$1" -C "$new" || { rm -rf "$new"; exit 1; }
+      find /volume -mindepth 1 -maxdepth 1 ! -path "$new" -exec rm -rf {} +
+      find "$new" -mindepth 1 -maxdepth 1 -exec mv {} /volume/ \;
+      chown "$(stat -c %u:%g "$new")" /volume
+      chmod "$(stat -c %a "$new")" /volume
+      rmdir "$new"
+    ' sh "$payload"
+}
+
 cmd_restore() {
   require_docker
   local archive="${1:-}"
@@ -111,39 +171,34 @@ cmd_restore() {
     exit 1
   fi
 
-  if docker compose -f "$COMPOSE_FILE" ps -q 2>/dev/null | grep -q .; then
+  if [[ -n "$(users_of_volumes)" ]]; then
     echo "Stop the stack first: docker compose -f \"$COMPOSE_FILE\" down" >&2
     exit 1
   fi
 
   local work
   work="$(mktemp -d "${TMPDIR:-/tmp}/fireraccoon-restore.XXXXXX")"
-  # shellcheck disable=SC2064
-  trap "rm -rf '$work'" EXIT
+  WORK="$work"
 
   tar -xzf "$archive" -C "$work"
   if [[ ! -f "$work/volumes/db/db.tar.gz" || ! -f "$work/volumes/upload/upload.tar.gz" ]]; then
     echo "Archive is missing volume payloads" >&2
     exit 1
   fi
+  local payload
+  for payload in db upload; do
+    if ! tar -tzf "$work/volumes/$payload/$payload.tar.gz" >/dev/null 2>&1; then
+      echo "The $payload part of the archive is damaged. Nothing was changed." >&2
+      exit 1
+    fi
+  done
 
   # Ensure named volumes exist without starting app containers.
   docker volume create "$DB_VOLUME" >/dev/null
   docker volume create "$UPLOAD_VOLUME" >/dev/null
 
-  echo "Restoring $DB_VOLUME..."
-  docker run --rm \
-    -v "$DB_VOLUME:/volume" \
-    -v "$work/volumes/db:/backup:ro" \
-    alpine:3.20 \
-    sh -c 'find /volume -mindepth 1 -delete; tar -xzf /backup/db.tar.gz -C /volume'
-
-  echo "Restoring $UPLOAD_VOLUME..."
-  docker run --rm \
-    -v "$UPLOAD_VOLUME:/volume" \
-    -v "$work/volumes/upload:/backup:ro" \
-    alpine:3.20 \
-    sh -c 'find /volume -mindepth 1 -delete; tar -xzf /backup/upload.tar.gz -C /volume'
+  restore_volume "$DB_VOLUME" "$work/volumes/db" db.tar.gz
+  restore_volume "$UPLOAD_VOLUME" "$work/volumes/upload" upload.tar.gz
 
   echo "Restore complete. Start with: docker compose -f \"$COMPOSE_FILE\" up -d"
   echo "Confirm APP_KEY and DB passwords still match the backup era."

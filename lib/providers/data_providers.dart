@@ -148,21 +148,25 @@ class AccountsNotifier extends AsyncNotifier<List<Account>> {
     final currentAccounts = state.value!;
     if (currentAccounts.isEmpty) return;
 
+    final existing = upsert == null
+        ? null
+        : ref
+              .read(transactionsProvider)
+              .asData
+              ?.value
+              .where((t) => t.id == upsert.id)
+              .firstOrNull;
+    // By id: the sum by name guesses for an account the row does not name, which
+    // moved every other account's balance by each withdrawal.
     final updated = currentAccounts.map((account) {
       var balance = account.currentBalance;
       if (upsert != null) {
-        final existing = ref
-            .read(transactionsProvider)
-            .asData
-            ?.value
-            .where((t) => t.id == upsert.id)
-            .firstOrNull;
         if (existing != null) {
-          balance -= signedAmountForAccount(existing, account.name);
+          balance -= signedAmountForAccountById(existing, account.id);
         }
-        balance += signedAmountForAccount(upsert, account.name);
+        balance += signedAmountForAccountById(upsert, account.id);
       } else if (remove != null) {
-        balance -= signedAmountForAccount(remove, account.name);
+        balance -= signedAmountForAccountById(remove, account.id);
       }
       if (balance == account.currentBalance) return account;
       return account.copyWith(currentBalance: balance);
@@ -297,20 +301,23 @@ final uncategorisedLedgerProvider = FutureProvider<List<Transaction>>((
     'uncategorisedLedgerProvider',
   );
   _log.fine('Loading the uncategorised ledger');
-  final transactions = <Transaction>[];
-  var page = 1;
-  var totalPages = 1;
-  do {
-    final result = await service.searchTransactionsPage(
-      'has_no_category:true',
-      page: page,
-      limit: 200,
-    );
-    transactions.addAll(result.transactions);
-    totalPages = result.totalPages;
-  } while (page++ < totalPages);
+  Future<TransactionPageResult> read(int page) => service
+      .searchTransactionsPage('has_no_category:true', page: page, limit: 200);
+  final first = await read(1);
+  final transactions = [...first.transactions];
+  // Three at a time, as the ledger itself is read.
+  for (var page = 2; page <= first.totalPages; page += 3) {
+    final results = await Future.wait([
+      for (var next = page; next < page + 3 && next <= first.totalPages; next++)
+        read(next),
+    ]);
+    for (final result in results) {
+      transactions.addAll(result.transactions);
+    }
+  }
   // The search matches transfers too, which are not work to categorise.
-  return uncategorisedTransactions(transactions).toList()
+  return uncategorisedTransactions(mergeTransactionGroups(transactions))
+      .toList()
     ..sort((a, b) => b.date.compareTo(a.date));
 });
 

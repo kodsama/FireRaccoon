@@ -1,6 +1,7 @@
 import '../models/firefly_csv_dataset.dart';
 import '../models/firefly_date.dart';
 import '../models/piggy_bank.dart';
+import '../utils/money.dart';
 import 'firefly_service.dart';
 
 /// One data set as Firefly exported it, as FireRaccoon wrote it in place of an
@@ -233,10 +234,10 @@ String piggyBanksCsv(List<PiggyBank> piggyBanks) {
         piggy.name,
         link?.accountId ?? '',
         link?.name ?? '',
-        link == null ? '' : _money(link.currentAmount),
+        link == null ? '' : amountText(link.currentAmount),
         piggy.currencyCode,
-        _money(piggy.targetAmount),
-        _money(piggy.currentAmount),
+        amountText(piggy.targetAmount),
+        amountText(piggy.currentAmount),
         formatFireflyDate(piggy.startDate),
         piggy.targetDate == null ? '' : formatFireflyDate(piggy.targetDate!),
         '${piggy.order}',
@@ -248,8 +249,6 @@ String piggyBanksCsv(List<PiggyBank> piggyBanks) {
   }
   return [for (final row in rows) '${row.map(_csvField).join(',')}\n'].join();
 }
-
-String _money(double amount) => amount.toStringAsFixed(2);
 
 /// Quoted when the value carries a comma, a quote or a line break, with an
 /// inner quote doubled: the form Firefly writes and [FireflyCsvFile.rowCount]

@@ -8,6 +8,7 @@ import '../providers/data_providers.dart';
 import '../providers/suggestion_providers.dart';
 import '../providers/undo_history_provider.dart';
 import '../theme/app_theme.dart';
+import '../utils/recurrence_payload.dart';
 import '../utils/app_feedback.dart';
 import '../utils/autocomplete_suggestions.dart';
 import '../utils/locale_formatting.dart';
@@ -97,10 +98,10 @@ class _RecurringTransactionFormDialogState
       text: tx?.description ?? '',
     );
     _amountController = TextEditingController(
-      text: tx != null && tx.amount > 0 ? tx.amount.toStringAsFixed(2) : '',
+      text: tx != null && tx.amount > 0 ? amountText(tx.amount) : '',
     );
     _foreignAmountController = TextEditingController(
-      text: tx?.foreignAmount?.toStringAsFixed(2) ?? '',
+      text: tx?.foreignAmount == null ? '' : amountText(tx!.foreignAmount!),
     );
     _intervalEvery = (repetition?.skip ?? 0) + 1;
     _repetitionCountController = TextEditingController(
@@ -314,7 +315,7 @@ class _RecurringTransactionFormDialogState
         .map((t) => t.trim())
         .where((t) => t.isNotEmpty)
         .toList();
-    final foreignAmount = double.tryParse(_foreignAmountController.text.trim());
+    final foreignAmount = parseBalanceAmount(_foreignAmountController.text);
 
     return RecurrenceInput(
       type: _type,
@@ -329,7 +330,8 @@ class _RecurringTransactionFormDialogState
           : null,
       applyRules: _applyRules,
       active: _active,
-      notes: notesWithScheduleRule(_notesController.text, _scheduleRule()),
+      notes:
+          notesWithScheduleRule(_notesController.text, _scheduleRule()) ?? '',
       repetitions: [
         RecurrenceRepetitionInput(
           type: _repetitionType,
@@ -340,12 +342,17 @@ class _RecurringTransactionFormDialogState
           skip: _intervalEvery - 1,
           weekend: _weekendMode,
         ),
+        // The form shows one schedule. Any other goes back as it was.
+        for (final other
+            in widget.recurrence?.repetitions.skip(1) ??
+                const <RecurrenceRepetition>[])
+          other.toInput(),
       ],
       transactions: [
         RecurrenceTransactionInput(
           id: _transactionLineId,
           description: _transactionDescriptionController.text.trim(),
-          amount: double.tryParse(_amountController.text.trim()) ?? 0,
+          amount: parseBalanceAmount(_amountController.text) ?? 0,
           currencyCode: _currencyCode,
           foreignAmount: foreignAmount,
           foreignCurrencyCode: foreignAmount != null
@@ -363,59 +370,17 @@ class _RecurringTransactionFormDialogState
         for (final line
             in widget.recurrence?.transactions.skip(1) ??
                 const <RecurrenceTransactionLine>[])
-          RecurrenceTransactionInput(
-            id: line.id,
-            description: line.description,
-            amount: line.amount,
-            currencyCode: line.currencyCode,
-            foreignAmount: line.foreignAmount,
-            foreignCurrencyCode: line.foreignCurrencyCode,
-            sourceId: line.sourceId ?? '',
-            destinationId: line.destinationId ?? '',
-            budgetId: line.budgetId,
-            categoryId: line.categoryId,
-            billId: line.billId,
-            tags: line.tags,
-          ),
+          line.toInput(),
       ],
     );
   }
 
-  Map<String, Object?> _recurrenceInputPayload(RecurrenceInput input) {
-    final repetition = input.repetitions.first;
-    final tx = input.transactions.first;
-    return {
-      'title': input.title,
-      'type': input.type.name,
-      'description': input.description,
-      'firstDate': input.firstDate.toIso8601String(),
-      'repeatUntil': input.repeatUntil?.toIso8601String(),
-      'nrOfRepetitions': input.nrOfRepetitions,
-      'applyRules': input.applyRules,
-      'active': input.active,
-      'notes': input.notes,
-      'repetitionType': repetition.type.name,
-      'moment': repetition.moment,
-      'skip': repetition.skip,
-      'weekendMode': repetition.weekend.name,
-      'transactionLineId': tx.id,
-      'transactionDescription': tx.description,
-      'amount': tx.amount,
-      'currencyCode': tx.currencyCode,
-      'foreignAmount': tx.foreignAmount,
-      'foreignCurrencyCode': tx.foreignCurrencyCode,
-      'sourceId': tx.sourceId,
-      'destinationId': tx.destinationId,
-      'budgetId': tx.budgetId,
-      'categoryId': tx.categoryId,
-      'billId': tx.billId,
-      'tags': tx.tags,
-    };
-  }
-
   bool _validate() {
     final title = _titleController.text.trim();
-    final amount = double.tryParse(_amountController.text.trim()) ?? 0;
+    final amount = parseBalanceAmount(_amountController.text) ?? 0;
+    final foreignValid =
+        _foreignAmountController.text.trim().isEmpty ||
+        (parseBalanceAmount(_foreignAmountController.text) ?? 0) > 0;
     final hasAccounts = _sourceId != null && _destinationId != null;
     final endValid = switch (_endMode) {
       RecurrenceEndMode.forever => true,
@@ -425,6 +390,7 @@ class _RecurringTransactionFormDialogState
     };
     return title.isNotEmpty &&
         amount > 0 &&
+        foreignValid &&
         hasAccounts &&
         endValid &&
         _transactionDescriptionController.text.trim().isNotEmpty;
@@ -432,10 +398,19 @@ class _RecurringTransactionFormDialogState
 
   Future<void> _save() async {
     if (!_validate()) return;
+    if (refuseEmptying(context, [
+      if ((widget.recurrence?.description ?? '').trim().isNotEmpty &&
+          _recurrenceDescriptionController.text.trim().isEmpty)
+        context.l10n.description,
+    ])) {
+      return;
+    }
 
+    // Outlives the screen, so leaving mid-request still records the undo.
+    final container = ref.container;
     setState(() => _saving = true);
     try {
-      final service = ref.read(apiServiceProvider);
+      final service = container.read(apiServiceProvider);
       final input = _buildInput();
       if (widget.isEditing) {
         await service?.updateRecurrence(
@@ -447,42 +422,8 @@ class _RecurringTransactionFormDialogState
         final oldRep = old.primaryRepetition;
         final oldTx = old.primaryTransaction;
         if (oldRep != null && oldTx != null) {
-          final previous = RecurrenceInput(
-            type: old.type,
-            title: old.title,
-            description: old.description,
-            firstDate: old.firstDate,
-            repeatUntil: old.repeatUntil,
-            nrOfRepetitions: old.nrOfRepetitions,
-            applyRules: old.applyRules,
-            active: old.active,
-            notes: old.notes,
-            repetitions: [
-              RecurrenceRepetitionInput(
-                type: oldRep.type,
-                moment: oldRep.moment,
-                skip: oldRep.skip,
-                weekend: oldRep.weekend,
-              ),
-            ],
-            transactions: [
-              RecurrenceTransactionInput(
-                id: oldTx.id,
-                description: oldTx.description,
-                amount: oldTx.amount,
-                currencyCode: oldTx.currencyCode,
-                foreignAmount: oldTx.foreignAmount,
-                foreignCurrencyCode: oldTx.foreignCurrencyCode,
-                sourceId: oldTx.sourceId ?? '',
-                destinationId: oldTx.destinationId ?? '',
-                budgetId: oldTx.budgetId,
-                categoryId: oldTx.categoryId,
-                billId: oldTx.billId,
-                tags: oldTx.tags,
-              ),
-            ],
-          );
-          ref
+          final previous = old.toInput();
+          container
               .read(undoHistoryProvider.notifier)
               .record(
                 title: 'Recurring transaction updated',
@@ -490,25 +431,25 @@ class _RecurringTransactionFormDialogState
                 type: UndoActionType.recurrenceUpdate,
                 undoPayload: {
                   'recurrenceId': old.id,
-                  ..._recurrenceInputPayload(previous),
+                  ...recurrenceInputPayload(previous),
                 },
                 redoPayload: {
                   'recurrenceId': old.id,
-                  ..._recurrenceInputPayload(input),
+                  ...recurrenceInputPayload(input),
                 },
               );
         }
       } else {
         final created = await service?.createRecurrence(input);
         if (created != null) {
-          ref
+          container
               .read(undoHistoryProvider.notifier)
               .record(
                 title: 'Recurring transaction created',
                 details: 'Created recurring transaction "${created.title}"',
                 type: UndoActionType.recurrenceCreate,
                 undoPayload: {'recurrenceId': created.id},
-                redoPayload: _recurrenceInputPayload(input),
+                redoPayload: recurrenceInputPayload(input),
               );
         }
       }
@@ -517,7 +458,7 @@ class _RecurringTransactionFormDialogState
       // A failed write usually means this session's recurrence data is
       // stale (e.g. the recurrence was replaced server-side); resync so the
       // next attempt works against fresh ids.
-      ref.invalidate(recurrencesProvider);
+      container.invalidate(recurrencesProvider);
       if (mounted) {
         setState(() => _saving = false);
         final l10n = context.l10n;

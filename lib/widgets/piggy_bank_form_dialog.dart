@@ -66,7 +66,7 @@ class _PiggyBankFormDialogState extends ConsumerState<_PiggyBankFormDialog> {
     final piggy = widget.piggyBank;
     _nameController = TextEditingController(text: piggy?.name ?? '');
     _targetController = TextEditingController(
-      text: piggy != null ? piggy.targetAmount.toStringAsFixed(2) : '',
+      text: piggy != null ? amountText(piggy.targetAmount) : '',
     );
     _notesController = TextEditingController(text: piggy?.notes ?? '');
     _groupController = TextEditingController(
@@ -92,14 +92,14 @@ class _PiggyBankFormDialogState extends ConsumerState<_PiggyBankFormDialog> {
 
   bool _validate() {
     final name = _nameController.text.trim();
-    final target = double.tryParse(_targetController.text.trim()) ?? 0;
+    final target = parseBalanceAmount(_targetController.text) ?? 0;
     return name.isNotEmpty && target > 0 && _selectedAccountIds.isNotEmpty;
   }
 
   PiggyBankInput _buildInput() {
     return PiggyBankInput(
       name: _nameController.text.trim(),
-      targetAmount: double.tryParse(_targetController.text.trim()) ?? 0,
+      targetAmount: parseBalanceAmount(_targetController.text) ?? 0,
       currencyCode: _currencyCode,
       accountIds: _selectedAccountIds.toList(),
       startDate: _startDate,
@@ -124,15 +124,24 @@ class _PiggyBankFormDialogState extends ConsumerState<_PiggyBankFormDialog> {
 
   Future<void> _save() async {
     if (!_validate()) return;
+    if (refuseEmptying(context, [
+      if ((widget.piggyBank?.objectGroupTitle ?? '').trim().isNotEmpty &&
+          _groupController.text.trim().isEmpty)
+        context.l10n.group,
+    ])) {
+      return;
+    }
 
     setState(() => _saving = true);
     try {
-      final service = ref.read(apiServiceProvider);
+      // Outlives the screen, so leaving mid-request still records the undo.
+      final container = ref.container;
+      final service = container.read(apiServiceProvider);
       final input = _buildInput();
       if (widget.isEditing) {
         await service?.updatePiggyBank(widget.piggyBank!.id, input);
         final previous = widget.piggyBank!;
-        ref
+        container
             .read(undoHistoryProvider.notifier)
             .record(
               title: 'Piggy bank updated',
@@ -159,7 +168,7 @@ class _PiggyBankFormDialogState extends ConsumerState<_PiggyBankFormDialog> {
       } else {
         final created = await service?.createPiggyBank(input);
         if (created != null) {
-          ref
+          container
               .read(undoHistoryProvider.notifier)
               .record(
                 title: 'Piggy bank created',

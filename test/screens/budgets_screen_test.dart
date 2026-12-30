@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fireraccoon/providers/undo_history_provider.dart';
 import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -220,6 +222,47 @@ void main() {
     expect(fake.deletedBudgetIds, contains('1'));
   });
 
+  testWidgets('leaving while a delete runs still records its undo', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    final gate = Completer<void>();
+    final shown = ValueNotifier(true);
+    addTearDown(shown.dispose);
+
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: ValueListenableBuilder(
+          valueListenable: shown,
+          builder: (_, value, _) =>
+              value ? const BudgetsScreen() : const Text('Elsewhere'),
+        ),
+        fireflyService: DeletingFakeFireflyService(
+          budgets: sampleBudgets,
+          gate: gate.future,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Delete').first);
+    await tester.pumpAndSettle();
+    await confirmDialogWithChallenge(tester);
+
+    shown.value = false;
+    await tester.pump();
+    gate.complete();
+    await tester.pumpAndSettle();
+
+    final container = ProviderScope.containerOf(
+      tester.element(find.text('Elsewhere')),
+    );
+    expect(
+      container.read(undoHistoryProvider).entries.map((e) => e.type),
+      contains(UndoActionType.budgetDelete),
+    );
+  });
+
   testWidgets('BudgetsScreen expands budget on tap', (tester) async {
     configureLargeScreen(tester);
     addTearDown(tester.view.resetPhysicalSize);
@@ -333,13 +376,17 @@ void main() {
 }
 
 class DeletingFakeFireflyService extends FakeFireflyService {
-  DeletingFakeFireflyService({required super.budgets});
+  DeletingFakeFireflyService({required super.budgets, this.gate});
+
+  /// Holds the answer back until it completes.
+  final Future<void>? gate;
 
   final deletedBudgetIds = <String>[];
 
   @override
   Future<void> deleteBudget(String budgetId) async {
     deletedBudgetIds.add(budgetId);
+    await gate;
   }
 }
 

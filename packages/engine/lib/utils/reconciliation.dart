@@ -216,12 +216,12 @@ double computeReconciliationGap({
   required double startBalance,
   required double endBalance,
   required Iterable<Transaction> selectedTransactions,
-  required String accountName,
+  required String accountId,
   int decimals = defaultCurrencyDecimals,
 }) {
   var net = 0.0;
   for (final transaction in selectedTransactions) {
-    net += signedAmountForAccount(transaction, accountName);
+    net += signedAmountForAccountById(transaction, accountId);
   }
   return roundMoney(endBalance - (startBalance + net), decimals: decimals);
 }

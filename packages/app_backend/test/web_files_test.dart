@@ -37,6 +37,11 @@ void main() {
     expect(utf8.decode(gzip.decode(bytes)), script);
   });
 
+  test('a browser may not guess what a file is', () async {
+    final response = await get('/plain.css');
+    expect(response.headers['x-content-type-options'], 'nosniff');
+  });
+
   test('a client that cannot unpack gets the file itself', () async {
     final response = await get('/main.dart.js', headers: const {});
     expect(response.headers['content-encoding'], isNull);

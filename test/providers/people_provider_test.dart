@@ -523,6 +523,31 @@ void main() {
       expect(stillWorks, isNotNull);
     });
 
+    test('signing in makes an old hash again at today\'s cost', () async {
+      final container = await containerWithAdminSignedIn();
+      addTearDown(container.dispose);
+      final notifier = container.read(peopleProvider.notifier);
+      final weak = await hashPassword(
+        _kStrongPassword,
+        iterations: kTestPbkdf2Iterations ~/ 2,
+      );
+      await notifier.updatePerson(
+        container
+            .read(peopleProvider)
+            .people
+            .single
+            .copyWith(passwordHash: weak.hash, salt: weak.salt),
+      );
+
+      await notifier.logout();
+      expect(await notifier.login('alex', _kStrongPassword), isNotNull);
+
+      final hash = container.read(peopleProvider).people.single.passwordHash!;
+      expect(decodePasswordHash(hash).iterations, kTestPbkdf2Iterations);
+      await notifier.logout();
+      expect(await notifier.login('alex', _kStrongPassword), isNotNull);
+    });
+
     test('changePassword updates the password used to log in', () async {
       final container = await containerWithAdminSignedIn();
       addTearDown(container.dispose);

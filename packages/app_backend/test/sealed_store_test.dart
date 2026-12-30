@@ -278,7 +278,10 @@ void main() {
       fireflyUrl: 'https://firefly.example',
       fireflyToken: 'ff-token-secret',
     );
-    final hashed = await hashPassword('Imported9!!');
+    final hashed = await hashPassword(
+      'Imported9!!',
+      iterations: kTestPbkdf2Iterations,
+    );
     await repo.replacePeopleConfig(
       people: [
         {
@@ -352,6 +355,42 @@ void main() {
     expect(unlock.statusCode, 200);
     expect(server.isStoreLocked, isFalse);
     expect(SealedStore.exists(tmp.path), isTrue);
+  });
+
+  test('two people creating the store at once leave one that opens', () async {
+    // Each used to write a header with its own key over the other's, and what
+    // the server then sealed with one could not be opened with the other.
+    final config = ServerConfig(
+      mode: FireraccoonMode.server,
+      dataDir: tmp.path,
+      dataPassword: null,
+      port: 0,
+      webRoot: tmp.path,
+    );
+    final server = AppServer(
+      config: config,
+      passwordIterations: kTestPbkdf2Iterations,
+      storeIterations: kTestPbkdf2Iterations,
+    );
+    Future<Response> create(String password) async => server.handler(
+      Request(
+        'POST',
+        Uri.parse('http://localhost/api/store/unlock'),
+        body: jsonEncode({'password': password, 'confirmPassword': password}),
+      ),
+    );
+
+    final answers = await Future.wait([
+      create('First-Password1!'),
+      create('Second-Password1!'),
+    ]);
+
+    expect([for (final answer in answers) answer.statusCode], [200, 503]);
+    final reopened = await openTestStore(
+      dataDirPath: tmp.path,
+      password: 'First-Password1!',
+    );
+    expect(reopened, isNotNull);
   });
 
   test('create requires confirm; unlock uses existing DATA_DIR', () async {

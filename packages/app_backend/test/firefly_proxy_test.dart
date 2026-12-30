@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -26,10 +27,12 @@ void main() {
     Map<String, String> upstreamHeaders = const {
       'content-type': 'application/vnd.api+json',
     },
+    bool hangs = false,
   }) async {
     final asked = <Uri>[];
     final client = MockClient((request) async {
       asked.add(request.url);
+      if (hangs) await Completer<void>().future;
       return http.Response('{"data":[]}', 200, headers: upstreamHeaders);
     });
     final app = AppServer(
@@ -41,6 +44,7 @@ void main() {
         webRoot: tmp.path,
       ),
       httpClient: client,
+      fireflyTimeout: Duration(milliseconds: hangs ? 10 : 60000),
       passwordIterations: kTestPbkdf2Iterations,
       storeIterations: kTestPbkdf2Iterations,
     );
@@ -105,6 +109,69 @@ void main() {
     expect(response.statusCode, 404);
     expect(asked, isEmpty);
   });
+
+  test('an encoded traversal is refused too', () async {
+    // Left as it is by this server, and decoded by the proxy in front of
+    // Firefly, which would then climb out of the part that may be written.
+    final (app: app, session: session, asked: asked) = await ready();
+
+    for (final path in [
+      'api/v1/accounts/..%2fusers',
+      'api/v1/accounts/..%2F..%2Fv1%2Fusers',
+      'api/v1/accounts/..%5cusers',
+    ]) {
+      final response = await proxy(app, session, path, method: 'POST');
+      expect(response.statusCode, 404, reason: path);
+    }
+    expect(asked, isEmpty);
+
+    // A tag may hold a slash, and two dots that climb nowhere.
+    final tag = await proxy(app, session, 'api/v1/tags/a%2Fb..c');
+    expect(tag.statusCode, 200);
+    expect(asked.single.path, '/api/v1/tags/a%2Fb..c');
+  });
+
+  test('only the ledger can be written through the proxy', () async {
+    final (app: app, session: session, asked: asked) = await ready();
+
+    for (final (method, path) in [
+      ('POST', 'api/v1/webhooks'),
+      ('PUT', 'api/v1/configuration/configuration.is_demo_site'),
+      ('DELETE', 'api/v1/data/destroy'),
+      ('POST', 'api/v1/users'),
+      ('POST', 'api/v1/transactions/../webhooks'),
+    ]) {
+      final response = await proxy(app, session, path, method: method);
+      expect(response.statusCode, 403, reason: '$method $path');
+    }
+    expect(asked, isEmpty);
+
+    final write = await proxy(
+      app,
+      session,
+      'api/v1/transactions/5',
+      method: 'DELETE',
+    );
+    expect(write.statusCode, 200);
+    expect(write.headers['content-security-policy'], 'sandbox');
+  });
+
+  test(
+    'a Firefly that never answers is a 504, not a held connection',
+    () async {
+      final (app: app, session: session, asked: _) = await ready(hangs: true);
+
+      final response = await proxy(app, session, 'api/v1/accounts');
+
+      expect(response.statusCode, 504);
+      expect(await response.readAsString(), isNot(contains('saved')));
+
+      // Firefly goes on with a write nobody waits for any more.
+      final write = await proxy(app, session, 'api/v1/tags', method: 'POST');
+      expect(write.statusCode, 504);
+      expect(await write.readAsString(), contains('may still have been saved'));
+    },
+  );
 
   test('an upstream cookie is not passed on', () async {
     // Firefly's cookies belong to Firefly. Forwarded, they land scoped to this
@@ -179,6 +246,53 @@ void main() {
 
     // Only the six that carried a real session reached upstream.
     expect(asked, hasLength(3));
+  });
+
+  test('the cookie alone reads but never writes', () async {
+    // A browser attaches the cookie for any app on the same host, whatever its
+    // port, so a form posted from one of those arrives signed in.
+    final (app: app, session: session, asked: asked) = await ready();
+
+    Future<int> post(Map<String, String> headers) async {
+      final response = await app.handler(
+        Request(
+          'POST',
+          Uri.parse('http://localhost/api/firefly/api/v1/tags'),
+          headers: {
+            'content-type': 'application/x-www-form-urlencoded',
+            ...headers,
+          },
+          body: 'tag=planted',
+        ),
+      );
+      return response.statusCode;
+    }
+
+    expect(await post({'cookie': 'fireraccoon_session=$session'}), 401);
+    expect(asked, isEmpty);
+
+    expect(
+      await post({
+        'cookie': 'fireraccoon_session=$session',
+        'x-fireraccoon-session': session,
+      }),
+      200,
+    );
+  });
+
+  test('no answer of its own may be kept by a cache', () async {
+    final (app: app, session: session, asked: _) = await ready();
+
+    final response = await app.handler(
+      Request(
+        'GET',
+        Uri.parse('http://localhost/api/state/backup-secrets'),
+        headers: {'x-fireraccoon-session': session},
+      ),
+    );
+
+    expect(response.statusCode, 200);
+    expect(response.headers['cache-control'], 'no-store');
   });
 
   test('setup needs the data password, not just first arrival', () async {

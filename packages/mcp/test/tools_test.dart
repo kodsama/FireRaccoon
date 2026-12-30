@@ -936,6 +936,41 @@ void main() {
       expect(result['pagination'], isA<Map<String, Object?>>());
     });
 
+    test('one day answers that day and not the next', () async {
+      final result =
+          await _tool(
+            'get_transactions',
+            client: fireflyMockClient(
+              transactionOverrides: {
+                '1': transactionItem(id: '1', date: '2026-01-15'),
+                '2': transactionItem(id: '2', date: '2026-01-16'),
+                '3': transactionItem(id: '3', date: '2026-01-16'),
+              },
+            ),
+          ).run({
+            'start_date': '2026-01-15',
+            'end_date': '2026-01-15',
+            'limit': 10,
+          });
+
+      expect(
+        (result['transactions']! as List).map((row) => (row as Map)['id']),
+        ['1'],
+      );
+      expect((result['pagination']! as Map)['total'], 1);
+    });
+
+    test('a page or limit out of range is refused', () async {
+      final tool = _tool('get_transactions', client: fireflyMockClient());
+      for (final args in [
+        {'limit': 0},
+        {'limit': 501},
+        {'page': 0},
+      ]) {
+        expect((await tool.run(args))['code'], 'bad_input', reason: '$args');
+      }
+    });
+
     test('paginates by account', () async {
       final result = await _tool(
         'get_transactions',
@@ -1186,6 +1221,38 @@ void main() {
       expect(result['correction_error_code'], 'correction_refused');
       expect(result['warning'], contains('reconciled'));
       expect(result['warning'], contains('was not written'));
+    });
+
+    test(
+      'a row on another account is refused before anything is marked',
+      () async {
+        final bodies = <String>[];
+        final result =
+            await _tool(
+              'store_reconciliation',
+              client: fireflyMockClient(recordBodies: bodies),
+            ).run({
+              ...reconciliationArgs(),
+              // The credit card's purchase, not the checking account's.
+              'transaction_ids': ['1', '3'],
+            });
+
+        expect(result['code'], 'bad_input');
+        expect(result['error'], contains('3'));
+        expect(bodies, isEmpty);
+      },
+    );
+
+    test('a row named twice counts once', () async {
+      final result =
+          await _tool('store_reconciliation', client: fireflyMockClient()).run({
+            ...reconciliationArgs(),
+            'end_balance': 955.0,
+            'transaction_ids': ['1', '1'],
+          });
+
+      expect(result['reconciled_count'], 1);
+      expect(result['gap'], 0);
     });
 
     test('a selected row dated outside the window still counts', () async {

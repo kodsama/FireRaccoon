@@ -11,6 +11,9 @@ import 'app_state.dart';
 /// it.
 const Duration kSessionIdleLimit = Duration(days: 30);
 
+const int _maxAgentKeyLabel = 200;
+const int _maxAgentKeysPerPerson = 50;
+
 /// Loads and persists [AppState] through [SealedStore].
 class StateRepository {
   StateRepository(
@@ -334,6 +337,59 @@ class StateRepository {
     await save();
   }
 
+  /// Saves how [personId] likes the app, whatever their role. The rest of a
+  /// person is an admin's to edit, through [replacePeopleConfig].
+  void setPreferences(String personId, Map<String, dynamic> preferences) {
+    for (final person in _state.people) {
+      if (person['id'] == personId) person['preferences'] = preferences;
+    }
+    final auth = _state.authByPersonId[personId];
+    if (auth is Map) auth['preferences'] = preferences;
+  }
+
+  /// Gives [personId] a new password, or answers false when [oldPassword] is
+  /// not the one they have.
+  ///
+  /// Ends every session of theirs but [keepSession], as an admin changing it
+  /// does.
+  Future<bool> changePassword({
+    required String personId,
+    required String oldPassword,
+    required String newPassword,
+    required String keepSession,
+  }) async {
+    if (newPassword.length < 10) {
+      throw ArgumentError('Password must be at least 10 characters');
+    }
+    final auth = _state.authByPersonId[personId];
+    if (auth is! Map || auth['passwordHash'] is! String) return false;
+    final hash = auth['passwordHash'] as String;
+    final ok = await verifyPassword(
+      password: oldPassword,
+      hash: hash,
+      salt: auth['passwordSalt'] as String,
+    );
+    if (!ok) return false;
+    final next = await hashPassword(
+      newPassword,
+      iterations: passwordIterations,
+    );
+    // Read again, since deriving takes seconds: an admin may have changed it.
+    final current = _state.authByPersonId[personId];
+    if (current is! Map || current['passwordHash'] != hash) return false;
+    current['passwordHash'] = next.hash;
+    current['passwordSalt'] = next.salt;
+    final spared = hashSessionToken(keepSession);
+    _state.sessions.removeWhere(
+      (tokenHash, session) =>
+          tokenHash != spared &&
+          session is Map &&
+          session['personId'] == personId,
+    );
+    await save();
+    return true;
+  }
+
   static Object? _passwordHashOf(Object? auth) =>
       auth is Map ? auth['passwordHash'] : null;
 
@@ -351,8 +407,14 @@ class StateRepository {
   /// Any well-formed salt and hash will do: the comparison is meant to fail, and
   /// what matters is that it costs the same as a real one.
   static const String _absentPersonSalt = 'AAAAAAAAAAAAAAAAAAAAAA==';
-  static const String _absentPersonHash =
-      'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=';
+
+  /// Says how many rounds it took, like a real one. Without that it counted as
+  /// a hash from before the number was raised, and a name nobody has was
+  /// answered six times sooner than one somebody does.
+  String get absentPersonHash => encodePasswordHash(
+    passwordIterations,
+    'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=',
+  );
 
   Future<({String token, Map<String, dynamic> person})> login({
     required String name,
@@ -375,11 +437,30 @@ class StateRepository {
     final salt = auth?['passwordSalt'] as String?;
     final ok = await verifyPassword(
       password: password,
-      hash: hash ?? _absentPersonHash,
+      hash: hash ?? absentPersonHash,
       salt: salt ?? _absentPersonSalt,
     );
-    if (person == null || hash == null || salt == null || !ok) {
+    // Only a sign-in has the password in hand, so it is the one moment an old
+    // hash can be made again at today's cost.
+    final renewed =
+        ok &&
+            hash != null &&
+            decodePasswordHash(hash).iterations < passwordIterations
+        ? await hashPassword(password, iterations: passwordIterations)
+        : null;
+    // Read again, since deriving takes a second: a password changed meanwhile
+    // is neither signed in with nor written over.
+    if (person == null ||
+        auth == null ||
+        hash == null ||
+        salt == null ||
+        !ok ||
+        _passwordHashOf(_state.authByPersonId[id]) != hash) {
       throw StateError('Invalid credentials');
+    }
+    if (renewed != null) {
+      auth['passwordHash'] = renewed.hash;
+      auth['passwordSalt'] = renewed.salt;
     }
 
     final token = newSessionToken();
@@ -497,6 +578,19 @@ class StateRepository {
     }
     if (label.trim().isEmpty) {
       throw ArgumentError('label is required');
+    }
+    if (label.length > _maxAgentKeyLabel) {
+      throw ArgumentError('label is longer than $_maxAgentKeyLabel characters');
+    }
+    // Every request looks through all the keys, and any signed-in person can
+    // make them.
+    final live = _state.agentKeys.where(
+      (raw) => raw['personId'] == personId && raw['revokedAt'] == null,
+    );
+    if (live.length >= _maxAgentKeysPerPerson) {
+      throw ArgumentError(
+        'You have $_maxAgentKeysPerPerson agent keys. Revoke one first.',
+      );
     }
     final issued = keys.issueAgentKey(
       personId: personId,

@@ -133,7 +133,7 @@ void main() {
           tab: CategoriesTagsTab.tags,
           search: 'food',
         ),
-        '/categories-tags?tab=tags&search=food',
+        '/categories-tags?tab=tags&q=food',
       );
       final state = _RouteStateStub(Uri.parse('/categories-tags?tab=tags&q=x'));
       expect(CategoriesTagsRoute.tabFrom(state), CategoriesTagsTab.tags);

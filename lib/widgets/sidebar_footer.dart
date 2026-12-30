@@ -31,7 +31,7 @@ class SidebarNetWorthCard extends ConsumerWidget {
         .when(
           data: (_) {
             final netWorth = ref.watch(netWorthBreakdownProvider);
-            final currency = currencyAsync.value?.symbol ?? '€';
+            final currency = currencyAsync.value?.symbol ?? '';
             return FunDecoratedSurface(
               decorationKey: 'sidebar-net-worth',
               borderRadius: BorderRadius.circular(14),

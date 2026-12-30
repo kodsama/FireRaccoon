@@ -1,9 +1,14 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:fireraccoon/models/people_models.dart';
+import 'package:fireraccoon/providers/paginated_transactions_provider.dart';
 import 'package:fireraccoon/providers/people_providers.dart';
+import 'package:fireraccoon/providers/undo_history_provider.dart';
 import 'package:fireraccoon/providers/view_mode_provider.dart';
 import 'package:fireraccoon/screens/transactions_screen.dart';
 import 'package:fireraccoon/widgets/selection_check_control.dart';
@@ -36,6 +41,39 @@ bool _isExpandedForHeader(WidgetTester tester, Finder header) {
         .first,
   );
   return group.expanded;
+}
+
+/// Keeps what it is sent, and lets a test hold a save or refuse a later one.
+class _LedgerService extends FakeFireflyService {
+  _LedgerService(this.rows, {super.accounts, this.refuseFrom, this.gate});
+
+  final List<Transaction> rows;
+  final int? refuseFrom;
+  final Completer<void>? gate;
+
+  @override
+  Future<TransactionPageResult> getAccountTransactionsPage(
+    String accountId, {
+    int page = 1,
+    int limit = 50,
+    DateTime? start,
+    DateTime? end,
+  }) async => TransactionPageResult(
+    transactions: List.of(rows),
+    currentPage: 1,
+    totalPages: 1,
+    total: rows.length,
+  );
+
+  @override
+  Future<Transaction> updateTransaction(Transaction transaction) async {
+    await gate?.future;
+    if (refuseFrom case final from? when updatedTransactions.length >= from) {
+      throw Exception('the server stopped answering');
+    }
+    rows[rows.indexWhere((row) => row.id == transaction.id)] = transaction;
+    return super.updateTransaction(transaction);
+  }
 }
 
 void main() {
@@ -414,6 +452,130 @@ void main() {
       expect(fake.updatedTransactions.every((tx) => tx.isReconciled), isTrue);
     },
   );
+
+  Future<void> reconcileAll(WidgetTester tester) async {
+    await tester.tap(
+      find.descendant(
+        of: find.byType(TransactionMonthHeader),
+        matching: find.byType(SelectionCheckControl),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, '-70');
+    await tester.pump();
+    final button = find.widgetWithText(FilledButton, 'Reconcile selected');
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+  }
+
+  Transaction purchase(String id, double amount) => Transaction(
+    id: id,
+    journalId: 'j$id',
+    type: 'withdrawal',
+    date: DateTime(2026, 7, 10),
+    amount: amount,
+    description: 'Purchase $id',
+    sourceName: 'Card',
+    sourceId: '2',
+    destinationName: 'Shop',
+    categoryName: '',
+    currencySymbol: '€',
+    currencyCode: 'EUR',
+  );
+
+  final checking = Account(
+    id: '1',
+    name: 'Checking',
+    type: 'asset',
+    role: 'defaultAsset',
+    currentBalance: 500,
+    currencySymbol: '€',
+    currencyCode: 'EUR',
+  );
+  Account card(String role) => Account(
+    id: '2',
+    name: 'Card',
+    type: 'asset',
+    role: role,
+    currentBalance: -70,
+    currencySymbol: '€',
+    currencyCode: 'EUR',
+  );
+
+  testWidgets('a payback that fails halfway shows what Firefly holds', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    final service = _LedgerService(
+      [purchase('a', 30), purchase('b', 40)],
+      accounts: [checking, card('ccAsset')],
+      refuseFrom: 1,
+    );
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const TransactionsScreen(),
+        initialLocation: '/transactions?account=Card&reconcile=1',
+        fireflyService: service,
+        viewMode: ViewMode.compact,
+      ),
+    );
+    await pumpScreen(tester);
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(TransactionsScreen)),
+    );
+
+    await reconcileAll(tester);
+    await tester.pumpAndSettle();
+
+    expect(service.updatedTransactions, hasLength(1));
+    final saved = service.updatedTransactions.single.id;
+    final shown = container
+        .read(paginatedTransactionsProvider('Card'))
+        .transactions;
+    expect(
+      {for (final row in shown) row.id: row.isReconciled},
+      {for (final row in service.rows) row.id: row.id == saved},
+    );
+  });
+
+  testWidgets('leaving while rows are being reconciled still records them', (
+    tester,
+  ) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    final gate = Completer<void>();
+    final service = _LedgerService(
+      [purchase('a', 30), purchase('b', 40)],
+      accounts: [checking, card('defaultAsset')],
+      gate: gate,
+    );
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const TransactionsScreen(),
+        initialLocation: '/transactions?account=Card&reconcile=1',
+        fireflyService: service,
+        viewMode: ViewMode.compact,
+        extraRoutes: [
+          GoRoute(path: '/elsewhere', builder: (_, _) => const SizedBox()),
+        ],
+      ),
+    );
+    await pumpScreen(tester);
+    final context = tester.element(find.byType(TransactionsScreen));
+    final container = ProviderScope.containerOf(context);
+
+    await reconcileAll(tester);
+    await tester.pump();
+    GoRouter.of(context).go('/elsewhere');
+    await tester.pumpAndSettle();
+    expect(find.byType(TransactionsScreen), findsNothing);
+    gate.complete();
+    await tester.pumpAndSettle();
+
+    expect(service.updatedTransactions, hasLength(2));
+    expect(container.read(undoHistoryProvider).entries, hasLength(2));
+  });
 
   testWidgets('TransactionsScreen auto-enables reconcile mode from route', (
     tester,

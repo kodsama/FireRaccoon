@@ -19,6 +19,7 @@ import '../providers/transaction_analytics_providers.dart';
 import '../providers/transaction_search_provider.dart';
 import '../providers/theme_provider.dart';
 import '../providers/undo_history_provider.dart';
+import '../providers/transaction_list_refresh.dart';
 import '../router/route_navigation.dart';
 import '../router/route_query.dart';
 import '../router/transactions_route.dart';
@@ -39,6 +40,8 @@ import '../widgets/transaction_entity_card.dart';
 import '../widgets/transaction_list_collapse.dart';
 import '../widgets/transaction_month_header.dart';
 import '../widgets/transaction_phone_list.dart';
+
+final _log = AppLogger.scoped('screens.transactions');
 
 /// Below this width the list uses the phone layout: a title row, quick
 /// filters and day cards, in place of the desktop header and month groups.
@@ -356,6 +359,8 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
     required List<Transaction> toReconcile,
     required List<Transaction> toUnreconcile,
   }) async {
+    // The screen can be left before the batch is through.
+    final container = ref.container;
     final saved = <Transaction>[];
     final failedOriginals = <Transaction>[];
     const concurrency = 4;
@@ -391,11 +396,11 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
       notifier.patchTransaction(original);
     }
     if (saved.isNotEmpty) {
-      await refreshTransactionLists(ref, filterAccount, upserts: saved);
+      await refreshTransactionListsIn(container, filterAccount, upserts: saved);
     }
     for (final transaction in saved) {
       final wasReconciled = transaction.isReconciled;
-      ref
+      container
           .read(undoHistoryProvider.notifier)
           .record(
             title: wasReconciled
@@ -431,6 +436,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
     required List<Transaction> toReconcile,
     required List<Transaction> toUnreconcile,
   }) async {
+    final container = ref.container;
     try {
       final unreconciled = [
         for (final original in toUnreconcile)
@@ -445,15 +451,15 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
             paybackDate: _paybackDate,
           );
 
-      await refreshTransactionLists(
-        ref,
+      await refreshTransactionListsIn(
+        container,
         filterAccount,
         upserts: [...unreconciled, ...result.reconciled, ?result.payback],
       );
       // Always re-fetch after creating a payback: patch-only can miss the new
       // multi-split journal or leave sibling account lists stale.
-      await refreshTransactionLists(
-        ref,
+      await refreshTransactionListsIn(
+        container,
         filterAccount,
         alsoRefreshAccounts: {
           paymentAccount.name,
@@ -468,6 +474,13 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
     } catch (error) {
       for (final original in [...toReconcile, ...toUnreconcile]) {
         notifier.patchTransaction(original);
+      }
+      // Some rows may have been saved before the one that failed, and only
+      // Firefly knows which.
+      try {
+        await refreshTransactionListsIn(container, filterAccount);
+      } on Object catch (refreshError, stackTrace) {
+        _log.warning('Lists not refreshed', refreshError, stackTrace);
       }
       if (mounted) {
         reportError(
@@ -756,7 +769,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
 
     double? balance;
     double? reportedBalance;
-    String? currencySymbol = currencyAsync?.value?.symbol ?? '€';
+    String? currencySymbol = currencyAsync?.value?.symbol ?? '';
     if (filterAccount != null) {
       final accs = accountsAsync?.value ?? [];
       final acc = accs.where((a) => a.name == filterAccount).firstOrNull;

@@ -58,8 +58,8 @@ void main() {
         ]),
         '€',
       );
-      expect(resolveCurrency('', const []), '€');
-      expect(resolveCurrency(null, const []), '€');
+      expect(resolveCurrency('', const []), '');
+      expect(resolveCurrency(null, const []), '');
     });
   });
 

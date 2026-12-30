@@ -2,13 +2,37 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+/// How long the server may take to answer. A sign-in derives a key and the undo
+/// history can be megabytes over a phone's uplink, so this is long; without it a
+/// server that stopped answering left a spinner for good.
+const kServerTimeout = Duration(seconds: 60);
+
+class _TimedClient extends http.BaseClient {
+  _TimedClient(this._inner, this._timeout);
+
+  final http.Client _inner;
+  final Duration _timeout;
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) {
+    // The wait takes in sending the body, and a long undo history on a slow
+    // uplink needs more of it than the answer does.
+    final upload = Duration(seconds: (request.contentLength ?? 0) ~/ 50000);
+    return _inner.send(request).timeout(_timeout + upload);
+  }
+
+  @override
+  void close() => _inner.close();
+}
+
 /// Thin HTTP client for FireRaccoon server-mode APIs.
 class RemoteServerClient {
   RemoteServerClient({
     required this.baseUrl,
     http.Client? httpClient,
     this.sessionToken,
-  }) : _http = httpClient ?? http.Client();
+    Duration timeout = kServerTimeout,
+  }) : _http = _TimedClient(httpClient ?? http.Client(), timeout);
 
   final String baseUrl;
   final http.Client _http;
@@ -97,8 +121,44 @@ class RemoteServerClient {
   }
 
   Future<void> logout() async {
-    await _http.post(_uri('/api/logout'), headers: _headers());
+    // Out is out, whether or not the server hears. Dropped before it answers,
+    // so an answer that comes late cannot drop the next person's token.
+    final headers = _headers();
     sessionToken = null;
+    await _http.post(_uri('/api/logout'), headers: headers);
+  }
+
+  /// Saves the signed-in person's own preferences, which any role may.
+  Future<void> putOwnPreferences(Map<String, dynamic> preferences) async {
+    final response = await _http.put(
+      _uri('/api/me/preferences'),
+      headers: _headers(jsonBody: true),
+      body: jsonEncode(preferences),
+    );
+    _decode(response);
+  }
+
+  /// Changes the signed-in person's own password. False when [oldPassword] is
+  /// not the one they have.
+  Future<bool> changeOwnPassword({
+    required String oldPassword,
+    required String newPassword,
+  }) async {
+    final response = await _http.post(
+      _uri('/api/me/password'),
+      headers: _headers(jsonBody: true),
+      body: jsonEncode({
+        'oldPassword': oldPassword,
+        'newPassword': newPassword,
+      }),
+    );
+    try {
+      _decode(response);
+      return true;
+    } on RemoteServerException catch (error) {
+      if (error.body['code'] == 'wrong_password') return false;
+      rethrow;
+    }
   }
 
   Future<Map<String, dynamic>> fetchState() async {

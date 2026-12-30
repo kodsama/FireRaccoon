@@ -28,7 +28,7 @@ class ServerConfig {
     this.dataPassword,
     this.bootstrapFireflyUrl,
     this.bootstrapFireflyToken,
-    this.sessionSecret,
+    this.trustedProxies = const <String>[],
     this.allowedOrigins = const <String>[],
   });
 
@@ -42,7 +42,15 @@ class ServerConfig {
   final String webRoot;
   final String? bootstrapFireflyUrl;
   final String? bootstrapFireflyToken;
-  final String? sessionSecret;
+
+  /// Addresses, or IPv4 ranges such as `172.16.0.0/12`, whose
+  /// `X-Forwarded-For` is believed.
+  ///
+  /// Behind a reverse proxy every caller arrives from the proxy's address, so
+  /// wrong passwords from anywhere lock out the person whose name they used.
+  /// Empty by default: believing the header from a caller who reaches this
+  /// process directly would let them guess under a new address each time.
+  final List<String> trustedProxies;
 
   /// Origins allowed to call this API from a browser on another host.
   ///
@@ -91,14 +99,16 @@ class ServerConfig {
       webRoot: webRoot,
       bootstrapFireflyUrl: _nonEmpty(env['FIREFLY_URL']),
       bootstrapFireflyToken: _nonEmpty(env['FIREFLY_TOKEN']),
-      sessionSecret: _nonEmpty(env['APP_SESSION_SECRET']),
-      allowedOrigins: (env['CORS_ALLOWED_ORIGINS'] ?? '')
-          .split(',')
-          .map((origin) => origin.trim())
-          .where((origin) => origin.isNotEmpty)
-          .toList(growable: false),
+      trustedProxies: _list(env['TRUSTED_PROXIES']),
+      allowedOrigins: _list(env['CORS_ALLOWED_ORIGINS']),
     );
   }
+
+  static List<String> _list(String? value) => (value ?? '')
+      .split(',')
+      .map((item) => item.trim())
+      .where((item) => item.isNotEmpty)
+      .toList(growable: false);
 
   static String? _nonEmpty(String? value) {
     final trimmed = value?.trim() ?? '';

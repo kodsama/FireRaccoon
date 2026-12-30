@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -56,6 +57,49 @@ void main() {
   };
 
   setUp(() => sent = []);
+
+  test('signing out drops the session even when the server is gone', () async {
+    final client = clientFor(
+      (_) => throw http.ClientException('no route'),
+      sessionToken: 'live-token',
+    );
+
+    await expectLater(client.logout(), throwsA(isA<http.ClientException>()));
+
+    // The object outlives the sign-out, and everything it sends is signed.
+    expect(client.sessionToken, isNull);
+  });
+
+  test('a large upload is given the time it takes to send', () async {
+    // 60 KB at the slowest uplink allowed for is over a second.
+    final client = RemoteServerClient(
+      baseUrl: 'http://example.test',
+      httpClient: MockClient((_) async {
+        await Future<void>.delayed(const Duration(milliseconds: 60));
+        return http.Response('{}', 200);
+      }),
+      timeout: const Duration(milliseconds: 10),
+    );
+
+    await client.putUndo({'entries': 'x' * 60000});
+    await expectLater(
+      client.putUndo(const {}),
+      throwsA(isA<TimeoutException>()),
+    );
+  });
+
+  test('a server that never answers is given up on', () async {
+    final client = RemoteServerClient(
+      baseUrl: 'http://example.test',
+      httpClient: MockClient((_) => Completer<http.Response>().future),
+      timeout: const Duration(milliseconds: 10),
+    );
+
+    await expectLater(
+      client.getCapabilities(),
+      throwsA(isA<TimeoutException>()),
+    );
+  });
 
   group('fetchAgentKeys', () {
     test('gets /api/agent-keys with the session header and json accept', () async {

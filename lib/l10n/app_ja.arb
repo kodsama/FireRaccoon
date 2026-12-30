@@ -584,6 +584,14 @@
   "accountRoleCreditCard": "クレジットカード",
   "holdingAccountFundLabel": "(投信)",
   "holdingAccountStockLabel": "(株式)",
+  "fireflyCannotEmpty": "Firefly III の API では次の項目を空にできません: {fields}。元に戻して保存するか、Firefly III で削除してください。",
+  "@fireflyCannotEmpty": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
   "failedToUpdate": "更新に失敗しました: {error}",
   "@failedToUpdate": {
     "placeholders": {
@@ -1657,7 +1665,8 @@
   "noTransactionsForBudget": "この予算の取引はありません。",
   "noTransactionsForAccount": "この口座の取引はありません。",
   "deleteAccount": "口座を削除",
-  "deleteAccountConfirmBody": "口座「{name}」を削除してもよろしいですか？この操作は元に戻せません。",
+  "deletePayeeConfirmBody": "支払先「{name}」を削除しますか？Firefly III は、この支払先とのすべての取引と、この支払先を使う定期取引も削除します。この操作は元に戻せません。",
+  "deleteAccountConfirmBody": "口座「{name}」を削除しますか？Firefly III は、この口座に関わるすべての取引と、この口座を使う定期取引も削除します。この操作は元に戻せません。",
   "@deleteAccountConfirmBody": {
     "placeholders": {
       "name": {
@@ -1995,6 +2004,7 @@
   "connectionFailedNotFirefly": "そのアドレスは応答しましたが、Firefly III の API ではありません。サーバー URL を確認してください。画面用のアドレスやサインインページは、どのパスでもウェブページを返します。",
   "connectionFailedUnauthorized": "サーバーは応答し、トークンを拒否しました。個人アクセストークンを確認してください。",
   "connectionFailedUnreachable": "そのサーバーに接続できませんでした。アドレスと稼働状況を確認してください。",
+  "connectionFailedServer": "サーバーがエラーを返しました（HTTP {status}）。ログを確認してから、もう一度お試しください。",
   "connectionFailedInsecure": "これは平文の http:// アドレスです。意図している場合は「HTTP 接続を許可」を有効にしてください。",
   "disconnectConfirmMessage": "このデバイスのキーチェーンからサーバー URL と個人アクセストークンを削除します。再接続するには再度入力する必要があります。",
   "tooltipFieldDate": "取引の日付と時刻。",

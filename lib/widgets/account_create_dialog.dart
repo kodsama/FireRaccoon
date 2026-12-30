@@ -4,6 +4,7 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../l10n/l10n_extensions.dart';
+import '../utils/app_feedback.dart';
 import '../providers/data_providers.dart';
 import '../providers/undo_history_provider.dart';
 import '../theme/app_theme.dart';
@@ -93,14 +94,16 @@ class _AccountCreateDialogState extends ConsumerState<_AccountCreateDialog> {
 
     try {
       final currency = await ref.read(primaryCurrencyProvider.future);
-      final service = ref.read(apiServiceProvider);
+      // Outlives the screen, so leaving mid-request still records the undo.
+      final container = ref.container;
+      final service = container.read(apiServiceProvider);
       final created = await service?.createAccount(
         name: name,
         type: widget.accountType,
         currencyCode: currency.code,
       );
       if (created != null) {
-        ref
+        container
             .read(undoHistoryProvider.notifier)
             .record(
               title: 'Account created',
@@ -118,13 +121,9 @@ class _AccountCreateDialogState extends ConsumerState<_AccountCreateDialog> {
     } catch (e) {
       if (mounted) {
         final errStr = e.toString();
-        final isDuplicate =
-            errStr.contains('422') ||
-            errStr.contains('already been taken') ||
-            errStr.toLowerCase().contains('already exists');
         setState(() {
           _saving = false;
-          _errorMessage = isDuplicate
+          _errorMessage = saysNameIsTaken(e)
               ? 'An account named "$name" already exists.'
               : context.l10n.failedToCreateAccount(
                   errStr.replaceAll('Exception: ', ''),

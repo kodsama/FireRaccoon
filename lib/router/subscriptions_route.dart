@@ -6,7 +6,7 @@ class SubscriptionsRoute {
   static const path = '/subscriptions';
 
   static String location({String? search}) {
-    return RouteQuery.build(path, {'search': search});
+    return RouteQuery.build(path, {RouteQuery.searchKey: search});
   }
 
   static String? searchFrom(GoRouterState state) =>

@@ -107,7 +107,7 @@ void main() {
         selectedTransactions: [
           _tx(type: 'deposit', date: DateTime(2026, 1, 10), amount: 30),
         ],
-        accountName: 'Checking',
+        accountId: '1',
       );
 
       expect(gap, 0);
@@ -124,7 +124,7 @@ void main() {
         selectedTransactions: [
           _tx(type: 'deposit', date: DateTime(2025, 12, 20), amount: 30),
         ],
-        accountName: 'Checking',
+        accountId: '1',
       );
 
       expect(gap, 0);
@@ -157,7 +157,7 @@ void main() {
               destination: 'Store',
             ),
         ],
-        accountName: 'Checking',
+        accountId: '1',
       );
 
       // Added as raw floats these legs come to -5522.1799999999985, leaving
@@ -174,7 +174,7 @@ void main() {
           _tx(type: 'deposit', date: DateTime(2026, 7, 5), amount: 30),
           _tx(type: 'deposit', date: DateTime(2026, 7, 20), amount: 40),
         ],
-        accountName: 'Checking',
+        accountId: '1',
       );
 
       expect(gap, 0);
@@ -249,13 +249,13 @@ void main() {
         startBalance: 100,
         endBalance: 130,
         selectedTransactions: [inPeriod],
-        accountName: 'Checking',
+        accountId: '1',
       );
       final noneSelectedGap = computeReconciliationGap(
         startBalance: 100,
         endBalance: 130,
         selectedTransactions: const [],
-        accountName: 'Checking',
+        accountId: '1',
       );
 
       expect(allSelectedGap, 0);

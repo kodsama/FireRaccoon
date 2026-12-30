@@ -511,6 +511,25 @@ void main() {
       expect((result['transaction'] as Map)['id'], '1');
     });
 
+    test('update_transaction names the journal it changes', () async {
+      final bodies = <String>[];
+      final stored = transactionItem(id: '1');
+      final leg =
+          ((stored['attributes']! as Map)['transactions'] as List).single
+              as Map;
+      leg['transaction_journal_id'] = '901';
+      await _tool(
+        'update_transaction',
+        client: fireflyMockClient(
+          recordBodies: bodies,
+          transactionOverrides: {'1': stored},
+        ),
+      ).run({'transaction_id': '1', 'amount': 481.0});
+
+      final sent = (jsonDecode(bodies.single) as Map)['transactions'] as List;
+      expect((sent.single as Map)['transaction_journal_id'], '901');
+    });
+
     test('duplicate_transaction copies with overrides', () async {
       final result = await _tool(
         'duplicate_transaction',
@@ -551,6 +570,31 @@ void main() {
         expect(leg['foreign_currency_code'], 'SEK');
       },
     );
+
+    test('duplicate_transaction leaves the bank reference behind', () async {
+      final item = transactionItem(id: '1');
+      final leg =
+          ((item['attributes']! as Map)['transactions'] as List).first as Map;
+      final bodies = <String>[];
+      await _tool(
+        'duplicate_transaction',
+        client: fireflyMockClient(
+          transactionOverrides: {
+            '1': {
+              ...item,
+              'attributes': {
+                'transactions': [
+                  {...leg.cast<String, Object?>(), 'external_id': 'bank-1'},
+                ],
+              },
+            },
+          },
+          recordBodies: bodies,
+        ),
+      ).run({'transaction_id': '1', 'date': '2026-08-04'});
+
+      expect(bodies.last, isNot(contains('external_id')));
+    });
 
     test(
       'duplicate_transaction refuses a new amount without a new rate',
@@ -1347,6 +1391,38 @@ void main() {
       expect(result['limit_id'], '11');
     });
 
+    test('update_budget_limit keeps the currency the limit is in', () async {
+      final bodies = <String>[];
+      await _tool(
+        'update_budget_limit',
+        client: fireflyMockClient(
+          recordBodies: bodies,
+          budgetLimitCurrency: 'USD',
+        ),
+      ).run({
+        'budget_id': '3',
+        'limit_id': '11',
+        'start_date': '2026-01-01',
+        'end_date': '2026-01-31',
+        'amount': 450,
+      });
+
+      expect((jsonDecode(bodies.single) as Map)['currency_code'], 'USD');
+    });
+
+    test('a day the month does not have is refused, not moved', () async {
+      final result =
+          await _tool('create_budget_limit', client: fireflyMockClient()).run({
+            'budget_id': '3',
+            'start_date': '2026-02-01',
+            'end_date': '2026-02-30',
+            'amount': 400,
+          });
+
+      expect(result['code'], 'bad_input');
+      expect(result['error'], contains('end_date'));
+    });
+
     test('create_budget_limit rejects an inverted window', () async {
       final calls = <Uri>[];
       final result =
@@ -1610,6 +1686,17 @@ void main() {
       expect((result['piggy_bank'] as Map)['name'], 'Laptop 2');
     });
 
+    test('update_piggy_bank refuses a currency it cannot change', () async {
+      final bodies = <String>[];
+      final result = await _tool(
+        'update_piggy_bank',
+        client: fireflyMockClient(recordBodies: bodies),
+      ).run({'piggy_bank_id': '4', 'currency_code': 'USD'});
+
+      expect(result['code'], 'bad_input');
+      expect(bodies, isEmpty);
+    });
+
     test('a target date is reported at all', () async {
       // Never in the response, so five piggy banks with target dates set all
       // read as having none, and the write looked like the thing at fault.
@@ -1633,6 +1720,18 @@ void main() {
 
       final sent = jsonDecode(bodies.single) as Map<String, Object?>;
       expect(sent['target_date'], '2026-12-24');
+    });
+
+    test('an empty target date and empty notes are emptied', () async {
+      final bodies = <String>[];
+      await _tool(
+        'update_piggy_bank',
+        client: fireflyMockClient(recordBodies: bodies),
+      ).run({'piggy_bank_id': '4', 'target_date': '', 'notes': ''});
+
+      final sent = jsonDecode(bodies.single) as Map<String, Object?>;
+      expect(sent, containsPair('target_date', null));
+      expect(sent, containsPair('notes', ''));
     });
 
     test('delete_piggy_bank deletes', () async {
@@ -1807,6 +1906,32 @@ void main() {
         final lines = sentLines(bodies);
         expect(lines, hasLength(3));
         expect(lines.where((l) => l.containsKey('id')), isEmpty);
+      });
+
+      test('update_recurrence carries every schedule the rule has', () async {
+        const second = {
+          'type': 'weekly',
+          'moment': '3',
+          'skip': 0,
+          'weekend': 1,
+        };
+        final bodies = <String>[];
+        final tool = _tool(
+          'update_recurrence',
+          client: fireflyMockClient(
+            recordBodies: bodies,
+            recurrenceExtraRepetitions: const [second],
+          ),
+        );
+
+        await tool.run({'recurrence_id': '12', 'title': 'Renamed'});
+        await tool.run({'recurrence_id': '12', 'moment': '5'});
+
+        final sent = [for (final b in bodies) jsonDecode(b) as Map];
+        expect(sent.first.containsKey('repetitions'), isFalse);
+        final repetitions = sent.last['repetitions'] as List;
+        expect(repetitions.first, containsPair('moment', '5'));
+        expect(repetitions.last, second);
       });
 
       test('update_recurrence keeps the id when the leg count holds', () async {
@@ -2435,6 +2560,20 @@ void main() {
       expect((jsonDecode(bodies.single) as Map)['notes'], 'kept');
     });
 
+    test('a rule that was all of the notes is dropped too', () async {
+      final bodies = <String>[];
+      await _tool(
+        'update_recurrence',
+        client: fireflyMockClient(
+          recordBodies: bodies,
+          recurrenceNotes: 'fireraccoon:schedule:anchor=day:1',
+        ),
+      ).run({'recurrence_id': '12', 'schedule_rule': ''});
+
+      // Left out, Firefly keeps the notes, and the rule in them.
+      expect(jsonDecode(bodies.single) as Map, containsPair('notes', ''));
+    });
+
     test('a rule written into the notes by hand wins', () async {
       final bodies = <String>[];
       await _tool(
@@ -2742,6 +2881,17 @@ void main() {
 
       expect(result['code'], 'bad_input');
       expect(result['error'], contains('missing'));
+    });
+
+    test('asking for no auto-budget is refused, not turned into one', () async {
+      final bodies = <String>[];
+      final result = await _tool(
+        'update_budget',
+        client: fireflyMockClient(recordBodies: bodies),
+      ).run({'budget_id': '3', 'name': 'Food', 'auto_budget_type': 'none'});
+
+      expect(result['code'], 'not_supported');
+      expect(bodies, isEmpty);
     });
 
     test('an omitted auto-budget keeps the one already set', () async {

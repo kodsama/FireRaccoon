@@ -61,7 +61,10 @@ components:
       type: apiKey
       in: cookie
       name: fireraccoon_session
-      description: Session token, set by POST /api/login and POST /api/setup
+      description: >
+        Session token, set by POST /api/login and POST /api/setup. Accepted for
+        GET and HEAD only, so another site on the same host cannot make changes
+        with it. Send the header or the bearer token to change anything.
 
     sessionHeader:
       type: apiKey
@@ -591,6 +594,65 @@ paths:
           description: No credential, or one that resolves to no person
         '503':
           description: Encrypted store is locked
+
+  /api/me/preferences:
+    put:
+      operationId: putOwnPreferences
+      summary: Replace the signed-in person's own preferences
+      tags: [Backend]
+      servers: [*backendServer]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200':
+          description: ok. Any role may save its own.
+        '400':
+          description: Body is not a JSON object
+        '401':
+          description: No credential, or one that resolves to no person
+        '403':
+          description: Agent keys cannot do this
+        '503':
+          description: Encrypted store is locked
+
+  /api/me/password:
+    post:
+      operationId: changeOwnPassword
+      summary: Change the signed-in person's own password
+      tags: [Backend]
+      servers: [*backendServer]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [oldPassword, newPassword]
+              properties:
+                oldPassword: { type: string }
+                newPassword: { type: string }
+      responses:
+        '200':
+          description: ok. That person's other sessions end.
+        '400':
+          description: Body is not a JSON object, or the new password is refused
+        '401':
+          description: No credential, or one that resolves to no person
+        '403':
+          description: >
+            The old password is wrong, with code wrong_password, or the
+            credential is an agent key
+        '429':
+          description: Too many wrong passwords. Carries retry-after.
+        '503':
+          description: >
+            Encrypted store is locked, or enough passwords are being checked
+            already. The second carries retry-after.
 
   /api/state:
     get:

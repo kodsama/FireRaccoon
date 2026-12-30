@@ -13,6 +13,7 @@ import '../providers/theme_provider.dart';
 import '../providers/view_mode_provider.dart';
 import '../providers/write_ahead_provider.dart';
 import '../theme/app_theme.dart';
+import '../utils/recurrence_payload.dart';
 import '../utils/app_feedback.dart';
 import '../utils/create_flows.dart';
 import '../utils/locale_formatting.dart';
@@ -276,10 +277,16 @@ class _CombinedListState extends ConsumerState<_CombinedList> {
       for (final entry in entries)
         switch (entry.kind) {
           _RecurringEntryKind.subscription => _SubscriptionCompactRow(
+            // Without a key an open row keeps its place in the list, not its
+            // entry, and shows another one's transactions after a search.
+            key: ValueKey('bill-${entry.bill!.id}'),
             bill: entry.bill!,
           ),
           _RecurringEntryKind.recurringTransaction =>
-            _RecurringTransactionCompactRow(recurrence: entry.recurrence!),
+            _RecurringTransactionCompactRow(
+              key: ValueKey('recurrence-${entry.recurrence!.id}'),
+              recurrence: entry.recurrence!,
+            ),
         },
     ];
     final viewMode = ref.watch(viewModeProvider);
@@ -431,9 +438,11 @@ Future<void> _deleteBill(BuildContext context, WidgetRef ref, Bill bill) async {
   if (confirmed != true) return;
 
   try {
-    final service = ref.read(apiServiceProvider);
+    // Outlives the screen, so leaving mid-request still records the undo.
+    final container = ref.container;
+    final service = container.read(apiServiceProvider);
     await service?.deleteBill(bill.id);
-    ref
+    container
         .read(undoHistoryProvider.notifier)
         .record(
           title: 'Subscription deleted',
@@ -455,7 +464,7 @@ Future<void> _deleteBill(BuildContext context, WidgetRef ref, Bill bill) async {
           },
           redoPayload: {'billId': bill.id},
         );
-    ref.invalidate(billsProvider);
+    container.invalidate(billsProvider);
     if (context.mounted) {
       showInfoToast(context, l10n.subscriptionDeleted(bill.name));
     }
@@ -519,7 +528,7 @@ class _EntryTile extends StatelessWidget {
 class _SubscriptionCompactRow extends ConsumerStatefulWidget {
   final Bill bill;
 
-  const _SubscriptionCompactRow({required this.bill});
+  const _SubscriptionCompactRow({super.key, required this.bill});
 
   @override
   ConsumerState<_SubscriptionCompactRow> createState() =>
@@ -631,13 +640,15 @@ Future<void> _setRecurrenceActive(
 }) async {
   final l10n = context.l10n;
   try {
-    final service = ref.read(apiServiceProvider);
+    // Outlives the screen, so leaving mid-request still records the undo.
+    final container = ref.container;
+    final service = container.read(apiServiceProvider);
     await service?.updateRecurrence(
       recurrence.id,
-      _recurrenceInputFor(recurrence, active: active),
+      recurrence.toInput(active: active),
       current: recurrence,
     );
-    ref.invalidate(recurrencesProvider);
+    container.invalidate(recurrencesProvider);
     if (context.mounted) {
       showInfoToast(
         context,
@@ -658,50 +669,6 @@ Future<void> _setRecurrenceActive(
   }
 }
 
-RecurrenceInput _recurrenceInputFor(
-  Recurrence recurrence, {
-  required bool active,
-}) {
-  final tx = recurrence.primaryTransaction;
-  return RecurrenceInput(
-    type: recurrence.type,
-    title: recurrence.title,
-    description: recurrence.description,
-    firstDate: recurrence.firstDate,
-    repeatUntil: recurrence.repeatUntil,
-    nrOfRepetitions: recurrence.nrOfRepetitions,
-    applyRules: recurrence.applyRules,
-    active: active,
-    notes: recurrence.notes,
-    repetitions: [
-      for (final r in recurrence.repetitions)
-        RecurrenceRepetitionInput(
-          type: r.type,
-          moment: r.moment,
-          skip: r.skip,
-          weekend: r.weekend,
-        ),
-    ],
-    transactions: [
-      if (tx != null)
-        RecurrenceTransactionInput(
-          id: tx.id,
-          description: tx.description,
-          amount: tx.amount,
-          currencyCode: tx.currencyCode,
-          foreignAmount: tx.foreignAmount,
-          foreignCurrencyCode: tx.foreignCurrencyCode,
-          sourceId: tx.sourceId ?? '',
-          destinationId: tx.destinationId ?? '',
-          budgetId: tx.budgetId,
-          categoryId: tx.categoryId,
-          billId: tx.billId,
-          tags: tx.tags,
-        ),
-    ],
-  );
-}
-
 Future<void> _deleteRecurrence(
   BuildContext context,
   WidgetRef ref,
@@ -717,32 +684,23 @@ Future<void> _deleteRecurrence(
   if (confirmed != true) return;
 
   try {
-    final service = ref.read(apiServiceProvider);
+    // Outlives the screen, so leaving mid-request still records the undo.
+    final container = ref.container;
+    final service = container.read(apiServiceProvider);
     await service?.deleteRecurrence(recurrence.id);
-    final rep = recurrence.primaryRepetition;
-    final tx = recurrence.primaryTransaction;
-    if (rep != null && tx != null) {
-      ref
+    if (recurrence.repetitions.isNotEmpty &&
+        recurrence.transactions.isNotEmpty) {
+      container
           .read(undoHistoryProvider.notifier)
           .record(
             title: 'Recurring transaction deleted',
             details: 'Deleted recurring transaction "${recurrence.title}"',
             type: UndoActionType.recurrenceDelete,
-            undoPayload: {
-              'title': recurrence.title,
-              'firstDate': recurrence.firstDate.toIso8601String(),
-              'repetitionType': rep.type.name,
-              'repetitionMoment': rep.moment,
-              'transactionType': recurrence.type.name,
-              'description': tx.description,
-              'amount': tx.amount,
-              'sourceId': tx.sourceId ?? '',
-              'destinationId': tx.destinationId ?? '',
-            },
+            undoPayload: recurrenceInputPayload(recurrence.toInput()),
             redoPayload: {'recurrenceId': recurrence.id},
           );
     }
-    ref.invalidate(recurrencesProvider);
+    container.invalidate(recurrencesProvider);
     if (context.mounted) {
       showInfoToast(
         context,
@@ -802,7 +760,7 @@ String _recurrenceRepetitionLabel(BuildContext context, Recurrence recurrence) {
 class _RecurringTransactionCompactRow extends ConsumerStatefulWidget {
   final Recurrence recurrence;
 
-  const _RecurringTransactionCompactRow({required this.recurrence});
+  const _RecurringTransactionCompactRow({super.key, required this.recurrence});
 
   @override
   ConsumerState<_RecurringTransactionCompactRow> createState() =>

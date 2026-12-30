@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:fireraccoon_app_backend/fireraccoon_app_backend.dart';
+import 'package:fireraccoon_app_backend/src/crypto/passwords.dart';
 import 'package:shelf/shelf.dart';
 import 'package:test/test.dart';
 
@@ -97,6 +98,35 @@ void main() {
     expect(repo.personForSession(mine), isNotNull);
   });
 
+  test('a name nobody has takes as long as one somebody does', () async {
+    final repo = await ready();
+    expect(
+      decodePasswordHash(repo.absentPersonHash).iterations,
+      kTestPbkdf2Iterations,
+    );
+  });
+
+  test('signing in makes an old hash again at today\'s cost', () async {
+    final repo = await ready();
+    final auth =
+        repo.state.authByPersonId.values.single as Map<String, dynamic>;
+    final weak = await hashPassword(
+      'Password1!',
+      iterations: kTestPbkdf2Iterations ~/ 2,
+    );
+    auth['passwordHash'] = weak.hash;
+    auth['passwordSalt'] = weak.salt;
+
+    await signIn(repo);
+
+    expect(
+      decodePasswordHash(auth['passwordHash'] as String).iterations,
+      kTestPbkdf2Iterations,
+    );
+    // Still the same password, for whoever signs in after a restart.
+    expect(await signIn(await open()), isNotEmpty);
+  });
+
   test('editing people without touching a password ends nothing', () async {
     final repo = await ready();
     final token = await signIn(repo);
@@ -168,6 +198,127 @@ void main() {
       expect(codes.where((c) => c == 503), hasLength(8));
       // And the places are given back.
       expect((await login()).statusCode, 200);
+    });
+
+    /// Adds a viewer called Sam, and signs them in.
+    Future<String> viewerSignedIn() async {
+      await app.repository.replacePeopleConfig(
+        people: [
+          ...app.repository.state.people,
+          {'id': 'sam', 'name': 'Sam', 'role': 'viewer'},
+        ],
+        accountOwnerships: const [],
+        requirePasswordLogin: true,
+        passwordUpdates: {'sam': 'Password2!'},
+      );
+      return (await app.repository.login(
+        name: 'Sam',
+        password: 'Password2!',
+      )).token;
+    }
+
+    Future<Response> send(
+      String method,
+      String path,
+      String token,
+      Map<String, Object?> body,
+    ) async => app.handler(
+      Request(
+        method,
+        Uri.parse('http://localhost$path'),
+        headers: {'authorization': 'Bearer $token'},
+        body: jsonEncode(body),
+      ),
+    );
+
+    test('anyone may change their own password, knowing the old one', () async {
+      final here = await viewerSignedIn();
+      final elsewhere = (await app.repository.login(
+        name: 'Sam',
+        password: 'Password2!',
+      )).token;
+      final ada = (await app.repository.login(
+        name: 'Ada',
+        password: 'Password1!',
+      )).token;
+      Future<Response> change(String old, String next) => send(
+        'POST',
+        '/api/me/password',
+        here,
+        {'oldPassword': old, 'newPassword': next},
+      );
+
+      final wrong = await change('not-it-at-all', 'Password3!');
+      expect(wrong.statusCode, 403);
+      expect(await wrong.readAsString(), contains('wrong_password'));
+      expect((await change('Password2!', 'short')).statusCode, 400);
+      expect((await change('Password2!', 'Password3!')).statusCode, 200);
+
+      expect(app.repository.personForSession(here)?['id'], 'sam');
+      expect(app.repository.personForSession(elsewhere), isNull);
+      expect(app.repository.personForSession(ada), isNotNull);
+      await expectLater(
+        app.repository.login(name: 'Sam', password: 'Password2!'),
+        throwsStateError,
+      );
+      await app.repository.login(name: 'Sam', password: 'Password3!');
+    });
+
+    test('a stolen session cannot be used to guess the password', () async {
+      final here = await viewerSignedIn();
+      Future<int> guess() async => (await send(
+        'POST',
+        '/api/me/password',
+        here,
+        {'oldPassword': 'a wrong guess', 'newPassword': 'Password3!'},
+      )).statusCode;
+
+      expect(
+        [for (var i = 0; i < 6; i++) await guess()],
+        [
+          403, 403, 403, 403, 403, 429, //
+        ],
+      );
+    });
+
+    test('a viewer keeps their preferences, and only theirs', () async {
+      final here = await viewerSignedIn();
+      final saved = await send('PUT', '/api/me/preferences', here, {
+        'themeModeName': 'light',
+      });
+      expect(saved.statusCode, 200);
+
+      final reopened = StateRepository(app.repository.store);
+      await reopened.load();
+      final people = reopened.snapshotForClient(sessionToken: here)['people'];
+      expect(
+        {
+          for (final person in people as List)
+            person['name']: person['preferences'],
+        },
+        {
+          'Ada': isEmpty,
+          'Sam': {'themeModeName': 'light'},
+        },
+      );
+    });
+
+    test('an agent key cannot change the person it belongs to', () async {
+      final issued = await app.repository.issueAgentKey(
+        sessionToken: await viewerSignedIn(),
+        label: 'agent',
+      );
+      for (final (method, path) in [
+        ('POST', '/api/me/password'),
+        ('PUT', '/api/me/preferences'),
+      ]) {
+        final response = await send(method, path, issued.secret, {
+          'oldPassword': 'Password2!',
+          'newPassword': 'Password3!',
+        });
+        expect(response.statusCode, 403, reason: path);
+      }
+      await app.repository.login(name: 'Sam', password: 'Password2!');
     });
 
     test('an agent key cannot revoke or forget keys', () async {

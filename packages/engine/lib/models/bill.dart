@@ -1,3 +1,4 @@
+import '../utils/money.dart';
 import 'firefly_date.dart';
 
 enum BillRepeatFrequency {
@@ -112,11 +113,17 @@ class BillInput {
     this.objectGroupTitle,
   });
 
-  Map<String, dynamic> toJson() {
+  /// On an update an empty [objectGroupTitle] takes the bill out of its group.
+  /// Notes and the two dates cannot be emptied: Firefly (6.6.6) refuses both an
+  /// empty string and null for them, so they are left out.
+  Map<String, dynamic> toJson({
+    bool isUpdate = false,
+    AmountFormat format = centsFormat,
+  }) {
     final body = <String, dynamic>{
       'name': name,
-      'amount_min': amountMin.toStringAsFixed(2),
-      'amount_max': amountMax.toStringAsFixed(2),
+      'amount_min': format(amountMin, currencyCode),
+      'amount_max': format(amountMax, currencyCode),
       'currency_code': currencyCode,
       'date': _formatDate(date),
       'repeat_freq': repeatFrequency.apiValue,
@@ -130,7 +137,7 @@ class BillInput {
     }
 
     final trimmedGroup = objectGroupTitle?.trim();
-    if (trimmedGroup != null && trimmedGroup.isNotEmpty) {
+    if (trimmedGroup != null && (isUpdate || trimmedGroup.isNotEmpty)) {
       body['object_group_title'] = trimmedGroup;
     }
 

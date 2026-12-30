@@ -77,9 +77,8 @@ void main() {
     tester.view.physicalSize = const Size(520, 844);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
-    await tester.pumpWidget(
-      await _app(_RemovingService([checkingAccount, storePayee])),
-    );
+    final service = _RemovingService([checkingAccount, storePayee]);
+    await tester.pumpWidget(await _app(service));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Store'));
@@ -88,6 +87,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Delete'));
     await tester.pumpAndSettle();
+    expect(find.textContaining('also deletes every transaction'), findsOne);
     String? word;
     for (final r in tester.widgetList<RichText>(find.byType(RichText))) {
       r.text.visitChildren((span) {
@@ -99,8 +99,11 @@ void main() {
     }
     await tester.enterText(find.byType(TextField).last, word!);
     await tester.pumpAndSettle();
+    final read = service.getTransactionsCalls;
     await tester.tap(find.text('Delete Payee').last);
     await tester.pumpAndSettle();
+    // Its transactions went with it, so the lists are read again.
+    expect(service.getTransactionsCalls, greaterThan(read));
 
     expect(find.text('See transactions'), findsNothing);
     expect(find.text('Store'), findsNothing);

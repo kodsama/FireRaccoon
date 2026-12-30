@@ -89,8 +89,8 @@ class _LiabilityCreateDialogState
   bool _validate() => _nameController.text.trim().isNotEmpty;
 
   LiabilityInput _buildInput() {
-    final amount = double.tryParse(_amountController.text.trim());
-    final interest = double.tryParse(_interestController.text.trim());
+    final amount = parseBalanceAmount(_amountController.text);
+    final interest = parseBalanceAmount(_interestController.text);
 
     return LiabilityInput(
       name: _nameController.text.trim(),
@@ -111,14 +111,22 @@ class _LiabilityCreateDialogState
 
   Future<void> _save() async {
     if (!_validate()) return;
+    if (refuseUnreadableAmounts(context, [
+      _amountController,
+      _interestController,
+    ])) {
+      return;
+    }
 
     setState(() => _saving = true);
     try {
-      final service = ref.read(apiServiceProvider);
+      // Outlives the screen, so leaving mid-request still records the undo.
+      final container = ref.container;
+      final service = container.read(apiServiceProvider);
       final input = _buildInput();
       final created = await service?.createLiability(input);
       if (created != null) {
-        ref
+        container
             .read(undoHistoryProvider.notifier)
             .record(
               title: 'Liability created',

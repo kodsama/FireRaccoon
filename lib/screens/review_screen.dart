@@ -137,7 +137,7 @@ class _ReviewBodyState extends ConsumerState<_ReviewBody> {
   Widget build(BuildContext context) {
     final month = widget.month;
     final format = ref.watch(localeFormattingProvider);
-    final currency = ref.watch(primaryCurrencyProvider).value?.symbol ?? '€';
+    final currency = ref.watch(primaryCurrencyProvider).value?.symbol ?? '';
     final transactions = ref.watch(monthReviewTransactionsProvider(month));
     final accounts = ref.watch(ownedAccountsProvider);
     final budgetMetrics = ref.watch(

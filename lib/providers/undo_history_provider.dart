@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart' show ThemeMode;
@@ -17,7 +18,9 @@ import '../providers/server_session_provider.dart';
 import '../providers/theme_provider.dart';
 import '../providers/transaction_page_size_provider.dart';
 import '../providers/view_mode_provider.dart';
+import '../utils/recurrence_payload.dart';
 import '../utils/json_file_store.dart';
+import '../utils/undo_payload.dart';
 import 'data_providers.dart';
 import 'transaction_list_refresh.dart';
 
@@ -29,6 +32,12 @@ const _undoHistoryFileName = 'undo_history_v1.json';
 
 /// Where the history lives on the web, which has no file to write to.
 const _undoHistoryPrefsKey = 'undoHistoryV1';
+
+final _log = AppLogger.scoped('providers.undoHistory');
+
+/// A row that was written again and so has another id. [kind] is the key the
+/// history keeps that id under.
+typedef _Renamed = ({String kind, String from, String to});
 
 /// Where local-mode history is kept between runs.
 ///
@@ -356,46 +365,70 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
     required Map<String, Object?> undoPayload,
     required Map<String, Object?> redoPayload,
   }) {
-    if (_replaying) return;
-
-    final active = state.entries.isEmpty
-        ? <UndoEntry>[]
-        : state.entries.sublist(0, state.cursor + 1);
-    active.add(
-      UndoEntry(
-        id: DateTime.now().microsecondsSinceEpoch.toString(),
-        timestampUtc: DateTime.now().toUtc(),
-        title: title,
-        details: details,
-        type: type,
-        undoPayload: undoPayload,
-        redoPayload: redoPayload,
-      ),
+    final entry = UndoEntry(
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
+      timestampUtc: DateTime.now().toUtc(),
+      title: title,
+      details: details,
+      type: type,
+      undoPayload: undoPayload,
+      redoPayload: redoPayload,
     );
+    if (_replaying) {
+      _waiting.add(entry);
+      return;
+    }
+    _append(entry);
+    unawaited(_persist());
+  }
+
+  void _append(UndoEntry entry) {
+    final active = [...state.entries.take(state.cursor + 1), entry];
     final trimmed = active.length > state.limit
         ? active.sublist(active.length - state.limit)
         : active;
     state = state.copyWith(entries: trimmed, cursor: trimmed.length - 1);
-    unawaited(_persist());
   }
 
-  Future<void> undo() async {
-    if (!state.canUndo) return;
-    final entry = state.entries[state.cursor];
+  /// Changes made while a replay was waiting for Firefly. They come after it,
+  /// so they are laid on once it is done.
+  final List<UndoEntry> _waiting = [];
+
+  /// Runs [step] unless one is already running. A second tap while Firefly was
+  /// still answering took the same change back twice, and a deleted row came
+  /// back as two.
+  Future<void> _replay(Future<void> Function() step) async {
+    if (_replaying) return;
     _replaying = true;
     try {
-      final recreated = await _apply(entry.type, entry.undoPayload);
-      var entries = state.entries;
-      if (recreated != null) {
-        entries = List.of(entries);
-        entries[state.cursor] = _remapEntryTransactionId(entry, recreated.id);
-      }
-      state = state.copyWith(entries: entries, cursor: state.cursor - 1);
-      await _persist();
+      await step();
     } finally {
       _replaying = false;
+      final waiting = List.of(_waiting);
+      _waiting.clear();
+      if (ref.mounted && waiting.isNotEmpty) {
+        waiting.forEach(_append);
+        // Also when the step failed, which skips the write below.
+        unawaited(_persist());
+      }
     }
+    if (ref.mounted) await _persist();
   }
+
+  Future<void> undo() => _replay(() async {
+    if (!state.canUndo) return;
+    final entry = state.entries[state.cursor];
+    final renamed = await _apply(
+      entry.type,
+      entry.undoPayload,
+      replacing: entry.redoPayload,
+    );
+    if (!ref.mounted) return;
+    state = state.copyWith(
+      entries: _withRenamed(renamed),
+      cursor: max(-1, state.cursor - 1),
+    );
+  });
 
   /// Takes one change back wherever it sits in the list, and records the
   /// taking-back as a change of its own.
@@ -405,78 +438,201 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
   /// alone, which is why it is recorded rather than erased: the list stays a
   /// record of what happened, in the order it happened, and the revert can
   /// itself be undone.
-  Future<void> revert(String entryId) async {
+  Future<void> revert(String entryId) => _replay(() async {
     final index = state.entries.indexWhere((entry) => entry.id == entryId);
     if (index < 0) return;
     final entry = state.entries[index];
-
-    _replaying = true;
-    final Transaction? recreated;
-    try {
-      recreated = await _apply(entry.type, entry.undoPayload);
-    } finally {
-      _replaying = false;
-    }
-
-    // Recreating a row gives it a new id, so the entry has to be pointed at
-    // the row that now exists before it is used as anybody's payload again.
-    final reverted = recreated == null
-        ? entry
-        : _remapEntryTransactionId(entry, recreated.id);
-    if (recreated != null) {
-      final entries = List.of(state.entries);
-      entries[index] = reverted;
-      state = state.copyWith(entries: entries);
-    }
-
-    record(
-      title: 'Reverted: ${reverted.title}',
-      details: 'Reverted: ${reverted.details}',
-      type: reverted.type,
-      // Undoing a revert is doing the thing again, so the two sides swap.
-      undoPayload: reverted.redoPayload,
-      redoPayload: reverted.undoPayload,
+    final latest = _latestChangeAfter(index);
+    final wanted = latest == null
+        ? entry.undoPayload
+        : payloadWithout(
+            before: entry.undoPayload,
+            after: entry.redoPayload,
+            now: latest.redoPayload,
+          );
+    final renamed = await _apply(
+      entry.type,
+      wanted,
+      replacing: latest?.redoPayload ?? entry.redoPayload,
     );
+    if (!ref.mounted) return;
+    state = state.copyWith(entries: _withRenamed(renamed));
+
+    // Recreating a row gives it a new id, so what is recorded comes from the
+    // entry as it now reads.
+    final reverted = state.entries.firstWhere((entry) => entry.id == entryId);
+    _append(
+      UndoEntry(
+        id: DateTime.now().microsecondsSinceEpoch.toString(),
+        timestampUtc: DateTime.now().toUtc(),
+        title: 'Reverted: ${reverted.title}',
+        details: 'Reverted: ${reverted.details}',
+        type: reverted.type,
+        // Undoing a revert is doing the thing again, so the two sides swap.
+        undoPayload: latest?.redoPayload ?? reverted.redoPayload,
+        redoPayload: latest == null ? reverted.undoPayload : wanted,
+      ),
+    );
+  });
+
+  /// The last change made to the same row after the one at [index], if any.
+  UndoEntry? _latestChangeAfter(int index) {
+    final entry = state.entries[index];
+    final key = switch (entry.type) {
+      UndoActionType.transactionUpdate => 'id',
+      UndoActionType.accountUpdate => 'accountId',
+      UndoActionType.budgetUpdate => 'budgetId',
+      UndoActionType.billUpdate => 'billId',
+      UndoActionType.recurrenceUpdate => 'recurrenceId',
+      UndoActionType.piggyBankUpdate => 'piggyBankId',
+      _ => null,
+    };
+    if (key == null) return null;
+    return state.entries
+        .take(state.cursor + 1)
+        .skip(index + 1)
+        .where(
+          (later) =>
+              later.type == entry.type &&
+              later.redoPayload[key] == entry.redoPayload[key],
+        )
+        .lastOrNull;
   }
 
-  Future<void> redo() async {
+  Future<void> redo() => _replay(() async {
     if (!state.canRedo) return;
     final target = state.cursor + 1;
     final entry = state.entries[target];
-    _replaying = true;
-    try {
-      final recreated = await _apply(entry.type, entry.redoPayload);
-      var entries = state.entries;
-      if (recreated != null) {
-        entries = List.of(entries);
-        entries[target] = _remapEntryTransactionId(entry, recreated.id);
-      }
-      state = state.copyWith(entries: entries, cursor: target);
-      await _persist();
-    } finally {
-      _replaying = false;
-    }
+    final renamed = await _apply(
+      entry.type,
+      entry.redoPayload,
+      replacing: entry.undoPayload,
+    );
+    if (!ref.mounted) return;
+    final entries = _withRenamed(renamed);
+    state = state.copyWith(
+      entries: entries,
+      cursor: min(target, entries.length - 1),
+    );
+  });
+
+  /// The history with every mention of a row that was written again pointing
+  /// at the row that now exists. An edit made before a deletion names it too,
+  /// so following only the entry replayed left the ones around it stuck.
+  List<UndoEntry> _withRenamed(List<_Renamed> renames) {
+    if (renames.isEmpty) return state.entries;
+    return [for (final entry in state.entries) _renamedEntry(entry, renames)];
   }
 
-  /// Recreating a transaction assigns a new server id; keep the history entry
-  /// pointing at the live row so the opposite action still works.
-  UndoEntry _remapEntryTransactionId(UndoEntry entry, String newId) {
-    Map<String, Object?> remap(Map<String, Object?> payload) {
-      final next = Map<String, Object?>.from(payload);
-      if (next['transactionId'] is String) next['transactionId'] = newId;
-      if (next['id'] is String) next['id'] = newId;
-      return next;
+  UndoEntry _renamedEntry(UndoEntry entry, List<_Renamed> renames) {
+    final isTransaction = _transactionTypes.contains(entry.type);
+    Map<String, Object?> rename(Map<String, Object?> payload) {
+      Object? next = payload;
+      for (final (:kind, :from, :to) in renames) {
+        // Inside anything else a bare `id` is some other table's.
+        final keys = {
+          ..._idKeys[kind] ?? {kind},
+          if (kind == 'transactionId' && isTransaction) 'id',
+        };
+        next = renameId(next, keys, from, to);
+      }
+      return next! as Map<String, Object?>;
     }
 
+    final undoPayload = rename(entry.undoPayload);
+    final redoPayload = rename(entry.redoPayload);
+    if (identical(undoPayload, entry.undoPayload) &&
+        identical(redoPayload, entry.redoPayload)) {
+      return entry;
+    }
     return UndoEntry(
       id: entry.id,
       timestampUtc: entry.timestampUtc,
       title: entry.title,
       details: entry.details,
       type: entry.type,
-      undoPayload: remap(entry.undoPayload),
-      redoPayload: remap(entry.redoPayload),
+      undoPayload: undoPayload,
+      redoPayload: redoPayload,
     );
+  }
+
+  static const _transactionTypes = {
+    UndoActionType.transactionCreate,
+    UndoActionType.transactionUpdate,
+    UndoActionType.transactionDelete,
+  };
+
+  /// Every key an id of a kind is kept under. A kind not listed has the one.
+  static const _idKeys = {
+    'accountId': {
+      'accountId',
+      'sourceId',
+      'destinationId',
+      'accountIds',
+      'currentAmounts',
+    },
+  };
+
+  /// What a row written again is called now, for [_withRenamed].
+  List<_Renamed> _renamed(
+    String kind,
+    Map<String, Object?> replacing,
+    String? to,
+  ) {
+    final from = replacing[kind];
+    return from is String && from.isNotEmpty && to != null
+        ? [(kind: kind, from: from, to: to)]
+        : [];
+  }
+
+  /// The same for a repeating transaction. Firefly refuses an update that names
+  /// a line the rule does not have.
+  List<_Renamed> _renamedRecurrence(
+    RecurrenceInput written,
+    Recurrence? created,
+    Map<String, Object?> replacing,
+  ) {
+    if (created == null) return const [];
+    final lines = [...created.transactions];
+    final renames = _renamed('recurrenceId', replacing, created.id);
+    for (final line in written.transactions) {
+      final index = lines.indexWhere(
+        (other) =>
+            other.description == line.description &&
+            other.amount == line.amount,
+      );
+      if (index < 0) continue;
+      final to = lines.removeAt(index).id;
+      final from = line.id;
+      if (from == null || to == null) continue;
+      renames.add((kind: 'transactionLineId', from: from, to: to));
+    }
+    return renames;
+  }
+
+  /// The same for a transaction, whose lines are new as well. Paired by what
+  /// they say, since Firefly need not answer in the order it was asked.
+  List<_Renamed> _renamedTransaction(
+    Transaction written,
+    Transaction? created,
+    Map<String, Object?> replacing,
+  ) {
+    if (created == null) return const [];
+    final lines = [...created.resolvedSplits()];
+    final renames = _renamed('transactionId', replacing, created.id);
+    for (final line in written.resolvedSplits()) {
+      final index = lines.indexWhere(
+        (other) =>
+            other.description == line.description &&
+            other.amount == line.amount,
+      );
+      if (index < 0) continue;
+      final to = lines.removeAt(index).journalId;
+      final from = line.journalId;
+      if (from == null || to == null) continue;
+      renames.add((kind: 'journalId', from: from, to: to));
+    }
+    return renames;
   }
 
   /// Refreshes the transaction caches after an undo/redo mutation through the
@@ -502,12 +658,16 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
     );
   }
 
-  /// Applies an undo/redo action. Returns the recreated transaction when the
-  /// action recreated one server-side (its id changes), null otherwise.
-  Future<Transaction?> _apply(
+  /// Applies an undo/redo action. Answers what now goes by another id, which is
+  /// the row itself when the action wrote a deleted one again.
+  /// [replacing] is the other side of the entry, the state [payload] takes the
+  /// place of. It says what an update has to clear or take out again.
+  Future<List<_Renamed>> _apply(
     UndoActionType type,
-    Map<String, Object?> payload,
-  ) async {
+    Map<String, Object?> payload, {
+    required Map<String, Object?> replacing,
+  }) async {
+    var renamed = const <_Renamed>[];
     switch (type) {
       case UndoActionType.themeMode:
         final value = payload['mode'] as String? ?? ThemeMode.system.name;
@@ -584,17 +744,18 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         final service = ref.read(apiServiceProvider);
         final accountId = payload['accountId'] as String?;
         if (accountId != null && accountId.isNotEmpty) {
-          await service?.deleteAccount(accountId);
+          await _deleteUnusedAccount(service, accountId);
         } else {
           final name = payload['name'] as String?;
           final accountType = payload['type'] as String?;
           final currencyCode = payload['currencyCode'] as String?;
           if (name != null && accountType != null && currencyCode != null) {
-            await service?.createAccount(
+            final created = await service?.createAccount(
               name: name,
               type: accountType,
               currencyCode: currencyCode,
             );
+            renamed = _renamed('accountId', replacing, created?.id);
           }
         }
         ref.invalidate(accountsProvider);
@@ -612,17 +773,18 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         final service = ref.read(apiServiceProvider);
         final accountId = payload['accountId'] as String?;
         if (accountId != null && accountId.isNotEmpty) {
-          await service?.deleteAccount(accountId);
+          await _deleteUnusedAccount(service, accountId);
         } else {
           final name = payload['name'] as String?;
           final accountType = payload['type'] as String?;
           final currencyCode = payload['currencyCode'] as String?;
           if (name != null && accountType != null && currencyCode != null) {
-            await service?.createAccount(
+            final created = await service?.createAccount(
               name: name,
               type: accountType,
               currencyCode: currencyCode,
             );
+            renamed = _renamed('accountId', replacing, created?.id);
           }
         }
         ref.invalidate(accountsProvider);
@@ -635,7 +797,8 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         } else {
           final input = _budgetInputFromPayload(payload);
           if (input != null) {
-            await service?.createBudget(input);
+            final created = await service?.createBudget(input);
+            renamed = _renamed('budgetId', replacing, created?.id);
           }
         }
         ref.invalidate(budgetsProvider);
@@ -645,6 +808,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         final budgetId = payload['budgetId'] as String?;
         final input = _budgetInputFromPayload(payload);
         if (budgetId != null && input != null) {
+          _refuseEmptying(kBudgetKeeps, replacing, payload);
           await service?.updateBudget(budgetId, input);
           ref.invalidate(budgetsProvider);
         }
@@ -657,7 +821,8 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         } else {
           final input = _budgetInputFromPayload(payload);
           if (input != null) {
-            await service?.createBudget(input);
+            final created = await service?.createBudget(input);
+            renamed = _renamed('budgetId', replacing, created?.id);
           }
         }
         ref.invalidate(budgetsProvider);
@@ -673,7 +838,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
           if (transaction != null) {
             final created = await service?.createTransaction(transaction);
             await _refreshTransactionCaches(upsert: created);
-            return created;
+            renamed = _renamedTransaction(transaction, created, replacing);
           }
         }
         break;
@@ -681,7 +846,10 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         final service = ref.read(apiServiceProvider);
         final transaction = _transactionFromPayload(payload);
         if (transaction != null) {
-          final saved = await service?.updateTransaction(transaction);
+          final replaced = _transactionFromPayload(replacing);
+          final saved = await service?.updateTransaction(
+            replaced == null ? transaction : transaction.asEditOf(replaced),
+          );
           await _refreshTransactionCaches(upsert: saved);
         }
         break;
@@ -698,7 +866,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
           if (transaction != null) {
             final created = await service?.createTransaction(transaction);
             await _refreshTransactionCaches(upsert: created);
-            return created;
+            renamed = _renamedTransaction(transaction, created, replacing);
           }
         }
         break;
@@ -710,7 +878,8 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         } else {
           final input = _billInputFromPayload(payload);
           if (input != null) {
-            await service?.createBill(input);
+            final created = await service?.createBill(input);
+            renamed = _renamed('billId', replacing, created?.id);
           }
         }
         ref.invalidate(billsProvider);
@@ -720,6 +889,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         final billId = payload['billId'] as String?;
         final input = _billInputFromPayload(payload);
         if (billId != null && input != null) {
+          _refuseEmptying(kBillKeeps, replacing, payload);
           await service?.updateBill(billId, input);
           ref.invalidate(billsProvider);
         }
@@ -732,7 +902,8 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         } else {
           final input = _billInputFromPayload(payload);
           if (input != null) {
-            await service?.createBill(input);
+            final created = await service?.createBill(input);
+            renamed = _renamed('billId', replacing, created?.id);
           }
         }
         ref.invalidate(billsProvider);
@@ -743,9 +914,10 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         if (recurrenceId != null && recurrenceId.isNotEmpty) {
           await service?.deleteRecurrence(recurrenceId);
         } else {
-          final input = _recurrenceInputFromPayload(payload);
+          final input = recurrenceInputFromPayload(payload);
           if (input != null) {
-            await service?.createRecurrence(input);
+            final created = await service?.createRecurrence(input);
+            renamed = _renamedRecurrence(input, created, replacing);
           }
         }
         ref.invalidate(recurrencesProvider);
@@ -753,9 +925,20 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
       case UndoActionType.recurrenceUpdate:
         final service = ref.read(apiServiceProvider);
         final recurrenceId = payload['recurrenceId'] as String?;
-        final input = _recurrenceInputFromPayload(payload);
+        final input = recurrenceInputFromPayload(payload);
         if (recurrenceId != null && input != null) {
-          await service?.updateRecurrence(recurrenceId, input);
+          _refuseEmptying(kRecurrenceKeeps, replacing, payload);
+          final live = await service?.getRecurrence(recurrenceId);
+          // An entry from before every line was kept knows only the first, and
+          // sending that alone would delete the others.
+          if (live != null &&
+              live.transactions.length > input.transactions.length) {
+            throw StateError(
+              'Not undone: this repeating transaction has more lines than the '
+              'entry kept, and undoing it would delete them.',
+            );
+          }
+          await service?.updateRecurrence(recurrenceId, input, current: live);
           ref.invalidate(recurrencesProvider);
         }
         break;
@@ -765,9 +948,10 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         if (recurrenceId != null && recurrenceId.isNotEmpty) {
           await service?.deleteRecurrence(recurrenceId);
         } else {
-          final input = _recurrenceInputFromPayload(payload);
+          final input = recurrenceInputFromPayload(payload);
           if (input != null) {
-            await service?.createRecurrence(input);
+            final created = await service?.createRecurrence(input);
+            renamed = _renamedRecurrence(input, created, replacing);
           }
         }
         ref.invalidate(recurrencesProvider);
@@ -780,7 +964,8 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         } else {
           final input = _piggyBankInputFromPayload(payload);
           if (input != null) {
-            await service?.createPiggyBank(input);
+            final created = await service?.createPiggyBank(input);
+            renamed = _renamed('piggyBankId', replacing, created?.id);
           }
         }
         ref.invalidate(piggyBanksProvider);
@@ -791,6 +976,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         final piggyBankId = payload['piggyBankId'] as String?;
         final input = _piggyBankInputFromPayload(payload);
         if (piggyBankId != null && input != null) {
+          _refuseEmptying(kPiggyBankKeeps, replacing, payload);
           await service?.updatePiggyBank(piggyBankId, input);
           ref.invalidate(piggyBanksProvider);
           ref.invalidate(piggyBankEventsProvider);
@@ -804,7 +990,8 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         } else {
           final input = _piggyBankInputFromPayload(payload);
           if (input != null) {
-            await service?.createPiggyBank(input);
+            final created = await service?.createPiggyBank(input);
+            renamed = _renamed('piggyBankId', replacing, created?.id);
           }
         }
         ref.invalidate(piggyBanksProvider);
@@ -814,18 +1001,58 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         final service = ref.read(apiServiceProvider);
         final accountId = payload['accountId'] as String?;
         if (accountId != null && accountId.isNotEmpty) {
-          await service?.deleteAccount(accountId);
+          await _deleteUnusedAccount(service, accountId);
         } else {
           final input = _liabilityInputFromPayload(payload);
           if (input != null) {
-            await service?.createLiability(input);
+            final created = await service?.createLiability(input);
+            renamed = _renamed('accountId', replacing, created?.id);
           }
         }
         ref.invalidate(accountsProvider);
         break;
     }
-    return null;
+    return renamed;
   }
+
+  /// Firefly deletes every transaction of an account along with it, and those
+  /// may have come from an import or an agent the history knows nothing about.
+  Future<void> _deleteUnusedAccount(FireflyService? service, String id) async {
+    if (service == null) return;
+    // An account can bring its own opening balance, and that one goes with it.
+    const own = {'opening balance', 'liability credit'};
+    final page = await service.getAccountTransactionsPage(
+      id,
+      page: 1,
+      limit: own.length + 1,
+    );
+    if (page.transactions.any((row) => !own.contains(row.type))) {
+      throw StateError(
+        'The account holds transactions, and deleting it would delete them '
+        'too. Delete it from its own page if that is what you want.',
+      );
+    }
+    await service.deleteAccount(id);
+  }
+
+  /// Undoing such a change would answer as if it had been taken back.
+  void _refuseEmptying(
+    Set<String> keys,
+    Map<String, Object?> replacing,
+    Map<String, Object?> payload,
+  ) {
+    final fields = emptiedFields(keys, replacing, payload);
+    if (fields.isEmpty) return;
+    throw StateError(
+      'Not undone: Firefly III cannot empty ${fields.join(', ')} through its '
+      'API. Remove it in Firefly III itself.',
+    );
+  }
+
+  /// What the entry says of [key], with nothing there as empty rather than
+  /// null, which an update takes as not mentioned.
+  String? _emptied(Map<String, Object?> payload, String key) =>
+      payload.containsKey(key) ? payload[key] as String? ?? '' : null;
 
   DateTime _readDate(
     Map<String, Object?> payload,
@@ -857,7 +1084,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
     return BudgetInput(
       name: name,
       active: payload['active'] as bool? ?? true,
-      notes: payload['notes'] as String?,
+      notes: _emptied(payload, 'notes'),
       autoBudgetType: AutoBudgetType.parse(
         payload['autoBudgetType'] as String?,
       ),
@@ -895,8 +1122,8 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
       active: payload['active'] as bool? ?? true,
       endDate: _readNullableDate(payload, 'endDate'),
       extensionDate: _readNullableDate(payload, 'extensionDate'),
-      notes: payload['notes'] as String?,
-      objectGroupTitle: payload['objectGroupTitle'] as String?,
+      notes: _emptied(payload, 'notes'),
+      objectGroupTitle: _emptied(payload, 'objectGroupTitle'),
     );
   }
 
@@ -921,79 +1148,11 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
       accountIds: accountIds,
       startDate: _readDate(payload, 'startDate', DateTime.now()),
       targetDate: _readNullableDate(payload, 'targetDate'),
-      notes: payload['notes'] as String?,
-      objectGroupTitle: payload['objectGroupTitle'] as String?,
+      notes: _emptied(payload, 'notes'),
+      objectGroupTitle: _emptied(payload, 'objectGroupTitle'),
       currentAmounts: (payload['currentAmounts'] as Map<String, Object?>?)?.map(
         (id, v) => MapEntry(id, (v as num).toDouble()),
       ),
-    );
-  }
-
-  RecurrenceInput? _recurrenceInputFromPayload(Map<String, Object?> payload) {
-    final title = payload['title'] as String?;
-    if (title == null) return null;
-    final type = RecurrenceTransactionType.values.firstWhere(
-      (item) => item.name == (payload['type'] as String?),
-      orElse: () => RecurrenceTransactionType.withdrawal,
-    );
-    final repetitionType = RecurrenceRepetitionType.values.firstWhere(
-      (item) => item.name == (payload['repetitionType'] as String?),
-      orElse: () => RecurrenceRepetitionType.monthly,
-    );
-    final weekend = RecurrenceWeekendMode.values.firstWhere(
-      (item) => item.name == (payload['weekendMode'] as String?),
-      orElse: () => RecurrenceWeekendMode.createAnyway,
-    );
-    final sourceId = payload['sourceId'] as String?;
-    final destinationId = payload['destinationId'] as String?;
-    final amount = (payload['amount'] as num?)?.toDouble();
-    final currencyCode = payload['currencyCode'] as String?;
-    final txDescription = payload['transactionDescription'] as String?;
-    if (sourceId == null ||
-        destinationId == null ||
-        amount == null ||
-        currencyCode == null ||
-        txDescription == null) {
-      return null;
-    }
-    return RecurrenceInput(
-      type: type,
-      title: title,
-      description: payload['description'] as String?,
-      firstDate: _readDate(payload, 'firstDate', DateTime.now()),
-      repeatUntil: _readNullableDate(payload, 'repeatUntil'),
-      nrOfRepetitions: payload['nrOfRepetitions'] as int?,
-      applyRules: payload['applyRules'] as bool? ?? true,
-      active: payload['active'] as bool? ?? true,
-      notes: payload['notes'] as String?,
-      repetitions: [
-        RecurrenceRepetitionInput(
-          type: repetitionType,
-          moment: payload['moment'] as String? ?? '',
-          skip: payload['skip'] as int? ?? 0,
-          weekend: weekend,
-        ),
-      ],
-      transactions: [
-        RecurrenceTransactionInput(
-          id: payload['transactionLineId'] as String?,
-          description: txDescription,
-          amount: amount,
-          currencyCode: currencyCode,
-          foreignAmount: (payload['foreignAmount'] as num?)?.toDouble(),
-          foreignCurrencyCode: payload['foreignCurrencyCode'] as String?,
-          sourceId: sourceId,
-          destinationId: destinationId,
-          budgetId: payload['budgetId'] as String?,
-          categoryId: payload['categoryId'] as String?,
-          billId: payload['billId'] as String?,
-          tags:
-              (payload['tags'] as List<Object?>?)
-                  ?.whereType<String>()
-                  .toList() ??
-              const [],
-        ),
-      ],
     );
   }
 
@@ -1065,6 +1224,12 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
       interestDate: _readNullableDate(payload, 'interestDate'),
       groupTitle: payload['groupTitle'] as String?,
       reconciled: payload['reconciled'] as bool? ?? false,
+      otherFields: {
+        for (final field
+            in (payload['otherFields'] as Map<Object?, Object?>? ?? const {})
+                .entries)
+          '${field.key}': '${field.value}',
+      },
     );
   }
 
@@ -1123,25 +1288,43 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
     }
   }
 
+  /// Entries never change once made, and a history holds up to 100 000 of them.
+  /// Encoding every one again on each change stalled the app.
+  static final _encodedEntries = Expando<String>();
+
+  String _encodeSnapshot() {
+    final entries = [
+      for (final entry in state.entries)
+        _encodedEntries[entry] ??= jsonEncode(entry.toJson()),
+    ].join(',');
+    return '{"cursor":${state.cursor},"index":${state.cursor},'
+        '"limit":${state.limit},"entries":[$entries]}';
+  }
+
   Future<void> _writeSnapshot() async {
-    final payload = <String, Object?>{
-      'cursor': state.cursor,
-      'index': state.cursor,
-      'limit': state.limit,
-      'entries': state.entries.map((entry) => entry.toJson()).toList(),
-    };
     if (ref.read(deploymentConfigProvider).isServer) {
       final client = ref.read(serverSessionProvider.notifier).client;
       if (client != null && client.sessionToken != null) {
         try {
-          await client.putUndo(payload);
+          await client.putUndo({
+            'cursor': state.cursor,
+            'index': state.cursor,
+            'limit': state.limit,
+            'entries': [for (final entry in state.entries) entry.toJson()],
+          });
         } on Object {
           // Keep in-memory history; next successful persist will sync.
         }
       }
       return;
     }
-    await ref.read(undoHistoryStoreProvider).write(jsonEncode(payload));
+    try {
+      await ref.read(undoHistoryStoreProvider).write(_encodeSnapshot());
+    } on Object catch (error, stackTrace) {
+      // A full disk is no reason to report a change that did go through as
+      // failed. The next change writes the whole history again.
+      _log.warning('Could not save the undo history', error, stackTrace);
+    }
   }
 }
 

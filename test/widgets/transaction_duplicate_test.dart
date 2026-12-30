@@ -52,6 +52,7 @@ void main() {
         categoryName: 'Food',
         currencySymbol: '€',
         currencyCode: 'EUR',
+        otherFields: const {'external_id': 'bank-1'},
       );
       final splitB = splitA.copyWith(amount: 20, categoryName: 'Household');
       final source = splitA.copyWith(
@@ -60,6 +61,7 @@ void main() {
       );
 
       final duplicate = transactionForDuplicate(source);
+      expect(duplicate.splits.first.otherFields, isEmpty);
       final now = DateTime.now();
 
       expect(duplicate.splits, hasLength(2));

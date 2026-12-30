@@ -18,6 +18,7 @@ import '../providers/write_ahead_provider.dart';
 import '../l10n/l10n_extensions.dart';
 import '../utils/app_feedback.dart';
 import '../widgets/firefly_refresh_button.dart';
+import '../widgets/history_entry_details.dart';
 import '../widgets/view_mode_switch.dart';
 import '../widgets/person_selector_widget.dart';
 import '../widgets/fun_decorated_surface.dart';
@@ -960,6 +961,10 @@ class _HeaderState extends ConsumerState<_Header> {
   Timer? _debounce;
   bool _searchOpen = false;
 
+  /// The query the field was last brought in line with. The text runs ahead of
+  /// it while a pause is waited out, and keeps a trailing space it drops.
+  String _syncedQuery = '';
+
   @override
   void initState() {
     super.initState();
@@ -974,6 +979,8 @@ class _HeaderState extends ConsumerState<_Header> {
   }
 
   void _applySearch(String value) {
+    _debounce?.cancel();
+    _syncedQuery = value.trim();
     final uri = GoRouterState.of(context).uri;
     final next = RouteQuery.withSearch(uri, value);
     if (next != uri.toString()) {
@@ -1020,7 +1027,9 @@ class _HeaderState extends ConsumerState<_Header> {
       contextualHintSubtitle = 'Search by piggy bank name.';
     }
 
-    if (_searchController.text != query) {
+    // Only a query that came from somewhere else replaces what was typed.
+    if (query != _syncedQuery) {
+      _syncedQuery = query;
       _searchController.value = TextEditingValue(
         text: query,
         selection: TextSelection.collapsed(offset: query.length),
@@ -1166,7 +1175,10 @@ class _HeaderState extends ConsumerState<_Header> {
                   child: IconButton(
                     onPressed:
                         canWrite && ref.watch(undoHistoryProvider).canUndo
-                        ? () => ref.read(undoHistoryProvider.notifier).undo()
+                        ? () => takeHistoryStep(
+                            context,
+                            ref.read(undoHistoryProvider.notifier).undo,
+                          )
                         : null,
                     icon: Icon(
                       LucideIcons.undo2,
@@ -1181,7 +1193,10 @@ class _HeaderState extends ConsumerState<_Header> {
                   child: IconButton(
                     onPressed:
                         canWrite && ref.watch(undoHistoryProvider).canRedo
-                        ? () => ref.read(undoHistoryProvider.notifier).redo()
+                        ? () => takeHistoryStep(
+                            context,
+                            ref.read(undoHistoryProvider.notifier).redo,
+                          )
                         : null,
                     icon: Icon(
                       LucideIcons.redo2,
@@ -1282,7 +1297,10 @@ class _HeaderState extends ConsumerState<_Header> {
                 message: l10n.tooltipUndo,
                 child: IconButton(
                   onPressed: canWrite && ref.watch(undoHistoryProvider).canUndo
-                      ? () => ref.read(undoHistoryProvider.notifier).undo()
+                      ? () => takeHistoryStep(
+                          context,
+                          ref.read(undoHistoryProvider.notifier).undo,
+                        )
                       : null,
                   icon: Icon(LucideIcons.undo2, size: 20, color: colors.text2),
                   splashRadius: 20,
@@ -1292,7 +1310,10 @@ class _HeaderState extends ConsumerState<_Header> {
                 message: l10n.tooltipRedo,
                 child: IconButton(
                   onPressed: canWrite && ref.watch(undoHistoryProvider).canRedo
-                      ? () => ref.read(undoHistoryProvider.notifier).redo()
+                      ? () => takeHistoryStep(
+                          context,
+                          ref.read(undoHistoryProvider.notifier).redo,
+                        )
                       : null,
                   icon: Icon(LucideIcons.redo2, size: 20, color: colors.text2),
                   splashRadius: 20,

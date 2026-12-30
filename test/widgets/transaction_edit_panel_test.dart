@@ -637,6 +637,7 @@ void main() {
   Transaction splitTransaction() {
     final food = Transaction(
       id: 'split-1',
+      journalId: 'journal-1',
       type: 'withdrawal',
       date: DateTime(2026, 7, 1),
       amount: 40,
@@ -649,6 +650,7 @@ void main() {
     );
     final clothes = Transaction(
       id: 'split-1',
+      journalId: 'journal-2',
       type: 'withdrawal',
       date: DateTime(2026, 7, 1),
       amount: 60,
@@ -661,6 +663,43 @@ void main() {
     );
     return food.copyWith(groupTitle: 'Shopping trip', splits: [food, clothes]);
   }
+
+  testWidgets('an interest date can be taken off again', (tester) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    final before = splitTransaction().splits.first.copyWith(
+      interestDate: DateTime(2026, 7, 9),
+    );
+    Transaction? saved;
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: Material(
+          child: SingleChildScrollView(
+            child: TransactionEditPanel(
+              transaction: before,
+              onCancel: () {},
+              onSave: (transaction) async => saved = transaction,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.byType(ExpansionTile));
+    await tester.tap(find.byType(ExpansionTile));
+    await tester.pumpAndSettle();
+    final clear = find.byTooltip('Clear');
+    await tester.ensureVisible(clear);
+    await tester.tap(clear);
+    await tester.pumpAndSettle();
+    expect(clear, findsNothing);
+
+    await tester.ensureVisible(find.widgetWithText(ElevatedButton, 'Save'));
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Save'));
+    await tester.pumpAndSettle();
+    expect(saved!.asEditOf(before).clearedFields, contains('interest_date'));
+  });
 
   testWidgets('split edit exposes editable total amount', (tester) async {
     configureLargeScreen(tester);
@@ -787,6 +826,12 @@ void main() {
 
     expect(saved, isNotNull);
     expect(saved!.totalAmount, 120);
+    // Without them Firefly replaces every line, attachments and all.
+    expect(
+      saved!.splits.map((leg) => leg.journalId),
+      splitTransaction().splits.map((leg) => leg.journalId),
+    );
+    expect(saved!.splits.map((leg) => leg.journalId), everyElement(isNotNull));
   });
 
   testWidgets('an expense counterparty does not make a spend foreign', (

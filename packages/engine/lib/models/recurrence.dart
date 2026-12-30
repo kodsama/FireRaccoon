@@ -1,3 +1,4 @@
+import '../utils/money.dart';
 import 'firefly_date.dart';
 import 'recurrence_schedule_rule.dart';
 
@@ -74,6 +75,13 @@ class RecurrenceRepetition {
     this.description,
   });
 
+  RecurrenceRepetitionInput toInput() => RecurrenceRepetitionInput(
+    type: type,
+    moment: moment,
+    skip: skip,
+    weekend: weekend,
+  );
+
   factory RecurrenceRepetition.fromJson(Map<String, dynamic> json) {
     return RecurrenceRepetition(
       id: json['id']?.toString(),
@@ -126,6 +134,21 @@ class RecurrenceTransactionLine {
     this.billName,
     this.tags = const [],
   });
+
+  RecurrenceTransactionInput toInput() => RecurrenceTransactionInput(
+    id: id,
+    description: description,
+    amount: amount,
+    currencyCode: currencyCode,
+    foreignAmount: foreignAmount,
+    foreignCurrencyCode: foreignCurrencyCode,
+    sourceId: sourceId ?? '',
+    destinationId: destinationId ?? '',
+    budgetId: budgetId,
+    categoryId: categoryId,
+    billId: billId,
+    tags: tags,
+  );
 
   factory RecurrenceTransactionLine.fromJson(Map<String, dynamic> json) {
     final tagsRaw = json['tags'];
@@ -206,6 +229,24 @@ class Recurrence {
   RecurrenceTransactionLine? get primaryTransaction =>
       transactions.isEmpty ? null : transactions.first;
 
+  /// This rule as a write, every schedule and line with it.
+  ///
+  /// Firefly deletes a stored line an update leaves out, so a change to one
+  /// field still has to carry them all.
+  RecurrenceInput toInput({bool? active}) => RecurrenceInput(
+    type: type,
+    title: title,
+    description: description,
+    firstDate: firstDate,
+    repeatUntil: repeatUntil,
+    nrOfRepetitions: nrOfRepetitions,
+    applyRules: applyRules,
+    active: active ?? this.active,
+    notes: notes,
+    repetitions: [for (final repetition in repetitions) repetition.toInput()],
+    transactions: [for (final line in transactions) line.toInput()],
+  );
+
   factory Recurrence.fromJson(Map<String, dynamic> json) {
     final attrs = json['attributes'] as Map<String, dynamic>? ?? {};
     final repetitionsRaw = attrs['repetitions'] as List<dynamic>? ?? [];
@@ -265,10 +306,13 @@ class RecurrenceTransactionInput {
     this.tags = const [],
   });
 
-  Map<String, dynamic> toJson({required bool isUpdate}) {
+  Map<String, dynamic> toJson({
+    required bool isUpdate,
+    AmountFormat format = centsFormat,
+  }) {
     final body = <String, dynamic>{
       'description': description,
-      'amount': amount.toStringAsFixed(2),
+      'amount': format(amount, currencyCode),
       'currency_code': currencyCode,
       'source_id': sourceId,
       'destination_id': destinationId,
@@ -278,7 +322,7 @@ class RecurrenceTransactionInput {
       body['id'] = id;
     }
     if (foreignAmount != null && foreignCurrencyCode != null) {
-      body['foreign_amount'] = foreignAmount!.toStringAsFixed(2);
+      body['foreign_amount'] = format(foreignAmount!, foreignCurrencyCode);
       body['foreign_currency_code'] = foreignCurrencyCode;
     }
     if (budgetId != null && budgetId!.isNotEmpty) {
@@ -385,6 +429,7 @@ class RecurrenceInput {
   Map<String, dynamic> toJson({
     required bool isUpdate,
     bool includeRepetitions = true,
+    AmountFormat format = centsFormat,
   }) {
     final body = <String, dynamic>{
       'title': title,
@@ -402,7 +447,7 @@ class RecurrenceInput {
       if (includeRepetitions)
         'repetitions': repetitions.map((r) => r.toJson()).toList(),
       'transactions': transactions
-          .map((t) => t.toJson(isUpdate: isUpdate))
+          .map((t) => t.toJson(isUpdate: isUpdate, format: format))
           .toList(),
     };
 
@@ -412,7 +457,9 @@ class RecurrenceInput {
     }
 
     final trimmedNotes = notes?.trim();
-    if (trimmedNotes != null && trimmedNotes.isNotEmpty) {
+    // The schedule rule is a line of the notes, so notes left out when emptied
+    // kept a rule that had been taken off.
+    if (trimmedNotes != null && (isUpdate || trimmedNotes.isNotEmpty)) {
       body['notes'] = trimmedNotes;
     }
 

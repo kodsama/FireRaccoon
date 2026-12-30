@@ -31,7 +31,7 @@ class MoreScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final fun = context.funL10n(ref.watch(themeProvider).isRaccoonMode);
     final format = ref.watch(localeFormattingProvider);
-    final currency = ref.watch(primaryCurrencyProvider).value?.symbol ?? '€';
+    final currency = ref.watch(primaryCurrencyProvider).value?.symbol ?? '';
     String money(double amount) =>
         format.formatMoney(amount, currency, decimalDigits: 0);
 

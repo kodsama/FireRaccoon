@@ -56,6 +56,46 @@ class Transaction {
   /// intent keeps omission meaning "leave alone" for every existing caller.
   final Set<String> clearedFields;
 
+  /// Legs of the group this edit takes out, by journal id.
+  ///
+  /// A row can hold part of its group: Firefly pages and searches by leg, so a
+  /// list filtered on a payee answers with the matching leg alone. A leg that
+  /// is merely absent is therefore left as it is, and one that is meant to go
+  /// is named here.
+  final Set<String> removedJournalIds;
+
+  /// What an import or another app put on the journal, by API name. Nothing
+  /// here shows or edits these: they are carried so that a row written again,
+  /// after a delete or from a backup, is the row it was.
+  final Map<String, String> otherFields;
+
+  static const _otherTexts = [
+    'recurrence_id',
+    'internal_reference',
+    'external_id',
+    'external_url',
+    'bunq_payment_id',
+    'sepa_cc',
+    'sepa_ct_op',
+    'sepa_ct_id',
+    'sepa_db',
+    'sepa_country',
+    'sepa_ep',
+    'sepa_ci',
+    'sepa_batch_id',
+    'latitude',
+    'longitude',
+    'zoom_level',
+  ];
+
+  static const _otherDates = [
+    'book_date',
+    'process_date',
+    'due_date',
+    'payment_date',
+    'invoice_date',
+  ];
+
   Transaction({
     required this.id,
     this.journalId,
@@ -91,9 +131,73 @@ class Transaction {
     this.reconciled = false,
     this.createdAt,
     this.clearedFields = const {},
+    this.removedJournalIds = const {},
+    this.otherFields = const {},
   });
 
   bool get isSplitGroup => splits.length > 1;
+
+  /// This transaction as the start of a new one, which was neither imported nor
+  /// booked by a bank whatever the one it is copied from was.
+  Transaction withoutOtherFields() => copyWith(
+    otherFields: const {},
+    splits: [for (final leg in splits) leg.copyWith(otherFields: const {})],
+  );
+
+  /// Whether Firefly may hold more legs than this row does. Only a group that
+  /// was split has a title, so an ordinary transaction answers no.
+  bool get mayMissLegs => isSplitGroup || (groupTitle ?? '').isNotEmpty;
+
+  /// This transaction as an edit of [before]: what [before] has and this has
+  /// not is named as cleared or removed, because on the wire leaving a thing
+  /// out means leaving it alone.
+  Transaction asEditOf(Transaction before) {
+    final priorLegs = before.resolvedSplits();
+    final prior = {for (final leg in priorLegs) ?leg.journalId: leg};
+    final single = priorLegs.length == 1 && !isSplitGroup;
+    Transaction edited(Transaction leg) {
+      final was = prior[leg.journalId] ?? (single ? priorLegs.single : null);
+      return was == null
+          ? leg
+          : leg.copyWith(clearedFields: leg._emptiedSince(was));
+    }
+
+    final legs = [for (final leg in resolvedSplits()) edited(leg)];
+    final kept = {for (final leg in legs) ?leg.journalId};
+    return copyWith(
+      clearedFields: legs.first.clearedFields,
+      splits: splits.isEmpty ? null : legs,
+      removedJournalIds: single
+          ? const {}
+          : prior.keys.toSet().difference(kept),
+    );
+  }
+
+  /// The fields [was] carries and this does not, by their API name. Both halves
+  /// of a name and id pair, since Firefly resolves whichever still has a value.
+  Set<String> _emptiedSince(Transaction was) {
+    bool has(String? value) => value != null && value.isNotEmpty;
+    return {
+      if ((has(was.categoryName) || has(was.categoryId)) &&
+          !has(categoryName) &&
+          !has(categoryId)) ...[
+        'category_id',
+        'category_name',
+      ],
+      if ((has(was.budgetName) || has(was.budgetId)) &&
+          !has(budgetName) &&
+          !has(budgetId)) ...[
+        'budget_id',
+        'budget_name',
+      ],
+      if (has(was.notes) && !has(notes)) 'notes',
+      if (has(was.billId) && !has(billId)) 'bill_id',
+      if (has(was.piggyBankId) && !has(piggyBankId)) 'piggy_bank_id',
+      if (was.tags.isNotEmpty && tags.isEmpty) 'tags',
+      if (was.foreignAmount != null && foreignAmount == null) 'foreign_amount',
+      if (was.interestDate != null && interestDate == null) 'interest_date',
+    };
+  }
 
   /// Sum of all split amounts (equals [amount] for a single-line journal).
   /// Memoized: the model is immutable and this is read in tight loops.
@@ -131,15 +235,20 @@ class Transaction {
     final byJournal = {
       for (final leg in priorLegs) ?leg.journalId: leg.reconciled,
     };
+    bool flagOf(int index, Transaction leg) {
+      final known = byJournal[leg.journalId];
+      if (known != null) return known;
+      if (index >= priorLegs.length) return leg.reconciled;
+      // Position only speaks where a side had no id to go by. A leg with one
+      // that [before] never held keeps its own flag.
+      final unnamed =
+          (leg.journalId ?? '').isEmpty || priorLegs[index].journalId == null;
+      return unnamed ? priorLegs[index].reconciled : leg.reconciled;
+    }
+
     final legs = [
       for (final (index, leg) in resolvedSplits().indexed)
-        leg.copyWith(
-          reconciled:
-              byJournal[leg.journalId] ??
-              (index < priorLegs.length
-                  ? priorLegs[index].reconciled
-                  : before.reconciled),
-        ),
+        leg.copyWith(reconciled: flagOf(index, leg)),
     ];
     return copyWith(
       reconciled: legs.first.reconciled,
@@ -157,19 +266,21 @@ class Transaction {
     if (legs.length != priorLegs.length) return true;
     for (final (index, leg) in legs.indexed) {
       final prior = priorLegs[index];
-      if (leg.amount.toStringAsFixed(2) != prior.amount.toStringAsFixed(2) ||
+      if (amountText(leg.amount) != amountText(prior.amount) ||
           leg.currencyCode != prior.currencyCode ||
           leg.sourceId != prior.sourceId ||
           leg.sourceName != prior.sourceName ||
           leg.destinationId != prior.destinationId ||
           leg.destinationName != prior.destinationName ||
-          leg.foreignAmount?.toStringAsFixed(2) !=
-              prior.foreignAmount?.toStringAsFixed(2)) {
+          _foreignText(leg) != _foreignText(prior)) {
         return true;
       }
     }
     return false;
   }
+
+  static String? _foreignText(Transaction leg) =>
+      leg.foreignAmount == null ? null : amountText(leg.foreignAmount!);
 
   factory Transaction.fromJson(Map<String, dynamic> json) {
     final attrs = json['attributes'] as Map<String, dynamic>;
@@ -257,6 +368,12 @@ class Transaction {
       groupTitle: groupTitle,
       reconciled: _parseBool(tx['reconciled']),
       createdAt: parseFireflyDate(tx['created_at']),
+      otherFields: {
+        for (final key in _otherTexts)
+          if ('${tx[key] ?? ''}'.isNotEmpty) key: '${tx[key]}',
+        for (final key in _otherDates)
+          if (parseFireflyDate(tx[key]) case final date?) key: _day(date),
+      },
     );
   }
 
@@ -304,6 +421,8 @@ class Transaction {
     bool? reconciled,
     DateTime? createdAt,
     Set<String>? clearedFields,
+    Set<String>? removedJournalIds,
+    Map<String, String>? otherFields,
     bool clearForeignAmount = false,
     bool clearBudget = false,
     bool clearBill = false,
@@ -355,6 +474,8 @@ class Transaction {
       reconciled: reconciled ?? this.reconciled,
       createdAt: createdAt ?? this.createdAt,
       clearedFields: clearedFields ?? this.clearedFields,
+      removedJournalIds: removedJournalIds ?? this.removedJournalIds,
+      otherFields: otherFields ?? this.otherFields,
     );
   }
 
@@ -366,9 +487,12 @@ class Transaction {
 
   List<Transaction> resolvedSplits() => _resolvedSplits;
 
-  Map<String, dynamic> toApiPayload({bool isUpdate = false}) {
+  Map<String, dynamic> toApiPayload({
+    bool isUpdate = false,
+    AmountFormat format = centsFormat,
+  }) {
     final items = resolvedSplits()
-        .map((split) => split.toSplitJson(isUpdate: isUpdate))
+        .map((split) => split.toSplitJson(isUpdate: isUpdate, format: format))
         .toList();
     final payload = <String, dynamic>{'transactions': items};
     if (items.length > 1) {
@@ -396,7 +520,12 @@ class Transaction {
   static String formatApiDateTime(DateTime date) =>
       (date.isUtc ? date.toLocal() : date).toIso8601String();
 
-  Map<String, dynamic> toSplitJson({bool isUpdate = false}) {
+  static String _day(DateTime date) => date.toIso8601String().split('T').first;
+
+  Map<String, dynamic> toSplitJson({
+    bool isUpdate = false,
+    AmountFormat format = centsFormat,
+  }) {
     final omitFinancials = isUpdate && reconciled;
     final split = <String, dynamic>{
       // Firefly reads "opening balance" back but only accepts the hyphenated
@@ -420,7 +549,7 @@ class Transaction {
     }
 
     if (!omitFinancials) {
-      split['amount'] = amount.toStringAsFixed(2);
+      split['amount'] = format(amount, currencyCode);
       split['currency_code'] = currencyCode;
       if (sourceId != null && sourceId!.isNotEmpty) {
         split['source_id'] = sourceId;
@@ -433,10 +562,13 @@ class Transaction {
         split['destination_name'] = destinationName;
       }
       if (foreignAmount != null) {
-        split['foreign_amount'] = foreignAmount!.toStringAsFixed(2);
+        split['foreign_amount'] = format(foreignAmount!, foreignCurrencyCode);
         if (foreignCurrencyCode != null && foreignCurrencyCode!.isNotEmpty) {
           split['foreign_currency_code'] = foreignCurrencyCode;
         }
+      } else if (clearedFields.contains('foreign_amount')) {
+        // Zero is how Firefly is told to drop it; an empty one is refused.
+        split['foreign_amount'] = '0';
       }
     }
 
@@ -470,8 +602,14 @@ class Transaction {
       piggyBankId,
       has: piggyBankId != null && piggyBankId!.isNotEmpty,
     );
-    if (interestDate != null) {
-      split['interest_date'] = interestDate!.toIso8601String().split('T').first;
+    put(
+      'interest_date',
+      interestDate == null ? null : _day(interestDate!),
+      has: interestDate != null,
+    );
+    // A leg that names its journal is still there, with all of these on it.
+    if (!split.containsKey('transaction_journal_id')) {
+      split.addAll(otherFields);
     }
     split['reconciled'] = reconciled;
 

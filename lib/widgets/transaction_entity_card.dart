@@ -33,8 +33,9 @@ import '../widgets/rule_suggestion_card.dart';
 export '../providers/transaction_list_refresh.dart'
     show refreshTransactionLists;
 
-/// Builds a create payload identical to [source] but dated today.
-Transaction transactionForDuplicate(Transaction source) {
+/// Builds a create payload identical to [original] but dated today.
+Transaction transactionForDuplicate(Transaction original) {
+  final source = original.withoutOtherFields();
   final today = DateTime.now();
 
   Transaction withToday(Transaction transaction) {
@@ -99,6 +100,8 @@ Map<String, Object?> _legUndoPayload(Transaction transaction) {
     'interestDate': transaction.interestDate?.toIso8601String(),
     'groupTitle': transaction.groupTitle,
     'reconciled': transaction.reconciled,
+    if (transaction.otherFields.isNotEmpty)
+      'otherFields': transaction.otherFields,
   };
 }
 
@@ -110,10 +113,12 @@ Future<void> createTransactionFromDialog(
   required String? filterAccount,
   required bool invalidateTransactions,
 }) async {
-  final service = ref.read(apiServiceProvider);
+  // The row this came from can be gone before Firefly answers.
+  final container = ref.container;
+  final service = container.read(apiServiceProvider);
   final created = await service?.createTransaction(transaction);
   if (created != null) {
-    ref
+    container
         .read(undoHistoryProvider.notifier)
         .record(
           title: 'Transaction created',
@@ -124,7 +129,7 @@ Future<void> createTransactionFromDialog(
         );
   }
   if (invalidateTransactions) {
-    await refreshTransactionLists(ref, filterAccount, upsert: created);
+    await refreshTransactionListsIn(container, filterAccount, upsert: created);
   }
 }
 
@@ -176,12 +181,14 @@ Future<void> toggleTransactionReconciled(
   required bool reconciled,
   void Function(Transaction updated)? onPatched,
 }) async {
+  // The row this came from can be gone before Firefly answers.
+  final container = ref.container;
   final l10n = context.l10n;
-  final service = ref.read(apiServiceProvider);
+  final service = container.read(apiServiceProvider);
   if (service == null) return;
 
   final updated = transaction.withReconciled(reconciled);
-  final paginated = ref.read(
+  final paginated = container.read(
     paginatedTransactionsProvider(filterAccount).notifier,
   );
   paginated.patchTransaction(updated);
@@ -189,8 +196,8 @@ Future<void> toggleTransactionReconciled(
 
   try {
     final saved = await service.updateTransaction(updated);
-    await refreshTransactionLists(ref, filterAccount, upsert: saved);
-    ref
+    await refreshTransactionListsIn(container, filterAccount, upsert: saved);
+    container
         .read(undoHistoryProvider.notifier)
         .record(
           title: reconciled
@@ -222,9 +229,12 @@ Future<void> saveTransactionEntity(
   Transaction previous,
   Transaction updated,
 ) async {
+  // The row this came from can be gone before Firefly answers.
+  final container = ref.container;
   final l10n = context.l10n;
+  updated = updated.asEditOf(previous);
   try {
-    final service = ref.read(apiServiceProvider);
+    final service = container.read(apiServiceProvider);
     // Firefly will not move the money on a reconciled journal, and
     // toSplitJson leaves those fields off rather than argue, so a new payee
     // on a reconciled row was dropped under a "saved" toast. The row is
@@ -233,6 +243,19 @@ Future<void> saveTransactionEntity(
     final releasing =
         updated.resolvedSplits().any((leg) => leg.reconciled) &&
         updated.movesMoneyFrom(previous);
+    final whole = previous.mayMissLegs
+        ? await service?.getTransaction(previous.id)
+        : null;
+    void remember(Transaction written) => container
+        .read(undoHistoryProvider.notifier)
+        .record(
+          title: 'Transaction updated',
+          details: 'Updated transaction "${updated.description}"',
+          type: UndoActionType.transactionUpdate,
+          // Every leg, or undoing would take out the ones this row never held.
+          undoPayload: transactionUndoPayload(whole ?? previous),
+          redoPayload: transactionUndoPayload(written),
+        );
     var saved = await service?.updateTransaction(
       releasing ? updated.withReconciled(false) : updated,
     );
@@ -243,7 +266,13 @@ Future<void> saveTransactionEntity(
           changed.withReconciledFrom(updated),
         );
       } catch (e) {
-        await refreshTransactionLists(ref, filterAccount, upsert: changed);
+        // The change itself went through, so it can be taken back.
+        remember(changed);
+        await refreshTransactionListsIn(
+          container,
+          filterAccount,
+          upsert: changed,
+        );
         if (context.mounted) {
           reportError(
             context,
@@ -254,16 +283,8 @@ Future<void> saveTransactionEntity(
         return;
       }
     }
-    ref
-        .read(undoHistoryProvider.notifier)
-        .record(
-          title: 'Transaction updated',
-          details: 'Updated transaction "${updated.description}"',
-          type: UndoActionType.transactionUpdate,
-          undoPayload: transactionUndoPayload(previous),
-          redoPayload: transactionUndoPayload(saved ?? updated),
-        );
-    await refreshTransactionLists(ref, filterAccount, upsert: saved);
+    remember(saved ?? updated);
+    await refreshTransactionListsIn(container, filterAccount, upsert: saved);
     if (context.mounted) {
       showInfoToast(context, l10n.transactionSaved);
       offerRuleSuggestion(context, ref, [
@@ -293,6 +314,8 @@ Future<void> deleteTransactionEntity(
   Transaction transaction, {
   Future<void> Function()? onMutated,
 }) async {
+  // The row this came from can be gone before Firefly answers.
+  final container = ref.container;
   final l10n = context.l10n;
   final confirmed = await showConfirmationDialog(
     context: context,
@@ -303,21 +326,26 @@ Future<void> deleteTransactionEntity(
   if (confirmed != true || !context.mounted) return;
 
   try {
-    final service = ref.read(apiServiceProvider);
+    final service = container.read(apiServiceProvider);
     if (service != null) {
+      // Deleting takes every leg, so the undo has to know every leg, and a row
+      // from a filtered list may hold only some.
+      final whole = transaction.mayMissLegs
+          ? await service.getTransaction(transaction.id)
+          : transaction;
       await service.deleteTransaction(transaction.id);
-      ref
+      container
           .read(undoHistoryProvider.notifier)
           .record(
             title: 'Transaction deleted',
             details: 'Deleted transaction "${transaction.description}"',
             type: UndoActionType.transactionDelete,
-            undoPayload: transactionUndoPayload(transaction),
+            undoPayload: transactionUndoPayload(whole),
             redoPayload: {'transactionId': transaction.id},
           );
     }
-    await refreshTransactionLists(
-      ref,
+    await refreshTransactionListsIn(
+      container,
       filterAccount,
       remove: service != null ? transaction : null,
     );

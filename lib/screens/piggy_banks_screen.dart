@@ -249,7 +249,10 @@ Future<void> moveJarMoney(
       objectGroupTitle: piggyBank.objectGroupTitle,
       currentAmounts: after,
     );
-    await ref.read(apiServiceProvider)?.updatePiggyBank(piggyBank.id, input);
+    // Outlives the screen, so leaving mid-request still records the undo.
+    final container = ref.container;
+    final service = container.read(apiServiceProvider);
+    await service?.updatePiggyBank(piggyBank.id, input);
     final payload = {
       'piggyBankId': piggyBank.id,
       'name': piggyBank.name,
@@ -261,7 +264,7 @@ Future<void> moveJarMoney(
       'notes': piggyBank.notes,
       'objectGroupTitle': piggyBank.objectGroupTitle,
     };
-    ref
+    container
         .read(undoHistoryProvider.notifier)
         .record(
           title: 'Piggy bank updated',
@@ -273,8 +276,8 @@ Future<void> moveJarMoney(
           },
           redoPayload: {...payload, 'currentAmounts': after},
         );
-    ref.invalidate(piggyBanksProvider);
-    ref.invalidate(piggyBankEventsProvider);
+    container.invalidate(piggyBanksProvider);
+    container.invalidate(piggyBankEventsProvider);
     if (context.mounted) showInfoToast(context, l10n.jarUpdated);
   } catch (e) {
     if (context.mounted) {
@@ -298,9 +301,11 @@ Future<void> deleteJar(
   if (confirmed != true) return;
 
   try {
-    final service = ref.read(apiServiceProvider);
+    // Outlives the screen, so leaving mid-request still records the undo.
+    final container = ref.container;
+    final service = container.read(apiServiceProvider);
     await service?.deletePiggyBank(piggyBank.id);
-    ref
+    container
         .read(undoHistoryProvider.notifier)
         .record(
           title: 'Piggy bank deleted',
@@ -318,7 +323,7 @@ Future<void> deleteJar(
           },
           redoPayload: {'piggyBankId': piggyBank.id},
         );
-    ref.invalidate(piggyBanksProvider);
+    container.invalidate(piggyBanksProvider);
     if (context.mounted) {
       showInfoToast(context, l10n.piggyBankDeleted(piggyBank.name));
     }

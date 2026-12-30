@@ -39,16 +39,126 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   background. Android 12 and later no longer put a white circle behind it.
 - History has one export button. It opens a save dialog on a desktop, the
   share sheet on a phone, and downloads in a browser.
+- The dashboard, forecasts, categories and the change history do less work on a
+  large ledger.
 
 ### Fixed
 
 - Undoing an edit, a reconcile or a delete of a split transaction turned it into
   one line. Every line now comes back.
+- Saving a split transaction from a list that showed only some of its lines
+  deleted the others in Firefly. Lines the edit does not mention now stay as
+  they are, in the app, in undo, in tag merges and through MCP.
+- Editing a split replaced every one of its lines with a new one, which lost
+  their attachments and links.
+- Emptying a note, category, budget, subscription or tags said saved and changed
+  nothing.
+- Taking the banking-day rule off a repeating transaction said saved, but the
+  rule stayed and went on deciding the date. The same went for emptied notes on
+  budgets, savings goals, categories and payees, a tag's description, a savings
+  goal's target date and a subscription's group. All are emptied now, in the
+  app, in undo, in a restore and through MCP.
+- Where Firefly has no way to empty a field, the app says so instead of saying
+  saved: a subscription's notes and end dates, a savings goal's group, and a
+  budget's repeating amount.
+- Editing a category, tag or payee showed an empty note when there was one.
+- Backups left out category notes and tag descriptions.
+- Transactions, budgets, subscriptions, piggy banks, recurring transactions,
+  liabilities and accounts did not take a decimal comma, which is the only
+  separator a phone set to Swedish, French or Portuguese offers. A liability was
+  created without its amount, and an account kept its old balance, with nothing
+  said.
+- A phone's number pad had no minus for an account's opening and virtual balance.
+- Amounts were cut to two decimals on their way to Firefly III. Editing the
+  category of a bitcoin or Kuwaiti dinar transaction also changed its amount,
+  and so did any save of a piggy bank, budget, subscription, repeating
+  transaction, liability or account balance in such a currency. They keep every
+  decimal the currency has, in the app, over MCP and in the CSV export.
+- Undoing the delete of a transaction, or restoring one from a backup, brought it
+  back without what an import or another app had put on it: internal reference,
+  external id and link, SEPA fields, location, link to its recurring transaction,
+  and book, process, due, payment and invoice dates. A backup also left out the
+  interest date. Backups taken from now on hold all of these.
+- Deleting an account or a payee deletes every transaction it has in Firefly III.
+  The app did not say so, and for a payee it read as if only the name would go.
+  The question now says what is deleted, and the lists are read again after.
+- Undoing the creation of an account deleted it together with anything an import
+  or an agent had put on it since. That undo is refused while the account holds
+  transactions.
+- An interest date can be taken off a transaction again, and undoing the change
+  that set one removes it.
+- The transaction form kept spinning when the accounts could not be loaded, and
+  stayed silent when the categories, budgets or subscriptions could not.
+- The search box took back a trailing space, so a second word stuck to the
+  first, and could drop letters typed while a page was loading.
+- The full name, share and amount of a slice in the statistics ring needed a
+  mouse. Holding a finger on the slice now shows them.
+- The connection was checked every two minutes while the app was hidden, and the
+  status shown on return could be as old.
+- One message with a field of the wrong type ended a standalone MCP server.
+- `tool/firefly_backup.sh` copied the database while it was being written, which
+  can give a backup that does not open, and a restore emptied the volumes before
+  finding out that the archive was damaged. Its archives are now readable by
+  their owner only.
+- A name Firefly refused for any reason was reported as already in use.
+- Linking a payee to a category, tag or budget skipped split transactions.
+- Linking a payee, category or tag kept only the first line of a repeating
+  transaction and deleted the others in Firefly.
+- A second tap on undo while the first was still running took the change back
+  twice. An undo Firefly refuses now says why instead of doing nothing.
+- Undo stopped working on a row that had been deleted and brought back, because
+  older entries still named the old one.
+- Reverting an older change also took back everything done to that row since.
+- A change made while an undo was running was missing from the history.
 - A split transaction that Firefly returned across two pages lost lines and
   showed the wrong total.
 - Forecasts dropped every later payment after a clock change, and repeating
   payments could shift by a day or a week.
 - Budgets past Firefly's first page were missing, also from backups.
+- MCP: `store_reconciliation` accepted transactions of another account and
+  counted one named twice, both of which wrote a wrong correction.
+- MCP: `get_transactions` for a single day also returned the next one.
+- MCP: `delete_backups` stopped at the first id it could not read.
+- A saved withdrawal moved the balance of every account in the sidebar until the
+  next refresh.
+- A server that stopped answering left the app waiting for good. Calls now give
+  up after a minute, and the server after two when Firefly hangs.
+- Amounts showed a euro sign until the ledger's own currency was read.
+- Restoring a backup could change or delete the wrong row when a recreated
+  account, category or budget shared its number with something else. It also left
+  the old amount on reconciled transactions, brought piggy banks back empty, put
+  automatic budgets in the ledger's main currency, and failed on repeating
+  payments due after the 10th.
+- Pausing a repeating transaction with several lines deleted all but the first,
+  and undoing an edit of one did the same. Undoing its deletion did nothing.
+- Importing a statement wrote a line that looked like a past transfer as a
+  withdrawal, and left out the fee Revolut charges on top of an amount.
+- MCP: `update_recurrence` dropped every schedule after the first,
+  `update_budget_limit` moved a limit to the ledger's main currency,
+  `update_budget` turned an automatic budget asked off into another kind, and
+  `update_piggy_bank` accepted a currency it could not change. Dates that do not
+  exist are refused instead of rolling into the next month.
+- Leaving a page or closing a form while it saved or deleted lost the undo entry.
+- An open subscription, or an extra payment tried on a debt, jumped to another
+  entry when the list changed.
+- A budget whose transactions could not be read said it had none.
+- Undoing a change of the page size did nothing.
+- On a server, any failed sign-in said the password was wrong.
+- On a server, a member who changed their own password was told it worked while
+  the server had refused it. Members can now change their password and
+  preferences themselves.
+- On a server, Settings showed switches for requiring a login and for
+  fingerprints that did nothing there.
+- The budget year view shows each budget's total on phones too.
+- The forecast's lowest point could miss the day it fell on.
+- A credit card payback that failed halfway showed rows as open that Firefly had
+  already reconciled.
+- Leaving Transactions while rows were being reconciled lost their undo entries.
+- Links to a search on payees, categories, piggy banks and subscriptions opened
+  the page without the search.
+- The connection test could hang, and called a Firefly server error a wrong
+  address.
+- A crash or a full disk while saving the change history could lose all of it.
 - Recurring payments written ahead could be created twice.
 - Balances and card payment figures went stale after an undo or an edit.
 - A password protected backup is refused when one of its files is not.
@@ -77,6 +187,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- Signing out while the server did not answer left the app sending the old
+  session with every later call.
+- Server: "Log out" and "Switch user" did not end the session, so whoever opened
+  the app next was still signed in.
+- Server: another site on the same host could send changes with a signed-in
+  browser's cookie. The cookie now only reads; changes need the session itself.
+- Server: an encoded path could reach parts of Firefly's API that are closed off.
+- Server: the time a failed sign-in took told which names exist.
+- Server: two people setting up the same new server at once could leave it with a
+  storage password neither of them knew.
+- Password hashes made by older versions are strengthened at the next sign-in.
+- Server: a very long password no longer costs minutes of processor time, which
+  let anyone who could reach the sign-in page keep everyone else out.
+- Server: behind a reverse proxy, anyone could lock a member out by guessing
+  their password. Set `TRUSTED_PROXIES` to count wrong guesses per caller.
+- Server: only the ledger part of Firefly's API can be written through
+  FireRaccoon. Its users, configuration, webhooks and data removal cannot.
+- Server: a person can hold 50 agent keys, with labels up to 200 characters.
+- OAuth sign-in checks that the answer belongs to the sign-in it started, and
+  refuses plain http outside the home network before the browser opens.
+- Nothing is written to Firefly before the app knows who is signed in. Recurring
+  payments written ahead could run at launch for a viewer.
 - Settings backup: the passphrase now covers the server address, people and
   roles, not only the token. Someone who could edit the file could make an
   import send the Firefly token to their own server. Backups from older

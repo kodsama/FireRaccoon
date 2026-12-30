@@ -65,10 +65,10 @@ class _SubscriptionFormDialogState
     final bill = widget.bill;
     _nameController = TextEditingController(text: bill?.name ?? '');
     _amountMinController = TextEditingController(
-      text: bill != null ? bill.amountMin.toStringAsFixed(2) : '',
+      text: bill != null ? amountText(bill.amountMin) : '',
     );
     _amountMaxController = TextEditingController(
-      text: bill != null ? bill.amountMax.toStringAsFixed(2) : '',
+      text: bill != null ? amountText(bill.amountMax) : '',
     );
     _skipController = TextEditingController(text: '${bill?.skip ?? 0}');
     _notesController = TextEditingController(text: bill?.notes ?? '');
@@ -97,8 +97,8 @@ class _SubscriptionFormDialogState
   BillInput _buildInput() {
     return BillInput(
       name: _nameController.text.trim(),
-      amountMin: double.tryParse(_amountMinController.text.trim()) ?? 0,
-      amountMax: double.tryParse(_amountMaxController.text.trim()) ?? 0,
+      amountMin: parseBalanceAmount(_amountMinController.text) ?? 0,
+      amountMax: parseBalanceAmount(_amountMaxController.text) ?? 0,
       currencyCode: _currencyCode,
       date: _startDate,
       repeatFrequency: _repeatFrequency,
@@ -130,17 +130,31 @@ class _SubscriptionFormDialogState
 
   bool _validate() {
     final name = _nameController.text.trim();
-    final min = double.tryParse(_amountMinController.text.trim()) ?? 0;
-    final max = double.tryParse(_amountMaxController.text.trim()) ?? 0;
+    final min = parseBalanceAmount(_amountMinController.text) ?? 0;
+    final max = parseBalanceAmount(_amountMaxController.text) ?? 0;
     return name.isNotEmpty && min > 0 && max > 0 && min <= max;
   }
 
   Future<void> _save() async {
     if (!_validate()) return;
+    final l10n = context.l10n;
+    final bill = widget.bill;
+    if (refuseEmptying(context, [
+      if ((bill?.notes ?? '').trim().isNotEmpty &&
+          _notesController.text.trim().isEmpty)
+        l10n.notes,
+      if (bill?.endDate != null && _endDate == null) l10n.endDate,
+      if (bill?.extensionDate != null && _extensionDate == null)
+        l10n.extensionDate,
+    ])) {
+      return;
+    }
 
     setState(() => _saving = true);
     try {
-      final service = ref.read(apiServiceProvider);
+      // Outlives the screen, so leaving mid-request still records the undo.
+      final container = ref.container;
+      final service = container.read(apiServiceProvider);
       final input = _buildInput();
       if (widget.isEditing) {
         await service?.updateBill(widget.bill!.id, input);
@@ -158,7 +172,7 @@ class _SubscriptionFormDialogState
           notes: widget.bill!.notes,
           objectGroupTitle: widget.bill!.objectGroupTitle,
         );
-        ref
+        container
             .read(undoHistoryProvider.notifier)
             .record(
               title: 'Subscription updated',
@@ -176,7 +190,7 @@ class _SubscriptionFormDialogState
       } else {
         final created = await service?.createBill(input);
         if (created != null) {
-          ref
+          container
               .read(undoHistoryProvider.notifier)
               .record(
                 title: 'Subscription created',

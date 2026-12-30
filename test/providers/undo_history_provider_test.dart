@@ -10,6 +10,7 @@ import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:fireraccoon/utils/recurrence_payload.dart';
 import 'package:fireraccoon/deployment/deployment_providers.dart';
 import 'package:fireraccoon/deployment/fireraccoon_mode.dart';
 import 'package:fireraccoon/providers/locale_provider.dart';
@@ -59,8 +60,16 @@ void main() {
   tearDown(() async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(pathProviderChannel, null);
-    if (await tempDir.exists()) {
-      await tempDir.delete(recursive: true);
+    // `record` saves without being waited for, so a save can still be adding a
+    // file here while the folder goes.
+    final deadline = DateTime.now().add(const Duration(seconds: 10));
+    while (await tempDir.exists()) {
+      try {
+        await tempDir.delete(recursive: true);
+      } on FileSystemException {
+        if (DateTime.now().isAfter(deadline)) rethrow;
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
     }
   });
 
@@ -694,6 +703,23 @@ void main() {
     expect(state.cursor, 9);
   });
 
+  test('an undo that went through is not failed by a full disk', () async {
+    final (container, _) = await _recordingContainer(store: _FullDiskStore());
+    final notifier = container.read(undoHistoryProvider.notifier);
+    await waitHydrated(container);
+    notifier.record(
+      title: 'Theme',
+      details: 'dark',
+      type: UndoActionType.themeMode,
+      undoPayload: const {'mode': 'light'},
+      redoPayload: const {'mode': 'dark'},
+    );
+
+    await notifier.undo();
+
+    expect(container.read(undoHistoryProvider).canRedo, isTrue);
+  });
+
   test('theme palette/fun mode undo payloads are applied', () async {
     final container = await createContainer();
     final notifier = container.read(undoHistoryProvider.notifier);
@@ -746,6 +772,41 @@ void main() {
     await notifier.undo();
     final after = container.read(undoHistoryProvider).cursor;
     expect(after, before - 1);
+  });
+
+  test('an account that holds transactions is not deleted by an undo', () async {
+    // Firefly deletes them with it, and one an import or an agent added is not
+    // in the history to be put back.
+    for (final type in [
+      UndoActionType.accountCreate,
+      UndoActionType.liabilityCreate,
+    ]) {
+      final (container, fake) = await _recordingContainer();
+      final notifier = container.read(undoHistoryProvider.notifier);
+      await waitHydrated(container);
+      notifier.record(
+        title: 'Account created',
+        details: 'Savings',
+        type: type,
+        undoPayload: const {'accountId': 'a1'},
+        redoPayload: const {
+          'name': 'Savings',
+          'type': 'asset',
+          'currencyCode': 'EUR',
+        },
+      );
+
+      fake.held = [
+        _splitLeg('j1', 10).copyWith(type: 'opening balance'),
+        _splitLeg('j2', 10),
+      ];
+      await expectLater(notifier.undo(), throwsStateError);
+      expect(fake.deleteAccountCalls, 0);
+
+      fake.held = [fake.held.first];
+      await notifier.undo();
+      expect(fake.deleteAccountCalls, 1);
+    }
   });
 
   test('entity undo/redo actions call service operations', () async {
@@ -913,6 +974,31 @@ void main() {
     },
   );
 
+  test('undoing a repeating edit keeps every line, or refuses', () async {
+    final (container, fake) = await _recordingContainer();
+    final notifier = container.read(undoHistoryProvider.notifier);
+    await waitHydrated(container);
+    void record(Map<String, Object?> payload) => notifier.record(
+      title: 'Recurring transaction updated',
+      details: 'd',
+      type: UndoActionType.recurrenceUpdate,
+      undoPayload: {'recurrenceId': 'r2', ...payload},
+      redoPayload: {'recurrenceId': 'r2', ...payload},
+    );
+
+    record(recurrenceInputPayload(_gym('r2', lines: 2).toInput()));
+    await notifier.undo();
+    expect(fake.updateRecurrenceCalls, 1);
+
+    // Saved by a version that kept only the first line: sent alone, Firefly
+    // deletes the second.
+    record(_recurrencePayload());
+    try {
+      await notifier.undo();
+    } on StateError catch (_) {}
+    expect(fake.updateRecurrenceCalls, 1);
+  });
+
   test(
     'undoing a delete recreates every leg without its old journal ids',
     () async {
@@ -945,6 +1031,39 @@ void main() {
       );
     },
   );
+
+  test('undoing a delete puts the bank reference and dates back', () async {
+    final (container, fake) = await _recordingContainer();
+    final notifier = container.read(undoHistoryProvider.notifier);
+    await waitHydrated(container);
+
+    final group = _splitGroup();
+    final imported = group.copyWith(
+      splits: [
+        group.splits.first.copyWith(
+          otherFields: {'external_id': 'bank-1', 'book_date': '2026-07-08'},
+        ),
+        group.splits.last,
+      ],
+    );
+    notifier.record(
+      title: 'Transaction deleted',
+      details: 'Deleted "Split shop"',
+      type: UndoActionType.transactionDelete,
+      // As it reads back from disk.
+      undoPayload: jsonDecode(
+        jsonEncode(transactionUndoPayload(imported)),
+      ) as Map<String, Object?>,
+      redoPayload: {'transactionId': group.id},
+    );
+    await notifier.undo();
+
+    final legs =
+        fake.lastCreated!.toApiPayload()['transactions'] as List<Object?>;
+    expect(legs.first, containsPair('external_id', 'bank-1'));
+    expect(legs.first, containsPair('book_date', '2026-07-08'));
+    expect(legs.last, isNot(contains('external_id')));
+  });
 
   test(
     'a split payload with an unreadable leg is refused, not sent short',
@@ -1302,6 +1421,27 @@ Map<String, Object?> _billPayload({String name = 'Rent'}) => {
   'repeatFrequency': BillRepeatFrequency.monthly.name,
 };
 
+Recurrence _gym(String id, {int lines = 1}) => Recurrence(
+  id: id,
+  type: RecurrenceTransactionType.withdrawal,
+  title: 'Gym',
+  firstDate: DateTime(2026, 1, 1),
+  repetitions: const [
+    RecurrenceRepetition(type: RecurrenceRepetitionType.monthly, moment: '1'),
+  ],
+  transactions: [
+    for (var i = 0; i < lines; i++)
+      RecurrenceTransactionLine(
+        id: 'line-$i',
+        description: 'Line $i',
+        amount: 10,
+        currencyCode: 'EUR',
+        sourceId: '1',
+        destinationId: '2',
+      ),
+  ],
+);
+
 Map<String, Object?> _recurrencePayload({String title = 'Gym'}) => {
   'title': title,
   'type': RecurrenceTransactionType.withdrawal.name,
@@ -1337,6 +1477,7 @@ class _RecordingFireflyService extends FakeFireflyService {
         balancesByDate: {
           '1': {'*': 2500},
         },
+        recurrences: [_gym('r1'), _gym('r2', lines: 2)],
       );
 
   Transaction? lastCreated;
@@ -1345,6 +1486,24 @@ class _RecordingFireflyService extends FakeFireflyService {
   int balanceHistoryCalls = 0;
   int createAccountCalls = 0;
   int deleteAccountCalls = 0;
+
+  /// What every account holds.
+  List<Transaction> held = const [];
+
+  @override
+  Future<TransactionPageResult> getAccountTransactionsPage(
+    String accountId, {
+    required int page,
+    required int limit,
+    DateTime? start,
+    DateTime? end,
+  }) async => TransactionPageResult(
+    transactions: held.take(limit).toList(),
+    currentPage: 1,
+    totalPages: 1,
+    total: held.length,
+  );
+
   int updateAccountCalls = 0;
   int createBudgetCalls = 0;
   int updateBudgetCalls = 0;
@@ -1370,6 +1529,7 @@ class _RecordingFireflyService extends FakeFireflyService {
     required String type,
     required String currencyCode,
     String? role,
+    String? notes,
   }) async {
     createAccountCalls++;
     return super.createAccount(
@@ -1583,6 +1743,15 @@ class _CountingUndoHistoryStore implements UndoHistoryStore {
     await gate.future;
     _inFlight--;
   }
+}
+
+class _FullDiskStore implements UndoHistoryStore {
+  @override
+  Future<String?> read() async => null;
+
+  @override
+  Future<void> write(String contents) async =>
+      throw const FileSystemException('No space left on device');
 }
 
 Future<void> _settle() async {

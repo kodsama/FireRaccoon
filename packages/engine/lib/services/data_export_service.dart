@@ -103,10 +103,12 @@ class FireflyDataExport {
     'transactions': [for (final t in transactions) _transactionJson(t)],
     'budgets': [for (final b in budgets) _budgetJson(b)],
     'categories': [
-      for (final c in categories) {'id': c.id, 'name': c.name},
+      for (final c in categories)
+        {'id': c.id, 'name': c.name, 'notes': c.notes},
     ],
     'tags': [
-      for (final t in tags) {'id': t.id, 'name': t.name},
+      for (final t in tags)
+        {'id': t.id, 'name': t.name, 'description': t.description},
     ],
     'bills': [for (final b in bills) _billJson(b)],
     'piggy_banks': [for (final p in piggyBanks) _piggyBankJson(p)],
@@ -177,6 +179,8 @@ Map<String, dynamic> _legJson(Transaction leg) => {
   'tags': leg.tags,
   'notes': leg.notes,
   'reconciled': leg.reconciled,
+  'interest_date': _day(leg.interestDate),
+  if (leg.otherFields.isNotEmpty) 'other_fields': leg.otherFields,
 };
 
 /// Every leg is written out, so a split journal restores as one.
@@ -261,6 +265,12 @@ Map<String, dynamic> _recurrenceJson(Recurrence r) => {
         'description': line.description,
         'amount': line.amount,
         'currency_code': line.currencyCode,
+        // Left out when there is none, so a backup from before these were
+        // written still compares equal.
+        if (line.foreignAmount != null) ...{
+          'foreign_amount': line.foreignAmount,
+          'foreign_currency_code': line.foreignCurrencyCode,
+        },
         'source_id': line.sourceId,
         'source_name': line.sourceName,
         'destination_id': line.destinationId,

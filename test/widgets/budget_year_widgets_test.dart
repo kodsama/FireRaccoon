@@ -105,6 +105,9 @@ void main() {
     );
     expect(find.text('Over in 3 of 8 months'), findsOneWidget);
     expect(find.text('Never over this year'), findsOneWidget);
+    // The year's own figures, as the wide table's last column has them.
+    expect(find.textContaining('4,500.00'), findsWidgets);
+    expect(find.textContaining('900.00'), findsWidgets);
   });
 
   testWidgets('a budget line says how many finished months it went over', (
@@ -253,6 +256,30 @@ void main() {
 
     expect(find.textContaining('Average'), findsNothing);
   });
+  testWidgets('a failed read says so instead of showing no transactions', (
+    tester,
+  ) async {
+    _useSize(tester, const Size(1440, 900));
+
+    await _pump(
+      tester,
+      SingleChildScrollView(
+        child: BudgetActivity(
+          budgetId: 'food',
+          currencySymbol: 'kr',
+          period: PeriodSelection.custom(
+            from: DateTime(2026, 9, 1),
+            to: DateTime(2026, 9, 30),
+          ),
+        ),
+      ),
+      service: _FailingBudgetReads(),
+    );
+
+    expect(find.textContaining('server down'), findsOneWidget);
+    expect(find.text('No transactions for this budget.'), findsNothing);
+  });
+
   testWidgets('picking a month lists that month and the chip goes back', (
     tester,
   ) async {
@@ -335,4 +362,13 @@ BudgetYear _yearlyHolidaysYear() {
     },
     periods: const {'holidays': AutoBudgetPeriod.yearly},
   );
+}
+
+class _FailingBudgetReads extends FakeFireflyService {
+  @override
+  Future<List<Transaction>> getBudgetTransactions(
+    String budgetId, {
+    DateTime? start,
+    DateTime? end,
+  }) async => throw Exception('server down');
 }

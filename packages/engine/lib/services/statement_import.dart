@@ -117,6 +117,8 @@ Transaction? suggestPastTransaction({
   final candidates = <_Candidate>[];
   for (final transaction in history) {
     if (transaction.isSplitGroup) continue;
+    // A reconciliation or an opening balance is Firefly's own bookkeeping.
+    if (!_writableTypes.contains(transaction.type)) continue;
     final signed = signedAmountForSplitById(transaction, accountId);
     if (signed == 0 || signed.isNegative != row.amount.isNegative) continue;
 
@@ -134,6 +136,8 @@ Transaction? suggestPastTransaction({
   });
   return candidates.first.transaction;
 }
+
+const _writableTypes = {'withdrawal', 'deposit', 'transfer'};
 
 class _Candidate {
   const _Candidate(this.transaction, this.alike, this.deltaPct);
@@ -186,7 +190,9 @@ Transaction newTransactionForStatementRow({
 
   return Transaction(
     id: '',
-    type: outgoing ? 'withdrawal' : 'deposit',
+    // The accounts come from the suggestion, and Firefly takes a pair of own
+    // accounts only as the type it was recorded under.
+    type: suggestion?.type ?? (outgoing ? 'withdrawal' : 'deposit'),
     date: row.date,
     amount: row.amount.abs(),
     description: suggestion?.description.isNotEmpty == true

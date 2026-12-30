@@ -25,6 +25,7 @@ import '../helpers/fixed_accounts_notifier.dart';
 import '../helpers/fixed_transactions_notifier.dart';
 import '../helpers/mock_firefly_service.dart';
 import '../helpers/test_data.dart';
+import 'localized_test_app.dart';
 
 import 'package:fireraccoon/providers/budget_period_providers.dart';
 
@@ -38,6 +39,7 @@ Future<Widget> buildScreenTestApp({
   Map<String, Object> prefsValues = const {'isRaccoonMode': false},
   List<Override> extraOverrides = const [],
 }) async {
+  answerKeychain();
   SharedPreferences.setMockInitialValues({
     'transactionPageSize': 50,
     'viewMode': viewMode.name,

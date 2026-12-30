@@ -1,5 +1,6 @@
 import 'firefly_date.dart';
 import '../utils/budget_period.dart';
+import '../utils/money.dart';
 
 class Budget {
   final String id;
@@ -131,11 +132,15 @@ class BudgetInput {
     this.currencyId,
   });
 
-  Map<String, dynamic> toJson() {
+  /// On an update, null [notes] are left as they are and empty ones emptied.
+  Map<String, dynamic> toJson({
+    bool isUpdate = false,
+    AmountFormat format = centsFormat,
+  }) {
     final body = <String, dynamic>{'name': name, 'active': active};
 
     final trimmedNotes = notes?.trim();
-    if (trimmedNotes != null && trimmedNotes.isNotEmpty) {
+    if (trimmedNotes != null && (isUpdate || trimmedNotes.isNotEmpty)) {
       body['notes'] = trimmedNotes;
     }
 
@@ -148,7 +153,7 @@ class BudgetInput {
     if (autoBudgetType != AutoBudgetType.none) {
       final amount = autoBudgetAmount ?? 0;
       body['auto_budget_type'] = autoBudgetType.apiValue;
-      body['auto_budget_amount'] = amount.toStringAsFixed(2);
+      body['auto_budget_amount'] = format(amount, currencyCode);
       body['auto_budget_period'] =
           (autoBudgetPeriod ?? AutoBudgetPeriod.monthly).apiValue;
       body['auto_budget_currency_code'] = currencyCode;
@@ -182,11 +187,11 @@ class BudgetLimitInput {
         '${date.day.toString().padLeft(2, '0')}';
   }
 
-  Map<String, dynamic> toJson() {
+  Map<String, dynamic> toJson({AmountFormat format = centsFormat}) {
     final body = <String, dynamic>{
       'start': formatDate(start),
       'end': formatDate(end),
-      'amount': amount.toStringAsFixed(2),
+      'amount': format(amount, currencyCode),
       'currency_code': currencyCode,
     };
 

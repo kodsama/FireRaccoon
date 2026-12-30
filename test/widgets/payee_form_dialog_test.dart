@@ -41,6 +41,7 @@ class _ErrorFireflyService extends FakeFireflyService {
     String? liabilityDirection,
     double? openingBalance,
     DateTime? openingBalanceDate,
+    String? notes,
   }) async {
     throw Exception(
       '422 Unprocessable Entity: The name has already been taken.',
