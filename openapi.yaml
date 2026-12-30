@@ -1231,7 +1231,41 @@ paths:
         '401':
           description: No credential resolves to a person
         '403':
-          description: A viewer
+          description: >
+            A viewer, or a member who did not take this backup, with code
+            not_your_backup
+        '503':
+          description: Encrypted store is locked
+
+  /mcp:
+    post:
+      operationId: mcp
+      summary: One MCP message, answered with the tools of the MCP server
+      tags: [Backend]
+      servers: [*backendServer]
+      security: [{ agentKeyBearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: A JSON-RPC 2.0 message
+              required: [jsonrpc, method]
+              properties:
+                jsonrpc: { type: string }
+                id: {}
+                method: { type: string }
+                params: { type: object }
+      responses:
+        '200':
+          description: The JSON-RPC answer, an error included
+        '202':
+          description: The message was a notification, which has no answer
+        '401':
+          description: No agent key, or one that is unknown or revoked. A session is not taken.
+        '405':
+          description: Any other method. There is no event stream.
         '503':
           description: Encrypted store is locked
 

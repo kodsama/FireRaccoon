@@ -6,10 +6,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../deployment/deployment_providers.dart';
 import '../l10n/l10n_extensions.dart';
 import '../providers/agent_keys_provider.dart';
 import '../providers/mcp_provider.dart';
 import '../providers/people_providers.dart';
+import '../providers/server_session_provider.dart';
 import '../store/agent_key_store.dart';
 import 'mcp_port_field.dart';
 import '../services/mcp_service.dart';
@@ -33,11 +35,21 @@ class McpSettingsSection extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final keys = ref.watch(agentKeysProvider);
+    final endpoint = ref.watch(_serverMcpUrlProvider);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (mcpServerSupported) ...[
+        if (endpoint != null) ...[
+          ListTile(
+            leading: Icon(Icons.hub, color: context.colors.success),
+            title: Text(l10n.mcpServer),
+            subtitle: Text(l10n.mcpServerHint),
+          ),
+          const Divider(height: 1),
+          _ServerConnectionDetails(url: endpoint),
+          const Divider(height: 1),
+        ] else if (mcpServerSupported) ...[
           _StatusTile(service: ref.watch(mcpServiceProvider)),
           const Divider(height: 1),
           _ConnectionDetails(service: ref.watch(mcpServiceProvider)),
@@ -169,6 +181,16 @@ class McpSettingsSection extends ConsumerWidget {
   }) {
     final l10n = context.l10n;
     final service = ref.read(mcpServiceProvider);
+    final endpoint = ref.read(_serverMcpUrlProvider);
+    String? connection() {
+      if (endpoint != null) {
+        return mcpServerSnippet(url: endpoint, agentKey: secret);
+      }
+      final port = service.port;
+      return port == null
+          ? null
+          : mcpConnectionSnippet(port: port, agentKey: secret);
+    }
 
     return showDialog<void>(
       context: context,
@@ -179,7 +201,11 @@ class McpSettingsSection extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(l10n.mcpKeyIssuedBody),
+              Text(
+                endpoint == null
+                    ? l10n.mcpKeyIssuedBody
+                    : l10n.mcpKeyIssuedBodyServer,
+              ),
               const SizedBox(height: 16),
               _CodeBlock(text: secret),
               // Issuing the very first key is what starts the server, so the
@@ -188,8 +214,8 @@ class McpSettingsSection extends ConsumerWidget {
               ListenableBuilder(
                 listenable: service,
                 builder: (ctx, _) {
-                  final port = service.port;
-                  if (port == null) return const SizedBox.shrink();
+                  final snippet = connection();
+                  if (snippet == null) return const SizedBox.shrink();
                   return Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -200,12 +226,7 @@ class McpSettingsSection extends ConsumerWidget {
                         style: Theme.of(ctx).textTheme.labelLarge,
                       ),
                       const SizedBox(height: 8),
-                      _CodeBlock(
-                        text: mcpConnectionSnippet(
-                          port: port,
-                          agentKey: secret,
-                        ),
-                      ),
+                      _CodeBlock(text: snippet),
                     ],
                   );
                 },
@@ -226,17 +247,13 @@ class McpSettingsSection extends ConsumerWidget {
           ListenableBuilder(
             listenable: service,
             builder: (ctx, _) {
-              final port = service.port;
-              if (port == null) return const SizedBox.shrink();
+              final snippet = connection();
+              if (snippet == null) return const SizedBox.shrink();
               return TextButton.icon(
                 icon: const Icon(Icons.content_copy),
                 label: Text(l10n.mcpCopyConnection),
                 onPressed: () async {
-                  await Clipboard.setData(
-                    ClipboardData(
-                      text: mcpConnectionSnippet(port: port, agentKey: secret),
-                    ),
-                  );
+                  await Clipboard.setData(ClipboardData(text: snippet));
                   if (!ctx.mounted) return;
                   showInfoToast(ctx, l10n.mcpConnectionCopied);
                 },
@@ -327,6 +344,65 @@ String mcpConnectionSnippet({required int port, String? agentKey}) {
   });
 }
 
+/// Where a FireRaccoon server answers agents, or null when this app has none.
+final _serverMcpUrlProvider = Provider<String?>((ref) {
+  if (!ref.watch(deploymentConfigProvider).isServer) return null;
+  ref.watch(serverSessionProvider);
+  final base = ref.read(serverSessionProvider.notifier).client?.baseUrl;
+  if (base == null) return null;
+  final root = Uri.base.resolve(base).toString();
+  return '${root.endsWith('/') ? root : '$root/'}mcp';
+});
+
+/// A ready-to-paste client entry for a FireRaccoon server's own MCP address.
+String mcpServerSnippet({required String url, String? agentKey}) {
+  return const JsonEncoder.withIndent('  ').convert({
+    'mcpServers': {
+      'fireraccoon': {
+        'type': 'http',
+        'url': url,
+        'headers': {'Authorization': 'Bearer ${agentKey ?? _kKeyPlaceholder}'},
+      },
+    },
+  });
+}
+
+/// The same as [_ConnectionDetails], for a server that answers over HTTP.
+class _ServerConnectionDetails extends ConsumerWidget {
+  const _ServerConnectionDetails({required this.url});
+
+  final String url;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _detailRow(theme, l10n.mcpAddress, url),
+        _detailRow(theme, l10n.mcpTransportLabel, 'HTTP'),
+        _detailRow(theme, l10n.mcpAuthParameter, 'Authorization: Bearer'),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
+            child: TextButton.icon(
+              icon: const Icon(Icons.content_copy),
+              label: Text(l10n.mcpCopyConnection),
+              onPressed: () => _showConnection(
+                context,
+                ref,
+                (key) => mcpServerSnippet(url: url, agentKey: key),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// Everything an MCP client needs to reach this app.
 class _ConnectionDetails extends ConsumerWidget {
   const _ConnectionDetails({required this.service});
@@ -334,7 +410,6 @@ class _ConnectionDetails extends ConsumerWidget {
   final McpService service;
 
   static const _host = '127.0.0.1';
-  static final _log = AppLogger.scoped('widgets.mcpConnection');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -368,7 +443,12 @@ class _ConnectionDetails extends ConsumerWidget {
                   label: Text(l10n.mcpCopyConnection),
                   onPressed: port == null
                       ? null
-                      : () => _showConnection(context, ref, port),
+                      : () => _showConnection(
+                          context,
+                          ref,
+                          (key) =>
+                              mcpConnectionSnippet(port: port, agentKey: key),
+                        ),
                 ),
               ),
             ),
@@ -377,127 +457,131 @@ class _ConnectionDetails extends ConsumerWidget {
       },
     );
   }
+}
 
-  /// Asks which key to fill in, then shows the whole handshake.
-  ///
-  /// Choosing a key is the point: a snippet with a placeholder still leaves the
-  /// reader editing JSON by hand, which is where the key never actually got
-  /// pasted in. "Without a key" stays available for sharing the shape of the
-  /// config without the credential.
-  Future<void> _showConnection(
-    BuildContext context,
-    WidgetRef ref,
-    int port,
-  ) async {
-    final l10n = context.l10n;
-    final keys = ref
-        .read(agentKeysProvider)
-        .asData
-        ?.value
-        .where((key) => key.isActive && key.hasSecret)
-        .toList();
+/// Asks which key to fill in, then shows the whole handshake.
+///
+/// Choosing a key is the point: a snippet with a placeholder still leaves the
+/// reader editing JSON by hand, which is where the key never actually got
+/// pasted in. "Without a key" stays available for sharing the shape of the
+/// config without the credential.
+Future<void> _showConnection(
+  BuildContext context,
+  WidgetRef ref,
+  String Function(String? agentKey) snippetFor,
+) async {
+  final l10n = context.l10n;
+  final keys = ref
+      .read(agentKeysProvider)
+      .asData
+      ?.value
+      .where((key) => key.isActive && key.hasSecret)
+      .toList();
 
-    final choice = await showDialog<AgentKeyView?>(
-      context: context,
-      builder: (ctx) => SimpleDialog(
-        title: Text(l10n.mcpPickKeyTitle),
-        children: [
+  final choice = await showDialog<AgentKeyView?>(
+    context: context,
+    builder: (ctx) => SimpleDialog(
+      title: Text(l10n.mcpPickKeyTitle),
+      children: [
+        SimpleDialogOption(
+          onPressed: () => Navigator.of(ctx).pop(),
+          child: ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.key_off),
+            title: Text(l10n.mcpWithoutKey),
+            subtitle: Text(_kKeyPlaceholder),
+          ),
+        ),
+        for (final key in keys ?? const <AgentKeyView>[])
           SimpleDialogOption(
-            onPressed: () => Navigator.of(ctx).pop(),
+            onPressed: () => Navigator.of(ctx).pop(key),
             child: ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.key_off),
-              title: Text(l10n.mcpWithoutKey),
-              subtitle: Text(_kKeyPlaceholder),
+              leading: const Icon(Icons.vpn_key),
+              title: Text(key.label),
+              subtitle: Text('${key.displayPrefix}…'),
             ),
           ),
-          for (final key in keys ?? const <AgentKeyView>[])
-            SimpleDialogOption(
-              onPressed: () => Navigator.of(ctx).pop(key),
-              child: ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.vpn_key),
-                title: Text(key.label),
-                subtitle: Text('${key.displayPrefix}…'),
-              ),
-            ),
-        ],
-      ),
-    );
-    if (!context.mounted) return;
+      ],
+    ),
+  );
+  if (!context.mounted) return;
 
-    String? secret;
-    if (choice != null) {
-      try {
-        secret = await ref
-            .read(agentKeysProvider.notifier)
-            .revealSecret(choice.id);
-      } on Object catch (error, stackTrace) {
-        _log.severe('Reading a key for the snippet failed', error, stackTrace);
-        if (!context.mounted) return;
-        showErrorToast(context, '$error');
-        return;
-      }
+  String? secret;
+  if (choice != null) {
+    try {
+      secret = await ref
+          .read(agentKeysProvider.notifier)
+          .revealSecret(choice.id);
+    } on Object catch (error, stackTrace) {
+      McpSettingsSection._log.severe(
+        'Reading a key for the snippet failed',
+        error,
+        stackTrace,
+      );
       if (!context.mounted) return;
-      if (secret == null) {
-        showErrorToast(context, l10n.mcpKeyNotRecoverable);
-        return;
-      }
+      showErrorToast(context, '$error');
+      return;
     }
-
-    final snippet = mcpConnectionSnippet(port: port, agentKey: secret);
     if (!context.mounted) return;
-    await showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.mcpCopyConnection),
-        content: SingleChildScrollView(child: _CodeBlock(text: snippet)),
-        actions: [
-          TextButton.icon(
-            icon: const Icon(Icons.content_copy),
-            label: Text(l10n.mcpCopyKey),
-            onPressed: () async {
-              await Clipboard.setData(ClipboardData(text: snippet));
-              if (!ctx.mounted) return;
-              showInfoToast(ctx, l10n.mcpConnectionCopied);
-            },
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(l10n.done),
-          ),
-        ],
-      ),
-    );
+    if (secret == null) {
+      showErrorToast(context, l10n.mcpKeyNotRecoverable);
+      return;
+    }
   }
 
-  Widget _detailRow(ThemeData theme, String label, String value) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 130,
-            child: Text(
-              label,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+  final snippet = snippetFor(secret);
+  if (!context.mounted) return;
+  await showDialog<void>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(l10n.mcpCopyConnection),
+      content: SingleChildScrollView(child: _CodeBlock(text: snippet)),
+      actions: [
+        TextButton.icon(
+          icon: const Icon(Icons.content_copy),
+          label: Text(l10n.mcpCopyKey),
+          onPressed: () async {
+            await Clipboard.setData(ClipboardData(text: snippet));
+            if (!ctx.mounted) return;
+            showInfoToast(ctx, l10n.mcpConnectionCopied);
+          },
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(ctx).pop(),
+          child: Text(l10n.done),
+        ),
+      ],
+    ),
+  );
+}
+
+Widget _detailRow(ThemeData theme, String label, String value) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: 130,
+          child: Text(
+            label,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
-          Expanded(
-            child: SelectableText(
-              value,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                fontFamily: 'monospace',
-              ),
+        ),
+        Expanded(
+          child: SelectableText(
+            value,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              fontFamily: 'monospace',
             ),
           ),
-        ],
-      ),
-    );
-  }
+        ),
+      ],
+    ),
+  );
 }
 
 class _StatusTile extends StatelessWidget {

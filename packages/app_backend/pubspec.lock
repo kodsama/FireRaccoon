@@ -120,6 +120,13 @@ packages:
       relative: true
     source: path
     version: "1.0.0"
+  fireraccoon_mcp:
+    dependency: "direct main"
+    description:
+      path: "../mcp"
+      relative: true
+    source: path
+    version: "1.0.0"
   frontend_server_client:
     dependency: transitive
     description:

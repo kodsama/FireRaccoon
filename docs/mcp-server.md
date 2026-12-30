@@ -22,6 +22,32 @@ The tool table below marks each write tool, and `get_capabilities` returns the s
 
 Tools take no credential arguments at all. Where Firefly traffic goes is fixed when the server starts, so an agent cannot redirect a call through its arguments.
 
+## From a FireRaccoon server
+
+A server answers agents itself at `/mcp`, over HTTP. Nothing has to be installed
+or left running, so this is also the way in when FireRaccoon is only ever open
+in a browser. Settings under MCP shows the address and a client entry to copy:
+
+```json
+{
+  "mcpServers": {
+    "fireraccoon": {
+      "type": "http",
+      "url": "https://fireraccoon.example/mcp",
+      "headers": { "Authorization": "Bearer frcn_your_agent_key" }
+    }
+  }
+}
+```
+
+Only an agent key is accepted, never a signed-in session. Each message is
+answered on its own, so there is no session and no event stream: a `GET` gets a
+`405`. A reverse proxy in front needs a read timeout long enough for a backup,
+which reads the whole ledger.
+
+A web build without a server has nothing that can listen, so agents need an
+installed app or a server.
+
 ## Install / run
 
 ```bash
