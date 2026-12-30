@@ -265,6 +265,45 @@ void main() {
     expect(api.sent, [99.95]);
   });
 
+  testWidgets('saving a form keeps figures finer than a cent', (tester) async {
+    final api = await _open(tester, (context, ref) async {
+      await showPiggyBankFormDialog(
+        context: context,
+        ref: ref,
+        piggyBank: PiggyBank(
+          id: 'g',
+          name: 'Coins',
+          targetAmount: 0.00123456,
+          currentAmount: 0,
+          currencyCode: 'BTC',
+          currencySymbol: '₿',
+          startDate: DateTime(2026),
+          accounts: samplePiggyBank.accounts,
+        ),
+      );
+      if (!context.mounted) return null;
+      return showSubscriptionFormDialog(
+        context: context,
+        ref: ref,
+        bill: Bill(
+          id: 'b',
+          name: 'Node',
+          amountMin: 0.0625,
+          amountMax: 0.125,
+          amountAvg: 0.1,
+          currencyCode: 'BTC',
+          currencySymbol: '₿',
+          date: DateTime(2026),
+          repeatFrequency: BillRepeatFrequency.monthly,
+          active: true,
+        ),
+      );
+    });
+    await tapDialogPrimaryAction(tester, label: 'Save');
+    await tapDialogPrimaryAction(tester, label: 'Save');
+    expect(api.sent, [0.00123456, 0.0625, 0.125]);
+  });
+
   testWidgets('a budget takes its repeating amount', (tester) async {
     final api = await _open(
       tester,

@@ -66,7 +66,7 @@ class _PiggyBankFormDialogState extends ConsumerState<_PiggyBankFormDialog> {
     final piggy = widget.piggyBank;
     _nameController = TextEditingController(text: piggy?.name ?? '');
     _targetController = TextEditingController(
-      text: piggy != null ? piggy.targetAmount.toStringAsFixed(2) : '',
+      text: piggy != null ? amountText(piggy.targetAmount) : '',
     );
     _notesController = TextEditingController(text: piggy?.notes ?? '');
     _groupController = TextEditingController(

@@ -225,19 +225,21 @@ class Transaction {
     if (legs.length != priorLegs.length) return true;
     for (final (index, leg) in legs.indexed) {
       final prior = priorLegs[index];
-      if (leg.amount.toStringAsFixed(2) != prior.amount.toStringAsFixed(2) ||
+      if (amountText(leg.amount) != amountText(prior.amount) ||
           leg.currencyCode != prior.currencyCode ||
           leg.sourceId != prior.sourceId ||
           leg.sourceName != prior.sourceName ||
           leg.destinationId != prior.destinationId ||
           leg.destinationName != prior.destinationName ||
-          leg.foreignAmount?.toStringAsFixed(2) !=
-              prior.foreignAmount?.toStringAsFixed(2)) {
+          _foreignText(leg) != _foreignText(prior)) {
         return true;
       }
     }
     return false;
   }
+
+  static String? _foreignText(Transaction leg) =>
+      leg.foreignAmount == null ? null : amountText(leg.foreignAmount!);
 
   factory Transaction.fromJson(Map<String, dynamic> json) {
     final attrs = json['attributes'] as Map<String, dynamic>;
@@ -436,9 +438,12 @@ class Transaction {
 
   List<Transaction> resolvedSplits() => _resolvedSplits;
 
-  Map<String, dynamic> toApiPayload({bool isUpdate = false}) {
+  Map<String, dynamic> toApiPayload({
+    bool isUpdate = false,
+    AmountFormat format = centsFormat,
+  }) {
     final items = resolvedSplits()
-        .map((split) => split.toSplitJson(isUpdate: isUpdate))
+        .map((split) => split.toSplitJson(isUpdate: isUpdate, format: format))
         .toList();
     final payload = <String, dynamic>{'transactions': items};
     if (items.length > 1) {
@@ -466,7 +471,10 @@ class Transaction {
   static String formatApiDateTime(DateTime date) =>
       (date.isUtc ? date.toLocal() : date).toIso8601String();
 
-  Map<String, dynamic> toSplitJson({bool isUpdate = false}) {
+  Map<String, dynamic> toSplitJson({
+    bool isUpdate = false,
+    AmountFormat format = centsFormat,
+  }) {
     final omitFinancials = isUpdate && reconciled;
     final split = <String, dynamic>{
       // Firefly reads "opening balance" back but only accepts the hyphenated
@@ -490,7 +498,7 @@ class Transaction {
     }
 
     if (!omitFinancials) {
-      split['amount'] = amount.toStringAsFixed(2);
+      split['amount'] = format(amount, currencyCode);
       split['currency_code'] = currencyCode;
       if (sourceId != null && sourceId!.isNotEmpty) {
         split['source_id'] = sourceId;
@@ -503,7 +511,7 @@ class Transaction {
         split['destination_name'] = destinationName;
       }
       if (foreignAmount != null) {
-        split['foreign_amount'] = foreignAmount!.toStringAsFixed(2);
+        split['foreign_amount'] = format(foreignAmount!, foreignCurrencyCode);
         if (foreignCurrencyCode != null && foreignCurrencyCode!.isNotEmpty) {
           split['foreign_currency_code'] = foreignCurrencyCode;
         }

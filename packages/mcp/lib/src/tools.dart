@@ -991,7 +991,7 @@ Transaction _patchSplit(
       split.foreignAmount != null &&
       amount != split.amount) {
     final was = [
-      split.foreignAmount!.toStringAsFixed(2),
+      amountText(split.foreignAmount!),
       ?split.foreignCurrencyCode,
     ].join(' ');
     throw ArgumentError(
@@ -1160,7 +1160,7 @@ Transaction _transactionFromArgs(
       base?.foreignAmount != null &&
       amount != base!.amount) {
     final was = [
-      base.foreignAmount!.toStringAsFixed(2),
+      amountText(base.foreignAmount!),
       ?base.foreignCurrencyCode,
     ].join(' ');
     throw ArgumentError(

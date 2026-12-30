@@ -65,10 +65,10 @@ class _SubscriptionFormDialogState
     final bill = widget.bill;
     _nameController = TextEditingController(text: bill?.name ?? '');
     _amountMinController = TextEditingController(
-      text: bill != null ? bill.amountMin.toStringAsFixed(2) : '',
+      text: bill != null ? amountText(bill.amountMin) : '',
     );
     _amountMaxController = TextEditingController(
-      text: bill != null ? bill.amountMax.toStringAsFixed(2) : '',
+      text: bill != null ? amountText(bill.amountMax) : '',
     );
     _skipController = TextEditingController(text: '${bill?.skip ?? 0}');
     _notesController = TextEditingController(text: bill?.notes ?? '');

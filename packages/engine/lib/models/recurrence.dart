@@ -1,3 +1,4 @@
+import '../utils/money.dart';
 import 'firefly_date.dart';
 import 'recurrence_schedule_rule.dart';
 
@@ -305,10 +306,13 @@ class RecurrenceTransactionInput {
     this.tags = const [],
   });
 
-  Map<String, dynamic> toJson({required bool isUpdate}) {
+  Map<String, dynamic> toJson({
+    required bool isUpdate,
+    AmountFormat format = centsFormat,
+  }) {
     final body = <String, dynamic>{
       'description': description,
-      'amount': amount.toStringAsFixed(2),
+      'amount': format(amount, currencyCode),
       'currency_code': currencyCode,
       'source_id': sourceId,
       'destination_id': destinationId,
@@ -318,7 +322,7 @@ class RecurrenceTransactionInput {
       body['id'] = id;
     }
     if (foreignAmount != null && foreignCurrencyCode != null) {
-      body['foreign_amount'] = foreignAmount!.toStringAsFixed(2);
+      body['foreign_amount'] = format(foreignAmount!, foreignCurrencyCode);
       body['foreign_currency_code'] = foreignCurrencyCode;
     }
     if (budgetId != null && budgetId!.isNotEmpty) {
@@ -425,6 +429,7 @@ class RecurrenceInput {
   Map<String, dynamic> toJson({
     required bool isUpdate,
     bool includeRepetitions = true,
+    AmountFormat format = centsFormat,
   }) {
     final body = <String, dynamic>{
       'title': title,
@@ -442,7 +447,7 @@ class RecurrenceInput {
       if (includeRepetitions)
         'repetitions': repetitions.map((r) => r.toJson()).toList(),
       'transactions': transactions
-          .map((t) => t.toJson(isUpdate: isUpdate))
+          .map((t) => t.toJson(isUpdate: isUpdate, format: format))
           .toList(),
     };
 

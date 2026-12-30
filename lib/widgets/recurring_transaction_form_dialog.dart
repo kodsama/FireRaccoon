@@ -98,10 +98,10 @@ class _RecurringTransactionFormDialogState
       text: tx?.description ?? '',
     );
     _amountController = TextEditingController(
-      text: tx != null && tx.amount > 0 ? tx.amount.toStringAsFixed(2) : '',
+      text: tx != null && tx.amount > 0 ? amountText(tx.amount) : '',
     );
     _foreignAmountController = TextEditingController(
-      text: tx?.foreignAmount?.toStringAsFixed(2) ?? '',
+      text: tx?.foreignAmount == null ? '' : amountText(tx!.foreignAmount!),
     );
     _intervalEvery = (repetition?.skip ?? 0) + 1;
     _repetitionCountController = TextEditingController(

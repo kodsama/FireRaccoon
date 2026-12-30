@@ -21,6 +21,7 @@ import '../models/transaction.dart';
 import '../models/transaction_page.dart';
 import '../utils/chart_balance_parser.dart';
 import '../utils/date_range.dart';
+import '../utils/money.dart';
 import '../utils/transaction_grouping.dart';
 import 'firefly_api_exception.dart';
 import 'firefly_service.dart';
@@ -965,7 +966,7 @@ class FireflyApiService implements FireflyService {
       }
       if (includeNetWorth != null) body['include_net_worth'] = includeNetWorth;
       if (openingBalance != null) {
-        body['opening_balance'] = openingBalance.toStringAsFixed(2);
+        body['opening_balance'] = amountText(openingBalance);
       }
       if (openingBalanceDate != null) {
         body['opening_balance_date'] =
@@ -974,7 +975,7 @@ class FireflyApiService implements FireflyService {
             '${openingBalanceDate.day.toString().padLeft(2, '0')}';
       }
       if (virtualBalance != null) {
-        body['virtual_balance'] = virtualBalance.toStringAsFixed(2);
+        body['virtual_balance'] = amountText(virtualBalance);
       }
       if (interest != null) body['interest'] = interest.toString();
       if (interestPeriod != null) body['interest_period'] = interestPeriod;
@@ -1060,11 +1061,12 @@ class FireflyApiService implements FireflyService {
   @override
   Future<Account> createLiability(LiabilityInput input) async {
     try {
+      final format = await _formatFor([(input.amountOwed, input.currencyCode)]);
       final response = await _send(
         'POST',
         '/api/v1/accounts',
         headers: {..._headers, 'Content-Type': 'application/json'},
-        body: jsonEncode(input.toCreateJson()),
+        body: jsonEncode(input.toCreateJson(format: format)),
       );
       if (response.statusCode != 200 && response.statusCode != 201) {
         throw Exception('Failed to create liability: ${_status(response)}');
@@ -1079,11 +1081,14 @@ class FireflyApiService implements FireflyService {
   @override
   Future<Budget> createBudget(BudgetInput input) async {
     try {
+      final format = await _formatFor([
+        (input.autoBudgetAmount, input.currencyCode),
+      ]);
       final response = await _send(
         'POST',
         '/api/v1/budgets',
         headers: {..._headers, 'Content-Type': 'application/json'},
-        body: jsonEncode(input.toJson()),
+        body: jsonEncode(input.toJson(format: format)),
       );
       if (response.statusCode != 200 && response.statusCode != 201) {
         throw Exception('Failed to create budget: ${_status(response)}');
@@ -1098,11 +1103,14 @@ class FireflyApiService implements FireflyService {
   @override
   Future<Budget> updateBudget(String budgetId, BudgetInput input) async {
     try {
+      final format = await _formatFor([
+        (input.autoBudgetAmount, input.currencyCode),
+      ]);
       final response = await _send(
         'PUT',
         '/api/v1/budgets/$budgetId',
         headers: {..._headers, 'Content-Type': 'application/json'},
-        body: jsonEncode(input.toJson(isUpdate: true)),
+        body: jsonEncode(input.toJson(isUpdate: true, format: format)),
       );
       if (response.statusCode != 200) {
         throw Exception('Failed to update budget: ${_status(response)}');
@@ -1139,11 +1147,12 @@ class FireflyApiService implements FireflyService {
     BudgetLimitInput input,
   ) async {
     try {
+      final format = await _formatFor([(input.amount, input.currencyCode)]);
       final response = await _send(
         'POST',
         '/api/v1/budgets/$budgetId/limits',
         headers: {..._headers, 'Content-Type': 'application/json'},
-        body: jsonEncode(input.toJson()),
+        body: jsonEncode(input.toJson(format: format)),
       );
       if (response.statusCode != 200 && response.statusCode != 201) {
         throw Exception(
@@ -1164,11 +1173,12 @@ class FireflyApiService implements FireflyService {
     BudgetLimitInput input,
   ) async {
     try {
+      final format = await _formatFor([(input.amount, input.currencyCode)]);
       final response = await _send(
         'PUT',
         '/api/v1/budgets/$budgetId/limits/$limitId',
         headers: {..._headers, 'Content-Type': 'application/json'},
-        body: jsonEncode(input.toJson()),
+        body: jsonEncode(input.toJson(format: format)),
       );
       if (response.statusCode != 200) {
         throw Exception(
@@ -1271,13 +1281,55 @@ class FireflyApiService implements FireflyService {
     payload['group_title'] ??= whole.groupTitle ?? whole.description;
   }
 
+  /// Decimal places by currency code, once an amount has needed them.
+  Map<String, int> _decimalPlaces = const {};
+
+  /// The format that writes [amounts] without cutting any of them short.
+  ///
+  /// Firefly keeps the figure it is sent, so an amount goes with the places its
+  /// currency has. Whole cents need no asking, which leaves the ordinary write
+  /// at the one request it was.
+  Future<AmountFormat> _formatFor(Iterable<(double?, String?)> amounts) async {
+    final finer = {
+      for (final (amount, code) in amounts)
+        if (amount != null && !isWholeCents(amount)) code,
+    };
+    if (finer.isEmpty) return centsFormat;
+    if (finer.any((code) => !_decimalPlaces.containsKey(code))) {
+      _decimalPlaces = {
+        for (final currency in await getCurrencies())
+          currency.code: currency.decimalPlaces,
+      };
+    }
+    final places = _decimalPlaces;
+    return (double amount, String? code) => amount.toStringAsFixed(
+      max(defaultCurrencyDecimals, places[code] ?? defaultCurrencyDecimals),
+    );
+  }
+
+  Future<AmountFormat> _formatForLines(RecurrenceInput input) => _formatFor([
+    for (final line in input.transactions) ...[
+      (line.amount, line.currencyCode),
+      (line.foreignAmount, line.foreignCurrencyCode),
+    ],
+  ]);
+
   Future<Transaction> _mutateTransaction(
     String method,
     String path,
     Transaction transaction,
   ) async {
     final isUpdate = method == 'PUT';
-    final payload = transaction.toApiPayload(isUpdate: isUpdate);
+    final format = await _formatFor([
+      for (final leg in transaction.resolvedSplits()) ...[
+        (leg.amount, leg.currencyCode),
+        (leg.foreignAmount, leg.foreignCurrencyCode),
+      ],
+    ]);
+    final payload = transaction.toApiPayload(
+      isUpdate: isUpdate,
+      format: format,
+    );
     if (isUpdate && transaction.mayMissLegs) {
       await _keepUnmentionedLegs(transaction, payload);
     }
@@ -1521,11 +1573,15 @@ class FireflyApiService implements FireflyService {
   @override
   Future<Bill> createBill(BillInput input) async {
     try {
+      final format = await _formatFor([
+        (input.amountMin, input.currencyCode),
+        (input.amountMax, input.currencyCode),
+      ]);
       final response = await _send(
         'POST',
         '/api/v1/bills',
         headers: {..._headers, 'Content-Type': 'application/json'},
-        body: jsonEncode(input.toJson()),
+        body: jsonEncode(input.toJson(format: format)),
       );
       if (response.statusCode != 200 && response.statusCode != 201) {
         throw Exception('Failed to create bill: ${_status(response)}');
@@ -1540,11 +1596,15 @@ class FireflyApiService implements FireflyService {
   @override
   Future<Bill> updateBill(String billId, BillInput input) async {
     try {
+      final format = await _formatFor([
+        (input.amountMin, input.currencyCode),
+        (input.amountMax, input.currencyCode),
+      ]);
       final response = await _send(
         'PUT',
         '/api/v1/bills/$billId',
         headers: {..._headers, 'Content-Type': 'application/json'},
-        body: jsonEncode(input.toJson(isUpdate: true)),
+        body: jsonEncode(input.toJson(isUpdate: true, format: format)),
       );
       if (response.statusCode != 200) {
         throw Exception('Failed to update bill: ${_status(response)}');
@@ -1598,11 +1658,12 @@ class FireflyApiService implements FireflyService {
   @override
   Future<Recurrence> createRecurrence(RecurrenceInput input) async {
     try {
+      final format = await _formatForLines(input);
       final response = await _send(
         'POST',
         '/api/v1/recurrences',
         headers: {..._headers, 'Content-Type': 'application/json'},
-        body: jsonEncode(input.toJson(isUpdate: false)),
+        body: jsonEncode(input.toJson(isUpdate: false, format: format)),
       );
       if (response.statusCode != 200 && response.statusCode != 201) {
         throw Exception('Failed to create recurrence: ${_status(response)}');
@@ -1634,12 +1695,17 @@ class FireflyApiService implements FireflyService {
   }) async {
     final scheduleEdited = current == null || !_sameSchedule(input, current);
     try {
+      final format = await _formatForLines(input);
       final response = await _send(
         'PUT',
         '/api/v1/recurrences/$recurrenceId',
         headers: {..._headers, 'Content-Type': 'application/json'},
         body: jsonEncode(
-          input.toJson(isUpdate: true, includeRepetitions: scheduleEdited),
+          input.toJson(
+            isUpdate: true,
+            includeRepetitions: scheduleEdited,
+            format: format,
+          ),
         ),
       );
       if (response.statusCode != 200) {
@@ -1729,11 +1795,16 @@ class FireflyApiService implements FireflyService {
   @override
   Future<PiggyBank> createPiggyBank(PiggyBankInput input) async {
     try {
+      final format = await _formatFor([
+        (input.targetAmount, input.currencyCode),
+        for (final held in (input.currentAmounts ?? const {}).values)
+          (held, input.currencyCode),
+      ]);
       final response = await _send(
         'POST',
         '/api/v1/piggy-banks',
         headers: {..._headers, 'Content-Type': 'application/json'},
-        body: jsonEncode(input.toCreateJson()),
+        body: jsonEncode(input.toCreateJson(format: format)),
       );
       if (response.statusCode != 200 && response.statusCode != 201) {
         throw Exception('Failed to create piggy bank: ${_status(response)}');
@@ -1751,11 +1822,16 @@ class FireflyApiService implements FireflyService {
     PiggyBankInput input,
   ) async {
     try {
+      final format = await _formatFor([
+        (input.targetAmount, input.currencyCode),
+        for (final held in (input.currentAmounts ?? const {}).values)
+          (held, input.currencyCode),
+      ]);
       final response = await _send(
         'PUT',
         '/api/v1/piggy-banks/$piggyBankId',
         headers: {..._headers, 'Content-Type': 'application/json'},
-        body: jsonEncode(input.toUpdateJson()),
+        body: jsonEncode(input.toUpdateJson(format: format)),
       );
       if (response.statusCode != 200) {
         throw Exception('Failed to update piggy bank: ${_status(response)}');

@@ -3,6 +3,30 @@ import 'dart:math' as math;
 /// Decimal places Firefly gives a currency that states none of its own.
 const int defaultCurrencyDecimals = 2;
 
+/// How an amount in a currency is put on a request.
+typedef AmountFormat = String Function(double amount, String? currencyCode);
+
+/// [AmountFormat] for an amount in cents, which nearly every one is.
+String centsFormat(double amount, [String? currencyCode]) =>
+    amount.toStringAsFixed(defaultCurrencyDecimals);
+
+/// The most places any currency in use has; bitcoin has these.
+const int _maxCurrencyDecimals = 8;
+
+/// Whether [amount] is whole cents, float noise aside.
+bool isWholeCents(double amount) =>
+    (amount - roundMoney(amount)).abs() < 1e-9 + amount.abs() * 1e-15;
+
+/// [amount] with two decimals, or with as many as it holds.
+///
+/// For a field somebody edits and saves again: two places there would cut a
+/// bitcoin amount on its way back.
+String amountText(double amount) {
+  if (isWholeCents(amount)) return centsFormat(amount);
+  final text = amount.toStringAsFixed(_maxCurrencyDecimals);
+  return text.replaceFirst(RegExp(r'0+$'), '');
+}
+
 /// [value] rounded to [decimals], so a total made of binary floats reads as
 /// the money it is.
 ///

@@ -74,7 +74,7 @@ class _BudgetFormDialogState extends ConsumerState<_BudgetFormDialog> {
     );
     _amountController = TextEditingController(
       text: budget != null && budget.autoBudgetAmount > 0
-          ? budget.autoBudgetAmount.toStringAsFixed(2)
+          ? amountText(budget.autoBudgetAmount)
           : '',
     );
     _notesController = TextEditingController(text: budget?.notes ?? '');
@@ -131,7 +131,7 @@ class _BudgetFormDialogState extends ConsumerState<_BudgetFormDialog> {
         _existingLimitId = selected.id;
         _limitStart = selected.start;
         _limitEnd = selected.end;
-        _amountController.text = selected.amount.toStringAsFixed(2);
+        _amountController.text = amountText(selected.amount);
         _currencyCode = selected.currencyCode;
       });
     } catch (_) {

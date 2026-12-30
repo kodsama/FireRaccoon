@@ -69,6 +69,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   created without its amount, and an account kept its old balance, with nothing
   said.
 - A phone's number pad had no minus for an account's opening and virtual balance.
+- Amounts were cut to two decimals on their way to Firefly III. Editing the
+  category of a bitcoin or Kuwaiti dinar transaction also changed its amount,
+  and so did any save of a piggy bank, budget, subscription, repeating
+  transaction, liability or account balance in such a currency. They keep every
+  decimal the currency has, in the app, over MCP and in the CSV export.
 - The transaction form kept spinning when the accounts could not be loaded, and
   stayed silent when the categories, budgets or subscriptions could not.
 - The search box took back a trailing space, so a second word stuck to the

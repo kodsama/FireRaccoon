@@ -87,14 +87,10 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
       text: acc.accountNumber ?? '',
     );
     _openingBalanceController = TextEditingController(
-      text: acc.openingBalance != null
-          ? acc.openingBalance!.toStringAsFixed(2)
-          : '',
+      text: acc.openingBalance != null ? amountText(acc.openingBalance!) : '',
     );
     _virtualBalanceController = TextEditingController(
-      text: acc.virtualBalance != null
-          ? acc.virtualBalance!.toStringAsFixed(2)
-          : '',
+      text: acc.virtualBalance != null ? amountText(acc.virtualBalance!) : '',
     );
     _interestController = TextEditingController(
       text: acc.interest != null ? acc.interest!.toString() : '',

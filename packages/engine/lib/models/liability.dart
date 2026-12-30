@@ -1,3 +1,5 @@
+import '../utils/money.dart';
+
 enum LiabilityType {
   debt('debt'),
   loan('loan'),
@@ -58,7 +60,7 @@ class LiabilityInput {
     this.notes,
   });
 
-  Map<String, dynamic> toCreateJson() {
+  Map<String, dynamic> toCreateJson({AmountFormat format = centsFormat}) {
     final body = <String, dynamic>{
       'name': name,
       'type': 'liability',
@@ -69,7 +71,7 @@ class LiabilityInput {
     };
 
     if (amountOwed != null) {
-      body['opening_balance'] = amountOwed!.toStringAsFixed(2);
+      body['opening_balance'] = format(amountOwed!, currencyCode);
     }
     if (startDate != null) {
       body['opening_balance_date'] = _formatDate(startDate!);
