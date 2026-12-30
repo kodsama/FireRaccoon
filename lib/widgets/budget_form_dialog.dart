@@ -153,12 +153,12 @@ class _BudgetFormDialogState extends ConsumerState<_BudgetFormDialog> {
     final name = _nameController.text.trim();
     if (name.isEmpty) return false;
     if (_amountMode == BudgetAmountMode.none) return true;
-    final amount = double.tryParse(_amountController.text.trim()) ?? 0;
+    final amount = parseBalanceAmount(_amountController.text) ?? 0;
     return amount > 0;
   }
 
   BudgetInput _buildBudgetInput() {
-    final amount = double.tryParse(_amountController.text.trim());
+    final amount = parseBalanceAmount(_amountController.text);
     return BudgetInput(
       name: _nameController.text.trim(),
       active: _active,
@@ -186,7 +186,7 @@ class _BudgetFormDialogState extends ConsumerState<_BudgetFormDialog> {
 
   BudgetLimitInput? _buildLimitInput() {
     if (_amountMode != BudgetAmountMode.dateRange) return null;
-    final amount = double.tryParse(_amountController.text.trim()) ?? 0;
+    final amount = parseBalanceAmount(_amountController.text) ?? 0;
     return BudgetLimitInput(
       start: _limitStart,
       end: _limitEnd,

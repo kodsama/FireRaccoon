@@ -315,7 +315,7 @@ class _RecurringTransactionFormDialogState
         .map((t) => t.trim())
         .where((t) => t.isNotEmpty)
         .toList();
-    final foreignAmount = double.tryParse(_foreignAmountController.text.trim());
+    final foreignAmount = parseBalanceAmount(_foreignAmountController.text);
 
     return RecurrenceInput(
       type: _type,
@@ -352,7 +352,7 @@ class _RecurringTransactionFormDialogState
         RecurrenceTransactionInput(
           id: _transactionLineId,
           description: _transactionDescriptionController.text.trim(),
-          amount: double.tryParse(_amountController.text.trim()) ?? 0,
+          amount: parseBalanceAmount(_amountController.text) ?? 0,
           currencyCode: _currencyCode,
           foreignAmount: foreignAmount,
           foreignCurrencyCode: foreignAmount != null
@@ -377,7 +377,10 @@ class _RecurringTransactionFormDialogState
 
   bool _validate() {
     final title = _titleController.text.trim();
-    final amount = double.tryParse(_amountController.text.trim()) ?? 0;
+    final amount = parseBalanceAmount(_amountController.text) ?? 0;
+    final foreignValid =
+        _foreignAmountController.text.trim().isEmpty ||
+        (parseBalanceAmount(_foreignAmountController.text) ?? 0) > 0;
     final hasAccounts = _sourceId != null && _destinationId != null;
     final endValid = switch (_endMode) {
       RecurrenceEndMode.forever => true,
@@ -387,6 +390,7 @@ class _RecurringTransactionFormDialogState
     };
     return title.isNotEmpty &&
         amount > 0 &&
+        foreignValid &&
         hasAccounts &&
         endValid &&
         _transactionDescriptionController.text.trim().isNotEmpty;

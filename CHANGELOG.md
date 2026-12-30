@@ -63,6 +63,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   budget's repeating amount.
 - Editing a category, tag or payee showed an empty note when there was one.
 - Backups left out category notes and tag descriptions.
+- Transactions, budgets, subscriptions, piggy banks, recurring transactions,
+  liabilities and accounts did not take a decimal comma, which is the only
+  separator a phone set to Swedish, French or Portuguese offers. A liability was
+  created without its amount, and an account kept its old balance, with nothing
+  said.
+- A phone's number pad had no minus for an account's opening and virtual balance.
+- The transaction form kept spinning when the accounts could not be loaded, and
+  stayed silent when the categories, budgets or subscriptions could not.
 - One message with a field of the wrong type ended a standalone MCP server.
 - `tool/firefly_backup.sh` copied the database while it was being written, which
   can give a backup that does not open, and a restore emptied the volumes before

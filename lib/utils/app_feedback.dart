@@ -63,6 +63,24 @@ bool saysNameIsTaken(Object error) => RegExp(
   caseSensitive: false,
 ).hasMatch('$error');
 
+/// Says so and returns true when one of [fields] holds text that is no number.
+///
+/// An optional amount that cannot be read would otherwise be saved as if the
+/// field had been left alone.
+bool refuseUnreadableAmounts(
+  BuildContext context,
+  List<TextEditingController> fields,
+) {
+  final readable = fields.every(
+    (field) =>
+        field.text.trim().isEmpty || parseBalanceAmount(field.text) != null,
+  );
+  if (!readable) {
+    showErrorToast(context, context.l10n.balanceCheckInvalidAmount);
+  }
+  return !readable;
+}
+
 /// The message to put in front of somebody, for [error].
 ///
 /// A refusal from Firefly already says which field it objected to, and saying

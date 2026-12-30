@@ -92,14 +92,14 @@ class _PiggyBankFormDialogState extends ConsumerState<_PiggyBankFormDialog> {
 
   bool _validate() {
     final name = _nameController.text.trim();
-    final target = double.tryParse(_targetController.text.trim()) ?? 0;
+    final target = parseBalanceAmount(_targetController.text) ?? 0;
     return name.isNotEmpty && target > 0 && _selectedAccountIds.isNotEmpty;
   }
 
   PiggyBankInput _buildInput() {
     return PiggyBankInput(
       name: _nameController.text.trim(),
-      targetAmount: double.tryParse(_targetController.text.trim()) ?? 0,
+      targetAmount: parseBalanceAmount(_targetController.text) ?? 0,
       currencyCode: _currencyCode,
       accountIds: _selectedAccountIds.toList(),
       startDate: _startDate,

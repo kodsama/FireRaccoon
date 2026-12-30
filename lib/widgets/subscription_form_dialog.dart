@@ -97,8 +97,8 @@ class _SubscriptionFormDialogState
   BillInput _buildInput() {
     return BillInput(
       name: _nameController.text.trim(),
-      amountMin: double.tryParse(_amountMinController.text.trim()) ?? 0,
-      amountMax: double.tryParse(_amountMaxController.text.trim()) ?? 0,
+      amountMin: parseBalanceAmount(_amountMinController.text) ?? 0,
+      amountMax: parseBalanceAmount(_amountMaxController.text) ?? 0,
       currencyCode: _currencyCode,
       date: _startDate,
       repeatFrequency: _repeatFrequency,
@@ -130,8 +130,8 @@ class _SubscriptionFormDialogState
 
   bool _validate() {
     final name = _nameController.text.trim();
-    final min = double.tryParse(_amountMinController.text.trim()) ?? 0;
-    final max = double.tryParse(_amountMaxController.text.trim()) ?? 0;
+    final min = parseBalanceAmount(_amountMinController.text) ?? 0;
+    final max = parseBalanceAmount(_amountMaxController.text) ?? 0;
     return name.isNotEmpty && min > 0 && max > 0 && min <= max;
   }
 

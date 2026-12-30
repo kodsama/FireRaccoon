@@ -171,6 +171,16 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
   Future<void> _save() async {
     final name = _nameController.text.trim();
     if (name.isEmpty || _isMismatch) return;
+    if (refuseUnreadableAmounts(context, [
+      _openingBalanceController,
+      _virtualBalanceController,
+      if (_type == 'liability') ...[
+        _interestController,
+        _fixedRateAfterController,
+      ],
+    ])) {
+      return;
+    }
 
     setState(() => _saving = true);
     try {
@@ -179,13 +189,9 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
       final bic = _bicController.text.trim();
       final accountNumber = _accountNumberController.text.trim();
       final notes = _notesController.text.trim();
-      final openingBalance = double.tryParse(
-        _openingBalanceController.text.trim(),
-      );
-      final virtualBalance = double.tryParse(
-        _virtualBalanceController.text.trim(),
-      );
-      final interest = double.tryParse(_interestController.text.trim());
+      final openingBalance = parseBalanceAmount(_openingBalanceController.text);
+      final virtualBalance = parseBalanceAmount(_virtualBalanceController.text);
+      final interest = parseBalanceAmount(_interestController.text);
 
       final acc = widget.account;
 
@@ -253,9 +259,7 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
           .read(accessSpeedOverridesProvider.notifier)
           .set(acc.id, _accessSpeed);
 
-      final fixedAfter = double.tryParse(
-        _fixedRateAfterController.text.trim().replaceAll(',', '.'),
-      );
+      final fixedAfter = parseBalanceAmount(_fixedRateAfterController.text);
       ref
           .read(fixedRateProvider.notifier)
           .setTerms(
@@ -778,6 +782,7 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                                     controller: _openingBalanceController,
                                     keyboardType:
                                         const TextInputType.numberWithOptions(
+                                          signed: true,
                                           decimal: true,
                                         ),
                                     decoration: const InputDecoration(
@@ -828,6 +833,7 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
                               controller: _virtualBalanceController,
                               keyboardType:
                                   const TextInputType.numberWithOptions(
+                                    signed: true,
                                     decimal: true,
                                   ),
                               decoration: const InputDecoration(

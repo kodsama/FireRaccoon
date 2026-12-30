@@ -269,14 +269,13 @@ class _TransactionEditPanelState extends ConsumerState<TransactionEditPanel> {
 
   void _onTargetTotalChanged(String raw) {
     setState(() {
-      final trimmed = raw.trim();
-      _targetTotal = trimmed.isEmpty ? null : double.tryParse(trimmed);
+      _targetTotal = parseBalanceAmount(raw);
     });
   }
 
   double _currentSplitSum() {
     return _splits.fold(0.0, (sum, draft) {
-      final amount = double.tryParse(draft.amountController.text.trim());
+      final amount = parseBalanceAmount(draft.amountController.text);
       return sum + (amount ?? 0);
     });
   }
@@ -469,9 +468,7 @@ class _TransactionEditPanelState extends ConsumerState<TransactionEditPanel> {
   void _addSplit() {
     setState(() {
       if (_splits.length == 1 && _targetTotal == null) {
-        final amount = double.tryParse(
-          _splits.first.amountController.text.trim(),
-        );
+        final amount = parseBalanceAmount(_splits.first.amountController.text);
         if (amount != null && amount > 0) {
           _targetTotal = amount;
           _syncTargetTotalController();
@@ -519,11 +516,11 @@ class _TransactionEditPanelState extends ConsumerState<TransactionEditPanel> {
     final splits = <Transaction>[];
     for (final draft in _splits) {
       final requiresForeign = _requiresForeignAmount(draft, accounts);
-      final amount = double.tryParse(draft.amountController.text.trim()) ?? 0;
+      final amount = parseBalanceAmount(draft.amountController.text) ?? 0;
       final foreignText = draft.foreignAmountController.text.trim();
       final foreignAmount = !requiresForeign || foreignText.isEmpty
           ? null
-          : double.tryParse(foreignText);
+          : parseBalanceAmount(foreignText);
       final counterparties =
           ref.watch(counterpartyAccountsProvider).value ?? const <Account>[];
       final allAccounts = [...accounts, ...counterparties];
@@ -613,15 +610,21 @@ class _TransactionEditPanelState extends ConsumerState<TransactionEditPanel> {
     if (_saving) return;
 
     setState(() => _saving = true);
-    final accounts = await ref.read(accountsProvider.future);
+    final List<Account> accounts;
+    try {
+      accounts = await ref.read(accountsProvider.future);
+    } on Object catch (error) {
+      _saveFailed(error);
+      return;
+    }
     if (!mounted) return;
 
     for (final split in _splits) {
       final description = split.descriptionController.text.trim();
       final amountRaw = split.amountController.text.trim();
-      final amount = double.tryParse(amountRaw);
+      final amount = parseBalanceAmount(amountRaw);
       final foreignAmountRaw = split.foreignAmountController.text.trim();
-      final foreignAmount = double.tryParse(foreignAmountRaw);
+      final foreignAmount = parseBalanceAmount(foreignAmountRaw);
       final requiresForeign = _requiresForeignAmount(split, accounts);
 
       if (description.isEmpty) {
@@ -660,7 +663,7 @@ class _TransactionEditPanelState extends ConsumerState<TransactionEditPanel> {
 
     if (_splits.length > 1) {
       final targetRaw = _targetTotalController.text.trim();
-      final target = double.tryParse(targetRaw);
+      final target = parseBalanceAmount(targetRaw);
       if (targetRaw.isEmpty) {
         setState(() => _saving = false);
         showErrorToast(context, context.l10n.missingAmount);
@@ -688,14 +691,14 @@ class _TransactionEditPanelState extends ConsumerState<TransactionEditPanel> {
       }
     }
 
-    setState(() => _saving = true);
+    final Transaction updated;
     try {
       final categories = await ref.read(categoriesProvider.future);
       final budgets = await ref.read(budgetsProvider.future);
       final bills = await ref.read(billsProvider.future);
       final piggyBanks = await ref.read(piggyBanksProvider.future);
       final currencies = await ref.read(currenciesProvider.future);
-      final updated = _buildTransaction(
+      updated = _buildTransaction(
         accounts: accounts,
         categories: categories,
         budgets: budgets,
@@ -703,10 +706,23 @@ class _TransactionEditPanelState extends ConsumerState<TransactionEditPanel> {
         piggyBanks: piggyBanks,
         currencies: currencies,
       );
+    } on Object catch (error) {
+      _saveFailed(error);
+      return;
+    }
+    try {
       await widget.onSave(updated);
     } finally {
       if (mounted) setState(() => _saving = false);
     }
+  }
+
+  /// For what fails before [TransactionEditPanel.onSave], which reports its own
+  /// failures.
+  void _saveFailed(Object error) {
+    if (!mounted) return;
+    setState(() => _saving = false);
+    reportError(context, readableError(error), error: error);
   }
 
   InputDecoration _fieldDecoration(AppLocalizations l10n, String label) {
