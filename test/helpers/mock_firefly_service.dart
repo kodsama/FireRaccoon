@@ -266,8 +266,15 @@ class FakeFireflyService implements FireflyService {
     String accountId, {
     DateTime? start,
     DateTime? end,
+    String? type,
   }) async {
     _maybeThrow();
+    if (type != null) {
+      return [
+        for (final transaction in transactions)
+          if (transaction.type == type) transaction,
+      ];
+    }
     return accountTransactionPages[accountId]?.values
             .expand((p) => p.transactions)
             .toList() ??

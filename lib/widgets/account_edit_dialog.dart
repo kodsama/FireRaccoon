@@ -7,12 +7,12 @@ import '../l10n/l10n_extensions.dart';
 import '../providers/access_speed_provider.dart';
 import '../providers/account_classification_provider.dart';
 import '../providers/data_providers.dart';
-import '../providers/firefly_data_refresh.dart';
 import '../providers/fixed_rate_provider.dart';
 import '../providers/people_providers.dart';
 import '../providers/undo_history_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/access_speed.dart';
+import '../utils/account_deletion.dart';
 import '../utils/app_feedback.dart';
 import '../utils/autocomplete_suggestions.dart';
 import '../utils/fixed_rate.dart';
@@ -310,12 +310,12 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
 
     setState(() => _deleting = true);
     try {
-      final container = ref.container;
-      await container
-          .read(apiServiceProvider)
-          ?.deleteAccount(widget.account.id);
-      // The account took its transactions with it.
-      refreshFireflyData(container).ignore();
+      await deleteAccountWithUndo(
+        ref.container,
+        widget.account,
+        title: 'Account deleted',
+        details: 'Deleted account "${widget.account.name}"',
+      );
       if (mounted) {
         showInfoToast(context, l10n.accountDeleted(widget.account.name));
         Navigator.of(context).pop(true);

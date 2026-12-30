@@ -15,6 +15,7 @@ import '../providers/transaction_list_refresh.dart';
 import '../providers/undo_history_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/app_feedback.dart';
+import '../utils/deletion_payload.dart';
 import '../utils/balance_check_selection.dart';
 import '../utils/display_labels.dart';
 import '../utils/locale_formatting.dart';
@@ -333,6 +334,7 @@ Future<void> deleteTransactionEntity(
       final whole = transaction.mayMissLegs
           ? await service.getTransaction(transaction.id)
           : transaction;
+      final files = await transactionFilesPayload(service, transaction.id);
       await service.deleteTransaction(transaction.id);
       container
           .read(undoHistoryProvider.notifier)
@@ -340,7 +342,7 @@ Future<void> deleteTransactionEntity(
             title: 'Transaction deleted',
             details: 'Deleted transaction "${transaction.description}"',
             type: UndoActionType.transactionDelete,
-            undoPayload: transactionUndoPayload(whole),
+            undoPayload: {...transactionUndoPayload(whole), ...files},
             redoPayload: {'transactionId': transaction.id},
           );
     }

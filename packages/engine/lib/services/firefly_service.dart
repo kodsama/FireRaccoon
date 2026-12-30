@@ -79,10 +79,13 @@ abstract class FireflyService {
     DateTime? start,
     DateTime? end,
   });
+
+  /// Withdrawals, deposits and transfers, unless [type] asks for another.
   Future<List<Transaction>> getAccountTransactions(
     String accountId, {
     DateTime? start,
     DateTime? end,
+    String? type,
   });
   Future<TransactionPageResult> getBillTransactionsPage(
     String billId, {

@@ -7,14 +7,13 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../theme/app_theme.dart';
 import '../providers/dashboard_stats_providers.dart';
 import '../providers/data_providers.dart';
-import '../providers/firefly_data_refresh.dart';
 import '../providers/people_providers.dart';
 import '../providers/account_classification_provider.dart';
 import '../providers/theme_provider.dart';
-import '../providers/undo_history_provider.dart';
 import '../router/accounts_route.dart';
 import '../router/route_navigation.dart';
 import '../router/route_query.dart';
+import '../utils/account_deletion.dart';
 import '../utils/app_feedback.dart';
 import '../utils/search_filter.dart';
 import '../utils/create_flows.dart';
@@ -387,25 +386,12 @@ class AccountsScreen extends ConsumerWidget {
     if (!confirmed || !context.mounted) return;
 
     try {
-      // Outlives the screen, so leaving mid-request still records the undo.
-      final container = ref.container;
-      final service = container.read(apiServiceProvider);
-      await service?.deleteAccount(account.id);
-      container
-          .read(undoHistoryProvider.notifier)
-          .record(
-            title: 'Account deleted',
-            details: 'Deleted account "${account.name}"',
-            type: UndoActionType.accountDelete,
-            undoPayload: {
-              'name': account.name,
-              'type': account.type,
-              'currencyCode': account.currencyCode,
-            },
-            redoPayload: {'accountId': account.id},
-          );
-      // The account took its transactions with it.
-      refreshFireflyData(container).ignore();
+      await deleteAccountWithUndo(
+        ref.container,
+        account,
+        title: 'Account deleted',
+        details: 'Deleted account "${account.name}"',
+      );
       if (context.mounted) {
         showInfoToast(context, l10n.accountDeleted(account.name));
       }

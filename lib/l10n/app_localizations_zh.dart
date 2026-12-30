@@ -6238,4 +6238,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mcpServerHint => '此服务器会直接响应代理，因此在浏览器中也能使用。';
+
+  @override
+  String undoPartlyRestored(int count, String error) {
+    return '账户已恢复，但随之删除的条目中仍有 $count 条未恢复。请在历史记录中还原此条目以重试。Firefly III 的回复：$error';
+  }
+
+  @override
+  String undoFilesNotRestored(int count, String error) {
+    return '交易已恢复，但其中 $count 个附件被拒绝。Firefly III 的回复：$error';
+  }
 }

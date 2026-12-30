@@ -859,11 +859,15 @@ class FireflyApiService implements FireflyService {
     String accountId, {
     DateTime? start,
     DateTime? end,
+    String? type,
   }) async {
-    final range = _rangeQuery(start: start, end: end);
-    final path = range.isEmpty
+    final query = [
+      _rangeQuery(start: start, end: end),
+      if (type != null) 'type=$type',
+    ].where((part) => part.isNotEmpty).join('&');
+    final path = query.isEmpty
         ? '/api/v1/accounts/$accountId/transactions'
-        : '/api/v1/accounts/$accountId/transactions?$range';
+        : '/api/v1/accounts/$accountId/transactions?$query';
     return _runLogged(
       'getAccountTransactions',
       () async => _trimToWindow(
@@ -895,7 +899,12 @@ class FireflyApiService implements FireflyService {
         maxAttempts: _readMaxAttempts,
       );
       if (response.statusCode != 200) {
-        throw Exception('Failed to fetch transaction: ${_status(response)}');
+        // Whether it is gone decides how a restore writes it.
+        throw FireflyApiException(
+          'Failed to fetch transaction: ${_status(response)}',
+          operation: 'getTransaction',
+          statusCode: response.statusCode,
+        );
       }
       final data = jsonDecode(response.body) as Map<String, dynamic>;
       return Transaction.fromJson(data['data'] as Map<String, dynamic>);

@@ -1,25 +1,26 @@
 import 'dart:convert';
 
-/// [node] with [from] replaced by [to] wherever one of [keys] holds it, as a
-/// value, in a list, or as the key of a map.
+/// [node] with every id in [renames] replaced, wherever its key holds one, as a
+/// value, in a list, or as the key of a map. [renames] goes by that key, then
+/// by the old id.
 ///
 /// Hands back [node] itself when nothing in it changed, so a long history is
 /// not copied for the one entry that names the row.
-Object? renameId(Object? node, Set<String> keys, String from, String to) {
-  Object? renamed(Object? value) => switch (value) {
-    String() => value == from ? to : value,
-    List() when value.contains(from) => [
-      for (final item in value) item == from ? to : item,
+Object? renameIds(Object? node, Map<String, Map<String, String>> renames) {
+  Object? renamed(Object? value, Map<String, String> to) => switch (value) {
+    String() => to[value] ?? value,
+    List() when value.any(to.containsKey) => [
+      for (final item in value) to[item] ?? item,
     ],
-    Map() when value.containsKey(from) => <String, Object?>{
+    Map() when value.keys.any(to.containsKey) => <String, Object?>{
       for (final item in value.entries)
-        item.key == from ? to : '${item.key}': item.value,
+        to[item.key] ?? '${item.key}': item.value,
     },
     _ => value,
   };
 
   if (node is List) {
-    final next = [for (final item in node) renameId(item, keys, from, to)];
+    final next = [for (final item in node) renameIds(item, renames)];
     for (var i = 0; i < next.length; i++) {
       if (!identical(next[i], node[i])) return next;
     }
@@ -28,9 +29,10 @@ Object? renameId(Object? node, Set<String> keys, String from, String to) {
   if (node is! Map) return node;
   Map<String, Object?>? next;
   for (final item in node.entries) {
-    final value = keys.contains(item.key)
-        ? renamed(item.value)
-        : renameId(item.value, keys, from, to);
+    final to = renames[item.key];
+    final value = to == null
+        ? renameIds(item.value, renames)
+        : renamed(item.value, to);
     if (identical(value, item.value)) continue;
     (next ??= Map<String, Object?>.from(node))['${item.key}'] = value;
   }

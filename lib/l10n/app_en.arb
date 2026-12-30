@@ -4597,5 +4597,27 @@
   "accountDetails": "Account details",
   "passwordChangeEndsKeys": "Changing it also ends the agent keys made under the old password.",
   "mcpKeyIssuedBodyServer": "Send this to the server as a bearer token. The details below have it filled in. You can reopen it later from this list.",
-  "mcpServerHint": "This server answers agents itself, so it works from a browser too."
+  "mcpServerHint": "This server answers agents itself, so it works from a browser too.",
+  "undoPartlyRestored": "The account is back, but {count} of the rows that went with it are not. Revert this entry in the history to try those again. Firefly III said: {error}",
+  "@undoPartlyRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "undoFilesNotRestored": "The transaction is back, but {count} of its files were refused. Firefly III said: {error}",
+  "@undoFilesNotRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  }
 }

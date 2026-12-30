@@ -3136,5 +3136,7 @@
   "accountDetails": "Kontouppgifter",
   "passwordChangeEndsKeys": "När du byter upphör även agentnycklarna som skapades med det gamla lösenordet.",
   "mcpKeyIssuedBodyServer": "Skicka nyckeln till servern som bearer-token. Den är redan ifylld i uppgifterna nedan. Du kan öppna den igen senare från listan.",
-  "mcpServerHint": "Servern svarar agenter själv, så det fungerar även från en webbläsare."
+  "mcpServerHint": "Servern svarar agenter själv, så det fungerar även från en webbläsare.",
+  "undoPartlyRestored": "Kontot är tillbaka, men {count} av raderna som försvann med det saknas. Återställ posten i historiken för att försöka igen. Firefly III svarade: {error}",
+  "undoFilesNotRestored": "Transaktionen är tillbaka, men {count} av dess filer nekades. Firefly III svarade: {error}"
 }

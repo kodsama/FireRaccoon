@@ -174,6 +174,16 @@ RestorePlan planRestore({
       }
       final changed = _changedFields(entry.value, live, ignored);
       if (changed.isEmpty) continue;
+      if (type == 'transactions') {
+        // A line that is gone is written anew, and needs its files again.
+        recreated.addAll(
+          _ownerKeys(
+            type,
+            entry.key,
+            entry.value,
+          ).toSet().difference(_ownerKeys(type, entry.key, live).toSet()),
+        );
+      }
       steps.add(
         RestoreStep(
           type: type,

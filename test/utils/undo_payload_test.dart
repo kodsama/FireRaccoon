@@ -2,7 +2,7 @@ import 'package:fireraccoon/utils/undo_payload.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  group('renameId', () {
+  group('renameIds', () {
     test('follows an id through values, lists and map keys', () {
       final payload = {
         'name': 'Holiday 7',
@@ -15,12 +15,15 @@ void main() {
       };
 
       expect(
-        renameId(
-          payload,
-          {'sourceId', 'destinationId', 'accountIds', 'currentAmounts'},
-          '7',
-          '9',
-        ),
+        renameIds(payload, {
+          for (final key in [
+            'sourceId',
+            'destinationId',
+            'accountIds',
+            'currentAmounts',
+          ])
+            key: {'7': '9'},
+        }),
         {
           'name': 'Holiday 7',
           'sourceId': '9',
@@ -42,7 +45,12 @@ void main() {
         ],
       };
       expect(
-        identical(renameId(payload, {'sourceId'}, '7', '9'), payload),
+        identical(
+          renameIds(payload, {
+            'sourceId': {'7': '9'},
+          }),
+          payload,
+        ),
         isTrue,
       );
     });

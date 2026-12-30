@@ -3211,5 +3211,7 @@
   "accountDetails": "口座の詳細",
   "passwordChangeEndsKeys": "変更すると、以前のパスワードで作成されたエージェントキーも無効になります。",
   "mcpKeyIssuedBodyServer": "このキーをベアラートークンとしてサーバーに送信します。下の接続情報には入力済みです。後でこの一覧から再表示できます。",
-  "mcpServerHint": "このサーバーがエージェントに直接応答するため、ブラウザーでも利用できます。"
+  "mcpServerHint": "このサーバーがエージェントに直接応答するため、ブラウザーでも利用できます。",
+  "undoPartlyRestored": "口座は元に戻りましたが、一緒に削除された行のうち {count} 件が戻っていません。履歴でこの項目を取り消すと、もう一度試せます。Firefly III の応答: {error}",
+  "undoFilesNotRestored": "取引は元に戻りましたが、添付ファイル {count} 件が拒否されました。Firefly III の応答: {error}"
 }

@@ -6259,4 +6259,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mcpServerHint => 'このサーバーがエージェントに直接応答するため、ブラウザーでも利用できます。';
+
+  @override
+  String undoPartlyRestored(int count, String error) {
+    return '口座は元に戻りましたが、一緒に削除された行のうち $count 件が戻っていません。履歴でこの項目を取り消すと、もう一度試せます。Firefly III の応答: $error';
+  }
+
+  @override
+  String undoFilesNotRestored(int count, String error) {
+    return '取引は元に戻りましたが、添付ファイル $count 件が拒否されました。Firefly III の応答: $error';
+  }
 }

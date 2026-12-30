@@ -6489,4 +6489,14 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get mcpServerHint =>
       'Servern svarar agenter själv, så det fungerar även från en webbläsare.';
+
+  @override
+  String undoPartlyRestored(int count, String error) {
+    return 'Kontot är tillbaka, men $count av raderna som försvann med det saknas. Återställ posten i historiken för att försöka igen. Firefly III svarade: $error';
+  }
+
+  @override
+  String undoFilesNotRestored(int count, String error) {
+    return 'Transaktionen är tillbaka, men $count av dess filer nekades. Firefly III svarade: $error';
+  }
 }

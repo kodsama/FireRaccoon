@@ -3136,5 +3136,7 @@
   "accountDetails": "Détails du compte",
   "passwordChangeEndsKeys": "Le changer met aussi fin aux clés d'agent créées avec l'ancien mot de passe.",
   "mcpKeyIssuedBodyServer": "Envoyez cette clé au serveur comme jeton bearer. Elle est déjà remplie dans les détails ci-dessous. Vous pourrez la rouvrir plus tard depuis cette liste.",
-  "mcpServerHint": "Ce serveur répond lui-même aux agents, y compris si vous utilisez un navigateur."
+  "mcpServerHint": "Ce serveur répond lui-même aux agents, y compris si vous utilisez un navigateur.",
+  "undoPartlyRestored": "Le compte est de retour, mais {count} des lignes supprimées avec lui manquent encore. Annulez cette entrée dans l'historique pour réessayer. Réponse de Firefly III : {error}",
+  "undoFilesNotRestored": "La transaction est de retour, mais {count} de ses fichiers ont été refusés. Réponse de Firefly III : {error}"
 }

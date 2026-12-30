@@ -242,9 +242,21 @@ class RestoreRunner {
   /// Notes which new line stands for which old one, so the files on it follow.
   /// Paired by what they say, since Firefly need not answer in the order asked.
   void _remapJournals(Map<String, Object?> row, Transaction created) {
-    final lines = [...created.resolvedSplits()];
-    for (final leg in (row['splits'] as List? ?? const [])) {
-      if (leg is! Map) continue;
+    final legs = [
+      for (final leg in (row['splits'] as List? ?? const []))
+        if (leg is Map) leg,
+    ];
+    final known = {for (final leg in legs) '${leg['journal_id']}'};
+    final written = created.resolvedSplits();
+    final kept = known.intersection({
+      for (final line in written) '${line.journalId}',
+    });
+    final lines = [
+      for (final line in written)
+        if (!kept.contains(line.journalId)) line,
+    ];
+    for (final leg in legs) {
+      if (kept.contains('${leg['journal_id']}')) continue;
       final index = lines.indexWhere(
         (line) =>
             line.description == leg['description'] &&
@@ -284,6 +296,7 @@ class RestoreRunner {
       );
     }
     final written = await _api.updateTransaction(edit);
+    _remapJournals(row, written);
     final closed = [
       for (final leg in wanted.resolvedSplits())
         if (leg.reconciled) leg,

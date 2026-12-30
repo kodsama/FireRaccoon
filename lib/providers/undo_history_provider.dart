@@ -12,6 +12,7 @@ import '../deployment/deployment_providers.dart';
 import '../fun_modes/fun_mode.dart';
 import '../theme/app_colors.dart';
 import '../theme/theme_palette.dart';
+import '../l10n/app_localizations.dart';
 import '../providers/locale_provider.dart';
 import '../providers/prognosis_settings_provider.dart';
 import '../providers/server_session_provider.dart';
@@ -20,8 +21,10 @@ import '../providers/transaction_page_size_provider.dart';
 import '../providers/view_mode_provider.dart';
 import '../utils/recurrence_payload.dart';
 import '../utils/json_file_store.dart';
+import '../utils/deletion_payload.dart';
 import '../utils/undo_payload.dart';
 import 'data_providers.dart';
+import 'firefly_data_refresh.dart';
 import 'transaction_list_refresh.dart';
 
 const kUndoHistoryMinLimit = 10;
@@ -225,6 +228,10 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
   late SharedPreferences _prefs;
   bool _replaying = false;
 
+  // Read when an entry is written, so it is stored in the language in use then.
+  AppLocalizations get _l10n =>
+      lookupAppLocalizations(ref.read(localeProvider).locale);
+
   @override
   UndoHistoryState build() {
     _prefs = ref.watch(sharedPreferencesProvider);
@@ -387,7 +394,10 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
     final trimmed = active.length > state.limit
         ? active.sublist(active.length - state.limit)
         : active;
-    state = state.copyWith(entries: trimmed, cursor: trimmed.length - 1);
+    state = state.copyWith(
+      entries: _withinBudget(trimmed),
+      cursor: trimmed.length - 1,
+    );
   }
 
   /// Changes made while a replay was waiting for Firefly. They come after it,
@@ -400,6 +410,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
   Future<void> _replay(Future<void> Function() step) async {
     if (_replaying) return;
     _replaying = true;
+    _unfinished = null;
     try {
       await step();
     } finally {
@@ -413,7 +424,12 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
       }
     }
     if (ref.mounted) await _persist();
+    // Said last, since what did go through stands and has to be kept.
+    if (_unfinished case final message?) throw StateError(message);
   }
+
+  /// What a replay that went through could not do, if anything.
+  String? _unfinished;
 
   Future<void> undo() => _replay(() async {
     if (!state.canUndo) return;
@@ -521,26 +537,61 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
   /// so following only the entry replayed left the ones around it stuck.
   List<UndoEntry> _withRenamed(List<_Renamed> renames) {
     if (renames.isEmpty) return state.entries;
-    return [for (final entry in state.entries) _renamedEntry(entry, renames)];
+    final byKey = <String, Map<String, String>>{};
+    final byType = <String, Map<String, String>>{};
+    for (final (:kind, :from, :to) in renames) {
+      for (final key in _idKeys[kind] ?? {kind}) {
+        (byKey[key] ??= {})[from] = to;
+      }
+      final type = _capturedTypes[kind];
+      if (type != null) (byType[type] ??= {})[from] = to;
+    }
+    // Inside anything else a bare `id` is some other table's.
+    final inTransactions = {...byKey, 'id': ?byKey['transactionId']};
+    return [
+      for (final entry in state.entries)
+        _withPayloads(entry, (payload) {
+          final next =
+              renameIds(
+                    payload,
+                    _transactionTypes.contains(entry.type)
+                        ? inTransactions
+                        : byKey,
+                  )!
+                  as Map<String, Object?>;
+          return next['rows'] == null ? next : _remapped(next, byType);
+        }),
+    ];
   }
 
-  UndoEntry _renamedEntry(UndoEntry entry, List<_Renamed> renames) {
-    final isTransaction = _transactionTypes.contains(entry.type);
-    Map<String, Object?> rename(Map<String, Object?> payload) {
-      Object? next = payload;
-      for (final (:kind, :from, :to) in renames) {
-        // Inside anything else a bare `id` is some other table's.
-        final keys = {
-          ..._idKeys[kind] ?? {kind},
-          if (kind == 'transactionId' && isTransaction) 'id',
-        };
-        next = renameId(next, keys, from, to);
+  /// The rows an account took with it are packed, so what they are called now
+  /// is kept beside them.
+  Map<String, Object?> _remapped(
+    Map<String, Object?> payload,
+    Map<String, Map<String, String>> renames,
+  ) {
+    final remap = payloadRemap(payload);
+    for (final MapEntry(key: type, value: ids) in renames.entries) {
+      final known = remap[type] ??= {};
+      final moved = {
+        for (final MapEntry(:key, :value) in known.entries)
+          if (ids.containsKey(value)) key: ids[value]!,
+      };
+      final renamedAgain = {for (final old in moved.keys) known[old]};
+      known.addAll(moved);
+      for (final MapEntry(:key, :value) in ids.entries) {
+        if (!renamedAgain.contains(key)) known[key] = value;
       }
-      return next! as Map<String, Object?>;
     }
+    return {...payload, 'remap': remap};
+  }
 
-    final undoPayload = rename(entry.undoPayload);
-    final redoPayload = rename(entry.redoPayload);
+  UndoEntry _withPayloads(
+    UndoEntry entry,
+    Map<String, Object?> Function(Map<String, Object?> payload) change,
+  ) {
+    final undoPayload = change(entry.undoPayload);
+    final redoPayload = change(entry.redoPayload);
     if (identical(undoPayload, entry.undoPayload) &&
         identical(redoPayload, entry.redoPayload)) {
       return entry;
@@ -555,6 +606,57 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
       redoPayload: redoPayload,
     );
   }
+
+  /// Puts [next] where the history holds [payload].
+  void _replacePayload(
+    Map<String, Object?> payload,
+    Map<String, Object?> next,
+  ) {
+    if (!ref.mounted) return;
+    state = state.copyWith(
+      entries: _withinBudget([
+        for (final entry in state.entries)
+          _withPayloads(
+            entry,
+            (held) => identical(held, payload) ? next : held,
+          ),
+      ]),
+    );
+  }
+
+  /// [entries] without the files and rows the oldest deletions kept, once all
+  /// of them together are more than this device or the server takes.
+  List<UndoEntry> _withinBudget(List<UndoEntry> entries) {
+    final inBrowser = kIsWeb && !ref.read(deploymentConfigProvider).isServer;
+    final lighter = withoutHeavyPayloads([
+      for (final entry in entries.reversed) ...[
+        entry.undoPayload,
+        entry.redoPayload,
+      ],
+    ], inBrowser ? kDeletionPayloadLimit : 4 * kDeletionPayloadLimit);
+    if (lighter.isEmpty) return entries;
+    final next = [...entries];
+    for (final MapEntry(key: index, value: payload) in lighter.entries) {
+      final at = entries.length - 1 - index ~/ 2;
+      final held = index.isEven ? next[at].undoPayload : next[at].redoPayload;
+      next[at] = _withPayloads(
+        next[at],
+        (other) => identical(other, held) ? payload : other,
+      );
+    }
+    return next;
+  }
+
+  /// What a snapshot calls the rows of each kind.
+  static const _capturedTypes = {
+    'accountId': 'accounts',
+    'budgetId': 'budgets',
+    'billId': 'bills',
+    'recurrenceId': 'recurrences',
+    'piggyBankId': 'piggy_banks',
+    'transactionId': 'transactions',
+    'journalId': 'journals',
+  };
 
   static const _transactionTypes = {
     UndoActionType.transactionCreate,
@@ -773,7 +875,16 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         final service = ref.read(apiServiceProvider);
         final accountId = payload['accountId'] as String?;
         if (accountId != null && accountId.isNotEmpty) {
-          await _deleteUnusedAccount(service, accountId);
+          if (service != null) {
+            // Read again: it may hold more by now than when it first went.
+            final kept = await accountDeletionPayload(service, accountId);
+            await service.deleteAccount(accountId);
+            _replacePayload(replacing, kept);
+          }
+        } else if (payload['rows'] != null) {
+          if (service != null) {
+            renamed = await _restoreAccount(service, payload);
+          }
         } else {
           final name = payload['name'] as String?;
           final accountType = payload['type'] as String?;
@@ -787,7 +898,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
             renamed = _renamed('accountId', replacing, created?.id);
           }
         }
-        ref.invalidate(accountsProvider);
+        refreshFireflyData(ref.container).ignore();
         break;
       case UndoActionType.budgetCreate:
         final service = ref.read(apiServiceProvider);
@@ -831,7 +942,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         final service = ref.read(apiServiceProvider);
         final transactionId = payload['transactionId'] as String?;
         if (transactionId != null && transactionId.isNotEmpty) {
-          await service?.deleteTransaction(transactionId);
+          await _deleteTransaction(service, transactionId, replacing);
           await _refreshTransactionCaches(removeId: transactionId);
         } else {
           final transaction = _transactionFromPayload(payload);
@@ -839,6 +950,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
             final created = await service?.createTransaction(transaction);
             await _refreshTransactionCaches(upsert: created);
             renamed = _renamedTransaction(transaction, created, replacing);
+            await _restoreFiles(service, payload, renamed);
           }
         }
         break;
@@ -859,7 +971,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         // payload (recreate).
         final transactionId = payload['transactionId'] as String?;
         if (transactionId != null && transactionId.isNotEmpty) {
-          await service?.deleteTransaction(transactionId);
+          await _deleteTransaction(service, transactionId, replacing);
           await _refreshTransactionCaches(removeId: transactionId);
         } else {
           final transaction = _transactionFromPayload(payload);
@@ -867,6 +979,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
             final created = await service?.createTransaction(transaction);
             await _refreshTransactionCaches(upsert: created);
             renamed = _renamedTransaction(transaction, created, replacing);
+            await _restoreFiles(service, payload, renamed);
           }
         }
         break;
@@ -1013,6 +1126,68 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         break;
     }
     return renamed;
+  }
+
+  /// Keeps the files on it in [replacing], which is what brings it back.
+  Future<void> _deleteTransaction(
+    FireflyService? service,
+    String id,
+    Map<String, Object?> replacing,
+  ) async {
+    if (service == null) return;
+    final files = await transactionFilesPayload(service, id);
+    await service.deleteTransaction(id);
+    const kept = {'fileRows', 'files', 'filesLeftOut'};
+    if (files.isEmpty && !replacing.keys.any(kept.contains)) return;
+    _replacePayload(replacing, {
+      for (final MapEntry(:key, :value) in replacing.entries)
+        if (!kept.contains(key)) key: value,
+      ...files,
+    });
+  }
+
+  Future<void> _restoreFiles(
+    FireflyService? service,
+    Map<String, Object?> payload,
+    List<_Renamed> renamed,
+  ) async {
+    if (service == null) return;
+    final errors = await restoreTransactionFiles(service, payload, {
+      for (final (:kind, :from, :to) in renamed)
+        if (kind == 'journalId') from: to,
+    });
+    if (errors.isEmpty) return;
+    _unfinished = _l10n.undoFilesNotRestored(errors.length, errors.first);
+  }
+
+  /// Puts an account back with what went along. What Firefly refuses stays in
+  /// the entry, for another try from the history.
+  Future<List<_Renamed>> _restoreAccount(
+    FireflyService service,
+    Map<String, Object?> payload,
+  ) async {
+    final before = payloadRemap(payload);
+    final back = await restoreDeletedAccount(service, payload);
+    if (back.left.isNotEmpty) {
+      _unfinished = _l10n.undoPartlyRestored(
+        back.left.length,
+        back.errors.first,
+      );
+    }
+    if (back.left.isNotEmpty || payload['left'] != null) {
+      _replacePayload(payload, {
+        ...payload,
+        'remap': back.remapped,
+        'left': [...back.left],
+      });
+    }
+    return [
+      for (final MapEntry(key: kind, value: type) in _capturedTypes.entries)
+        for (final MapEntry(key: old, value: to)
+            in (back.remapped[type] ?? const {}).entries)
+          if (before[type]?[old] != to)
+            (kind: kind, from: before[type]?[old] ?? old, to: to),
+    ];
   }
 
   /// Firefly deletes every transaction of an account along with it, and those

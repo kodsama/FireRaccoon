@@ -107,7 +107,7 @@ class FireflyDataExport {
       'webhooks',
     ],
     'accounts': [for (final a in accounts) _accountJson(a)],
-    'transactions': [for (final t in transactions) _transactionJson(t)],
+    'transactions': [for (final t in transactions) transactionRow(t)],
     'budgets': [for (final b in budgets) _budgetJson(b)],
     'categories': [
       for (final c in categories)
@@ -192,7 +192,8 @@ Map<String, dynamic> _legJson(Transaction leg) => {
 };
 
 /// Every leg is written out, so a split journal restores as one.
-Map<String, dynamic> _transactionJson(Transaction t) => {
+/// A transaction as a snapshot holds it.
+Map<String, dynamic> transactionRow(Transaction t) => {
   'id': t.id,
   'group_title': t.groupTitle,
   'total_amount': t.totalAmount,

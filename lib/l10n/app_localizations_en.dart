@@ -6477,4 +6477,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mcpServerHint =>
       'This server answers agents itself, so it works from a browser too.';
+
+  @override
+  String undoPartlyRestored(int count, String error) {
+    return 'The account is back, but $count of the rows that went with it are not. Revert this entry in the history to try those again. Firefly III said: $error';
+  }
+
+  @override
+  String undoFilesNotRestored(int count, String error) {
+    return 'The transaction is back, but $count of its files were refused. Firefly III said: $error';
+  }
 }

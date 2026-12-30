@@ -1491,6 +1491,11 @@ class _RecordingFireflyService extends FakeFireflyService {
   List<Transaction> held = const [];
 
   @override
+  Future<Account> getAccount(String accountId, {DateTime? date}) async =>
+      accounts.where((account) => account.id == accountId).firstOrNull ??
+      accounts.first;
+
+  @override
   Future<TransactionPageResult> getAccountTransactionsPage(
     String accountId, {
     required int page,

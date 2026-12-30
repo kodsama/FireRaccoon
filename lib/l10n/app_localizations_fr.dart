@@ -6529,4 +6529,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mcpServerHint =>
       'Ce serveur répond lui-même aux agents, y compris si vous utilisez un navigateur.';
+
+  @override
+  String undoPartlyRestored(int count, String error) {
+    return 'Le compte est de retour, mais $count des lignes supprimées avec lui manquent encore. Annulez cette entrée dans l\'historique pour réessayer. Réponse de Firefly III : $error';
+  }
+
+  @override
+  String undoFilesNotRestored(int count, String error) {
+    return 'La transaction est de retour, mais $count de ses fichiers ont été refusés. Réponse de Firefly III : $error';
+  }
 }

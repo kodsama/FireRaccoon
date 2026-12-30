@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A FireRaccoon server answers agents itself at `/mcp`, so people who only use it
   in a browser can connect one too. Settings under MCP shows the address.
 - Server: only an admin or whoever took a backup can delete it or write over it.
+- Undoing the deletion of an account or payee brings back its transactions,
+  repeating transactions, piggy bank savings and files, not only its name.
+  Deleting a payee, or an account from its edit window, can be undone at all.
+- Undoing the deletion of a transaction brings back the files on it.
 - Backups hold the files attached to transactions, accounts, budgets and the
   rest, and a restore puts them back. Restoring a changed split transaction also
   dropped the files on its lines, and no longer does.
