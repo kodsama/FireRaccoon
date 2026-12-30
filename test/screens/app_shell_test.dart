@@ -515,6 +515,40 @@ void main() {
     expect(GoRouterState.of(context).uri.queryParameters['q'], 'savings');
   });
 
+  testWidgets('a pause while searching keeps what was typed', (tester) async {
+    tester.view.physicalSize = const Size(1200, 1000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(await buildTestApp());
+    await tester.pumpAndSettle();
+    final text = tester.widget<TextField>(find.byType(TextField)).controller!;
+    String? query() =>
+        GoRouterState.of(tester.element(find.byType(AppShell)))
+            .uri
+            .queryParameters['q'];
+
+    // The space is not part of the query, but the next word needs it.
+    await tester.enterText(find.byType(TextField), 'blue ');
+    await tester.pumpAndSettle(const Duration(milliseconds: 350));
+    expect(query(), 'blue');
+    expect(text.text, 'blue ');
+
+    // Rebuilt before the pause is over.
+    await tester.enterText(find.byType(TextField), 'blue shoes');
+    tester.view.physicalSize = const Size(1210, 1000);
+    await tester.pump();
+    expect(text.text, 'blue shoes');
+    await tester.pumpAndSettle(const Duration(milliseconds: 350));
+    expect(query(), 'blue shoes');
+
+    // A query from elsewhere still shows.
+    GoRouter.of(tester.element(find.byType(AppShell)))
+        .go('/transactions?q=rent');
+    await tester.pumpAndSettle();
+    expect(text.text, 'rent');
+  });
+
   testWidgets('More opens the More page instead of the drawer on phones', (
     tester,
   ) async {

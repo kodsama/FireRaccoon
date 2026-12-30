@@ -71,6 +71,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A phone's number pad had no minus for an account's opening and virtual balance.
 - The transaction form kept spinning when the accounts could not be loaded, and
   stayed silent when the categories, budgets or subscriptions could not.
+- The search box took back a trailing space, so a second word stuck to the
+  first, and could drop letters typed while a page was loading.
 - One message with a field of the wrong type ended a standalone MCP server.
 - `tool/firefly_backup.sh` copied the database while it was being written, which
   can give a backup that does not open, and a restore emptied the volumes before

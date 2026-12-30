@@ -961,6 +961,10 @@ class _HeaderState extends ConsumerState<_Header> {
   Timer? _debounce;
   bool _searchOpen = false;
 
+  /// The query the field was last brought in line with. The text runs ahead of
+  /// it while a pause is waited out, and keeps a trailing space it drops.
+  String _syncedQuery = '';
+
   @override
   void initState() {
     super.initState();
@@ -975,6 +979,8 @@ class _HeaderState extends ConsumerState<_Header> {
   }
 
   void _applySearch(String value) {
+    _debounce?.cancel();
+    _syncedQuery = value.trim();
     final uri = GoRouterState.of(context).uri;
     final next = RouteQuery.withSearch(uri, value);
     if (next != uri.toString()) {
@@ -1021,7 +1027,9 @@ class _HeaderState extends ConsumerState<_Header> {
       contextualHintSubtitle = 'Search by piggy bank name.';
     }
 
-    if (_searchController.text != query) {
+    // Only a query that came from somewhere else replaces what was typed.
+    if (query != _syncedQuery) {
+      _syncedQuery = query;
       _searchController.value = TextEditingValue(
         text: query,
         selection: TextSelection.collapsed(offset: query.length),
