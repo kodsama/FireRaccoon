@@ -165,6 +165,20 @@ jobs:
           $left = @($installed, $menu) | Where-Object { Test-Path $_ }
           if ($left) { Write-Host "Left behind: $left"; exit 1 }
 
+      # Fedora has to find everything the package asks for, and the app every
+      # library it loads.
+      - name: Build and try the .rpm
+        if: matrix.target == 'linux'
+        run: |
+          sudo apt-get install -y rpm patchelf
+          packaging/linux/build_rpm.sh
+          docker run --rm -v "$PWD/dist:/dist:ro" fedora:latest sh -ec '
+            dnf install -y -q --setopt=install_weak_deps=False /dist/*.rpm
+            missing="$(ldd /usr/bin/fireraccoon /usr/lib/fireraccoon/lib/*_plugin.so | grep "not found" || true)"
+            if [ -n "$missing" ]; then echo "$missing"; exit 1; fi
+            rpm -e fireraccoon
+            test ! -e /usr/lib/fireraccoon'
+
       - name: Upload build artifact
         if: startsWith(github.ref, 'refs/tags/')
         uses: actions/upload-artifact@v4
@@ -250,4 +264,4 @@ jobs:
         run: flutter pub get
 
       - name: Build Web
-        run: flutter build web --release
+        run: flutter build web --release --csp --no-web-resources-cdn

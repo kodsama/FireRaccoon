@@ -116,8 +116,7 @@ jobs:
 
       - name: Collect artifacts
         run: |
-          mkdir -p dist/bin
-          dart compile exe packages/mcp/bin/fireraccoon_mcp.dart -o dist/bin/fireraccoon_mcp-linux-x64
+          mkdir -p dist
           cp build/app/outputs/flutter-apk/app-release.apk dist/
           cp build/app/outputs/bundle/release/app-release.aab dist/
 
@@ -133,7 +132,6 @@ jobs:
           path: |
             dist/*.apk
             dist/*.aab
-            dist/bin/*
 
   google-play:
     name: Upload to Google Play
@@ -324,16 +322,20 @@ jobs:
             -DestinationPath dist/FireRaccoon-windows-x64.zip -Force
 
       # Inno Setup .exe installer via flutter_distributor (windows/packaging/exe).
+      # A package that fails must not cost the others their upload; the last
+      # step fails the job for it, so that it is built again.
       - name: Build .exe installer (Inno Setup via flutter_distributor)
+        id: exe
         shell: pwsh
         run: |
           choco install innosetup --no-progress -y
-          dart pub global activate flutter_distributor
+          dart pub global activate flutter_distributor 0.6.10
           flutter_distributor package --platform windows --targets exe
         continue-on-error: true
 
       # WiX Toolset v3 .msi from packaging/windows/product.wxs.
       - name: Build .msi (WiX v3)
+        id: msi
         shell: pwsh
         run: |
           choco install wixtoolset --no-progress -y
@@ -351,16 +353,6 @@ jobs:
               Copy-Item -Destination dist/ -Force
           }
 
-      - name: Verify installer artifacts
-        shell: pwsh
-        run: |
-          $installers = Get-ChildItem dist -Include *.exe,*.msi -Recurse -ErrorAction SilentlyContinue |
-            Where-Object { $_.Name -notlike 'fireraccoon_mcp*' }
-          if (-not $installers) {
-            Write-Error "No installer produced; both Inno Setup and WiX builds failed."
-            exit 1
-          }
-
       # NOTE: installers are UNSIGNED. SmartScreen will warn until a code-signing
       # cert is added via secrets (WINDOWS_CERT_BASE64, WINDOWS_CERT_PASSWORD).
       - uses: actions/upload-artifact@v4
@@ -368,6 +360,7 @@ jobs:
           name: windows-symbols
           path: build/symbols/windows
           if-no-files-found: warn
+          overwrite: true
 
       - uses: actions/upload-artifact@v4
         with:
@@ -377,6 +370,11 @@ jobs:
             dist/*.zip
             dist/*.exe
             dist/bin/*
+          overwrite: true
+
+      - name: Fail when an installer did not build
+        if: steps.exe.outcome == 'failure' || steps.msi.outcome == 'failure'
+        run: exit 1
 
   linux:
     name: Build Linux (.AppImage + .deb + .rpm + tarball)
@@ -425,22 +423,33 @@ jobs:
             | sha256sum -c -
           sudo chmod +x /usr/local/bin/appimagetool
 
-      - name: Build AppImage / deb / rpm (flutter_distributor)
+      # A package that fails must not cost the others their upload; the last
+      # step fails the job for it, so that it is built again.
+      - name: Build AppImage / deb (flutter_distributor)
+        id: packages
+        continue-on-error: true
         env:
           APPIMAGE_EXTRACT_AND_RUN: 1
         run: |
-          dart pub global activate flutter_distributor
+          dart pub global activate flutter_distributor 0.6.10
           export PATH="$PATH:$HOME/.pub-cache/bin"
-          flutter_distributor package --platform linux --targets appimage || true
-          flutter_distributor package --platform linux --targets deb || true
-          flutter_distributor package --platform linux --targets rpm || true
+          failed=0
+          for target in appimage deb; do
+            flutter_distributor package --platform linux --targets "$target" || failed=1
+          done
+          exit "$failed"
+
+      - name: Build .rpm
+        id: rpm
+        run: packaging/linux/build_rpm.sh
+        continue-on-error: true
 
       - name: Package Linux bundle tarball + MCP binary
         run: |
           mkdir -p dist/bin
           dart compile exe packages/mcp/bin/fireraccoon_mcp.dart -o dist/bin/fireraccoon_mcp-linux-x64
           tar -C build/linux/x64/release -czf dist/FireRaccoon-linux-x64.tar.gz bundle
-          find dist -mindepth 2 -type f \( -name '*.AppImage' -o -name '*.deb' -o -name '*.rpm' \) \
+          find dist -mindepth 2 -type f \( -name '*.AppImage' -o -name '*.deb' \) \
             -exec cp {} dist/ \; 2>/dev/null || true
           ls -la dist
 
@@ -449,6 +458,7 @@ jobs:
           name: linux-symbols
           path: build/symbols/linux
           if-no-files-found: warn
+          overwrite: true
 
       - uses: actions/upload-artifact@v4
         with:
@@ -459,6 +469,11 @@ jobs:
             dist/*.rpm
             dist/*.tar.gz
             dist/bin/*
+          overwrite: true
+
+      - name: Fail when a package did not build
+        if: steps.packages.outcome == 'failure' || steps.rpm.outcome == 'failure'
+        run: exit 1
 
   web:
     name: Build Web
@@ -477,7 +492,7 @@ jobs:
       - run: flutter pub get
 
       - name: Build Web
-        run: flutter build web --release
+        run: flutter build web --release --csp --no-web-resources-cdn
 
       - name: Package Web bundle
         run: |
@@ -581,16 +596,17 @@ jobs:
   release:
     name: Publish GitHub Release
     needs: [android, ios, macos, windows, linux, web, docker]
-    # One failing target must not discard the ones that built. 0.1.8 built six
-    # platforms and published nothing, because the container image failed and
-    # this job was skipped with it. The run still reports failure, and the
-    # release body names what is missing, so a partial release is loud rather
-    # than quiet.
+    # A release here is immutable: once published nothing can be added to it, so
+    # 0.22.0 is without Windows and iOS for good. With a file missing it stays a
+    # draft that only the owner sees, holding what did build. The run fails, and
+    # release-retry.yml builds the missing targets again.
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+
       # Skip buildx GHA cache blobs (*.dockerbuild); they are not release assets
       # and can fail download-artifact when pulled with "all artifacts".
       - name: Download release artifacts
@@ -598,42 +614,12 @@ jobs:
         with:
           path: artifacts
           pattern: '*-artifacts'
-          if-no-files-found: warn
 
       - name: Download symbol artifacts
         uses: actions/download-artifact@v4
         with:
           path: artifacts
           pattern: '*-symbols'
-          if-no-files-found: warn
-
-      - name: Note any target that did not build
-        id: missing
-        run: |
-          expected="android ios macos windows linux web docker"
-          missing=""
-          for target in $expected; do
-            if [ ! -d "artifacts/${target}-artifacts" ]; then
-              missing="${missing} ${target}"
-            fi
-          done
-          missing="${missing# }"
-          if [ -z "$missing" ]; then
-            echo "every target built"
-            echo "any=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          echo "::warning::incomplete release, no artifacts from:${missing}"
-          echo "any=true" >> "$GITHUB_OUTPUT"
-          {
-            echo 'body<<RELEASE_EOF'
-            echo ''
-            echo '> [!WARNING]'
-            echo "> Incomplete release. These targets did not build, so their"
-            echo "> artifacts are absent: ${missing}."
-            echo '> Fix the build and re-push the tag to replace this release.'
-            echo 'RELEASE_EOF'
-          } >> "$GITHUB_OUTPUT"
 
       # Flutter names its Android output and its symbol files after the Gradle
       # module, so a release carried app-release.apk and app.ios-arm64.symbols:
@@ -655,18 +641,16 @@ jobs:
               echo "$base -> $new"
             done
 
+      - name: Look for every file a release has
+        id: files
+        run: tool/release_files.sh artifacts
+
       - name: Publish release
+        if: always() && steps.files.outcome != 'skipped'
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           generate_release_notes: true
           fail_on_unmatched_files: false
-          append_body: ${{ steps.missing.outputs.any == 'true' }}
-          body: ${{ steps.missing.outputs.body }}
+          draft: ${{ steps.files.outcome != 'success' }}
           files: |
             artifacts/**/*
-
-      - name: Fail the job when the release is incomplete
-        if: steps.missing.outputs.any == 'true'
-        run: |
-          echo "::error::published an incomplete release; see the warning above"
-          exit 1
