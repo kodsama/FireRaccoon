@@ -1,6 +1,6 @@
 # FireRaccoon privacy policy
 
-Effective 17 December 2026.
+Effective 30 December 2026.
 
 FireRaccoon is an open source app for Firefly III, a personal finance manager
 you run on a server of your own. This policy covers the FireRaccoon apps for
@@ -19,9 +19,10 @@ it to.
 **Your Firefly III data.** Accounts, transactions, budgets, bills, piggy banks
 and the other records you keep in Firefly III are read from and written to the
 Firefly III server whose address you enter. FireRaccoon holds them in memory
-while it runs; the only part kept on your device is the undo history, a short
-list of your own recent changes so they can be reversed. Nothing of it is sent
-anywhere else.
+while it runs; the only part kept on your device is the undo history, a list of
+your own recent changes so they can be reversed. For something you delete, that
+includes what is needed to bring it back, such as an account's transactions and
+the files attached to them. Nothing of it is sent anywhere else.
 
 **Your Firefly III credentials.** The address of your server and the personal
 access token or OAuth sign-in you give FireRaccoon are kept on your device in
