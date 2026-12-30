@@ -45,6 +45,9 @@
                     WorkingDirectory="INSTALLFOLDER"
                     Advertise="yes" />
         </File>
+        <RemoveFolder Id="RemoveStartMenuFolder"
+                      Directory="ApplicationProgramsFolder"
+                      On="uninstall" />
       </Component>
     </DirectoryRef>
 

@@ -153,6 +153,8 @@ jobs:
           $install = Start-Process msiexec -ArgumentList "/i `"$msi`" /qn /l*v install.log" -Wait -PassThru
           if ($install.ExitCode) { Get-Content install.log -Tail 60; exit $install.ExitCode }
           $installed = Join-Path $env:ProgramFiles 'FireRaccoon'
+          $menu = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\FireRaccoon'
+          if (-not (Test-Path $menu)) { Write-Host 'No Start menu shortcut'; exit 1 }
           $built = 'build\windows\x64\runner\Release'
           $want = Get-ChildItem $built -Recurse -File | ForEach-Object { $_.FullName.Substring((Resolve-Path $built).Path.Length) } | Sort-Object
           $have = Get-ChildItem $installed -Recurse -File | ForEach-Object { $_.FullName.Substring($installed.Length) } | Sort-Object
@@ -160,6 +162,8 @@ jobs:
           if ($missing) { $missing | Out-String | Write-Host; exit 1 }
           $removal = Start-Process msiexec -ArgumentList "/x `"$msi`" /qn" -Wait -PassThru
           if ($removal.ExitCode) { exit $removal.ExitCode }
+          $left = @($installed, $menu) | Where-Object { Test-Path $_ }
+          if ($left) { Write-Host "Left behind: $left"; exit 1 }
 
       - name: Upload build artifact
         if: startsWith(github.ref, 'refs/tags/')
