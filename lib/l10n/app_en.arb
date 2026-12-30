@@ -2978,7 +2978,7 @@
   "invalidAmount": "Amount must be a valid number greater than 0.",
   "invalidForeignAmount": "Foreign amount must be a valid number greater than 0.",
   "exportFireflyData": "Back up Firefly data",
-  "exportFireflyDataDescription": "Saves a snapshot of your Firefly data to a JSON file: accounts, transactions with every split, budgets, categories, tags, bills, piggy banks, recurring rules and currencies.\n\nThis is not a full backup. Firefly III has no backup feature, and an app talking to its API cannot reach the database, uploaded attachments or the instance key. Restoring a working Firefly needs a volume archive taken on the server; see the deployment guide.",
+  "exportFireflyDataDescription": "Saves a snapshot of your Firefly data to a JSON file: accounts, transactions with every split, budgets, categories, tags, bills, piggy banks, recurring rules and currencies.\n\nThis is not a full backup. Firefly III has no backup feature, and an app talking to its API cannot reach the database or the instance key. Attached files are listed, not included. Restoring a working Firefly needs a volume archive taken on the server; see the deployment guide.",
   "fireflyDataExportedTo": "Firefly data exported to {path}",
   "@fireflyDataExportedTo": {
     "placeholders": {
@@ -3190,7 +3190,7 @@
   "recordedBalance": "Recorded",
   "upcoming": "Upcoming",
   "fireflyBackups": "Firefly backups",
-  "fireflyBackupsHint": "A backup copies what the Firefly API will hand over: accounts, transactions, budgets, bills, piggy banks and recurrences, plus Firefly's own export, which is the only copy of rules and budget limits. It cannot reach the database, the attachments or the instance key, so a destroyed instance still needs its volume archive.",
+  "fireflyBackupsHint": "A backup copies what the Firefly API will hand over: accounts, transactions, budgets, bills, piggy banks, recurrences and attached files, plus Firefly's own export, which is the only copy of rules and budget limits. It cannot reach the database or the instance key, so a destroyed instance still needs its volume archive.",
   "backupTakeNow": "Take a backup",
   "backupReading": "Reading {stage}…",
   "@backupReading": {
@@ -3340,7 +3340,7 @@
     }
   },
   "backupRestoreDeletes": "Also remove rows added since this backup",
-  "backupRestoreNote": "Rows put back come back under new identifiers, and a fresh backup is taken before anything is written. Rules, budget limits, attachments and currencies cannot be written back through the API.",
+  "backupRestoreNote": "Rows put back come back under new identifiers, and a fresh backup is taken before anything is written. Rules, budget limits and currencies cannot be written back through the API.",
   "backupRestoreDone": "Restored {applied} rows, {failed} failed",
   "@backupRestoreDone": {
     "placeholders": {

@@ -4414,7 +4414,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get exportFireflyDataDescription =>
-      'Sparar en ögonblicksbild av dina Firefly-data till en JSON-fil: konton, transaktioner med varje delpost, budgetar, kategorier, etiketter, räkningar, spargrisar, återkommande regler och valutor.\n\nDetta är inte en fullständig säkerhetskopia. Firefly III har ingen inbyggd säkerhetskopiering, och en app som går via dess API kan inte nå databasen, uppladdade bilagor eller instansnyckeln. För att återställa ett fungerande Firefly krävs ett volymarkiv taget på servern; se distributionsguiden.';
+      'Sparar en ögonblicksbild av dina Firefly-data till en JSON-fil: konton, transaktioner med varje delpost, budgetar, kategorier, etiketter, räkningar, spargrisar, återkommande regler och valutor.\n\nDetta är inte en fullständig säkerhetskopia. Firefly III har ingen inbyggd säkerhetskopiering, och en app som går via dess API kan inte nå databasen eller instansnyckeln. Bilagor listas, men filerna följer inte med. För att återställa ett fungerande Firefly krävs ett volymarkiv taget på servern; se distributionsguiden.';
 
   @override
   String fireflyDataExportedTo(String path) {
@@ -4887,7 +4887,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get fireflyBackupsHint =>
-      'En säkerhetskopia tar med det som Firefly-API:et lämnar ifrån sig: konton, transaktioner, budgetar, räkningar, spargrisar och upprepningar, plus Fireflys egen export, som är enda kopian av regler och budgettak. Den når varken databasen, bilagorna eller instansnyckeln, så en förstörd instans behöver fortfarande sitt volymarkiv.';
+      'En säkerhetskopia tar med det som Firefly-API:et lämnar ifrån sig: konton, transaktioner, budgetar, räkningar, spargrisar, upprepningar och bilagor, plus Fireflys egen export, som är enda kopian av regler och budgettak. Den når varken databasen eller instansnyckeln, så en förstörd instans behöver fortfarande sitt volymarkiv.';
 
   @override
   String get backupTakeNow => 'Ta en säkerhetskopia';
@@ -5041,7 +5041,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get backupRestoreNote =>
-      'Rader som läggs tillbaka får nya identifierare, och en ny säkerhetskopia tas innan något skrivs. Regler, budgettak, bilagor och valutor går inte att skriva tillbaka via API:et.';
+      'Rader som läggs tillbaka får nya identifierare, och en ny säkerhetskopia tas innan något skrivs. Regler, budgettak och valutor går inte att skriva tillbaka via API:et.';
 
   @override
   String backupRestoreDone(int applied, int failed) {

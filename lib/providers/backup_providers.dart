@@ -251,8 +251,11 @@ class BackupsNotifier extends AsyncNotifier<List<BackupManifest>> {
   }
 
   /// Applies [plan], after taking a backup of what it is about to change.
+  ///
+  /// [backupId] is where the files attached to rows are read from.
   Future<List<RestoreOutcome>> applyRestore(
     RestorePlan plan, {
+    required String backupId,
     String? password,
   }) async {
     final api = ref.read(apiServiceProvider);
@@ -264,15 +267,21 @@ class BackupsNotifier extends AsyncNotifier<List<BackupManifest>> {
     await create(password: password);
     _progress.value = const BackupActivity(running: true, restoreTotal: 0);
     try {
-      final outcomes = await RestoreRunner(api).apply(
-        plan,
-        onStep: (done, total) => _progress.value = BackupActivity(
-          running: true,
-          fraction: total == 0 ? 1 : done / total,
-          restoreStep: done,
-          restoreTotal: total,
-        ),
-      );
+      final outcomes =
+          await RestoreRunner(
+            api,
+            readFile: ref
+                .read(backupServiceProvider)
+                ?.reader(backupId, password: password),
+          ).apply(
+            plan,
+            onStep: (done, total) => _progress.value = BackupActivity(
+              running: true,
+              fraction: total == 0 ? 1 : done / total,
+              restoreStep: done,
+              restoreTotal: total,
+            ),
+          );
       _log.info(
         'Restore applied: ${outcomes.where((o) => o.applied).length} of '
         '${outcomes.length} steps',

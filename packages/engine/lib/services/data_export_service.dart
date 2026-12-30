@@ -1,4 +1,5 @@
 import '../models/account.dart';
+import '../models/attachment.dart';
 import '../models/bill.dart';
 import '../models/budget.dart';
 import '../models/category.dart';
@@ -24,7 +25,7 @@ const int kDataExportSchemaVersion = 2;
 ///
 /// This is everything the Firefly API will hand over, which is not the same as
 /// a backup. Firefly III has no backup endpoint, and an API client cannot reach
-/// the database, the uploaded attachments or the instance's `APP_KEY`. Restoring
+/// the database or the instance's `APP_KEY`. Restoring
 /// a working instance needs the volume archive that `tool/firefly_backup.sh`
 /// takes; this is the portable, human-readable half.
 class FireflyDataExport {
@@ -39,6 +40,7 @@ class FireflyDataExport {
     required this.piggyBanks,
     required this.recurrences,
     required this.currencies,
+    this.attachments = const [],
     this.transactionsFrom,
     this.transactionsTo,
   });
@@ -53,6 +55,9 @@ class FireflyDataExport {
   final List<PiggyBank> piggyBanks;
   final List<Recurrence> recurrences;
   final List<FireflyCurrency> currencies;
+
+  /// Names only. A backup keeps the files themselves beside the snapshot.
+  final List<Attachment> attachments;
 
   /// Window the transactions were read over, null for the service default.
   final DateTime? transactionsFrom;
@@ -70,6 +75,7 @@ class FireflyDataExport {
     'piggy_banks': piggyBanks.length,
     'recurrences': recurrences.length,
     'currencies': currencies.length,
+    'attachments': attachments.length,
   };
 
   Map<String, dynamic> toJson() => {
@@ -90,9 +96,10 @@ class FireflyDataExport {
       'piggy_banks',
       'recurrences',
       'currencies',
+      'attachments',
     ],
     'excludes': const [
-      'attachments',
+      'attachment_files',
       'database',
       'app_key',
       'budget_limits',
@@ -113,6 +120,7 @@ class FireflyDataExport {
     'bills': [for (final b in bills) _billJson(b)],
     'piggy_banks': [for (final p in piggyBanks) _piggyBankJson(p)],
     'recurrences': [for (final r in recurrences) _recurrenceJson(r)],
+    'attachments': [for (final a in attachments) a.toRow()],
     'currencies': [
       for (final c in currencies)
         {
@@ -299,7 +307,7 @@ class DataExportService {
   /// large ledger is how a read turns into an outage.
   ///
   /// [onProgress] reports the read running now and how far the walk has got,
-  /// counted in requests: eight single reads plus one per page of transactions.
+  /// counted in requests: nine single reads plus one per page of transactions.
   /// The fraction is null until the first page comes back with a page count,
   /// because a denominator nobody knows yet is worse than an honest wait.
   /// Measured on a 19,420-transaction ledger, the pages are 67 of the 78
@@ -312,10 +320,10 @@ class DataExportService {
   }) async {
     var totalPages = 0;
     var done = 0;
-    // Eight reads that are one request each, plus however many pages the
+    // Nine reads that are one request each, plus however many pages the
     // transactions take.
     double? fraction() =>
-        totalPages == 0 ? null : done / (8 + totalPages).toDouble();
+        totalPages == 0 ? null : done / (9 + totalPages).toDouble();
     void report(String stage) => onProgress?.call(stage, fraction());
 
     report('accounts');
@@ -356,6 +364,9 @@ class DataExportService {
     report('currencies');
     final currencies = await _api.getCurrencies();
     done++;
+    report('attachments');
+    final attachments = await _api.getAttachments();
+    done++;
     report('snapshot');
 
     return FireflyDataExport(
@@ -369,6 +380,7 @@ class DataExportService {
       piggyBanks: piggyBanks,
       recurrences: recurrences,
       currencies: currencies,
+      attachments: attachments,
       transactionsFrom: from,
       transactionsTo: to,
     );

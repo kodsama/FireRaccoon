@@ -7525,7 +7525,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportFireflyDataDescription.
   ///
   /// In en, this message translates to:
-  /// **'Saves a snapshot of your Firefly data to a JSON file: accounts, transactions with every split, budgets, categories, tags, bills, piggy banks, recurring rules and currencies.\n\nThis is not a full backup. Firefly III has no backup feature, and an app talking to its API cannot reach the database, uploaded attachments or the instance key. Restoring a working Firefly needs a volume archive taken on the server; see the deployment guide.'**
+  /// **'Saves a snapshot of your Firefly data to a JSON file: accounts, transactions with every split, budgets, categories, tags, bills, piggy banks, recurring rules and currencies.\n\nThis is not a full backup. Firefly III has no backup feature, and an app talking to its API cannot reach the database or the instance key. Attached files are listed, not included. Restoring a working Firefly needs a volume archive taken on the server; see the deployment guide.'**
   String get exportFireflyDataDescription;
 
   /// No description provided for @fireflyDataExportedTo.
@@ -8377,7 +8377,7 @@ abstract class AppLocalizations {
   /// No description provided for @fireflyBackupsHint.
   ///
   /// In en, this message translates to:
-  /// **'A backup copies what the Firefly API will hand over: accounts, transactions, budgets, bills, piggy banks and recurrences, plus Firefly\'s own export, which is the only copy of rules and budget limits. It cannot reach the database, the attachments or the instance key, so a destroyed instance still needs its volume archive.'**
+  /// **'A backup copies what the Firefly API will hand over: accounts, transactions, budgets, bills, piggy banks, recurrences and attached files, plus Firefly\'s own export, which is the only copy of rules and budget limits. It cannot reach the database or the instance key, so a destroyed instance still needs its volume archive.'**
   String get fireflyBackupsHint;
 
   /// No description provided for @backupTakeNow.
@@ -8581,7 +8581,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupRestoreNote.
   ///
   /// In en, this message translates to:
-  /// **'Rows put back come back under new identifiers, and a fresh backup is taken before anything is written. Rules, budget limits, attachments and currencies cannot be written back through the API.'**
+  /// **'Rows put back come back under new identifiers, and a fresh backup is taken before anything is written. Rules, budget limits and currencies cannot be written back through the API.'**
   String get backupRestoreNote;
 
   /// No description provided for @backupRestoreDone.

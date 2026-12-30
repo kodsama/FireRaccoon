@@ -4262,7 +4262,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get exportFireflyDataDescription =>
-      'Firefly のデータのスナップショットを JSON ファイルに保存します。口座、各分割を含む取引、予算、カテゴリ、タグ、請求、貯金箱、繰り返しルール、通貨。\n\nこれは完全なバックアップではありません。Firefly III にバックアップ機能はなく、API 経由で通信するアプリはデータベース、アップロードされた添付ファイル、インスタンスキーには到達できません。動作する Firefly を復元するにはサーバー上で取得したボリュームアーカイブが必要です。デプロイガイドを参照してください。';
+      'Firefly のデータのスナップショットを JSON ファイルに保存します。口座、各分割を含む取引、予算、カテゴリ、タグ、請求、貯金箱、繰り返しルール、通貨。\n\nこれは完全なバックアップではありません。Firefly III にバックアップ機能はなく、API 経由で通信するアプリはデータベースやインスタンスキーには到達できません。添付ファイルは一覧のみで、中身は含まれません。動作する Firefly を復元するにはサーバー上で取得したボリュームアーカイブが必要です。デプロイガイドを参照してください。';
 
   @override
   String fireflyDataExportedTo(String path) {
@@ -4725,7 +4725,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get fireflyBackupsHint =>
-      'バックアップは Firefly API が渡すもの、つまり口座、取引、予算、請求、貯金箱、繰り返しに加えて、ルールと予算上限の唯一の写しである Firefly 自身のエクスポートを控えます。データベース、添付ファイル、インスタンスキーには届かないため、壊れたインスタンスの復旧にはボリュームのアーカイブが必要です。';
+      'バックアップは Firefly API が渡すもの、つまり口座、取引、予算、請求、貯金箱、繰り返し、添付ファイルに加えて、ルールと予算上限の唯一の写しである Firefly 自身のエクスポートを控えます。データベースやインスタンスキーには届かないため、壊れたインスタンスの復旧にはボリュームのアーカイブが必要です。';
 
   @override
   String get backupTakeNow => 'バックアップを取る';
@@ -4857,7 +4857,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get backupRestoreNote =>
-      '戻した行には新しい識別子が付き、書き込む前に新しいバックアップを取ります。ルール、予算上限、添付ファイル、通貨は API では書き戻せません。';
+      '戻した行には新しい識別子が付き、書き込む前に新しいバックアップを取ります。ルール、予算上限、通貨は API では書き戻せません。';
 
   @override
   String backupRestoreDone(int applied, int failed) {

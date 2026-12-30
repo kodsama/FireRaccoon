@@ -24,6 +24,7 @@ const List<String> kRestoreTypes = [
   'piggy_banks',
   'recurrences',
   'transactions',
+  'attachments',
 ];
 
 /// Fields a restore never compares, because nothing can write them.
@@ -132,6 +133,15 @@ RestorePlan planRestore({
             if (types.contains(type)) type,
         ];
   final steps = <RestoreStep>[];
+  // Rows about to be written again, whose files went with the old ones even
+  // where Firefly still lists them.
+  final recreated = <String>{};
+  final liveOwners = {
+    if (wanted.contains('attachments'))
+      for (final type in kRestoreTypes)
+        for (final MapEntry(:key, :value) in _rowsById(current[type]).entries)
+          ..._ownerKeys(type, key, value),
+  };
 
   for (final type in wanted) {
     final backupRows = _rowsById(backup[type]);
@@ -140,7 +150,17 @@ RestorePlan planRestore({
 
     for (final entry in backupRows.entries) {
       final live = currentRows[entry.key];
-      if (live == null) {
+      if (type == 'attachments') {
+        // A file is put back or left alone. Firefly has no use for an edit of
+        // one, and its contents never change under the same id.
+        final owner = attachmentOwner(entry.value);
+        final needed =
+            recreated.contains(owner) ||
+            live == null && liveOwners.contains(owner);
+        if (!needed) continue;
+      }
+      if (live == null || type == 'attachments') {
+        recreated.addAll(_ownerKeys(type, entry.key, entry.value));
         steps.add(
           RestoreStep(
             type: type,
@@ -170,6 +190,9 @@ RestorePlan planRestore({
   if (includeDeletes) {
     // Backwards, so a transaction goes before the account it names.
     for (final type in wanted.reversed) {
+      // A backup from before files were kept says nothing about them, which is
+      // no reason to delete every one there is.
+      if (type == 'attachments' && backup[type] is! List) continue;
       final backupRows = _rowsById(backup[type]);
       final currentRows = _rowsById(current[type]);
       for (final entry in currentRows.entries) {
@@ -194,6 +217,34 @@ RestorePlan planRestore({
     ],
   );
 }
+
+/// What each type of row an attachment can sit on is called in a snapshot.
+const Map<String, String> _attachableTypes = {
+  'TransactionJournal': 'journals',
+  'Account': 'accounts',
+  'Bill': 'bills',
+  'Budget': 'budgets',
+  'Category': 'categories',
+  'PiggyBank': 'piggy_banks',
+  'Tag': 'tags',
+};
+
+/// The row an attachment sits on, as `type/id` with the types a restore uses
+/// and `journals` for a line of a transaction.
+String attachmentOwner(Map<String, Object?> row) =>
+    '${_attachableTypes[row['attachable_type']] ?? row['attachable_type']}'
+    '/${row['attachable_id']}';
+
+/// The names [attachmentOwner] would give this row, one per line for a
+/// transaction.
+Iterable<String> _ownerKeys(String type, String id, Map<String, Object?> row) =>
+    type == 'transactions'
+    ? [
+        for (final leg in (row['splits'] as List? ?? const []))
+          if (leg is Map && leg['journal_id'] != null)
+            'journals/${leg['journal_id']}',
+      ]
+    : ['$type/$id'];
 
 Map<String, Map<String, Object?>> _rowsById(Object? rows) {
   if (rows is! List) return const {};

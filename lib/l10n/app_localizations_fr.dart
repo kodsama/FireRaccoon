@@ -4445,7 +4445,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exportFireflyDataDescription =>
-      'Enregistre un instantané de vos données Firefly dans un fichier JSON : comptes, transactions avec chaque ventilation, budgets, catégories, étiquettes, factures, tirelires, règles récurrentes et devises.\n\nCe n\'est pas une sauvegarde complète. Firefly III n\'a pas de fonction de sauvegarde, et une application qui passe par son API ne peut pas atteindre la base de données, les pièces jointes ni la clé de l\'instance. Restaurer un Firefly fonctionnel exige une archive de volumes prise sur le serveur ; voir le guide de déploiement.';
+      'Enregistre un instantané de vos données Firefly dans un fichier JSON : comptes, transactions avec chaque ventilation, budgets, catégories, étiquettes, factures, tirelires, règles récurrentes et devises.\n\nCe n\'est pas une sauvegarde complète. Firefly III n\'a pas de fonction de sauvegarde, et une application qui passe par son API ne peut atteindre ni la base de données ni la clé de l\'instance. Les pièces jointes sont listées, sans leur contenu. Restaurer un Firefly fonctionnel exige une archive de volumes prise sur le serveur ; voir le guide de déploiement.';
 
   @override
   String fireflyDataExportedTo(String path) {
@@ -4925,7 +4925,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fireflyBackupsHint =>
-      'Une sauvegarde copie ce que l\'API Firefly veut bien donner : comptes, transactions, budgets, factures, tirelires et récurrences, plus l\'export de Firefly lui-même, seule copie des règles et des plafonds de budget. Elle n\'atteint ni la base de données, ni les pièces jointes, ni la clé de l\'instance : une instance détruite a toujours besoin de son archive de volume.';
+      'Une sauvegarde copie ce que l\'API Firefly veut bien donner : comptes, transactions, budgets, factures, tirelires, récurrences et pièces jointes, plus l\'export de Firefly lui-même, seule copie des règles et des plafonds de budget. Elle n\'atteint ni la base de données ni la clé de l\'instance : une instance détruite a toujours besoin de son archive de volume.';
 
   @override
   String get backupTakeNow => 'Créer une sauvegarde';
@@ -5079,7 +5079,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get backupRestoreNote =>
-      'Les lignes remises reviennent sous de nouveaux identifiants, et une nouvelle sauvegarde est prise avant toute écriture. Les règles, les plafonds de budget, les pièces jointes et les devises ne peuvent pas être réécrits via l\'API.';
+      'Les lignes remises reviennent sous de nouveaux identifiants, et une nouvelle sauvegarde est prise avant toute écriture. Les règles, les plafonds de budget et les devises ne peuvent pas être réécrits via l\'API.';
 
   @override
   String backupRestoreDone(int applied, int failed) {

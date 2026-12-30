@@ -4252,7 +4252,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get exportFireflyDataDescription =>
-      '将您的 Firefly 数据快照保存为 JSON 文件：账户、包含每个拆分的交易、预算、分类、标签、账单、存钱罐、周期规则和货币。\n\n这不是完整备份。Firefly III 没有备份功能，通过其 API 通信的应用无法访问数据库、已上传的附件或实例密钥。恢复可用的 Firefly 需要在服务器上制作的卷归档；请参阅部署指南。';
+      '将您的 Firefly 数据快照保存为 JSON 文件：账户、包含每个拆分的交易、预算、分类、标签、账单、存钱罐、周期规则和货币。\n\n这不是完整备份。Firefly III 没有备份功能，通过其 API 通信的应用无法访问数据库或实例密钥。附件只列出名称，不包含文件内容。恢复可用的 Firefly 需要在服务器上制作的卷归档；请参阅部署指南。';
 
   @override
   String fireflyDataExportedTo(String path) {
@@ -4712,7 +4712,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get fireflyBackupsHint =>
-      '备份会带走 Firefly API 愿意给出的内容：账户、交易、预算、账单、存钱罐和周期规则，另加 Firefly 自己的导出，那是规则与预算限额的唯一副本。它接触不到数据库、附件和实例密钥，所以实例真的坏了仍然需要卷归档。';
+      '备份会带走 Firefly API 愿意给出的内容：账户、交易、预算、账单、存钱罐、周期规则和附件，另加 Firefly 自己的导出，那是规则与预算限额的唯一副本。它接触不到数据库和实例密钥，所以实例真的坏了仍然需要卷归档。';
 
   @override
   String get backupTakeNow => '创建备份';
@@ -4843,7 +4843,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backupRestoreNote =>
-      '放回的行会获得新的标识符，写入之前会先创建一份新备份。规则、预算限额、附件和货币无法通过 API 写回。';
+      '放回的行会获得新的标识符，写入之前会先创建一份新备份。规则、预算限额和货币无法通过 API 写回。';
 
   @override
   String backupRestoreDone(int applied, int failed) {

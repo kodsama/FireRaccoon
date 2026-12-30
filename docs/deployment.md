@@ -272,12 +272,12 @@ Three separate things, and only the first can rebuild a working instance:
 | | Covers | Leaves out | Taken from |
 |---|---|---|---|
 | `tool/firefly_backup.sh` | Firefly database, uploaded attachments, `compose.yml` | nothing needed to restore, given `APP_KEY` | the server shell |
-| **Firefly backups** (Settings) | accounts, transactions with every split, budgets, categories, tags, bills, piggy banks, recurring rules, currencies, plus Firefly's own CSV export of rules and budget limits | database, attachments, `APP_KEY`, webhooks | the app, or `create_backup` over MCP |
+| **Firefly backups** (Settings) | accounts, transactions with every split, budgets, categories, tags, bills, piggy banks, recurring rules, currencies and the files attached to them, plus Firefly's own CSV export of rules and budget limits | database, `APP_KEY`, webhooks | the app, or `create_backup` over MCP |
 | **Export settings** (Settings) | people, roles, account assignments and classifications, layout, preferences, the Firefly URL | agent keys, your Firefly data, profile photos, biometrics | the app |
 
 A Firefly backup protects against a change someone made, not against a
-destroyed instance: an API client cannot reach the database, the attachments or
-the instance key, so the volume archive is still the one that rebuilds a server.
+destroyed instance: an API client cannot reach the database or the instance key,
+so the volume archive is still the one that rebuilds a server.
 
 ### Firefly backups
 
@@ -324,8 +324,9 @@ backup belonging to a different Firefly user is refused.
 
 A restored row is a new row. Firefly assigns identifiers and an API client
 cannot ask for one, so anything naming the old identifier is pointed at the new
-one and the mapping is reported. Rules, budget limits, attachments and
-currencies ride along in the CSVs but cannot be written back through the API.
+one and the mapping is reported. Attached files are put back on the rows they
+came from. Rules, budget limits and currencies ride along but cannot be written
+back through the API.
 
 ### Backup and restore (Docker)
 

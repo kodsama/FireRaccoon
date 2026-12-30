@@ -2,6 +2,7 @@
 library;
 
 export 'models/account.dart';
+export 'models/attachment.dart';
 export 'models/bill.dart';
 export 'models/recurrence.dart';
 export 'models/recurrence_schedule_rule.dart';

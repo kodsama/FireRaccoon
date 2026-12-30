@@ -1,4 +1,5 @@
 import '../models/account.dart';
+import '../models/attachment.dart';
 import '../models/bill.dart';
 import '../models/recurrence.dart';
 import '../models/rule_input.dart';
@@ -14,6 +15,17 @@ import '../models/transaction.dart';
 import '../models/transaction_page.dart';
 
 abstract class FireflyService {
+  /// Every file in the ledger, named but not read.
+  Future<List<Attachment>> getAttachments();
+
+  /// The files on the lines of one transaction.
+  Future<List<Attachment>> getTransactionAttachments(String transactionId);
+  Future<List<int>> downloadAttachment(String attachmentId);
+
+  /// Puts [bytes] on the row [attachment] names, and answers its new id.
+  Future<String> createAttachment(Attachment attachment, List<int> bytes);
+  Future<void> deleteAttachment(String attachmentId);
+
   Future<FireflyCurrency> getPrimaryCurrency();
   Future<void> setPrimaryCurrency(String code);
 

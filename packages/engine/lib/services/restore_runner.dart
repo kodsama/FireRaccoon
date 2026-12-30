@@ -1,3 +1,4 @@
+import '../models/attachment.dart';
 import '../models/bill.dart';
 import '../models/budget.dart';
 import '../models/currency.dart';
@@ -6,6 +7,7 @@ import '../models/piggy_bank.dart';
 import '../models/recurrence.dart';
 import '../models/transaction.dart';
 import '../utils/budget_period.dart';
+import 'backup_service.dart';
 import 'firefly_service.dart';
 import 'restore_planner.dart';
 
@@ -44,13 +46,23 @@ class RestoreOutcome {
 /// A step that fails does not stop the run. The rest of a restore is still worth
 /// having, and the outcome list is where the failures are, one line each.
 class RestoreRunner {
-  RestoreRunner(this._api);
+  /// [readFile] reads one part of the backup by its name, for the files that
+  /// were attached to rows. [remapped] carries over what an earlier run, or a
+  /// change since, already gave new ids.
+  RestoreRunner(
+    this._api, {
+    this.readFile,
+    Map<String, Map<String, String>> remapped = const {},
+  }) : _remapped = {
+         for (final MapEntry(:key, :value) in remapped.entries) key: {...value},
+       };
 
   final FireflyService _api;
+  final Future<List<int>?> Function(String name)? readFile;
 
   /// Kept per type: Firefly numbers each table on its own, so account 3 and
   /// category 3 are different rows with the same id.
-  final Map<String, Map<String, String>> _remapped = {};
+  final Map<String, Map<String, String>> _remapped;
 
   List<FireflyCurrency>? _currencies;
 
@@ -121,7 +133,18 @@ class RestoreRunner {
         return created.id;
       case 'transactions':
         final created = await _api.createTransaction(_transaction(row, null));
+        _remapJournals(row, created);
         return created.id;
+      case 'attachments':
+        final bytes = await readFile?.call(backupAttachmentFile(step.id));
+        if (bytes == null) {
+          throw StateError('This backup does not hold the file itself');
+        }
+        final [type, owner] = attachmentOwner(row).split('/');
+        return _api.createAttachment(
+          Attachment.fromRow(row).movedTo(_live(type, owner)),
+          bytes,
+        );
       default:
         throw ArgumentError('cannot create a ${step.type} row');
     }
@@ -208,10 +231,32 @@ class RestoreRunner {
         await _api.deleteRecurrence(id);
       case 'transactions':
         await _api.deleteTransaction(id);
+      case 'attachments':
+        await _api.deleteAttachment(id);
       default:
         throw ArgumentError('cannot delete a ${step.type} row');
     }
     return null;
+  }
+
+  /// Notes which new line stands for which old one, so the files on it follow.
+  /// Paired by what they say, since Firefly need not answer in the order asked.
+  void _remapJournals(Map<String, Object?> row, Transaction created) {
+    final lines = [...created.resolvedSplits()];
+    for (final leg in (row['splits'] as List? ?? const [])) {
+      if (leg is! Map) continue;
+      final index = lines.indexWhere(
+        (line) =>
+            line.description == leg['description'] &&
+            (line.amount - (_double(leg['amount']) ?? 0)).abs() < 1e-9,
+      );
+      if (index < 0) continue;
+      final to = lines.removeAt(index).journalId;
+      final from = leg['journal_id'];
+      if (from != null && to != null) {
+        (_remapped['journals'] ??= {})['$from'] = to;
+      }
+    }
   }
 
   /// The backup is the whole of what the group should be, so a leg added since
@@ -221,8 +266,12 @@ class RestoreRunner {
   /// not take an amount or an account on one that stays reconciled, so sent as
   /// it was, the figures stayed wrong and the step still counted as applied.
   Future<void> _updateTransaction(Map<String, Object?> row, String id) async {
-    final wanted = _transaction(row, id);
     final live = await _api.getTransaction(id);
+    final wanted = _transaction(
+      row,
+      id,
+      liveLines: {for (final leg in live.resolvedSplits()) ?leg.journalId},
+    );
     var edit = wanted.withReconciled(false).asEditOf(live);
     // Backups from before interest dates were kept say nothing about them, and
     // that is no reason to take one off.
@@ -470,10 +519,17 @@ class RestoreRunner {
   /// Every id inside goes through the remap, so a group naming an account this
   /// run recreated points at the account that now exists rather than the one
   /// that does not.
-  Transaction _transaction(Map<String, Object?> row, String? id) {
+  ///
+  /// A line in [liveLines] keeps its id. Without it Firefly deletes that line
+  /// and writes another, and the files on it go with the old one.
+  Transaction _transaction(
+    Map<String, Object?> row,
+    String? id, {
+    Set<String> liveLines = const {},
+  }) {
     final splits = [
       for (final leg in (row['splits'] as List? ?? const []))
-        if (leg is Map) _leg(leg.cast<String, Object?>(), id ?? ''),
+        if (leg is Map) _leg(leg.cast<String, Object?>(), id ?? '', liveLines),
     ];
     if (splits.isEmpty) {
       throw ArgumentError('a transaction with no legs cannot be written back');
@@ -481,6 +537,7 @@ class RestoreRunner {
     final first = splits.first;
     return Transaction(
       id: id ?? '',
+      journalId: first.journalId,
       type: first.type,
       date: first.date,
       amount: first.amount,
@@ -512,14 +569,17 @@ class RestoreRunner {
     );
   }
 
-  Transaction _leg(Map<String, Object?> leg, String groupId) => Transaction(
+  Transaction _leg(
+    Map<String, Object?> leg,
+    String groupId,
+    Set<String> liveLines,
+  ) => Transaction(
     id: groupId,
-    // Deliberately not carried. Every other id here goes through _liveOrNull
-    // because a backup's ids belong to the instance it was taken from, and a
-    // journal id has no remap to go through: claiming one that does not exist
-    // is a 422, and claiming one that does would rewrite somebody else's leg.
-    // Without it Firefly writes new journals, which is what a restore wants.
-    journalId: null,
+    // Only one this group still has. Claiming a line that is gone is a 422, and
+    // claiming one that sits elsewhere would rewrite somebody else's.
+    journalId: liveLines.contains('${leg['journal_id']}')
+        ? '${leg['journal_id']}'
+        : null,
     type: _string(leg['type'], fallback: 'withdrawal'),
     date: _date(leg['date']) ?? DateTime.now(),
     amount: _double(leg['amount']) ?? 0,

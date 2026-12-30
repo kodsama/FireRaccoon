@@ -4430,7 +4430,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get exportFireflyDataDescription =>
-      'Guarda um instantâneo dos seus dados do Firefly num ficheiro JSON: contas, transações com cada divisão, orçamentos, categorias, etiquetas, faturas, mealheiros, regras recorrentes e moedas.\n\nNão é uma cópia de segurança completa. O Firefly III não tem função de cópia de segurança, e uma aplicação que usa a sua API não consegue alcançar a base de dados, os anexos carregados nem a chave da instância. Restaurar um Firefly funcional exige um arquivo de volumes feito no servidor; consulte o guia de implantação.';
+      'Guarda um instantâneo dos seus dados do Firefly num ficheiro JSON: contas, transações com cada divisão, orçamentos, categorias, etiquetas, faturas, mealheiros, regras recorrentes e moedas.\n\nNão é uma cópia de segurança completa. O Firefly III não tem função de cópia de segurança, e uma aplicação que usa a sua API não consegue alcançar a base de dados nem a chave da instância. Os anexos são listados, sem o conteúdo. Restaurar um Firefly funcional exige um arquivo de volumes feito no servidor; consulte o guia de implantação.';
 
   @override
   String fireflyDataExportedTo(String path) {
@@ -4905,7 +4905,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get fireflyBackupsHint =>
-      'Uma cópia de segurança leva o que a API do Firefly entrega: contas, transações, orçamentos, faturas, mealheiros e recorrências, mais a exportação do próprio Firefly, que é a única cópia das regras e dos limites de orçamento. Não chega à base de dados, aos anexos nem à chave da instância, por isso uma instância destruída continua a precisar do arquivo do volume.';
+      'Uma cópia de segurança leva o que a API do Firefly entrega: contas, transações, orçamentos, faturas, mealheiros, recorrências e anexos, mais a exportação do próprio Firefly, que é a única cópia das regras e dos limites de orçamento. Não chega à base de dados nem à chave da instância, por isso uma instância destruída continua a precisar do arquivo do volume.';
 
   @override
   String get backupTakeNow => 'Criar cópia de segurança';
@@ -5060,7 +5060,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get backupRestoreNote =>
-      'As linhas repostas voltam com identificadores novos, e é criada uma cópia de segurança antes de qualquer escrita. Regras, limites de orçamento, anexos e moedas não podem ser reescritos pela API.';
+      'As linhas repostas voltam com identificadores novos, e é criada uma cópia de segurança antes de qualquer escrita. Regras, limites de orçamento e moedas não podem ser reescritos pela API.';
 
   @override
   String backupRestoreDone(int applied, int failed) {

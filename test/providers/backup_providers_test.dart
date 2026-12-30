@@ -297,7 +297,10 @@ void main() {
       await expectLater(
         disconnected
             .read(backupsProvider.notifier)
-            .applyRestore(const RestorePlan(steps: [], unrestorable: [])),
+            .applyRestore(
+              const RestorePlan(steps: [], unrestorable: []),
+              backupId: 'b1',
+            ),
         throwsA(isA<StateError>()),
       );
 
@@ -310,7 +313,10 @@ void main() {
       await expectLater(
         nowhere
             .read(backupsProvider.notifier)
-            .applyRestore(const RestorePlan(steps: [], unrestorable: [])),
+            .applyRestore(
+              const RestorePlan(steps: [], unrestorable: []),
+              backupId: 'b1',
+            ),
         throwsA(isA<StateError>()),
       );
     });
@@ -354,6 +360,7 @@ void main() {
           ],
           unrestorable: const [],
         ),
+        backupId: 'b1',
       );
 
       expect(outcomes.single.applied, isTrue);

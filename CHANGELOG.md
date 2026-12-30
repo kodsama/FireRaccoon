@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A FireRaccoon server answers agents itself at `/mcp`, so people who only use it
   in a browser can connect one too. Settings under MCP shows the address.
 - Server: only an admin or whoever took a backup can delete it or write over it.
+- Backups hold the files attached to transactions, accounts, budgets and the
+  rest, and a restore puts them back. Restoring a changed split transaction also
+  dropped the files on its lines, and no longer does.
 - A new password ends that person's agent keys, which the old one could have
   been used to read. Create new ones after changing it.
 - The Android and iOS apps run the MCP server too, on localhost like the
