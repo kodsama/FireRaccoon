@@ -3875,7 +3875,7 @@ List<McpTool> buildTools({
         final Transaction draft;
         try {
           // Left at id '0' so Firefly assigns a new one instead of overwriting.
-          draft = _transactionFromArgs(args, base: source);
+          draft = _transactionFromArgs(args, base: source.withoutOtherFields());
         } on ArgumentError catch (e) {
           return _badInput('${e.message}');
         }

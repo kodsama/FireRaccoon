@@ -997,6 +997,39 @@ void main() {
     },
   );
 
+  test('undoing a delete puts the bank reference and dates back', () async {
+    final (container, fake) = await _recordingContainer();
+    final notifier = container.read(undoHistoryProvider.notifier);
+    await waitHydrated(container);
+
+    final group = _splitGroup();
+    final imported = group.copyWith(
+      splits: [
+        group.splits.first.copyWith(
+          otherFields: {'external_id': 'bank-1', 'book_date': '2026-07-08'},
+        ),
+        group.splits.last,
+      ],
+    );
+    notifier.record(
+      title: 'Transaction deleted',
+      details: 'Deleted "Split shop"',
+      type: UndoActionType.transactionDelete,
+      // As it reads back from disk.
+      undoPayload: jsonDecode(
+        jsonEncode(transactionUndoPayload(imported)),
+      ) as Map<String, Object?>,
+      redoPayload: {'transactionId': group.id},
+    );
+    await notifier.undo();
+
+    final legs =
+        fake.lastCreated!.toApiPayload()['transactions'] as List<Object?>;
+    expect(legs.first, containsPair('external_id', 'bank-1'));
+    expect(legs.first, containsPair('book_date', '2026-07-08'));
+    expect(legs.last, isNot(contains('external_id')));
+  });
+
   test(
     'a split payload with an unreadable leg is refused, not sent short',
     () async {

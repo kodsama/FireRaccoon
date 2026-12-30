@@ -664,6 +664,43 @@ void main() {
     return food.copyWith(groupTitle: 'Shopping trip', splits: [food, clothes]);
   }
 
+  testWidgets('an interest date can be taken off again', (tester) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    final before = splitTransaction().splits.first.copyWith(
+      interestDate: DateTime(2026, 7, 9),
+    );
+    Transaction? saved;
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: Material(
+          child: SingleChildScrollView(
+            child: TransactionEditPanel(
+              transaction: before,
+              onCancel: () {},
+              onSave: (transaction) async => saved = transaction,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.byType(ExpansionTile));
+    await tester.tap(find.byType(ExpansionTile));
+    await tester.pumpAndSettle();
+    final clear = find.byTooltip('Clear');
+    await tester.ensureVisible(clear);
+    await tester.tap(clear);
+    await tester.pumpAndSettle();
+    expect(clear, findsNothing);
+
+    await tester.ensureVisible(find.widgetWithText(ElevatedButton, 'Save'));
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Save'));
+    await tester.pumpAndSettle();
+    expect(saved!.asEditOf(before).clearedFields, contains('interest_date'));
+  });
+
   testWidgets('split edit exposes editable total amount', (tester) async {
     configureLargeScreen(tester);
     addTearDown(tester.view.resetPhysicalSize);

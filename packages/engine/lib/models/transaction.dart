@@ -64,6 +64,38 @@ class Transaction {
   /// is named here.
   final Set<String> removedJournalIds;
 
+  /// What an import or another app put on the journal, by API name. Nothing
+  /// here shows or edits these: they are carried so that a row written again,
+  /// after a delete or from a backup, is the row it was.
+  final Map<String, String> otherFields;
+
+  static const _otherTexts = [
+    'recurrence_id',
+    'internal_reference',
+    'external_id',
+    'external_url',
+    'bunq_payment_id',
+    'sepa_cc',
+    'sepa_ct_op',
+    'sepa_ct_id',
+    'sepa_db',
+    'sepa_country',
+    'sepa_ep',
+    'sepa_ci',
+    'sepa_batch_id',
+    'latitude',
+    'longitude',
+    'zoom_level',
+  ];
+
+  static const _otherDates = [
+    'book_date',
+    'process_date',
+    'due_date',
+    'payment_date',
+    'invoice_date',
+  ];
+
   Transaction({
     required this.id,
     this.journalId,
@@ -100,9 +132,17 @@ class Transaction {
     this.createdAt,
     this.clearedFields = const {},
     this.removedJournalIds = const {},
+    this.otherFields = const {},
   });
 
   bool get isSplitGroup => splits.length > 1;
+
+  /// This transaction as the start of a new one, which was neither imported nor
+  /// booked by a bank whatever the one it is copied from was.
+  Transaction withoutOtherFields() => copyWith(
+    otherFields: const {},
+    splits: [for (final leg in splits) leg.copyWith(otherFields: const {})],
+  );
 
   /// Whether Firefly may hold more legs than this row does. Only a group that
   /// was split has a title, so an ordinary transaction answers no.
@@ -155,6 +195,7 @@ class Transaction {
       if (has(was.piggyBankId) && !has(piggyBankId)) 'piggy_bank_id',
       if (was.tags.isNotEmpty && tags.isEmpty) 'tags',
       if (was.foreignAmount != null && foreignAmount == null) 'foreign_amount',
+      if (was.interestDate != null && interestDate == null) 'interest_date',
     };
   }
 
@@ -327,6 +368,12 @@ class Transaction {
       groupTitle: groupTitle,
       reconciled: _parseBool(tx['reconciled']),
       createdAt: parseFireflyDate(tx['created_at']),
+      otherFields: {
+        for (final key in _otherTexts)
+          if ('${tx[key] ?? ''}'.isNotEmpty) key: '${tx[key]}',
+        for (final key in _otherDates)
+          if (parseFireflyDate(tx[key]) case final date?) key: _day(date),
+      },
     );
   }
 
@@ -375,6 +422,7 @@ class Transaction {
     DateTime? createdAt,
     Set<String>? clearedFields,
     Set<String>? removedJournalIds,
+    Map<String, String>? otherFields,
     bool clearForeignAmount = false,
     bool clearBudget = false,
     bool clearBill = false,
@@ -427,6 +475,7 @@ class Transaction {
       createdAt: createdAt ?? this.createdAt,
       clearedFields: clearedFields ?? this.clearedFields,
       removedJournalIds: removedJournalIds ?? this.removedJournalIds,
+      otherFields: otherFields ?? this.otherFields,
     );
   }
 
@@ -470,6 +519,8 @@ class Transaction {
   /// writes 00:00 and the shift needs an hour smaller than the offset.
   static String formatApiDateTime(DateTime date) =>
       (date.isUtc ? date.toLocal() : date).toIso8601String();
+
+  static String _day(DateTime date) => date.toIso8601String().split('T').first;
 
   Map<String, dynamic> toSplitJson({
     bool isUpdate = false,
@@ -551,8 +602,14 @@ class Transaction {
       piggyBankId,
       has: piggyBankId != null && piggyBankId!.isNotEmpty,
     );
-    if (interestDate != null) {
-      split['interest_date'] = interestDate!.toIso8601String().split('T').first;
+    put(
+      'interest_date',
+      interestDate == null ? null : _day(interestDate!),
+      has: interestDate != null,
+    );
+    // A leg that names its journal is still there, with all of these on it.
+    if (!split.containsKey('transaction_journal_id')) {
+      split.addAll(otherFields);
     }
     split['reconciled'] = reconciled;
 

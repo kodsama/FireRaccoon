@@ -182,7 +182,7 @@ class RestoreRunner {
         final live = await _api.getRecurrence(id);
         await _api.updateRecurrence(id, _recurrenceInput(row), current: live);
       case 'transactions':
-        await _updateTransaction(_transaction(row, id));
+        await _updateTransaction(row, id);
       default:
         throw ArgumentError('cannot update a ${step.type} row');
     }
@@ -220,11 +220,21 @@ class RestoreRunner {
   /// A reconciled leg is written open and closed again afterwards. Firefly will
   /// not take an amount or an account on one that stays reconciled, so sent as
   /// it was, the figures stayed wrong and the step still counted as applied.
-  Future<void> _updateTransaction(Transaction wanted) async {
-    final live = await _api.getTransaction(wanted.id);
-    final written = await _api.updateTransaction(
-      wanted.withReconciled(false).asEditOf(live),
+  Future<void> _updateTransaction(Map<String, Object?> row, String id) async {
+    final wanted = _transaction(row, id);
+    final live = await _api.getTransaction(id);
+    var edit = wanted.withReconciled(false).asEditOf(live);
+    // Backups from before interest dates were kept say nothing about them, and
+    // that is no reason to take one off.
+    final saysInterest = (row['splits']! as List).any(
+      (leg) => leg is Map && leg.containsKey('interest_date'),
     );
+    if (!saysInterest) {
+      edit = edit.copyWith(
+        clearedFields: edit.clearedFields.difference({'interest_date'}),
+      );
+    }
+    final written = await _api.updateTransaction(edit);
     final closed = [
       for (final leg in wanted.resolvedSplits())
         if (leg.reconciled) leg,
@@ -493,6 +503,8 @@ class RestoreRunner {
       notes: first.notes,
       tags: first.tags,
       reconciled: first.reconciled,
+      interestDate: first.interestDate,
+      otherFields: first.otherFields,
       groupTitle: row['group_title'] as String?,
       // A single leg is the group itself; more than one and the legs are what
       // carry it, which is what a split group needs to come back as one.
@@ -530,6 +542,13 @@ class RestoreRunner {
     notes: leg['notes'] as String?,
     tags: [for (final tag in (leg['tags'] as List? ?? const [])) '$tag'],
     reconciled: leg['reconciled'] as bool? ?? false,
+    interestDate: _date(leg['interest_date']),
+    otherFields: {
+      for (final field in (leg['other_fields'] as Map? ?? const {}).entries)
+        '${field.key}': field.key == 'recurrence_id'
+            ? _live('recurrences', '${field.value}')
+            : '${field.value}',
+    },
   );
 
   /// The id this row has now, which is the recreated one when this run made it.

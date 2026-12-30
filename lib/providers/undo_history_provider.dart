@@ -1204,6 +1204,12 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
       interestDate: _readNullableDate(payload, 'interestDate'),
       groupTitle: payload['groupTitle'] as String?,
       reconciled: payload['reconciled'] as bool? ?? false,
+      otherFields: {
+        for (final field
+            in (payload['otherFields'] as Map<Object?, Object?>? ?? const {})
+                .entries)
+          '${field.key}': '${field.value}',
+      },
     );
   }
 

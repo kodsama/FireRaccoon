@@ -74,6 +74,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and so did any save of a piggy bank, budget, subscription, repeating
   transaction, liability or account balance in such a currency. They keep every
   decimal the currency has, in the app, over MCP and in the CSV export.
+- Undoing the delete of a transaction, or restoring one from a backup, brought it
+  back without what an import or another app had put on it: internal reference,
+  external id and link, SEPA fields, location, link to its recurring transaction,
+  and book, process, due, payment and invoice dates. A backup also left out the
+  interest date. Backups taken from now on hold all of these.
+- An interest date can be taken off a transaction again, and undoing the change
+  that set one removes it.
 - The transaction form kept spinning when the accounts could not be loaded, and
   stayed silent when the categories, budgets or subscriptions could not.
 - The search box took back a trailing space, so a second word stuck to the

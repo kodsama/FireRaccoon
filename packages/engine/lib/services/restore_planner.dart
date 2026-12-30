@@ -231,10 +231,30 @@ List<String> _changedFields(
   // backup says nothing about it, so there is nothing to put back.
   for (final key in backup.keys) {
     if (key == 'id' || ignored.contains(key)) continue;
-    if (!_sameValue(backup[key], live[key])) fields.add(key);
+    final same = key == 'splits'
+        ? _sameLegs(backup[key], live[key])
+        : _sameValue(backup[key], live[key]);
+    if (!same) fields.add(key);
   }
   fields.sort();
   return fields;
+}
+
+/// Whether the legs agree on everything the backup says of them and an update
+/// can write back. `other_fields` only go on a leg that is written new.
+bool _sameLegs(Object? backup, Object? live) {
+  if (backup is! List || live is! List || backup.length != live.length) {
+    return false;
+  }
+  for (final (index, leg) in backup.indexed) {
+    final now = live[index];
+    if (leg is! Map || now is! Map) return false;
+    final changed = _changedFields(leg.cast(), now.cast(), const [
+      'other_fields',
+    ]);
+    if (changed.isNotEmpty) return false;
+  }
+  return true;
 }
 
 /// Compares two snapshot values structurally.

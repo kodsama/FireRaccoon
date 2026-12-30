@@ -571,6 +571,31 @@ void main() {
       },
     );
 
+    test('duplicate_transaction leaves the bank reference behind', () async {
+      final item = transactionItem(id: '1');
+      final leg =
+          ((item['attributes']! as Map)['transactions'] as List).first as Map;
+      final bodies = <String>[];
+      await _tool(
+        'duplicate_transaction',
+        client: fireflyMockClient(
+          transactionOverrides: {
+            '1': {
+              ...item,
+              'attributes': {
+                'transactions': [
+                  {...leg.cast<String, Object?>(), 'external_id': 'bank-1'},
+                ],
+              },
+            },
+          },
+          recordBodies: bodies,
+        ),
+      ).run({'transaction_id': '1', 'date': '2026-08-04'});
+
+      expect(bodies.last, isNot(contains('external_id')));
+    });
+
     test(
       'duplicate_transaction refuses a new amount without a new rate',
       () async {

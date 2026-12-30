@@ -1154,7 +1154,16 @@ class _TransactionEditPanelState extends ConsumerState<TransactionEditPanel> {
           onTap: () => _pickInterestDate(split),
           borderRadius: BorderRadius.circular(4),
           child: InputDecorator(
-            decoration: _fieldDecoration(l10n, l10n.interestDate),
+            decoration: _fieldDecoration(l10n, l10n.interestDate).copyWith(
+              suffixIcon: split.interestDate == null
+                  ? null
+                  : IconButton(
+                      icon: const Icon(Icons.clear, size: 18),
+                      tooltip: l10n.clear,
+                      onPressed: () =>
+                          setState(() => split.interestDate = null),
+                    ),
+            ),
             child: Text(
               split.interestDate != null
                   ? format.formatMediumDate(split.interestDate!)

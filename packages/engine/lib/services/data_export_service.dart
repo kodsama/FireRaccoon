@@ -179,6 +179,8 @@ Map<String, dynamic> _legJson(Transaction leg) => {
   'tags': leg.tags,
   'notes': leg.notes,
   'reconciled': leg.reconciled,
+  'interest_date': _day(leg.interestDate),
+  if (leg.otherFields.isNotEmpty) 'other_fields': leg.otherFields,
 };
 
 /// Every leg is written out, so a split journal restores as one.

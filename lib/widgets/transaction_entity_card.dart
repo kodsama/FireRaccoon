@@ -33,8 +33,9 @@ import '../widgets/rule_suggestion_card.dart';
 export '../providers/transaction_list_refresh.dart'
     show refreshTransactionLists;
 
-/// Builds a create payload identical to [source] but dated today.
-Transaction transactionForDuplicate(Transaction source) {
+/// Builds a create payload identical to [original] but dated today.
+Transaction transactionForDuplicate(Transaction original) {
+  final source = original.withoutOtherFields();
   final today = DateTime.now();
 
   Transaction withToday(Transaction transaction) {
@@ -99,6 +100,8 @@ Map<String, Object?> _legUndoPayload(Transaction transaction) {
     'interestDate': transaction.interestDate?.toIso8601String(),
     'groupTitle': transaction.groupTitle,
     'reconciled': transaction.reconciled,
+    if (transaction.otherFields.isNotEmpty)
+      'otherFields': transaction.otherFields,
   };
 }
 
