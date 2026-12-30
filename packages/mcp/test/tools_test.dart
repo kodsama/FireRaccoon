@@ -999,6 +999,16 @@ void main() {
       expect((result['pagination'] as Map)['filtered_client_side'], isTrue);
     });
 
+    test('reconciled without dates reads the whole ledger', () async {
+      final calls = <Uri>[];
+      await _tool(
+        'get_transactions',
+        client: fireflyMockClient(record: calls),
+      ).run({'reconciled': true});
+
+      expect(calls.first.queryParameters['start'], '1970-01-03');
+    });
+
     test('accepts reconciled string aliases', () async {
       for (final filter in ['all', 'false', 'reconciled']) {
         final result = await _tool(

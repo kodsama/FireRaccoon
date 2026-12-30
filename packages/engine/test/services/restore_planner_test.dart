@@ -271,4 +271,27 @@ void main() {
 
     expect(plan.steps.single.label, '4');
   });
+
+  test('a file on a repeating transaction goes back with it', () {
+    final plan = planRestore(
+      backup: {
+        'recurrences': [
+          {'id': '7', 'title': 'Rent'},
+        ],
+        'attachments': [
+          {
+            'id': '40',
+            'attachable_type': 'Recurrence',
+            'attachable_id': '7',
+            'filename': 'lease.pdf',
+          },
+        ],
+      },
+      current: {'recurrences': <Object?>[], 'attachments': <Object?>[]},
+    );
+    expect(
+      [for (final step in plan.steps) '${step.type}/${step.id}'],
+      ['recurrences/7', 'attachments/40'],
+    );
+  });
 }

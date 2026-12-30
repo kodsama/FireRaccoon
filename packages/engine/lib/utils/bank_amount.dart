@@ -52,11 +52,9 @@ final RegExp _numericBody = RegExp(r'^\d+(?:[.,]\d+)*$');
 /// Reads [raw] under [grammar], or under whichever grammar the text settles by
 /// itself when [grammar] is null.
 ///
-/// Not built on `parseBalanceAmount`: that one backs the balance-check field,
-/// where a typed `1,234` means 1.234 and tests pin it. A statement row reading
-/// `1,234` is undecidable, so it comes back as [BankAmountAmbiguous] and the
-/// caller has to handle the branch rather than silently booking a thousandth of
-/// the real amount.
+/// A row reading `1,234` is undecidable, so it comes back as
+/// [BankAmountAmbiguous] and the caller has to handle the branch rather than
+/// silently booking a thousandth of the real amount.
 BankAmount parseBankAmount(String raw, {AmountGrammar? grammar}) {
   var text = raw.trim().replaceAll(_unicodeMinus, '-');
   var negative = false;

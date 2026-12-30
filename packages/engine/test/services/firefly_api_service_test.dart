@@ -3575,6 +3575,36 @@ void main() {
       );
     });
 
+    test('a file is given longer than a page of rows', () async {
+      const file = Duration(milliseconds: 100);
+      final service = FireflyApiService(
+        serverUrl: baseUrl,
+        apiToken: token,
+        client: MockClient((request) async {
+          if (request.url.path.endsWith('/attachments')) {
+            return jsonHttpResponse({
+              'data': {'id': '7'},
+            });
+          }
+          await Future<void>.delayed(file);
+          return request.method == 'POST'
+              ? http.Response('', 204)
+              : http.Response.bytes([1, 2, 3], 200);
+        }),
+        requestTimeout: file ~/ 5,
+        readMaxAttempts: 1,
+      );
+
+      expect(await service.downloadAttachment('7'), [1, 2, 3]);
+      const receipt = Attachment(
+        id: '',
+        filename: 'receipt.pdf',
+        ownerType: 'Account',
+        ownerId: '1',
+      );
+      expect(await service.createAttachment(receipt, [1, 2, 3]), '7');
+    });
+
     test('one inside it is left alone', () async {
       final client = MockClient((_) async {
         await Future<void>.delayed(const Duration(milliseconds: 20));

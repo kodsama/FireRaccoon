@@ -130,6 +130,7 @@ class RestoreRunner {
         return created.id;
       case 'recurrences':
         final created = await _api.createRecurrence(_recurrenceInput(row));
+        _remapLines(row, created);
         return created.id;
       case 'transactions':
         final created = await _api.createTransaction(_transaction(row, null));
@@ -237,6 +238,25 @@ class RestoreRunner {
         throw ArgumentError('cannot delete a ${step.type} row');
     }
     return null;
+  }
+
+  /// The same for a repeating transaction. A row says what its lines were
+  /// called only when it was kept for undoing a deletion.
+  void _remapLines(Map<String, Object?> row, Recurrence created) {
+    final lines = [...created.transactions];
+    for (final line in row['transactions'] as List? ?? const []) {
+      if (line is! Map || line['id'] == null) continue;
+      final index = lines.indexWhere(
+        (other) =>
+            other.description == line['description'] &&
+            other.amount == _double(line['amount']),
+      );
+      if (index < 0) continue;
+      final to = lines.removeAt(index).id;
+      if (to != null) {
+        (_remapped['recurrence_lines'] ??= {})['${line['id']}'] = to;
+      }
+    }
   }
 
   /// Notes which new line stands for which old one, so the files on it follow.
@@ -371,18 +391,24 @@ class RestoreRunner {
       currencyCode: _string(row['currency_code'], fallback: 'EUR'),
       role: row['role'] as String?,
     );
-    await _api.updateAccount(
-      created.id,
-      iban: row['iban'] as String?,
-      bic: row['bic'] as String?,
-      accountNumber: row['account_number'] as String?,
-      notes: _emptied(row, 'notes'),
-      active: row['active'] as bool?,
-      includeNetWorth: row['include_net_worth'] as bool?,
-      openingBalance: _double(row['opening_balance']),
-      openingBalanceDate: _date(row['opening_balance_date']),
-      virtualBalance: _double(row['virtual_balance']),
-    );
+    try {
+      await _api.updateAccount(
+        created.id,
+        iban: row['iban'] as String?,
+        bic: row['bic'] as String?,
+        accountNumber: row['account_number'] as String?,
+        notes: _emptied(row, 'notes'),
+        active: row['active'] as bool?,
+        includeNetWorth: row['include_net_worth'] as bool?,
+        openingBalance: _double(row['opening_balance']),
+        openingBalanceDate: _date(row['opening_balance_date']),
+        virtualBalance: _double(row['virtual_balance']),
+      );
+    } on Object {
+      // Left behind, each new try would add another account of this name.
+      await _api.deleteAccount(created.id);
+      rethrow;
+    }
     return created.id;
   }
 
