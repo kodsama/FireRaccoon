@@ -75,6 +75,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   first, and could drop letters typed while a page was loading.
 - The full name, share and amount of a slice in the statistics ring needed a
   mouse. Holding a finger on the slice now shows them.
+- The connection was checked every two minutes while the app was hidden, and the
+  status shown on return could be as old.
 - One message with a field of the wrong type ended a standalone MCP server.
 - `tool/firefly_backup.sh` copied the database while it was being written, which
   can give a backup that does not open, and a restore emptied the volumes before
