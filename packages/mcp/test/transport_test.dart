@@ -96,6 +96,24 @@ Map<String, Object?> _structuredOf(Map<String, Object?> response) =>
 
 void main() {
   group('processLine', () {
+    test('answers a message whose fields have the wrong type', () async {
+      for (final params in ['[1]', '{"name": 5}']) {
+        final response = await processLine(
+          _server(),
+          '{"jsonrpc":"2.0","id":7,"method":"tools/call","params":$params}',
+        );
+        expect(response!['id'], 7);
+        expect((response['error']! as Map)['code'], -32602);
+      }
+    });
+
+    test('a notification with the wrong type gets no answer', () async {
+      expect(
+        await processLine(_server(), '{"method":"initialized","params":[1]}'),
+        isNull,
+      );
+    });
+
     test('dispatches ping', () async {
       final response = await processLine(
         _server(),

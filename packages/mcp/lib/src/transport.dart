@@ -226,7 +226,15 @@ Future<Map<String, Object?>?> processLine(
 }) async {
   final decoded = _decode(line);
   if (decoded.malformed != null) return decoded.malformed;
-  return server.handle(decoded.request!, identity: identity);
+  final request = decoded.request!;
+  try {
+    return await server.handle(request, identity: identity);
+  } on TypeError {
+    // A field of the wrong type, such as params sent as a list. Over stdio one
+    // such message would otherwise end the server.
+    final id = request['id'];
+    return id == null ? null : _error(id, -32602, 'Invalid params');
+  }
 }
 
 /// A decoded request, or the JSON-RPC error to return instead of one.
