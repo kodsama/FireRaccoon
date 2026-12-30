@@ -2,7 +2,7 @@
 <!--
   Minimal WiX v3 manifest for the FireRaccoon .msi installer.
 
-  Compiled by .github/workflows/release.yml. It names only the exe, which needs
+  Compiled by packaging/windows/build_msi.ps1. It names only the exe, which needs
   a shortcut; heat.exe lists the rest of the Release folder as AppFiles.
 
   UpgradeCode and MainExecutable Guid are permanent. Never change them —
