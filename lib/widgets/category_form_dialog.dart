@@ -167,7 +167,7 @@ class _CategoryFormDialogState extends ConsumerState<_CategoryFormDialog> {
                   }
                 },
                 decoration: InputDecoration(
-                  labelText: 'Category Name',
+                  labelText: l10n.categoryNameLabel,
                   errorText: _errorMessage,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -180,7 +180,7 @@ class _CategoryFormDialogState extends ConsumerState<_CategoryFormDialog> {
                 maxLines: 3,
                 style: TextStyle(color: colors.text),
                 decoration: InputDecoration(
-                  labelText: 'Notes (optional)',
+                  labelText: l10n.notesOptional,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),

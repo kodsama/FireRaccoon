@@ -173,7 +173,7 @@ class _PayeeFormDialogState extends ConsumerState<_PayeeFormDialog> {
                   ),
                   const SizedBox(width: 14),
                   Text(
-                    isEdit ? 'Edit Payee' : 'New Payee',
+                    isEdit ? l10n.editPayeeTitle : l10n.newPayeeLabel,
                     style: context.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
@@ -191,7 +191,7 @@ class _PayeeFormDialogState extends ConsumerState<_PayeeFormDialog> {
                   }
                 },
                 decoration: InputDecoration(
-                  labelText: 'Payee / Destination Name',
+                  labelText: l10n.payeeNameLabel,
                   errorText: _errorMessage,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -204,7 +204,7 @@ class _PayeeFormDialogState extends ConsumerState<_PayeeFormDialog> {
                 maxLines: 2,
                 style: TextStyle(color: colors.text),
                 decoration: InputDecoration(
-                  labelText: 'Notes (optional)',
+                  labelText: l10n.notesOptional,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -276,7 +276,7 @@ class _PayeeFormDialogState extends ConsumerState<_PayeeFormDialog> {
                               color: Colors.white,
                             ),
                           )
-                        : Text(isEdit ? 'Save' : l10n.create),
+                        : Text(isEdit ? l10n.save : l10n.create),
                   ),
                 ],
               ),

@@ -273,8 +273,10 @@ class _BudgetCardState extends ConsumerState<_BudgetCard> {
         container
             .read(undoHistoryProvider.notifier)
             .record(
-              title: 'Budget deleted',
-              details: 'Deleted budget "${widget.budget.name}"',
+              title: container.l10n.undoActionTypeBudgetDelete,
+              details: container.l10n.historyDetailBudgetDeleted(
+                widget.budget.name,
+              ),
               type: UndoActionType.budgetDelete,
               undoPayload: {
                 'name': widget.budget.name,
@@ -547,8 +549,10 @@ class _BudgetCompactRowState extends ConsumerState<_BudgetCompactRow> {
         container
             .read(undoHistoryProvider.notifier)
             .record(
-              title: 'Budget deleted',
-              details: 'Deleted budget "${widget.budget.name}"',
+              title: container.l10n.undoActionTypeBudgetDelete,
+              details: container.l10n.historyDetailBudgetDeleted(
+                widget.budget.name,
+              ),
               type: UndoActionType.budgetDelete,
               undoPayload: {
                 'name': widget.budget.name,

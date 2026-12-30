@@ -1886,7 +1886,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String deleteSubscriptionConfirmBody(String name) {
-    return 'サブスクリプション「$name」を削除してもよろしいですか？この操作は元に戻せません。';
+    return 'サブスクリプション「$name」を削除してもよろしいですか？履歴から元に戻せます。';
   }
 
   @override
@@ -2130,7 +2130,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String deleteRecurringTransactionConfirmBody(String name) {
-    return '定期取引「$name」を削除してもよろしいですか？この操作は元に戻せません。';
+    return '定期取引「$name」を削除してもよろしいですか？履歴から元に戻せます。';
   }
 
   @override
@@ -2268,7 +2268,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String deletePiggyBankConfirmBody(String name) {
-    return '貯金箱「$name」を削除してもよろしいですか？この操作は元に戻せません。';
+    return '貯金箱「$name」を削除してもよろしいですか？履歴から元に戻せます。';
   }
 
   @override
@@ -3000,7 +3000,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String deleteBudgetConfirmBody(String name) {
-    return '予算「$name」を削除してもよろしいですか？この操作は元に戻せません。';
+    return '予算「$name」を削除してもよろしいですか？履歴から元に戻せます。';
   }
 
   @override
@@ -3133,12 +3133,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String deletePayeeConfirmBody(String name) {
-    return '支払先「$name」を削除しますか？Firefly III は、この支払先とのすべての取引と、この支払先を使う定期取引も削除します。この操作は元に戻せません。';
+    return '支払先「$name」を削除しますか？Firefly III は、この支払先とのすべての取引と、この支払先を使う定期取引も削除します。履歴から元に戻せます。';
   }
 
   @override
   String deleteAccountConfirmBody(String name) {
-    return '口座「$name」を削除しますか？Firefly III は、この口座に関わるすべての取引と、この口座を使う定期取引も削除します。この操作は元に戻せません。';
+    return '口座「$name」を削除しますか？Firefly III は、この口座に関わるすべての取引と、この口座を使う定期取引も削除します。履歴から元に戻せます。';
   }
 
   @override
@@ -3372,7 +3372,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String deleteTransactionConfirmBody(String description) {
-    return '「$description」を削除してもよろしいですか？この操作は元に戻せません。';
+    return '「$description」を削除してもよろしいですか？履歴から元に戻せます。';
   }
 
   @override
@@ -4262,7 +4262,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get exportFireflyDataDescription =>
-      'Firefly のデータのスナップショットを JSON ファイルに保存します。口座、各分割を含む取引、予算、カテゴリ、タグ、請求、貯金箱、繰り返しルール、通貨。\n\nこれは完全なバックアップではありません。Firefly III にバックアップ機能はなく、API 経由で通信するアプリはデータベース、アップロードされた添付ファイル、インスタンスキーには到達できません。動作する Firefly を復元するにはサーバー上で取得したボリュームアーカイブが必要です。デプロイガイドを参照してください。';
+      'Firefly のデータのスナップショットを JSON ファイルに保存します。口座、各分割を含む取引、予算、カテゴリ、タグ、請求、貯金箱、繰り返しルール、通貨。\n\nこれは完全なバックアップではありません。Firefly III にバックアップ機能はなく、API 経由で通信するアプリはデータベースやインスタンスキーには到達できません。添付ファイルは一覧のみで、中身は含まれません。動作する Firefly を復元するにはサーバー上で取得したボリュームアーカイブが必要です。デプロイガイドを参照してください。';
 
   @override
   String fireflyDataExportedTo(String path) {
@@ -4369,10 +4369,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'Full access, including Firefly settings and user management.';
 
   @override
-  String get roleUserDescription => 'Can add and edit financial data.';
+  String get roleUserDescription => '財務データを追加・編集できます。';
 
   @override
-  String get roleViewerDescription => 'Read-only access.';
+  String get roleViewerDescription => '閲覧のみ可能です。';
 
   @override
   String get requireLogin => '起動のたびにログインを要求する';
@@ -4451,36 +4451,33 @@ class AppLocalizationsJa extends AppLocalizations {
   String get backToProfiles => 'プロフィール一覧に戻る';
 
   @override
-  String get passwordTooWeak =>
-      'Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.';
+  String get passwordTooWeak => 'パスワードは 10 文字以上で、大文字、小文字、数字、記号をそれぞれ含める必要があります。';
 
   @override
-  String get passwordRequirements =>
-      'At least 10 characters, with uppercase, lowercase, a digit, and a special character.';
+  String get passwordRequirements => '10 文字以上で、大文字、小文字、数字、記号を含めてください。';
 
   @override
   String passwordMissingRequirements(String requirements) {
-    return 'Password is missing $requirements.';
+    return 'パスワードに不足しているもの: $requirements。';
   }
 
   @override
-  String get passwordReqMinLength => 'at least 10 characters';
+  String get passwordReqMinLength => '10 文字以上';
 
   @override
-  String get passwordReqUpper => 'an uppercase letter';
+  String get passwordReqUpper => '大文字';
 
   @override
-  String get passwordReqLower => 'a lowercase letter';
+  String get passwordReqLower => '小文字';
 
   @override
-  String get passwordReqDigit => 'a digit';
+  String get passwordReqDigit => '数字';
 
   @override
-  String get passwordReqSpecial => 'a special character';
+  String get passwordReqSpecial => '記号';
 
   @override
-  String get passwordPwned =>
-      'This password has appeared in a known data breach. Please choose another one.';
+  String get passwordPwned => 'このパスワードは既知の情報漏えいに含まれています。別のものを選んでください。';
 
   @override
   String get passwordsDoNotMatch => 'パスワードが一致しません。';
@@ -4725,7 +4722,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get fireflyBackupsHint =>
-      'バックアップは Firefly API が渡すもの、つまり口座、取引、予算、請求、貯金箱、繰り返しに加えて、ルールと予算上限の唯一の写しである Firefly 自身のエクスポートを控えます。データベース、添付ファイル、インスタンスキーには届かないため、壊れたインスタンスの復旧にはボリュームのアーカイブが必要です。';
+      'バックアップは Firefly API が渡すもの、つまり口座、取引、予算、請求、貯金箱、繰り返し、添付ファイルに加えて、ルールと予算上限の唯一の写しである Firefly 自身のエクスポートを控えます。データベースやインスタンスキーには届かないため、壊れたインスタンスの復旧にはボリュームのアーカイブが必要です。';
 
   @override
   String get backupTakeNow => 'バックアップを取る';
@@ -4857,7 +4854,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get backupRestoreNote =>
-      '戻した行には新しい識別子が付き、書き込む前に新しいバックアップを取ります。ルール、予算上限、添付ファイル、通貨は API では書き戻せません。';
+      '戻した行には新しい識別子が付き、書き込む前に新しいバックアップを取ります。ルール、予算上限、通貨は API では書き戻せません。';
 
   @override
   String backupRestoreDone(int applied, int failed) {
@@ -6249,4 +6246,734 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get accountDetails => '口座の詳細';
+
+  @override
+  String get categoriesTagsTitle => 'カテゴリとタグ';
+
+  @override
+  String get categoriesTagsSubtitle => '支出をカテゴリとカスタムタグで整理します。';
+
+  @override
+  String get categoriesTabLabel => 'カテゴリ';
+
+  @override
+  String get sideMenuAddContainer => '新しいコンテナ';
+
+  @override
+  String get sideMenuEditContainer => 'コンテナを編集';
+
+  @override
+  String get sideMenuContainerName => 'コンテナ名';
+
+  @override
+  String get sideMenuContainerNameHint => '例: レポート、個人、ツール';
+
+  @override
+  String get sideMenuContainerIcon => 'コンテナのアイコン';
+
+  @override
+  String get sideMenuCollapsibleContainer => '折りたたみ可能なコンテナ';
+
+  @override
+  String get sideMenuCollapsibleHelp => 'シェブロンの矢印で項目を折りたたんだり展開したりできます';
+
+  @override
+  String get sideMenuReset => 'リセット';
+
+  @override
+  String get sideMenuResetTitle => 'サイドメニューのレイアウトをリセット';
+
+  @override
+  String get sideMenuResetMessage => 'サイドメニューのレイアウトを初期設定に戻しますか？';
+
+  @override
+  String get sideMenuLayoutTitle => 'サイドメニューのレイアウト';
+
+  @override
+  String get sideMenuLayoutSubtitle =>
+      '項目を長押しするか、行をドラッグしてコンテナに入れたり出したりして並べ替えます';
+
+  @override
+  String get sideMenuAddContainerAction => 'コンテナを追加';
+
+  @override
+  String get sideMenuDeleteContainer => 'コンテナを削除';
+
+  @override
+  String get sideMenuMoveOutOfContainer => 'コンテナから出す';
+
+  @override
+  String get sideMenuMoveIntoContainer => 'コンテナに入れる';
+
+  @override
+  String get sideMenuBadgeCollapsible => '折りたたみ可';
+
+  @override
+  String get sideMenuBadgeStatic => '固定セクション';
+
+  @override
+  String get sideMenuIconFolder => 'フォルダ';
+
+  @override
+  String get sideMenuIconDashboard => 'ダッシュボード';
+
+  @override
+  String get sideMenuIconWallet => 'ウォレット';
+
+  @override
+  String get sideMenuIconScale => 'はかり';
+
+  @override
+  String get sideMenuIconArrows => '矢印';
+
+  @override
+  String get sideMenuIconTarget => 'ターゲット';
+
+  @override
+  String get sideMenuIconPiggyBank => '貯金箱';
+
+  @override
+  String get sideMenuIconRepeat => '繰り返し';
+
+  @override
+  String get sideMenuIconPieChart => '円グラフ';
+
+  @override
+  String get sideMenuIconIncome => '収入';
+
+  @override
+  String get sideMenuIconStore => 'ストア';
+
+  @override
+  String get sideMenuIconSparkles => 'きらめき';
+
+  @override
+  String get sideMenuIconHistory => '履歴';
+
+  @override
+  String get sideMenuIconLayers => 'レイヤー';
+
+  @override
+  String get sideMenuIconList => 'リスト';
+
+  @override
+  String get sideMenuIconBookmark => 'ブックマーク';
+
+  @override
+  String get sideMenuIconStar => '星';
+
+  @override
+  String get sideMenuIconBox => '箱';
+
+  @override
+  String get sideMenuIconBriefcase => 'ブリーフケース';
+
+  @override
+  String get sideMenuIconBank => '銀行';
+
+  @override
+  String get sideMenuIconCoins => 'コイン';
+
+  @override
+  String get sideMenuIconGrid => 'グリッド';
+
+  @override
+  String get undoTitleLiabilityDeleted => '負債を削除';
+
+  @override
+  String get navPayeesSubtitle => 'お金の支払先となる店舗、個人、会社';
+
+  @override
+  String get newPayeeLabel => '新しい支払先';
+
+  @override
+  String get deleteCategoryTitle => 'カテゴリを削除';
+
+  @override
+  String deleteCategoryMessage(String name) {
+    return 'カテゴリ「$name」を削除しますか？すべての取引から外れます。';
+  }
+
+  @override
+  String get deleteTagTitle => 'タグを削除';
+
+  @override
+  String deleteTagMessage(String name) {
+    return 'タグ「$name」を削除しますか？すべての取引から外れます。';
+  }
+
+  @override
+  String failedToDeleteCategory(String error) {
+    return 'カテゴリの削除に失敗しました: $error';
+  }
+
+  @override
+  String failedToDeleteTag(String error) {
+    return 'タグの削除に失敗しました: $error';
+  }
+
+  @override
+  String get categoryNameLabel => 'カテゴリ名';
+
+  @override
+  String get tagNameLabel => 'タグ名';
+
+  @override
+  String get payeeNameLabel => '支払先・宛先の名前';
+
+  @override
+  String get notesOptional => 'メモ（任意）';
+
+  @override
+  String get descriptionOptional => '説明（任意）';
+
+  @override
+  String get accountTypeLabel => '口座の種類';
+
+  @override
+  String get accountTypeAsset => '資産口座';
+
+  @override
+  String get accountTypeExpense => '支出口座';
+
+  @override
+  String get accountTypeRevenue => '収入口座';
+
+  @override
+  String get accountTypeLiability => '負債口座';
+
+  @override
+  String get currencyLabel => '通貨';
+
+  @override
+  String get fireflyAssetRoleLabel => 'Firefly の資産ロール';
+
+  @override
+  String get liabilitySubtypeLabel => '負債のサブタイプ';
+
+  @override
+  String get creditCardSubtype => 'クレジットカード';
+
+  @override
+  String get directionLabel => '方向';
+
+  @override
+  String get directionOwe => '借りている（貸方）';
+
+  @override
+  String get directionOwed => '貸している（借方）';
+
+  @override
+  String get customClassificationLabel => 'カスタム分類';
+
+  @override
+  String get customClassificationHelp => 'アカウントが表示されるセクションを決めます';
+
+  @override
+  String get savingsAccountsGroup => '貯蓄口座';
+
+  @override
+  String get creditCardsGroup => 'クレジットカード';
+
+  @override
+  String get investmentAccountsGroup => '投資口座';
+
+  @override
+  String get loansLiabilitiesGroup => 'ローン（負債）';
+
+  @override
+  String get openingBalanceLabel => '期首残高';
+
+  @override
+  String get virtualBalanceLabel => '仮想残高';
+
+  @override
+  String get virtualBalanceHelp => '計算に使うカスタム残高';
+
+  @override
+  String get accountNumberField => '口座番号';
+
+  @override
+  String get activeAccountTitle => '有効な口座';
+
+  @override
+  String get includeInNetWorthTitle => '純資産に含める';
+
+  @override
+  String get interestRateLabel => '金利（%）';
+
+  @override
+  String get interestPeriodLabel => '金利期間';
+
+  @override
+  String get accountOwnerLabel => '口座の所有者';
+
+  @override
+  String get inactiveAccountsHelp => '無効な口座はデフォルトの表示から隠れます';
+
+  @override
+  String get netWorthHelp => 'この口座を純資産の合計に含めます';
+
+  @override
+  String get bulkLinkConfirmTitle => '一括リンクと割り当てを確認';
+
+  @override
+  String bulkLinkConfirmBody(
+    String source,
+    String sourceType,
+    String target,
+    String targetType,
+    int txCount,
+  ) {
+    return '$sourceType「$source」に一致する$txCount件の取引に$targetType「$target」を割り当てます。';
+  }
+
+  @override
+  String bulkLinkConfirmBodyRecurring(
+    int recCount,
+    String source,
+    String sourceType,
+    String target,
+    String targetType,
+    int txCount,
+  ) {
+    return '$sourceType「$source」に一致する$txCount件の取引と$recCount件の定期取引に$targetType「$target」を割り当てます。';
+  }
+
+  @override
+  String get bulkLinkApplyAction => '一括リンクを適用';
+
+  @override
+  String bulkLinkSuccess(int txCount) {
+    return '$txCount件の取引をリンクして更新しました！';
+  }
+
+  @override
+  String bulkLinkSuccessRecurring(int recCount, int txCount) {
+    return '$txCount件の取引と$recCount件の定期取引をリンクして更新しました！';
+  }
+
+  @override
+  String get targetAttributeToAssign => '割り当てる対象の属性';
+
+  @override
+  String get linkApplyAction => 'リンクを適用';
+
+  @override
+  String get linkApplyingAction => '適用中...';
+
+  @override
+  String linkSelectTarget(String type) {
+    return '対象の$typeを選択';
+  }
+
+  @override
+  String get linkChooseCategory => 'カテゴリを選択...';
+
+  @override
+  String get linkChooseTag => 'タグを選択...';
+
+  @override
+  String get linkChooseBudget => '予算を選択...';
+
+  @override
+  String failedToLoadCategories(String error) {
+    return 'カテゴリの読み込みに失敗しました: $error';
+  }
+
+  @override
+  String failedToLoadTags(String error) {
+    return 'タグの読み込みに失敗しました: $error';
+  }
+
+  @override
+  String failedToLoadBudgets(String error) {
+    return '予算の読み込みに失敗しました: $error';
+  }
+
+  @override
+  String get linkNotSelected => '未選択';
+
+  @override
+  String get linkTargetToAssign => '割り当てる対象:';
+
+  @override
+  String get linkImpactSummary => '影響の概要';
+
+  @override
+  String get linkMatchingTransactions => '一致する取引:';
+
+  @override
+  String get linkMatchingRecurring => '一致する定期取引:';
+
+  @override
+  String get linkRecurringDisabled => '0（無効）';
+
+  @override
+  String get linkApplyToRecurring => '定期取引・サブスクリプションにも適用';
+
+  @override
+  String linkEntityTitle(String name, String type) {
+    return '$typeをリンク: 「$name」';
+  }
+
+  @override
+  String get linkAutoAssignTooltip => 'リンク / 自動割り当て...';
+
+  @override
+  String get personNameHint => '例: アレックス、サム、レオ';
+
+  @override
+  String customSplitTitle(String name) {
+    return 'カスタム分割: $name';
+  }
+
+  @override
+  String get resetEqualSplit => '均等割りに戻す';
+
+  @override
+  String get saveSplit => '分割を保存';
+
+  @override
+  String filterChipAccountPayee(String value) {
+    return '口座・支払先: $value';
+  }
+
+  @override
+  String filterChipSearch(String query) {
+    return '検索: 「$query」';
+  }
+
+  @override
+  String filterChipType(String type) {
+    return '種類: $type';
+  }
+
+  @override
+  String get chartMarkerEndOfMonth => '月末';
+
+  @override
+  String get chartMarkerEndOfNextMonth => '翌月末';
+
+  @override
+  String get chartMarkerEnd => '終了';
+
+  @override
+  String get searchHintAccounts => '口座名、種類、ロール、IBAN、番号で検索します。';
+
+  @override
+  String get searchHintTransactions => '説明、口座、カテゴリ、タグ、メモで検索します。';
+
+  @override
+  String get fileTypeBankExport => '銀行明細';
+
+  @override
+  String get fileTypeImages => '画像';
+
+  @override
+  String historyDetailSubscriptionDeleted(String name) {
+    return 'サブスクリプション「$name」を削除';
+  }
+
+  @override
+  String historyDetailSubscriptionCreated(String name) {
+    return 'サブスクリプション「$name」を作成';
+  }
+
+  @override
+  String historyDetailSubscriptionUpdated(String name) {
+    return 'サブスクリプション「$name」を更新';
+  }
+
+  @override
+  String historyDetailRecurrenceDeleted(String name) {
+    return '定期取引「$name」を削除';
+  }
+
+  @override
+  String historyDetailRecurrenceCreated(String name) {
+    return '定期取引「$name」を作成';
+  }
+
+  @override
+  String historyDetailRecurrenceUpdated(String name) {
+    return '定期取引「$name」を更新';
+  }
+
+  @override
+  String historyDetailAccountDeleted(String name) {
+    return '口座「$name」を削除';
+  }
+
+  @override
+  String historyDetailAccountCreated(String name) {
+    return '口座「$name」を作成';
+  }
+
+  @override
+  String historyDetailAccountRenamed(String from, String to) {
+    return '口座名: $from -> $to';
+  }
+
+  @override
+  String historyDetailBudgetDeleted(String name) {
+    return '予算「$name」を削除';
+  }
+
+  @override
+  String historyDetailBudgetCreated(String name) {
+    return '予算「$name」を作成';
+  }
+
+  @override
+  String historyDetailBudgetUpdated(String name) {
+    return '予算「$name」を更新';
+  }
+
+  @override
+  String historyDetailLiabilityDeleted(String name) {
+    return '負債「$name」を削除';
+  }
+
+  @override
+  String historyDetailLiabilityCreated(String name) {
+    return '負債「$name」を作成';
+  }
+
+  @override
+  String historyDetailPiggyBankCreated(String name) {
+    return '貯金箱「$name」を作成';
+  }
+
+  @override
+  String historyDetailPiggyBankUpdated(String name) {
+    return '貯金箱「$name」を更新';
+  }
+
+  @override
+  String historyDetailPiggyBankDeleted(String name) {
+    return '貯金箱「$name」を削除';
+  }
+
+  @override
+  String historyDetailTransactionCreated(String description) {
+    return '取引「$description」を作成';
+  }
+
+  @override
+  String historyDetailTransactionUpdated(String description) {
+    return '取引「$description」を更新';
+  }
+
+  @override
+  String historyDetailTransactionDeleted(String description) {
+    return '取引「$description」を削除';
+  }
+
+  @override
+  String historyDetailReconciled(String description) {
+    return '「$description」を照合済みにしました';
+  }
+
+  @override
+  String historyDetailUnreconciled(String description) {
+    return '「$description」を照合解除しました';
+  }
+
+  @override
+  String historyDetailProjectionMargin(String from, String to) {
+    return '予測の余裕: $from -> $to';
+  }
+
+  @override
+  String historyDetailProjectionHorizon(String from, String to) {
+    return '予測期間: $from -> $to';
+  }
+
+  @override
+  String get historyDetailProjectionInclusion => '予測の対象オプションを更新しました';
+
+  @override
+  String historyDetailLanguage(String from, String to) {
+    return '言語: $from -> $to';
+  }
+
+  @override
+  String historyDetailFunMode(String from, String to) {
+    return 'お楽しみモード: $from -> $to';
+  }
+
+  @override
+  String historyDetailTransactionPageSize(String from, String to) {
+    return '取引の1ページあたりの件数: $from -> $to';
+  }
+
+  @override
+  String historyDetailThemeMode(String from, String to) {
+    return 'テーマモード: $from -> $to';
+  }
+
+  @override
+  String historyDetailThemePalette(String from, String to) {
+    return 'テーマパレット: $from -> $to';
+  }
+
+  @override
+  String historyDetailThemeAccent(String from, String to) {
+    return 'テーマのアクセント: $from -> $to';
+  }
+
+  @override
+  String historyRevertedText(String text) {
+    return '元に戻しました: $text';
+  }
+
+  @override
+  String get searchHintBudgets => '予算名またはカテゴリで検索します。';
+
+  @override
+  String get searchHintSubscriptions => 'サブスクリプション名またはカテゴリで検索します。';
+
+  @override
+  String get searchHintPiggyBanks => '貯金箱の名前で検索します。';
+
+  @override
+  String get deletePayeeTitle => '支払先を削除';
+
+  @override
+  String get editPayeeTitle => '支払先を編集';
+
+  @override
+  String get accountMismatchLiability =>
+      'このアカウントは Firefly III では負債です。資産口座または投資口座に分類するには、口座の種類を変更してください。';
+
+  @override
+  String get accountMismatchAsset =>
+      'このアカウントは Firefly III では資産です。ローン（負債）に分類するには、口座の種類を変更してください。';
+
+  @override
+  String get accountTabBasic => '基本';
+
+  @override
+  String get accountTabBanking => '銀行';
+
+  @override
+  String get accountTabSettings => '設定';
+
+  @override
+  String get openingDateLabel => '開始日';
+
+  @override
+  String get noPeopleConfiguredYet => 'まだ人が設定されていません。設定 → 人と所有者 で追加してください。';
+
+  @override
+  String failedToApplyLink(String error) {
+    return 'リンクの適用に失敗しました: $error';
+  }
+
+  @override
+  String get activeFiltersLabel => '有効なフィルタ:';
+
+  @override
+  String filterChipReconciled(String value) {
+    return '照合: $value';
+  }
+
+  @override
+  String get undoRepeatingMoreLines =>
+      '元に戻しません: この定期取引は、履歴に残っている行より多くの行があり、元に戻すと削除されてしまいます。';
+
+  @override
+  String get undoAccountHoldsTransactions =>
+      'この口座には取引があり、削除するとそれも削除されます。削除したい場合は、口座のページから削除してください。';
+
+  @override
+  String undoCannotEmptyFields(String fields) {
+    return '元に戻しません: Firefly III は API 経由で $fields を空にできません。Firefly III 本体で削除してください。';
+  }
+
+  @override
+  String get noPayeesCreateFirst => '支払先が見つかりません。最初の支払先を作成してください。';
+
+  @override
+  String noPayeesMatching(String query) {
+    return '「$query」に一致する支払先はありません。';
+  }
+
+  @override
+  String get newCategoryLabel => '新しいカテゴリ';
+
+  @override
+  String get newTagLabel => '新しいタグ';
+
+  @override
+  String get noCategoriesCreateFirst => 'カテゴリが見つかりません。最初のカテゴリを作成してください。';
+
+  @override
+  String noCategoriesMatching(String query) {
+    return '「$query」に一致するカテゴリはありません。';
+  }
+
+  @override
+  String get noTagsCreateFirst => 'タグが見つかりません。最初のタグを作成してください。';
+
+  @override
+  String noTagsMatching(String query) {
+    return '「$query」に一致するタグはありません。';
+  }
+
+  @override
+  String noPiggyBanksMatching(String query) {
+    return '「$query」に一致する貯金箱はありません。';
+  }
+
+  @override
+  String failedToDeletePayee(String error) {
+    return '支払先の削除に失敗しました: $error';
+  }
+
+  @override
+  String get confirmUnreconcileBody => 'この取引を照合解除にしますか？';
+
+  @override
+  String get confirmReconcileBody => 'この取引を照合済みにしますか？';
+
+  @override
+  String loadMcpKeysFailed(String error) {
+    return 'MCP エージェントキーの読み込みに失敗しました: $error';
+  }
+
+  @override
+  String get inactiveShownStatus => '無効: 表示中';
+
+  @override
+  String get inactiveHiddenStatus => '無効: 非表示';
+
+  @override
+  String get ownerSharePercentHint => '所有者ごとの割合を設定してください（合計は 100% にする必要があります）:';
+
+  @override
+  String writeAheadResultFailed(String created, String failed) {
+    return '先行書き込み: $created 件作成、$failed 件失敗';
+  }
+
+  @override
+  String get passwordChangeEndsKeys => '変更すると、以前のパスワードで作成されたエージェントキーも無効になります。';
+
+  @override
+  String get mcpKeyIssuedBodyServer =>
+      'このキーをベアラートークンとしてサーバーに送信します。下の接続情報には入力済みです。後でこの一覧から再表示できます。';
+
+  @override
+  String get mcpServerHint => 'このサーバーがエージェントに直接応答するため、ブラウザーでも利用できます。';
+
+  @override
+  String undoPartlyRestored(int count, String error) {
+    return '口座は元に戻りましたが、一緒に削除された行のうち $count 件が戻っていません。履歴でこの項目を取り消すと、もう一度試せます。Firefly III の応答: $error';
+  }
+
+  @override
+  String undoFilesNotRestored(int count, String error) {
+    return '取引は元に戻りましたが、添付ファイル $count 件が拒否されました。Firefly III の応答: $error';
+  }
 }

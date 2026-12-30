@@ -1,7 +1,11 @@
+import 'dart:math';
+
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../providers/data_providers.dart';
 import '../providers/locale_provider.dart';
 
 /// Locale-aware formatting for numbers, currency, and dates.
@@ -13,15 +17,22 @@ import '../providers/locale_provider.dart';
 class LocaleFormatting {
   /// One locale for everything, which is what a caller wants when it has no
   /// preference to honour.
-  LocaleFormatting(Locale locale) : numberLocale = locale, dateLocale = locale;
+  LocaleFormatting(Locale locale, {this.symbolDecimals = const {}})
+    : numberLocale = locale,
+      dateLocale = locale;
 
   LocaleFormatting.split({
     required this.numberLocale,
     required this.dateLocale,
+    this.symbolDecimals = const {},
   });
 
   final Locale numberLocale;
   final Locale dateLocale;
+
+  /// How many decimals the currency behind each symbol has. One that is not
+  /// here has two.
+  final Map<String, int> symbolDecimals;
 
   // ICU pattern parsing is expensive (notably on web); formatters are cached
   // per instance, which is safe because localeFormattingProvider creates one
@@ -68,20 +79,24 @@ class LocaleFormatting {
 
   static final _endsInALetter = RegExp(r'\p{L}$', unicode: true);
 
-  /// Formats a monetary amount with the given symbol prefix (app convention).
-  String formatMoney(double amount, String symbol, {int decimalDigits = 2}) {
-    final formatted = formatNumber(amount.abs(), decimalDigits: decimalDigits);
+  String _amount(double amount, String symbol, int? decimalDigits) =>
+      formatNumber(
+        amount.abs(),
+        decimalDigits:
+            decimalDigits ?? symbolDecimals[symbol] ?? defaultCurrencyDecimals,
+      );
+
+  /// Formats a monetary amount with the given symbol prefix (app convention),
+  /// with the decimals its currency has unless told otherwise.
+  String formatMoney(double amount, String symbol, {int? decimalDigits}) {
+    final formatted = _amount(amount, symbol, decimalDigits);
     final sign = amount < 0 ? '-' : '';
     return '$sign$symbol${_symbolGap(symbol)}$formatted';
   }
 
-  String formatSignedMoney(
-    double amount,
-    String symbol, {
-    int decimalDigits = 2,
-  }) {
+  String formatSignedMoney(double amount, String symbol, {int? decimalDigits}) {
     final sign = amount >= 0 ? '+' : '-';
-    final formatted = formatNumber(amount.abs(), decimalDigits: decimalDigits);
+    final formatted = _amount(amount, symbol, decimalDigits);
     return '$sign$symbol${_symbolGap(symbol)}$formatted';
   }
 
@@ -152,9 +167,36 @@ class LocaleFormatting {
   }
 }
 
+final _symbolDecimalsProvider = Provider<Map<String, int>>((ref) {
+  // Before signing in there is nobody to ask.
+  if (ref.watch(apiServiceProvider) == null) return const {};
+  return symbolDecimals(ref.watch(currenciesProvider).value ?? const []);
+});
+
+/// Decimals by symbol. Amounts reach the formatter with a symbol only, so where
+/// two currencies share one the longer wins, which cuts nothing off. One that
+/// is switched off has a say only when no other uses its symbol.
+@visibleForTesting
+Map<String, int> symbolDecimals(List<FireflyCurrency> currencies) {
+  final decimals = <String, int>{};
+  for (final enabled in [true, false]) {
+    final inUse = {...decimals.keys};
+    for (final currency in currencies) {
+      if (currency.enabled != enabled) continue;
+      if (!enabled && inUse.contains(currency.symbol)) continue;
+      decimals[currency.symbol] = max(
+        decimals[currency.symbol] ?? 0,
+        currency.decimalPlaces,
+      );
+    }
+  }
+  return decimals;
+}
+
 final localeFormattingProvider = Provider<LocaleFormatting>((ref) {
   return LocaleFormatting.split(
     numberLocale: ref.watch(effectiveNumberLocaleProvider),
     dateLocale: ref.watch(effectiveDateLocaleProvider),
+    symbolDecimals: ref.watch(_symbolDecimalsProvider),
   );
 });

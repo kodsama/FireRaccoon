@@ -3349,7 +3349,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteSubscriptionConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to delete the subscription \"{name}\"? This action cannot be undone.'**
+  /// **'Are you sure you want to delete the subscription \"{name}\"? You can bring it back from the history.'**
   String deleteSubscriptionConfirmBody(String name);
 
   /// No description provided for @noSubscriptionsFound.
@@ -3763,7 +3763,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteRecurringTransactionConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to delete the recurring transaction \"{name}\"? This action cannot be undone.'**
+  /// **'Are you sure you want to delete the recurring transaction \"{name}\"? You can bring it back from the history.'**
   String deleteRecurringTransactionConfirmBody(String name);
 
   /// No description provided for @noRecurringTransactionsFound.
@@ -4015,7 +4015,7 @@ abstract class AppLocalizations {
   /// No description provided for @deletePiggyBankConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to delete the piggy bank \"{name}\"? This action cannot be undone.'**
+  /// **'Are you sure you want to delete the piggy bank \"{name}\"? You can bring it back from the history.'**
   String deletePiggyBankConfirmBody(String name);
 
   /// No description provided for @noPiggyBanksFound.
@@ -5281,7 +5281,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteBudgetConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to delete the budget \"{name}\"? This action cannot be undone.'**
+  /// **'Are you sure you want to delete the budget \"{name}\"? You can bring it back from the history.'**
   String deleteBudgetConfirmBody(String name);
 
   /// No description provided for @scrollForMore.
@@ -5527,13 +5527,13 @@ abstract class AppLocalizations {
   /// No description provided for @deletePayeeConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'Delete the payee \"{name}\"? Firefly III also deletes every transaction with this payee, and the recurring transactions that use it. This action cannot be undone.'**
+  /// **'Delete the payee \"{name}\"? Firefly III also deletes every transaction with this payee, and the recurring transactions that use it. You can bring it back from the history.'**
   String deletePayeeConfirmBody(String name);
 
   /// No description provided for @deleteAccountConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'Delete the account \"{name}\"? Firefly III also deletes every transaction to or from it, and the recurring transactions that use it. This action cannot be undone.'**
+  /// **'Delete the account \"{name}\"? Firefly III also deletes every transaction to or from it, and the recurring transactions that use it. You can bring it back from the history.'**
   String deleteAccountConfirmBody(String name);
 
   /// No description provided for @accountDeleted.
@@ -5923,7 +5923,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteTransactionConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to delete \"{description}\"? This action cannot be undone.'**
+  /// **'Are you sure you want to delete \"{description}\"? You can bring it back from the history.'**
   String deleteTransactionConfirmBody(String description);
 
   /// No description provided for @transactionDeleted.
@@ -7525,7 +7525,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportFireflyDataDescription.
   ///
   /// In en, this message translates to:
-  /// **'Saves a snapshot of your Firefly data to a JSON file: accounts, transactions with every split, budgets, categories, tags, bills, piggy banks, recurring rules and currencies.\n\nThis is not a full backup. Firefly III has no backup feature, and an app talking to its API cannot reach the database, uploaded attachments or the instance key. Restoring a working Firefly needs a volume archive taken on the server; see the deployment guide.'**
+  /// **'Saves a snapshot of your Firefly data to a JSON file: accounts, transactions with every split, budgets, categories, tags, bills, piggy banks, recurring rules and currencies.\n\nThis is not a full backup. Firefly III has no backup feature, and an app talking to its API cannot reach the database or the instance key. Attached files are listed, not included. Restoring a working Firefly needs a volume archive taken on the server; see the deployment guide.'**
   String get exportFireflyDataDescription;
 
   /// No description provided for @fireflyDataExportedTo.
@@ -8377,7 +8377,7 @@ abstract class AppLocalizations {
   /// No description provided for @fireflyBackupsHint.
   ///
   /// In en, this message translates to:
-  /// **'A backup copies what the Firefly API will hand over: accounts, transactions, budgets, bills, piggy banks and recurrences, plus Firefly\'s own export, which is the only copy of rules and budget limits. It cannot reach the database, the attachments or the instance key, so a destroyed instance still needs its volume archive.'**
+  /// **'A backup copies what the Firefly API will hand over: accounts, transactions, budgets, bills, piggy banks, recurrences and attached files, plus Firefly\'s own export, which is the only copy of rules and budget limits. It cannot reach the database or the instance key, so a destroyed instance still needs its volume archive.'**
   String get fireflyBackupsHint;
 
   /// No description provided for @backupTakeNow.
@@ -8581,7 +8581,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupRestoreNote.
   ///
   /// In en, this message translates to:
-  /// **'Rows put back come back under new identifiers, and a fresh backup is taken before anything is written. Rules, budget limits, attachments and currencies cannot be written back through the API.'**
+  /// **'Rows put back come back under new identifiers, and a fresh backup is taken before anything is written. Rules, budget limits and currencies cannot be written back through the API.'**
   String get backupRestoreNote;
 
   /// No description provided for @backupRestoreDone.
@@ -10934,6 +10934,1201 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account details'**
   String get accountDetails;
+
+  /// No description provided for @categoriesTagsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories & Tags'**
+  String get categoriesTagsTitle;
+
+  /// No description provided for @categoriesTagsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize your spending by category and custom tags.'**
+  String get categoriesTagsSubtitle;
+
+  /// No description provided for @categoriesTabLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categoriesTabLabel;
+
+  /// No description provided for @sideMenuAddContainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Container'**
+  String get sideMenuAddContainer;
+
+  /// No description provided for @sideMenuEditContainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Container'**
+  String get sideMenuEditContainer;
+
+  /// No description provided for @sideMenuContainerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Container Name'**
+  String get sideMenuContainerName;
+
+  /// No description provided for @sideMenuContainerNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Reports, Personal, Tools'**
+  String get sideMenuContainerNameHint;
+
+  /// No description provided for @sideMenuContainerIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Container Icon'**
+  String get sideMenuContainerIcon;
+
+  /// No description provided for @sideMenuCollapsibleContainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapsible Container'**
+  String get sideMenuCollapsibleContainer;
+
+  /// No description provided for @sideMenuCollapsibleHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Allows collapsing and expanding items with a chevron arrow'**
+  String get sideMenuCollapsibleHelp;
+
+  /// No description provided for @sideMenuReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get sideMenuReset;
+
+  /// No description provided for @sideMenuResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Side Menu Layout'**
+  String get sideMenuResetTitle;
+
+  /// No description provided for @sideMenuResetMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to reset the side menu layout to default?'**
+  String get sideMenuResetMessage;
+
+  /// No description provided for @sideMenuLayoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Side Menu Layout'**
+  String get sideMenuLayoutTitle;
+
+  /// No description provided for @sideMenuLayoutSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorganize menu items by long-pressing or dragging rows directly into or out of containers'**
+  String get sideMenuLayoutSubtitle;
+
+  /// No description provided for @sideMenuAddContainerAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Container'**
+  String get sideMenuAddContainerAction;
+
+  /// No description provided for @sideMenuDeleteContainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Container'**
+  String get sideMenuDeleteContainer;
+
+  /// No description provided for @sideMenuMoveOutOfContainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Move out of container'**
+  String get sideMenuMoveOutOfContainer;
+
+  /// No description provided for @sideMenuMoveIntoContainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Move into Container'**
+  String get sideMenuMoveIntoContainer;
+
+  /// No description provided for @sideMenuBadgeCollapsible.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapsible'**
+  String get sideMenuBadgeCollapsible;
+
+  /// No description provided for @sideMenuBadgeStatic.
+  ///
+  /// In en, this message translates to:
+  /// **'Static Section'**
+  String get sideMenuBadgeStatic;
+
+  /// No description provided for @sideMenuIconFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder'**
+  String get sideMenuIconFolder;
+
+  /// No description provided for @sideMenuIconDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get sideMenuIconDashboard;
+
+  /// No description provided for @sideMenuIconWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get sideMenuIconWallet;
+
+  /// No description provided for @sideMenuIconScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale'**
+  String get sideMenuIconScale;
+
+  /// No description provided for @sideMenuIconArrows.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrows'**
+  String get sideMenuIconArrows;
+
+  /// No description provided for @sideMenuIconTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get sideMenuIconTarget;
+
+  /// No description provided for @sideMenuIconPiggyBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Piggy Bank'**
+  String get sideMenuIconPiggyBank;
+
+  /// No description provided for @sideMenuIconRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get sideMenuIconRepeat;
+
+  /// No description provided for @sideMenuIconPieChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Pie Chart'**
+  String get sideMenuIconPieChart;
+
+  /// No description provided for @sideMenuIconIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get sideMenuIconIncome;
+
+  /// No description provided for @sideMenuIconStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get sideMenuIconStore;
+
+  /// No description provided for @sideMenuIconSparkles.
+  ///
+  /// In en, this message translates to:
+  /// **'Sparkles'**
+  String get sideMenuIconSparkles;
+
+  /// No description provided for @sideMenuIconHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get sideMenuIconHistory;
+
+  /// No description provided for @sideMenuIconLayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Layers'**
+  String get sideMenuIconLayers;
+
+  /// No description provided for @sideMenuIconList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get sideMenuIconList;
+
+  /// No description provided for @sideMenuIconBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark'**
+  String get sideMenuIconBookmark;
+
+  /// No description provided for @sideMenuIconStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Star'**
+  String get sideMenuIconStar;
+
+  /// No description provided for @sideMenuIconBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Box'**
+  String get sideMenuIconBox;
+
+  /// No description provided for @sideMenuIconBriefcase.
+  ///
+  /// In en, this message translates to:
+  /// **'Briefcase'**
+  String get sideMenuIconBriefcase;
+
+  /// No description provided for @sideMenuIconBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get sideMenuIconBank;
+
+  /// No description provided for @sideMenuIconCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins'**
+  String get sideMenuIconCoins;
+
+  /// No description provided for @sideMenuIconGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid'**
+  String get sideMenuIconGrid;
+
+  /// No description provided for @undoTitleLiabilityDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Liability deleted'**
+  String get undoTitleLiabilityDeleted;
+
+  /// No description provided for @navPayeesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shops, people and companies your money goes to'**
+  String get navPayeesSubtitle;
+
+  /// No description provided for @newPayeeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New Payee'**
+  String get newPayeeLabel;
+
+  /// No description provided for @deleteCategoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Category'**
+  String get deleteCategoryTitle;
+
+  /// No description provided for @deleteCategoryMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete the category \"{name}\"? It will be removed from all transactions.'**
+  String deleteCategoryMessage(String name);
+
+  /// No description provided for @deleteTagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Tag'**
+  String get deleteTagTitle;
+
+  /// No description provided for @deleteTagMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete the tag \"{name}\"? It will be removed from all transactions.'**
+  String deleteTagMessage(String name);
+
+  /// No description provided for @failedToDeleteCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to delete category: {error}'**
+  String failedToDeleteCategory(String error);
+
+  /// No description provided for @failedToDeleteTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to delete tag: {error}'**
+  String failedToDeleteTag(String error);
+
+  /// No description provided for @categoryNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category Name'**
+  String get categoryNameLabel;
+
+  /// No description provided for @tagNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag Name'**
+  String get tagNameLabel;
+
+  /// No description provided for @payeeNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payee / Destination Name'**
+  String get payeeNameLabel;
+
+  /// No description provided for @notesOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get notesOptional;
+
+  /// No description provided for @descriptionOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get descriptionOptional;
+
+  /// No description provided for @accountTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Type'**
+  String get accountTypeLabel;
+
+  /// No description provided for @accountTypeAsset.
+  ///
+  /// In en, this message translates to:
+  /// **'Asset Account'**
+  String get accountTypeAsset;
+
+  /// No description provided for @accountTypeExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Account'**
+  String get accountTypeExpense;
+
+  /// No description provided for @accountTypeRevenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Revenue Account'**
+  String get accountTypeRevenue;
+
+  /// No description provided for @accountTypeLiability.
+  ///
+  /// In en, this message translates to:
+  /// **'Liability Account'**
+  String get accountTypeLiability;
+
+  /// No description provided for @currencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get currencyLabel;
+
+  /// No description provided for @fireflyAssetRoleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Firefly Asset Role'**
+  String get fireflyAssetRoleLabel;
+
+  /// No description provided for @liabilitySubtypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Liability Subtype'**
+  String get liabilitySubtypeLabel;
+
+  /// No description provided for @creditCardSubtype.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit Card'**
+  String get creditCardSubtype;
+
+  /// No description provided for @directionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get directionLabel;
+
+  /// No description provided for @directionOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'I owe (Credit)'**
+  String get directionOwe;
+
+  /// No description provided for @directionOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to me (Debit)'**
+  String get directionOwed;
+
+  /// No description provided for @customClassificationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Classification'**
+  String get customClassificationLabel;
+
+  /// No description provided for @customClassificationHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Determines which section this account appears in'**
+  String get customClassificationHelp;
+
+  /// No description provided for @savingsAccountsGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings Accounts'**
+  String get savingsAccountsGroup;
+
+  /// No description provided for @creditCardsGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit Cards'**
+  String get creditCardsGroup;
+
+  /// No description provided for @investmentAccountsGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment Accounts'**
+  String get investmentAccountsGroup;
+
+  /// No description provided for @loansLiabilitiesGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans (liabilities)'**
+  String get loansLiabilitiesGroup;
+
+  /// No description provided for @openingBalanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Balance'**
+  String get openingBalanceLabel;
+
+  /// No description provided for @virtualBalanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Virtual Balance'**
+  String get virtualBalanceLabel;
+
+  /// No description provided for @virtualBalanceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom balance overlay used in calculations'**
+  String get virtualBalanceHelp;
+
+  /// No description provided for @accountNumberField.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Number'**
+  String get accountNumberField;
+
+  /// No description provided for @activeAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Account'**
+  String get activeAccountTitle;
+
+  /// No description provided for @includeInNetWorthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Include in Net Worth'**
+  String get includeInNetWorthTitle;
+
+  /// No description provided for @interestRateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest Rate (%)'**
+  String get interestRateLabel;
+
+  /// No description provided for @interestPeriodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest Period'**
+  String get interestPeriodLabel;
+
+  /// No description provided for @accountOwnerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Owner'**
+  String get accountOwnerLabel;
+
+  /// No description provided for @inactiveAccountsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive accounts are hidden from default views'**
+  String get inactiveAccountsHelp;
+
+  /// No description provided for @netWorthHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate this account in total net worth'**
+  String get netWorthHelp;
+
+  /// No description provided for @bulkLinkConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Bulk Link & Assign'**
+  String get bulkLinkConfirmTitle;
+
+  /// No description provided for @bulkLinkConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are about to assign {targetType} \"{target}\" to {txCount} transaction(s) matching {sourceType} \"{source}\".'**
+  String bulkLinkConfirmBody(
+    String source,
+    String sourceType,
+    String target,
+    String targetType,
+    int txCount,
+  );
+
+  /// No description provided for @bulkLinkConfirmBodyRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'You are about to assign {targetType} \"{target}\" to {txCount} transaction(s) and {recCount} recurring transaction(s) matching {sourceType} \"{source}\".'**
+  String bulkLinkConfirmBodyRecurring(
+    int recCount,
+    String source,
+    String sourceType,
+    String target,
+    String targetType,
+    int txCount,
+  );
+
+  /// No description provided for @bulkLinkApplyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Bulk Link'**
+  String get bulkLinkApplyAction;
+
+  /// No description provided for @bulkLinkSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Successfully linked and updated {txCount} transaction(s)!'**
+  String bulkLinkSuccess(int txCount);
+
+  /// No description provided for @bulkLinkSuccessRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Successfully linked and updated {txCount} transaction(s) and {recCount} recurring transaction(s)!'**
+  String bulkLinkSuccessRecurring(int recCount, int txCount);
+
+  /// No description provided for @targetAttributeToAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Target Attribute to Assign'**
+  String get targetAttributeToAssign;
+
+  /// No description provided for @linkApplyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Link'**
+  String get linkApplyAction;
+
+  /// No description provided for @linkApplyingAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Applying...'**
+  String get linkApplyingAction;
+
+  /// No description provided for @linkSelectTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Target {type}'**
+  String linkSelectTarget(String type);
+
+  /// No description provided for @linkChooseCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose category...'**
+  String get linkChooseCategory;
+
+  /// No description provided for @linkChooseTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose tag...'**
+  String get linkChooseTag;
+
+  /// No description provided for @linkChooseBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose budget...'**
+  String get linkChooseBudget;
+
+  /// No description provided for @failedToLoadCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load categories: {error}'**
+  String failedToLoadCategories(String error);
+
+  /// No description provided for @failedToLoadTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load tags: {error}'**
+  String failedToLoadTags(String error);
+
+  /// No description provided for @failedToLoadBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load budgets: {error}'**
+  String failedToLoadBudgets(String error);
+
+  /// No description provided for @linkNotSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not selected'**
+  String get linkNotSelected;
+
+  /// No description provided for @linkTargetToAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Target to Assign:'**
+  String get linkTargetToAssign;
+
+  /// No description provided for @linkImpactSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Impact Summary'**
+  String get linkImpactSummary;
+
+  /// No description provided for @linkMatchingTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching Transactions:'**
+  String get linkMatchingTransactions;
+
+  /// No description provided for @linkMatchingRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching Recurring Transactions:'**
+  String get linkMatchingRecurring;
+
+  /// No description provided for @linkRecurringDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'0 (disabled)'**
+  String get linkRecurringDisabled;
+
+  /// No description provided for @linkApplyToRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to recurring transactions / subscriptions'**
+  String get linkApplyToRecurring;
+
+  /// No description provided for @linkEntityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link {type}: \"{name}\"'**
+  String linkEntityTitle(String name, String type);
+
+  /// No description provided for @linkAutoAssignTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Link / Auto-Assign...'**
+  String get linkAutoAssignTooltip;
+
+  /// No description provided for @personNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Alex, Sam, Leo'**
+  String get personNameHint;
+
+  /// No description provided for @customSplitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Split: {name}'**
+  String customSplitTitle(String name);
+
+  /// No description provided for @resetEqualSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Equal Split'**
+  String get resetEqualSplit;
+
+  /// No description provided for @saveSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Split'**
+  String get saveSplit;
+
+  /// No description provided for @filterChipAccountPayee.
+  ///
+  /// In en, this message translates to:
+  /// **'Account/Payee: {value}'**
+  String filterChipAccountPayee(String value);
+
+  /// No description provided for @filterChipSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search: \"{query}\"'**
+  String filterChipSearch(String query);
+
+  /// No description provided for @filterChipType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type: {type}'**
+  String filterChipType(String type);
+
+  /// No description provided for @chartMarkerEndOfMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'EOM'**
+  String get chartMarkerEndOfMonth;
+
+  /// No description provided for @chartMarkerEndOfNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'EOM+1'**
+  String get chartMarkerEndOfNextMonth;
+
+  /// No description provided for @chartMarkerEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'END'**
+  String get chartMarkerEnd;
+
+  /// No description provided for @searchHintAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by account name, type, role, IBAN, or number.'**
+  String get searchHintAccounts;
+
+  /// No description provided for @searchHintTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by description, account, category, tag, or note.'**
+  String get searchHintTransactions;
+
+  /// No description provided for @fileTypeBankExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank export'**
+  String get fileTypeBankExport;
+
+  /// No description provided for @fileTypeImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get fileTypeImages;
+
+  /// No description provided for @historyDetailSubscriptionDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted subscription \"{name}\"'**
+  String historyDetailSubscriptionDeleted(String name);
+
+  /// No description provided for @historyDetailSubscriptionCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created subscription \"{name}\"'**
+  String historyDetailSubscriptionCreated(String name);
+
+  /// No description provided for @historyDetailSubscriptionUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated subscription \"{name}\"'**
+  String historyDetailSubscriptionUpdated(String name);
+
+  /// No description provided for @historyDetailRecurrenceDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted recurring transaction \"{name}\"'**
+  String historyDetailRecurrenceDeleted(String name);
+
+  /// No description provided for @historyDetailRecurrenceCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created recurring transaction \"{name}\"'**
+  String historyDetailRecurrenceCreated(String name);
+
+  /// No description provided for @historyDetailRecurrenceUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated recurring transaction \"{name}\"'**
+  String historyDetailRecurrenceUpdated(String name);
+
+  /// No description provided for @historyDetailAccountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted account \"{name}\"'**
+  String historyDetailAccountDeleted(String name);
+
+  /// No description provided for @historyDetailAccountCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created account \"{name}\"'**
+  String historyDetailAccountCreated(String name);
+
+  /// No description provided for @historyDetailAccountRenamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Account name: {from} -> {to}'**
+  String historyDetailAccountRenamed(String from, String to);
+
+  /// No description provided for @historyDetailBudgetDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted budget \"{name}\"'**
+  String historyDetailBudgetDeleted(String name);
+
+  /// No description provided for @historyDetailBudgetCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created budget \"{name}\"'**
+  String historyDetailBudgetCreated(String name);
+
+  /// No description provided for @historyDetailBudgetUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated budget \"{name}\"'**
+  String historyDetailBudgetUpdated(String name);
+
+  /// No description provided for @historyDetailLiabilityDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted liability \"{name}\"'**
+  String historyDetailLiabilityDeleted(String name);
+
+  /// No description provided for @historyDetailLiabilityCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created liability \"{name}\"'**
+  String historyDetailLiabilityCreated(String name);
+
+  /// No description provided for @historyDetailPiggyBankCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created piggy bank \"{name}\"'**
+  String historyDetailPiggyBankCreated(String name);
+
+  /// No description provided for @historyDetailPiggyBankUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated piggy bank \"{name}\"'**
+  String historyDetailPiggyBankUpdated(String name);
+
+  /// No description provided for @historyDetailPiggyBankDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted piggy bank \"{name}\"'**
+  String historyDetailPiggyBankDeleted(String name);
+
+  /// No description provided for @historyDetailTransactionCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created transaction \"{description}\"'**
+  String historyDetailTransactionCreated(String description);
+
+  /// No description provided for @historyDetailTransactionUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated transaction \"{description}\"'**
+  String historyDetailTransactionUpdated(String description);
+
+  /// No description provided for @historyDetailTransactionDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted transaction \"{description}\"'**
+  String historyDetailTransactionDeleted(String description);
+
+  /// No description provided for @historyDetailReconciled.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconciled \"{description}\"'**
+  String historyDetailReconciled(String description);
+
+  /// No description provided for @historyDetailUnreconciled.
+  ///
+  /// In en, this message translates to:
+  /// **'Unreconciled \"{description}\"'**
+  String historyDetailUnreconciled(String description);
+
+  /// No description provided for @historyDetailProjectionMargin.
+  ///
+  /// In en, this message translates to:
+  /// **'Projection margin: {from} -> {to}'**
+  String historyDetailProjectionMargin(String from, String to);
+
+  /// No description provided for @historyDetailProjectionHorizon.
+  ///
+  /// In en, this message translates to:
+  /// **'Projection horizon: {from} -> {to}'**
+  String historyDetailProjectionHorizon(String from, String to);
+
+  /// No description provided for @historyDetailProjectionInclusion.
+  ///
+  /// In en, this message translates to:
+  /// **'Projection inclusion options updated'**
+  String get historyDetailProjectionInclusion;
+
+  /// No description provided for @historyDetailLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language: {from} -> {to}'**
+  String historyDetailLanguage(String from, String to);
+
+  /// No description provided for @historyDetailFunMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Fun mode: {from} -> {to}'**
+  String historyDetailFunMode(String from, String to);
+
+  /// No description provided for @historyDetailTransactionPageSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction page size: {from} -> {to}'**
+  String historyDetailTransactionPageSize(String from, String to);
+
+  /// No description provided for @historyDetailThemeMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme mode: {from} -> {to}'**
+  String historyDetailThemeMode(String from, String to);
+
+  /// No description provided for @historyDetailThemePalette.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme palette: {from} -> {to}'**
+  String historyDetailThemePalette(String from, String to);
+
+  /// No description provided for @historyDetailThemeAccent.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme accent: {from} -> {to}'**
+  String historyDetailThemeAccent(String from, String to);
+
+  /// No description provided for @historyRevertedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverted: {text}'**
+  String historyRevertedText(String text);
+
+  /// No description provided for @searchHintBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by budget name or category.'**
+  String get searchHintBudgets;
+
+  /// No description provided for @searchHintSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by subscription name or category.'**
+  String get searchHintSubscriptions;
+
+  /// No description provided for @searchHintPiggyBanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by piggy bank name.'**
+  String get searchHintPiggyBanks;
+
+  /// No description provided for @deletePayeeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Payee'**
+  String get deletePayeeTitle;
+
+  /// No description provided for @editPayeeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Payee'**
+  String get editPayeeTitle;
+
+  /// No description provided for @accountMismatchLiability.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is a Liability in Firefly III. To classify it as an Asset or Investment account, please change the account type.'**
+  String get accountMismatchLiability;
+
+  /// No description provided for @accountMismatchAsset.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is an Asset in Firefly III. To classify it as a Loan (liability), please change the account type.'**
+  String get accountMismatchAsset;
+
+  /// No description provided for @accountTabBasic.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic'**
+  String get accountTabBasic;
+
+  /// No description provided for @accountTabBanking.
+  ///
+  /// In en, this message translates to:
+  /// **'Banking'**
+  String get accountTabBanking;
+
+  /// No description provided for @accountTabSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get accountTabSettings;
+
+  /// No description provided for @openingDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Date'**
+  String get openingDateLabel;
+
+  /// No description provided for @noPeopleConfiguredYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No people configured yet. Add people in Settings → People & Ownership.'**
+  String get noPeopleConfiguredYet;
+
+  /// No description provided for @failedToApplyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to apply link: {error}'**
+  String failedToApplyLink(String error);
+
+  /// No description provided for @activeFiltersLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Filters:'**
+  String get activeFiltersLabel;
+
+  /// No description provided for @filterChipReconciled.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconciled: {value}'**
+  String filterChipReconciled(String value);
+
+  /// No description provided for @undoRepeatingMoreLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Not undone: this repeating transaction has more lines than the entry kept, and undoing it would delete them.'**
+  String get undoRepeatingMoreLines;
+
+  /// No description provided for @undoAccountHoldsTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'The account holds transactions, and deleting it would delete them too. Delete it from its own page if that is what you want.'**
+  String get undoAccountHoldsTransactions;
+
+  /// No description provided for @undoCannotEmptyFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Not undone: Firefly III cannot empty {fields} through its API. Remove it in Firefly III itself.'**
+  String undoCannotEmptyFields(String fields);
+
+  /// No description provided for @noPayeesCreateFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'No payees found. Create your first payee!'**
+  String get noPayeesCreateFirst;
+
+  /// No description provided for @noPayeesMatching.
+  ///
+  /// In en, this message translates to:
+  /// **'No payees matching \"{query}\".'**
+  String noPayeesMatching(String query);
+
+  /// No description provided for @newCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New Category'**
+  String get newCategoryLabel;
+
+  /// No description provided for @newTagLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New Tag'**
+  String get newTagLabel;
+
+  /// No description provided for @noCategoriesCreateFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories found. Create your first category!'**
+  String get noCategoriesCreateFirst;
+
+  /// No description provided for @noCategoriesMatching.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories matching \"{query}\".'**
+  String noCategoriesMatching(String query);
+
+  /// No description provided for @noTagsCreateFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags found. Create your first tag!'**
+  String get noTagsCreateFirst;
+
+  /// No description provided for @noTagsMatching.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags matching \"{query}\".'**
+  String noTagsMatching(String query);
+
+  /// No description provided for @noPiggyBanksMatching.
+  ///
+  /// In en, this message translates to:
+  /// **'No piggy banks matching \"{query}\".'**
+  String noPiggyBanksMatching(String query);
+
+  /// No description provided for @failedToDeletePayee.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to delete payee: {error}'**
+  String failedToDeletePayee(String error);
+
+  /// No description provided for @confirmUnreconcileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to mark this transaction as unreconciled?'**
+  String get confirmUnreconcileBody;
+
+  /// No description provided for @confirmReconcileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to mark this transaction as reconciled?'**
+  String get confirmReconcileBody;
+
+  /// No description provided for @loadMcpKeysFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading MCP agent keys failed: {error}'**
+  String loadMcpKeysFailed(String error);
+
+  /// No description provided for @inactiveShownStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive: Shown'**
+  String get inactiveShownStatus;
+
+  /// No description provided for @inactiveHiddenStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive: Hidden'**
+  String get inactiveHiddenStatus;
+
+  /// No description provided for @ownerSharePercentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Set percentage share for each owner (Total must equal 100%):'**
+  String get ownerSharePercentHint;
+
+  /// No description provided for @writeAheadResultFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Write-ahead created {created}, failed {failed}'**
+  String writeAheadResultFailed(String created, String failed);
+
+  /// No description provided for @passwordChangeEndsKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing it also ends the agent keys made under the old password.'**
+  String get passwordChangeEndsKeys;
+
+  /// No description provided for @mcpKeyIssuedBodyServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this to the server as a bearer token. The details below have it filled in. You can reopen it later from this list.'**
+  String get mcpKeyIssuedBodyServer;
+
+  /// No description provided for @mcpServerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This server answers agents itself, so it works from a browser too.'**
+  String get mcpServerHint;
+
+  /// No description provided for @undoPartlyRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'The account is back, but {count} of the rows that went with it are not. Revert this entry in the history to try those again. Firefly III said: {error}'**
+  String undoPartlyRestored(int count, String error);
+
+  /// No description provided for @undoFilesNotRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'The transaction is back, but {count} of its files were refused. Firefly III said: {error}'**
+  String undoFilesNotRestored(int count, String error);
 }
 
 class _AppLocalizationsDelegate

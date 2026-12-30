@@ -12,6 +12,7 @@ class FakeFireflyService implements FireflyService {
     this.piggyBanks = const [],
     this.piggyBankEvents = const {},
     this.currencies = const [],
+    this.attachments = const [],
     this.categories = const [],
     this.tags = const [],
     this.transactionPages = const {},
@@ -38,6 +39,7 @@ class FakeFireflyService implements FireflyService {
   final List<PiggyBank> piggyBanks;
   final Map<String, List<PiggyBankEvent>> piggyBankEvents;
   final List<FireflyCurrency> currencies;
+  final List<Attachment> attachments;
   final Map<int, TransactionPageResult> transactionPages;
   final Map<String, Map<int, TransactionPageResult>> accountTransactionPages;
   final Map<String, List<Transaction>> budgetTransactions;
@@ -264,8 +266,15 @@ class FakeFireflyService implements FireflyService {
     String accountId, {
     DateTime? start,
     DateTime? end,
+    String? type,
   }) async {
     _maybeThrow();
+    if (type != null) {
+      return [
+        for (final transaction in transactions)
+          if (transaction.type == type) transaction,
+      ];
+    }
     return accountTransactionPages[accountId]?.values
             .expand((p) => p.transactions)
             .toList() ??
@@ -600,6 +609,46 @@ class FakeFireflyService implements FireflyService {
     _maybeThrow();
     return bills;
   }
+
+  /// Files put on rows through this service, as `type/id/filename`.
+  final createdAttachments = <String>[];
+
+  @override
+  Future<List<Attachment>> getAttachments() async => attachments;
+
+  @override
+  Future<List<Attachment>> getTransactionAttachments(
+    String transactionId,
+  ) async {
+    final lines = {
+      for (final transaction in transactions)
+        if (transaction.id == transactionId)
+          for (final leg in transaction.resolvedSplits()) leg.journalId,
+    };
+    return [
+      for (final attachment in attachments)
+        if (lines.contains(attachment.ownerId)) attachment,
+    ];
+  }
+
+  @override
+  Future<List<int>> downloadAttachment(String attachmentId) async => [
+    ...attachmentId.codeUnits,
+  ];
+
+  @override
+  Future<String> createAttachment(
+    Attachment attachment,
+    List<int> bytes,
+  ) async {
+    createdAttachments.add(
+      '${attachment.ownerType}/${attachment.ownerId}/${attachment.filename}',
+    );
+    return 'new-${attachment.id}';
+  }
+
+  @override
+  Future<void> deleteAttachment(String attachmentId) async {}
 
   @override
   Future<List<FireflyCurrency>> getCurrencies() async {

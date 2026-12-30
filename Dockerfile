@@ -43,13 +43,15 @@ RUN find build/web -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.wasm' -o
 # Pinned for the same reason, and to the Dart the pinned Flutter carries.
 FROM dart:3.14 AS server-build
 WORKDIR /app
-# app_backend depends on the engine by path, so ../engine has to exist before
-# pub can resolve anything at all. Manifests first, both packages, so a change
+# app_backend depends on the engine and mcp by path, so both have to exist before
+# pub can resolve anything at all. Manifests first, all packages, so a change
 # to source alone does not re-resolve the world.
 COPY packages/engine/pubspec.yaml packages/engine/pubspec.lock /engine/
+COPY packages/mcp/pubspec.yaml packages/mcp/pubspec.lock /mcp/
 COPY packages/app_backend/pubspec.yaml packages/app_backend/pubspec.lock ./
 RUN dart pub get
 COPY packages/engine/ /engine/
+COPY packages/mcp/ /mcp/
 COPY packages/app_backend/ ./
 RUN dart pub get && dart compile exe bin/fireraccoon_server.dart -o /app/fireraccoon_server
 

@@ -32,6 +32,19 @@ class RemoteBackupStore implements BackupStore {
     '${fileName.split('/').map(Uri.encodeComponent).join('/')}',
   );
 
+  /// What the server said was wrong, or the bare status when it said nothing.
+  static String _reason(http.Response response) {
+    try {
+      final body = jsonDecode(utf8.decode(response.bodyBytes));
+      if (body is Map && body['error'] is String) {
+        return body['error'] as String;
+      }
+    } on FormatException {
+      // A proxy in between answers in HTML.
+    }
+    return 'HTTP ${response.statusCode}';
+  }
+
   @override
   Future<void> put(String backupId, String fileName, List<int> bytes) async {
     final response = await _client.put(
@@ -41,7 +54,7 @@ class RemoteBackupStore implements BackupStore {
     );
     if (response.statusCode != 200 && response.statusCode != 201) {
       throw StateError(
-        'Failed to store $backupId/$fileName: HTTP ${response.statusCode}',
+        'Failed to store $backupId/$fileName: ${_reason(response)}',
       );
     }
   }
@@ -82,9 +95,7 @@ class RemoteBackupStore implements BackupStore {
       headers: headers,
     );
     if (response.statusCode != 200 && response.statusCode != 204) {
-      throw StateError(
-        'Failed to delete $backupId: HTTP ${response.statusCode}',
-      );
+      throw StateError('Failed to delete $backupId: ${_reason(response)}');
     }
   }
 }

@@ -547,7 +547,11 @@ class _BackupTile extends ConsumerWidget {
     if (confirmed != true) return;
 
     try {
-      final outcomes = await notifier.applyRestore(plan, password: password);
+      final outcomes = await notifier.applyRestore(
+        plan,
+        backupId: manifest.id,
+        password: password,
+      );
       final failed = outcomes.where((outcome) => !outcome.applied).length;
       if (!context.mounted) return;
       showInfoToast(

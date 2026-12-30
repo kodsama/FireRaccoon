@@ -135,7 +135,7 @@ class _PiggyBanksScreenState extends ConsumerState<PiggyBanksScreen> {
                       child: Text(
                         searchQuery.isEmpty
                             ? l10n.noPiggyBanksFound
-                            : 'No piggy banks matching "$searchQuery".',
+                            : l10n.noPiggyBanksMatching(searchQuery),
                         style: TextStyle(color: colors.text3, fontSize: 14),
                       ),
                     ),
@@ -267,8 +267,8 @@ Future<void> moveJarMoney(
     container
         .read(undoHistoryProvider.notifier)
         .record(
-          title: 'Piggy bank updated',
-          details: 'Updated piggy bank "${piggyBank.name}"',
+          title: container.l10n.undoActionTypePiggyBankUpdate,
+          details: container.l10n.historyDetailPiggyBankUpdated(piggyBank.name),
           type: UndoActionType.piggyBankUpdate,
           undoPayload: {
             ...payload,
@@ -308,8 +308,8 @@ Future<void> deleteJar(
     container
         .read(undoHistoryProvider.notifier)
         .record(
-          title: 'Piggy bank deleted',
-          details: 'Deleted piggy bank "${piggyBank.name}"',
+          title: container.l10n.undoActionTypePiggyBankDelete,
+          details: container.l10n.historyDetailPiggyBankDeleted(piggyBank.name),
           type: UndoActionType.piggyBankDelete,
           undoPayload: {
             'name': piggyBank.name,

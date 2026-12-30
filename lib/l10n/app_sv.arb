@@ -11,11 +11,11 @@
   "navBudgets": "Budgetar",
   "navPayees": "Betalningsmottagare",
   "navCategoriesTags": "Kategorier och taggar",
-  "navSubscriptions": "Subscriptions & Recurring",
-  "navPiggyBanks": "Piggy banks",
-  "navLiabilities": "Liabilities",
+  "navSubscriptions": "Abonnemang och återkommande",
+  "navPiggyBanks": "Spargrisar",
+  "navLiabilities": "Skulder",
   "navProjection": "Prognos",
-  "navPrognosis": "Prognosis",
+  "navPrognosis": "Prognos",
   "navSettings": "Inställningar",
   "netWorth": "Nettoförmögenhet",
   "search": "Sök...",
@@ -203,10 +203,10 @@
   "navAccountsRaccoon": "Gömmor",
   "navTransactionsRaccoon": "Kupploggen",
   "navBudgetsRaccoon": "Bytplans",
-  "navSubscriptionsRaccoon": "Recurring Raids",
-  "navPiggyBanksRaccoon": "Mini Stashes",
+  "navSubscriptionsRaccoon": "Återkommande räder",
+  "navPiggyBanksRaccoon": "Smågömmor",
   "navProjectionRaccoon": "Kristallbyte",
-  "navPrognosisRaccoon": "Month-end loot",
+  "navPrognosisRaccoon": "Månadens byte",
   "navSettingsRaccoon": "Unkregler",
   "netWorthRaccoon": "Totalt byte",
   "searchRaccoon": "Sniffa…",
@@ -285,10 +285,10 @@
   "destinationAccountRaccoon": "Till gömma",
   "totalSpentPeriodRaccoon": "Totalt bränt under perioden",
   "totalIncomePeriodRaccoon": "Totalt snott under perioden",
-  "totalTransferredPeriodRaccoon": "Total shuffled this period",
-  "newAccount": "New Account",
-  "newLiability": "New Liability",
-  "newExpense": "New Expense",
+  "totalTransferredPeriodRaccoon": "Totalt flyttat denna period",
+  "newAccount": "Nytt konto",
+  "newLiability": "Ny skuld",
+  "newExpense": "Ny utgift",
   "newAccountRaccoon": "Ny gömma",
   "newLiabilityRaccoon": "Ny skuld",
   "newExpenseRaccoon": "Planera en bränning",
@@ -355,12 +355,12 @@
   "yourAccounts": "Dina konton",
   "budgetsAtGlance": "Budgetar i korthet",
   "viewAllAccounts": "Visa alla konton",
-  "ninetyDayOutlook": "90-day outlook",
-  "whatIsComing": "What's coming",
-  "nothingScheduledAhead": "Nothing scheduled in the next month",
-  "budgetsInANutshell": "Budgets in a nutshell",
-  "budgetsNoneSet": "No budget amounts set",
-  "outlookDeltaFromToday": "{amount} from today",
+  "ninetyDayOutlook": "Utsikt 90 dagar",
+  "whatIsComing": "Vad som väntar",
+  "nothingScheduledAhead": "Inget planerat den närmaste månaden",
+  "budgetsInANutshell": "Budgetar i korthet",
+  "budgetsNoneSet": "Inga budgetbelopp angivna",
+  "outlookDeltaFromToday": "{amount} från idag",
   "@outlookDeltaFromToday": {
     "placeholders": {
       "amount": {
@@ -368,7 +368,7 @@
       }
     }
   },
-  "outlookLowOn": "Low {amount} on {date}",
+  "outlookLowOn": "Lägst {amount} den {date}",
   "@outlookLowOn": {
     "placeholders": {
       "amount": {
@@ -379,7 +379,7 @@
       }
     }
   },
-  "outlookNegativeFrom": "Below zero from {date}",
+  "outlookNegativeFrom": "Under noll från {date}",
   "@outlookNegativeFrom": {
     "placeholders": {
       "date": {
@@ -387,7 +387,7 @@
       }
     }
   },
-  "budgetsWithinCount": "{within} of {total} within budget",
+  "budgetsWithinCount": "{within} av {total} inom budget",
   "@budgetsWithinCount": {
     "placeholders": {
       "within": {
@@ -398,7 +398,7 @@
       }
     }
   },
-  "budgetsAheadOfPace": "{amount} ahead of the month",
+  "budgetsAheadOfPace": "{amount} före månadens takt",
   "@budgetsAheadOfPace": {
     "placeholders": {
       "amount": {
@@ -406,7 +406,7 @@
       }
     }
   },
-  "budgetsWithinPace": "{amount} in hand for the month",
+  "budgetsWithinPace": "{amount} kvar för månaden",
   "@budgetsWithinPace": {
     "placeholders": {
       "amount": {
@@ -435,9 +435,9 @@
   },
   "prognosisLowBalanceWarning": "Prognostiserat saldo kan bli negativt",
   "prognosisDebtWarning": "Prognostiserad skuld kan öka",
-  "openPrognosis": "Open prognosis",
-  "prognosisMarginLabel": "Margin of error",
-  "prognosisMarginDetail": "±{percent}% uncertainty on amounts",
+  "openPrognosis": "Öppna prognosen",
+  "prognosisMarginLabel": "Felmarginal",
+  "prognosisMarginDetail": "±{percent} % osäkerhet på beloppen",
   "@prognosisMarginDetail": {
     "placeholders": {
       "percent": {
@@ -445,34 +445,34 @@
       }
     }
   },
-  "prognosisIncludeScheduled": "Scheduled transactions",
-  "prognosisIncludeRecurring": "Recurring transactions",
-  "prognosisIncludeBills": "Subscriptions",
-  "prognosisIncludeIncome": "Income",
-  "prognosisIncludeExpenses": "Expenses",
-  "prognosisIncludeTransfers": "Transfers",
+  "prognosisIncludeScheduled": "Planerade transaktioner",
+  "prognosisIncludeRecurring": "Återkommande transaktioner",
+  "prognosisIncludeBills": "Abonnemang",
+  "prognosisIncludeIncome": "Inkomster",
+  "prognosisIncludeExpenses": "Utgifter",
+  "prognosisIncludeTransfers": "Överföringar",
   "prognosisIncludeCreditCards": "Kreditkort",
-  "prognosisEndOfNextMonth": "End of next month",
-  "prognosisMinBalance": "Min prognosis",
-  "prognosisMaxBalance": "Max prognosis",
-  "prognosisExpectedBalance": "Expected",
-  "prognosisSelectAccount": "Account",
-  "prognosisBandLegend": "Shaded band shows min–max range; line is expected",
-  "prognosisSummaryHint": "Month-end balances from current balances, scheduled transactions, recurring items, and bills",
-  "prognosisHorizonLabel": "Horizon",
-  "prognosisHorizonTwoWeeks": "2 weeks",
-  "prognosisHorizonEndOfMonth": "End of month",
-  "prognosisHorizonMidNextMonth": "Mid next month",
-  "prognosisHorizonEndOfNextMonth": "Next month",
-  "prognosisHorizonTwoMonths": "2 months",
-  "prognosisHorizonThreeMonths": "3 months",
-  "prognosisHorizonSixMonths": "6 months",
-  "prognosisHorizonOneYear": "1 year",
-  "prognosisHorizonThreeYears": "3 years",
-  "prognosisHorizonFiveYears": "5 years",
-  "prognosisHorizonTenYears": "10 years",
-  "prognosisHorizonCustomDate": "Pick a date",
-  "prognosisHorizonUntil": "Until {date}",
+  "prognosisEndOfNextMonth": "Slutet av nästa månad",
+  "prognosisMinBalance": "Lägsta prognos",
+  "prognosisMaxBalance": "Högsta prognos",
+  "prognosisExpectedBalance": "Väntat",
+  "prognosisSelectAccount": "Konto",
+  "prognosisBandLegend": "Det skuggade bandet visar lägsta till högsta; linjen är det väntade",
+  "prognosisSummaryHint": "Saldon vid månadsslut utifrån nuvarande saldon, planerade transaktioner, återkommande poster och räkningar",
+  "prognosisHorizonLabel": "Tidshorisont",
+  "prognosisHorizonTwoWeeks": "2 veckor",
+  "prognosisHorizonEndOfMonth": "Månadens slut",
+  "prognosisHorizonMidNextMonth": "Mitten av nästa månad",
+  "prognosisHorizonEndOfNextMonth": "Nästa månad",
+  "prognosisHorizonTwoMonths": "2 månader",
+  "prognosisHorizonThreeMonths": "3 månader",
+  "prognosisHorizonSixMonths": "6 månader",
+  "prognosisHorizonOneYear": "1 år",
+  "prognosisHorizonThreeYears": "3 år",
+  "prognosisHorizonFiveYears": "5 år",
+  "prognosisHorizonTenYears": "10 år",
+  "prognosisHorizonCustomDate": "Välj ett datum",
+  "prognosisHorizonUntil": "Till {date}",
   "@prognosisHorizonUntil": {
     "placeholders": {
       "date": {
@@ -480,10 +480,10 @@
       }
     }
   },
-  "prognosisMilestoneThreeMonths": "End of 3 months",
-  "prognosisMilestoneSixMonths": "End of 6 months",
-  "prognosisMilestoneOneYear": "End of 1 year",
-  "prognosisIncludeSources": "Include in forecast",
+  "prognosisMilestoneThreeMonths": "Efter 3 månader",
+  "prognosisMilestoneSixMonths": "Efter 6 månader",
+  "prognosisMilestoneOneYear": "Efter 1 år",
+  "prognosisIncludeSources": "Ta med i prognosen",
   "prognosisIncludeLiabilities": "Lån och skulder",
   "prognosisCountsLine": "Räknar med: {items}.",
   "@prognosisCountsLine": {
@@ -502,7 +502,7 @@
     }
   },
   "prognosisChangeSources": "Ändra vad som räknas",
-  "prognosisNegativeOn": "Negative on {date}",
+  "prognosisNegativeOn": "Negativt den {date}",
   "@prognosisNegativeOn": {
     "placeholders": {
       "date": {
@@ -510,7 +510,7 @@
       }
     }
   },
-  "prognosisCurrentBalance": "Current balance",
+  "prognosisCurrentBalance": "Nuvarande saldo",
   "aheadTitle": "Framöver",
   "aheadCushionTitle": "Din buffert",
   "aheadCushionHint": "Saldot du aldrig vill hamna under.",
@@ -531,7 +531,7 @@
   "aheadCushionField": "Buffert",
   "prognosisLowestPoint": "Lägsta punkt",
   "prognosisWhereItEnds": "Slutsaldo",
-  "prognosisPredictedBalances": "Predicted balances",
+  "prognosisPredictedBalances": "Förväntade saldon",
   "noChangeVsLastMonth": "Ingen förändring jämfört med förra månaden",
   "newActivityThisMonth": "Ny aktivitet denna månad",
   "percentVsLastMonth": "{arrow}{percent} % jämfört med förra månaden",
@@ -866,12 +866,12 @@
     }
   },
   "budgetsTitle": "Budgetar",
-  "subscriptionsTitle": "Subscriptions & Recurring",
-  "newSubscription": "New Subscription",
-  "createSubscription": "Create Subscription",
-  "editSubscription": "Edit Subscription",
-  "subscriptionCreated": "Subscription created.",
-  "subscriptionDeleted": "Subscription \"{name}\" deleted.",
+  "subscriptionsTitle": "Abonnemang och återkommande",
+  "newSubscription": "Nytt abonnemang",
+  "createSubscription": "Skapa abonnemang",
+  "editSubscription": "Redigera abonnemang",
+  "subscriptionCreated": "Abonnemanget har skapats.",
+  "subscriptionDeleted": "Abonnemanget \"{name}\" har tagits bort.",
   "@subscriptionDeleted": {
     "placeholders": {
       "name": {
@@ -879,7 +879,7 @@
       }
     }
   },
-  "failedToCreateSubscription": "Failed to create subscription: {error}",
+  "failedToCreateSubscription": "Det gick inte att skapa abonnemanget: {error}",
   "@failedToCreateSubscription": {
     "placeholders": {
       "error": {
@@ -887,7 +887,7 @@
       }
     }
   },
-  "failedToUpdateSubscription": "Failed to update subscription: {error}",
+  "failedToUpdateSubscription": "Det gick inte att uppdatera abonnemanget: {error}",
   "@failedToUpdateSubscription": {
     "placeholders": {
       "error": {
@@ -895,7 +895,7 @@
       }
     }
   },
-  "failedToDeleteSubscription": "Failed to delete subscription: {error}",
+  "failedToDeleteSubscription": "Det gick inte att ta bort abonnemanget: {error}",
   "@failedToDeleteSubscription": {
     "placeholders": {
       "error": {
@@ -903,8 +903,8 @@
       }
     }
   },
-  "deleteSubscription": "Delete Subscription",
-  "deleteSubscriptionConfirmBody": "Are you sure you want to delete the subscription \"{name}\"? This action cannot be undone.",
+  "deleteSubscription": "Ta bort abonnemang",
+  "deleteSubscriptionConfirmBody": "Ta bort abonnemanget \"{name}\"? Du kan ångra det från historiken.",
   "@deleteSubscriptionConfirmBody": {
     "placeholders": {
       "name": {
@@ -912,14 +912,14 @@
       }
     }
   },
-  "noSubscriptionsFound": "No subscriptions found.",
-  "subscriptionInactive": "Inactive",
-  "subscriptionActive": "Active",
-  "mandatoryFields": "Mandatory fields",
-  "optionalFields": "Optional fields",
-  "minimumAmount": "Minimum amount",
-  "maximumAmount": "Maximum amount",
-  "startDate": "Start date",
+  "noSubscriptionsFound": "Inga abonnemang hittades.",
+  "subscriptionInactive": "Inaktivt",
+  "subscriptionActive": "Aktivt",
+  "mandatoryFields": "Obligatoriska fält",
+  "optionalFields": "Valfria fält",
+  "minimumAmount": "Lägsta belopp",
+  "maximumAmount": "Högsta belopp",
+  "startDate": "Startdatum",
   "nextPayment": "Nästa betalning",
   "payeeSortLabel": "Sortera",
   "payeeSortSpent": "Mest spenderat",
@@ -939,20 +939,20 @@
   "subscriptionsActiveCount": "{count, plural, =1{1 prenumeration} other{{count} prenumerationer}}",
   "subscriptionsCalendarTitle": "{month}, dag för dag",
   "subscriptionsCalendarLegend": "Pengar ut",
-  "repeats": "Repeats",
-  "skip": "Skip",
-  "skipHelp": "Use skip to create bi-monthly (skip = 1) or other custom intervals.",
-  "endDate": "End date",
-  "endDateHelp": "Optional. The subscription is expected to end on this date.",
-  "extensionDate": "Extension date",
-  "extensionDateHelp": "Optional. The subscription must be extended (or cancelled) on or before this date.",
-  "group": "Group",
-  "notesMarkdownHint": "This field supports Markdown.",
-  "repeatWeekly": "Weekly",
-  "repeatMonthly": "Monthly",
-  "repeatQuarterly": "Quarterly",
-  "repeatHalfYear": "Half-year",
-  "repeatYearly": "Yearly",
+  "repeats": "Upprepas",
+  "skip": "Hoppa över",
+  "skipHelp": "Hoppa över perioder för varannan månad (hoppa över = 1) eller andra egna intervall.",
+  "endDate": "Slutdatum",
+  "endDateHelp": "Valfritt. Abonnemanget väntas sluta detta datum.",
+  "extensionDate": "Förlängningsdatum",
+  "extensionDateHelp": "Valfritt. Abonnemanget måste förlängas (eller sägas upp) senast detta datum.",
+  "group": "Grupp",
+  "notesMarkdownHint": "Fältet stöder Markdown.",
+  "repeatWeekly": "Varje vecka",
+  "repeatMonthly": "Varje månad",
+  "repeatQuarterly": "Varje kvartal",
+  "repeatHalfYear": "Varje halvår",
+  "repeatYearly": "Varje år",
   "subscriptionAmountRange": "{min} – {max}",
   "@subscriptionAmountRange": {
     "placeholders": {
@@ -964,10 +964,10 @@
       }
     }
   },
-  "tabSubscriptions": "Subscriptions",
-  "tabRecurringTransactions": "Recurring transactions",
-  "badgeSubscription": "Subscription",
-  "badgeRecurringTransaction": "Recurring transaction",
+  "tabSubscriptions": "Abonnemang",
+  "tabRecurringTransactions": "Återkommande transaktioner",
+  "badgeSubscription": "Abonnemang",
+  "badgeRecurringTransaction": "Återkommande transaktion",
   "subscriptionsShowLabel": "Visa",
   "subscriptionsFilterSubscriptions": "Prenumerationer",
   "subscriptionsFilterRepeating": "Återkommande transaktioner",
@@ -978,14 +978,14 @@
   "recurringTransactionPaused": "Pausad",
   "recurringTransactionPausedMessage": "Återkommande transaktionen \"{name}\" pausad.",
   "recurringTransactionResumedMessage": "Återkommande transaktionen \"{name}\" återupptagen.",
-  "addSubscription": "Subscription",
-  "addRecurringTransaction": "Recurring",
-  "noSubscriptionsOrRecurrencesFound": "No subscriptions or recurring transactions found.",
-  "newRecurringTransaction": "New Recurring Transaction",
-  "createRecurringTransaction": "Create Recurring Transaction",
-  "editRecurringTransaction": "Edit Recurring Transaction",
-  "recurringTransactionCreated": "Recurring transaction created.",
-  "recurringTransactionDeleted": "Recurring transaction \"{name}\" deleted.",
+  "addSubscription": "Abonnemang",
+  "addRecurringTransaction": "Återkommande",
+  "noSubscriptionsOrRecurrencesFound": "Inga abonnemang eller återkommande transaktioner hittades.",
+  "newRecurringTransaction": "Ny återkommande transaktion",
+  "createRecurringTransaction": "Skapa återkommande transaktion",
+  "editRecurringTransaction": "Redigera återkommande transaktion",
+  "recurringTransactionCreated": "Den återkommande transaktionen har skapats.",
+  "recurringTransactionDeleted": "Den återkommande transaktionen \"{name}\" har tagits bort.",
   "@recurringTransactionDeleted": {
     "placeholders": {
       "name": {
@@ -993,7 +993,7 @@
       }
     }
   },
-  "failedToCreateRecurringTransaction": "Failed to create recurring transaction: {error}",
+  "failedToCreateRecurringTransaction": "Det gick inte att skapa den återkommande transaktionen: {error}",
   "@failedToCreateRecurringTransaction": {
     "placeholders": {
       "error": {
@@ -1001,7 +1001,7 @@
       }
     }
   },
-  "failedToUpdateRecurringTransaction": "Failed to update recurring transaction: {error}",
+  "failedToUpdateRecurringTransaction": "Det gick inte att uppdatera den återkommande transaktionen: {error}",
   "@failedToUpdateRecurringTransaction": {
     "placeholders": {
       "error": {
@@ -1009,7 +1009,7 @@
       }
     }
   },
-  "failedToDeleteRecurringTransaction": "Failed to delete recurring transaction: {error}",
+  "failedToDeleteRecurringTransaction": "Det gick inte att ta bort den återkommande transaktionen: {error}",
   "@failedToDeleteRecurringTransaction": {
     "placeholders": {
       "error": {
@@ -1017,8 +1017,8 @@
       }
     }
   },
-  "deleteRecurringTransaction": "Delete Recurring Transaction",
-  "deleteRecurringTransactionConfirmBody": "Are you sure you want to delete the recurring transaction \"{name}\"? This action cannot be undone.",
+  "deleteRecurringTransaction": "Ta bort återkommande transaktion",
+  "deleteRecurringTransactionConfirmBody": "Ta bort den återkommande transaktionen \"{name}\"? Du kan ångra det från historiken.",
   "@deleteRecurringTransactionConfirmBody": {
     "placeholders": {
       "name": {
@@ -1026,33 +1026,33 @@
       }
     }
   },
-  "noRecurringTransactionsFound": "No recurring transactions found.",
-  "recurringTransactionInactive": "Inactive",
-  "mandatoryRecurrenceFields": "Mandatory recurrence information",
-  "optionalRecurrenceFields": "Optional recurrence information",
-  "mandatoryTransactionFields": "Mandatory transaction information",
-  "optionalTransactionFields": "Optional transaction information",
-  "recurrenceTitle": "Title",
-  "firstDate": "First date",
-  "firstDateHelp": "Indicate the first expected recurrence. This must be in the future.",
-  "typeOfRepetition": "Type of repetition",
-  "typeOfRepetitionHelp": "Change the first date to see more options.",
-  "weekendHandling": "Weekend",
-  "weekendCreateAnyway": "Just create the transaction",
-  "weekendSkip": "Do not create a transaction",
-  "weekendPreviousFriday": "Skip to the previous Friday",
-  "weekendNextMonday": "Skip to the next Monday",
-  "weekendHelp": "What should Firefly III do when the recurring transaction falls on a Saturday or Sunday?",
-  "repetitionEnds": "Repetition ends",
-  "repeatForever": "Repeat forever",
-  "repeatUntilDate": "Repeat until date",
-  "repeatCount": "Repeat a fixed number of times",
-  "numberOfRepetitions": "Number of repetitions",
-  "applyRules": "Apply rules",
-  "applyRulesHelp": "Whether to fire rules after creating each transaction.",
-  "recurrenceDescription": "Recurring transaction description",
-  "repeatDaily": "Daily",
-  "repeatNdom": "Monthly on nth weekday",
+  "noRecurringTransactionsFound": "Inga återkommande transaktioner hittades.",
+  "recurringTransactionInactive": "Inaktiv",
+  "mandatoryRecurrenceFields": "Obligatoriska uppgifter om upprepningen",
+  "optionalRecurrenceFields": "Valfria uppgifter om upprepningen",
+  "mandatoryTransactionFields": "Obligatoriska uppgifter om transaktionen",
+  "optionalTransactionFields": "Valfria uppgifter om transaktionen",
+  "recurrenceTitle": "Titel",
+  "firstDate": "Första datum",
+  "firstDateHelp": "Ange den första väntade upprepningen. Den måste ligga i framtiden.",
+  "typeOfRepetition": "Typ av upprepning",
+  "typeOfRepetitionHelp": "Ändra första datum för att se fler alternativ.",
+  "weekendHandling": "Helg",
+  "weekendCreateAnyway": "Skapa transaktionen ändå",
+  "weekendSkip": "Skapa ingen transaktion",
+  "weekendPreviousFriday": "Flytta till föregående fredag",
+  "weekendNextMonday": "Flytta till nästa måndag",
+  "weekendHelp": "Vad ska Firefly III göra när den återkommande transaktionen infaller på en lördag eller söndag?",
+  "repetitionEnds": "Upprepningen slutar",
+  "repeatForever": "Upprepa för alltid",
+  "repeatUntilDate": "Upprepa till ett datum",
+  "repeatCount": "Upprepa ett bestämt antal gånger",
+  "numberOfRepetitions": "Antal upprepningar",
+  "applyRules": "Tillämpa regler",
+  "applyRulesHelp": "Om reglerna ska köras när varje transaktion har skapats.",
+  "recurrenceDescription": "Beskrivning av den återkommande transaktionen",
+  "repeatDaily": "Varje dag",
+  "repeatNdom": "Varje månad på en viss veckodag",
   "recurrenceAmount": "{amount}",
   "@recurrenceAmount": {
     "placeholders": {
@@ -1062,14 +1062,14 @@
     }
   },
   "tooltipOpenSubscriptions": "Öppna återkommande abonnemang och räkningar.",
-  "subscriptionsTitleRaccoon": "Recurring Raids & Schedules",
-  "newSubscriptionRaccoon": "New Recurring Raid",
-  "piggyBanksTitle": "Piggy banks",
-  "newPiggyBank": "New piggy bank",
-  "createPiggyBank": "Create piggy bank",
-  "editPiggyBank": "Edit piggy bank",
-  "piggyBankCreated": "Piggy bank created.",
-  "piggyBankDeleted": "Piggy bank \"{name}\" deleted.",
+  "subscriptionsTitleRaccoon": "Återkommande räder och scheman",
+  "newSubscriptionRaccoon": "Ny återkommande räd",
+  "piggyBanksTitle": "Spargrisar",
+  "newPiggyBank": "Ny spargris",
+  "createPiggyBank": "Skapa spargris",
+  "editPiggyBank": "Redigera spargris",
+  "piggyBankCreated": "Spargrisen har skapats.",
+  "piggyBankDeleted": "Spargrisen \"{name}\" har tagits bort.",
   "@piggyBankDeleted": {
     "placeholders": {
       "name": {
@@ -1077,7 +1077,7 @@
       }
     }
   },
-  "failedToCreatePiggyBank": "Failed to create piggy bank: {error}",
+  "failedToCreatePiggyBank": "Det gick inte att skapa spargrisen: {error}",
   "@failedToCreatePiggyBank": {
     "placeholders": {
       "error": {
@@ -1085,7 +1085,7 @@
       }
     }
   },
-  "failedToUpdatePiggyBank": "Failed to update piggy bank: {error}",
+  "failedToUpdatePiggyBank": "Det gick inte att uppdatera spargrisen: {error}",
   "@failedToUpdatePiggyBank": {
     "placeholders": {
       "error": {
@@ -1093,7 +1093,7 @@
       }
     }
   },
-  "failedToDeletePiggyBank": "Failed to delete piggy bank: {error}",
+  "failedToDeletePiggyBank": "Det gick inte att ta bort spargrisen: {error}",
   "@failedToDeletePiggyBank": {
     "placeholders": {
       "error": {
@@ -1101,8 +1101,8 @@
       }
     }
   },
-  "deletePiggyBank": "Delete piggy bank",
-  "deletePiggyBankConfirmBody": "Are you sure you want to delete the piggy bank \"{name}\"? This action cannot be undone.",
+  "deletePiggyBank": "Ta bort spargris",
+  "deletePiggyBankConfirmBody": "Ta bort spargrisen \"{name}\"? Du kan ångra det från historiken.",
   "@deletePiggyBankConfirmBody": {
     "placeholders": {
       "name": {
@@ -1110,18 +1110,18 @@
       }
     }
   },
-  "noPiggyBanksFound": "No piggy banks found.",
-  "targetAmount": "Target amount",
-  "piggyBankCurrencyHelp": "Piggy banks can only save money in a single currency.",
-  "saveOnAccounts": "Save on account(s)",
-  "piggyBankAccountsHelp": "Only accounts that use the previously selected currency will be accepted.",
-  "targetDate": "Target date",
-  "targetDateHelp": "The date you intend to finish saving money.",
-  "accountGroupDefaultAssets": "Default asset accounts",
-  "accountGroupSavings": "Savings accounts",
-  "accountGroupCash": "Cash wallets",
-  "accountGroupLiabilities": "Liabilities",
-  "selectAtLeastOneAccount": "Select at least one account.",
+  "noPiggyBanksFound": "Inga spargrisar hittades.",
+  "targetAmount": "Målbelopp",
+  "piggyBankCurrencyHelp": "En spargris kan bara spara i en valuta.",
+  "saveOnAccounts": "Spara på konto(n)",
+  "piggyBankAccountsHelp": "Bara konton i den valuta som valts ovan godtas.",
+  "targetDate": "Måldatum",
+  "targetDateHelp": "Datumet då du tänker ha sparat klart.",
+  "accountGroupDefaultAssets": "Vanliga tillgångskonton",
+  "accountGroupSavings": "Sparkonton",
+  "accountGroupCash": "Kontanter",
+  "accountGroupLiabilities": "Skulder",
+  "selectAtLeastOneAccount": "Välj minst ett konto.",
   "piggyBankProgress": "{current} / {target}",
   "jarsSummary": "{saved} undan av {target}, i {count, plural, =1{1 burk} other{{count} burkar}}",
   "jarFull": "Full",
@@ -1155,8 +1155,8 @@
       }
     }
   },
-  "piggyBanksTitleRaccoon": "Mini Stashes",
-  "newPiggyBankRaccoon": "New Mini Stash",
+  "piggyBanksTitleRaccoon": "Smågömmor",
+  "newPiggyBankRaccoon": "Ny smågömma",
   "newBudget": "Ny budget",
   "deleteBudget": "Radera budget",
   "deleteBudgetMessage": "Är du säker på att du vill radera \"{name}\"?",
@@ -1603,7 +1603,7 @@
     }
   },
   "oneTransaction": "1 transaktion",
-  "deleteBudgetConfirmBody": "Är du säker på att du vill radera budgeten \"{name}\"? Detta kan inte ångras.",
+  "deleteBudgetConfirmBody": "Är du säker på att du vill radera budgeten \"{name}\"? Du kan ångra det från historiken.",
   "@deleteBudgetConfirmBody": {
     "placeholders": {
       "name": {
@@ -1620,15 +1620,15 @@
   "totalPeriod": "Totalt denna period",
   "volatilityUncertainty": "Volatilitet / osäkerhet",
   "editTransaction": "Redigera transaktion",
-  "newDeposit": "Create new deposit",
-  "editDeposit": "Edit deposit",
-  "newWithdrawal": "Create new withdrawal",
-  "editWithdrawal": "Edit withdrawal",
-  "newTransfer": "Create new transfer",
-  "editTransfer": "Edit transfer",
-  "revenueAccount": "Revenue account",
-  "assetAccount": "Asset account",
-  "expenseAccount": "Expense account",
+  "newDeposit": "Skapa ny insättning",
+  "editDeposit": "Redigera insättning",
+  "newWithdrawal": "Skapa nytt uttag",
+  "editWithdrawal": "Redigera uttag",
+  "newTransfer": "Skapa ny överföring",
+  "editTransfer": "Redigera överföring",
+  "revenueAccount": "Intäktskonto",
+  "assetAccount": "Tillgångskonto",
+  "expenseAccount": "Utgiftskonto",
   "expenseLabel": "Utgift",
   "tallyIntoJars": "Till burkarna",
   "tallyPaymentCount": "{count, plural, =1{1 betalning} other{{count} betalningar}}",
@@ -1665,8 +1665,8 @@
   "noTransactionsForBudget": "Inga transaktioner för denna budget.",
   "noTransactionsForAccount": "Inga transaktioner för detta konto.",
   "deleteAccount": "Ta bort konto",
-  "deletePayeeConfirmBody": "Ta bort betalningsmottagaren \"{name}\"? Firefly III tar också bort alla transaktioner med mottagaren, och de återkommande transaktioner som använder den. Detta kan inte ångras.",
-  "deleteAccountConfirmBody": "Ta bort kontot \"{name}\"? Firefly III tar också bort alla transaktioner till och från kontot, och de återkommande transaktioner som använder det. Detta kan inte ångras.",
+  "deletePayeeConfirmBody": "Ta bort betalningsmottagaren \"{name}\"? Firefly III tar också bort alla transaktioner med mottagaren, och de återkommande transaktioner som använder den. Du kan ångra det från historiken.",
+  "deleteAccountConfirmBody": "Ta bort kontot \"{name}\"? Firefly III tar också bort alla transaktioner till och från kontot, och de återkommande transaktioner som använder det. Du kan ångra det från historiken.",
   "@deleteAccountConfirmBody": {
     "placeholders": {
       "name": {
@@ -1754,26 +1754,26 @@
   "mcpKeyLastUsedAt": "Senast använd {date}",
   "mcpKeyNeverUsed": "Aldrig använd",
   "mcpKeyOwner": "Agerar som {name} ({role})",
-  "transactionDate": "Date",
-  "moreOptions": "More",
-  "foreignAmountLabel": "Foreign amount",
+  "transactionDate": "Datum",
+  "moreOptions": "Mer",
+  "foreignAmountLabel": "Belopp i utländsk valuta",
   "budgetLabel": "Budget",
   "addedAt": "Tillagd {time}",
   "budgetLeftHelper": "{budget}, {amount} kvar",
   "budgetOverHelper": "{budget}, {amount} över",
   "budgetLeftHint": "{budget} har {amount} kvar för {days, plural, =1{1 dag} other{{days} dagar}}. Det blir ungefär {perDay} per dag.",
-  "piggyBank": "Piggy bank",
-  "noPiggyBank": "(no piggy bank)",
-  "tags": "Tags",
+  "piggyBank": "Spargris",
+  "noPiggyBank": "(ingen spargris)",
+  "tags": "Etiketter",
   "addTag": "Lägg till en tagg",
-  "subscription": "Subscription",
-  "interestDate": "Interest date",
-  "attachments": "Attachments",
-  "notes": "Notes",
-  "none": "(none)",
-  "attachmentsNotSupported": "Attachments are not supported in this app yet.",
-  "deleteTransaction": "Delete Transaction",
-  "deleteTransactionConfirmBody": "Are you sure you want to delete \"{description}\"? This action cannot be undone.",
+  "subscription": "Abonnemang",
+  "interestDate": "Räntedatum",
+  "attachments": "Bilagor",
+  "notes": "Anteckningar",
+  "none": "(ingen)",
+  "attachmentsNotSupported": "Det går inte att lägga till bilagor i appen ännu.",
+  "deleteTransaction": "Ta bort transaktion",
+  "deleteTransactionConfirmBody": "Ta bort \"{description}\"? Du kan ångra det från historiken.",
   "@deleteTransactionConfirmBody": {
     "placeholders": {
       "description": {
@@ -1781,8 +1781,8 @@
       }
     }
   },
-  "transactionDeleted": "Transaction deleted.",
-  "failedToDeleteTransaction": "Failed to delete transaction: {error}",
+  "transactionDeleted": "Transaktionen har tagits bort.",
+  "failedToDeleteTransaction": "Det gick inte att ta bort transaktionen: {error}",
   "@failedToDeleteTransaction": {
     "placeholders": {
       "error": {
@@ -1790,9 +1790,9 @@
       }
     }
   },
-  "transactionSaved": "Transaction saved.",
+  "transactionSaved": "Transaktionen har sparats.",
   "savedButLeftUnreconciled": "Sparad, men det gick inte att stämma av den igen: {error}. Markera avstämd och spara för att slutföra.",
-  "failedToSaveTransaction": "Failed to save transaction: {error}",
+  "failedToSaveTransaction": "Det gick inte att spara transaktionen: {error}",
   "@failedToSaveTransaction": {
     "placeholders": {
       "error": {
@@ -1800,8 +1800,8 @@
       }
     }
   },
-  "transactionDuplicated": "Transaction duplicated.",
-  "failedToDuplicateTransaction": "Failed to duplicate transaction: {error}",
+  "transactionDuplicated": "Transaktionen har kopierats.",
+  "failedToDuplicateTransaction": "Det gick inte att kopiera transaktionen: {error}",
   "@failedToDuplicateTransaction": {
     "placeholders": {
       "error": {
@@ -1809,10 +1809,10 @@
       }
     }
   },
-  "duplicate": "Duplicate",
-  "newTransaction": "New Transaction",
-  "transactionCreated": "Transaction created.",
-  "failedToCreateTransaction": "Failed to create transaction: {error}",
+  "duplicate": "Kopiera",
+  "newTransaction": "Ny transaktion",
+  "transactionCreated": "Transaktionen har skapats.",
+  "failedToCreateTransaction": "Det gick inte att skapa transaktionen: {error}",
   "@failedToCreateTransaction": {
     "placeholders": {
       "error": {
@@ -1820,10 +1820,10 @@
       }
     }
   },
-  "transactionFormIncomplete": "Please fill in description, amount, and both accounts.",
-  "transactionInformation": "Transaction information",
-  "addAnotherSplit": "Add another split",
-  "splitLabel": "Split {number}",
+  "transactionFormIncomplete": "Fyll i beskrivning, belopp och båda kontona.",
+  "transactionInformation": "Uppgifter om transaktionen",
+  "addAnotherSplit": "Lägg till en delpost",
+  "splitLabel": "Delpost {number}",
   "@splitLabel": {
     "placeholders": {
       "number": {
@@ -1831,8 +1831,8 @@
       }
     }
   },
-  "removeSplit": "Remove split",
-  "splitCount": "{count} splits",
+  "removeSplit": "Ta bort delpost",
+  "splitCount": "{count} delposter",
   "@splitCount": {
     "placeholders": {
       "count": {
@@ -1840,7 +1840,7 @@
       }
     }
   },
-  "splitCategoriesCount": "{count} categories",
+  "splitCategoriesCount": "{count} kategorier",
   "@splitCategoriesCount": {
     "placeholders": {
       "count": {
@@ -1850,7 +1850,7 @@
   },
   "splitMainAmount": "Totalt belopp",
   "tooltipSplitMainAmount": "Transaktionens totalsumma. Delbeloppen måste summera till detta innan sparande.",
-  "splitTotalLabel": "Split total: {amount}",
+  "splitTotalLabel": "Delposternas summa: {amount}",
   "@splitTotalLabel": {
     "placeholders": {
       "amount": {
@@ -1858,7 +1858,7 @@
       }
     }
   },
-  "splitRemainder": "Remainder: {amount}",
+  "splitRemainder": "Återstår: {amount}",
   "@splitRemainder": {
     "placeholders": {
       "amount": {
@@ -1866,7 +1866,7 @@
       }
     }
   },
-  "splitsTotalMismatch": "Split amounts must total {expected}.",
+  "splitsTotalMismatch": "Delposterna måste bli {expected} tillsammans.",
   "@splitsTotalMismatch": {
     "placeholders": {
       "expected": {
@@ -1874,18 +1874,18 @@
       }
     }
   },
-  "splitOptionalFields": "Optional fields",
-  "foreignCurrency": "Foreign currency",
-  "noSubscriptionsHint": "You have no subscriptions yet. Create some on the Subscriptions page to link recurring expenses.",
-  "newTransferAction": "New Transfer",
-  "liabilitiesTitle": "Liabilities",
-  "newIncome": "New Income",
-  "newIncomeRaccoon": "New Snatch",
-  "create": "Create",
-  "accountCreated": "Account created.",
-  "liabilityCreated": "Liability created.",
-  "budgetCreated": "Budget created.",
-  "failedToCreateAccount": "Failed to create account: {error}",
+  "splitOptionalFields": "Valfria fält",
+  "foreignCurrency": "Utländsk valuta",
+  "noSubscriptionsHint": "Du har inga abonnemang än. Skapa några på sidan Abonnemang för att koppla återkommande utgifter.",
+  "newTransferAction": "Ny överföring",
+  "liabilitiesTitle": "Skulder",
+  "newIncome": "Ny inkomst",
+  "newIncomeRaccoon": "Nytt byte",
+  "create": "Skapa",
+  "accountCreated": "Kontot har skapats.",
+  "liabilityCreated": "Skulden har skapats.",
+  "budgetCreated": "Budgeten har skapats.",
+  "failedToCreateAccount": "Det gick inte att skapa kontot: {error}",
   "@failedToCreateAccount": {
     "placeholders": {
       "error": {
@@ -1893,7 +1893,7 @@
       }
     }
   },
-  "failedToCreateBudget": "Failed to create budget: {error}",
+  "failedToCreateBudget": "Det gick inte att skapa budgeten: {error}",
   "@failedToCreateBudget": {
     "placeholders": {
       "error": {
@@ -1901,7 +1901,7 @@
       }
     }
   },
-  "noLiabilitiesFound": "No liabilities found.",
+  "noLiabilitiesFound": "Inga skulder hittades.",
   "liabilityOwe": "Du är skyldig",
   "liabilityPaidBack": "Betalt tillbaka",
   "liabilityLimit": "Kreditgräns",
@@ -1925,25 +1925,25 @@
   "liabilityMonths": "{count, plural, =1{1 månad} other{{count} månader}}",
   "liabilityYearByYear": "Vad som är kvar, år för år",
   "liabilityNoRate": "Lägg till en ränta för att se en avbetalningsplan.",
-  "liabilityType": "Liability type",
-  "liabilityTypeDebt": "Debt",
-  "liabilityTypeLoan": "Loan",
-  "liabilityTypeMortgage": "Mortgage",
-  "liabilityDirection": "Liability in/out",
-  "liabilityDirectionOwe": "I owe this debt to somebody else",
-  "liabilityDirectionOwed": "Somebody owes this debt to me",
-  "amountOwed": "I owe amount",
-  "debtStartDate": "Start date of debt",
-  "interestRate": "Interest",
-  "interestPeriod": "Interest period",
-  "interestPeriodDaily": "Per day",
-  "includeInNetWorth": "Include in net worth",
-  "accountNumber": "Account number",
+  "liabilityType": "Typ av skuld",
+  "liabilityTypeDebt": "Skuld",
+  "liabilityTypeLoan": "Lån",
+  "liabilityTypeMortgage": "Bolån",
+  "liabilityDirection": "Skuldens riktning",
+  "liabilityDirectionOwe": "Jag är skyldig någon annan",
+  "liabilityDirectionOwed": "Någon är skyldig mig",
+  "amountOwed": "Skuldbelopp",
+  "debtStartDate": "Skuldens startdatum",
+  "interestRate": "Ränta",
+  "interestPeriod": "Ränteperiod",
+  "interestPeriodDaily": "Per dag",
+  "includeInNetWorth": "Räkna med i nettoförmögenheten",
+  "accountNumber": "Kontonummer",
   "iban": "IBAN",
   "bic": "BIC",
-  "liabilityCurrencyHelp": "Default currency for this liability account.",
-  "interestPeriodHelp": "Cosmetic only — Firefly III does not calculate interest automatically.",
-  "failedToCreateLiability": "Failed to create liability: {error}",
+  "liabilityCurrencyHelp": "Standardvaluta för det här skuldkontot.",
+  "interestPeriodHelp": "Bara information: Firefly III räknar inte ut ränta automatiskt.",
+  "failedToCreateLiability": "Det gick inte att skapa skulden: {error}",
   "@failedToCreateLiability": {
     "placeholders": {
       "error": {
@@ -1951,9 +1951,9 @@
       }
     }
   },
-  "navLiabilitiesRaccoon": "Debts",
-  "newTransferActionRaccoon": "New Stash Shuffle",
-  "liabilitiesTitleRaccoon": "Debts Owed",
+  "navLiabilitiesRaccoon": "Skulder",
+  "newTransferActionRaccoon": "Ny flytt av byte",
+  "liabilitiesTitleRaccoon": "Skulder att betala",
   "tooltipOpenSection": "Öppna {section}.",
   "@tooltipOpenSection": {
     "placeholders": {
@@ -1973,7 +1973,7 @@
   "tooltipOpenLiabilities": "Öppna översikt över skulder och åtaganden.",
   "tooltipOpenProjection": "Öppna prognoser och scenarier.",
   "tooltipOpenPrognosis": "Öppna prognos för kontosaldo vid månadsslut.",
-  "projectionTabLongTerm": "Long-term forecast",
+  "projectionTabLongTerm": "Långsiktig prognos",
   "tooltipOpenSettings": "Öppna inställningar och Firefly-anslutning.",
   "tooltipToggleSidebar": "Expandera eller fäll ihop sidofältet.",
   "tooltipSearchTransactions": "Sök text på den aktuella sidan.",
@@ -2166,7 +2166,7 @@
   "invalidAmount": "Beloppet måste vara ett giltigt tal större än 0.",
   "invalidForeignAmount": "Utländska beloppet måste vara ett giltigt tal större än 0.",
   "exportFireflyData": "Säkerhetskopiera Firefly-data",
-  "exportFireflyDataDescription": "Sparar en ögonblicksbild av dina Firefly-data till en JSON-fil: konton, transaktioner med varje delpost, budgetar, kategorier, etiketter, räkningar, spargrisar, återkommande regler och valutor.\n\nDetta är inte en fullständig säkerhetskopia. Firefly III har ingen inbyggd säkerhetskopiering, och en app som går via dess API kan inte nå databasen, uppladdade bilagor eller instansnyckeln. För att återställa ett fungerande Firefly krävs ett volymarkiv taget på servern; se distributionsguiden.",
+  "exportFireflyDataDescription": "Sparar en ögonblicksbild av dina Firefly-data till en JSON-fil: konton, transaktioner med varje delpost, budgetar, kategorier, etiketter, räkningar, spargrisar, återkommande regler och valutor.\n\nDetta är inte en fullständig säkerhetskopia. Firefly III har ingen inbyggd säkerhetskopiering, och en app som går via dess API kan inte nå databasen eller instansnyckeln. Bilagor listas, men filerna följer inte med. För att återställa ett fungerande Firefly krävs ett volymarkiv taget på servern; se distributionsguiden.",
   "fireflyDataExportedTo": "Firefly-data exporterade till {path}",
   "missingInformation": "Saknad information",
   "missingDescription": "Ange en beskrivning.",
@@ -2199,8 +2199,8 @@
   "roleUser": "Användare",
   "roleViewer": "Granskare",
   "roleAdminDescription": "Full access, including Firefly settings and user management.",
-  "roleUserDescription": "Can add and edit financial data.",
-  "roleViewerDescription": "Read-only access.",
+  "roleUserDescription": "Kan lägga till och ändra ekonomiska uppgifter.",
+  "roleViewerDescription": "Endast läsbehörighet.",
   "requireLogin": "Kräv inloggning vid varje start",
   "requireLoginDescription": "When off, signed-in users stay signed in between launches.",
   "switchUser": "Switch user",
@@ -2225,9 +2225,9 @@
   "loginInvalidCredentials": "Fel användarnamn eller lösenord.",
   "signInWithPassword": "Logga in med ett lösenord",
   "backToProfiles": "Tillbaka till profilerna",
-  "passwordTooWeak": "Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.",
-  "passwordRequirements": "At least 10 characters, with uppercase, lowercase, a digit, and a special character.",
-  "passwordMissingRequirements": "Password is missing {requirements}.",
+  "passwordTooWeak": "Lösenordet måste ha minst 10 tecken med en stor bokstav, en liten bokstav, en siffra och ett specialtecken.",
+  "passwordRequirements": "Minst 10 tecken, med stor och liten bokstav, siffra och specialtecken.",
+  "passwordMissingRequirements": "Lösenordet saknar {requirements}.",
   "@passwordMissingRequirements": {
     "placeholders": {
       "requirements": {
@@ -2235,12 +2235,12 @@
       }
     }
   },
-  "passwordReqMinLength": "at least 10 characters",
-  "passwordReqUpper": "an uppercase letter",
-  "passwordReqLower": "a lowercase letter",
-  "passwordReqDigit": "a digit",
-  "passwordReqSpecial": "a special character",
-  "passwordPwned": "This password has appeared in a known data breach. Please choose another one.",
+  "passwordReqMinLength": "minst 10 tecken",
+  "passwordReqUpper": "en stor bokstav",
+  "passwordReqLower": "en liten bokstav",
+  "passwordReqDigit": "en siffra",
+  "passwordReqSpecial": "ett specialtecken",
+  "passwordPwned": "Lösenordet finns i en känd dataläcka. Välj ett annat.",
   "passwordsDoNotMatch": "Lösenorden matchar inte.",
   "usernameTaken": "Användarnamnet är redan taget.",
   "currentPasswordIncorrect": "Nuvarande lösenord är felaktigt.",
@@ -2329,7 +2329,7 @@
   "recordedBalance": "Bokfört",
   "upcoming": "Kommande",
   "fireflyBackups": "Firefly-säkerhetskopior",
-  "fireflyBackupsHint": "En säkerhetskopia tar med det som Firefly-API:et lämnar ifrån sig: konton, transaktioner, budgetar, räkningar, spargrisar och upprepningar, plus Fireflys egen export, som är enda kopian av regler och budgettak. Den når varken databasen, bilagorna eller instansnyckeln, så en förstörd instans behöver fortfarande sitt volymarkiv.",
+  "fireflyBackupsHint": "En säkerhetskopia tar med det som Firefly-API:et lämnar ifrån sig: konton, transaktioner, budgetar, räkningar, spargrisar, upprepningar och bilagor, plus Fireflys egen export, som är enda kopian av regler och budgettak. Den når varken databasen eller instansnyckeln, så en förstörd instans behöver fortfarande sitt volymarkiv.",
   "backupTakeNow": "Ta en säkerhetskopia",
   "backupReading": "Läser {stage}…",
   "@backupReading": {
@@ -2431,7 +2431,7 @@
     }
   },
   "backupRestoreDeletes": "Ta även bort rader som tillkommit sedan säkerhetskopian",
-  "backupRestoreNote": "Rader som läggs tillbaka får nya identifierare, och en ny säkerhetskopia tas innan något skrivs. Regler, budgettak, bilagor och valutor går inte att skriva tillbaka via API:et.",
+  "backupRestoreNote": "Rader som läggs tillbaka får nya identifierare, och en ny säkerhetskopia tas innan något skrivs. Regler, budgettak och valutor går inte att skriva tillbaka via API:et.",
   "backupRestoreDone": "{applied} rader återställda, {failed} misslyckades",
   "@backupRestoreDone": {
     "placeholders": {
@@ -3133,5 +3133,671 @@
   "importStatementAdded": "{count} transaktioner tillagda.",
   "importStatementStopped": "Avbröts efter {added} transaktioner: {error}",
   "importStatementNothingNew": "Alla rader i kontoutdraget finns redan i Firefly.",
-  "accountDetails": "Kontouppgifter"
+  "accountDetails": "Kontouppgifter",
+  "categoriesTagsTitle": "Kategorier och taggar",
+  "categoriesTagsSubtitle": "Ordna dina utgifter efter kategori och egna taggar.",
+  "categoriesTabLabel": "Kategorier",
+  "sideMenuAddContainer": "Ny behållare",
+  "sideMenuEditContainer": "Redigera behållare",
+  "sideMenuContainerName": "Behållarens namn",
+  "sideMenuContainerNameHint": "t.ex. Rapporter, Privat, Verktyg",
+  "sideMenuContainerIcon": "Behållarens ikon",
+  "sideMenuCollapsibleContainer": "Hopfällbar behållare",
+  "sideMenuCollapsibleHelp": "Gör det möjligt att fälla ihop och expandera objekt med en pilikon",
+  "sideMenuReset": "Återställ",
+  "sideMenuResetTitle": "Återställ sidmenyns layout",
+  "sideMenuResetMessage": "Är du säker på att du vill återställa sidmenyns layout till standard?",
+  "sideMenuLayoutTitle": "Sidmenyns layout",
+  "sideMenuLayoutSubtitle": "Ordna om menyobjekt genom att hålla in eller dra raderna direkt in i eller ut ur behållare",
+  "sideMenuAddContainerAction": "Lägg till behållare",
+  "sideMenuDeleteContainer": "Radera behållare",
+  "sideMenuMoveOutOfContainer": "Flytta ut ur behållaren",
+  "sideMenuMoveIntoContainer": "Flytta till behållare",
+  "sideMenuBadgeCollapsible": "Hopfällbar",
+  "sideMenuBadgeStatic": "Fast avsnitt",
+  "sideMenuIconFolder": "Mapp",
+  "sideMenuIconDashboard": "Översikt",
+  "sideMenuIconWallet": "Plånbok",
+  "sideMenuIconScale": "Våg",
+  "sideMenuIconArrows": "Pilar",
+  "sideMenuIconTarget": "Mål",
+  "sideMenuIconPiggyBank": "Spargris",
+  "sideMenuIconRepeat": "Upprepa",
+  "sideMenuIconPieChart": "Cirkeldiagram",
+  "sideMenuIconIncome": "Inkomst",
+  "sideMenuIconStore": "Butik",
+  "sideMenuIconSparkles": "Gnistor",
+  "sideMenuIconHistory": "Historik",
+  "sideMenuIconLayers": "Lager",
+  "sideMenuIconList": "Lista",
+  "sideMenuIconBookmark": "Bokmärke",
+  "sideMenuIconStar": "Stjärna",
+  "sideMenuIconBox": "Låda",
+  "sideMenuIconBriefcase": "Portfölj",
+  "sideMenuIconBank": "Bank",
+  "sideMenuIconCoins": "Mynt",
+  "sideMenuIconGrid": "Rutnät",
+  "undoTitleLiabilityDeleted": "Skuld raderad",
+  "navPayeesSubtitle": "Butiker, personer och företag som dina pengar går till",
+  "newPayeeLabel": "Ny mottagare",
+  "deleteCategoryTitle": "Radera kategori",
+  "deleteCategoryMessage": "Är du säker på att du vill radera kategorin \"{name}\"? Den tas bort från alla transaktioner.",
+  "@deleteCategoryMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteTagTitle": "Radera tagg",
+  "deleteTagMessage": "Är du säker på att du vill radera taggen \"{name}\"? Den tas bort från alla transaktioner.",
+  "@deleteTagMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToDeleteCategory": "Kunde inte radera kategorin: {error}",
+  "@failedToDeleteCategory": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToDeleteTag": "Kunde inte radera taggen: {error}",
+  "@failedToDeleteTag": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryNameLabel": "Kategorinamn",
+  "tagNameLabel": "Taggnamn",
+  "payeeNameLabel": "Namn på mottagare eller mål",
+  "notesOptional": "Anteckningar (valfritt)",
+  "descriptionOptional": "Beskrivning (valfritt)",
+  "accountTypeLabel": "Kontotyp",
+  "accountTypeAsset": "Tillgångskonto",
+  "accountTypeExpense": "Utgiftskonto",
+  "accountTypeRevenue": "Intäktskonto",
+  "accountTypeLiability": "Skuldkonto",
+  "currencyLabel": "Valuta",
+  "fireflyAssetRoleLabel": "Firefly-roll för tillgång",
+  "liabilitySubtypeLabel": "Undertyp för skuld",
+  "creditCardSubtype": "Kreditkort",
+  "directionLabel": "Riktning",
+  "directionOwe": "Jag är skyldig (kredit)",
+  "directionOwed": "Mig är skyldig (debet)",
+  "customClassificationLabel": "Egen klassificering",
+  "customClassificationHelp": "Avgör i vilket avsnitt kontot visas",
+  "savingsAccountsGroup": "Sparkonton",
+  "creditCardsGroup": "Kreditkort",
+  "investmentAccountsGroup": "Investeringskonton",
+  "loansLiabilitiesGroup": "Lån (skulder)",
+  "openingBalanceLabel": "Ingående saldo",
+  "virtualBalanceLabel": "Virtuellt saldo",
+  "virtualBalanceHelp": "Eget saldo som används i beräkningar",
+  "accountNumberField": "Kontonummer",
+  "activeAccountTitle": "Aktivt konto",
+  "includeInNetWorthTitle": "Ta med i nettoförmögenheten",
+  "interestRateLabel": "Ränta (%)",
+  "interestPeriodLabel": "Ränteperiod",
+  "accountOwnerLabel": "Kontoägare",
+  "inactiveAccountsHelp": "Inaktiva konton döljs i standardvyerna",
+  "netWorthHelp": "Räkna med detta konto i den totala nettoförmögenheten",
+  "bulkLinkConfirmTitle": "Bekräfta massvis koppling och tilldelning",
+  "bulkLinkConfirmBody": "Du är på väg att tilldela {targetType} \"{target}\" till {txCount} transaktion(er) som matchar {sourceType} \"{source}\".",
+  "@bulkLinkConfirmBody": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "sourceType": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "targetType": {
+        "type": "String"
+      },
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkLinkConfirmBodyRecurring": "Du är på väg att tilldela {targetType} \"{target}\" till {txCount} transaktion(er) och {recCount} återkommande transaktion(er) som matchar {sourceType} \"{source}\".",
+  "@bulkLinkConfirmBodyRecurring": {
+    "placeholders": {
+      "recCount": {
+        "type": "int"
+      },
+      "source": {
+        "type": "String"
+      },
+      "sourceType": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "targetType": {
+        "type": "String"
+      },
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkLinkApplyAction": "Tillämpa massvis koppling",
+  "bulkLinkSuccess": "{txCount} transaktion(er) kopplades och uppdaterades!",
+  "@bulkLinkSuccess": {
+    "placeholders": {
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkLinkSuccessRecurring": "{txCount} transaktion(er) och {recCount} återkommande transaktion(er) kopplades och uppdaterades!",
+  "@bulkLinkSuccessRecurring": {
+    "placeholders": {
+      "recCount": {
+        "type": "int"
+      },
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "targetAttributeToAssign": "Målattribut att tilldela",
+  "linkApplyAction": "Tillämpa koppling",
+  "linkApplyingAction": "Tillämpar...",
+  "linkSelectTarget": "Välj mål: {type}",
+  "@linkSelectTarget": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "linkChooseCategory": "Välj kategori...",
+  "linkChooseTag": "Välj tagg...",
+  "linkChooseBudget": "Välj budget...",
+  "failedToLoadCategories": "Kunde inte läsa in kategorier: {error}",
+  "@failedToLoadCategories": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToLoadTags": "Kunde inte läsa in taggar: {error}",
+  "@failedToLoadTags": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToLoadBudgets": "Kunde inte läsa in budgetar: {error}",
+  "@failedToLoadBudgets": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "linkNotSelected": "Inte vald",
+  "linkTargetToAssign": "Mål att tilldela:",
+  "linkImpactSummary": "Sammanfattning av effekten",
+  "linkMatchingTransactions": "Matchande transaktioner:",
+  "linkMatchingRecurring": "Matchande återkommande transaktioner:",
+  "linkRecurringDisabled": "0 (inaktiverad)",
+  "linkApplyToRecurring": "Tillämpa på återkommande transaktioner och prenumerationer",
+  "linkEntityTitle": "Koppla {type}: \"{name}\"",
+  "@linkEntityTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "linkAutoAssignTooltip": "Koppla / tilldela automatiskt...",
+  "personNameHint": "t.ex. Alex, Sam, Leo",
+  "customSplitTitle": "Egen fördelning: {name}",
+  "@customSplitTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resetEqualSplit": "Återställ lika fördelning",
+  "saveSplit": "Spara fördelning",
+  "filterChipAccountPayee": "Konto/mottagare: {value}",
+  "@filterChipAccountPayee": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "filterChipSearch": "Sök: \"{query}\"",
+  "@filterChipSearch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "filterChipType": "Typ: {type}",
+  "@filterChipType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "chartMarkerEndOfMonth": "MS",
+  "chartMarkerEndOfNextMonth": "MS+1",
+  "chartMarkerEnd": "SLUT",
+  "searchHintAccounts": "Sök på kontonamn, typ, roll, IBAN eller nummer.",
+  "searchHintTransactions": "Sök på beskrivning, konto, kategori, tagg eller anteckning.",
+  "fileTypeBankExport": "Bankexport",
+  "fileTypeImages": "Bilder",
+  "historyDetailSubscriptionDeleted": "Prenumeration \"{name}\" raderad",
+  "@historyDetailSubscriptionDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailSubscriptionCreated": "Prenumeration \"{name}\" skapad",
+  "@historyDetailSubscriptionCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailSubscriptionUpdated": "Prenumeration \"{name}\" uppdaterad",
+  "@historyDetailSubscriptionUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailRecurrenceDeleted": "Återkommande transaktion \"{name}\" raderad",
+  "@historyDetailRecurrenceDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailRecurrenceCreated": "Återkommande transaktion \"{name}\" skapad",
+  "@historyDetailRecurrenceCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailRecurrenceUpdated": "Återkommande transaktion \"{name}\" uppdaterad",
+  "@historyDetailRecurrenceUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailAccountDeleted": "Konto \"{name}\" raderat",
+  "@historyDetailAccountDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailAccountCreated": "Konto \"{name}\" skapat",
+  "@historyDetailAccountCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailAccountRenamed": "Kontonamn: {from} -> {to}",
+  "@historyDetailAccountRenamed": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailBudgetDeleted": "Budget \"{name}\" raderad",
+  "@historyDetailBudgetDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailBudgetCreated": "Budget \"{name}\" skapad",
+  "@historyDetailBudgetCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailBudgetUpdated": "Budget \"{name}\" uppdaterad",
+  "@historyDetailBudgetUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailLiabilityDeleted": "Skuld \"{name}\" raderad",
+  "@historyDetailLiabilityDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailLiabilityCreated": "Skuld \"{name}\" skapad",
+  "@historyDetailLiabilityCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailPiggyBankCreated": "Spargris \"{name}\" skapad",
+  "@historyDetailPiggyBankCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailPiggyBankUpdated": "Spargris \"{name}\" uppdaterad",
+  "@historyDetailPiggyBankUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailPiggyBankDeleted": "Spargris \"{name}\" raderad",
+  "@historyDetailPiggyBankDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionCreated": "Transaktion \"{description}\" skapad",
+  "@historyDetailTransactionCreated": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionUpdated": "Transaktion \"{description}\" uppdaterad",
+  "@historyDetailTransactionUpdated": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionDeleted": "Transaktion \"{description}\" raderad",
+  "@historyDetailTransactionDeleted": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailReconciled": "\"{description}\" avstämd",
+  "@historyDetailReconciled": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailUnreconciled": "\"{description}\" inte avstämd",
+  "@historyDetailUnreconciled": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailProjectionMargin": "Projektionsmarginal: {from} -> {to}",
+  "@historyDetailProjectionMargin": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailProjectionHorizon": "Projektionshorisont: {from} -> {to}",
+  "@historyDetailProjectionHorizon": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailProjectionInclusion": "Projektionens inkluderingsalternativ uppdaterades",
+  "historyDetailLanguage": "Språk: {from} -> {to}",
+  "@historyDetailLanguage": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailFunMode": "Roligt läge: {from} -> {to}",
+  "@historyDetailFunMode": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionPageSize": "Antal transaktioner per sida: {from} -> {to}",
+  "@historyDetailTransactionPageSize": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailThemeMode": "Temaläge: {from} -> {to}",
+  "@historyDetailThemeMode": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailThemePalette": "Temapalett: {from} -> {to}",
+  "@historyDetailThemePalette": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailThemeAccent": "Temaaccent: {from} -> {to}",
+  "@historyDetailThemeAccent": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyRevertedText": "Återställd: {text}",
+  "@historyRevertedText": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHintBudgets": "Sök på budgetnamn eller kategori.",
+  "searchHintSubscriptions": "Sök på prenumerationens namn eller kategori.",
+  "searchHintPiggyBanks": "Sök på spargrisens namn.",
+  "deletePayeeTitle": "Ta bort mottagare",
+  "editPayeeTitle": "Redigera mottagare",
+  "accountMismatchLiability": "Det här kontot är en skuld i Firefly III. Ändra kontotypen om du vill klassa det som ett tillgångs- eller investeringskonto.",
+  "accountMismatchAsset": "Det här kontot är en tillgång i Firefly III. Ändra kontotypen om du vill klassa det som ett lån (skuld).",
+  "accountTabBasic": "Grundläggande",
+  "accountTabBanking": "Bank",
+  "accountTabSettings": "Inställningar",
+  "openingDateLabel": "Öppningsdatum",
+  "noPeopleConfiguredYet": "Inga personer har lagts till än. Lägg till personer under Inställningar → Personer och ägande.",
+  "failedToApplyLink": "Kunde inte tillämpa kopplingen: {error}",
+  "@failedToApplyLink": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "activeFiltersLabel": "Aktiva filter:",
+  "filterChipReconciled": "Avstämning: {value}",
+  "@filterChipReconciled": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "undoRepeatingMoreLines": "Ångrades inte: den återkommande transaktionen har fler rader än historiken sparade, och en ångring skulle radera dem.",
+  "undoAccountHoldsTransactions": "Kontot har transaktioner, och att radera det skulle radera dem också. Radera det från sin egen sida om det är det du vill.",
+  "undoCannotEmptyFields": "Ångrades inte: Firefly III kan inte tömma {fields} via sitt API. Ta bort det i Firefly III självt.",
+  "@undoCannotEmptyFields": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "noPayeesCreateFirst": "Inga mottagare hittades. Skapa din första mottagare!",
+  "noPayeesMatching": "Inga mottagare matchar \"{query}\".",
+  "@noPayeesMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "newCategoryLabel": "Ny kategori",
+  "newTagLabel": "Ny tagg",
+  "noCategoriesCreateFirst": "Inga kategorier hittades. Skapa din första kategori!",
+  "noCategoriesMatching": "Inga kategorier matchar \"{query}\".",
+  "@noCategoriesMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "noTagsCreateFirst": "Inga taggar hittades. Skapa din första tagg!",
+  "noTagsMatching": "Inga taggar matchar \"{query}\".",
+  "@noTagsMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "noPiggyBanksMatching": "Inga spargrisar matchar \"{query}\".",
+  "@noPiggyBanksMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToDeletePayee": "Kunde inte radera mottagaren: {error}",
+  "@failedToDeletePayee": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmUnreconcileBody": "Är du säker på att du vill markera den här transaktionen som inte avstämd?",
+  "confirmReconcileBody": "Är du säker på att du vill markera den här transaktionen som avstämd?",
+  "loadMcpKeysFailed": "Kunde inte läsa in MCP-agentnycklar: {error}",
+  "@loadMcpKeysFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "inactiveShownStatus": "Inaktiva: visas",
+  "inactiveHiddenStatus": "Inaktiva: dolda",
+  "ownerSharePercentHint": "Ange andel i procent för varje ägare (summan måste vara 100 %):",
+  "writeAheadResultFailed": "Förskrivning skapade {created}, misslyckades {failed}",
+  "@writeAheadResultFailed": {
+    "placeholders": {
+      "created": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordChangeEndsKeys": "När du byter upphör även agentnycklarna som skapades med det gamla lösenordet.",
+  "mcpKeyIssuedBodyServer": "Skicka nyckeln till servern som bearer-token. Den är redan ifylld i uppgifterna nedan. Du kan öppna den igen senare från listan.",
+  "mcpServerHint": "Servern svarar agenter själv, så det fungerar även från en webbläsare.",
+  "undoPartlyRestored": "Kontot är tillbaka, men {count} av raderna som försvann med det saknas. Återställ posten i historiken för att försöka igen. Firefly III svarade: {error}",
+  "undoFilesNotRestored": "Transaktionen är tillbaka, men {count} av dess filer nekades. Firefly III svarade: {error}"
 }

@@ -5,6 +5,8 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart'
 
 import 'app_localizations.dart';
 import 'fun_l10n.dart';
+import '../models/side_menu_config.dart';
+import '../providers/locale_provider.dart';
 import '../providers/undo_history_provider.dart';
 import '../router/projection_route.dart';
 import '../utils/locale_formatting.dart';
@@ -218,6 +220,47 @@ String localizedTransactionType(
   return FunL10n(l10n, isRaccoon: isRaccoon).transactionType(type);
 }
 
+/// The default sections are saved under their English names, so only a name
+/// still equal to its default is shown in the reader's language.
+String localizedSideMenuGroupTitle(
+  AppLocalizations l10n,
+  SideMenuGroup group,
+) => switch ((group.id, group.title)) {
+  ('group_money', 'Your money') => l10n.navGroupMoney,
+  ('group_places', 'Where it lives') => l10n.navGroupPlaces,
+  ('group_tidy', 'Keep it tidy') => l10n.navGroupTidy,
+  _ => group.title,
+};
+
+/// Icon names are stored; the label is only shown while choosing one.
+String localizedSideMenuIconLabel(AppLocalizations l10n, String name) =>
+    switch (name) {
+      'folder' => l10n.sideMenuIconFolder,
+      'layoutDashboard' => l10n.sideMenuIconDashboard,
+      'wallet' => l10n.sideMenuIconWallet,
+      'scale' => l10n.sideMenuIconScale,
+      'arrowLeftRight' => l10n.sideMenuIconArrows,
+      'target' => l10n.sideMenuIconTarget,
+      'piggyBank' => l10n.sideMenuIconPiggyBank,
+      'repeat' => l10n.sideMenuIconRepeat,
+      'pieChart' => l10n.sideMenuIconPieChart,
+      'arrowDownLeft' => l10n.sideMenuIconIncome,
+      'tags' => l10n.tags,
+      'store' => l10n.sideMenuIconStore,
+      'sparkles' => l10n.sideMenuIconSparkles,
+      'history' => l10n.sideMenuIconHistory,
+      'layers' => l10n.sideMenuIconLayers,
+      'list' => l10n.sideMenuIconList,
+      'bookmark' => l10n.sideMenuIconBookmark,
+      'star' => l10n.sideMenuIconStar,
+      'box' => l10n.sideMenuIconBox,
+      'briefcase' => l10n.sideMenuIconBriefcase,
+      'landmark' => l10n.sideMenuIconBank,
+      'coins' => l10n.sideMenuIconCoins,
+      'grid' => l10n.sideMenuIconGrid,
+      _ => name,
+    };
+
 extension UndoActionTypeL10n on UndoActionType {
   String localizedLabel(AppLocalizations l10n) => switch (this) {
     UndoActionType.themeMode => l10n.undoActionTypeThemeMode,
@@ -252,6 +295,12 @@ extension UndoActionTypeL10n on UndoActionType {
     UndoActionType.piggyBankDelete => l10n.undoActionTypePiggyBankDelete,
     UndoActionType.liabilityCreate => l10n.undoActionTypeLiabilityCreate,
   };
+}
+
+/// For undo records written after an await, when the widget may already be gone.
+extension ContainerL10n on ProviderContainer {
+  AppLocalizations get l10n =>
+      lookupAppLocalizations(read(localeProvider).locale);
 }
 
 extension AppLocaleL10n on AppLocalizations {

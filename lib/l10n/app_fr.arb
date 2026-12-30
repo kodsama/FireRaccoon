@@ -11,11 +11,11 @@
   "navBudgets": "Budgets",
   "navPayees": "Bénéficiaires",
   "navCategoriesTags": "Catégories et étiquettes",
-  "navSubscriptions": "Subscriptions & Recurring",
-  "navPiggyBanks": "Piggy banks",
-  "navLiabilities": "Liabilities",
+  "navSubscriptions": "Abonnements et récurrences",
+  "navPiggyBanks": "Tirelires",
+  "navLiabilities": "Dettes",
   "navProjection": "Projection",
-  "navPrognosis": "Prognosis",
+  "navPrognosis": "Prévisions",
   "navSettings": "Paramètres",
   "netWorth": "Patrimoine net",
   "search": "Rechercher...",
@@ -203,10 +203,10 @@
   "navAccountsRaccoon": "Planques",
   "navTransactionsRaccoon": "Journal de coups",
   "navBudgetsRaccoon": "Plans de butin",
-  "navSubscriptionsRaccoon": "Recurring Raids",
-  "navPiggyBanksRaccoon": "Mini Stashes",
+  "navSubscriptionsRaccoon": "Razzias récurrentes",
+  "navPiggyBanksRaccoon": "Mini-planques",
   "navProjectionRaccoon": "Butin de cristal",
-  "navPrognosisRaccoon": "Month-end loot",
+  "navPrognosisRaccoon": "Butin de fin de mois",
   "navSettingsRaccoon": "Règles du repaire",
   "netWorthRaccoon": "Butin total",
   "searchRaccoon": "Renifler…",
@@ -285,10 +285,10 @@
   "destinationAccountRaccoon": "Vers la planque",
   "totalSpentPeriodRaccoon": "Total cramé sur la période",
   "totalIncomePeriodRaccoon": "Total chapardé sur la période",
-  "totalTransferredPeriodRaccoon": "Total shuffled this period",
-  "newAccount": "New Account",
-  "newLiability": "New Liability",
-  "newExpense": "New Expense",
+  "totalTransferredPeriodRaccoon": "Total déplacé sur la période",
+  "newAccount": "Nouveau compte",
+  "newLiability": "Nouvelle dette",
+  "newExpense": "Nouvelle dépense",
   "newAccountRaccoon": "Nouvelle planque",
   "newLiabilityRaccoon": "Nouvelle dette",
   "newExpenseRaccoon": "Planifier une crame",
@@ -355,12 +355,12 @@
   "yourAccounts": "Vos comptes",
   "budgetsAtGlance": "Budgets en un coup d'œil",
   "viewAllAccounts": "Voir tous les comptes",
-  "ninetyDayOutlook": "90-day outlook",
-  "whatIsComing": "What's coming",
-  "nothingScheduledAhead": "Nothing scheduled in the next month",
-  "budgetsInANutshell": "Budgets in a nutshell",
-  "budgetsNoneSet": "No budget amounts set",
-  "outlookDeltaFromToday": "{amount} from today",
+  "ninetyDayOutlook": "Perspective à 90 jours",
+  "whatIsComing": "À venir",
+  "nothingScheduledAhead": "Rien de prévu dans le mois à venir",
+  "budgetsInANutshell": "Les budgets en bref",
+  "budgetsNoneSet": "Aucun montant de budget défini",
+  "outlookDeltaFromToday": "{amount} par rapport à aujourd'hui",
   "@outlookDeltaFromToday": {
     "placeholders": {
       "amount": {
@@ -368,7 +368,7 @@
       }
     }
   },
-  "outlookLowOn": "Low {amount} on {date}",
+  "outlookLowOn": "Minimum de {amount} le {date}",
   "@outlookLowOn": {
     "placeholders": {
       "amount": {
@@ -379,7 +379,7 @@
       }
     }
   },
-  "outlookNegativeFrom": "Below zero from {date}",
+  "outlookNegativeFrom": "Sous zéro à partir du {date}",
   "@outlookNegativeFrom": {
     "placeholders": {
       "date": {
@@ -387,7 +387,7 @@
       }
     }
   },
-  "budgetsWithinCount": "{within} of {total} within budget",
+  "budgetsWithinCount": "{within} sur {total} dans le budget",
   "@budgetsWithinCount": {
     "placeholders": {
       "within": {
@@ -398,7 +398,7 @@
       }
     }
   },
-  "budgetsAheadOfPace": "{amount} ahead of the month",
+  "budgetsAheadOfPace": "{amount} d'avance sur le mois",
   "@budgetsAheadOfPace": {
     "placeholders": {
       "amount": {
@@ -406,7 +406,7 @@
       }
     }
   },
-  "budgetsWithinPace": "{amount} in hand for the month",
+  "budgetsWithinPace": "{amount} de marge pour le mois",
   "@budgetsWithinPace": {
     "placeholders": {
       "amount": {
@@ -435,9 +435,9 @@
   },
   "prognosisLowBalanceWarning": "Le solde prévu peut devenir négatif",
   "prognosisDebtWarning": "La dette prévue peut augmenter",
-  "openPrognosis": "Open prognosis",
-  "prognosisMarginLabel": "Margin of error",
-  "prognosisMarginDetail": "±{percent}% uncertainty on amounts",
+  "openPrognosis": "Ouvrir les prévisions",
+  "prognosisMarginLabel": "Marge d'erreur",
+  "prognosisMarginDetail": "±{percent} % d'incertitude sur les montants",
   "@prognosisMarginDetail": {
     "placeholders": {
       "percent": {
@@ -445,34 +445,34 @@
       }
     }
   },
-  "prognosisIncludeScheduled": "Scheduled transactions",
-  "prognosisIncludeRecurring": "Recurring transactions",
-  "prognosisIncludeBills": "Subscriptions",
-  "prognosisIncludeIncome": "Income",
-  "prognosisIncludeExpenses": "Expenses",
-  "prognosisIncludeTransfers": "Transfers",
+  "prognosisIncludeScheduled": "Transactions planifiées",
+  "prognosisIncludeRecurring": "Transactions récurrentes",
+  "prognosisIncludeBills": "Abonnements",
+  "prognosisIncludeIncome": "Revenus",
+  "prognosisIncludeExpenses": "Dépenses",
+  "prognosisIncludeTransfers": "Virements",
   "prognosisIncludeCreditCards": "Cartes de crédit",
-  "prognosisEndOfNextMonth": "End of next month",
-  "prognosisMinBalance": "Min prognosis",
-  "prognosisMaxBalance": "Max prognosis",
-  "prognosisExpectedBalance": "Expected",
-  "prognosisSelectAccount": "Account",
-  "prognosisBandLegend": "Shaded band shows min–max range; line is expected",
-  "prognosisSummaryHint": "Month-end balances from current balances, scheduled transactions, recurring items, and bills",
+  "prognosisEndOfNextMonth": "Fin du mois prochain",
+  "prognosisMinBalance": "Prévision min.",
+  "prognosisMaxBalance": "Prévision max.",
+  "prognosisExpectedBalance": "Attendu",
+  "prognosisSelectAccount": "Compte",
+  "prognosisBandLegend": "La bande ombrée montre la plage min.–max. ; la ligne est la valeur attendue",
+  "prognosisSummaryHint": "Soldes de fin de mois calculés à partir des soldes actuels, des transactions planifiées, des éléments récurrents et des factures",
   "prognosisHorizonLabel": "Horizon",
-  "prognosisHorizonTwoWeeks": "2 weeks",
-  "prognosisHorizonEndOfMonth": "End of month",
-  "prognosisHorizonMidNextMonth": "Mid next month",
-  "prognosisHorizonEndOfNextMonth": "Next month",
-  "prognosisHorizonTwoMonths": "2 months",
-  "prognosisHorizonThreeMonths": "3 months",
-  "prognosisHorizonSixMonths": "6 months",
-  "prognosisHorizonOneYear": "1 year",
-  "prognosisHorizonThreeYears": "3 years",
-  "prognosisHorizonFiveYears": "5 years",
-  "prognosisHorizonTenYears": "10 years",
-  "prognosisHorizonCustomDate": "Pick a date",
-  "prognosisHorizonUntil": "Until {date}",
+  "prognosisHorizonTwoWeeks": "2 semaines",
+  "prognosisHorizonEndOfMonth": "Fin du mois",
+  "prognosisHorizonMidNextMonth": "Mi-mois prochain",
+  "prognosisHorizonEndOfNextMonth": "Mois prochain",
+  "prognosisHorizonTwoMonths": "2 mois",
+  "prognosisHorizonThreeMonths": "3 mois",
+  "prognosisHorizonSixMonths": "6 mois",
+  "prognosisHorizonOneYear": "1 an",
+  "prognosisHorizonThreeYears": "3 ans",
+  "prognosisHorizonFiveYears": "5 ans",
+  "prognosisHorizonTenYears": "10 ans",
+  "prognosisHorizonCustomDate": "Choisir une date",
+  "prognosisHorizonUntil": "Jusqu'au {date}",
   "@prognosisHorizonUntil": {
     "placeholders": {
       "date": {
@@ -480,10 +480,10 @@
       }
     }
   },
-  "prognosisMilestoneThreeMonths": "End of 3 months",
-  "prognosisMilestoneSixMonths": "End of 6 months",
-  "prognosisMilestoneOneYear": "End of 1 year",
-  "prognosisIncludeSources": "Include in forecast",
+  "prognosisMilestoneThreeMonths": "Au bout de 3 mois",
+  "prognosisMilestoneSixMonths": "Au bout de 6 mois",
+  "prognosisMilestoneOneYear": "Au bout de 1 an",
+  "prognosisIncludeSources": "Inclure dans les prévisions",
   "prognosisIncludeLiabilities": "Prêts et dettes",
   "prognosisCountsLine": "Compte : {items}.",
   "@prognosisCountsLine": {
@@ -502,7 +502,7 @@
     }
   },
   "prognosisChangeSources": "Changer ce qui compte",
-  "prognosisNegativeOn": "Negative on {date}",
+  "prognosisNegativeOn": "Négatif le {date}",
   "@prognosisNegativeOn": {
     "placeholders": {
       "date": {
@@ -510,7 +510,7 @@
       }
     }
   },
-  "prognosisCurrentBalance": "Current balance",
+  "prognosisCurrentBalance": "Solde actuel",
   "aheadTitle": "À venir",
   "aheadCushionTitle": "Votre coussin",
   "aheadCushionHint": "Le solde sous lequel vous ne voulez jamais descendre.",
@@ -531,7 +531,7 @@
   "aheadCushionField": "Coussin",
   "prognosisLowestPoint": "Point le plus bas",
   "prognosisWhereItEnds": "Solde de fin",
-  "prognosisPredictedBalances": "Predicted balances",
+  "prognosisPredictedBalances": "Soldes prévus",
   "noChangeVsLastMonth": "Aucun changement vs le mois dernier",
   "newActivityThisMonth": "Nouvelle activité ce mois-ci",
   "percentVsLastMonth": "{arrow}{percent} % vs le mois dernier",
@@ -866,12 +866,12 @@
     }
   },
   "budgetsTitle": "Budgets",
-  "subscriptionsTitle": "Subscriptions & Recurring",
-  "newSubscription": "New Subscription",
-  "createSubscription": "Create Subscription",
-  "editSubscription": "Edit Subscription",
-  "subscriptionCreated": "Subscription created.",
-  "subscriptionDeleted": "Subscription \"{name}\" deleted.",
+  "subscriptionsTitle": "Abonnements et récurrences",
+  "newSubscription": "Nouvel abonnement",
+  "createSubscription": "Créer l'abonnement",
+  "editSubscription": "Modifier l'abonnement",
+  "subscriptionCreated": "Abonnement créé.",
+  "subscriptionDeleted": "Abonnement « {name} » supprimé.",
   "@subscriptionDeleted": {
     "placeholders": {
       "name": {
@@ -879,7 +879,7 @@
       }
     }
   },
-  "failedToCreateSubscription": "Failed to create subscription: {error}",
+  "failedToCreateSubscription": "Impossible de créer l'abonnement : {error}",
   "@failedToCreateSubscription": {
     "placeholders": {
       "error": {
@@ -887,7 +887,7 @@
       }
     }
   },
-  "failedToUpdateSubscription": "Failed to update subscription: {error}",
+  "failedToUpdateSubscription": "Impossible de modifier l'abonnement : {error}",
   "@failedToUpdateSubscription": {
     "placeholders": {
       "error": {
@@ -895,7 +895,7 @@
       }
     }
   },
-  "failedToDeleteSubscription": "Failed to delete subscription: {error}",
+  "failedToDeleteSubscription": "Impossible de supprimer l'abonnement : {error}",
   "@failedToDeleteSubscription": {
     "placeholders": {
       "error": {
@@ -903,8 +903,8 @@
       }
     }
   },
-  "deleteSubscription": "Delete Subscription",
-  "deleteSubscriptionConfirmBody": "Are you sure you want to delete the subscription \"{name}\"? This action cannot be undone.",
+  "deleteSubscription": "Supprimer l'abonnement",
+  "deleteSubscriptionConfirmBody": "Supprimer l'abonnement « {name} » ? Vous pourrez l'annuler depuis l'historique.",
   "@deleteSubscriptionConfirmBody": {
     "placeholders": {
       "name": {
@@ -912,14 +912,14 @@
       }
     }
   },
-  "noSubscriptionsFound": "No subscriptions found.",
-  "subscriptionInactive": "Inactive",
-  "subscriptionActive": "Active",
-  "mandatoryFields": "Mandatory fields",
-  "optionalFields": "Optional fields",
-  "minimumAmount": "Minimum amount",
-  "maximumAmount": "Maximum amount",
-  "startDate": "Start date",
+  "noSubscriptionsFound": "Aucun abonnement trouvé.",
+  "subscriptionInactive": "Inactif",
+  "subscriptionActive": "Actif",
+  "mandatoryFields": "Champs obligatoires",
+  "optionalFields": "Champs facultatifs",
+  "minimumAmount": "Montant minimum",
+  "maximumAmount": "Montant maximum",
+  "startDate": "Date de début",
   "nextPayment": "Prochain paiement",
   "payeeSortLabel": "Trier",
   "payeeSortSpent": "Plus dépensé",
@@ -939,20 +939,20 @@
   "subscriptionsActiveCount": "{count, plural, =1{1 abonnement} other{{count} abonnements}}",
   "subscriptionsCalendarTitle": "{month}, jour par jour",
   "subscriptionsCalendarLegend": "Argent sorti",
-  "repeats": "Repeats",
-  "skip": "Skip",
-  "skipHelp": "Use skip to create bi-monthly (skip = 1) or other custom intervals.",
-  "endDate": "End date",
-  "endDateHelp": "Optional. The subscription is expected to end on this date.",
-  "extensionDate": "Extension date",
-  "extensionDateHelp": "Optional. The subscription must be extended (or cancelled) on or before this date.",
-  "group": "Group",
-  "notesMarkdownHint": "This field supports Markdown.",
-  "repeatWeekly": "Weekly",
-  "repeatMonthly": "Monthly",
-  "repeatQuarterly": "Quarterly",
-  "repeatHalfYear": "Half-year",
-  "repeatYearly": "Yearly",
+  "repeats": "Répétition",
+  "skip": "Sauter",
+  "skipHelp": "Sautez des périodes pour créer un rythme bimestriel (sauter = 1) ou un autre intervalle.",
+  "endDate": "Date de fin",
+  "endDateHelp": "Facultatif. L'abonnement devrait se terminer à cette date.",
+  "extensionDate": "Date de renouvellement",
+  "extensionDateHelp": "Facultatif. L'abonnement doit être renouvelé (ou résilié) au plus tard à cette date.",
+  "group": "Groupe",
+  "notesMarkdownHint": "Ce champ accepte le Markdown.",
+  "repeatWeekly": "Chaque semaine",
+  "repeatMonthly": "Chaque mois",
+  "repeatQuarterly": "Chaque trimestre",
+  "repeatHalfYear": "Chaque semestre",
+  "repeatYearly": "Chaque année",
   "subscriptionAmountRange": "{min} – {max}",
   "@subscriptionAmountRange": {
     "placeholders": {
@@ -964,10 +964,10 @@
       }
     }
   },
-  "tabSubscriptions": "Subscriptions",
-  "tabRecurringTransactions": "Recurring transactions",
-  "badgeSubscription": "Subscription",
-  "badgeRecurringTransaction": "Recurring transaction",
+  "tabSubscriptions": "Abonnements",
+  "tabRecurringTransactions": "Transactions récurrentes",
+  "badgeSubscription": "Abonnement",
+  "badgeRecurringTransaction": "Transaction récurrente",
   "subscriptionsShowLabel": "Afficher",
   "subscriptionsFilterSubscriptions": "Abonnements",
   "subscriptionsFilterRepeating": "Transactions récurrentes",
@@ -978,14 +978,14 @@
   "recurringTransactionPaused": "Suspendue",
   "recurringTransactionPausedMessage": "Transaction récurrente « {name} » suspendue.",
   "recurringTransactionResumedMessage": "Transaction récurrente « {name} » reprise.",
-  "addSubscription": "Subscription",
-  "addRecurringTransaction": "Recurring",
-  "noSubscriptionsOrRecurrencesFound": "No subscriptions or recurring transactions found.",
-  "newRecurringTransaction": "New Recurring Transaction",
-  "createRecurringTransaction": "Create Recurring Transaction",
-  "editRecurringTransaction": "Edit Recurring Transaction",
-  "recurringTransactionCreated": "Recurring transaction created.",
-  "recurringTransactionDeleted": "Recurring transaction \"{name}\" deleted.",
+  "addSubscription": "Abonnement",
+  "addRecurringTransaction": "Récurrente",
+  "noSubscriptionsOrRecurrencesFound": "Aucun abonnement ni transaction récurrente.",
+  "newRecurringTransaction": "Nouvelle transaction récurrente",
+  "createRecurringTransaction": "Créer la transaction récurrente",
+  "editRecurringTransaction": "Modifier la transaction récurrente",
+  "recurringTransactionCreated": "Transaction récurrente créée.",
+  "recurringTransactionDeleted": "Transaction récurrente « {name} » supprimée.",
   "@recurringTransactionDeleted": {
     "placeholders": {
       "name": {
@@ -993,7 +993,7 @@
       }
     }
   },
-  "failedToCreateRecurringTransaction": "Failed to create recurring transaction: {error}",
+  "failedToCreateRecurringTransaction": "Impossible de créer la transaction récurrente : {error}",
   "@failedToCreateRecurringTransaction": {
     "placeholders": {
       "error": {
@@ -1001,7 +1001,7 @@
       }
     }
   },
-  "failedToUpdateRecurringTransaction": "Failed to update recurring transaction: {error}",
+  "failedToUpdateRecurringTransaction": "Impossible de modifier la transaction récurrente : {error}",
   "@failedToUpdateRecurringTransaction": {
     "placeholders": {
       "error": {
@@ -1009,7 +1009,7 @@
       }
     }
   },
-  "failedToDeleteRecurringTransaction": "Failed to delete recurring transaction: {error}",
+  "failedToDeleteRecurringTransaction": "Impossible de supprimer la transaction récurrente : {error}",
   "@failedToDeleteRecurringTransaction": {
     "placeholders": {
       "error": {
@@ -1017,8 +1017,8 @@
       }
     }
   },
-  "deleteRecurringTransaction": "Delete Recurring Transaction",
-  "deleteRecurringTransactionConfirmBody": "Are you sure you want to delete the recurring transaction \"{name}\"? This action cannot be undone.",
+  "deleteRecurringTransaction": "Supprimer la transaction récurrente",
+  "deleteRecurringTransactionConfirmBody": "Supprimer la transaction récurrente « {name} » ? Vous pourrez l'annuler depuis l'historique.",
   "@deleteRecurringTransactionConfirmBody": {
     "placeholders": {
       "name": {
@@ -1026,33 +1026,33 @@
       }
     }
   },
-  "noRecurringTransactionsFound": "No recurring transactions found.",
+  "noRecurringTransactionsFound": "Aucune transaction récurrente trouvée.",
   "recurringTransactionInactive": "Inactive",
-  "mandatoryRecurrenceFields": "Mandatory recurrence information",
-  "optionalRecurrenceFields": "Optional recurrence information",
-  "mandatoryTransactionFields": "Mandatory transaction information",
-  "optionalTransactionFields": "Optional transaction information",
-  "recurrenceTitle": "Title",
-  "firstDate": "First date",
-  "firstDateHelp": "Indicate the first expected recurrence. This must be in the future.",
-  "typeOfRepetition": "Type of repetition",
-  "typeOfRepetitionHelp": "Change the first date to see more options.",
-  "weekendHandling": "Weekend",
-  "weekendCreateAnyway": "Just create the transaction",
-  "weekendSkip": "Do not create a transaction",
-  "weekendPreviousFriday": "Skip to the previous Friday",
-  "weekendNextMonday": "Skip to the next Monday",
-  "weekendHelp": "What should Firefly III do when the recurring transaction falls on a Saturday or Sunday?",
-  "repetitionEnds": "Repetition ends",
-  "repeatForever": "Repeat forever",
-  "repeatUntilDate": "Repeat until date",
-  "repeatCount": "Repeat a fixed number of times",
-  "numberOfRepetitions": "Number of repetitions",
-  "applyRules": "Apply rules",
-  "applyRulesHelp": "Whether to fire rules after creating each transaction.",
-  "recurrenceDescription": "Recurring transaction description",
-  "repeatDaily": "Daily",
-  "repeatNdom": "Monthly on nth weekday",
+  "mandatoryRecurrenceFields": "Informations de récurrence obligatoires",
+  "optionalRecurrenceFields": "Informations de récurrence facultatives",
+  "mandatoryTransactionFields": "Informations de transaction obligatoires",
+  "optionalTransactionFields": "Informations de transaction facultatives",
+  "recurrenceTitle": "Titre",
+  "firstDate": "Première date",
+  "firstDateHelp": "Indiquez la première récurrence attendue. Elle doit être dans le futur.",
+  "typeOfRepetition": "Type de répétition",
+  "typeOfRepetitionHelp": "Changez la première date pour voir d'autres options.",
+  "weekendHandling": "Week-end",
+  "weekendCreateAnyway": "Créer la transaction quand même",
+  "weekendSkip": "Ne pas créer de transaction",
+  "weekendPreviousFriday": "Avancer au vendredi précédent",
+  "weekendNextMonday": "Reporter au lundi suivant",
+  "weekendHelp": "Que doit faire Firefly III quand la transaction récurrente tombe un samedi ou un dimanche ?",
+  "repetitionEnds": "Fin de la répétition",
+  "repeatForever": "Répéter indéfiniment",
+  "repeatUntilDate": "Répéter jusqu'à une date",
+  "repeatCount": "Répéter un nombre fixe de fois",
+  "numberOfRepetitions": "Nombre de répétitions",
+  "applyRules": "Appliquer les règles",
+  "applyRulesHelp": "Exécuter les règles après la création de chaque transaction.",
+  "recurrenceDescription": "Description de la transaction récurrente",
+  "repeatDaily": "Chaque jour",
+  "repeatNdom": "Chaque mois, au énième jour de semaine",
   "recurrenceAmount": "{amount}",
   "@recurrenceAmount": {
     "placeholders": {
@@ -1062,14 +1062,14 @@
     }
   },
   "tooltipOpenSubscriptions": "Ouvrir les abonnements et factures récurrentes.",
-  "subscriptionsTitleRaccoon": "Recurring Raids & Schedules",
-  "newSubscriptionRaccoon": "New Recurring Raid",
-  "piggyBanksTitle": "Piggy banks",
-  "newPiggyBank": "New piggy bank",
-  "createPiggyBank": "Create piggy bank",
-  "editPiggyBank": "Edit piggy bank",
-  "piggyBankCreated": "Piggy bank created.",
-  "piggyBankDeleted": "Piggy bank \"{name}\" deleted.",
+  "subscriptionsTitleRaccoon": "Razzias récurrentes et calendrier",
+  "newSubscriptionRaccoon": "Nouvelle razzia récurrente",
+  "piggyBanksTitle": "Tirelires",
+  "newPiggyBank": "Nouvelle tirelire",
+  "createPiggyBank": "Créer la tirelire",
+  "editPiggyBank": "Modifier la tirelire",
+  "piggyBankCreated": "Tirelire créée.",
+  "piggyBankDeleted": "Tirelire « {name} » supprimée.",
   "@piggyBankDeleted": {
     "placeholders": {
       "name": {
@@ -1077,7 +1077,7 @@
       }
     }
   },
-  "failedToCreatePiggyBank": "Failed to create piggy bank: {error}",
+  "failedToCreatePiggyBank": "Impossible de créer la tirelire : {error}",
   "@failedToCreatePiggyBank": {
     "placeholders": {
       "error": {
@@ -1085,7 +1085,7 @@
       }
     }
   },
-  "failedToUpdatePiggyBank": "Failed to update piggy bank: {error}",
+  "failedToUpdatePiggyBank": "Impossible de modifier la tirelire : {error}",
   "@failedToUpdatePiggyBank": {
     "placeholders": {
       "error": {
@@ -1093,7 +1093,7 @@
       }
     }
   },
-  "failedToDeletePiggyBank": "Failed to delete piggy bank: {error}",
+  "failedToDeletePiggyBank": "Impossible de supprimer la tirelire : {error}",
   "@failedToDeletePiggyBank": {
     "placeholders": {
       "error": {
@@ -1101,8 +1101,8 @@
       }
     }
   },
-  "deletePiggyBank": "Delete piggy bank",
-  "deletePiggyBankConfirmBody": "Are you sure you want to delete the piggy bank \"{name}\"? This action cannot be undone.",
+  "deletePiggyBank": "Supprimer la tirelire",
+  "deletePiggyBankConfirmBody": "Supprimer la tirelire « {name} » ? Vous pourrez l'annuler depuis l'historique.",
   "@deletePiggyBankConfirmBody": {
     "placeholders": {
       "name": {
@@ -1110,18 +1110,18 @@
       }
     }
   },
-  "noPiggyBanksFound": "No piggy banks found.",
-  "targetAmount": "Target amount",
-  "piggyBankCurrencyHelp": "Piggy banks can only save money in a single currency.",
-  "saveOnAccounts": "Save on account(s)",
-  "piggyBankAccountsHelp": "Only accounts that use the previously selected currency will be accepted.",
-  "targetDate": "Target date",
-  "targetDateHelp": "The date you intend to finish saving money.",
-  "accountGroupDefaultAssets": "Default asset accounts",
-  "accountGroupSavings": "Savings accounts",
-  "accountGroupCash": "Cash wallets",
-  "accountGroupLiabilities": "Liabilities",
-  "selectAtLeastOneAccount": "Select at least one account.",
+  "noPiggyBanksFound": "Aucune tirelire trouvée.",
+  "targetAmount": "Montant visé",
+  "piggyBankCurrencyHelp": "Une tirelire n'épargne que dans une seule devise.",
+  "saveOnAccounts": "Épargner sur le(s) compte(s)",
+  "piggyBankAccountsHelp": "Seuls les comptes dans la devise choisie ci-dessus sont acceptés.",
+  "targetDate": "Date visée",
+  "targetDateHelp": "La date à laquelle vous comptez avoir fini d'épargner.",
+  "accountGroupDefaultAssets": "Comptes d'actifs par défaut",
+  "accountGroupSavings": "Comptes d'épargne",
+  "accountGroupCash": "Portefeuilles en espèces",
+  "accountGroupLiabilities": "Dettes",
+  "selectAtLeastOneAccount": "Sélectionnez au moins un compte.",
   "piggyBankProgress": "{current} / {target}",
   "jarsSummary": "{saved} mis de côté sur {target}, dans {count, plural, =1{1 tirelire} other{{count} tirelires}}",
   "jarFull": "Pleine",
@@ -1155,8 +1155,8 @@
       }
     }
   },
-  "piggyBanksTitleRaccoon": "Mini Stashes",
-  "newPiggyBankRaccoon": "New Mini Stash",
+  "piggyBanksTitleRaccoon": "Mini-planques",
+  "newPiggyBankRaccoon": "Nouvelle mini-planque",
   "newBudget": "Nouveau budget",
   "deleteBudget": "Supprimer le budget",
   "deleteBudgetMessage": "Voulez-vous vraiment supprimer « {name} » ?",
@@ -1603,7 +1603,7 @@
     }
   },
   "oneTransaction": "1 transaction",
-  "deleteBudgetConfirmBody": "Voulez-vous vraiment supprimer le budget « {name} » ? Cette action est irréversible.",
+  "deleteBudgetConfirmBody": "Voulez-vous vraiment supprimer le budget « {name} » ? Vous pourrez l'annuler depuis l'historique.",
   "@deleteBudgetConfirmBody": {
     "placeholders": {
       "name": {
@@ -1620,15 +1620,15 @@
   "totalPeriod": "Total sur la période",
   "volatilityUncertainty": "Volatilité / incertitude",
   "editTransaction": "Modifier la transaction",
-  "newDeposit": "Create new deposit",
-  "editDeposit": "Edit deposit",
-  "newWithdrawal": "Create new withdrawal",
-  "editWithdrawal": "Edit withdrawal",
-  "newTransfer": "Create new transfer",
-  "editTransfer": "Edit transfer",
-  "revenueAccount": "Revenue account",
-  "assetAccount": "Asset account",
-  "expenseAccount": "Expense account",
+  "newDeposit": "Créer un dépôt",
+  "editDeposit": "Modifier le dépôt",
+  "newWithdrawal": "Créer un retrait",
+  "editWithdrawal": "Modifier le retrait",
+  "newTransfer": "Créer un virement",
+  "editTransfer": "Modifier le virement",
+  "revenueAccount": "Compte de revenus",
+  "assetAccount": "Compte d'actif",
+  "expenseAccount": "Compte de dépenses",
   "expenseLabel": "Dépense",
   "tallyIntoJars": "Dans les tirelires",
   "tallyPaymentCount": "{count, plural, =1{1 paiement} other{{count} paiements}}",
@@ -1665,8 +1665,8 @@
   "noTransactionsForBudget": "Aucune transaction pour ce budget.",
   "noTransactionsForAccount": "Aucune transaction pour ce compte.",
   "deleteAccount": "Supprimer le compte",
-  "deletePayeeConfirmBody": "Supprimer le bénéficiaire « {name} » ? Firefly III supprime aussi toutes les transactions avec ce bénéficiaire, ainsi que les transactions récurrentes qui l'utilisent. Cette action est irréversible.",
-  "deleteAccountConfirmBody": "Supprimer le compte « {name} » ? Firefly III supprime aussi toutes les transactions vers ou depuis ce compte, ainsi que les transactions récurrentes qui l'utilisent. Cette action est irréversible.",
+  "deletePayeeConfirmBody": "Supprimer le bénéficiaire « {name} » ? Firefly III supprime aussi toutes les transactions avec ce bénéficiaire, ainsi que les transactions récurrentes qui l'utilisent. Vous pourrez l'annuler depuis l'historique.",
+  "deleteAccountConfirmBody": "Supprimer le compte « {name} » ? Firefly III supprime aussi toutes les transactions vers ou depuis ce compte, ainsi que les transactions récurrentes qui l'utilisent. Vous pourrez l'annuler depuis l'historique.",
   "@deleteAccountConfirmBody": {
     "placeholders": {
       "name": {
@@ -1755,25 +1755,25 @@
   "mcpKeyNeverUsed": "Jamais utilisée",
   "mcpKeyOwner": "Agit comme {name} ({role})",
   "transactionDate": "Date",
-  "moreOptions": "More",
-  "foreignAmountLabel": "Foreign amount",
+  "moreOptions": "Plus",
+  "foreignAmountLabel": "Montant en devise étrangère",
   "budgetLabel": "Budget",
   "addedAt": "Ajouté {time}",
   "budgetLeftHelper": "{budget}, reste {amount}",
   "budgetOverHelper": "{budget}, dépassé de {amount}",
   "budgetLeftHint": "Il reste {amount} sur {budget} pour {days, plural, =1{1 jour} other{{days} jours}}. Soit environ {perDay} par jour.",
-  "piggyBank": "Piggy bank",
-  "noPiggyBank": "(no piggy bank)",
-  "tags": "Tags",
+  "piggyBank": "Tirelire",
+  "noPiggyBank": "(aucune tirelire)",
+  "tags": "Étiquettes",
   "addTag": "Ajouter un tag",
-  "subscription": "Subscription",
-  "interestDate": "Interest date",
-  "attachments": "Attachments",
+  "subscription": "Abonnement",
+  "interestDate": "Date de valeur",
+  "attachments": "Pièces jointes",
   "notes": "Notes",
-  "none": "(none)",
-  "attachmentsNotSupported": "Attachments are not supported in this app yet.",
-  "deleteTransaction": "Delete Transaction",
-  "deleteTransactionConfirmBody": "Are you sure you want to delete \"{description}\"? This action cannot be undone.",
+  "none": "(aucun)",
+  "attachmentsNotSupported": "L'application ne permet pas encore d'ajouter des pièces jointes.",
+  "deleteTransaction": "Supprimer la transaction",
+  "deleteTransactionConfirmBody": "Supprimer « {description} » ? Vous pourrez l'annuler depuis l'historique.",
   "@deleteTransactionConfirmBody": {
     "placeholders": {
       "description": {
@@ -1781,8 +1781,8 @@
       }
     }
   },
-  "transactionDeleted": "Transaction deleted.",
-  "failedToDeleteTransaction": "Failed to delete transaction: {error}",
+  "transactionDeleted": "Transaction supprimée.",
+  "failedToDeleteTransaction": "Impossible de supprimer la transaction : {error}",
   "@failedToDeleteTransaction": {
     "placeholders": {
       "error": {
@@ -1790,9 +1790,9 @@
       }
     }
   },
-  "transactionSaved": "Transaction saved.",
+  "transactionSaved": "Transaction enregistrée.",
   "savedButLeftUnreconciled": "Enregistrée, mais le rapprochement n'a pas pu être rétabli : {error}. Cochez rapprochée et enregistrez pour terminer.",
-  "failedToSaveTransaction": "Failed to save transaction: {error}",
+  "failedToSaveTransaction": "Impossible d'enregistrer la transaction : {error}",
   "@failedToSaveTransaction": {
     "placeholders": {
       "error": {
@@ -1800,8 +1800,8 @@
       }
     }
   },
-  "transactionDuplicated": "Transaction duplicated.",
-  "failedToDuplicateTransaction": "Failed to duplicate transaction: {error}",
+  "transactionDuplicated": "Transaction dupliquée.",
+  "failedToDuplicateTransaction": "Impossible de dupliquer la transaction : {error}",
   "@failedToDuplicateTransaction": {
     "placeholders": {
       "error": {
@@ -1809,10 +1809,10 @@
       }
     }
   },
-  "duplicate": "Duplicate",
-  "newTransaction": "New Transaction",
-  "transactionCreated": "Transaction created.",
-  "failedToCreateTransaction": "Failed to create transaction: {error}",
+  "duplicate": "Dupliquer",
+  "newTransaction": "Nouvelle transaction",
+  "transactionCreated": "Transaction créée.",
+  "failedToCreateTransaction": "Impossible de créer la transaction : {error}",
   "@failedToCreateTransaction": {
     "placeholders": {
       "error": {
@@ -1820,10 +1820,10 @@
       }
     }
   },
-  "transactionFormIncomplete": "Please fill in description, amount, and both accounts.",
-  "transactionInformation": "Transaction information",
-  "addAnotherSplit": "Add another split",
-  "splitLabel": "Split {number}",
+  "transactionFormIncomplete": "Renseignez la description, le montant et les deux comptes.",
+  "transactionInformation": "Informations sur la transaction",
+  "addAnotherSplit": "Ajouter une ventilation",
+  "splitLabel": "Ventilation {number}",
   "@splitLabel": {
     "placeholders": {
       "number": {
@@ -1831,8 +1831,8 @@
       }
     }
   },
-  "removeSplit": "Remove split",
-  "splitCount": "{count} splits",
+  "removeSplit": "Retirer la ventilation",
+  "splitCount": "{count} ventilations",
   "@splitCount": {
     "placeholders": {
       "count": {
@@ -1840,7 +1840,7 @@
       }
     }
   },
-  "splitCategoriesCount": "{count} categories",
+  "splitCategoriesCount": "{count} catégories",
   "@splitCategoriesCount": {
     "placeholders": {
       "count": {
@@ -1850,7 +1850,7 @@
   },
   "splitMainAmount": "Montant total",
   "tooltipSplitMainAmount": "Total de la transaction. Les montants des lignes doivent correspondre avant l'enregistrement.",
-  "splitTotalLabel": "Split total: {amount}",
+  "splitTotalLabel": "Total ventilé : {amount}",
   "@splitTotalLabel": {
     "placeholders": {
       "amount": {
@@ -1858,7 +1858,7 @@
       }
     }
   },
-  "splitRemainder": "Remainder: {amount}",
+  "splitRemainder": "Reste : {amount}",
   "@splitRemainder": {
     "placeholders": {
       "amount": {
@@ -1866,7 +1866,7 @@
       }
     }
   },
-  "splitsTotalMismatch": "Split amounts must total {expected}.",
+  "splitsTotalMismatch": "Le total des ventilations doit être de {expected}.",
   "@splitsTotalMismatch": {
     "placeholders": {
       "expected": {
@@ -1874,18 +1874,18 @@
       }
     }
   },
-  "splitOptionalFields": "Optional fields",
-  "foreignCurrency": "Foreign currency",
-  "noSubscriptionsHint": "You have no subscriptions yet. Create some on the Subscriptions page to link recurring expenses.",
-  "newTransferAction": "New Transfer",
-  "liabilitiesTitle": "Liabilities",
-  "newIncome": "New Income",
-  "newIncomeRaccoon": "New Snatch",
-  "create": "Create",
-  "accountCreated": "Account created.",
-  "liabilityCreated": "Liability created.",
-  "budgetCreated": "Budget created.",
-  "failedToCreateAccount": "Failed to create account: {error}",
+  "splitOptionalFields": "Champs facultatifs",
+  "foreignCurrency": "Devise étrangère",
+  "noSubscriptionsHint": "Vous n'avez pas encore d'abonnement. Créez-en sur la page Abonnements pour y lier vos dépenses récurrentes.",
+  "newTransferAction": "Nouveau virement",
+  "liabilitiesTitle": "Dettes",
+  "newIncome": "Nouveau revenu",
+  "newIncomeRaccoon": "Nouveau larcin",
+  "create": "Créer",
+  "accountCreated": "Compte créé.",
+  "liabilityCreated": "Dette créée.",
+  "budgetCreated": "Budget créé.",
+  "failedToCreateAccount": "Impossible de créer le compte : {error}",
   "@failedToCreateAccount": {
     "placeholders": {
       "error": {
@@ -1893,7 +1893,7 @@
       }
     }
   },
-  "failedToCreateBudget": "Failed to create budget: {error}",
+  "failedToCreateBudget": "Impossible de créer le budget : {error}",
   "@failedToCreateBudget": {
     "placeholders": {
       "error": {
@@ -1901,7 +1901,7 @@
       }
     }
   },
-  "noLiabilitiesFound": "No liabilities found.",
+  "noLiabilitiesFound": "Aucune dette trouvée.",
   "liabilityOwe": "Vous devez",
   "liabilityPaidBack": "Déjà remboursé",
   "liabilityLimit": "Plafond",
@@ -1925,25 +1925,25 @@
   "liabilityMonths": "{count, plural, =1{1 mois} other{{count} mois}}",
   "liabilityYearByYear": "Ce qui reste, année par année",
   "liabilityNoRate": "Ajoutez un taux d'intérêt pour voir un plan de remboursement.",
-  "liabilityType": "Liability type",
-  "liabilityTypeDebt": "Debt",
-  "liabilityTypeLoan": "Loan",
-  "liabilityTypeMortgage": "Mortgage",
-  "liabilityDirection": "Liability in/out",
-  "liabilityDirectionOwe": "I owe this debt to somebody else",
-  "liabilityDirectionOwed": "Somebody owes this debt to me",
-  "amountOwed": "I owe amount",
-  "debtStartDate": "Start date of debt",
-  "interestRate": "Interest",
-  "interestPeriod": "Interest period",
-  "interestPeriodDaily": "Per day",
-  "includeInNetWorth": "Include in net worth",
-  "accountNumber": "Account number",
+  "liabilityType": "Type de dette",
+  "liabilityTypeDebt": "Dette",
+  "liabilityTypeLoan": "Prêt",
+  "liabilityTypeMortgage": "Prêt immobilier",
+  "liabilityDirection": "Sens de la dette",
+  "liabilityDirectionOwe": "Je dois cette somme à quelqu'un",
+  "liabilityDirectionOwed": "Quelqu'un me doit cette somme",
+  "amountOwed": "Montant dû",
+  "debtStartDate": "Date de début de la dette",
+  "interestRate": "Intérêts",
+  "interestPeriod": "Période d'intérêt",
+  "interestPeriodDaily": "Par jour",
+  "includeInNetWorth": "Inclure dans la valeur nette",
+  "accountNumber": "Numéro de compte",
   "iban": "IBAN",
   "bic": "BIC",
-  "liabilityCurrencyHelp": "Default currency for this liability account.",
-  "interestPeriodHelp": "Cosmetic only — Firefly III does not calculate interest automatically.",
-  "failedToCreateLiability": "Failed to create liability: {error}",
+  "liabilityCurrencyHelp": "Devise par défaut de ce compte de dette.",
+  "interestPeriodHelp": "À titre indicatif : Firefly III ne calcule pas les intérêts automatiquement.",
+  "failedToCreateLiability": "Impossible de créer la dette : {error}",
   "@failedToCreateLiability": {
     "placeholders": {
       "error": {
@@ -1951,9 +1951,9 @@
       }
     }
   },
-  "navLiabilitiesRaccoon": "Debts",
-  "newTransferActionRaccoon": "New Stash Shuffle",
-  "liabilitiesTitleRaccoon": "Debts Owed",
+  "navLiabilitiesRaccoon": "Dettes",
+  "newTransferActionRaccoon": "Nouveau déplacement de butin",
+  "liabilitiesTitleRaccoon": "Dettes à rembourser",
   "tooltipOpenSection": "Ouvrir {section}.",
   "@tooltipOpenSection": {
     "placeholders": {
@@ -1973,7 +1973,7 @@
   "tooltipOpenLiabilities": "Ouvrir la vue des dettes et passifs.",
   "tooltipOpenProjection": "Ouvrir les scénarios et prévisions.",
   "tooltipOpenPrognosis": "Ouvrir le pronostic de solde en fin de mois.",
-  "projectionTabLongTerm": "Long-term forecast",
+  "projectionTabLongTerm": "Prévisions à long terme",
   "tooltipOpenSettings": "Ouvrir les paramètres et la connexion Firefly.",
   "tooltipToggleSidebar": "Déplier ou replier la barre latérale.",
   "tooltipSearchTransactions": "Rechercher du texte dans la page actuelle.",
@@ -1986,7 +1986,7 @@
   "columnSelection": "Sélectionner les colonnes",
   "columnDate": "Date",
   "columnAccount": "Compte",
-  "columnType": "Mode",
+  "columnType": "Type",
   "columnPayee": "Bénéficiaire",
   "columnDescription": "Commentaire",
   "columnCategory": "Catégorie",
@@ -2166,7 +2166,7 @@
   "invalidAmount": "Le montant doit être un nombre valide supérieur à 0.",
   "invalidForeignAmount": "Le montant en devise étrangère doit être un nombre valide supérieur à 0.",
   "exportFireflyData": "Sauvegarder les données Firefly",
-  "exportFireflyDataDescription": "Enregistre un instantané de vos données Firefly dans un fichier JSON : comptes, transactions avec chaque ventilation, budgets, catégories, étiquettes, factures, tirelires, règles récurrentes et devises.\n\nCe n'est pas une sauvegarde complète. Firefly III n'a pas de fonction de sauvegarde, et une application qui passe par son API ne peut pas atteindre la base de données, les pièces jointes ni la clé de l'instance. Restaurer un Firefly fonctionnel exige une archive de volumes prise sur le serveur ; voir le guide de déploiement.",
+  "exportFireflyDataDescription": "Enregistre un instantané de vos données Firefly dans un fichier JSON : comptes, transactions avec chaque ventilation, budgets, catégories, étiquettes, factures, tirelires, règles récurrentes et devises.\n\nCe n'est pas une sauvegarde complète. Firefly III n'a pas de fonction de sauvegarde, et une application qui passe par son API ne peut atteindre ni la base de données ni la clé de l'instance. Les pièces jointes sont listées, sans leur contenu. Restaurer un Firefly fonctionnel exige une archive de volumes prise sur le serveur ; voir le guide de déploiement.",
   "fireflyDataExportedTo": "Données Firefly exportées vers {path}",
   "missingInformation": "Informations manquantes",
   "missingDescription": "Veuillez saisir une description.",
@@ -2199,8 +2199,8 @@
   "roleUser": "Utilisateur",
   "roleViewer": "Lecteur",
   "roleAdminDescription": "Full access, including Firefly settings and user management.",
-  "roleUserDescription": "Can add and edit financial data.",
-  "roleViewerDescription": "Read-only access.",
+  "roleUserDescription": "Peut ajouter et modifier les données financières.",
+  "roleViewerDescription": "Accès en lecture seule.",
   "requireLogin": "Exiger la connexion à chaque lancement",
   "requireLoginDescription": "When off, signed-in users stay signed in between launches.",
   "switchUser": "Changer d'utilisateur",
@@ -2225,9 +2225,9 @@
   "loginInvalidCredentials": "Nom d'utilisateur ou mot de passe incorrect.",
   "signInWithPassword": "Se connecter avec un mot de passe",
   "backToProfiles": "Retour aux profils",
-  "passwordTooWeak": "Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.",
-  "passwordRequirements": "At least 10 characters, with uppercase, lowercase, a digit, and a special character.",
-  "passwordMissingRequirements": "Password is missing {requirements}.",
+  "passwordTooWeak": "Le mot de passe doit contenir au moins 10 caractères, dont une majuscule, une minuscule, un chiffre et un caractère spécial.",
+  "passwordRequirements": "Au moins 10 caractères, avec majuscule, minuscule, chiffre et caractère spécial.",
+  "passwordMissingRequirements": "Il manque au mot de passe : {requirements}.",
   "@passwordMissingRequirements": {
     "placeholders": {
       "requirements": {
@@ -2235,12 +2235,12 @@
       }
     }
   },
-  "passwordReqMinLength": "at least 10 characters",
-  "passwordReqUpper": "an uppercase letter",
-  "passwordReqLower": "a lowercase letter",
-  "passwordReqDigit": "a digit",
-  "passwordReqSpecial": "a special character",
-  "passwordPwned": "This password has appeared in a known data breach. Please choose another one.",
+  "passwordReqMinLength": "au moins 10 caractères",
+  "passwordReqUpper": "une majuscule",
+  "passwordReqLower": "une minuscule",
+  "passwordReqDigit": "un chiffre",
+  "passwordReqSpecial": "un caractère spécial",
+  "passwordPwned": "Ce mot de passe figure dans une fuite de données connue. Choisissez-en un autre.",
   "passwordsDoNotMatch": "Les mots de passe ne correspondent pas.",
   "usernameTaken": "Ce nom d'utilisateur est déjà utilisé.",
   "currentPasswordIncorrect": "Le mot de passe actuel est incorrect.",
@@ -2329,7 +2329,7 @@
   "recordedBalance": "Enregistré",
   "upcoming": "À venir",
   "fireflyBackups": "Sauvegardes Firefly",
-  "fireflyBackupsHint": "Une sauvegarde copie ce que l'API Firefly veut bien donner : comptes, transactions, budgets, factures, tirelires et récurrences, plus l'export de Firefly lui-même, seule copie des règles et des plafonds de budget. Elle n'atteint ni la base de données, ni les pièces jointes, ni la clé de l'instance : une instance détruite a toujours besoin de son archive de volume.",
+  "fireflyBackupsHint": "Une sauvegarde copie ce que l'API Firefly veut bien donner : comptes, transactions, budgets, factures, tirelires, récurrences et pièces jointes, plus l'export de Firefly lui-même, seule copie des règles et des plafonds de budget. Elle n'atteint ni la base de données ni la clé de l'instance : une instance détruite a toujours besoin de son archive de volume.",
   "backupTakeNow": "Créer une sauvegarde",
   "backupReading": "Lecture de {stage}…",
   "@backupReading": {
@@ -2431,7 +2431,7 @@
     }
   },
   "backupRestoreDeletes": "Supprimer aussi les lignes ajoutées depuis cette sauvegarde",
-  "backupRestoreNote": "Les lignes remises reviennent sous de nouveaux identifiants, et une nouvelle sauvegarde est prise avant toute écriture. Les règles, les plafonds de budget, les pièces jointes et les devises ne peuvent pas être réécrits via l'API.",
+  "backupRestoreNote": "Les lignes remises reviennent sous de nouveaux identifiants, et une nouvelle sauvegarde est prise avant toute écriture. Les règles, les plafonds de budget et les devises ne peuvent pas être réécrits via l'API.",
   "backupRestoreDone": "{applied} lignes restaurées, {failed} en échec",
   "@backupRestoreDone": {
     "placeholders": {
@@ -3133,5 +3133,671 @@
   "importStatementAdded": "{count} transactions ajoutées.",
   "importStatementStopped": "Arrêté après {added} transactions : {error}",
   "importStatementNothingNew": "Chaque ligne de ce relevé est déjà dans Firefly.",
-  "accountDetails": "Détails du compte"
+  "accountDetails": "Détails du compte",
+  "categoriesTagsTitle": "Catégories et étiquettes",
+  "categoriesTagsSubtitle": "Classez vos dépenses par catégorie et par étiquettes personnalisées.",
+  "categoriesTabLabel": "Catégories",
+  "sideMenuAddContainer": "Nouveau conteneur",
+  "sideMenuEditContainer": "Modifier le conteneur",
+  "sideMenuContainerName": "Nom du conteneur",
+  "sideMenuContainerNameHint": "ex. Rapports, Personnel, Outils",
+  "sideMenuContainerIcon": "Icône du conteneur",
+  "sideMenuCollapsibleContainer": "Conteneur repliable",
+  "sideMenuCollapsibleHelp": "Permet de replier et de déployer les éléments avec une flèche",
+  "sideMenuReset": "Réinitialiser",
+  "sideMenuResetTitle": "Réinitialiser la disposition du menu latéral",
+  "sideMenuResetMessage": "Voulez-vous vraiment rétablir la disposition par défaut du menu latéral ?",
+  "sideMenuLayoutTitle": "Disposition du menu latéral",
+  "sideMenuLayoutSubtitle": "Réorganisez les éléments en appuyant longuement ou en faisant glisser les lignes dans un conteneur ou hors de celui-ci",
+  "sideMenuAddContainerAction": "Ajouter un conteneur",
+  "sideMenuDeleteContainer": "Supprimer le conteneur",
+  "sideMenuMoveOutOfContainer": "Sortir du conteneur",
+  "sideMenuMoveIntoContainer": "Déplacer dans un conteneur",
+  "sideMenuBadgeCollapsible": "Repliable",
+  "sideMenuBadgeStatic": "Section fixe",
+  "sideMenuIconFolder": "Dossier",
+  "sideMenuIconDashboard": "Tableau de bord",
+  "sideMenuIconWallet": "Portefeuille",
+  "sideMenuIconScale": "Balance",
+  "sideMenuIconArrows": "Flèches",
+  "sideMenuIconTarget": "Cible",
+  "sideMenuIconPiggyBank": "Tirelire",
+  "sideMenuIconRepeat": "Répéter",
+  "sideMenuIconPieChart": "Camembert",
+  "sideMenuIconIncome": "Revenus",
+  "sideMenuIconStore": "Boutique",
+  "sideMenuIconSparkles": "Étincelles",
+  "sideMenuIconHistory": "Historique",
+  "sideMenuIconLayers": "Calques",
+  "sideMenuIconList": "Liste",
+  "sideMenuIconBookmark": "Signet",
+  "sideMenuIconStar": "Étoile",
+  "sideMenuIconBox": "Boîte",
+  "sideMenuIconBriefcase": "Mallette",
+  "sideMenuIconBank": "Banque",
+  "sideMenuIconCoins": "Pièces",
+  "sideMenuIconGrid": "Grille",
+  "undoTitleLiabilityDeleted": "Passif supprimé",
+  "navPayeesSubtitle": "Commerces, personnes et entreprises qui reçoivent votre argent",
+  "newPayeeLabel": "Nouveau bénéficiaire",
+  "deleteCategoryTitle": "Supprimer la catégorie",
+  "deleteCategoryMessage": "Voulez-vous vraiment supprimer la catégorie « {name} » ? Elle sera retirée de toutes les transactions.",
+  "@deleteCategoryMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteTagTitle": "Supprimer l'étiquette",
+  "deleteTagMessage": "Voulez-vous vraiment supprimer l'étiquette « {name} » ? Elle sera retirée de toutes les transactions.",
+  "@deleteTagMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToDeleteCategory": "Échec de la suppression de la catégorie : {error}",
+  "@failedToDeleteCategory": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToDeleteTag": "Échec de la suppression de l'étiquette : {error}",
+  "@failedToDeleteTag": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryNameLabel": "Nom de la catégorie",
+  "tagNameLabel": "Nom de l'étiquette",
+  "payeeNameLabel": "Nom du bénéficiaire ou de la destination",
+  "notesOptional": "Notes (facultatif)",
+  "descriptionOptional": "Description (facultatif)",
+  "accountTypeLabel": "Type de compte",
+  "accountTypeAsset": "Compte d'actif",
+  "accountTypeExpense": "Compte de dépenses",
+  "accountTypeRevenue": "Compte de recettes",
+  "accountTypeLiability": "Compte de passif",
+  "currencyLabel": "Devise",
+  "fireflyAssetRoleLabel": "Rôle de l'actif dans Firefly",
+  "liabilitySubtypeLabel": "Sous-type de passif",
+  "creditCardSubtype": "Carte de crédit",
+  "directionLabel": "Sens",
+  "directionOwe": "Je dois (crédit)",
+  "directionOwed": "On me doit (débit)",
+  "customClassificationLabel": "Classement personnalisé",
+  "customClassificationHelp": "Détermine la section où ce compte apparaît",
+  "savingsAccountsGroup": "Comptes d'épargne",
+  "creditCardsGroup": "Cartes de crédit",
+  "investmentAccountsGroup": "Comptes d'investissement",
+  "loansLiabilitiesGroup": "Prêts (passifs)",
+  "openingBalanceLabel": "Solde d'ouverture",
+  "virtualBalanceLabel": "Solde virtuel",
+  "virtualBalanceHelp": "Solde personnalisé utilisé dans les calculs",
+  "accountNumberField": "Numéro de compte",
+  "activeAccountTitle": "Compte actif",
+  "includeInNetWorthTitle": "Inclure dans le patrimoine net",
+  "interestRateLabel": "Taux d'intérêt (%)",
+  "interestPeriodLabel": "Période d'intérêt",
+  "accountOwnerLabel": "Titulaire du compte",
+  "inactiveAccountsHelp": "Les comptes inactifs sont masqués dans les vues par défaut",
+  "netWorthHelp": "Inclure ce compte dans le patrimoine net total",
+  "bulkLinkConfirmTitle": "Confirmer la liaison et l'affectation groupées",
+  "bulkLinkConfirmBody": "Vous allez affecter {targetType} « {target} » à {txCount} transaction(s) correspondant à {sourceType} « {source} ».",
+  "@bulkLinkConfirmBody": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "sourceType": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "targetType": {
+        "type": "String"
+      },
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkLinkConfirmBodyRecurring": "Vous allez affecter {targetType} « {target} » à {txCount} transaction(s) et {recCount} transaction(s) récurrente(s) correspondant à {sourceType} « {source} ».",
+  "@bulkLinkConfirmBodyRecurring": {
+    "placeholders": {
+      "recCount": {
+        "type": "int"
+      },
+      "source": {
+        "type": "String"
+      },
+      "sourceType": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "targetType": {
+        "type": "String"
+      },
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkLinkApplyAction": "Appliquer la liaison groupée",
+  "bulkLinkSuccess": "{txCount} transaction(s) liée(s) et mise(s) à jour !",
+  "@bulkLinkSuccess": {
+    "placeholders": {
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkLinkSuccessRecurring": "{txCount} transaction(s) et {recCount} transaction(s) récurrente(s) liée(s) et mise(s) à jour !",
+  "@bulkLinkSuccessRecurring": {
+    "placeholders": {
+      "recCount": {
+        "type": "int"
+      },
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "targetAttributeToAssign": "Attribut cible à affecter",
+  "linkApplyAction": "Appliquer le lien",
+  "linkApplyingAction": "Application...",
+  "linkSelectTarget": "Choisir la cible : {type}",
+  "@linkSelectTarget": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "linkChooseCategory": "Choisir une catégorie...",
+  "linkChooseTag": "Choisir une étiquette...",
+  "linkChooseBudget": "Choisir un budget...",
+  "failedToLoadCategories": "Échec du chargement des catégories : {error}",
+  "@failedToLoadCategories": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToLoadTags": "Échec du chargement des étiquettes : {error}",
+  "@failedToLoadTags": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToLoadBudgets": "Échec du chargement des budgets : {error}",
+  "@failedToLoadBudgets": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "linkNotSelected": "Non sélectionné",
+  "linkTargetToAssign": "Cible à affecter :",
+  "linkImpactSummary": "Résumé de l'impact",
+  "linkMatchingTransactions": "Transactions correspondantes :",
+  "linkMatchingRecurring": "Transactions récurrentes correspondantes :",
+  "linkRecurringDisabled": "0 (désactivé)",
+  "linkApplyToRecurring": "Appliquer aux transactions récurrentes et aux abonnements",
+  "linkEntityTitle": "Lier {type} : « {name} »",
+  "@linkEntityTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "linkAutoAssignTooltip": "Lier ou affecter automatiquement...",
+  "personNameHint": "ex. Alex, Sam, Léo",
+  "customSplitTitle": "Répartition personnalisée : {name}",
+  "@customSplitTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resetEqualSplit": "Rétablir la répartition égale",
+  "saveSplit": "Enregistrer la répartition",
+  "filterChipAccountPayee": "Compte ou bénéficiaire : {value}",
+  "@filterChipAccountPayee": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "filterChipSearch": "Recherche : « {query} »",
+  "@filterChipSearch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "filterChipType": "Type : {type}",
+  "@filterChipType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "chartMarkerEndOfMonth": "FdM",
+  "chartMarkerEndOfNextMonth": "FdM+1",
+  "chartMarkerEnd": "FIN",
+  "searchHintAccounts": "Rechercher par nom de compte, type, rôle, IBAN ou numéro.",
+  "searchHintTransactions": "Rechercher par description, compte, catégorie, étiquette ou note.",
+  "fileTypeBankExport": "Export bancaire",
+  "fileTypeImages": "Images",
+  "historyDetailSubscriptionDeleted": "Abonnement supprimé « {name} »",
+  "@historyDetailSubscriptionDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailSubscriptionCreated": "Abonnement créé « {name} »",
+  "@historyDetailSubscriptionCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailSubscriptionUpdated": "Abonnement mis à jour « {name} »",
+  "@historyDetailSubscriptionUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailRecurrenceDeleted": "Transaction récurrente supprimée « {name} »",
+  "@historyDetailRecurrenceDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailRecurrenceCreated": "Transaction récurrente créée « {name} »",
+  "@historyDetailRecurrenceCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailRecurrenceUpdated": "Transaction récurrente mise à jour « {name} »",
+  "@historyDetailRecurrenceUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailAccountDeleted": "Compte supprimé « {name} »",
+  "@historyDetailAccountDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailAccountCreated": "Compte créé « {name} »",
+  "@historyDetailAccountCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailAccountRenamed": "Nom du compte : {from} -> {to}",
+  "@historyDetailAccountRenamed": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailBudgetDeleted": "Budget supprimé « {name} »",
+  "@historyDetailBudgetDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailBudgetCreated": "Budget créé « {name} »",
+  "@historyDetailBudgetCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailBudgetUpdated": "Budget mis à jour « {name} »",
+  "@historyDetailBudgetUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailLiabilityDeleted": "Passif supprimé « {name} »",
+  "@historyDetailLiabilityDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailLiabilityCreated": "Passif créé « {name} »",
+  "@historyDetailLiabilityCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailPiggyBankCreated": "Tirelire créée « {name} »",
+  "@historyDetailPiggyBankCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailPiggyBankUpdated": "Tirelire mise à jour « {name} »",
+  "@historyDetailPiggyBankUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailPiggyBankDeleted": "Tirelire supprimée « {name} »",
+  "@historyDetailPiggyBankDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionCreated": "Transaction créée « {description} »",
+  "@historyDetailTransactionCreated": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionUpdated": "Transaction mise à jour « {description} »",
+  "@historyDetailTransactionUpdated": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionDeleted": "Transaction supprimée « {description} »",
+  "@historyDetailTransactionDeleted": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailReconciled": "Rapprochée « {description} »",
+  "@historyDetailReconciled": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailUnreconciled": "Non rapprochée « {description} »",
+  "@historyDetailUnreconciled": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailProjectionMargin": "Marge de projection : {from} -> {to}",
+  "@historyDetailProjectionMargin": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailProjectionHorizon": "Horizon de projection : {from} -> {to}",
+  "@historyDetailProjectionHorizon": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailProjectionInclusion": "Options d'inclusion de la projection mises à jour",
+  "historyDetailLanguage": "Langue : {from} -> {to}",
+  "@historyDetailLanguage": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailFunMode": "Mode amusant : {from} -> {to}",
+  "@historyDetailFunMode": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionPageSize": "Taille de page des transactions : {from} -> {to}",
+  "@historyDetailTransactionPageSize": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailThemeMode": "Mode du thème : {from} -> {to}",
+  "@historyDetailThemeMode": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailThemePalette": "Palette du thème : {from} -> {to}",
+  "@historyDetailThemePalette": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailThemeAccent": "Accent du thème : {from} -> {to}",
+  "@historyDetailThemeAccent": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyRevertedText": "Annulé : {text}",
+  "@historyRevertedText": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHintBudgets": "Rechercher par nom de budget ou de catégorie.",
+  "searchHintSubscriptions": "Rechercher par nom d'abonnement ou de catégorie.",
+  "searchHintPiggyBanks": "Rechercher par nom de tirelire.",
+  "deletePayeeTitle": "Supprimer le bénéficiaire",
+  "editPayeeTitle": "Modifier le bénéficiaire",
+  "accountMismatchLiability": "Ce compte est un passif dans Firefly III. Pour le classer comme compte d'actif ou d'investissement, modifiez son type.",
+  "accountMismatchAsset": "Ce compte est un actif dans Firefly III. Pour le classer comme prêt (passif), modifiez son type.",
+  "accountTabBasic": "De base",
+  "accountTabBanking": "Bancaire",
+  "accountTabSettings": "Paramètres",
+  "openingDateLabel": "Date d'ouverture",
+  "noPeopleConfiguredYet": "Aucune personne configurée pour l'instant. Ajoutez-les dans Paramètres → Personnes et propriété.",
+  "failedToApplyLink": "Échec de l'application du lien : {error}",
+  "@failedToApplyLink": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "activeFiltersLabel": "Filtres actifs :",
+  "filterChipReconciled": "Rapprochement : {value}",
+  "@filterChipReconciled": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "undoRepeatingMoreLines": "Non annulé : cette transaction récurrente a plus de lignes que l'entrée enregistrée, et l'annuler les supprimerait.",
+  "undoAccountHoldsTransactions": "Le compte contient des transactions, et le supprimer les supprimerait aussi. Supprimez-le depuis sa propre page si c'est ce que vous voulez.",
+  "undoCannotEmptyFields": "Non annulé : Firefly III ne peut pas vider {fields} via son API. Supprimez-le dans Firefly III lui-même.",
+  "@undoCannotEmptyFields": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "noPayeesCreateFirst": "Aucun bénéficiaire trouvé. Créez votre premier bénéficiaire !",
+  "noPayeesMatching": "Aucun bénéficiaire ne correspond à « {query} ».",
+  "@noPayeesMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "newCategoryLabel": "Nouvelle catégorie",
+  "newTagLabel": "Nouvelle étiquette",
+  "noCategoriesCreateFirst": "Aucune catégorie trouvée. Créez votre première catégorie !",
+  "noCategoriesMatching": "Aucune catégorie ne correspond à « {query} ».",
+  "@noCategoriesMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "noTagsCreateFirst": "Aucune étiquette trouvée. Créez votre première étiquette !",
+  "noTagsMatching": "Aucune étiquette ne correspond à « {query} ».",
+  "@noTagsMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "noPiggyBanksMatching": "Aucune tirelire ne correspond à « {query} ».",
+  "@noPiggyBanksMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToDeletePayee": "Échec de la suppression du bénéficiaire : {error}",
+  "@failedToDeletePayee": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmUnreconcileBody": "Voulez-vous vraiment marquer cette transaction comme non rapprochée ?",
+  "confirmReconcileBody": "Voulez-vous vraiment marquer cette transaction comme rapprochée ?",
+  "loadMcpKeysFailed": "Échec du chargement des clés d'agent MCP : {error}",
+  "@loadMcpKeysFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "inactiveShownStatus": "Inactifs : affichés",
+  "inactiveHiddenStatus": "Inactifs : masqués",
+  "ownerSharePercentHint": "Définissez la part en pourcentage de chaque titulaire (le total doit être de 100 %) :",
+  "writeAheadResultFailed": "Écriture anticipée : {created} créées, {failed} en échec",
+  "@writeAheadResultFailed": {
+    "placeholders": {
+      "created": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordChangeEndsKeys": "Le changer met aussi fin aux clés d'agent créées avec l'ancien mot de passe.",
+  "mcpKeyIssuedBodyServer": "Envoyez cette clé au serveur comme jeton bearer. Elle est déjà remplie dans les détails ci-dessous. Vous pourrez la rouvrir plus tard depuis cette liste.",
+  "mcpServerHint": "Ce serveur répond lui-même aux agents, y compris si vous utilisez un navigateur.",
+  "undoPartlyRestored": "Le compte est de retour, mais {count} des lignes supprimées avec lui manquent encore. Annulez cette entrée dans l'historique pour réessayer. Réponse de Firefly III : {error}",
+  "undoFilesNotRestored": "La transaction est de retour, mais {count} de ses fichiers ont été refusés. Réponse de Firefly III : {error}"
 }

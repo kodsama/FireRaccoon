@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
+import '../l10n/app_localizations.dart';
+import '../l10n/l10n_extensions.dart';
 import '../providers/data_providers.dart';
 import '../providers/paginated_transactions_provider.dart';
 import '../theme/app_theme.dart';
@@ -15,27 +17,27 @@ enum EntityLinkingSourceType { payee, category, tag }
 enum EntityLinkingTargetType { category, tag, budget }
 
 extension EntityLinkingSourceTypeX on EntityLinkingSourceType {
-  String get label {
+  String label(AppLocalizations l10n) {
     switch (this) {
       case EntityLinkingSourceType.payee:
-        return 'Payee';
+        return l10n.payee;
       case EntityLinkingSourceType.category:
-        return 'Category';
+        return l10n.category;
       case EntityLinkingSourceType.tag:
-        return 'Tag';
+        return l10n.filterTag;
     }
   }
 }
 
 extension EntityLinkingTargetTypeX on EntityLinkingTargetType {
-  String get label {
+  String label(AppLocalizations l10n) {
     switch (this) {
       case EntityLinkingTargetType.category:
-        return 'Category';
+        return l10n.category;
       case EntityLinkingTargetType.tag:
-        return 'Tag';
+        return l10n.filterTag;
       case EntityLinkingTargetType.budget:
-        return 'Budget';
+        return l10n.budgetLabel;
     }
   }
 }
@@ -171,12 +173,24 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
 
     final confirmed = await showConfirmationDialog(
       context: context,
-      title: 'Confirm Bulk Link & Assign',
-      message:
-          'You are about to assign ${_targetType.label} "$targetName" to ${impactedTxs.length} transaction(s)'
-          '${_applyToRecurring && impactedRecs.isNotEmpty ? " and ${impactedRecs.length} recurring transaction(s)" : ""}'
-          ' matching ${widget.sourceType.label} "${widget.sourceName}".',
-      confirmLabel: 'Apply Bulk Link',
+      title: context.l10n.bulkLinkConfirmTitle,
+      message: _applyToRecurring && impactedRecs.isNotEmpty
+          ? context.l10n.bulkLinkConfirmBodyRecurring(
+              impactedRecs.length,
+              widget.sourceName,
+              widget.sourceType.label(context.l10n),
+              targetName,
+              _targetType.label(context.l10n),
+              impactedTxs.length,
+            )
+          : context.l10n.bulkLinkConfirmBody(
+              widget.sourceName,
+              widget.sourceType.label(context.l10n),
+              targetName,
+              _targetType.label(context.l10n),
+              impactedTxs.length,
+            ),
+      confirmLabel: context.l10n.bulkLinkApplyAction,
     );
 
     if (confirmed != true) return;
@@ -242,9 +256,12 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
         Navigator.of(context).pop();
         showInfoToast(
           context,
-          'Successfully linked and updated $txUpdatedCount transaction(s)'
-          '${recUpdatedCount > 0 ? " and $recUpdatedCount recurring transaction(s)" : ""}'
-          '!',
+          recUpdatedCount > 0
+              ? context.l10n.bulkLinkSuccessRecurring(
+                  recUpdatedCount,
+                  txUpdatedCount,
+                )
+              : context.l10n.bulkLinkSuccess(txUpdatedCount),
         );
         if (_targetType == EntityLinkingTargetType.category) {
           offerRuleSuggestion(context, ref, categoryChanges);
@@ -253,7 +270,7 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
     } catch (e) {
       if (mounted) {
         setState(() => _isSaving = false);
-        reportError(context, 'Failed to apply link: $e');
+        reportError(context, context.l10n.failedToApplyLink('$e'));
       }
     } finally {
       // The rows before one that failed were saved all the same.
@@ -320,7 +337,10 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Link ${widget.sourceType.label}: "${widget.sourceName}"',
+                          context.l10n.linkEntityTitle(
+                            widget.sourceName,
+                            widget.sourceType.label(context.l10n),
+                          ),
                           style: TextStyle(
                             fontFamily: AppTypography.headingFont,
                             fontWeight: FontWeight.w700,
@@ -338,33 +358,33 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
+              SizedBox(height: 24),
 
               // Target Type Selection
               Text(
-                'Target Attribute to Assign',
+                context.l10n.targetAttributeToAssign,
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
                   fontSize: 13,
                   color: colors.text2,
                 ),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               SegmentedButton<EntityLinkingTargetType>(
-                segments: const [
+                segments: [
                   ButtonSegment(
                     value: EntityLinkingTargetType.category,
-                    label: Text('Category'),
+                    label: Text(context.l10n.category),
                     icon: Icon(LucideIcons.folder, size: 16),
                   ),
                   ButtonSegment(
                     value: EntityLinkingTargetType.tag,
-                    label: Text('Tag'),
+                    label: Text(context.l10n.filterTag),
                     icon: Icon(LucideIcons.tag, size: 16),
                   ),
                   ButtonSegment(
                     value: EntityLinkingTargetType.budget,
-                    label: Text('Budget'),
+                    label: Text(context.l10n.budgetLabel),
                     icon: Icon(LucideIcons.piggyBank, size: 16),
                   ),
                 ],
@@ -393,7 +413,7 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
 
               // Target Selection Dropdown
               Text(
-                'Select Target ${_targetType.label}',
+                context.l10n.linkSelectTarget(_targetType.label(context.l10n)),
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
                   fontSize: 13,
@@ -404,7 +424,8 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
               if (_targetType == EntityLinkingTargetType.category)
                 categoriesAsync.when(
                   loading: () => const LinearProgressIndicator(),
-                  error: (e, _) => Text('Failed to load categories: $e'),
+                  error: (e, _) =>
+                      Text(context.l10n.failedToLoadCategories('$e')),
                   data: (categories) {
                     return DropdownButtonFormField<String>(
                       initialValue: _selectedTargetName,
@@ -431,14 +452,14 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
                               ?.id;
                         });
                       },
-                      hint: const Text('Choose category...'),
+                      hint: Text(context.l10n.linkChooseCategory),
                     );
                   },
                 )
               else if (_targetType == EntityLinkingTargetType.tag)
                 tagsAsync.when(
                   loading: () => const LinearProgressIndicator(),
-                  error: (e, _) => Text('Failed to load tags: $e'),
+                  error: (e, _) => Text(context.l10n.failedToLoadTags('$e')),
                   data: (tags) {
                     return DropdownButtonFormField<String>(
                       initialValue: _selectedTargetName,
@@ -465,14 +486,14 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
                               ?.id;
                         });
                       },
-                      hint: const Text('Choose tag...'),
+                      hint: Text(context.l10n.linkChooseTag),
                     );
                   },
                 )
               else
                 budgetsAsync.when(
                   loading: () => const LinearProgressIndicator(),
-                  error: (e, _) => Text('Failed to load budgets: $e'),
+                  error: (e, _) => Text(context.l10n.failedToLoadBudgets('$e')),
                   data: (budgets) {
                     return DropdownButtonFormField<String>(
                       initialValue: _selectedTargetName,
@@ -499,7 +520,7 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
                               ?.id;
                         });
                       },
-                      hint: const Text('Choose budget...'),
+                      hint: Text(context.l10n.linkChooseBudget),
                     );
                   },
                 ),
@@ -508,8 +529,8 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
               // Apply to recurring transactions toggle
               CheckboxListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text(
-                  'Apply to recurring transactions / subscriptions',
+                title: Text(
+                  context.l10n.linkApplyToRecurring,
                   style: TextStyle(fontSize: 14),
                 ),
                 value: _applyToRecurring,
@@ -543,7 +564,7 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          'Impact Summary',
+                          context.l10n.linkImpactSummary,
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 14,
@@ -557,7 +578,7 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Matching Transactions:',
+                          context.l10n.linkMatchingTransactions,
                           style: TextStyle(fontSize: 13, color: colors.text2),
                         ),
                         Text(
@@ -575,13 +596,13 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Matching Recurring Transactions:',
+                          context.l10n.linkMatchingRecurring,
                           style: TextStyle(fontSize: 13, color: colors.text2),
                         ),
                         Text(
                           _applyToRecurring
                               ? '${matchingRecurrences.length}'
-                              : '0 (disabled)',
+                              : context.l10n.linkRecurringDisabled,
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 13,
@@ -595,13 +616,13 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Target to Assign:',
+                          context.l10n.linkTargetToAssign,
                           style: TextStyle(fontSize: 13, color: colors.text2),
                         ),
                         Text(
                           _selectedTargetName != null
-                              ? '${_targetType.label}: "$_selectedTargetName"'
-                              : 'Not selected',
+                              ? '${_targetType.label(context.l10n)}: "$_selectedTargetName"'
+                              : context.l10n.linkNotSelected,
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 13,
@@ -625,7 +646,7 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
                     onPressed: _isSaving
                         ? null
                         : () => Navigator.of(context).pop(),
-                    child: const Text('Cancel'),
+                    child: Text(context.l10n.cancel),
                   ),
                   const SizedBox(width: 12),
                   ElevatedButton.icon(
@@ -639,7 +660,11 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
                             ),
                           )
                         : const Icon(LucideIcons.link2, size: 16),
-                    label: Text(_isSaving ? 'Applying...' : 'Apply Link'),
+                    label: Text(
+                      _isSaving
+                          ? context.l10n.linkApplyingAction
+                          : context.l10n.linkApplyAction,
+                    ),
                     onPressed:
                         (_isSaving ||
                             _selectedTargetName == null ||

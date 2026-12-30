@@ -45,7 +45,7 @@ class EntityHeaderActions extends ConsumerWidget {
         if (onLink != null) ...[
           EntityActionIcon(
             icon: LucideIcons.link2,
-            tooltip: 'Link / Auto-Assign...',
+            tooltip: l10n.linkAutoAssignTooltip,
             onTap: onLink!,
             color: colors.text3,
             size: iconSize,

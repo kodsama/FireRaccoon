@@ -1304,7 +1304,7 @@
     }
   },
   "deleteSubscription": "Delete Subscription",
-  "deleteSubscriptionConfirmBody": "Are you sure you want to delete the subscription \"{name}\"? This action cannot be undone.",
+  "deleteSubscriptionConfirmBody": "Are you sure you want to delete the subscription \"{name}\"? You can bring it back from the history.",
   "@deleteSubscriptionConfirmBody": {
     "placeholders": {
       "name": {
@@ -1467,7 +1467,7 @@
     }
   },
   "deleteRecurringTransaction": "Delete Recurring Transaction",
-  "deleteRecurringTransactionConfirmBody": "Are you sure you want to delete the recurring transaction \"{name}\"? This action cannot be undone.",
+  "deleteRecurringTransactionConfirmBody": "Are you sure you want to delete the recurring transaction \"{name}\"? You can bring it back from the history.",
   "@deleteRecurringTransactionConfirmBody": {
     "placeholders": {
       "name": {
@@ -1551,7 +1551,7 @@
     }
   },
   "deletePiggyBank": "Delete piggy bank",
-  "deletePiggyBankConfirmBody": "Are you sure you want to delete the piggy bank \"{name}\"? This action cannot be undone.",
+  "deletePiggyBankConfirmBody": "Are you sure you want to delete the piggy bank \"{name}\"? You can bring it back from the history.",
   "@deletePiggyBankConfirmBody": {
     "placeholders": {
       "name": {
@@ -2160,7 +2160,7 @@
     }
   },
   "oneTransaction": "1 transaction",
-  "deleteBudgetConfirmBody": "Are you sure you want to delete the budget \"{name}\"? This action cannot be undone.",
+  "deleteBudgetConfirmBody": "Are you sure you want to delete the budget \"{name}\"? You can bring it back from the history.",
   "@deleteBudgetConfirmBody": {
     "placeholders": {
       "name": {
@@ -2236,7 +2236,7 @@
   "noTransactionsForBudget": "No transactions for this budget.",
   "noTransactionsForAccount": "No transactions for this account.",
   "deleteAccount": "Delete Account",
-  "deletePayeeConfirmBody": "Delete the payee \"{name}\"? Firefly III also deletes every transaction with this payee, and the recurring transactions that use it. This action cannot be undone.",
+  "deletePayeeConfirmBody": "Delete the payee \"{name}\"? Firefly III also deletes every transaction with this payee, and the recurring transactions that use it. You can bring it back from the history.",
   "@deletePayeeConfirmBody": {
     "placeholders": {
       "name": {
@@ -2244,7 +2244,7 @@
       }
     }
   },
-  "deleteAccountConfirmBody": "Delete the account \"{name}\"? Firefly III also deletes every transaction to or from it, and the recurring transactions that use it. This action cannot be undone.",
+  "deleteAccountConfirmBody": "Delete the account \"{name}\"? Firefly III also deletes every transaction to or from it, and the recurring transactions that use it. You can bring it back from the history.",
   "@deleteAccountConfirmBody": {
     "placeholders": {
       "name": {
@@ -2432,7 +2432,7 @@
   "none": "(none)",
   "attachmentsNotSupported": "Attachments are not supported in this app yet.",
   "deleteTransaction": "Delete Transaction",
-  "deleteTransactionConfirmBody": "Are you sure you want to delete \"{description}\"? This action cannot be undone.",
+  "deleteTransactionConfirmBody": "Are you sure you want to delete \"{description}\"? You can bring it back from the history.",
   "@deleteTransactionConfirmBody": {
     "placeholders": {
       "description": {
@@ -2978,7 +2978,7 @@
   "invalidAmount": "Amount must be a valid number greater than 0.",
   "invalidForeignAmount": "Foreign amount must be a valid number greater than 0.",
   "exportFireflyData": "Back up Firefly data",
-  "exportFireflyDataDescription": "Saves a snapshot of your Firefly data to a JSON file: accounts, transactions with every split, budgets, categories, tags, bills, piggy banks, recurring rules and currencies.\n\nThis is not a full backup. Firefly III has no backup feature, and an app talking to its API cannot reach the database, uploaded attachments or the instance key. Restoring a working Firefly needs a volume archive taken on the server; see the deployment guide.",
+  "exportFireflyDataDescription": "Saves a snapshot of your Firefly data to a JSON file: accounts, transactions with every split, budgets, categories, tags, bills, piggy banks, recurring rules and currencies.\n\nThis is not a full backup. Firefly III has no backup feature, and an app talking to its API cannot reach the database or the instance key. Attached files are listed, not included. Restoring a working Firefly needs a volume archive taken on the server; see the deployment guide.",
   "fireflyDataExportedTo": "Firefly data exported to {path}",
   "@fireflyDataExportedTo": {
     "placeholders": {
@@ -3190,7 +3190,7 @@
   "recordedBalance": "Recorded",
   "upcoming": "Upcoming",
   "fireflyBackups": "Firefly backups",
-  "fireflyBackupsHint": "A backup copies what the Firefly API will hand over: accounts, transactions, budgets, bills, piggy banks and recurrences, plus Firefly's own export, which is the only copy of rules and budget limits. It cannot reach the database, the attachments or the instance key, so a destroyed instance still needs its volume archive.",
+  "fireflyBackupsHint": "A backup copies what the Firefly API will hand over: accounts, transactions, budgets, bills, piggy banks, recurrences and attached files, plus Firefly's own export, which is the only copy of rules and budget limits. It cannot reach the database or the instance key, so a destroyed instance still needs its volume archive.",
   "backupTakeNow": "Take a backup",
   "backupReading": "Reading {stage}…",
   "@backupReading": {
@@ -3340,7 +3340,7 @@
     }
   },
   "backupRestoreDeletes": "Also remove rows added since this backup",
-  "backupRestoreNote": "Rows put back come back under new identifiers, and a fresh backup is taken before anything is written. Rules, budget limits, attachments and currencies cannot be written back through the API.",
+  "backupRestoreNote": "Rows put back come back under new identifiers, and a fresh backup is taken before anything is written. Rules, budget limits and currencies cannot be written back through the API.",
   "backupRestoreDone": "Restored {applied} rows, {failed} failed",
   "@backupRestoreDone": {
     "placeholders": {
@@ -4594,5 +4594,691 @@
     }
   },
   "importStatementNothingNew": "Every line of this statement is already in Firefly.",
-  "accountDetails": "Account details"
+  "accountDetails": "Account details",
+  "categoriesTagsTitle": "Categories & Tags",
+  "categoriesTagsSubtitle": "Organize your spending by category and custom tags.",
+  "categoriesTabLabel": "Categories",
+  "sideMenuAddContainer": "Add New Container",
+  "sideMenuEditContainer": "Edit Container",
+  "sideMenuContainerName": "Container Name",
+  "sideMenuContainerNameHint": "e.g. Reports, Personal, Tools",
+  "sideMenuContainerIcon": "Container Icon",
+  "sideMenuCollapsibleContainer": "Collapsible Container",
+  "sideMenuCollapsibleHelp": "Allows collapsing and expanding items with a chevron arrow",
+  "sideMenuReset": "Reset",
+  "sideMenuResetTitle": "Reset Side Menu Layout",
+  "sideMenuResetMessage": "Are you sure you want to reset the side menu layout to default?",
+  "sideMenuLayoutTitle": "Side Menu Layout",
+  "sideMenuLayoutSubtitle": "Reorganize menu items by long-pressing or dragging rows directly into or out of containers",
+  "sideMenuAddContainerAction": "Add Container",
+  "sideMenuDeleteContainer": "Delete Container",
+  "sideMenuMoveOutOfContainer": "Move out of container",
+  "sideMenuMoveIntoContainer": "Move into Container",
+  "sideMenuBadgeCollapsible": "Collapsible",
+  "sideMenuBadgeStatic": "Static Section",
+  "sideMenuIconFolder": "Folder",
+  "sideMenuIconDashboard": "Dashboard",
+  "sideMenuIconWallet": "Wallet",
+  "sideMenuIconScale": "Scale",
+  "sideMenuIconArrows": "Arrows",
+  "sideMenuIconTarget": "Target",
+  "sideMenuIconPiggyBank": "Piggy Bank",
+  "sideMenuIconRepeat": "Repeat",
+  "sideMenuIconPieChart": "Pie Chart",
+  "sideMenuIconIncome": "Income",
+  "sideMenuIconStore": "Store",
+  "sideMenuIconSparkles": "Sparkles",
+  "sideMenuIconHistory": "History",
+  "sideMenuIconLayers": "Layers",
+  "sideMenuIconList": "List",
+  "sideMenuIconBookmark": "Bookmark",
+  "sideMenuIconStar": "Star",
+  "sideMenuIconBox": "Box",
+  "sideMenuIconBriefcase": "Briefcase",
+  "sideMenuIconBank": "Bank",
+  "sideMenuIconCoins": "Coins",
+  "sideMenuIconGrid": "Grid",
+  "undoTitleLiabilityDeleted": "Liability deleted",
+  "navPayeesSubtitle": "Shops, people and companies your money goes to",
+  "newPayeeLabel": "New Payee",
+  "deleteCategoryTitle": "Delete Category",
+  "deleteCategoryMessage": "Are you sure you want to delete the category \"{name}\"? It will be removed from all transactions.",
+  "@deleteCategoryMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteTagTitle": "Delete Tag",
+  "deleteTagMessage": "Are you sure you want to delete the tag \"{name}\"? It will be removed from all transactions.",
+  "@deleteTagMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToDeleteCategory": "Failed to delete category: {error}",
+  "@failedToDeleteCategory": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToDeleteTag": "Failed to delete tag: {error}",
+  "@failedToDeleteTag": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryNameLabel": "Category Name",
+  "tagNameLabel": "Tag Name",
+  "payeeNameLabel": "Payee / Destination Name",
+  "notesOptional": "Notes (optional)",
+  "descriptionOptional": "Description (optional)",
+  "accountTypeLabel": "Account Type",
+  "accountTypeAsset": "Asset Account",
+  "accountTypeExpense": "Expense Account",
+  "accountTypeRevenue": "Revenue Account",
+  "accountTypeLiability": "Liability Account",
+  "currencyLabel": "Currency",
+  "fireflyAssetRoleLabel": "Firefly Asset Role",
+  "liabilitySubtypeLabel": "Liability Subtype",
+  "creditCardSubtype": "Credit Card",
+  "directionLabel": "Direction",
+  "directionOwe": "I owe (Credit)",
+  "directionOwed": "Owed to me (Debit)",
+  "customClassificationLabel": "Custom Classification",
+  "customClassificationHelp": "Determines which section this account appears in",
+  "savingsAccountsGroup": "Savings Accounts",
+  "creditCardsGroup": "Credit Cards",
+  "investmentAccountsGroup": "Investment Accounts",
+  "loansLiabilitiesGroup": "Loans (liabilities)",
+  "openingBalanceLabel": "Opening Balance",
+  "virtualBalanceLabel": "Virtual Balance",
+  "virtualBalanceHelp": "Custom balance overlay used in calculations",
+  "accountNumberField": "Account Number",
+  "activeAccountTitle": "Active Account",
+  "includeInNetWorthTitle": "Include in Net Worth",
+  "interestRateLabel": "Interest Rate (%)",
+  "interestPeriodLabel": "Interest Period",
+  "accountOwnerLabel": "Account Owner",
+  "inactiveAccountsHelp": "Inactive accounts are hidden from default views",
+  "netWorthHelp": "Calculate this account in total net worth",
+  "bulkLinkConfirmTitle": "Confirm Bulk Link & Assign",
+  "bulkLinkConfirmBody": "You are about to assign {targetType} \"{target}\" to {txCount} transaction(s) matching {sourceType} \"{source}\".",
+  "@bulkLinkConfirmBody": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "sourceType": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "targetType": {
+        "type": "String"
+      },
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkLinkConfirmBodyRecurring": "You are about to assign {targetType} \"{target}\" to {txCount} transaction(s) and {recCount} recurring transaction(s) matching {sourceType} \"{source}\".",
+  "@bulkLinkConfirmBodyRecurring": {
+    "placeholders": {
+      "recCount": {
+        "type": "int"
+      },
+      "source": {
+        "type": "String"
+      },
+      "sourceType": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "targetType": {
+        "type": "String"
+      },
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkLinkApplyAction": "Apply Bulk Link",
+  "bulkLinkSuccess": "Successfully linked and updated {txCount} transaction(s)!",
+  "@bulkLinkSuccess": {
+    "placeholders": {
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkLinkSuccessRecurring": "Successfully linked and updated {txCount} transaction(s) and {recCount} recurring transaction(s)!",
+  "@bulkLinkSuccessRecurring": {
+    "placeholders": {
+      "recCount": {
+        "type": "int"
+      },
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "targetAttributeToAssign": "Target Attribute to Assign",
+  "linkApplyAction": "Apply Link",
+  "linkApplyingAction": "Applying...",
+  "linkSelectTarget": "Select Target {type}",
+  "@linkSelectTarget": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "linkChooseCategory": "Choose category...",
+  "linkChooseTag": "Choose tag...",
+  "linkChooseBudget": "Choose budget...",
+  "failedToLoadCategories": "Failed to load categories: {error}",
+  "@failedToLoadCategories": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToLoadTags": "Failed to load tags: {error}",
+  "@failedToLoadTags": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToLoadBudgets": "Failed to load budgets: {error}",
+  "@failedToLoadBudgets": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "linkNotSelected": "Not selected",
+  "linkTargetToAssign": "Target to Assign:",
+  "linkImpactSummary": "Impact Summary",
+  "linkMatchingTransactions": "Matching Transactions:",
+  "linkMatchingRecurring": "Matching Recurring Transactions:",
+  "linkRecurringDisabled": "0 (disabled)",
+  "linkApplyToRecurring": "Apply to recurring transactions / subscriptions",
+  "linkEntityTitle": "Link {type}: \"{name}\"",
+  "@linkEntityTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "linkAutoAssignTooltip": "Link / Auto-Assign...",
+  "personNameHint": "e.g. Alex, Sam, Leo",
+  "customSplitTitle": "Custom Split: {name}",
+  "@customSplitTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resetEqualSplit": "Reset Equal Split",
+  "saveSplit": "Save Split",
+  "filterChipAccountPayee": "Account/Payee: {value}",
+  "@filterChipAccountPayee": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "filterChipSearch": "Search: \"{query}\"",
+  "@filterChipSearch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "filterChipType": "Type: {type}",
+  "@filterChipType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "chartMarkerEndOfMonth": "EOM",
+  "chartMarkerEndOfNextMonth": "EOM+1",
+  "chartMarkerEnd": "END",
+  "searchHintAccounts": "Search by account name, type, role, IBAN, or number.",
+  "searchHintTransactions": "Search by description, account, category, tag, or note.",
+  "fileTypeBankExport": "Bank export",
+  "fileTypeImages": "Images",
+  "historyDetailSubscriptionDeleted": "Deleted subscription \"{name}\"",
+  "@historyDetailSubscriptionDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailSubscriptionCreated": "Created subscription \"{name}\"",
+  "@historyDetailSubscriptionCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailSubscriptionUpdated": "Updated subscription \"{name}\"",
+  "@historyDetailSubscriptionUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailRecurrenceDeleted": "Deleted recurring transaction \"{name}\"",
+  "@historyDetailRecurrenceDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailRecurrenceCreated": "Created recurring transaction \"{name}\"",
+  "@historyDetailRecurrenceCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailRecurrenceUpdated": "Updated recurring transaction \"{name}\"",
+  "@historyDetailRecurrenceUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailAccountDeleted": "Deleted account \"{name}\"",
+  "@historyDetailAccountDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailAccountCreated": "Created account \"{name}\"",
+  "@historyDetailAccountCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailAccountRenamed": "Account name: {from} -> {to}",
+  "@historyDetailAccountRenamed": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailBudgetDeleted": "Deleted budget \"{name}\"",
+  "@historyDetailBudgetDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailBudgetCreated": "Created budget \"{name}\"",
+  "@historyDetailBudgetCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailBudgetUpdated": "Updated budget \"{name}\"",
+  "@historyDetailBudgetUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailLiabilityDeleted": "Deleted liability \"{name}\"",
+  "@historyDetailLiabilityDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailLiabilityCreated": "Created liability \"{name}\"",
+  "@historyDetailLiabilityCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailPiggyBankCreated": "Created piggy bank \"{name}\"",
+  "@historyDetailPiggyBankCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailPiggyBankUpdated": "Updated piggy bank \"{name}\"",
+  "@historyDetailPiggyBankUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailPiggyBankDeleted": "Deleted piggy bank \"{name}\"",
+  "@historyDetailPiggyBankDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionCreated": "Created transaction \"{description}\"",
+  "@historyDetailTransactionCreated": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionUpdated": "Updated transaction \"{description}\"",
+  "@historyDetailTransactionUpdated": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionDeleted": "Deleted transaction \"{description}\"",
+  "@historyDetailTransactionDeleted": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailReconciled": "Reconciled \"{description}\"",
+  "@historyDetailReconciled": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailUnreconciled": "Unreconciled \"{description}\"",
+  "@historyDetailUnreconciled": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailProjectionMargin": "Projection margin: {from} -> {to}",
+  "@historyDetailProjectionMargin": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailProjectionHorizon": "Projection horizon: {from} -> {to}",
+  "@historyDetailProjectionHorizon": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailProjectionInclusion": "Projection inclusion options updated",
+  "historyDetailLanguage": "Language: {from} -> {to}",
+  "@historyDetailLanguage": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailFunMode": "Fun mode: {from} -> {to}",
+  "@historyDetailFunMode": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionPageSize": "Transaction page size: {from} -> {to}",
+  "@historyDetailTransactionPageSize": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailThemeMode": "Theme mode: {from} -> {to}",
+  "@historyDetailThemeMode": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailThemePalette": "Theme palette: {from} -> {to}",
+  "@historyDetailThemePalette": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailThemeAccent": "Theme accent: {from} -> {to}",
+  "@historyDetailThemeAccent": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyRevertedText": "Reverted: {text}",
+  "@historyRevertedText": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHintBudgets": "Search by budget name or category.",
+  "searchHintSubscriptions": "Search by subscription name or category.",
+  "searchHintPiggyBanks": "Search by piggy bank name.",
+  "deletePayeeTitle": "Delete Payee",
+  "editPayeeTitle": "Edit Payee",
+  "accountMismatchLiability": "This account is a Liability in Firefly III. To classify it as an Asset or Investment account, please change the account type.",
+  "accountMismatchAsset": "This account is an Asset in Firefly III. To classify it as a Loan (liability), please change the account type.",
+  "accountTabBasic": "Basic",
+  "accountTabBanking": "Banking",
+  "accountTabSettings": "Settings",
+  "openingDateLabel": "Opening Date",
+  "noPeopleConfiguredYet": "No people configured yet. Add people in Settings → People & Ownership.",
+  "failedToApplyLink": "Failed to apply link: {error}",
+  "@failedToApplyLink": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "activeFiltersLabel": "Active Filters:",
+  "filterChipReconciled": "Reconciled: {value}",
+  "@filterChipReconciled": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "undoRepeatingMoreLines": "Not undone: this repeating transaction has more lines than the entry kept, and undoing it would delete them.",
+  "undoAccountHoldsTransactions": "The account holds transactions, and deleting it would delete them too. Delete it from its own page if that is what you want.",
+  "undoCannotEmptyFields": "Not undone: Firefly III cannot empty {fields} through its API. Remove it in Firefly III itself.",
+  "@undoCannotEmptyFields": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "noPayeesCreateFirst": "No payees found. Create your first payee!",
+  "noPayeesMatching": "No payees matching \"{query}\".",
+  "@noPayeesMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "newCategoryLabel": "New Category",
+  "newTagLabel": "New Tag",
+  "noCategoriesCreateFirst": "No categories found. Create your first category!",
+  "noCategoriesMatching": "No categories matching \"{query}\".",
+  "@noCategoriesMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "noTagsCreateFirst": "No tags found. Create your first tag!",
+  "noTagsMatching": "No tags matching \"{query}\".",
+  "@noTagsMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "noPiggyBanksMatching": "No piggy banks matching \"{query}\".",
+  "@noPiggyBanksMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToDeletePayee": "Failed to delete payee: {error}",
+  "@failedToDeletePayee": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmUnreconcileBody": "Are you sure you want to mark this transaction as unreconciled?",
+  "confirmReconcileBody": "Are you sure you want to mark this transaction as reconciled?",
+  "loadMcpKeysFailed": "Loading MCP agent keys failed: {error}",
+  "@loadMcpKeysFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "inactiveShownStatus": "Inactive: Shown",
+  "inactiveHiddenStatus": "Inactive: Hidden",
+  "ownerSharePercentHint": "Set percentage share for each owner (Total must equal 100%):",
+  "writeAheadResultFailed": "Write-ahead created {created}, failed {failed}",
+  "@writeAheadResultFailed": {
+    "placeholders": {
+      "created": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordChangeEndsKeys": "Changing it also ends the agent keys made under the old password.",
+  "mcpKeyIssuedBodyServer": "Send this to the server as a bearer token. The details below have it filled in. You can reopen it later from this list.",
+  "mcpServerHint": "This server answers agents itself, so it works from a browser too.",
+  "undoPartlyRestored": "The account is back, but {count} of the rows that went with it are not. Revert this entry in the history to try those again. Firefly III said: {error}",
+  "@undoPartlyRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "undoFilesNotRestored": "The transaction is back, but {count} of its files were refused. Firefly III said: {error}",
+  "@undoFilesNotRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  }
 }

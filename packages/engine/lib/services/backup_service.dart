@@ -7,6 +7,7 @@ import '../utils/date_range.dart';
 import 'backup_crypto.dart';
 import 'data_export_service.dart';
 import 'firefly_csv_export_service.dart';
+import 'firefly_api_exception.dart';
 import 'firefly_service.dart';
 
 /// Schema version of a backup, separate from the snapshot's own.
@@ -345,6 +346,9 @@ List<BackupManifest> backupsTakenBefore(
   ];
 }
 
+/// The part of a backup holding the file of the attachment [id].
+String backupAttachmentFile(String id) => 'attachments/$id';
+
 /// Where backups are kept.
 ///
 /// Deliberately files rather than one blob: the parts are read back one at a
@@ -363,7 +367,8 @@ abstract class BackupStore {
 /// A backup is two halves. The snapshot is FireRaccoon's own JSON, versioned and
 /// restorable through the API. The CSVs are Firefly's own export, which is where
 /// rules and budget limits live and which nothing can restore automatically.
-/// Neither half reaches the database, the attachments or the instance key, so a
+/// The files attached to rows sit beside them, one part each. None of it reaches
+/// the database or the instance key, so a
 /// destroyed Firefly still needs the volume archive `tool/firefly_backup.sh`
 /// takes; what this covers is data lost to a change someone made.
 class BackupService {
@@ -465,6 +470,30 @@ class BackupService {
       );
     }
 
+    for (final (index, attachment) in snapshot.attachments.indexed) {
+      report(
+        'attachments',
+        kSnapshotShareOfBackup +
+            (1 - kSnapshotShareOfBackup) *
+                (exportUnits + index) /
+                (exportUnits + snapshot.attachments.length),
+      );
+      final name = backupAttachmentFile(attachment.id);
+      // One that Firefly lost the file of is no reason to have no backup.
+      try {
+        entries.add(
+          await _writeBytes(
+            id,
+            name,
+            await _api.downloadAttachment(attachment.id),
+            cipher: cipher,
+          ),
+        );
+      } on FireflyApiException catch (error) {
+        entries.add(BackupEntry(name: name, bytes: 0, error: '$error'));
+      }
+    }
+
     final manifest = BackupManifest(
       id: id,
       takenAt: at,
@@ -476,10 +505,11 @@ class BackupService {
         kBackupSnapshotFile,
         for (final dataset in FireflyCsvDataset.values)
           '$kBackupCsvDirectory/${dataset.fileName}',
+        'attachments',
       ],
       // Named rather than implied: what a backup cannot reach is the part
       // people discover at restore time, when it is too late to arrange.
-      excludes: const ['database', 'app_key', 'attachments', 'webhooks'],
+      excludes: const ['database', 'app_key', 'webhooks'],
       ownerId: owner.id,
       ownerEmail: owner.email,
       transactionsFrom: window.from,
@@ -559,21 +589,38 @@ class BackupService {
     String fileName, {
     String? password,
   }) async {
-    final bytes = await _store.get(backupId, fileName);
-    if (bytes == null) return null;
-    final manifest = await read(backupId);
-    if (!isSealedBackupFile(bytes)) {
-      // A part of a sealed backup stored in the clear was put there after it
-      // was sealed, and nothing vouches for it.
-      if (manifest?.seal != null) {
-        throw BackupPasswordException(
-          '$fileName is not sealed, but this backup is, so it is not trusted.',
-        );
+    final bytes = await reader(backupId, password: password)(fileName);
+    return bytes == null ? null : utf8.decode(bytes);
+  }
+
+  /// Reads parts of one backup by name, asking its manifest and deriving its
+  /// key once however many are read.
+  Future<List<int>?> Function(String fileName) reader(
+    String backupId, {
+    String? password,
+  }) {
+    Future<BackupManifest?>? manifest;
+    Future<BackupCipher>? cipher;
+    return (fileName) async {
+      final bytes = await _store.get(backupId, fileName);
+      if (bytes == null) return null;
+      final described = await (manifest ??= read(backupId));
+      if (!isSealedBackupFile(bytes)) {
+        // A part of a sealed backup stored in the clear was put there after it
+        // was sealed, and nothing vouches for it.
+        if (described?.seal != null) {
+          throw BackupPasswordException(
+            '$fileName is not sealed, but this backup is, so it is not '
+            'trusted.',
+          );
+        }
+        return bytes;
       }
-      return utf8.decode(bytes);
-    }
-    final cipher = await _cipherFor(manifest, password);
-    return utf8.decode(await cipher.open(fileName, bytes));
+      return (await (cipher ??= _cipherFor(
+        described,
+        password,
+      ))).open(fileName, bytes);
+    };
   }
 
   /// The key a sealed part opens with. Derived from the password, which is the
@@ -720,8 +767,25 @@ class BackupService {
     BackupCipher? cipher,
     String? source,
     String? exportError,
+  }) => _writeBytes(
+    id,
+    name,
+    utf8.encode(contents),
+    rows: rows,
+    cipher: cipher,
+    source: source,
+    exportError: exportError,
+  );
+
+  Future<BackupEntry> _writeBytes(
+    String id,
+    String name,
+    List<int> plain, {
+    int? rows,
+    BackupCipher? cipher,
+    String? source,
+    String? exportError,
   }) async {
-    final plain = utf8.encode(contents);
     final bytes = cipher == null ? plain : await cipher.seal(name, plain);
     await _store.put(id, name, bytes);
     // The stored size and digest, which is what a reader will find on disk,

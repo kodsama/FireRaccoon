@@ -247,7 +247,7 @@ class _HomeSettingsDialogState extends State<_HomeSettingsDialog> {
   late final TextEditingController _association = TextEditingController(
     text: widget.current.associationDebt == 0
         ? ''
-        : widget.current.associationDebt.toStringAsFixed(2),
+        : amountText(widget.current.associationDebt),
   );
   String? _error;
 

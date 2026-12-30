@@ -468,9 +468,9 @@ class _Sidebar extends ConsumerWidget {
         case 'navStats':
           return fun.navStats;
         case 'payees':
-          return 'Payees';
+          return l10n.navPayees;
         case 'categoriesTags':
-          return 'Categories & Tags';
+          return l10n.categoriesTagsTitle;
         case 'navProjection':
           return fun.navProjection;
         case 'navHistory':
@@ -480,14 +480,8 @@ class _Sidebar extends ConsumerWidget {
       }
     }
 
-    // The default sections are named in the reader's language; a title the
-    // user typed in Settings is shown as typed.
-    String groupTitle(SideMenuGroup group) => switch ((group.id, group.title)) {
-      ('group_money', 'Your money') => l10n.navGroupMoney,
-      ('group_places', 'Where it lives') => l10n.navGroupPlaces,
-      ('group_tidy', 'Keep it tidy') => l10n.navGroupTidy,
-      _ => group.title,
-    };
+    String groupTitle(SideMenuGroup group) =>
+        localizedSideMenuGroupTitle(l10n, group);
 
     Widget navItem(
       String title,
@@ -1013,18 +1007,16 @@ class _HeaderState extends ConsumerState<_Header> {
     String contextualHintSubtitle = l10n.searchHintSubtitle;
     if (location.startsWith('/accounts') ||
         location.startsWith('/liabilities')) {
-      contextualHintSubtitle =
-          'Search by account name, type, role, IBAN, or number.';
+      contextualHintSubtitle = l10n.searchHintAccounts;
     } else if (location.startsWith('/transactions') ||
         location.startsWith('/stats')) {
-      contextualHintSubtitle =
-          'Search by description, account, category, tag, or note.';
+      contextualHintSubtitle = l10n.searchHintTransactions;
     } else if (location.startsWith('/budgets')) {
-      contextualHintSubtitle = 'Search by budget name or category.';
+      contextualHintSubtitle = l10n.searchHintBudgets;
     } else if (location.startsWith('/subscriptions')) {
-      contextualHintSubtitle = 'Search by subscription name or category.';
+      contextualHintSubtitle = l10n.searchHintSubscriptions;
     } else if (location.startsWith('/piggy-banks')) {
-      contextualHintSubtitle = 'Search by piggy bank name.';
+      contextualHintSubtitle = l10n.searchHintPiggyBanks;
     }
 
     // Only a query that came from somewhere else replaces what was typed.
@@ -1039,8 +1031,10 @@ class _HeaderState extends ConsumerState<_Header> {
     String title = fun.navDashboard;
     if (location.startsWith('/accounts')) title = fun.navAccounts;
     if (location.startsWith('/transactions')) title = fun.navTransactions;
-    if (location.startsWith('/categories-tags')) title = 'Categories & Tags';
-    if (location.startsWith('/payees')) title = 'Payees';
+    if (location.startsWith('/categories-tags')) {
+      title = l10n.categoriesTagsTitle;
+    }
+    if (location.startsWith('/payees')) title = l10n.navPayees;
     if (location.startsWith('/budgets')) title = fun.navBudgets;
     if (location.startsWith('/subscriptions')) title = fun.navSubscriptions;
     if (location.startsWith('/piggy-banks')) title = fun.navPiggyBanks;

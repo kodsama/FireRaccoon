@@ -238,6 +238,29 @@ class AgentKeysNotifier extends AsyncNotifier<List<AgentKeyView>> {
     state = AsyncData(_localViews());
   }
 
+  /// Ends every live key of [personId], whose password was just replaced.
+  ///
+  /// Whoever knew the old one could read those keys, so leaving them working
+  /// would leave that person in. A server ends them itself, and only the list
+  /// here has to catch up.
+  Future<void> revokeAfterPasswordChange(String personId) async {
+    if (ref.read(deploymentConfigProvider).isServer) {
+      state = AsyncData(await _loadRemote());
+      return;
+    }
+    await future;
+    final now = DateTime.now().toUtc();
+    bool ends(AgentKey key) => key.personId == personId && key.isActive;
+    if (!_records.any(ends)) return;
+    _records = [
+      for (final key in _records)
+        if (ends(key)) key.copyWith(revokedAt: now) else key,
+    ];
+    await _store.save(_records);
+    _log.info('Revoked the MCP agent keys of a person with a new password');
+    state = AsyncData(_localViews());
+  }
+
   /// Drops a revoked key's record entirely, so it stops cluttering the list.
   ///
   /// Revoked only: forgetting a live key would silently revoke it too, and those

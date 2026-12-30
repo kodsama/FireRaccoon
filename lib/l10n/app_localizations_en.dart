@@ -1932,7 +1932,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deleteSubscriptionConfirmBody(String name) {
-    return 'Are you sure you want to delete the subscription \"$name\"? This action cannot be undone.';
+    return 'Are you sure you want to delete the subscription \"$name\"? You can bring it back from the history.';
   }
 
   @override
@@ -2182,7 +2182,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deleteRecurringTransactionConfirmBody(String name) {
-    return 'Are you sure you want to delete the recurring transaction \"$name\"? This action cannot be undone.';
+    return 'Are you sure you want to delete the recurring transaction \"$name\"? You can bring it back from the history.';
   }
 
   @override
@@ -2325,7 +2325,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deletePiggyBankConfirmBody(String name) {
-    return 'Are you sure you want to delete the piggy bank \"$name\"? This action cannot be undone.';
+    return 'Are you sure you want to delete the piggy bank \"$name\"? You can bring it back from the history.';
   }
 
   @override
@@ -3078,7 +3078,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deleteBudgetConfirmBody(String name) {
-    return 'Are you sure you want to delete the budget \"$name\"? This action cannot be undone.';
+    return 'Are you sure you want to delete the budget \"$name\"? You can bring it back from the history.';
   }
 
   @override
@@ -3227,12 +3227,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deletePayeeConfirmBody(String name) {
-    return 'Delete the payee \"$name\"? Firefly III also deletes every transaction with this payee, and the recurring transactions that use it. This action cannot be undone.';
+    return 'Delete the payee \"$name\"? Firefly III also deletes every transaction with this payee, and the recurring transactions that use it. You can bring it back from the history.';
   }
 
   @override
   String deleteAccountConfirmBody(String name) {
-    return 'Delete the account \"$name\"? Firefly III also deletes every transaction to or from it, and the recurring transactions that use it. This action cannot be undone.';
+    return 'Delete the account \"$name\"? Firefly III also deletes every transaction to or from it, and the recurring transactions that use it. You can bring it back from the history.';
   }
 
   @override
@@ -3467,7 +3467,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deleteTransactionConfirmBody(String description) {
-    return 'Are you sure you want to delete \"$description\"? This action cannot be undone.';
+    return 'Are you sure you want to delete \"$description\"? You can bring it back from the history.';
   }
 
   @override
@@ -4411,7 +4411,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportFireflyDataDescription =>
-      'Saves a snapshot of your Firefly data to a JSON file: accounts, transactions with every split, budgets, categories, tags, bills, piggy banks, recurring rules and currencies.\n\nThis is not a full backup. Firefly III has no backup feature, and an app talking to its API cannot reach the database, uploaded attachments or the instance key. Restoring a working Firefly needs a volume archive taken on the server; see the deployment guide.';
+      'Saves a snapshot of your Firefly data to a JSON file: accounts, transactions with every split, budgets, categories, tags, bills, piggy banks, recurring rules and currencies.\n\nThis is not a full backup. Firefly III has no backup feature, and an app talking to its API cannot reach the database or the instance key. Attached files are listed, not included. Restoring a working Firefly needs a volume archive taken on the server; see the deployment guide.';
 
   @override
   String fireflyDataExportedTo(String path) {
@@ -4882,7 +4882,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fireflyBackupsHint =>
-      'A backup copies what the Firefly API will hand over: accounts, transactions, budgets, bills, piggy banks and recurrences, plus Firefly\'s own export, which is the only copy of rules and budget limits. It cannot reach the database, the attachments or the instance key, so a destroyed instance still needs its volume archive.';
+      'A backup copies what the Firefly API will hand over: accounts, transactions, budgets, bills, piggy banks, recurrences and attached files, plus Firefly\'s own export, which is the only copy of rules and budget limits. It cannot reach the database or the instance key, so a destroyed instance still needs its volume archive.';
 
   @override
   String get backupTakeNow => 'Take a backup';
@@ -5035,7 +5035,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupRestoreNote =>
-      'Rows put back come back under new identifiers, and a fresh backup is taken before anything is written. Rules, budget limits, attachments and currencies cannot be written back through the API.';
+      'Rows put back come back under new identifiers, and a fresh backup is taken before anything is written. Rules, budget limits and currencies cannot be written back through the API.';
 
   @override
   String backupRestoreDone(int applied, int failed) {
@@ -6465,4 +6465,753 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountDetails => 'Account details';
+
+  @override
+  String get categoriesTagsTitle => 'Categories & Tags';
+
+  @override
+  String get categoriesTagsSubtitle =>
+      'Organize your spending by category and custom tags.';
+
+  @override
+  String get categoriesTabLabel => 'Categories';
+
+  @override
+  String get sideMenuAddContainer => 'Add New Container';
+
+  @override
+  String get sideMenuEditContainer => 'Edit Container';
+
+  @override
+  String get sideMenuContainerName => 'Container Name';
+
+  @override
+  String get sideMenuContainerNameHint => 'e.g. Reports, Personal, Tools';
+
+  @override
+  String get sideMenuContainerIcon => 'Container Icon';
+
+  @override
+  String get sideMenuCollapsibleContainer => 'Collapsible Container';
+
+  @override
+  String get sideMenuCollapsibleHelp =>
+      'Allows collapsing and expanding items with a chevron arrow';
+
+  @override
+  String get sideMenuReset => 'Reset';
+
+  @override
+  String get sideMenuResetTitle => 'Reset Side Menu Layout';
+
+  @override
+  String get sideMenuResetMessage =>
+      'Are you sure you want to reset the side menu layout to default?';
+
+  @override
+  String get sideMenuLayoutTitle => 'Side Menu Layout';
+
+  @override
+  String get sideMenuLayoutSubtitle =>
+      'Reorganize menu items by long-pressing or dragging rows directly into or out of containers';
+
+  @override
+  String get sideMenuAddContainerAction => 'Add Container';
+
+  @override
+  String get sideMenuDeleteContainer => 'Delete Container';
+
+  @override
+  String get sideMenuMoveOutOfContainer => 'Move out of container';
+
+  @override
+  String get sideMenuMoveIntoContainer => 'Move into Container';
+
+  @override
+  String get sideMenuBadgeCollapsible => 'Collapsible';
+
+  @override
+  String get sideMenuBadgeStatic => 'Static Section';
+
+  @override
+  String get sideMenuIconFolder => 'Folder';
+
+  @override
+  String get sideMenuIconDashboard => 'Dashboard';
+
+  @override
+  String get sideMenuIconWallet => 'Wallet';
+
+  @override
+  String get sideMenuIconScale => 'Scale';
+
+  @override
+  String get sideMenuIconArrows => 'Arrows';
+
+  @override
+  String get sideMenuIconTarget => 'Target';
+
+  @override
+  String get sideMenuIconPiggyBank => 'Piggy Bank';
+
+  @override
+  String get sideMenuIconRepeat => 'Repeat';
+
+  @override
+  String get sideMenuIconPieChart => 'Pie Chart';
+
+  @override
+  String get sideMenuIconIncome => 'Income';
+
+  @override
+  String get sideMenuIconStore => 'Store';
+
+  @override
+  String get sideMenuIconSparkles => 'Sparkles';
+
+  @override
+  String get sideMenuIconHistory => 'History';
+
+  @override
+  String get sideMenuIconLayers => 'Layers';
+
+  @override
+  String get sideMenuIconList => 'List';
+
+  @override
+  String get sideMenuIconBookmark => 'Bookmark';
+
+  @override
+  String get sideMenuIconStar => 'Star';
+
+  @override
+  String get sideMenuIconBox => 'Box';
+
+  @override
+  String get sideMenuIconBriefcase => 'Briefcase';
+
+  @override
+  String get sideMenuIconBank => 'Bank';
+
+  @override
+  String get sideMenuIconCoins => 'Coins';
+
+  @override
+  String get sideMenuIconGrid => 'Grid';
+
+  @override
+  String get undoTitleLiabilityDeleted => 'Liability deleted';
+
+  @override
+  String get navPayeesSubtitle =>
+      'Shops, people and companies your money goes to';
+
+  @override
+  String get newPayeeLabel => 'New Payee';
+
+  @override
+  String get deleteCategoryTitle => 'Delete Category';
+
+  @override
+  String deleteCategoryMessage(String name) {
+    return 'Are you sure you want to delete the category \"$name\"? It will be removed from all transactions.';
+  }
+
+  @override
+  String get deleteTagTitle => 'Delete Tag';
+
+  @override
+  String deleteTagMessage(String name) {
+    return 'Are you sure you want to delete the tag \"$name\"? It will be removed from all transactions.';
+  }
+
+  @override
+  String failedToDeleteCategory(String error) {
+    return 'Failed to delete category: $error';
+  }
+
+  @override
+  String failedToDeleteTag(String error) {
+    return 'Failed to delete tag: $error';
+  }
+
+  @override
+  String get categoryNameLabel => 'Category Name';
+
+  @override
+  String get tagNameLabel => 'Tag Name';
+
+  @override
+  String get payeeNameLabel => 'Payee / Destination Name';
+
+  @override
+  String get notesOptional => 'Notes (optional)';
+
+  @override
+  String get descriptionOptional => 'Description (optional)';
+
+  @override
+  String get accountTypeLabel => 'Account Type';
+
+  @override
+  String get accountTypeAsset => 'Asset Account';
+
+  @override
+  String get accountTypeExpense => 'Expense Account';
+
+  @override
+  String get accountTypeRevenue => 'Revenue Account';
+
+  @override
+  String get accountTypeLiability => 'Liability Account';
+
+  @override
+  String get currencyLabel => 'Currency';
+
+  @override
+  String get fireflyAssetRoleLabel => 'Firefly Asset Role';
+
+  @override
+  String get liabilitySubtypeLabel => 'Liability Subtype';
+
+  @override
+  String get creditCardSubtype => 'Credit Card';
+
+  @override
+  String get directionLabel => 'Direction';
+
+  @override
+  String get directionOwe => 'I owe (Credit)';
+
+  @override
+  String get directionOwed => 'Owed to me (Debit)';
+
+  @override
+  String get customClassificationLabel => 'Custom Classification';
+
+  @override
+  String get customClassificationHelp =>
+      'Determines which section this account appears in';
+
+  @override
+  String get savingsAccountsGroup => 'Savings Accounts';
+
+  @override
+  String get creditCardsGroup => 'Credit Cards';
+
+  @override
+  String get investmentAccountsGroup => 'Investment Accounts';
+
+  @override
+  String get loansLiabilitiesGroup => 'Loans (liabilities)';
+
+  @override
+  String get openingBalanceLabel => 'Opening Balance';
+
+  @override
+  String get virtualBalanceLabel => 'Virtual Balance';
+
+  @override
+  String get virtualBalanceHelp =>
+      'Custom balance overlay used in calculations';
+
+  @override
+  String get accountNumberField => 'Account Number';
+
+  @override
+  String get activeAccountTitle => 'Active Account';
+
+  @override
+  String get includeInNetWorthTitle => 'Include in Net Worth';
+
+  @override
+  String get interestRateLabel => 'Interest Rate (%)';
+
+  @override
+  String get interestPeriodLabel => 'Interest Period';
+
+  @override
+  String get accountOwnerLabel => 'Account Owner';
+
+  @override
+  String get inactiveAccountsHelp =>
+      'Inactive accounts are hidden from default views';
+
+  @override
+  String get netWorthHelp => 'Calculate this account in total net worth';
+
+  @override
+  String get bulkLinkConfirmTitle => 'Confirm Bulk Link & Assign';
+
+  @override
+  String bulkLinkConfirmBody(
+    String source,
+    String sourceType,
+    String target,
+    String targetType,
+    int txCount,
+  ) {
+    return 'You are about to assign $targetType \"$target\" to $txCount transaction(s) matching $sourceType \"$source\".';
+  }
+
+  @override
+  String bulkLinkConfirmBodyRecurring(
+    int recCount,
+    String source,
+    String sourceType,
+    String target,
+    String targetType,
+    int txCount,
+  ) {
+    return 'You are about to assign $targetType \"$target\" to $txCount transaction(s) and $recCount recurring transaction(s) matching $sourceType \"$source\".';
+  }
+
+  @override
+  String get bulkLinkApplyAction => 'Apply Bulk Link';
+
+  @override
+  String bulkLinkSuccess(int txCount) {
+    return 'Successfully linked and updated $txCount transaction(s)!';
+  }
+
+  @override
+  String bulkLinkSuccessRecurring(int recCount, int txCount) {
+    return 'Successfully linked and updated $txCount transaction(s) and $recCount recurring transaction(s)!';
+  }
+
+  @override
+  String get targetAttributeToAssign => 'Target Attribute to Assign';
+
+  @override
+  String get linkApplyAction => 'Apply Link';
+
+  @override
+  String get linkApplyingAction => 'Applying...';
+
+  @override
+  String linkSelectTarget(String type) {
+    return 'Select Target $type';
+  }
+
+  @override
+  String get linkChooseCategory => 'Choose category...';
+
+  @override
+  String get linkChooseTag => 'Choose tag...';
+
+  @override
+  String get linkChooseBudget => 'Choose budget...';
+
+  @override
+  String failedToLoadCategories(String error) {
+    return 'Failed to load categories: $error';
+  }
+
+  @override
+  String failedToLoadTags(String error) {
+    return 'Failed to load tags: $error';
+  }
+
+  @override
+  String failedToLoadBudgets(String error) {
+    return 'Failed to load budgets: $error';
+  }
+
+  @override
+  String get linkNotSelected => 'Not selected';
+
+  @override
+  String get linkTargetToAssign => 'Target to Assign:';
+
+  @override
+  String get linkImpactSummary => 'Impact Summary';
+
+  @override
+  String get linkMatchingTransactions => 'Matching Transactions:';
+
+  @override
+  String get linkMatchingRecurring => 'Matching Recurring Transactions:';
+
+  @override
+  String get linkRecurringDisabled => '0 (disabled)';
+
+  @override
+  String get linkApplyToRecurring =>
+      'Apply to recurring transactions / subscriptions';
+
+  @override
+  String linkEntityTitle(String name, String type) {
+    return 'Link $type: \"$name\"';
+  }
+
+  @override
+  String get linkAutoAssignTooltip => 'Link / Auto-Assign...';
+
+  @override
+  String get personNameHint => 'e.g. Alex, Sam, Leo';
+
+  @override
+  String customSplitTitle(String name) {
+    return 'Custom Split: $name';
+  }
+
+  @override
+  String get resetEqualSplit => 'Reset Equal Split';
+
+  @override
+  String get saveSplit => 'Save Split';
+
+  @override
+  String filterChipAccountPayee(String value) {
+    return 'Account/Payee: $value';
+  }
+
+  @override
+  String filterChipSearch(String query) {
+    return 'Search: \"$query\"';
+  }
+
+  @override
+  String filterChipType(String type) {
+    return 'Type: $type';
+  }
+
+  @override
+  String get chartMarkerEndOfMonth => 'EOM';
+
+  @override
+  String get chartMarkerEndOfNextMonth => 'EOM+1';
+
+  @override
+  String get chartMarkerEnd => 'END';
+
+  @override
+  String get searchHintAccounts =>
+      'Search by account name, type, role, IBAN, or number.';
+
+  @override
+  String get searchHintTransactions =>
+      'Search by description, account, category, tag, or note.';
+
+  @override
+  String get fileTypeBankExport => 'Bank export';
+
+  @override
+  String get fileTypeImages => 'Images';
+
+  @override
+  String historyDetailSubscriptionDeleted(String name) {
+    return 'Deleted subscription \"$name\"';
+  }
+
+  @override
+  String historyDetailSubscriptionCreated(String name) {
+    return 'Created subscription \"$name\"';
+  }
+
+  @override
+  String historyDetailSubscriptionUpdated(String name) {
+    return 'Updated subscription \"$name\"';
+  }
+
+  @override
+  String historyDetailRecurrenceDeleted(String name) {
+    return 'Deleted recurring transaction \"$name\"';
+  }
+
+  @override
+  String historyDetailRecurrenceCreated(String name) {
+    return 'Created recurring transaction \"$name\"';
+  }
+
+  @override
+  String historyDetailRecurrenceUpdated(String name) {
+    return 'Updated recurring transaction \"$name\"';
+  }
+
+  @override
+  String historyDetailAccountDeleted(String name) {
+    return 'Deleted account \"$name\"';
+  }
+
+  @override
+  String historyDetailAccountCreated(String name) {
+    return 'Created account \"$name\"';
+  }
+
+  @override
+  String historyDetailAccountRenamed(String from, String to) {
+    return 'Account name: $from -> $to';
+  }
+
+  @override
+  String historyDetailBudgetDeleted(String name) {
+    return 'Deleted budget \"$name\"';
+  }
+
+  @override
+  String historyDetailBudgetCreated(String name) {
+    return 'Created budget \"$name\"';
+  }
+
+  @override
+  String historyDetailBudgetUpdated(String name) {
+    return 'Updated budget \"$name\"';
+  }
+
+  @override
+  String historyDetailLiabilityDeleted(String name) {
+    return 'Deleted liability \"$name\"';
+  }
+
+  @override
+  String historyDetailLiabilityCreated(String name) {
+    return 'Created liability \"$name\"';
+  }
+
+  @override
+  String historyDetailPiggyBankCreated(String name) {
+    return 'Created piggy bank \"$name\"';
+  }
+
+  @override
+  String historyDetailPiggyBankUpdated(String name) {
+    return 'Updated piggy bank \"$name\"';
+  }
+
+  @override
+  String historyDetailPiggyBankDeleted(String name) {
+    return 'Deleted piggy bank \"$name\"';
+  }
+
+  @override
+  String historyDetailTransactionCreated(String description) {
+    return 'Created transaction \"$description\"';
+  }
+
+  @override
+  String historyDetailTransactionUpdated(String description) {
+    return 'Updated transaction \"$description\"';
+  }
+
+  @override
+  String historyDetailTransactionDeleted(String description) {
+    return 'Deleted transaction \"$description\"';
+  }
+
+  @override
+  String historyDetailReconciled(String description) {
+    return 'Reconciled \"$description\"';
+  }
+
+  @override
+  String historyDetailUnreconciled(String description) {
+    return 'Unreconciled \"$description\"';
+  }
+
+  @override
+  String historyDetailProjectionMargin(String from, String to) {
+    return 'Projection margin: $from -> $to';
+  }
+
+  @override
+  String historyDetailProjectionHorizon(String from, String to) {
+    return 'Projection horizon: $from -> $to';
+  }
+
+  @override
+  String get historyDetailProjectionInclusion =>
+      'Projection inclusion options updated';
+
+  @override
+  String historyDetailLanguage(String from, String to) {
+    return 'Language: $from -> $to';
+  }
+
+  @override
+  String historyDetailFunMode(String from, String to) {
+    return 'Fun mode: $from -> $to';
+  }
+
+  @override
+  String historyDetailTransactionPageSize(String from, String to) {
+    return 'Transaction page size: $from -> $to';
+  }
+
+  @override
+  String historyDetailThemeMode(String from, String to) {
+    return 'Theme mode: $from -> $to';
+  }
+
+  @override
+  String historyDetailThemePalette(String from, String to) {
+    return 'Theme palette: $from -> $to';
+  }
+
+  @override
+  String historyDetailThemeAccent(String from, String to) {
+    return 'Theme accent: $from -> $to';
+  }
+
+  @override
+  String historyRevertedText(String text) {
+    return 'Reverted: $text';
+  }
+
+  @override
+  String get searchHintBudgets => 'Search by budget name or category.';
+
+  @override
+  String get searchHintSubscriptions =>
+      'Search by subscription name or category.';
+
+  @override
+  String get searchHintPiggyBanks => 'Search by piggy bank name.';
+
+  @override
+  String get deletePayeeTitle => 'Delete Payee';
+
+  @override
+  String get editPayeeTitle => 'Edit Payee';
+
+  @override
+  String get accountMismatchLiability =>
+      'This account is a Liability in Firefly III. To classify it as an Asset or Investment account, please change the account type.';
+
+  @override
+  String get accountMismatchAsset =>
+      'This account is an Asset in Firefly III. To classify it as a Loan (liability), please change the account type.';
+
+  @override
+  String get accountTabBasic => 'Basic';
+
+  @override
+  String get accountTabBanking => 'Banking';
+
+  @override
+  String get accountTabSettings => 'Settings';
+
+  @override
+  String get openingDateLabel => 'Opening Date';
+
+  @override
+  String get noPeopleConfiguredYet =>
+      'No people configured yet. Add people in Settings → People & Ownership.';
+
+  @override
+  String failedToApplyLink(String error) {
+    return 'Failed to apply link: $error';
+  }
+
+  @override
+  String get activeFiltersLabel => 'Active Filters:';
+
+  @override
+  String filterChipReconciled(String value) {
+    return 'Reconciled: $value';
+  }
+
+  @override
+  String get undoRepeatingMoreLines =>
+      'Not undone: this repeating transaction has more lines than the entry kept, and undoing it would delete them.';
+
+  @override
+  String get undoAccountHoldsTransactions =>
+      'The account holds transactions, and deleting it would delete them too. Delete it from its own page if that is what you want.';
+
+  @override
+  String undoCannotEmptyFields(String fields) {
+    return 'Not undone: Firefly III cannot empty $fields through its API. Remove it in Firefly III itself.';
+  }
+
+  @override
+  String get noPayeesCreateFirst => 'No payees found. Create your first payee!';
+
+  @override
+  String noPayeesMatching(String query) {
+    return 'No payees matching \"$query\".';
+  }
+
+  @override
+  String get newCategoryLabel => 'New Category';
+
+  @override
+  String get newTagLabel => 'New Tag';
+
+  @override
+  String get noCategoriesCreateFirst =>
+      'No categories found. Create your first category!';
+
+  @override
+  String noCategoriesMatching(String query) {
+    return 'No categories matching \"$query\".';
+  }
+
+  @override
+  String get noTagsCreateFirst => 'No tags found. Create your first tag!';
+
+  @override
+  String noTagsMatching(String query) {
+    return 'No tags matching \"$query\".';
+  }
+
+  @override
+  String noPiggyBanksMatching(String query) {
+    return 'No piggy banks matching \"$query\".';
+  }
+
+  @override
+  String failedToDeletePayee(String error) {
+    return 'Failed to delete payee: $error';
+  }
+
+  @override
+  String get confirmUnreconcileBody =>
+      'Are you sure you want to mark this transaction as unreconciled?';
+
+  @override
+  String get confirmReconcileBody =>
+      'Are you sure you want to mark this transaction as reconciled?';
+
+  @override
+  String loadMcpKeysFailed(String error) {
+    return 'Loading MCP agent keys failed: $error';
+  }
+
+  @override
+  String get inactiveShownStatus => 'Inactive: Shown';
+
+  @override
+  String get inactiveHiddenStatus => 'Inactive: Hidden';
+
+  @override
+  String get ownerSharePercentHint =>
+      'Set percentage share for each owner (Total must equal 100%):';
+
+  @override
+  String writeAheadResultFailed(String created, String failed) {
+    return 'Write-ahead created $created, failed $failed';
+  }
+
+  @override
+  String get passwordChangeEndsKeys =>
+      'Changing it also ends the agent keys made under the old password.';
+
+  @override
+  String get mcpKeyIssuedBodyServer =>
+      'Send this to the server as a bearer token. The details below have it filled in. You can reopen it later from this list.';
+
+  @override
+  String get mcpServerHint =>
+      'This server answers agents itself, so it works from a browser too.';
+
+  @override
+  String undoPartlyRestored(int count, String error) {
+    return 'The account is back, but $count of the rows that went with it are not. Revert this entry in the history to try those again. Firefly III said: $error';
+  }
+
+  @override
+  String undoFilesNotRestored(int count, String error) {
+    return 'The transaction is back, but $count of its files were refused. Firefly III said: $error';
+  }
 }

@@ -426,8 +426,10 @@ class _RecurringTransactionFormDialogState
           container
               .read(undoHistoryProvider.notifier)
               .record(
-                title: 'Recurring transaction updated',
-                details: 'Updated recurring transaction "${old.title}"',
+                title: container.l10n.undoActionTypeRecurrenceUpdate,
+                details: container.l10n.historyDetailRecurrenceUpdated(
+                  old.title,
+                ),
                 type: UndoActionType.recurrenceUpdate,
                 undoPayload: {
                   'recurrenceId': old.id,
@@ -445,8 +447,10 @@ class _RecurringTransactionFormDialogState
           container
               .read(undoHistoryProvider.notifier)
               .record(
-                title: 'Recurring transaction created',
-                details: 'Created recurring transaction "${created.title}"',
+                title: container.l10n.undoActionTypeRecurrenceCreate,
+                details: container.l10n.historyDetailRecurrenceCreated(
+                  created.title,
+                ),
                 type: UndoActionType.recurrenceCreate,
                 undoPayload: {'recurrenceId': created.id},
                 redoPayload: recurrenceInputPayload(input),
@@ -1247,10 +1251,7 @@ class _RecurringTransactionFormDialogState
           error: (_, _) => const SizedBox.shrink(),
           data: (currencies) {
             final items = [
-              const DropdownMenuItem<String?>(
-                value: null,
-                child: Text('(none)'),
-              ),
+              DropdownMenuItem<String?>(value: null, child: Text(l10n.none)),
               ...currencies.map(
                 (c) => DropdownMenuItem(
                   value: c.code,
@@ -1282,10 +1283,7 @@ class _RecurringTransactionFormDialogState
           error: (_, _) => const SizedBox.shrink(),
           data: (budgets) {
             final items = [
-              const DropdownMenuItem<String?>(
-                value: null,
-                child: Text('(none)'),
-              ),
+              DropdownMenuItem<String?>(value: null, child: Text(l10n.none)),
               ...budgets.map(
                 (b) => DropdownMenuItem(value: b.id, child: Text(b.name)),
               ),
@@ -1304,10 +1302,7 @@ class _RecurringTransactionFormDialogState
           error: (_, _) => const SizedBox.shrink(),
           data: (categories) {
             final items = [
-              const DropdownMenuItem<String?>(
-                value: null,
-                child: Text('(none)'),
-              ),
+              DropdownMenuItem<String?>(value: null, child: Text(l10n.none)),
               ...categories.map(
                 (c) => DropdownMenuItem(value: c.id, child: Text(c.name)),
               ),
@@ -1326,10 +1321,7 @@ class _RecurringTransactionFormDialogState
           error: (_, _) => const SizedBox.shrink(),
           data: (bills) {
             final items = [
-              const DropdownMenuItem<String?>(
-                value: null,
-                child: Text('(none)'),
-              ),
+              DropdownMenuItem<String?>(value: null, child: Text(l10n.none)),
               ...bills.map(
                 (b) => DropdownMenuItem(value: b.id, child: Text(b.name)),
               ),

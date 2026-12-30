@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 
+import '../l10n/app_localizations.dart';
+import '../l10n/l10n_extensions.dart';
 import '../models/account_prognosis.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -67,6 +69,7 @@ class PrognosisBandChart extends StatelessWidget {
           horizonEnd: horizonEnd,
           incomeEnds: incomeEnds,
           incomeEndLabel: incomeEndLabel,
+          l10n: context.l10n,
           cushion: cushion,
           cushionLabel: cushionLabel,
           whatIf: whatIf,
@@ -111,6 +114,7 @@ class _PrognosisBandPainter extends CustomPainter {
   final DateTime? horizonEnd;
   final List<DateTime> incomeEnds;
   final String? incomeEndLabel;
+  final AppLocalizations l10n;
   final double? cushion;
   final String? cushionLabel;
   final List<PrognosisBalancePoint>? whatIf;
@@ -119,6 +123,7 @@ class _PrognosisBandPainter extends CustomPainter {
     required this.timeline,
     required this.colors,
     required this.formatValue,
+    required this.l10n,
     this.markerEndOfMonth,
     this.markerEndOfNextMonth,
     this.horizonEnd,
@@ -334,9 +339,21 @@ class _PrognosisBandPainter extends CustomPainter {
     drawXLabel(n - 1, dateFormat.format(timeline.last.date));
 
     final markerSpecs = <({DateTime? marker, Color color, String label})>[
-      (marker: markerEndOfMonth, color: colors.warning, label: 'EOM'),
-      (marker: markerEndOfNextMonth, color: colors.text3, label: 'EOM+1'),
-      (marker: horizonEnd, color: colors.accent.acc, label: 'END'),
+      (
+        marker: markerEndOfMonth,
+        color: colors.warning,
+        label: l10n.chartMarkerEndOfMonth,
+      ),
+      (
+        marker: markerEndOfNextMonth,
+        color: colors.text3,
+        label: l10n.chartMarkerEndOfNextMonth,
+      ),
+      (
+        marker: horizonEnd,
+        color: colors.accent.acc,
+        label: l10n.chartMarkerEnd,
+      ),
       if (incomeEndLabel != null)
         for (final end in incomeEnds)
           (marker: end, color: colors.warning, label: incomeEndLabel!),

@@ -215,9 +215,15 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                   ref
                       .read(undoHistoryProvider.notifier)
                       .record(
-                        title: 'Projection margin changed',
-                        details:
-                            'Projection margin: ${previous.toStringAsFixed(1)} -> ${next.toStringAsFixed(1)}',
+                        title: ref
+                            .container
+                            .l10n
+                            .undoActionTypePrognosisMarginPercent,
+                        details: ref.container.l10n
+                            .historyDetailProjectionMargin(
+                              previous.toStringAsFixed(1),
+                              next.toStringAsFixed(1),
+                            ),
                         type: UndoActionType.prognosisMarginPercent,
                         undoPayload: {'marginPercent': previous},
                         redoPayload: {'marginPercent': next},
@@ -231,9 +237,13 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                   ref
                       .read(undoHistoryProvider.notifier)
                       .record(
-                        title: 'Projection horizon changed',
-                        details:
-                            'Projection horizon: ${previous.name} -> ${horizon.name}',
+                        title:
+                            ref.container.l10n.undoActionTypePrognosisHorizon,
+                        details: ref.container.l10n
+                            .historyDetailProjectionHorizon(
+                              previous.name,
+                              horizon.name,
+                            ),
                         type: UndoActionType.prognosisHorizon,
                         undoPayload: {'horizon': previous.name},
                         redoPayload: {'horizon': horizon.name},
@@ -248,10 +258,13 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                   ref
                       .read(undoHistoryProvider.notifier)
                       .record(
-                        title: 'Projection horizon changed',
-                        details:
-                            'Projection horizon: ${previous.name} -> '
-                            '${format.formatIsoDate(date)}',
+                        title:
+                            ref.container.l10n.undoActionTypePrognosisHorizon,
+                        details: ref.container.l10n
+                            .historyDetailProjectionHorizon(
+                              previous.name,
+                              format.formatIsoDate(date),
+                            ),
                         type: UndoActionType.prognosisHorizon,
                         undoPayload: {
                           'horizon': previous.name,
@@ -367,8 +380,10 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
                   ref
                       .read(undoHistoryProvider.notifier)
                       .record(
-                        title: 'Projection inclusion changed',
-                        details: 'Projection inclusion options updated',
+                        title:
+                            ref.container.l10n.undoActionTypePrognosisInclusion,
+                        details:
+                            ref.container.l10n.historyDetailProjectionInclusion,
                         type: UndoActionType.prognosisInclusion,
                         undoPayload: previous.toJson(),
                         redoPayload: inclusion.toJson(),

@@ -13,6 +13,8 @@ dependencies:
   cryptography: ^2.9.0
   fireraccoon_engine:
     path: ../engine
+  fireraccoon_mcp:
+    path: ../mcp
   http: ^1.6.0
   path: ^1.9.1
   shelf: ^1.4.2

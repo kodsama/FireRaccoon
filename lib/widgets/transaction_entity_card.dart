@@ -15,6 +15,7 @@ import '../providers/transaction_list_refresh.dart';
 import '../providers/undo_history_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/app_feedback.dart';
+import '../utils/deletion_payload.dart';
 import '../utils/balance_check_selection.dart';
 import '../utils/display_labels.dart';
 import '../utils/locale_formatting.dart';
@@ -121,8 +122,10 @@ Future<void> createTransactionFromDialog(
     container
         .read(undoHistoryProvider.notifier)
         .record(
-          title: 'Transaction created',
-          details: 'Created transaction "${created.description}"',
+          title: container.l10n.undoActionTypeTransactionCreate,
+          details: container.l10n.historyDetailTransactionCreated(
+            created.description,
+          ),
           type: UndoActionType.transactionCreate,
           undoPayload: {'transactionId': created.id},
           redoPayload: transactionUndoPayload(created),
@@ -200,11 +203,12 @@ Future<void> toggleTransactionReconciled(
     container
         .read(undoHistoryProvider.notifier)
         .record(
-          title: reconciled
-              ? 'Transaction reconciled'
-              : 'Transaction unreconciled',
-          details:
-              '${reconciled ? 'Reconciled' : 'Unreconciled'} "${transaction.description}"',
+          title: container.l10n.undoActionTypeTransactionUpdate,
+          details: reconciled
+              ? container.l10n.historyDetailReconciled(transaction.description)
+              : container.l10n.historyDetailUnreconciled(
+                  transaction.description,
+                ),
           type: UndoActionType.transactionUpdate,
           undoPayload: transactionUndoPayload(transaction),
           redoPayload: transactionUndoPayload(updated),
@@ -249,8 +253,10 @@ Future<void> saveTransactionEntity(
     void remember(Transaction written) => container
         .read(undoHistoryProvider.notifier)
         .record(
-          title: 'Transaction updated',
-          details: 'Updated transaction "${updated.description}"',
+          title: container.l10n.undoActionTypeTransactionUpdate,
+          details: container.l10n.historyDetailTransactionUpdated(
+            updated.description,
+          ),
           type: UndoActionType.transactionUpdate,
           // Every leg, or undoing would take out the ones this row never held.
           undoPayload: transactionUndoPayload(whole ?? previous),
@@ -333,14 +339,17 @@ Future<void> deleteTransactionEntity(
       final whole = transaction.mayMissLegs
           ? await service.getTransaction(transaction.id)
           : transaction;
+      final files = await transactionFilesPayload(service, transaction.id);
       await service.deleteTransaction(transaction.id);
       container
           .read(undoHistoryProvider.notifier)
           .record(
-            title: 'Transaction deleted',
-            details: 'Deleted transaction "${transaction.description}"',
+            title: container.l10n.undoActionTypeTransactionDelete,
+            details: container.l10n.historyDetailTransactionDeleted(
+              transaction.description,
+            ),
             type: UndoActionType.transactionDelete,
-            undoPayload: transactionUndoPayload(whole),
+            undoPayload: {...transactionUndoPayload(whole), ...files},
             redoPayload: {'transactionId': transaction.id},
           );
     }
@@ -1127,8 +1136,8 @@ class _TransactionReconciledToggle extends ConsumerWidget {
                     ),
                     content: Text(
                       transaction.isReconciled
-                          ? 'Are you sure you want to mark this transaction as unreconciled?'
-                          : 'Are you sure you want to mark this transaction as reconciled?',
+                          ? l10n.confirmUnreconcileBody
+                          : l10n.confirmReconcileBody,
                     ),
                     actions: [
                       TextButton(

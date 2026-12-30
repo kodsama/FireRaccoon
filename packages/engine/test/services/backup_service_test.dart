@@ -396,7 +396,7 @@ void main() {
       expect(manifest.ownerId, '1');
       expect(manifest.ownerEmail, 'admin@local.test');
       expect(manifest.covers, contains('csv/rules.csv'));
-      expect(manifest.excludes, contains('attachments'));
+      expect(manifest.excludes, isNot(contains('attachments')));
       expect(manifest.totalBytes, greaterThan(0));
     });
 

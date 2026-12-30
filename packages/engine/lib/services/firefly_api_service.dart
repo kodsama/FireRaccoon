@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 
 import '../logging/app_logger.dart';
 import '../models/account.dart';
+import '../models/attachment.dart';
 import '../models/bill.dart';
 import '../models/budget.dart';
 import '../models/category.dart';
@@ -249,6 +250,8 @@ class FireflyApiService implements FireflyService {
   /// what reached the person was a complaint about malformed data when the real
   /// problem was the address they typed.
   void _refuseWebPage(http.Response response, Uri uri) {
+    // A file somebody attached may well be a web page.
+    if (response.headers.containsKey('content-disposition')) return;
     if (!isWebPage(response)) return;
     throw FireflyApiException(
       webPageReason(uri.origin),
@@ -856,11 +859,15 @@ class FireflyApiService implements FireflyService {
     String accountId, {
     DateTime? start,
     DateTime? end,
+    String? type,
   }) async {
-    final range = _rangeQuery(start: start, end: end);
-    final path = range.isEmpty
+    final query = [
+      _rangeQuery(start: start, end: end),
+      if (type != null) 'type=$type',
+    ].where((part) => part.isNotEmpty).join('&');
+    final path = query.isEmpty
         ? '/api/v1/accounts/$accountId/transactions'
-        : '/api/v1/accounts/$accountId/transactions?$range';
+        : '/api/v1/accounts/$accountId/transactions?$query';
     return _runLogged(
       'getAccountTransactions',
       () async => _trimToWindow(
@@ -892,7 +899,12 @@ class FireflyApiService implements FireflyService {
         maxAttempts: _readMaxAttempts,
       );
       if (response.statusCode != 200) {
-        throw Exception('Failed to fetch transaction: ${_status(response)}');
+        // Whether it is gone decides how a restore writes it.
+        throw FireflyApiException(
+          'Failed to fetch transaction: ${_status(response)}',
+          operation: 'getTransaction',
+          statusCode: response.statusCode,
+        );
       }
       final data = jsonDecode(response.body) as Map<String, dynamic>;
       return Transaction.fromJson(data['data'] as Map<String, dynamic>);
@@ -1857,6 +1869,99 @@ class FireflyApiService implements FireflyService {
       throw FireflyApiException('$e', cause: e);
     }
   }
+
+  @override
+  Future<List<Attachment>> getAttachments() => _runLogged(
+    'getAttachments',
+    () => _fetchList('/api/v1/attachments', Attachment.fromJson),
+  );
+
+  @override
+  Future<List<Attachment>> getTransactionAttachments(String transactionId) =>
+      _runLogged(
+        'getTransactionAttachments',
+        () => _fetchList(
+          '/api/v1/transactions/$transactionId/attachments',
+          Attachment.fromJson,
+        ),
+        context: {'transactionId': transactionId},
+      );
+
+  @override
+  Future<List<int>> downloadAttachment(String attachmentId) => _runLogged(
+    'downloadAttachment',
+    () async {
+      final response = await _send(
+        'GET',
+        '/api/v1/attachments/$attachmentId/download',
+        maxAttempts: _readMaxAttempts,
+      );
+      if (response.statusCode != 200) {
+        throw Exception('Failed to download attachment: ${_status(response)}');
+      }
+      return response.bodyBytes;
+    },
+    context: {'attachmentId': attachmentId},
+  );
+
+  @override
+  Future<String> createAttachment(Attachment attachment, List<int> bytes) =>
+      _runLogged('createAttachment', () async {
+        final created = await _send(
+          'POST',
+          '/api/v1/attachments',
+          headers: {..._headers, 'Content-Type': 'application/json'},
+          body: jsonEncode({
+            'filename': attachment.filename,
+            'attachable_type': attachment.ownerType,
+            'attachable_id': attachment.ownerId,
+            if ((attachment.title ?? '').isNotEmpty) 'title': attachment.title,
+            if ((attachment.notes ?? '').isNotEmpty) 'notes': attachment.notes,
+          }),
+        );
+        if (created.statusCode != 200 && created.statusCode != 201) {
+          throw Exception('Failed to create attachment: ${_status(created)}');
+        }
+        final id = '${(jsonDecode(created.body) as Map)['data']['id']}';
+        http.Response? uploaded;
+        try {
+          uploaded = await _send(
+            'POST',
+            '/api/v1/attachments/$id/upload',
+            headers: {..._headers, 'Content-Type': 'application/octet-stream'},
+            body: bytes,
+          );
+        } finally {
+          final status = uploaded?.statusCode ?? 0;
+          if (status < 200 || status > 299) {
+            // Named without its contents it would look like the file is there.
+            try {
+              await deleteAttachment(id);
+            } on Object {
+              // Why the upload failed is what the caller needs to hear.
+            }
+          }
+        }
+        if (uploaded.statusCode < 200 || uploaded.statusCode > 299) {
+          throw Exception(
+            'Firefly III refused the file ${attachment.filename}: '
+            '${_status(uploaded)}',
+          );
+        }
+        return id;
+      }, context: {'attachable': attachment.ownerType});
+
+  @override
+  Future<void> deleteAttachment(String attachmentId) =>
+      _runLogged('deleteAttachment', () async {
+        final response = await _send(
+          'DELETE',
+          '/api/v1/attachments/$attachmentId',
+        );
+        if (response.statusCode != 204 && response.statusCode != 200) {
+          throw Exception('Failed to delete attachment: ${_status(response)}');
+        }
+      }, context: {'attachmentId': attachmentId});
 
   @override
   Future<Transaction> createTransaction(Transaction transaction) async {

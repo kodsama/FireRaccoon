@@ -19,7 +19,9 @@ class ShowInactiveAccountsToggle extends StatelessWidget {
     final colors = context.colors;
     final l10n = context.l10n;
 
-    final statusText = showInactive ? 'Inactive: Shown' : 'Inactive: Hidden';
+    final statusText = showInactive
+        ? context.l10n.inactiveShownStatus
+        : context.l10n.inactiveHiddenStatus;
 
     return Tooltip(
       message: l10n.showInactiveAccounts,

@@ -1,11 +1,15 @@
 import 'dart:convert';
 
+import 'package:fireraccoon/deployment/deployment_providers.dart';
+import 'package:fireraccoon/deployment/fireraccoon_mode.dart';
 import 'package:fireraccoon/models/people_models.dart';
 import 'package:fireraccoon/providers/agent_keys_provider.dart';
 import 'package:fireraccoon/providers/mcp_provider.dart';
 import 'package:fireraccoon/providers/theme_provider.dart';
 import 'package:fireraccoon/providers/people_providers.dart';
+import 'package:fireraccoon/providers/server_session_provider.dart';
 import 'package:fireraccoon/services/mcp_service.dart';
+import 'package:fireraccoon/store/remote_server_client.dart';
 import 'package:fireraccoon/theme/app_theme.dart';
 import 'package:fireraccoon/utils/app_feedback.dart';
 import 'package:fireraccoon/widgets/mcp_settings_section.dart';
@@ -952,4 +956,53 @@ void main() {
       expect(find.text('Create key'), findsNothing);
     });
   });
+
+  testWidgets('a server shows its own address to agents', (tester) async {
+    configureLargeScreen(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          deploymentConfigProvider.overrideWithValue(
+            const DeploymentConfig(
+              mode: FireraccoonMode.server,
+              apiBase: 'https://finance.example',
+            ),
+          ),
+          serverSessionProvider.overrideWith(_ServerSession.new),
+          peopleProvider.overrideWith(
+            () => StaticPeopleNotifier([testPerson('p1', 'Ada')]),
+          ),
+          agentKeysProvider.overrideWith(_NoKeys.new),
+        ],
+        child: buildLocalizedTestApp(
+          child: const Scaffold(
+            body: SingleChildScrollView(child: McpSettingsSection()),
+          ),
+        ),
+      ),
+    );
+    await settleIgnoringOverflow(tester);
+
+    expect(find.text('https://finance.example/mcp'), findsOneWidget);
+    await _openConnectionPicker(tester);
+    await tester.tap(find.text('Without a key'));
+    await settleIgnoringOverflow(tester);
+    expect(find.textContaining('"type": "http"'), findsOneWidget);
+    expect(find.textContaining('Bearer PASTE_YOUR_AGENT_KEY'), findsOneWidget);
+  });
+}
+
+class _ServerSession extends ServerSessionNotifier {
+  @override
+  RemoteServerClient? get client =>
+      RemoteServerClient(baseUrl: 'https://finance.example');
+
+  @override
+  Future<ServerSession?> build() async => null;
+}
+
+class _NoKeys extends AgentKeysNotifier {
+  @override
+  Future<List<AgentKeyView>> build() async => const [];
 }

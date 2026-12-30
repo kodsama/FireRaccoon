@@ -172,11 +172,7 @@ abstract final class AutocompleteSuggestions {
   }
 
   static List<String> decimalAmounts(Iterable<double> values) {
-    return values
-        .where((value) => value > 0)
-        .map((value) => value.toStringAsFixed(2))
-        .toSet()
-        .toList()
+    return values.where((value) => value > 0).map(amountText).toSet().toList()
       ..sort((a, b) => double.parse(a).compareTo(double.parse(b)));
   }
 

@@ -904,7 +904,7 @@
     }
   },
   "deleteSubscription": "删除订阅",
-  "deleteSubscriptionConfirmBody": "确定要删除订阅「{name}」吗？此操作无法撤销。",
+  "deleteSubscriptionConfirmBody": "确定要删除订阅「{name}」吗？您可以从历史记录中撤销。",
   "@deleteSubscriptionConfirmBody": {
     "placeholders": {
       "name": {
@@ -1018,7 +1018,7 @@
     }
   },
   "deleteRecurringTransaction": "删除定期交易",
-  "deleteRecurringTransactionConfirmBody": "确定要删除定期交易「{name}」吗？此操作无法撤销。",
+  "deleteRecurringTransactionConfirmBody": "确定要删除定期交易「{name}」吗？您可以从历史记录中撤销。",
   "@deleteRecurringTransactionConfirmBody": {
     "placeholders": {
       "name": {
@@ -1102,7 +1102,7 @@
     }
   },
   "deletePiggyBank": "删除存钱罐",
-  "deletePiggyBankConfirmBody": "确定要删除存钱罐「{name}」吗？此操作无法撤销。",
+  "deletePiggyBankConfirmBody": "确定要删除存钱罐「{name}」吗？您可以从历史记录中撤销。",
   "@deletePiggyBankConfirmBody": {
     "placeholders": {
       "name": {
@@ -1603,7 +1603,7 @@
     }
   },
   "oneTransaction": "1 笔交易",
-  "deleteBudgetConfirmBody": "确定要删除预算「{name}」吗？此操作无法撤销。",
+  "deleteBudgetConfirmBody": "确定要删除预算「{name}」吗？您可以从历史记录中撤销。",
   "@deleteBudgetConfirmBody": {
     "placeholders": {
       "name": {
@@ -1665,8 +1665,8 @@
   "noTransactionsForBudget": "此预算暂无交易。",
   "noTransactionsForAccount": "此账户暂无交易。",
   "deleteAccount": "删除账户",
-  "deletePayeeConfirmBody": "删除收款方“{name}”？Firefly III 还会删除与该收款方有关的所有交易，以及使用该收款方的定期交易。此操作无法撤销。",
-  "deleteAccountConfirmBody": "删除账户“{name}”？Firefly III 还会删除与该账户有关的所有交易，以及使用该账户的定期交易。此操作无法撤销。",
+  "deletePayeeConfirmBody": "删除收款方“{name}”？Firefly III 还会删除与该收款方有关的所有交易，以及使用该收款方的定期交易。您可以从历史记录中撤销。",
+  "deleteAccountConfirmBody": "删除账户“{name}”？Firefly III 还会删除与该账户有关的所有交易，以及使用该账户的定期交易。您可以从历史记录中撤销。",
   "@deleteAccountConfirmBody": {
     "placeholders": {
       "name": {
@@ -1773,7 +1773,7 @@
   "none": "（无）",
   "attachmentsNotSupported": "此应用尚不支持附件。",
   "deleteTransaction": "删除交易",
-  "deleteTransactionConfirmBody": "确定要删除「{description}」吗？此操作无法撤销。",
+  "deleteTransactionConfirmBody": "确定要删除「{description}」吗？您可以从历史记录中撤销。",
   "@deleteTransactionConfirmBody": {
     "placeholders": {
       "description": {
@@ -1823,7 +1823,7 @@
   "transactionFormIncomplete": "请填写描述、金额和两个账户。",
   "transactionInformation": "交易信息",
   "addAnotherSplit": "添加分拆",
-  "splitLabel": "Split {number}",
+  "splitLabel": "拆分 {number}",
   "@splitLabel": {
     "placeholders": {
       "number": {
@@ -1832,7 +1832,7 @@
     }
   },
   "removeSplit": "移除分拆",
-  "splitCount": "{count} splits",
+  "splitCount": "{count} 个拆分",
   "@splitCount": {
     "placeholders": {
       "count": {
@@ -1840,7 +1840,7 @@
       }
     }
   },
-  "splitCategoriesCount": "{count} categories",
+  "splitCategoriesCount": "{count} 个分类",
   "@splitCategoriesCount": {
     "placeholders": {
       "count": {
@@ -1850,7 +1850,7 @@
   },
   "splitMainAmount": "总金额",
   "tooltipSplitMainAmount": "交易总金额。保存前各分拆金额之和必须与此一致。",
-  "splitTotalLabel": "Split total: {amount}",
+  "splitTotalLabel": "拆分合计：{amount}",
   "@splitTotalLabel": {
     "placeholders": {
       "amount": {
@@ -1858,7 +1858,7 @@
       }
     }
   },
-  "splitRemainder": "Remainder: {amount}",
+  "splitRemainder": "剩余：{amount}",
   "@splitRemainder": {
     "placeholders": {
       "amount": {
@@ -2166,7 +2166,7 @@
   "invalidAmount": "金额必须是大于0的有效数字。",
   "invalidForeignAmount": "外币金额必须是大于0的有效数字。",
   "exportFireflyData": "备份 Firefly 数据",
-  "exportFireflyDataDescription": "将您的 Firefly 数据快照保存为 JSON 文件：账户、包含每个拆分的交易、预算、分类、标签、账单、存钱罐、周期规则和货币。\n\n这不是完整备份。Firefly III 没有备份功能，通过其 API 通信的应用无法访问数据库、已上传的附件或实例密钥。恢复可用的 Firefly 需要在服务器上制作的卷归档；请参阅部署指南。",
+  "exportFireflyDataDescription": "将您的 Firefly 数据快照保存为 JSON 文件：账户、包含每个拆分的交易、预算、分类、标签、账单、存钱罐、周期规则和货币。\n\n这不是完整备份。Firefly III 没有备份功能，通过其 API 通信的应用无法访问数据库或实例密钥。附件只列出名称，不包含文件内容。恢复可用的 Firefly 需要在服务器上制作的卷归档；请参阅部署指南。",
   "fireflyDataExportedTo": "Firefly 数据已导出到 {path}",
   "missingInformation": "缺失信息",
   "missingDescription": "请输入描述。",
@@ -2199,8 +2199,8 @@
   "roleUser": "用户",
   "roleViewer": "查看者",
   "roleAdminDescription": "Full access, including Firefly settings and user management.",
-  "roleUserDescription": "Can add and edit financial data.",
-  "roleViewerDescription": "Read-only access.",
+  "roleUserDescription": "可以添加和编辑财务数据。",
+  "roleViewerDescription": "仅可查看。",
   "requireLogin": "每次启动都需要登录",
   "requireLoginDescription": "When off, signed-in users stay signed in between launches.",
   "switchUser": "Switch user",
@@ -2225,9 +2225,9 @@
   "loginInvalidCredentials": "用户名或密码不正确。",
   "signInWithPassword": "改用密码登录",
   "backToProfiles": "返回用户列表",
-  "passwordTooWeak": "Password must be at least 10 characters and include an uppercase letter, a lowercase letter, a digit, and a special character.",
-  "passwordRequirements": "At least 10 characters, with uppercase, lowercase, a digit, and a special character.",
-  "passwordMissingRequirements": "Password is missing {requirements}.",
+  "passwordTooWeak": "密码至少需要 10 个字符，并包含大写字母、小写字母、数字和特殊字符。",
+  "passwordRequirements": "至少 10 个字符，包含大写字母、小写字母、数字和特殊字符。",
+  "passwordMissingRequirements": "密码缺少：{requirements}。",
   "@passwordMissingRequirements": {
     "placeholders": {
       "requirements": {
@@ -2235,12 +2235,12 @@
       }
     }
   },
-  "passwordReqMinLength": "at least 10 characters",
-  "passwordReqUpper": "an uppercase letter",
-  "passwordReqLower": "a lowercase letter",
-  "passwordReqDigit": "a digit",
-  "passwordReqSpecial": "a special character",
-  "passwordPwned": "This password has appeared in a known data breach. Please choose another one.",
+  "passwordReqMinLength": "至少 10 个字符",
+  "passwordReqUpper": "大写字母",
+  "passwordReqLower": "小写字母",
+  "passwordReqDigit": "数字",
+  "passwordReqSpecial": "特殊字符",
+  "passwordPwned": "此密码曾出现在已知的数据泄露中，请换一个。",
   "passwordsDoNotMatch": "两次输入的密码不一致。",
   "usernameTaken": "该用户名已被使用。",
   "currentPasswordIncorrect": "当前密码不正确。",
@@ -2329,7 +2329,7 @@
   "recordedBalance": "已记账",
   "upcoming": "即将到来",
   "fireflyBackups": "Firefly 备份",
-  "fireflyBackupsHint": "备份会带走 Firefly API 愿意给出的内容：账户、交易、预算、账单、存钱罐和周期规则，另加 Firefly 自己的导出，那是规则与预算限额的唯一副本。它接触不到数据库、附件和实例密钥，所以实例真的坏了仍然需要卷归档。",
+  "fireflyBackupsHint": "备份会带走 Firefly API 愿意给出的内容：账户、交易、预算、账单、存钱罐、周期规则和附件，另加 Firefly 自己的导出，那是规则与预算限额的唯一副本。它接触不到数据库和实例密钥，所以实例真的坏了仍然需要卷归档。",
   "backupTakeNow": "创建备份",
   "backupReading": "正在读取 {stage}…",
   "@backupReading": {
@@ -2431,7 +2431,7 @@
     }
   },
   "backupRestoreDeletes": "同时删除该备份之后新增的行",
-  "backupRestoreNote": "放回的行会获得新的标识符，写入之前会先创建一份新备份。规则、预算限额、附件和货币无法通过 API 写回。",
+  "backupRestoreNote": "放回的行会获得新的标识符，写入之前会先创建一份新备份。规则、预算限额和货币无法通过 API 写回。",
   "backupRestoreDone": "已恢复 {applied} 条，{failed} 条失败",
   "@backupRestoreDone": {
     "placeholders": {
@@ -3133,5 +3133,671 @@
   "importStatementAdded": "已添加 {count} 笔交易。",
   "importStatementStopped": "在 {added} 笔之后停止：{error}",
   "importStatementNothingNew": "此对账单的每一行都已在 Firefly 中。",
-  "accountDetails": "账户详情"
+  "accountDetails": "账户详情",
+  "categoriesTagsTitle": "分类和标签",
+  "categoriesTagsSubtitle": "按类别和自定义标签整理你的支出。",
+  "categoriesTabLabel": "类别",
+  "sideMenuAddContainer": "新建容器",
+  "sideMenuEditContainer": "编辑容器",
+  "sideMenuContainerName": "容器名称",
+  "sideMenuContainerNameHint": "例如：报表、个人、工具",
+  "sideMenuContainerIcon": "容器图标",
+  "sideMenuCollapsibleContainer": "可折叠容器",
+  "sideMenuCollapsibleHelp": "通过箭头图标折叠和展开项目",
+  "sideMenuReset": "重置",
+  "sideMenuResetTitle": "重置侧边菜单布局",
+  "sideMenuResetMessage": "确定要将侧边菜单布局恢复为默认设置吗？",
+  "sideMenuLayoutTitle": "侧边菜单布局",
+  "sideMenuLayoutSubtitle": "长按或拖动菜单项，直接将其移入或移出容器以重新排列",
+  "sideMenuAddContainerAction": "添加容器",
+  "sideMenuDeleteContainer": "删除容器",
+  "sideMenuMoveOutOfContainer": "移出容器",
+  "sideMenuMoveIntoContainer": "移入容器",
+  "sideMenuBadgeCollapsible": "可折叠",
+  "sideMenuBadgeStatic": "固定分组",
+  "sideMenuIconFolder": "文件夹",
+  "sideMenuIconDashboard": "仪表盘",
+  "sideMenuIconWallet": "钱包",
+  "sideMenuIconScale": "天平",
+  "sideMenuIconArrows": "箭头",
+  "sideMenuIconTarget": "目标",
+  "sideMenuIconPiggyBank": "存钱罐",
+  "sideMenuIconRepeat": "重复",
+  "sideMenuIconPieChart": "饼图",
+  "sideMenuIconIncome": "收入",
+  "sideMenuIconStore": "商店",
+  "sideMenuIconSparkles": "闪光",
+  "sideMenuIconHistory": "历史",
+  "sideMenuIconLayers": "图层",
+  "sideMenuIconList": "列表",
+  "sideMenuIconBookmark": "书签",
+  "sideMenuIconStar": "星标",
+  "sideMenuIconBox": "盒子",
+  "sideMenuIconBriefcase": "公文包",
+  "sideMenuIconBank": "银行",
+  "sideMenuIconCoins": "硬币",
+  "sideMenuIconGrid": "网格",
+  "undoTitleLiabilityDeleted": "负债已删除",
+  "navPayeesSubtitle": "您的钱流向的商店、个人和公司",
+  "newPayeeLabel": "新建收款方",
+  "deleteCategoryTitle": "删除类别",
+  "deleteCategoryMessage": "确定要删除类别“{name}”吗？它将从所有交易中移除。",
+  "@deleteCategoryMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteTagTitle": "删除标签",
+  "deleteTagMessage": "确定要删除标签“{name}”吗？它将从所有交易中移除。",
+  "@deleteTagMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToDeleteCategory": "删除类别失败：{error}",
+  "@failedToDeleteCategory": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToDeleteTag": "删除标签失败：{error}",
+  "@failedToDeleteTag": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryNameLabel": "类别名称",
+  "tagNameLabel": "标签名称",
+  "payeeNameLabel": "收款方/目标名称",
+  "notesOptional": "备注（可选）",
+  "descriptionOptional": "描述（可选）",
+  "accountTypeLabel": "账户类型",
+  "accountTypeAsset": "资产账户",
+  "accountTypeExpense": "支出账户",
+  "accountTypeRevenue": "收入账户",
+  "accountTypeLiability": "负债账户",
+  "currencyLabel": "货币",
+  "fireflyAssetRoleLabel": "Firefly 资产角色",
+  "liabilitySubtypeLabel": "负债子类型",
+  "creditCardSubtype": "信用卡",
+  "directionLabel": "方向",
+  "directionOwe": "我欠款（贷方）",
+  "directionOwed": "欠我的钱（借方）",
+  "customClassificationLabel": "自定义分类",
+  "customClassificationHelp": "决定此账户显示在哪个分区",
+  "savingsAccountsGroup": "储蓄账户",
+  "creditCardsGroup": "信用卡",
+  "investmentAccountsGroup": "投资账户",
+  "loansLiabilitiesGroup": "贷款（负债）",
+  "openingBalanceLabel": "期初余额",
+  "virtualBalanceLabel": "虚拟余额",
+  "virtualBalanceHelp": "计算中使用的自定义余额",
+  "accountNumberField": "账号",
+  "activeAccountTitle": "活跃账户",
+  "includeInNetWorthTitle": "计入净资产",
+  "interestRateLabel": "利率（%）",
+  "interestPeriodLabel": "计息周期",
+  "accountOwnerLabel": "账户所有者",
+  "inactiveAccountsHelp": "停用的账户会在默认视图中隐藏",
+  "netWorthHelp": "将此账户计入总净资产",
+  "bulkLinkConfirmTitle": "确认批量关联与分配",
+  "bulkLinkConfirmBody": "即将把{targetType}“{target}”分配给与{sourceType}“{source}”匹配的 {txCount} 笔交易。",
+  "@bulkLinkConfirmBody": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "sourceType": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "targetType": {
+        "type": "String"
+      },
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkLinkConfirmBodyRecurring": "即将把{targetType}“{target}”分配给与{sourceType}“{source}”匹配的 {txCount} 笔交易和 {recCount} 笔定期交易。",
+  "@bulkLinkConfirmBodyRecurring": {
+    "placeholders": {
+      "recCount": {
+        "type": "int"
+      },
+      "source": {
+        "type": "String"
+      },
+      "sourceType": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "targetType": {
+        "type": "String"
+      },
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkLinkApplyAction": "应用批量关联",
+  "bulkLinkSuccess": "已成功关联并更新 {txCount} 笔交易！",
+  "@bulkLinkSuccess": {
+    "placeholders": {
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkLinkSuccessRecurring": "已成功关联并更新 {txCount} 笔交易和 {recCount} 笔定期交易！",
+  "@bulkLinkSuccessRecurring": {
+    "placeholders": {
+      "recCount": {
+        "type": "int"
+      },
+      "txCount": {
+        "type": "int"
+      }
+    }
+  },
+  "targetAttributeToAssign": "要分配的目标属性",
+  "linkApplyAction": "应用关联",
+  "linkApplyingAction": "应用中...",
+  "linkSelectTarget": "选择目标{type}",
+  "@linkSelectTarget": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "linkChooseCategory": "选择类别...",
+  "linkChooseTag": "选择标签...",
+  "linkChooseBudget": "选择预算...",
+  "failedToLoadCategories": "加载类别失败：{error}",
+  "@failedToLoadCategories": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToLoadTags": "加载标签失败：{error}",
+  "@failedToLoadTags": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToLoadBudgets": "加载预算失败：{error}",
+  "@failedToLoadBudgets": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "linkNotSelected": "未选择",
+  "linkTargetToAssign": "要分配的目标：",
+  "linkImpactSummary": "影响摘要",
+  "linkMatchingTransactions": "匹配的交易：",
+  "linkMatchingRecurring": "匹配的定期交易：",
+  "linkRecurringDisabled": "0（已禁用）",
+  "linkApplyToRecurring": "应用于定期交易和订阅",
+  "linkEntityTitle": "关联{type}：“{name}”",
+  "@linkEntityTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "linkAutoAssignTooltip": "关联 / 自动分配...",
+  "personNameHint": "例如：Alex、Sam、Leo",
+  "customSplitTitle": "自定义分摊：{name}",
+  "@customSplitTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resetEqualSplit": "重置为均分",
+  "saveSplit": "保存分摊",
+  "filterChipAccountPayee": "账户/收款方：{value}",
+  "@filterChipAccountPayee": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "filterChipSearch": "搜索：“{query}”",
+  "@filterChipSearch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "filterChipType": "类型：{type}",
+  "@filterChipType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "chartMarkerEndOfMonth": "月末",
+  "chartMarkerEndOfNextMonth": "次月末",
+  "chartMarkerEnd": "结束",
+  "searchHintAccounts": "按账户名称、类型、角色、IBAN 或账号搜索。",
+  "searchHintTransactions": "按描述、账户、类别、标签或备注搜索。",
+  "fileTypeBankExport": "银行导出文件",
+  "fileTypeImages": "图片",
+  "historyDetailSubscriptionDeleted": "已删除订阅“{name}”",
+  "@historyDetailSubscriptionDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailSubscriptionCreated": "已创建订阅“{name}”",
+  "@historyDetailSubscriptionCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailSubscriptionUpdated": "已更新订阅“{name}”",
+  "@historyDetailSubscriptionUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailRecurrenceDeleted": "已删除定期交易“{name}”",
+  "@historyDetailRecurrenceDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailRecurrenceCreated": "已创建定期交易“{name}”",
+  "@historyDetailRecurrenceCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailRecurrenceUpdated": "已更新定期交易“{name}”",
+  "@historyDetailRecurrenceUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailAccountDeleted": "已删除账户“{name}”",
+  "@historyDetailAccountDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailAccountCreated": "已创建账户“{name}”",
+  "@historyDetailAccountCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailAccountRenamed": "账户名称：{from} -> {to}",
+  "@historyDetailAccountRenamed": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailBudgetDeleted": "已删除预算“{name}”",
+  "@historyDetailBudgetDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailBudgetCreated": "已创建预算“{name}”",
+  "@historyDetailBudgetCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailBudgetUpdated": "已更新预算“{name}”",
+  "@historyDetailBudgetUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailLiabilityDeleted": "已删除负债“{name}”",
+  "@historyDetailLiabilityDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailLiabilityCreated": "已创建负债“{name}”",
+  "@historyDetailLiabilityCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailPiggyBankCreated": "已创建存钱罐“{name}”",
+  "@historyDetailPiggyBankCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailPiggyBankUpdated": "已更新存钱罐“{name}”",
+  "@historyDetailPiggyBankUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailPiggyBankDeleted": "已删除存钱罐“{name}”",
+  "@historyDetailPiggyBankDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionCreated": "已创建交易“{description}”",
+  "@historyDetailTransactionCreated": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionUpdated": "已更新交易“{description}”",
+  "@historyDetailTransactionUpdated": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionDeleted": "已删除交易“{description}”",
+  "@historyDetailTransactionDeleted": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailReconciled": "已核对“{description}”",
+  "@historyDetailReconciled": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailUnreconciled": "已取消核对“{description}”",
+  "@historyDetailUnreconciled": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailProjectionMargin": "预测余量：{from} -> {to}",
+  "@historyDetailProjectionMargin": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailProjectionHorizon": "预测期限：{from} -> {to}",
+  "@historyDetailProjectionHorizon": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailProjectionInclusion": "预测包含选项已更新",
+  "historyDetailLanguage": "语言：{from} -> {to}",
+  "@historyDetailLanguage": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailFunMode": "趣味模式：{from} -> {to}",
+  "@historyDetailFunMode": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailTransactionPageSize": "每页交易数：{from} -> {to}",
+  "@historyDetailTransactionPageSize": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailThemeMode": "主题模式：{from} -> {to}",
+  "@historyDetailThemeMode": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailThemePalette": "主题配色：{from} -> {to}",
+  "@historyDetailThemePalette": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailThemeAccent": "主题强调色：{from} -> {to}",
+  "@historyDetailThemeAccent": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "historyRevertedText": "已撤销：{text}",
+  "@historyRevertedText": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHintBudgets": "按预算名称或类别搜索。",
+  "searchHintSubscriptions": "按订阅名称或类别搜索。",
+  "searchHintPiggyBanks": "按存钱罐名称搜索。",
+  "deletePayeeTitle": "删除收款方",
+  "editPayeeTitle": "编辑收款方",
+  "accountMismatchLiability": "此账户在 Firefly III 中是负债。要将其归类为资产或投资账户，请更改账户类型。",
+  "accountMismatchAsset": "此账户在 Firefly III 中是资产。要将其归类为贷款（负债），请更改账户类型。",
+  "accountTabBasic": "基本",
+  "accountTabBanking": "银行",
+  "accountTabSettings": "设置",
+  "openingDateLabel": "开户日期",
+  "noPeopleConfiguredYet": "尚未设置任何人。请在 设置 → 人员与归属 中添加。",
+  "failedToApplyLink": "应用关联失败：{error}",
+  "@failedToApplyLink": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "activeFiltersLabel": "当前筛选：",
+  "filterChipReconciled": "核对：{value}",
+  "@filterChipReconciled": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "undoRepeatingMoreLines": "未撤销：此定期交易的行数多于历史记录中保存的行数，撤销会将它们删除。",
+  "undoAccountHoldsTransactions": "该账户包含交易，删除账户也会删除这些交易。如果确实要删除，请在账户自己的页面中操作。",
+  "undoCannotEmptyFields": "未撤销：Firefly III 无法通过其 API 清空 {fields}。请在 Firefly III 本身中移除。",
+  "@undoCannotEmptyFields": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "noPayeesCreateFirst": "未找到收款方。创建你的第一个收款方吧！",
+  "noPayeesMatching": "没有与“{query}”匹配的收款方。",
+  "@noPayeesMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "newCategoryLabel": "新建类别",
+  "newTagLabel": "新建标签",
+  "noCategoriesCreateFirst": "未找到类别。创建你的第一个类别吧！",
+  "noCategoriesMatching": "没有与“{query}”匹配的类别。",
+  "@noCategoriesMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "noTagsCreateFirst": "未找到标签。创建你的第一个标签吧！",
+  "noTagsMatching": "没有与“{query}”匹配的标签。",
+  "@noTagsMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "noPiggyBanksMatching": "没有与“{query}”匹配的存钱罐。",
+  "@noPiggyBanksMatching": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToDeletePayee": "删除收款方失败：{error}",
+  "@failedToDeletePayee": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmUnreconcileBody": "确定要将此交易标记为未核对吗？",
+  "confirmReconcileBody": "确定要将此交易标记为已核对吗？",
+  "loadMcpKeysFailed": "加载 MCP 代理密钥失败：{error}",
+  "@loadMcpKeysFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "inactiveShownStatus": "停用账户：已显示",
+  "inactiveHiddenStatus": "停用账户：已隐藏",
+  "ownerSharePercentHint": "设置每位所有者的百分比份额（总计必须为 100%）：",
+  "writeAheadResultFailed": "提前写入：已创建 {created}，失败 {failed}",
+  "@writeAheadResultFailed": {
+    "placeholders": {
+      "created": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordChangeEndsKeys": "更改密码后，使用旧密码期间创建的代理密钥也会失效。",
+  "mcpKeyIssuedBodyServer": "将此密钥作为 Bearer 令牌发送给服务器。下方的连接信息中已填好。之后可从此列表再次查看。",
+  "mcpServerHint": "此服务器会直接响应代理，因此在浏览器中也能使用。",
+  "undoPartlyRestored": "账户已恢复，但随之删除的条目中仍有 {count} 条未恢复。请在历史记录中还原此条目以重试。Firefly III 的回复：{error}",
+  "undoFilesNotRestored": "交易已恢复，但其中 {count} 个附件被拒绝。Firefly III 的回复：{error}"
 }

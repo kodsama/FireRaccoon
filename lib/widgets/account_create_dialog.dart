@@ -106,8 +106,8 @@ class _AccountCreateDialogState extends ConsumerState<_AccountCreateDialog> {
         container
             .read(undoHistoryProvider.notifier)
             .record(
-              title: 'Account created',
-              details: 'Created account "${created.name}"',
+              title: container.l10n.undoActionTypeAccountCreate,
+              details: container.l10n.historyDetailAccountCreated(created.name),
               type: UndoActionType.accountCreate,
               undoPayload: {'accountId': created.id},
               redoPayload: {

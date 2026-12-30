@@ -67,11 +67,11 @@ class CategoriesTagsScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             EntityScreenHeader(
-              title: 'Categories & Tags',
-              subtitle: 'Organize your spending by category and custom tags.',
+              title: l10n.categoriesTagsTitle,
+              subtitle: l10n.categoriesTagsSubtitle,
               createLabel: activeTab == CategoriesTagsTab.categories
-                  ? 'New Category'
-                  : 'New Tag',
+                  ? l10n.newCategoryLabel
+                  : l10n.newTagLabel,
               onCreate: () {
                 if (activeTab == CategoriesTagsTab.categories) {
                   showCategoryFormDialog(context: context, ref: ref);
@@ -95,15 +95,15 @@ class CategoriesTagsScreen extends ConsumerWidget {
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
                     child: SegmentedButton<CategoriesTagsTab>(
-                      segments: const [
+                      segments: [
                         ButtonSegment(
                           value: CategoriesTagsTab.categories,
-                          label: Text('Categories'),
+                          label: Text(l10n.categoriesTabLabel),
                           icon: Icon(LucideIcons.folder, size: 16),
                         ),
                         ButtonSegment(
                           value: CategoriesTagsTab.tags,
-                          label: Text('Tags'),
+                          label: Text(l10n.tags),
                           icon: Icon(LucideIcons.tag, size: 16),
                         ),
                       ],
@@ -157,8 +157,8 @@ class CategoriesTagsScreen extends ConsumerWidget {
                         padding: const EdgeInsets.symmetric(vertical: 40),
                         child: Text(
                           searchQuery.isEmpty
-                              ? 'No categories found. Create your first category!'
-                              : 'No categories matching "$searchQuery".',
+                              ? l10n.noCategoriesCreateFirst
+                              : l10n.noCategoriesMatching(searchQuery),
                           style: TextStyle(color: colors.text3, fontSize: 14),
                         ),
                       ),
@@ -218,8 +218,8 @@ class CategoriesTagsScreen extends ConsumerWidget {
                         padding: const EdgeInsets.symmetric(vertical: 40),
                         child: Text(
                           searchQuery.isEmpty
-                              ? 'No tags found. Create your first tag!'
-                              : 'No tags matching "$searchQuery".',
+                              ? l10n.noTagsCreateFirst
+                              : l10n.noTagsMatching(searchQuery),
                           style: TextStyle(color: colors.text3, fontSize: 14),
                         ),
                       ),
@@ -339,10 +339,9 @@ class _CategoryActions extends ConsumerWidget {
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
     final confirmed = await showConfirmationDialog(
       context: context,
-      title: 'Delete Category',
-      message:
-          'Are you sure you want to delete the category "${category.name}"? It will be removed from all transactions.',
-      confirmLabel: 'Delete Category',
+      title: context.l10n.deleteCategoryTitle,
+      message: context.l10n.deleteCategoryMessage(category.name),
+      confirmLabel: context.l10n.deleteCategoryTitle,
     );
     if (confirmed == true) {
       final service = ref.read(apiServiceProvider);
@@ -352,7 +351,7 @@ class _CategoryActions extends ConsumerWidget {
           ref.invalidate(categoriesProvider);
         } catch (e) {
           if (context.mounted) {
-            reportError(context, 'Failed to delete category: $e');
+            reportError(context, context.l10n.failedToDeleteCategory('$e'));
           }
         }
       }
@@ -385,10 +384,9 @@ class _TagCard extends ConsumerWidget {
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
     final confirmed = await showConfirmationDialog(
       context: context,
-      title: 'Delete Tag',
-      message:
-          'Are you sure you want to delete the tag "${tag.name}"? It will be removed from all transactions.',
-      confirmLabel: 'Delete Tag',
+      title: context.l10n.deleteTagTitle,
+      message: context.l10n.deleteTagMessage(tag.name),
+      confirmLabel: context.l10n.deleteTagTitle,
     );
     if (confirmed == true) {
       final service = ref.read(apiServiceProvider);
@@ -398,7 +396,7 @@ class _TagCard extends ConsumerWidget {
           ref.invalidate(tagsProvider);
         } catch (e) {
           if (context.mounted) {
-            reportError(context, 'Failed to delete tag: $e');
+            reportError(context, context.l10n.failedToDeleteTag('$e'));
           }
         }
       }
@@ -488,10 +486,9 @@ class _TagRow extends ConsumerWidget {
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
     final confirmed = await showConfirmationDialog(
       context: context,
-      title: 'Delete Tag',
-      message:
-          'Are you sure you want to delete the tag "${tag.name}"? It will be removed from all transactions.',
-      confirmLabel: 'Delete Tag',
+      title: context.l10n.deleteTagTitle,
+      message: context.l10n.deleteTagMessage(tag.name),
+      confirmLabel: context.l10n.deleteTagTitle,
     );
     if (confirmed == true) {
       final service = ref.read(apiServiceProvider);
@@ -501,7 +498,7 @@ class _TagRow extends ConsumerWidget {
           ref.invalidate(tagsProvider);
         } catch (e) {
           if (context.mounted) {
-            reportError(context, 'Failed to delete tag: $e');
+            reportError(context, context.l10n.failedToDeleteTag('$e'));
           }
         }
       }

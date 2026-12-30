@@ -297,6 +297,51 @@ void main() {
       expect(login.token, isNotEmpty);
     });
 
+    test('a member may change only the backups they took', () async {
+      final repo = await repository();
+      final admin = await repo.login(name: 'Alex', password: 'Password1!');
+      await repo.replacePeopleConfig(
+        people: [
+          repo.state.people.first,
+          _person('user-1', 'Robin'),
+          _person('user-2', 'Sam'),
+        ],
+        accountOwnerships: const [],
+        requirePasswordLogin: true,
+        passwordUpdates: const {'user-1': 'Password1!', 'user-2': 'Password1!'},
+      );
+      final robin = await repo.login(name: 'Robin', password: 'Password1!');
+      final sam = await repo.login(name: 'Sam', password: 'Password1!');
+      // From before the server kept who took a backup.
+      await SealedBackupStore(repo.store).put('old', 'manifest.json', [1]);
+      final app = await server();
+      Future<int> store(String token, String id, [String name = 'a']) async =>
+          (await put(
+            app,
+            token,
+            '/api/backups/$id/files/$name',
+            'x',
+          )).statusCode;
+      Future<int> delete(String token, String id) async => (await app.handler(
+        Request(
+          'DELETE',
+          Uri.parse('http://localhost/api/backups/$id'),
+          headers: {'x-fireraccoon-session': token},
+        ),
+      )).statusCode;
+
+      expect(await store(robin.token, 'b1'), 201);
+      expect(await store(robin.token, 'b1', 'csv/b'), 201);
+      expect(await store(sam.token, 'b1'), 403);
+      expect(await delete(sam.token, 'b1'), 403);
+      expect(await store(sam.token, 'b1', 'owner'), 403);
+      expect(await store(robin.token, 'b1', 'owner'), 400);
+      expect(await delete(robin.token, 'old'), 403);
+      expect(await delete(robin.token, 'b1'), 200);
+      expect(await delete(admin.token, 'old'), 200);
+      expect(await delete(robin.token, 'gone'), 200);
+    });
+
     test('nothing is reachable without a credential', () async {
       final (server: app, session: _) = await ready();
 

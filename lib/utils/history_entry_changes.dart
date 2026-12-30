@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../providers/undo_history_provider.dart';
+import 'deletion_payload.dart';
 
 /// One field a change moved, as it was and as it became.
 class HistoryFieldChange {
@@ -31,7 +32,8 @@ List<HistoryFieldChange> historyEntryChanges(UndoEntry entry) {
   final fields = {...before.keys, ...after.keys}.toList()..sort();
   return [
     for (final field in fields)
-      if (_text(before[field]) != _text(after[field]))
+      if (!kHiddenPayloadKeys.contains(field) &&
+          _text(before[field]) != _text(after[field]))
         HistoryFieldChange(
           field: field,
           before: _text(before[field]),

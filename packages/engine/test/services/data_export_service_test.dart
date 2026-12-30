@@ -51,6 +51,7 @@ MockClient _everything({List<Uri>? record}) {
     if (path.endsWith('/piggy-banks')) return jsonHttpResponse({'data': []});
     if (path.endsWith('/recurrences')) return jsonHttpResponse({'data': []});
     if (path.endsWith('/currencies')) return jsonHttpResponse({'data': []});
+    if (path.endsWith('/attachments')) return jsonHttpResponse({'data': []});
     return jsonHttpResponse({
       'message': 'unexpected ${request.url}',
     }, status: 404);
@@ -81,6 +82,7 @@ void main() {
         '/piggy-banks',
         '/recurrences',
         '/currencies',
+        '/attachments',
       ]) {
         expect(
           calls.any((uri) => uri.path.endsWith(segment)),
@@ -101,7 +103,7 @@ void main() {
       expect(json['schema_version'], kDataExportSchemaVersion);
       expect(json['taken_at'], '2026-08-21T09:00:00.000Z');
       expect(json['excludes'], contains('database'));
-      expect(json['excludes'], contains('attachments'));
+      expect(json['excludes'], contains('attachment_files'));
       expect(json['excludes'], contains('app_key'));
     });
 

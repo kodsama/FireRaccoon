@@ -9,6 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- A FireRaccoon server answers agents itself at `/mcp`, so people who only use it
+  in a browser can connect one too. Settings under MCP shows the address.
+- Server: only an admin or whoever took a backup can delete it or write over it.
+- French, Portuguese and Swedish had some 250 texts in English, the subscription,
+  piggy bank and transaction forms among them, and every language about 100 more.
+  All are translated.
+- Amounts are shown with the decimals their currency has: none for yen, up to
+  eight for bitcoin.
+- Undoing the deletion of an account or payee brings back its transactions,
+  repeating transactions, piggy bank savings and files, not only its name.
+  Deleting a payee, or an account from its edit window, can be undone at all.
+- Undoing the deletion of a transaction brings back the files on it.
+- Backups hold the files attached to transactions, accounts, budgets and the
+  rest, and a restore puts them back. Restoring a changed split transaction also
+  dropped the files on its lines, and no longer does.
+- A new password ends that person's agent keys, which the old one could have
+  been used to read. Create new ones after changing it.
 - The Android and iOS apps run the MCP server too, on localhost like the
   desktop apps, so an agent on the same device can connect with an agent key
   from Settings. On iOS it runs while the app is on screen.

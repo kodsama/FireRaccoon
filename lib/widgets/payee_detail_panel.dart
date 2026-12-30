@@ -5,10 +5,9 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 import '../l10n/l10n_extensions.dart';
-import '../providers/data_providers.dart';
-import '../providers/firefly_data_refresh.dart';
 import '../router/transactions_route.dart';
 import '../theme/app_theme.dart';
+import '../utils/account_deletion.dart';
 import '../utils/app_feedback.dart';
 import 'confirmation_dialog.dart';
 import 'entity_header_actions.dart';
@@ -25,21 +24,23 @@ Future<void> deletePayee(
 ) async {
   final confirmed = await showConfirmationDialog(
     context: context,
-    title: 'Delete Payee',
+    title: context.l10n.deletePayeeTitle,
     message: context.l10n.deletePayeeConfirmBody(payee.name),
-    confirmLabel: 'Delete Payee',
+    confirmLabel: context.l10n.deletePayeeTitle,
   );
   if (confirmed != true) return;
   // Outlives the panel, which closes with the payee it shows.
   final container = ref.container;
-  final service = container.read(apiServiceProvider);
-  if (service == null) return;
   try {
-    await service.deleteAccount(payee.id);
-    refreshFireflyData(container).ignore();
+    await deleteAccountWithUndo(
+      container,
+      payee,
+      title: ref.container.l10n.undoActionTypeAccountDelete,
+      details: ref.container.l10n.historyDetailAccountDeleted(payee.name),
+    );
   } catch (e) {
     if (context.mounted) {
-      reportError(context, 'Failed to delete payee: $e');
+      reportError(context, context.l10n.failedToDeletePayee('$e'));
     }
   }
 }

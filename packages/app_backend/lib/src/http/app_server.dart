@@ -16,6 +16,7 @@ import '../crypto/sealed_store.dart';
 import '../store/sealed_backup_store.dart';
 import '../store/state_repository.dart';
 import 'body_limit.dart';
+import 'mcp_endpoint.dart';
 import 'caller_address.dart';
 import 'web_files.dart';
 
@@ -163,44 +164,50 @@ class AppServer {
     _repository = repo;
   }
 
-  Handler get handler {
-    final api = Router()
-      ..get('/api/capabilities', _capabilities)
-      ..get('/config.json', _configJson)
-      ..post('/api/store/unlock', _unlock)
-      ..post('/api/setup', _setup)
-      ..post('/api/login', _login)
-      ..post('/api/logout', _logout)
-      ..get('/api/me', _me)
-      ..put('/api/me/preferences', _putOwnPreferences)
-      ..post('/api/me/password', _changeOwnPassword)
-      ..get('/api/state', _state)
-      ..get('/api/state/backup-secrets', _backupSecrets)
-      ..put('/api/state/device-prefs', _putDevicePrefs)
-      ..put('/api/state/classifications', _putClassifications)
-      ..put('/api/state/side-menu', _putSideMenu)
-      ..put('/api/state/account-columns', _putAccountColumns)
-      ..put('/api/state/transaction-columns', _putTransactionColumns)
-      ..put('/api/state/view-mode', _putViewMode)
-      ..put('/api/state/prognosis', _putPrognosis)
-      ..put('/api/state/undo', _putUndo)
-      ..put('/api/state/firefly', _putFirefly)
-      ..put('/api/state/people', _putPeople)
-      ..get('/api/agent-keys', _listAgentKeys)
-      ..post('/api/agent-keys', _issueAgentKey)
-      ..get('/api/agent-keys/<keyId>/secret', _revealAgentKey)
-      ..delete('/api/agent-keys/<keyId>/record', _forgetAgentKey)
-      ..delete('/api/agent-keys/<keyId>', _revokeAgentKey)
-      ..get('/api/backups', _listBackups)
-      ..get('/api/backups/<backupId>/files/<file|.*>', _getBackupFile)
-      ..put('/api/backups/<backupId>/files/<file|.*>', _putBackupFile)
-      ..delete('/api/backups/<backupId>', _deleteBackup)
-      ..get('/api/avatars/<personId>', _getAvatar)
-      ..put('/api/avatars/<personId>', _putAvatar)
-      ..all('/api/firefly/<path|.*>', _fireflyProxyTagged)
-      ..all('/api/firefly', _fireflyProxyRoot);
+  /// The routes alone, for calls the server makes to itself.
+  late final Handler _apiHandler = _api.call;
 
-    var cascade = Cascade().add(api.call);
+  late final Router _api = Router()
+    ..get('/api/capabilities', _capabilities)
+    ..get('/config.json', _configJson)
+    ..post('/api/store/unlock', _unlock)
+    ..post('/api/setup', _setup)
+    ..post('/api/login', _login)
+    ..post('/api/logout', _logout)
+    ..get('/api/me', _me)
+    ..put('/api/me/preferences', _putOwnPreferences)
+    ..post('/api/me/password', _changeOwnPassword)
+    ..get('/api/state', _state)
+    ..get('/api/state/backup-secrets', _backupSecrets)
+    ..put('/api/state/device-prefs', _putDevicePrefs)
+    ..put('/api/state/classifications', _putClassifications)
+    ..put('/api/state/side-menu', _putSideMenu)
+    ..put('/api/state/account-columns', _putAccountColumns)
+    ..put('/api/state/transaction-columns', _putTransactionColumns)
+    ..put('/api/state/view-mode', _putViewMode)
+    ..put('/api/state/prognosis', _putPrognosis)
+    ..put('/api/state/undo', _putUndo)
+    ..put('/api/state/firefly', _putFirefly)
+    ..put('/api/state/people', _putPeople)
+    ..get('/api/agent-keys', _listAgentKeys)
+    ..post('/api/agent-keys', _issueAgentKey)
+    ..get('/api/agent-keys/<keyId>/secret', _revealAgentKey)
+    ..delete('/api/agent-keys/<keyId>/record', _forgetAgentKey)
+    ..delete('/api/agent-keys/<keyId>', _revokeAgentKey)
+    ..get('/api/backups', _listBackups)
+    ..get('/api/backups/<backupId>/files/<file|.*>', _getBackupFile)
+    ..put('/api/backups/<backupId>/files/<file|.*>', _putBackupFile)
+    ..delete('/api/backups/<backupId>', _deleteBackup)
+    ..get('/api/avatars/<personId>', _getAvatar)
+    ..put('/api/avatars/<personId>', _putAvatar)
+    ..all('/api/firefly/<path|.*>', _fireflyProxyTagged)
+    ..all('/api/firefly', _fireflyProxyRoot)
+    ..all('/mcp', _mcp);
+
+  Handler get handler {
+    // Only a 404 falls through to the web app: an MCP client asks with GET
+    // first and needs the 405, not a page.
+    var cascade = Cascade(statusCodes: const [404]).add(_api.call);
     if (Directory(config.webRoot).existsSync()) {
       cascade = cascade.add(webFiles(config.webRoot));
     }
@@ -354,10 +361,8 @@ class AppServer {
     final header = request.headers[_sessionHeader];
     if (header != null) candidates.add(header.trim());
 
-    final auth = request.headers['authorization'];
-    if (auth != null && auth.toLowerCase().startsWith('bearer ')) {
-      candidates.add(auth.substring(7).trim());
-    }
+    final bearer = _bearer(request);
+    if (bearer != null) candidates.add(bearer);
 
     if (request.method != 'GET' && request.method != 'HEAD') return candidates;
     for (final part in (request.headers['cookie'] ?? '').split(';')) {
@@ -367,6 +372,13 @@ class AppServer {
       }
     }
     return candidates;
+  }
+
+  String? _bearer(Request request) {
+    final auth = request.headers['authorization'];
+    return auth != null && auth.toLowerCase().startsWith('bearer ')
+        ? auth.substring(7).trim()
+        : null;
   }
 
   Response _json(
@@ -670,6 +682,32 @@ class AppServer {
     } on ArgumentError catch (e) {
       return _json({'ok': false, 'error': e.message}, status: 400);
     }
+  }
+
+  /// MCP over HTTP. Takes an agent key and nothing else: a browser sends its
+  /// cookie by itself, so taking a session would let another site drive the
+  /// tools.
+  Future<Response> _mcp(Request request) async {
+    final locked = _lockedResponse();
+    if (locked != null) return locked;
+    if (request.method != 'POST') {
+      return Response(405, headers: const {'allow': 'POST'});
+    }
+    final key = _bearer(request);
+    final identity = repository.identityForAgentKey(key);
+    if (key == null || identity == null) {
+      return _json(
+        {'ok': false, 'error': 'Send a FireRaccoon agent key as the bearer'},
+        status: 401,
+        headers: const {'www-authenticate': 'Bearer'},
+      );
+    }
+    return answerMcp(
+      request,
+      identity: identity,
+      agentKey: key,
+      api: _apiHandler,
+    );
   }
 
   Future<Response> _listAgentKeys(Request request) async {
@@ -1100,12 +1138,34 @@ class AppServer {
     }
     final bytes = await _bodyBytes(request);
     try {
+      // Writing over a part is as final as deleting it.
+      if (!await _backups.exists(backupId)) {
+        final person = repository.personForSession(session)!;
+        await _backups.claim(backupId, person['id'] as String);
+      } else if (!await _mayChangeBackup(session, backupId)) {
+        return _notYourBackup();
+      }
       await _backups.put(backupId, Uri.decodeComponent(file), bytes);
     } on ArgumentError catch (error) {
       return _json({'ok': false, 'error': '${error.message}'}, status: 400);
     }
     return _json({'ok': true, 'bytes': bytes.length}, status: 201);
   }
+
+  /// A backup is the whole household's way back, so it takes an admin or
+  /// whoever took it to change or remove one.
+  Future<bool> _mayChangeBackup(String? session, String backupId) async {
+    if (repository.isAdmin(session)) return true;
+    final person = repository.personForSession(session);
+    return person != null &&
+        await _backups.isOwnedBy(backupId, person['id'] as String);
+  }
+
+  Response _notYourBackup() => _json({
+    'ok': false,
+    'error': 'Only an admin or whoever took this backup may change it',
+    'code': 'not_your_backup',
+  }, status: 403);
 
   Future<Response> _deleteBackup(Request request, String backupId) async {
     final locked = _lockedResponse();
@@ -1118,6 +1178,10 @@ class AppServer {
       return _json({'ok': false, 'error': 'Forbidden'}, status: 403);
     }
     try {
+      if (await _backups.exists(backupId) &&
+          !await _mayChangeBackup(session, backupId)) {
+        return _notYourBackup();
+      }
       await _backups.deleteBackup(backupId);
     } on ArgumentError catch (error) {
       return _json({'ok': false, 'error': '${error.message}'}, status: 400);

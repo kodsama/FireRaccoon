@@ -445,8 +445,8 @@ Future<void> _deleteBill(BuildContext context, WidgetRef ref, Bill bill) async {
     container
         .read(undoHistoryProvider.notifier)
         .record(
-          title: 'Subscription deleted',
-          details: 'Deleted subscription "${bill.name}"',
+          title: container.l10n.undoActionTypeBillDelete,
+          details: container.l10n.historyDetailSubscriptionDeleted(bill.name),
           type: UndoActionType.billDelete,
           undoPayload: {
             'name': bill.name,
@@ -693,8 +693,10 @@ Future<void> _deleteRecurrence(
       container
           .read(undoHistoryProvider.notifier)
           .record(
-            title: 'Recurring transaction deleted',
-            details: 'Deleted recurring transaction "${recurrence.title}"',
+            title: container.l10n.undoActionTypeRecurrenceDelete,
+            details: container.l10n.historyDetailRecurrenceDeleted(
+              recurrence.title,
+            ),
             type: UndoActionType.recurrenceDelete,
             undoPayload: recurrenceInputPayload(recurrence.toInput()),
             redoPayload: {'recurrenceId': recurrence.id},

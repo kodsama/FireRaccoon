@@ -2,6 +2,7 @@
 library;
 
 export 'models/account.dart';
+export 'models/attachment.dart';
 export 'models/bill.dart';
 export 'models/recurrence.dart';
 export 'models/recurrence_schedule_rule.dart';
@@ -21,6 +22,7 @@ export 'models/transaction.dart';
 export 'models/transaction_page.dart';
 export 'logging/app_logger.dart';
 export 'services/backup_crypto.dart';
+export 'services/account_deletion.dart';
 export 'services/backup_service.dart';
 export 'services/restore_planner.dart';
 export 'services/restore_runner.dart';

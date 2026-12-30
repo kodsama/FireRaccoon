@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
+import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:test/test.dart';
 
@@ -101,5 +102,26 @@ void main() {
     );
     await expectLater(store.listBackupIds(), throwsA(isA<StateError>()));
     await expectLater(store.deleteBackup('b1'), throwsA(isA<StateError>()));
+  });
+
+  test('a refusal says why', () async {
+    final store = RemoteBackupStore(
+      baseUrl: 'http://server',
+      headers: const {},
+      client: MockClient(
+        (_) async => http.Response('{"error": "Only an admin may"}', 403),
+      ),
+    );
+
+    await expectLater(
+      store.deleteBackup('b1'),
+      throwsA(
+        isA<StateError>().having(
+          (error) => error.message,
+          'message',
+          contains('Only an admin may'),
+        ),
+      ),
+    );
   });
 }

@@ -72,12 +72,14 @@ Future<String?> _validateNewPassword(
 }
 
 /// Phones keep photos in a library rather than in folders.
-Future<XFile?> _pickAvatarFile() {
+Future<XFile?> _pickAvatarFile(AppLocalizations l10n) {
   final hasLibrary =
       !kIsWeb &&
       (defaultTargetPlatform == TargetPlatform.iOS ||
           defaultTargetPlatform == TargetPlatform.android);
-  if (!hasLibrary) return openFile(acceptedTypeGroups: [kImageFiles]);
+  if (!hasLibrary) {
+    return openFile(acceptedTypeGroups: [imageFiles(l10n)]);
+  }
   // The plugin's default on Android is a file chooser, not the photo picker.
   final library = ImagePickerPlatform.instance;
   if (library is ImagePickerAndroid) library.useAndroidPhotoPicker = true;
@@ -96,7 +98,7 @@ Future<Uint8List?> _pickAndCropAvatar(BuildContext context) async {
   final l10n = context.l10n;
   final XFile? file;
   try {
-    file = await _pickAvatarFile();
+    file = await _pickAvatarFile(l10n);
   } on PlatformException {
     if (context.mounted) showInfoToast(context, l10n.avatarInvalidFormat);
     return null;
@@ -400,7 +402,7 @@ void showAddEditPersonDialog(
                     onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
                       labelText: l10n.personName,
-                      hintText: 'e.g. Alex, Sam, Leo',
+                      hintText: l10n.personNameHint,
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -742,6 +744,13 @@ Future<void> _showChangePasswordDialog(
                 obscureText: true,
                 decoration: InputDecoration(labelText: l10n.confirmNewPassword),
               ),
+              if (person.hasPassword) ...[
+                const SizedBox(height: 12),
+                Text(
+                  l10n.passwordChangeEndsKeys,
+                  style: Theme.of(ctx).textTheme.bodySmall,
+                ),
+              ],
               if (error != null) ...[
                 const SizedBox(height: 12),
                 Text(error!, style: TextStyle(color: context.colors.danger)),
@@ -828,13 +837,13 @@ class PeopleSettingsSection extends ConsumerWidget {
               shares.values.fold(0.0, (sum, val) => sum + val) * 100;
 
           return AlertDialog(
-            title: Text('Custom Split: ${account.name}'),
+            title: Text(context.l10n.customSplitTitle(account.name)),
             content: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    'Set percentage share for each owner (Total must equal 100%):',
+                    context.l10n.ownerSharePercentHint,
                     style: TextStyle(fontSize: 12, color: context.colors.text2),
                   ),
                   const SizedBox(height: 16),
@@ -919,7 +928,7 @@ class PeopleSettingsSection extends ConsumerWidget {
                       .setAccountOwners(account.id, customShares: resetShares);
                   Navigator.of(ctx).pop();
                 },
-                child: const Text('Reset Equal Split'),
+                child: Text(context.l10n.resetEqualSplit),
               ),
               ElevatedButton(
                 onPressed: (totalPercent - 100.0).abs() < 0.5
@@ -938,7 +947,7 @@ class PeopleSettingsSection extends ConsumerWidget {
                         Navigator.of(ctx).pop();
                       }
                     : null,
-                child: const Text('Save Split'),
+                child: Text(context.l10n.saveSplit),
               ),
             ],
           );

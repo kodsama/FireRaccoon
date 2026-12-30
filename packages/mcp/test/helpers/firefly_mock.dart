@@ -871,6 +871,9 @@ MockClient fireflyMockClient({
       if (method == 'DELETE') return http.Response('', 204);
       return jsonHttpResponse(piggyEnvelope(name: 'Laptop 2'));
     }
+    if (path == '/api/v1/attachments') {
+      return jsonHttpResponse({'data': <Object?>[]});
+    }
     if (path == '/api/v1/recurrences') {
       if (method == 'POST') {
         return jsonHttpResponse(

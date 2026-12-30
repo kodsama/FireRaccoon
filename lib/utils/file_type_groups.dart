@@ -1,5 +1,7 @@
 import 'package:file_selector/file_selector.dart';
 
+import '../l10n/app_localizations.dart';
+
 // Every group names its types three ways because no two pickers read the same
 // one. iOS takes only uniform type identifiers and throws on a group without
 // them, Android filters on MIME types, and desktop goes by extension.
@@ -18,8 +20,8 @@ const kCsvFiles = XTypeGroup(
   uniformTypeIdentifiers: [_csvIdentifier],
 );
 
-const kBankExportFiles = XTypeGroup(
-  label: 'Bank export',
+XTypeGroup bankExportFiles(AppLocalizations l10n) => XTypeGroup(
+  label: l10n.fileTypeBankExport,
   extensions: ['csv', 'xlsx'],
   mimeTypes: [
     ..._csvMimeTypes,
@@ -31,8 +33,8 @@ const kBankExportFiles = XTypeGroup(
   ],
 );
 
-const kImageFiles = XTypeGroup(
-  label: 'images',
+XTypeGroup imageFiles(AppLocalizations l10n) => XTypeGroup(
+  label: l10n.fileTypeImages,
   extensions: ['jpg', 'jpeg', 'png', 'webp'],
   mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
   uniformTypeIdentifiers: ['public.jpeg', 'public.png', 'org.webmproject.webp'],

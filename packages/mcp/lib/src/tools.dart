@@ -3918,7 +3918,8 @@ List<McpTool> buildTools({
           'tags, bills, piggy banks, recurring rules and currencies. Take one '
           'before a bulk change so there is something to compare against. It '
           'is not a backup: Firefly has no backup endpoint and an API client '
-          'cannot reach the database, the attachments or the instance key, so '
+          'cannot reach the database or the instance key, and this names '
+          'attached files without their contents, so '
           'restoring a working instance still needs the volume archive. Pass '
           'counts_only to check what is there without moving the whole thing.',
       inputSchema: {
@@ -3987,7 +3988,7 @@ List<McpTool> buildTools({
           'limits. Named by the moment it was taken, offset included. It reads '
           'the whole ledger, so it is slower than a single call; take one per '
           'session of changes rather than one per change. It cannot reach the '
-          'database, the attachments or the instance key: what it protects '
+          'database or the instance key: what it protects '
           'against is a change someone made, not a destroyed instance. Pass a '
           'password to seal it; everything carrying ledger data is then '
           'encrypted at rest and reading it back needs the same password.',
@@ -4351,9 +4352,10 @@ List<McpTool> buildTools({
           'backup has and the ledger lost are recreated, which gives them new '
           'ids; rows that differ are written back; rows added since the backup '
           'are left alone unless delete_created_since says otherwise. Refuses a '
-          'backup taken from a different Firefly user. Rules, budget limits, '
-          'attachments and currencies are not restorable through the API and '
-          'are reported as such rather than silently skipped.',
+          'backup taken from a different Firefly user. Files attached to '
+          'rows come back too. Rules, budget limits and currencies are not '
+          'restorable through the API and are reported as such rather than '
+          'silently skipped.',
       inputSchema: {
         'type': 'object',
         'required': ['backup_id'],
@@ -4377,7 +4379,7 @@ List<McpTool> buildTools({
             'description':
                 'Entity types to walk. Defaults to all of them: accounts, '
                 'categories, tags, budgets, bills, piggy_banks, recurrences, '
-                'transactions.',
+                'transactions, attachments.',
           },
           'delete_created_since': {
             'type': 'boolean',
@@ -4477,7 +4479,13 @@ List<McpTool> buildTools({
         final safety = await backupsService.create(
           password: args['password'] as String?,
         );
-        final runner = RestoreRunner(api);
+        final runner = RestoreRunner(
+          api,
+          readFile: backupsService.reader(
+            id,
+            password: args['password'] as String?,
+          ),
+        );
         final outcomes = await runner.apply(plan);
         final failed = [
           for (final outcome in outcomes)

@@ -1,3 +1,4 @@
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fireraccoon/utils/locale_formatting.dart';
@@ -17,6 +18,37 @@ void main() {
     test('formatMoney prefixes symbol and handles negatives', () {
       expect(formatting.formatMoney(-42.5, '€'), '-€42.50');
       expect(formatting.formatMoney(10, '\$'), '\$10.00');
+    });
+
+    test('an amount has the decimals of its currency', () {
+      FireflyCurrency currency(String symbol, int places, {bool on = true}) =>
+          FireflyCurrency(
+            id: '$symbol$places',
+            code: 'X',
+            name: 'X',
+            symbol: symbol,
+            enabled: on,
+            decimalPlaces: places,
+          );
+      final formatting = LocaleFormatting(
+        const Locale('en'),
+        symbolDecimals: symbolDecimals([
+          currency('¥', 0),
+          currency('฿', 8),
+          // Shared: the longer one cuts nothing off.
+          currency('\$', 2),
+          currency('\$', 3),
+          // Switched off, so it does not decide for the one in use.
+          currency('¥', 4, on: false),
+          currency('₿', 6, on: false),
+        ]),
+      );
+      expect(formatting.formatMoney(1200, '¥'), '¥1,200');
+      expect(formatting.formatMoney(0.00012345, '฿'), '฿0.00012345');
+      expect(formatting.formatSignedMoney(1.5, '\$'), '+\$1.500');
+      expect(formatting.formatMoney(1, '₿'), '₿1.000000');
+      expect(formatting.formatMoney(1, '€'), '€1.00');
+      expect(formatting.formatMoney(1.5, '฿', decimalDigits: 0), '฿2');
     });
 
     test('formatSignedMoney includes explicit sign', () {

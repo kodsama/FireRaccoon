@@ -23,6 +23,7 @@ import '../store/legacy_rename_migration.dart';
 import '../utils/avatar_file_store.dart';
 import '../utils/password_policy.dart';
 import '../utils/person_permissions.dart' as permissions;
+import 'agent_keys_provider.dart';
 import 'data_providers.dart';
 import 'locale_provider.dart';
 import 'server_session_provider.dart';
@@ -1006,10 +1007,12 @@ class PeopleNotifier extends Notifier<PeopleState> {
       _requirePasswordPolicy(newPassword);
       final client = ref.read(serverSessionProvider.notifier).client;
       if (client == null) throw StateError('No server connection.');
-      return client.changeOwnPassword(
+      final changed = await client.changeOwnPassword(
         oldPassword: oldPassword,
         newPassword: newPassword,
       );
+      if (changed) await _endAgentKeysOf(personId);
+      return changed;
     }
     if (!await verifyPassword(
       oldPassword,
@@ -1026,8 +1029,15 @@ class PeopleNotifier extends Notifier<PeopleState> {
     await updatePerson(
       person.copyWith(passwordHash: hashed.hash, salt: hashed.salt),
     );
+    await _endAgentKeysOf(personId);
     return true;
   }
+
+  // Through the container: the keys watch this provider, and a ref may not read
+  // what depends on it.
+  Future<void> _endAgentKeysOf(String personId) => ref.container
+      .read(agentKeysProvider.notifier)
+      .revokeAfterPasswordChange(personId);
 
   void _requirePasswordPolicy(String password) {
     if (!validatePasswordPolicy(password).isValid) {
@@ -1054,6 +1064,7 @@ class PeopleNotifier extends Notifier<PeopleState> {
     if (_isServerMode && _pendingServerPasswords.containsKey(personId)) {
       throw StateError('The server did not save the new password.');
     }
+    if (person.hasPassword) await _endAgentKeysOf(personId);
   }
 
   Future<void> clearPassword(String personId) async {
@@ -1069,6 +1080,7 @@ class PeopleNotifier extends Notifier<PeopleState> {
     await updatePerson(
       person.copyWith(clearPassword: true, biometricsEnabled: false),
     );
+    if (person.hasPassword) await _endAgentKeysOf(personId);
   }
 
   /// Enables password login only when every person has a password.
