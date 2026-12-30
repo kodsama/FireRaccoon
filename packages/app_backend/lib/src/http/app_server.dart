@@ -1100,12 +1100,34 @@ class AppServer {
     }
     final bytes = await _bodyBytes(request);
     try {
+      // Writing over a part is as final as deleting it.
+      if (!await _backups.exists(backupId)) {
+        final person = repository.personForSession(session)!;
+        await _backups.claim(backupId, person['id'] as String);
+      } else if (!await _mayChangeBackup(session, backupId)) {
+        return _notYourBackup();
+      }
       await _backups.put(backupId, Uri.decodeComponent(file), bytes);
     } on ArgumentError catch (error) {
       return _json({'ok': false, 'error': '${error.message}'}, status: 400);
     }
     return _json({'ok': true, 'bytes': bytes.length}, status: 201);
   }
+
+  /// A backup is the whole household's way back, so it takes an admin or
+  /// whoever took it to change or remove one.
+  Future<bool> _mayChangeBackup(String? session, String backupId) async {
+    if (repository.isAdmin(session)) return true;
+    final person = repository.personForSession(session);
+    return person != null &&
+        await _backups.isOwnedBy(backupId, person['id'] as String);
+  }
+
+  Response _notYourBackup() => _json({
+    'ok': false,
+    'error': 'Only an admin or whoever took this backup may change it',
+    'code': 'not_your_backup',
+  }, status: 403);
 
   Future<Response> _deleteBackup(Request request, String backupId) async {
     final locked = _lockedResponse();
@@ -1118,6 +1140,10 @@ class AppServer {
       return _json({'ok': false, 'error': 'Forbidden'}, status: 403);
     }
     try {
+      if (await _backups.exists(backupId) &&
+          !await _mayChangeBackup(session, backupId)) {
+        return _notYourBackup();
+      }
       await _backups.deleteBackup(backupId);
     } on ArgumentError catch (error) {
       return _json({'ok': false, 'error': '${error.message}'}, status: 400);

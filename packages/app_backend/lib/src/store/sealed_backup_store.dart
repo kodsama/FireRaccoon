@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 import '../crypto/sealed_store.dart';
@@ -13,6 +15,10 @@ class SealedBackupStore implements BackupStore {
   static const String directory = 'backups';
 
   final SealedStore _store;
+
+  /// Who took the backup, kept beside its parts. Not a name a caller may read
+  /// or write, or anyone could make a backup theirs.
+  static const String _ownerFile = 'owner';
 
   /// What an id and the parts inside it are allowed to be.
   ///
@@ -31,6 +37,9 @@ class SealedBackupStore implements BackupStore {
     if (!_filePattern.hasMatch(fileName) || fileName.contains('..')) {
       throw ArgumentError('invalid backup file: $fileName');
     }
+    if (fileName == _ownerFile) {
+      throw ArgumentError('reserved backup file: $fileName');
+    }
     return '$directory/$backupId/$fileName';
   }
 
@@ -41,6 +50,25 @@ class SealedBackupStore implements BackupStore {
   @override
   Future<List<int>?> get(String backupId, String fileName) =>
       _store.read(_path(backupId, fileName));
+
+  /// Whether [personId] took [backupId]. False for a backup from before that
+  /// was kept, which leaves it to an admin.
+  Future<bool> isOwnedBy(String backupId, String personId) async {
+    final bytes = await _store.read('$directory/$backupId/$_ownerFile');
+    return bytes != null && utf8.decode(bytes) == personId;
+  }
+
+  Future<bool> exists(String backupId) async =>
+      (await _store.listDirectories(directory)).contains(backupId);
+
+  /// Records [personId] as whoever took [backupId], before its first part.
+  Future<void> claim(String backupId, String personId) {
+    _path(backupId, 'manifest.json');
+    return _store.write(
+      '$directory/$backupId/$_ownerFile',
+      utf8.encode(personId),
+    );
+  }
 
   @override
   Future<List<String>> listBackupIds() async {
