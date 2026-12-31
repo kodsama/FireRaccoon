@@ -91,8 +91,10 @@ docker compose -f docs/examples/compose.fireraccoon-firefly.yml up -d
 docker compose up --build
 ```
 
-Set `DATA_PASSWORD` so the container unlocks encrypted storage on every
-boot; users then only sign in with their account password. Default volume:
+The first visit asks for a storage password and the setup code from
+`docker logs`. Put that password in a `.env` file as `DATA_PASSWORD` so the
+container unlocks encrypted storage on every boot; users then only sign in with
+their account password. Default volume:
 `fireraccoon_data` → `/data`. Bind-mount alternative: `- ./data/fireraccoon:/data`.
 
 | Service | URL |

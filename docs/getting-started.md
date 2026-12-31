@@ -79,7 +79,7 @@ docker compose up --build
 
 1. Open Firefly III at http://127.0.0.1:8082/firefly-local (full stack) and complete the setup wizard.
 2. Create a personal access token in Firefly III.
-3. Open FireRaccoon at http://127.0.0.1:8082 and enter `http://127.0.0.1:8082/firefly-local` plus your token in Settings. Enable “allow insecure HTTP” for local `http://` URLs.
+3. Open FireRaccoon at http://127.0.0.1:8082. The first visit asks for a storage password of your choice and the setup code from `docker compose logs fireraccoon`. Then enter `http://127.0.0.1:8082/firefly-local` plus your token in Settings. Enable “allow insecure HTTP” for local `http://` URLs.
 
 After changing app source with the root compose file:
 

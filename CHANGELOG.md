@@ -65,6 +65,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The example compose files shipped a storage password the server refuses, so a
+  first start never came up. It is empty now, and the app asks for one.
 - Six texts about people and signing in were still in English in every other
   language, and out of date. In Chinese, the forecast did not say its margin or
   the date an account runs short.
