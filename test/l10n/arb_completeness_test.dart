@@ -35,6 +35,37 @@ void main() {
     });
   }
 
+  // The English of last year is no exact copy of today's, and got past the test
+  // above. Two languages never word a whole sentence alike.
+  test('no sentence is the same in French and Swedish', () {
+    final french = texts('fr');
+    final swedish = texts('sv');
+    expect([
+      for (final MapEntry(:key, :value) in french.entries)
+        if (swedish[key] == value &&
+            RegExp(r'\p{L}{2,}', unicode: true)
+                    .allMatches('$value'.replaceAll(RegExp(r'\{[^}]*\}'), ''))
+                    .length >
+                1 &&
+            value != english[key])
+          key,
+    ], isEmpty);
+  });
+
+  // A name left out of a translation is a number or a date nobody is told.
+  test('every language says everything the English text does', () {
+    Set<String> names(Object? text) => {
+      for (final match in RegExp(r'\{(\w+)[,}]').allMatches('$text')) match[1]!,
+    };
+    expect([
+      for (final locale in ['fr', 'ja', 'pt', 'sv', 'zh'])
+        for (final MapEntry(:key, :value) in texts(locale).entries)
+          if (!'${english[key]}'.contains(', plural,') &&
+              names(value).length != names(english[key]).length)
+            '$locale $key',
+    ], isEmpty);
+  });
+
   // Written into the code, a sentence reaches no translator and no test above.
   test('no screen or widget holds a sentence of its own', () {
     final notShown = RegExp(

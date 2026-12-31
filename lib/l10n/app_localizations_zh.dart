@@ -982,7 +982,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String prognosisMarginDetail(String percent) {
-    return '在预测余额中保留的缓冲金额。';
+    return '金额不确定性 ±$percent%';
   }
 
   @override
@@ -1101,7 +1101,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String prognosisNegativeOn(String date) {
-    return '负余额日期';
+    return '$date 转为负数';
   }
 
   @override
@@ -4324,14 +4324,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get enableAppUsersDescription =>
-      'Add password-protected profiles for the people who use this app. Everyone still shares the same Firefly III data.';
+      '添加使用此应用并拥有账户份额的家庭成员。所有人仍共用同一份 Firefly III 数据。';
 
   @override
   String get createAdmin => '创建管理员账户';
 
   @override
-  String get createAdminDescription =>
-      'You will be the first admin. You can add more accounts afterwards.';
+  String get createAdminDescription => '第一个人将成为管理员。之后可以添加更多人。';
 
   @override
   String get addUser => '添加用户';
@@ -4355,8 +4354,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get roleViewer => '查看者';
 
   @override
-  String get roleAdminDescription =>
-      'Full access, including Firefly settings and user management.';
+  String get roleAdminDescription => '完全访问权限，包括 Firefly 设置和人员管理。';
 
   @override
   String get roleUserDescription => '可以添加和编辑财务数据。';
@@ -4368,11 +4366,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get requireLogin => '每次启动都需要登录';
 
   @override
-  String get requireLoginDescription =>
-      'When off, signed-in users stay signed in between launches.';
+  String get requireLoginDescription => '开启后，每次启动都需要密码（或生物识别）。开启前，每个人都必须已设置密码。';
 
   @override
-  String get switchUser => 'Switch user';
+  String get switchUser => '切换成员';
 
   @override
   String get selectUserSubtitle => '选择要使用的个人资料。设有密码的人需要先输入密码。';
@@ -4497,7 +4494,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String deleteUserConfirmMessage(String username) {
-    return 'This removes $username\'s app profile. Their Firefly III data is not affected.';
+    return '这将移除 $username 及其账户份额。Firefly III 数据不受影响。';
   }
 
   @override

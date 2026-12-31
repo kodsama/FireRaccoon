@@ -63,6 +63,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Six texts about people and signing in were still in English in every other
+  language, and out of date. In Chinese, the forecast did not say its margin or
+  the date an account runs short.
 - A typed `1,000` was saved as 1, and `1.500` as 1.5. An amount that can be read two ways is now
   refused, and `1,234.56` and `1.234,56` are both understood.
 - Undo could lose what it was meant to keep: a history that failed to load was

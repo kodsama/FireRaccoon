@@ -4334,14 +4334,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get enableAppUsersDescription =>
-      'Add password-protected profiles for the people who use this app. Everyone still shares the same Firefly III data.';
+      'このアプリを使い、口座の持ち分を持つ世帯のメンバーを追加します。Firefly III のデータは全員で共有します。';
 
   @override
   String get createAdmin => '管理者アカウントを作成';
 
   @override
-  String get createAdminDescription =>
-      'You will be the first admin. You can add more accounts afterwards.';
+  String get createAdminDescription => '最初の人が管理者になります。ほかの人はあとから追加できます。';
 
   @override
   String get addUser => 'ユーザーを追加';
@@ -4365,8 +4364,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get roleViewer => '閲覧者';
 
   @override
-  String get roleAdminDescription =>
-      'Full access, including Firefly settings and user management.';
+  String get roleAdminDescription => 'Firefly の設定と人の管理を含む、すべての操作ができます。';
 
   @override
   String get roleUserDescription => '財務データを追加・編集できます。';
@@ -4379,10 +4377,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get requireLoginDescription =>
-      'When off, signed-in users stay signed in between launches.';
+      'オンにすると、起動のたびにパスワード（または生体認証）が必要です。オンにする前に、全員がパスワードを設定する必要があります。';
 
   @override
-  String get switchUser => 'Switch user';
+  String get switchUser => '人を切り替える';
 
   @override
   String get selectUserSubtitle => '使用するプロフィールを選んでください。パスワードのある人は入力が必要です。';
@@ -4508,7 +4506,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String deleteUserConfirmMessage(String username) {
-    return 'This removes $username\'s app profile. Their Firefly III data is not affected.';
+    return '$username とその口座の持ち分を削除します。Firefly III のデータには影響しません。';
   }
 
   @override

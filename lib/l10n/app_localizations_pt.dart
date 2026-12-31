@@ -4508,14 +4508,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get enableAppUsersDescription =>
-      'Add password-protected profiles for the people who use this app. Everyone still shares the same Firefly III data.';
+      'Adicione os membros da casa que usam esta aplicação e têm partes das contas. Todos partilham os mesmos dados do Firefly III.';
 
   @override
   String get createAdmin => 'Criar conta de administrador';
 
   @override
   String get createAdminDescription =>
-      'You will be the first admin. You can add more accounts afterwards.';
+      'A primeira pessoa torna-se administradora. Pode adicionar mais pessoas depois.';
 
   @override
   String get addUser => 'Adicionar usuário';
@@ -4540,7 +4540,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get roleAdminDescription =>
-      'Full access, including Firefly settings and user management.';
+      'Acesso total, incluindo as definições do Firefly e a gestão de pessoas.';
 
   @override
   String get roleUserDescription =>
@@ -4554,10 +4554,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get requireLoginDescription =>
-      'When off, signed-in users stay signed in between launches.';
+      'Quando ativo, cada inicialização pede uma senha (ou biometria). Todas as pessoas precisam de uma senha antes de ativar.';
 
   @override
-  String get switchUser => 'Switch user';
+  String get switchUser => 'Trocar de pessoa';
 
   @override
   String get selectUserSubtitle =>
@@ -4687,7 +4687,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String deleteUserConfirmMessage(String username) {
-    return 'This removes $username\'s app profile. Their Firefly III data is not affected.';
+    return 'Remove $username e as suas partes das contas. Os dados do Firefly III não são afetados.';
   }
 
   @override
