@@ -175,6 +175,7 @@ class RestoreRunner {
           virtualBalance: _double(row['virtual_balance']),
           interest: _double(row['interest']),
           interestPeriod: row['interest_period'] as String?,
+          monthlyPaymentDate: _date(row['monthly_payment_date']),
         );
       case 'categories':
         await _api.updateCategory(
@@ -390,6 +391,7 @@ class RestoreRunner {
       type: type,
       currencyCode: _string(row['currency_code'], fallback: 'EUR'),
       role: row['role'] as String?,
+      monthlyPaymentDate: _date(row['monthly_payment_date']),
     );
     try {
       await _api.updateAccount(

@@ -765,6 +765,7 @@ class UpdatingAccountsFake extends FakeFireflyService {
     double? virtualBalance,
     double? interest,
     String? interestPeriod,
+    DateTime? monthlyPaymentDate,
   }) async {
     if (name != null) updatedNames.add(name);
   }

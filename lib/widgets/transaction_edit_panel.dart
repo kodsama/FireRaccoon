@@ -1775,6 +1775,8 @@ Future<bool?> showNewTransactionDialog({
 }) {
   return showDialog<bool>(
     context: context,
+    // A tap beside the form threw away everything typed into it.
+    barrierDismissible: false,
     builder: (ctx) => Dialog(
       backgroundColor: context.colors.surface,
       shape: RoundedRectangleBorder(

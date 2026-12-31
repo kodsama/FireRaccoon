@@ -178,15 +178,17 @@ double usualMonthlyPayment({
 }) {
   final totals = List<double>.filled(kDebtHistoryMonths, 0);
   for (final transaction in transactions) {
-    if (transaction.type != 'transfer' ||
-        transaction.destinationId != accountId) {
-      continue;
-    }
+    if (transaction.type != 'transfer') continue;
+    final paid = transaction
+        .resolvedSplits()
+        .where((leg) => leg.destinationId == accountId)
+        .fold(0.0, (sum, leg) => sum + leg.amount.abs());
+    if (paid == 0) continue;
     for (var i = 0; i < kDebtHistoryMonths; i++) {
       final start = DateTime(today.year, today.month - 1 - i);
       final end = DateTime(today.year, today.month - i);
       if (!transaction.date.isBefore(start) && transaction.date.isBefore(end)) {
-        totals[i] += transaction.amount.abs();
+        totals[i] += paid;
         break;
       }
     }

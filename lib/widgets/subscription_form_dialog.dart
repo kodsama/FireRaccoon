@@ -21,6 +21,7 @@ Future<bool?> showSubscriptionFormDialog({
 }) {
   return showDialog<bool>(
     context: context,
+    barrierDismissible: false,
     builder: (ctx) => _SubscriptionFormDialog(bill: bill),
   ).then((saved) {
     if (saved == true) {

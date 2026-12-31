@@ -4530,7 +4530,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get requireLoginDescription =>
-      'When on, every launch requires a password (or biometrics). Every person must have a password before this can be enabled.';
+      'When on, every launch requires a password (or biometrics), and so do 15 minutes without use. Every person must have a password before this can be enabled.';
 
   @override
   String get switchUser => 'Switch person';
@@ -7324,5 +7324,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String householdSplitOtherCurrency(int count) {
     return 'Not counted, because they are in another currency: $count';
+  }
+
+  @override
+  String moreTransactions(int count) {
+    return '…and $count more';
   }
 }

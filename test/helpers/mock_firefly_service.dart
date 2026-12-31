@@ -350,9 +350,13 @@ class FakeFireflyService implements FireflyService {
     );
   }
 
+  /// The window budgets were last read over.
+  (DateTime?, DateTime?)? budgetWindow;
+
   @override
   Future<List<Budget>> getBudgets({DateTime? start, DateTime? end}) async {
     _maybeThrow();
+    budgetWindow = (start, end);
     return budgets;
   }
 
@@ -400,6 +404,7 @@ class FakeFireflyService implements FireflyService {
     double? virtualBalance,
     double? interest,
     String? interestPeriod,
+    DateTime? monthlyPaymentDate,
   }) async {
     _maybeThrow();
   }
@@ -416,6 +421,7 @@ class FakeFireflyService implements FireflyService {
     required String currencyCode,
     String? role,
     String? notes,
+    DateTime? monthlyPaymentDate,
   }) async {
     _maybeThrow();
     return Account(

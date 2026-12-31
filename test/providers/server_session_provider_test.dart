@@ -150,7 +150,7 @@ void main() {
 
         final state = await client.fetchState();
         expect(state['undo'], isA<Map>());
-        await client.putUndo({'entries': [], 'cursor': -1});
+        await client.putUndo('{"entries":[],"cursor":-1}');
         await client.putFirefly(url: 'http://ff', token: 'tok');
         final people = await client.putPeople(
           people: [

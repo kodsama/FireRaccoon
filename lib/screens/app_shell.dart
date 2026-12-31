@@ -7,6 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:confetti/confetti.dart';
 
 import '../theme/app_theme.dart';
+import '../providers/auto_lock_provider.dart';
 import '../providers/theme_provider.dart';
 import '../providers/undo_history_provider.dart';
 import '../fun_modes/fun_mode.dart';
@@ -203,6 +204,7 @@ class _AppShellState extends ConsumerState<AppShell> {
     ref.watch(transactionsWarmupProvider);
     ref.watch(writeAheadRunnerProvider);
     ref.watch(fireflyLiveRefreshProvider);
+    ref.watch(autoLockProvider);
     final isExpanded = ref.watch(sidebarExpandedProvider);
 
     ref.listen(themeProvider, (prev, next) {
@@ -1265,6 +1267,8 @@ class _HeaderState extends ConsumerState<_Header> {
                       _applySearch('');
                       setState(() => _searchOpen = false);
                     },
+                    tooltip: MaterialLocalizations.of(context)
+                        .closeButtonTooltip,
                     icon: Icon(LucideIcons.x, size: 20, color: colors.text2),
                   ),
               ],

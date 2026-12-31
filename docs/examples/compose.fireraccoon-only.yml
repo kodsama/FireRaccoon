@@ -11,7 +11,10 @@ services:
     environment:
       FIRERACCOON_MODE: server
       DATA_DIR: /data
-      DATA_PASSWORD: CHANGE_ME_DATA_PASSWORD
+      # Unlocks (or creates) the encrypted store on every start. Left empty, the
+      # first visit asks for a password and the setup code from
+      # `docker logs`; put that password in .env for the restarts after it.
+      DATA_PASSWORD: ${DATA_PASSWORD:-}
     volumes:
       - fireraccoon_data:/data
     restart: unless-stopped

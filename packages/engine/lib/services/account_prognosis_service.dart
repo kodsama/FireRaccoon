@@ -108,6 +108,7 @@ class AccountPrognosisService {
       ..._recurrenceFlows(
         recurrences: recurrences,
         lastDrawn: lastDrawn.byRecurrence,
+        transactions: transactions,
         rangeStart: rangeStart,
         rangeEnd: flowHorizonEnd,
       ),
@@ -439,9 +440,9 @@ Map<String, _ScenarioDelta> _flowScenarioDeltas({
       applyAccountDelta(
         destinationId,
         destinationAccount,
-        amounts.expected,
-        amounts.pessimistic,
-        amounts.optimistic,
+        amounts.expected * flow.receivedPerUnit,
+        amounts.pessimistic * flow.receivedPerUnit,
+        amounts.optimistic * flow.receivedPerUnit,
         isSource: false,
         isDestination: true,
       );
@@ -596,30 +597,32 @@ List<ScheduledCashFlow> _scheduledTransactionFlows({
     }
     final day = prognosisStartOfDay(transaction.date);
     if (day.isBefore(rangeStart) || !day.isBefore(rangeEnd)) continue;
-    if (!_transactionTouchesKnownAccount(
-      transaction,
-      accountsById,
-      accountsByName,
+    if (!transaction.resolvedSplits().any(
+      (leg) =>
+          _transactionTouchesKnownAccount(leg, accountsById, accountsByName),
     )) {
       continue;
     }
-    flows.add(
-      ScheduledCashFlow(
-        date: day,
-        description: transaction.description,
-        transactionType: transaction.type,
-        sourceId: transaction.sourceId,
-        sourceName: transaction.sourceName,
-        destinationId: transaction.destinationId,
-        destinationName: transaction.destinationName,
-        amount: transaction.amount,
-        billId: transaction.billId,
-        source: ScheduledFlowSource.transaction,
-        categoryName: transaction.categoryName,
-        tags: [for (final split in transaction.resolvedSplits()) ...split.tags],
-        notes: transaction.notes,
-      ),
-    );
+    for (final leg in transaction.resolvedSplits()) {
+      flows.add(
+        ScheduledCashFlow(
+          date: day,
+          description: leg.description,
+          transactionType: leg.type,
+          sourceId: leg.sourceId,
+          sourceName: leg.sourceName,
+          destinationId: leg.destinationId,
+          destinationName: leg.destinationName,
+          amount: leg.amount,
+          receivedPerUnit: receivedPerUnit(leg.amount, leg.foreignAmount),
+          billId: leg.billId,
+          source: ScheduledFlowSource.transaction,
+          categoryName: leg.categoryName,
+          tags: leg.tags,
+          notes: leg.notes,
+        ),
+      );
+    }
   }
   return flows;
 }
@@ -665,16 +668,24 @@ List<ScheduledCashFlow> _scheduledTransactionFlows({
 List<ScheduledCashFlow> _recurrenceFlows({
   required List<Recurrence> recurrences,
   required Map<String, double> lastDrawn,
+  required List<Transaction> transactions,
   required DateTime rangeStart,
   required DateTime rangeEnd,
 }) {
   final flows = <ScheduledCashFlow>[];
+  // The row a rule wrote stands for it that day, at whatever amount and in
+  // however many lines it has been given since.
+  final written = {
+    for (final row in transactions)
+      if (row.recurrenceId case final id?)
+        '$id|${prognosisStartOfDay(row.date)}',
+  };
   for (final recurrence in recurrences) {
     final expanded = expandRecurrenceCashFlows(
       recurrence: recurrence,
       rangeStart: rangeStart,
       rangeEnd: rangeEnd,
-    );
+    ).where((flow) => !written.contains('${recurrence.id}|${flow.date}'));
     // A rule of several lines writes a group, and which leg of it a row's
     // amount belongs to is not recorded, so only a single line takes it.
     final drawn = recurrence.transactions.length == 1
@@ -682,7 +693,7 @@ List<ScheduledCashFlow> _recurrenceFlows({
         : null;
     flows.addAll(
       drawn == null
-          ? expanded
+          ? expanded.toList()
           : [for (final flow in expanded) _withAmount(flow, drawn)],
     );
   }
@@ -708,6 +719,7 @@ ScheduledCashFlow _withAmount(ScheduledCashFlow flow, double amount) =>
       tags: flow.tags,
       notes: flow.notes,
       countedInForecast: flow.countedInForecast,
+      receivedPerUnit: flow.receivedPerUnit,
     );
 
 List<ScheduledCashFlow> _billFlows({
@@ -871,12 +883,30 @@ List<ScheduledCashFlow> _dedupeFlows(List<ScheduledCashFlow> flows) {
       return a.date.compareTo(b.date);
     });
 
-  final seen = <String>{};
+  // Two flows are one payment only when they come from different places: two
+  // equal rows on one day are two payments.
   final result = <ScheduledCashFlow>[];
+  final kept = <String, int>{};
+  var matched = <String, int>{};
+  var added = <String>[];
+  int? priority;
   for (final flow in sorted) {
-    if (seen.add(_flowKey(flow))) {
-      result.add(flow);
+    if (_flowPriority(flow) != priority) {
+      priority = _flowPriority(flow);
+      for (final key in added) {
+        kept[key] = (kept[key] ?? 0) + 1;
+      }
+      added = [];
+      matched = {};
     }
+    final key = _flowKey(flow);
+    final already = matched[key] ?? 0;
+    if (already < (kept[key] ?? 0)) {
+      matched[key] = already + 1;
+      continue;
+    }
+    added.add(key);
+    result.add(flow);
   }
   return result;
 }

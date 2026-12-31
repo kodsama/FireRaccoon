@@ -316,4 +316,35 @@ void main() {
     expect(monthReviewKey(DateTime(2026, 3, 31)), '2026-03');
     expect(monthReviewKey(DateTime(2026, 11)), '2026-11');
   });
+
+  test('a split purchase counts whole when judging what is unusual', () {
+    final line = _withdrawal(DateTime(2026, 11, 3), 100);
+    final whole = line.copyWith(splits: [line, line.copyWith(amount: 900)]);
+
+    final flagged = unusualSpending([
+      _withdrawal(DateTime(2026, 8, 3), 90),
+      _withdrawal(DateTime(2026, 9, 3), 100),
+      _withdrawal(DateTime(2026, 10, 3), 110),
+      whole,
+    ], november);
+
+    expect(flagged.single.transaction, whole);
+  });
+
+  test('a row dated ahead is not taken off a balance it is not in', () {
+    final accounts = [_account('Checking', 500)];
+    final rows = [
+      _withdrawal(DateTime(2026, 11, 10), 50),
+      _withdrawal(DateTime(2026, 11, 25), 200),
+    ];
+
+    final before = accountsAsOf(
+      accounts,
+      rows,
+      DateTime(2026, 11),
+      today: DateTime(2026, 11, 15),
+    );
+
+    expect(before.single.currentBalance, 550);
+  });
 }

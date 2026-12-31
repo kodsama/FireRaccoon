@@ -27,6 +27,7 @@ class _MarketApi implements FireflyService {
     required String currencyCode,
     String? role,
     String? notes,
+    DateTime? monthlyPaymentDate,
   }) async {
     created.add((name: name, type: type));
     return _account(id: 'new-$type', name: name, type: type, balance: 0);

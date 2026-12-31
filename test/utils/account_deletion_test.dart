@@ -144,6 +144,7 @@ class _Ledger extends FakeFireflyService {
     required String currencyCode,
     String? role,
     String? notes,
+    DateTime? monthlyPaymentDate,
   }) async {
     final account = _account('${_next++}', name);
     accounts.add(account);

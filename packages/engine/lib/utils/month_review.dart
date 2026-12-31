@@ -1,3 +1,4 @@
+import 'date_range.dart';
 import '../models/account.dart';
 import '../models/transaction.dart';
 import 'balance_check.dart';
@@ -77,18 +78,21 @@ List<UnusualSpend> unusualSpending(
   for (final payments in byPayee.values) {
     final prior = [
       for (final t in payments)
-        if (!t.date.isBefore(lookbackStart) && t.date.isBefore(start)) t.amount,
+        if (!t.date.isBefore(lookbackStart) && t.date.isBefore(start))
+          t.totalAmount,
     ];
     if (prior.length < kUnusualMinPriorPayments) continue;
     final usual = _median(prior);
     for (final t in payments) {
       if (!_inMonth(t.date, month)) continue;
-      if (t.amount < usual * kUnusualRatio) continue;
-      if (t.amount - usual < kUnusualMinExcess) continue;
+      if (t.totalAmount < usual * kUnusualRatio) continue;
+      if (t.totalAmount - usual < kUnusualMinExcess) continue;
       flagged.add(UnusualSpend(transaction: t, usual: usual));
     }
   }
-  flagged.sort((a, b) => b.transaction.amount.compareTo(a.transaction.amount));
+  flagged.sort(
+    (a, b) => b.transaction.totalAmount.compareTo(a.transaction.totalAmount),
+  );
   return flagged;
 }
 
@@ -126,14 +130,19 @@ BudgetOutcome budgetOutcome(Iterable<BudgetPeriodMetrics> metrics) {
 
 /// Accounts with every transaction dated on or after [from] taken back off, so
 /// each balance reads as it stood at the start of [from].
+///
+/// Firefly counts a balance up to [today], so a row dated later is in none of
+/// them and is not taken off.
 List<Account> accountsAsOf(
   List<Account> accounts,
   List<Transaction> transactions,
-  DateTime from,
-) {
+  DateTime from, {
+  DateTime? today,
+}) {
+  final tomorrow = addCalendarDays(today ?? DateTime.now(), 1);
   final later = [
     for (final t in transactions)
-      if (!t.date.isBefore(from)) t,
+      if (!t.date.isBefore(from) && t.date.isBefore(tomorrow)) t,
   ];
   return [
     for (final account in accounts)

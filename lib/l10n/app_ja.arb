@@ -2263,9 +2263,9 @@
   "missingAccounts": "送金元口座と送金先口座の両方を選択してください。",
   "appUsers": "アプリユーザー",
   "enableAppUsers": "アプリユーザーを有効にする",
-  "enableAppUsersDescription": "Add password-protected profiles for the people who use this app. Everyone still shares the same Firefly III data.",
+  "enableAppUsersDescription": "このアプリを使い、口座の持ち分を持つ世帯のメンバーを追加します。Firefly III のデータは全員で共有します。",
   "createAdmin": "管理者アカウントを作成",
-  "createAdminDescription": "You will be the first admin. You can add more accounts afterwards.",
+  "createAdminDescription": "最初の人が管理者になります。ほかの人はあとから追加できます。",
   "addUser": "ユーザーを追加",
   "editUser": "ユーザーを編集",
   "deleteUser": "ユーザーを削除",
@@ -2273,12 +2273,12 @@
   "roleAdmin": "管理者",
   "roleUser": "ユーザー",
   "roleViewer": "閲覧者",
-  "roleAdminDescription": "Full access, including Firefly settings and user management.",
+  "roleAdminDescription": "Firefly の設定と人の管理を含む、すべての操作ができます。",
   "roleUserDescription": "財務データを追加・編集できます。",
   "roleViewerDescription": "閲覧のみ可能です。",
   "requireLogin": "起動のたびにログインを要求する",
-  "requireLoginDescription": "When off, signed-in users stay signed in between launches.",
-  "switchUser": "Switch user",
+  "requireLoginDescription": "オンにすると、起動のたび、および 15 分間操作がないときにパスワード（または生体認証）が必要です。オンにする前に、全員がパスワードを設定する必要があります。",
+  "switchUser": "人を切り替える",
   "selectUserSubtitle": "使用するプロフィールを選んでください。パスワードのある人は入力が必要です。",
   "enterPersonPassword": "{name} のパスワード",
   "assignPerson": "関連付けられた人物",
@@ -2325,7 +2325,7 @@
   "passwordChanged": "パスワードを更新しました。",
   "passwordCleared": "パスワードを削除しました。",
   "deleteUserConfirmTitle": "ユーザーを削除",
-  "deleteUserConfirmMessage": "This removes {username}'s app profile. Their Firefly III data is not affected.",
+  "deleteUserConfirmMessage": "{username} とその口座の持ち分を削除します。Firefly III のデータには影響しません。",
   "@deleteUserConfirmMessage": {
     "placeholders": {
       "username": {
@@ -3925,6 +3925,14 @@
   },
   "householdSplitOtherCurrency": "別の通貨のため集計に含まれていない件数: {count}",
   "@householdSplitOtherCurrency": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreTransactions": "…ほか{count}件",
+  "@moreTransactions": {
     "placeholders": {
       "count": {
         "type": "int"

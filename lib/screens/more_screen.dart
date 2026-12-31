@@ -45,30 +45,61 @@ class MoreScreen extends ConsumerWidget {
     final netWorth = ref.watch(netWorthBreakdownProvider);
     final outlook = ref.watch(ninetyDayOutlookProvider);
     final health = ref.watch(budgetHealthProvider);
-    final piggyBanks = ref.watch(piggyBanksProvider).value ?? const [];
-    final bills = ref.watch(billsProvider).value ?? const [];
-    final payees = ref.watch(payeesProvider).value ?? const [];
-    final categories = ref.watch(categoriesProvider).value ?? const [];
-    final tags = ref.watch(tagsProvider).value ?? const [];
+    final accounts = ref.watch(accountsProvider);
+    final budgets = ref.watch(budgetsProvider);
+    final piggyBanks = ref.watch(piggyBanksProvider);
+    final bills = ref.watch(billsProvider);
+    final payees = ref.watch(payeesProvider);
+    final categories = ref.watch(categoriesProvider);
+    final tags = ref.watch(tagsProvider);
+
+    // A list that has not loaded is not an empty one.
+    String known(AsyncValue<Object?> from, String Function() status) =>
+        from.hasValue ? status() : (from.hasError ? l10n.notAvailable : '…');
 
     String statusOf(PhoneDestination destination) => switch (destination.id) {
-      'projection' => l10n.moreStatusLowPoint(money(outlook.low)),
-      'budgets' => l10n.moreStatusBudgets(
-        money(health.spent),
-        money(health.budgeted),
+      'projection' => known(
+        accounts,
+        () => l10n.moreStatusLowPoint(money(outlook.low)),
       ),
-      'accounts' ||
-      'stats' ||
-      'wealth' => l10n.moreStatusNet(money(netWorth.netWorth)),
-      'liabilities' => l10n.moreStatusOwe(money(netWorth.liabilities.abs())),
-      'piggy_banks' => l10n.moreStatusPutAside(
-        money(piggyBanks.fold(0.0, (sum, bank) => sum + bank.currentAmount)),
+      'budgets' => known(
+        budgets,
+        () =>
+            l10n.moreStatusBudgets(money(health.spent), money(health.budgeted)),
       ),
-      'subscriptions' => l10n.moreStatusSubscriptions(bills.length),
-      'payees' => l10n.moreStatusPayees(payees.length),
-      'categories_tags' => l10n.moreStatusCategories(
-        categories.length,
-        tags.length,
+      'accounts' || 'stats' || 'wealth' => known(
+        accounts,
+        () => l10n.moreStatusNet(money(netWorth.netWorth)),
+      ),
+      'liabilities' => known(
+        accounts,
+        () => l10n.moreStatusOwe(money(netWorth.liabilities.abs())),
+      ),
+      'piggy_banks' => known(
+        piggyBanks,
+        () => l10n.moreStatusPutAside(
+          money(
+            piggyBanks.value!.fold(
+              0.0,
+              (sum, bank) => sum + bank.currentAmount,
+            ),
+          ),
+        ),
+      ),
+      'subscriptions' => known(
+        bills,
+        () => l10n.moreStatusSubscriptions(bills.value!.length),
+      ),
+      'payees' => known(
+        payees,
+        () => l10n.moreStatusPayees(payees.value!.length),
+      ),
+      'categories_tags' => known(
+        categories.hasValue ? tags : categories,
+        () => l10n.moreStatusCategories(
+          categories.value!.length,
+          tags.value!.length,
+        ),
       ),
       'history' => l10n.moreStatusHistory,
       'review' => l10n.moreStatusReview,

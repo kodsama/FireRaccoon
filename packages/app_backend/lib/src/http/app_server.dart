@@ -57,6 +57,8 @@ final _climbingPath = RegExp(
   caseSensitive: false,
 );
 
+final _encodedSlash = RegExp('%2f|%5c', caseSensitive: false);
+
 /// Builds and serves the FireRaccoon server-mode HTTP API + static web UI.
 ///
 /// When [DATA_PASSWORD] is unset, the process starts **locked** and the UI
@@ -69,6 +71,7 @@ class AppServer {
     DateTime Function()? clock,
     this.passwordIterations = kPbkdf2Iterations,
     this.fireflyTimeout = const Duration(minutes: 2),
+    this.signInBodyTimeout = const Duration(seconds: 15),
     this.storeIterations = kStorePbkdf2Iterations,
   }) : _http = httpClient ?? http.Client(),
        _clock = clock ?? DateTime.now;
@@ -80,6 +83,9 @@ class AppServer {
   /// How long Firefly may take before the caller is told. A proxied call would
   /// otherwise hold its connection for as long as Firefly hung.
   final Duration fireflyTimeout;
+
+  /// How long a name and a password may take to arrive.
+  final Duration signInBodyTimeout;
   final int storeIterations;
 
   final ServerConfig config;
@@ -217,13 +223,6 @@ class AppServer {
     ..post('/api/me/password', _changeOwnPassword)
     ..get('/api/state', _state)
     ..get('/api/state/backup-secrets', _backupSecrets)
-    ..put('/api/state/device-prefs', _putDevicePrefs)
-    ..put('/api/state/classifications', _putClassifications)
-    ..put('/api/state/side-menu', _putSideMenu)
-    ..put('/api/state/account-columns', _putAccountColumns)
-    ..put('/api/state/transaction-columns', _putTransactionColumns)
-    ..put('/api/state/view-mode', _putViewMode)
-    ..put('/api/state/prognosis', _putPrognosis)
     ..put('/api/state/undo', _putUndo)
     ..put('/api/state/firefly', _putFirefly)
     ..put('/api/state/people', _putPeople)
@@ -243,11 +242,16 @@ class AppServer {
     ..all('/mcp', _mcp);
 
   Handler get handler {
-    // Only a 404 falls through to the web app: an MCP client asks with GET
-    // first and needs the 405, not a page.
-    var cascade = Cascade(statusCodes: const [404]).add(_api.call);
-    if (Directory(config.webRoot).existsSync()) {
-      cascade = cascade.add(webFiles(config.webRoot));
+    final web = Directory(config.webRoot).existsSync()
+        ? webFiles(config.webRoot)
+        : null;
+    // By path, not by a 404: the web app answers any path with its page, and
+    // what the API says is not there came back as that page with a 200.
+    Future<Response> route(Request request) async {
+      final path = request.url.path;
+      final ours =
+          path == 'mcp' || path == 'config.json' || path.startsWith('api/');
+      return ours || web == null ? _api.call(request) : web(request);
     }
 
     return Pipeline()
@@ -255,7 +259,7 @@ class AppServer {
         .addMiddleware(_cors)
         .addMiddleware(limitBodies)
         .addMiddleware(_recordCredentialUse)
-        .addHandler(cascade.handler);
+        .addHandler(route);
   }
 
   Future<HttpServer> serve() async {
@@ -277,14 +281,42 @@ class AppServer {
   int _derivations = 0;
 
   /// Runs [derive], or answers 503 when enough of them are already running.
-  Future<Response> _derivation(Future<Response> Function() derive) async {
+  ///
+  /// The body is in before a place is taken. Waited for afterwards, a few
+  /// callers who announced one and never sent it kept everybody signed out.
+  Future<Response> _derivation(
+    Request request,
+    Future<Response> Function(Request) derive,
+  ) async {
+    final String body;
+    try {
+      body = await request.readAsString().timeout(signInBodyTimeout);
+    } on TimeoutException {
+      return _json({
+        'ok': false,
+        'error': 'The request took too long to arrive',
+      }, status: 408);
+    }
     if (_derivations >= _maxDerivations) return _busy();
     _derivations++;
     try {
-      return await derive();
+      return await derive(request.change(body: body));
     } finally {
       _derivations--;
     }
+  }
+
+  /// What was sent under [name], or null when it is not text.
+  static String? _text(Map<String, dynamic> body, String name) {
+    final value = body[name];
+    return value is String ? value : null;
+  }
+
+  /// [text] as a JSON object. Anything else is answered as malformed.
+  static Map<String, dynamic> _object(String text) {
+    final decoded = jsonDecode(text);
+    if (decoded is Map<String, dynamic>) return decoded;
+    throw const FormatException('not an object');
   }
 
   Response _busy() => _json(
@@ -448,8 +480,7 @@ class AppServer {
     });
   }
 
-  Future<Response> _unlock(Request request) =>
-      _derivation(() => _unlockNow(request));
+  Future<Response> _unlock(Request request) => _derivation(request, _unlockNow);
 
   Future<Response> _unlockNow(Request request) async {
     if (!isStoreLocked) {
@@ -463,11 +494,10 @@ class AppServer {
     if (_unlocking) return _busy();
     _unlocking = true;
     try {
-      final body =
-          jsonDecode(await request.readAsString()) as Map<String, dynamic>;
-      final password = body['password'] as String? ?? '';
-      final confirm = body['confirmPassword'] as String?;
-      final code = (body['setupCode'] as String? ?? '').trim().toUpperCase();
+      final body = _object(await request.readAsString());
+      final password = _text(body, 'password') ?? '';
+      final confirm = _text(body, 'confirmPassword');
+      final code = (_text(body, 'setupCode') ?? '').trim().toUpperCase();
       if (!storeExists && code != setupCode) {
         _unlockAttempts.recordFailure(identity, now: _clock());
         return _json({
@@ -508,8 +538,7 @@ class AppServer {
     }
   }
 
-  Future<Response> _setup(Request request) =>
-      _derivation(() => _setupNow(request));
+  Future<Response> _setup(Request request) => _derivation(request, _setupNow);
 
   Future<Response> _setupNow(Request request) async {
     final locked = _lockedResponse();
@@ -521,8 +550,7 @@ class AppServer {
       }, status: 409);
     }
     try {
-      final body =
-          jsonDecode(await request.readAsString()) as Map<String, dynamic>;
+      final body = _object(await request.readAsString());
 
       // Setup cannot require a session: there is nobody to authenticate until
       // it succeeds. That made first boot a race, and whoever won it became
@@ -533,7 +561,7 @@ class AppServer {
       final identity = _attemptIdentity(request, 'setup');
       final wait = _unlockAttempts.retryAfter(identity, now: _clock());
       if (wait != null) return _tooManyAttempts(wait);
-      if (!await _opensTheStore(body['dataPassword'] as String? ?? '')) {
+      if (!await _opensTheStore(_text(body, 'dataPassword') ?? '')) {
         _unlockAttempts.recordFailure(identity, now: _clock());
         return _json({
           'ok': false,
@@ -543,15 +571,15 @@ class AppServer {
       _unlockAttempts.recordSuccess(identity);
 
       final person = await repository.setup(
-        adminName: body['adminName'] as String? ?? '',
-        adminPassword: body['adminPassword'] as String? ?? '',
-        fireflyUrl: body['fireflyUrl'] as String? ?? '',
-        fireflyToken: body['fireflyToken'] as String? ?? '',
-        allowInsecure: body['allowInsecure'] as bool? ?? false,
+        adminName: _text(body, 'adminName') ?? '',
+        adminPassword: _text(body, 'adminPassword') ?? '',
+        fireflyUrl: _text(body, 'fireflyUrl') ?? '',
+        fireflyToken: _text(body, 'fireflyToken') ?? '',
+        allowInsecure: body['allowInsecure'] == true,
       );
       final login = await repository.login(
         name: person['name'] as String,
-        password: body['adminPassword'] as String,
+        password: _text(body, 'adminPassword') ?? '',
       );
       return _json({
         'ok': true,
@@ -571,11 +599,7 @@ class AppServer {
   /// a person out of their own account, and keying on the caller alone lets one
   /// attacker spread guesses across every name for free.
   String _attemptIdentity(Request request, String name) {
-    final peer =
-        (request.context['shelf.io.connection_info'] as HttpConnectionInfo?)
-            ?.remoteAddress
-            .address ??
-        'unknown';
+    final peer = _peer(request);
     final forwardedFor = request.headers['x-forwarded-for'];
     if (forwardedFor != null &&
         config.trustedProxies.isEmpty &&
@@ -594,6 +618,12 @@ class AppServer {
     );
     return '$caller|${name.trim().toLowerCase()}';
   }
+
+  static String _peer(Request request) =>
+      (request.context['shelf.io.connection_info'] as HttpConnectionInfo?)
+          ?.remoteAddress
+          .address ??
+      'unknown';
 
   bool _warnedAboutProxy = false;
 
@@ -630,8 +660,7 @@ class AppServer {
     };
   }
 
-  Future<Response> _login(Request request) =>
-      _derivation(() => _loginNow(request));
+  Future<Response> _login(Request request) => _derivation(request, _loginNow);
 
   Future<Response> _loginNow(Request request) async {
     final locked = _lockedResponse();
@@ -640,13 +669,15 @@ class AppServer {
     if (body is! Map<String, dynamic>) {
       return _json({'ok': false, 'error': 'Expected JSON object'}, status: 400);
     }
-    final name = body['name'] as String? ?? '';
+    final name = _text(body, 'name') ?? '';
     final identity = _attemptIdentity(request, name);
     // Not counted behind a proxy nobody named: every person shares its address
-    // there, and one stranger would lock the whole household out.
+    // there, and one stranger would lock the whole household out. A proxy sits
+    // on the own network, so from outside the header is only somebody's claim.
     final caller =
         config.trustedProxies.isEmpty &&
-            request.headers['x-forwarded-for'] != null
+            request.headers['x-forwarded-for'] != null &&
+            isPrivateAddress(_peer(request))
         ? null
         : _attemptIdentity(request, '');
     final wait =
@@ -658,7 +689,7 @@ class AppServer {
     try {
       final login = await repository.login(
         name: name,
-        password: body['password'] as String? ?? '',
+        password: _text(body, 'password') ?? '',
       );
       _loginAttempts.recordSuccess(identity);
       return _json({
@@ -710,7 +741,7 @@ class AppServer {
   }
 
   Future<Response> _changeOwnPassword(Request request) =>
-      _derivation(() => _changeOwnPasswordNow(request));
+      _derivation(request, _changeOwnPasswordNow);
 
   /// Changes the password of whoever is signed in.
   ///
@@ -808,8 +839,7 @@ class AppServer {
       }, status: 403);
     }
     try {
-      final body =
-          jsonDecode(await request.readAsString()) as Map<String, dynamic>;
+      final body = _object(await request.readAsString());
       final issued = await repository.issueAgentKey(
         sessionToken: session,
         label: body['label'] as String? ?? '',
@@ -986,45 +1016,13 @@ class AppServer {
     return _json({'ok': true});
   }
 
-  Future<Response> _putDevicePrefs(Request request) =>
-      _requireAuthPut(request, (body) async {
-        repository.state.devicePrefs = body;
-      }, write: false);
-
-  Future<Response> _putClassifications(Request request) =>
-      _requireAdminPut(request, (body) async {
-        repository.state.classifications = body;
-      });
-
-  Future<Response> _putSideMenu(Request request) =>
-      _requireAuthPut(request, (body) async {
-        repository.state.sideMenu = body;
-      }, write: false);
-
-  Future<Response> _putAccountColumns(Request request) =>
-      _requireAuthPut(request, (body) async {
-        repository.state.accountColumns = body;
-      }, write: false);
-
-  Future<Response> _putTransactionColumns(Request request) =>
-      _requireAuthPut(request, (body) async {
-        repository.state.transactionColumns = body;
-      }, write: false);
-
-  Future<Response> _putViewMode(Request request) =>
-      _requireAuthPut(request, (body) async {
-        repository.state.viewMode = body;
-      }, write: false);
-
-  Future<Response> _putPrognosis(Request request) =>
-      _requireAuthPut(request, (body) async {
-        repository.state.prognosis = body;
-      }, write: false);
-
   Future<Response> _putUndo(Request request) async {
     final locked = _lockedResponse();
     if (locked != null) return locked;
     final session = _session(request);
+    // What stands in it runs with the rights of whoever presses Undo.
+    final refused = _refuseAgentKey(session);
+    if (refused != null) return refused;
     if (!repository.canWrite(session)) {
       return _json({'ok': false, 'error': 'Forbidden'}, status: 403);
     }
@@ -1032,7 +1030,7 @@ class AppServer {
     if (body is! Map<String, dynamic>) {
       return _json({'ok': false, 'error': 'Expected JSON object'}, status: 400);
     }
-    repository.state.undo = body;
+    repository.setUndo(session, body);
     await repository.save();
     return _json({'ok': true});
   }
@@ -1339,6 +1337,8 @@ class AppServer {
     // in here reach any address on the Firefly host carrying it, and a `..`
     // would climb out of the API entirely.
     final normalized = p.posix.normalize('/${path.replaceAll('\\', '/')}');
+    // Firefly reads an encoded slash as a slash, so the rules do too.
+    final asRead = normalized.replaceAll(_encodedSlash, '/');
     if (!normalized.startsWith('/api/') || _climbingPath.hasMatch(path)) {
       return _json({
         'ok': false,
@@ -1346,12 +1346,11 @@ class AppServer {
       }, status: 404);
     }
 
-    if (!repository.isAdmin(session) &&
-        _ownersFireflyPath.hasMatch(normalized)) {
+    if (!repository.isAdmin(session) && _ownersFireflyPath.hasMatch(asRead)) {
       return _json({'ok': false, 'error': 'Forbidden'}, status: 403);
     }
 
-    if (isWrite && !_writableFireflyPath.hasMatch(normalized)) {
+    if (isWrite && !_writableFireflyPath.hasMatch(asRead)) {
       return _json({
         'ok': false,
         'error': 'This Firefly III path cannot be written to from here',

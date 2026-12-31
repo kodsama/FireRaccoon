@@ -177,11 +177,12 @@ class RemoteServerClient {
     return _decode(response);
   }
 
-  Future<void> putUndo(Map<String, dynamic> undo) async {
+  /// Saves the undo history, already encoded as JSON.
+  Future<void> putUndo(String undo) async {
     final response = await _http.put(
       _uri('/api/state/undo'),
       headers: _headers(jsonBody: true),
-      body: jsonEncode(undo),
+      body: undo,
     );
     _decode(response);
   }

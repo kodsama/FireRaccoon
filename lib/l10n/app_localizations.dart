@@ -7741,7 +7741,7 @@ abstract class AppLocalizations {
   /// No description provided for @requireLoginDescription.
   ///
   /// In en, this message translates to:
-  /// **'When on, every launch requires a password (or biometrics). Every person must have a password before this can be enabled.'**
+  /// **'When on, every launch requires a password (or biometrics), and so do 15 minutes without use. Every person must have a password before this can be enabled.'**
   String get requireLoginDescription;
 
   /// No description provided for @switchUser.
@@ -12297,6 +12297,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not counted, because they are in another currency: {count}'**
   String householdSplitOtherCurrency(int count);
+
+  /// No description provided for @moreTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'…and {count} more'**
+  String moreTransactions(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -2188,9 +2188,9 @@
   "missingAccounts": "Välj både käll- och destinationskonto.",
   "appUsers": "Appanvändare",
   "enableAppUsers": "Aktivera appanvändare",
-  "enableAppUsersDescription": "Add password-protected profiles for the people who use this app. Everyone still shares the same Firefly III data.",
+  "enableAppUsersDescription": "Lägg till personer i hushållet som använder appen och äger delar av konton. Alla delar samma data i Firefly III.",
   "createAdmin": "Skapa administratörskonto",
-  "createAdminDescription": "You will be the first admin. You can add more accounts afterwards.",
+  "createAdminDescription": "Den första personen blir administratör. Du kan lägga till fler personer efteråt.",
   "addUser": "Lägg till användare",
   "editUser": "Redigera användare",
   "deleteUser": "Ta bort användare",
@@ -2198,12 +2198,12 @@
   "roleAdmin": "Administratör",
   "roleUser": "Användare",
   "roleViewer": "Granskare",
-  "roleAdminDescription": "Full access, including Firefly settings and user management.",
+  "roleAdminDescription": "Full åtkomst, även till Firefly-inställningar och hantering av personer.",
   "roleUserDescription": "Kan lägga till och ändra ekonomiska uppgifter.",
   "roleViewerDescription": "Endast läsbehörighet.",
   "requireLogin": "Kräv inloggning vid varje start",
-  "requireLoginDescription": "When off, signed-in users stay signed in between launches.",
-  "switchUser": "Switch user",
+  "requireLoginDescription": "När detta är på kräver varje start ett lösenord (eller biometri), liksom 15 minuter utan användning. Alla personer måste ha ett lösenord innan det kan slås på.",
+  "switchUser": "Byt person",
   "selectUserSubtitle": "Välj vilken profil du vill använda. Personer med lösenord måste ange det för att fortsätta.",
   "enterPersonPassword": "Lösenord för {name}",
   "assignPerson": "Kopplad person",
@@ -2250,7 +2250,7 @@
   "passwordChanged": "Lösenord uppdaterat.",
   "passwordCleared": "Lösenordet har tagits bort.",
   "deleteUserConfirmTitle": "Ta bort användare",
-  "deleteUserConfirmMessage": "This removes {username}'s app profile. Their Firefly III data is not affected.",
+  "deleteUserConfirmMessage": "Detta tar bort {username} och personens andelar i konton. Data i Firefly III påverkas inte.",
   "@deleteUserConfirmMessage": {
     "placeholders": {
       "username": {
@@ -3850,6 +3850,14 @@
   },
   "householdSplitOtherCurrency": "Ej medräknade, eftersom de är i en annan valuta: {count}",
   "@householdSplitOtherCurrency": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreTransactions": "…och {count} till",
+  "@moreTransactions": {
     "placeholders": {
       "count": {
         "type": "int"

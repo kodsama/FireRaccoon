@@ -21,6 +21,10 @@ import 'firefly_service.dart';
 /// category, budget and bill a recurrence line points at.
 const int kDataExportSchemaVersion = 2;
 
+/// Named under `covers` by a snapshot that holds the corrections Firefly writes
+/// for a reconciliation. One without it says nothing about them.
+const kCorrectionsCovered = 'corrections';
+
 /// What a snapshot covers, and what it does not.
 ///
 /// This is everything the Firefly API will hand over, which is not the same as
@@ -97,6 +101,7 @@ class FireflyDataExport {
       'recurrences',
       'currencies',
       'attachments',
+      kCorrectionsCovered,
     ],
     'excludes': const [
       'attachment_files',
@@ -162,6 +167,7 @@ Map<String, dynamic> _accountJson(Account a) => {
   'virtual_balance': a.virtualBalance,
   'interest': a.interest,
   'interest_period': a.interestPeriod,
+  'monthly_payment_date': _day(a.monthlyPaymentDate),
 };
 
 Map<String, dynamic> _legJson(Transaction leg) => {
@@ -308,7 +314,7 @@ class DataExportService {
   /// large ledger is how a read turns into an outage.
   ///
   /// [onProgress] reports the read running now and how far the walk has got,
-  /// counted in requests: nine single reads plus one per page of transactions.
+  /// counted in requests: ten single reads plus one per page of transactions.
   /// The fraction is null until the first page comes back with a page count,
   /// because a denominator nobody knows yet is worse than an honest wait.
   /// Measured on a 19,420-transaction ledger, the pages are 67 of the 78
@@ -321,10 +327,10 @@ class DataExportService {
   }) async {
     var totalPages = 0;
     var done = 0;
-    // Nine reads that are one request each, plus however many pages the
+    // Ten reads that are one request each, plus however many pages the
     // transactions take.
     double? fraction() =>
-        totalPages == 0 ? null : done / (9 + totalPages).toDouble();
+        totalPages == 0 ? null : done / (10 + totalPages).toDouble();
     void report(String stage) => onProgress?.call(stage, fraction());
 
     report('accounts');
@@ -344,6 +350,14 @@ class DataExportService {
       },
     );
     done = 1 + totalPages;
+    // Firefly leaves the corrections of a reconciliation out of the list
+    // unless they are asked for, and every balance after one hangs on it.
+    final corrections = await _api.getTransactions(
+      start: from,
+      end: to,
+      type: 'reconciliation',
+    );
+    done++;
     report('budgets');
     final budgets = await _api.getBudgets();
     done++;
@@ -373,7 +387,9 @@ class DataExportService {
     return FireflyDataExport(
       takenAt: takenAt ?? DateTime.now(),
       accounts: accounts,
-      transactions: transactions,
+      transactions: {
+        for (final row in [...transactions, ...corrections]) row.id: row,
+      }.values.toList(),
       budgets: budgets,
       categories: categories,
       tags: tags,

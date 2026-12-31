@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:fireraccoon/models/phone_destinations.dart';
 import 'package:fireraccoon/models/side_menu_config.dart';
+import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/phone_tab_pin_provider.dart';
 import 'package:fireraccoon/providers/side_menu_config_provider.dart';
 import 'package:fireraccoon/providers/theme_provider.dart';
@@ -196,5 +197,33 @@ void main() {
       tester.element(find.byType(MoreScreen)),
     );
     expect(container.read(themeProvider).accentType, AccentColorType.teal);
+  });
+
+  testWidgets('a list that failed to load is not shown as empty', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 2400);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(
+      await buildScreenTestApp(
+        child: const MoreScreen(),
+        extraOverrides: [
+          payeesProvider.overrideWithValue(
+            AsyncError(Exception('down'), StackTrace.empty),
+          ),
+          billsProvider.overrideWithValue(const AsyncLoading()),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('N/A'), findsOneWidget);
+    expect(find.text('…'), findsOneWidget);
+    // Categories are loaded and empty here, which is a real zero.
+    expect(
+      find.textContaining(RegExp(r'^0 (payees|subscriptions)')),
+      findsNothing,
+    );
   });
 }

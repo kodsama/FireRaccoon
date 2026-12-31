@@ -19,6 +19,7 @@ Future<bool?> showAccountCreateDialog({
 }) {
   return showDialog<bool>(
     context: context,
+    barrierDismissible: false,
     builder: (ctx) => _AccountCreateDialog(accountType: accountType),
   ).then((created) {
     if (created == true) {

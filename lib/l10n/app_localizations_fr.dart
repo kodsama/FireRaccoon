@@ -4529,14 +4529,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get enableAppUsersDescription =>
-      'Add password-protected profiles for the people who use this app. Everyone still shares the same Firefly III data.';
+      'Ajoutez les membres du foyer qui utilisent cette application et détiennent des parts de comptes. Tout le monde partage les mêmes données Firefly III.';
 
   @override
   String get createAdmin => 'Créer un compte administrateur';
 
   @override
   String get createAdminDescription =>
-      'You will be the first admin. You can add more accounts afterwards.';
+      'La première personne devient administratrice. Vous pourrez en ajouter d\'autres ensuite.';
 
   @override
   String get addUser => 'Ajouter un utilisateur';
@@ -4561,7 +4561,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get roleAdminDescription =>
-      'Full access, including Firefly settings and user management.';
+      'Accès complet, y compris les réglages Firefly et la gestion des personnes.';
 
   @override
   String get roleUserDescription =>
@@ -4575,10 +4575,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get requireLoginDescription =>
-      'When off, signed-in users stay signed in between launches.';
+      'Si activé, chaque lancement demande un mot de passe (ou la biométrie), tout comme 15 minutes sans utilisation. Chaque personne doit avoir un mot de passe avant l\'activation.';
 
   @override
-  String get switchUser => 'Changer d\'utilisateur';
+  String get switchUser => 'Changer de personne';
 
   @override
   String get selectUserSubtitle =>
@@ -4711,7 +4711,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String deleteUserConfirmMessage(String username) {
-    return 'This removes $username\'s app profile. Their Firefly III data is not affected.';
+    return '$username et ses parts de comptes seront supprimés. Les données Firefly III ne changent pas.';
   }
 
   @override
@@ -7392,5 +7392,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String householdSplitOtherCurrency(int count) {
     return 'Non comptées, car dans une autre devise : $count';
+  }
+
+  @override
+  String moreTransactions(int count) {
+    return '…et $count de plus';
   }
 }

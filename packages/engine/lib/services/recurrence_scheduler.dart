@@ -24,6 +24,9 @@ class ScheduledCashFlow {
   final String? notes;
   final bool countedInForecast;
 
+  /// What arrives for one unit sent, where a transfer changes currency.
+  final double receivedPerUnit;
+
   const ScheduledCashFlow({
     required this.date,
     required this.description,
@@ -42,8 +45,15 @@ class ScheduledCashFlow {
     this.tags = const [],
     this.notes,
     this.countedInForecast = true,
+    this.receivedPerUnit = 1,
   });
 }
+
+/// See [ScheduledCashFlow.receivedPerUnit].
+double receivedPerUnit(double sent, double? received) =>
+    received == null || received == 0 || sent == 0
+    ? 1
+    : (received / sent).abs();
 
 DateTime prognosisStartOfDay(DateTime date) =>
     DateTime(date.year, date.month, date.day);
@@ -243,7 +253,7 @@ bool _matchesRecurrenceDay(
     RecurrenceRepetitionType.weekly => _matchesWeekly(first, day, repetition),
     RecurrenceRepetitionType.monthly => _matchesMonthly(first, day, repetition),
     RecurrenceRepetitionType.yearly => _matchesYearly(first, day, repetition),
-    RecurrenceRepetitionType.ndom => _matchesNdom(day, repetition),
+    RecurrenceRepetitionType.ndom => _matchesNdom(first, day, repetition),
   };
 }
 
@@ -294,7 +304,13 @@ bool _matchesYearly(
   return years % stepYears == 0;
 }
 
-bool _matchesNdom(DateTime day, RecurrenceRepetition repetition) {
+bool _matchesNdom(
+  DateTime first,
+  DateTime day,
+  RecurrenceRepetition repetition,
+) {
+  final months = (day.year - first.year) * 12 + (day.month - first.month);
+  if (months % (repetition.skip + 1) != 0) return false;
   final parts = repetition.moment.split(',');
   if (parts.length != 2) return false;
   final week = int.tryParse(parts[0]);
@@ -335,6 +351,7 @@ List<ScheduledCashFlow> expandRecurrenceCashFlows({
           destinationId: line.destinationId,
           destinationName: line.destinationName,
           amount: line.amount,
+          receivedPerUnit: receivedPerUnit(line.amount, line.foreignAmount),
           recurrenceId: recurrence.id,
           source: ScheduledFlowSource.recurrence,
           categoryName: line.categoryName,
@@ -414,40 +431,22 @@ DateTime? _billOccurrenceInMonth(
   DateTime anchor,
   DateTime monthStart,
 ) {
-  return switch (bill.repeatFrequency) {
+  final every = switch (bill.repeatFrequency) {
     BillRepeatFrequency.weekly => null,
-    BillRepeatFrequency.monthly => prognosisClampDayOfMonth(
-      monthStart.year,
-      monthStart.month,
-      anchor.day,
-    ),
-    BillRepeatFrequency.quarterly =>
-      ((monthStart.month - anchor.month) % 3 == 0 &&
-              monthStart.year >= anchor.year)
-          ? prognosisClampDayOfMonth(
-              monthStart.year,
-              monthStart.month,
-              anchor.day,
-            )
-          : null,
-    BillRepeatFrequency.halfYear =>
-      ((monthStart.month - anchor.month) % 6 == 0 &&
-              monthStart.year >= anchor.year)
-          ? prognosisClampDayOfMonth(
-              monthStart.year,
-              monthStart.month,
-              anchor.day,
-            )
-          : null,
-    BillRepeatFrequency.yearly =>
-      monthStart.month == anchor.month
-          ? prognosisClampDayOfMonth(
-              monthStart.year,
-              monthStart.month,
-              anchor.day,
-            )
-          : null,
+    BillRepeatFrequency.monthly => 1,
+    BillRepeatFrequency.quarterly => 3,
+    BillRepeatFrequency.halfYear => 6,
+    BillRepeatFrequency.yearly => 12,
   };
+  if (every == null) return null;
+  final months =
+      (monthStart.year - anchor.year) * 12 + monthStart.month - anchor.month;
+  if (months % (every * (bill.skip + 1)) != 0) return null;
+  return prognosisClampDayOfMonth(
+    monthStart.year,
+    monthStart.month,
+    anchor.day,
+  );
 }
 
 List<ScheduledCashFlow> expandBillCashFlows({

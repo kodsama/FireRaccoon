@@ -447,7 +447,12 @@ final liabilityStatsProvider = FutureProvider.family<LiabilityStats, String>((
 final budgetsProvider = FutureProvider<List<Budget>>((ref) async {
   final service = await requireFireflyService(ref, 'budgetsProvider');
   _log.fine('Loading budgets');
-  return service.getBudgets();
+  // Without a window Firefly says nothing about what was spent.
+  final today = clock.now();
+  return service.getBudgets(
+    start: DateTime(today.year, today.month),
+    end: DateTime(today.year, today.month + 1),
+  );
 });
 
 final categoriesProvider = FutureProvider<List<Category>>((ref) async {

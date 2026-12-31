@@ -16,6 +16,7 @@ Future<bool?> showTagFormDialog({
 }) {
   return showDialog<bool>(
     context: context,
+    barrierDismissible: false,
     builder: (ctx) => _TagFormDialog(tag: tag),
   ).then((created) {
     if (created == true) {

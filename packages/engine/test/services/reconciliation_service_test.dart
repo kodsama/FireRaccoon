@@ -28,6 +28,20 @@ class _RecordingApi implements FireflyService {
     return transaction.copyWith(id: 'created-1');
   }
 
+  /// What the account already holds, whatever window is asked for.
+  List<Transaction> held = const [];
+
+  @override
+  Future<List<Transaction>> getAccountTransactions(
+    String accountId, {
+    DateTime? start,
+    DateTime? end,
+    String? type,
+  }) async => [
+    for (final row in held)
+      if (row.type == type) row,
+  ];
+
   final accountCreates = <String>[];
 
   /// Every account read, by the types it asked for.
@@ -58,6 +72,7 @@ class _RecordingApi implements FireflyService {
     required String currencyCode,
     String? role,
     String? notes,
+    DateTime? monthlyPaymentDate,
   }) async {
     accountCreates.add('$type:$name:$currencyCode');
     return _account(
@@ -586,5 +601,54 @@ void main() {
       expect(api.accountCreates, isEmpty);
       expect(result.correction, isNull);
     });
+  });
+
+  test('a reconciliation sent twice writes one correction', () async {
+    final written = _tx(
+      id: 'c1',
+      type: 'reconciliation',
+      amount: 12.5,
+      source: 'Checking reconciliation (EUR)',
+      destination: 'Checking',
+    ).copyWith(sourceId: 'r1', destinationId: 'a1');
+    final api = _RecordingApi()..held = [written];
+
+    final result = await ReconciliationService(api).store(
+      journalsToReconcile: [_tx(id: '1', reconciled: true)],
+      accountId: 'a1',
+      accountName: 'Checking',
+      currencyCode: 'EUR',
+      currencySymbol: '€',
+      endDate: DateTime(2026, 1, 31),
+      gap: 12.5,
+    );
+
+    expect(api.creates, isEmpty);
+    expect(result.correction?.id, 'c1');
+  });
+
+  test('a payback sent twice is one payback', () async {
+    final api = _RecordingApi()
+      ..held = [
+        _tx(
+          id: 'p1',
+          type: 'transfer',
+          amount: 40,
+          source: 'Allkonto',
+          destination: 'Platinum',
+        ).copyWith(sourceId: 'pay', destinationId: 'cc'),
+      ];
+
+    final result = await ReconciliationService(api).storeCreditCardPayback(
+      journalsToReconcile: [
+        _tx(id: 'j1', amount: 40, source: 'Platinum', destination: 'Store'),
+      ],
+      creditCard: _account(id: 'cc', name: 'Platinum', role: 'ccAsset'),
+      paymentAccount: _account(id: 'pay', name: 'Allkonto'),
+      paybackDate: DateTime(2026, 7, 31),
+    );
+
+    expect(api.creates, isEmpty);
+    expect(result.payback?.id, 'p1');
   });
 }

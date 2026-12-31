@@ -120,6 +120,35 @@ const kIncompleteTypes = ['withdrawal', 'deposit', 'transfer'];
 List<String> _strList(Object? value) =>
     value is List ? value.map((e) => '$e').toList() : const [];
 
+/// [args] as [schema] asks for them, or what is wrong with them.
+///
+/// An id written as a number is meant as the id. Anything else of the wrong
+/// kind is refused by name: a tag given as text rather than a list was dropped
+/// and the row reported as stored.
+({Map<String, Object?> args, String? error}) _asDeclared(
+  Map<String, Object?> args,
+  Map<String, Object?> schema,
+) {
+  final properties = schema['properties'];
+  if (properties is! Map) return (args: args, error: null);
+  final checked = {...args};
+  for (final MapEntry(:key, :value) in args.entries) {
+    final declared = properties[key];
+    if (value == null || declared is! Map) continue;
+    final (fits, wanted) = switch (declared['type']) {
+      'string' => (value is String || value is num, 'text'),
+      'array' => (value is List, 'a list'),
+      'boolean' => (value is bool, 'true or false'),
+      'integer' || 'number' => (value is num, 'a number'),
+      'object' => (value is Map, 'an object'),
+      _ => (true, ''),
+    };
+    if (!fits) return (args: args, error: '$key must be $wanted');
+    if (declared['type'] == 'string' && value is num) checked[key] = '$value';
+  }
+  return (args: checked, error: null);
+}
+
 Map<String, Object?> _movementJson(CashMovement movement) => {
   'date': _dateOnly(movement.date),
   'description': movement.description,
@@ -167,7 +196,15 @@ Map<String, Object?> _notConnected(FireflyNotConnectedException error) => {
 };
 
 /// Answer for a Firefly server that is configured but did not answer.
-Map<String, Object?> _unreachable(FireflyApiException error, String url) => {
+///
+/// A write that got no answer may have been stored all the same. An agent told
+/// only that the server was not reached sends it again, and the row is there
+/// twice.
+Map<String, Object?> _unreachable(
+  FireflyApiException error,
+  String url, {
+  required bool wrote,
+}) => {
   'ok': false,
   'code': 'backend_unreachable',
   'connected': false,
@@ -175,7 +212,9 @@ Map<String, Object?> _unreachable(FireflyApiException error, String url) => {
   'error': '$error',
   'remedy':
       'FireRaccoon knows where Firefly III is but could not reach it. Check '
-      'the server is running and the URL resolves from this machine.',
+      'the server is running and the URL resolves from this machine.'
+      '${wrote ? ' The change may still have been stored: look it up before '
+                'sending it again.' : ''}',
 };
 
 /// Answer for a Firefly server that answered by refusing the credential.
@@ -498,6 +537,12 @@ String _dateOnly(DateTime date) {
 }
 
 /// Parses a `YYYY-MM-DD` (or full ISO-8601) argument, or null when absent.
+/// The end the engine's range query wants for a period that takes in
+/// [inclusive]. By the calendar: 24 hours after midnight is still the same day
+/// where the clocks go back, and the last day asked for fell out.
+DateTime? _dayAfter(DateTime? inclusive) =>
+    inclusive == null ? null : addCalendarDays(inclusive, 1);
+
 DateTime? _optionalDate(Object? raw, String field) {
   if (raw == null) return null;
   final text = '$raw'.trim();
@@ -720,6 +765,9 @@ List<String> _unappliedTransactionFields(
     if (args['amount'] is num &&
         ((args['amount'] as num).toDouble() - saved.amount).abs() > 0.005)
       'amount',
+    if (stated('currency_code') &&
+        saved.currencyCode.toUpperCase() != text('currency_code').toUpperCase())
+      'currency_code',
     if (args['reconciled'] is bool && saved.reconciled != args['reconciled'])
       'reconciled',
     // A removal is stated by emptying a field, so the checks above skip it.
@@ -1077,11 +1125,35 @@ Transaction _transactionFromArgs(
     );
   }
 
+  // Neither has one meaning for several legs, and left out they were reported
+  // as stored.
+  if (copyingGroup) {
+    for (final field in const ['type', 'foreign_amount']) {
+      if (args.containsKey(field) &&
+          !(field == 'type' && args['type'] == base!.type)) {
+        throw ArgumentError(
+          '$field cannot be set for a group of '
+          '${base!.resolvedSplits().length} legs; pass splits to state it on '
+          'each',
+        );
+      }
+    }
+  }
+
   final currencyCode =
       (args['currency_code'] as String?) ?? base?.currencyCode ?? '';
   final currencySymbol = base?.currencySymbol ?? '';
 
   final cleared = _clearedFields(args);
+
+  if (!isUpdate && legs.length > 1) {
+    if (args.containsKey('foreign_amount')) {
+      throw ArgumentError(
+        'foreign_amount says nothing about how to divide it over '
+        '${legs.length} legs; state it on each',
+      );
+    }
+  }
 
   final splits = <Transaction>[
     if (isUpdate && legs.isNotEmpty)
@@ -1120,6 +1192,20 @@ Transaction _transactionFromArgs(
           reconciled: isUpdate
               ? (args['reconciled'] as bool?) ?? split.reconciled
               : false,
+          sourceId: _replaces(args, 'source_name', 'source_id')
+              ? ''
+              : args['source_id'] as String?,
+          sourceName: _replaces(args, 'source_id', 'source_name')
+              ? ''
+              : args['source_name'] as String?,
+          destinationId: _replaces(args, 'destination_name', 'destination_id')
+              ? ''
+              : args['destination_id'] as String?,
+          destinationName: _replaces(args, 'destination_id', 'destination_name')
+              ? ''
+              : args['destination_name'] as String?,
+          currencyCode: args['currency_code'] as String?,
+          foreignCurrencyCode: args['foreign_currency_code'] as String?,
           // Empty rather than null: toSplitJson leaves an empty value out, so
           // Firefly resolves the half the caller gave instead of the half it
           // replaces, which the leg would otherwise keep from what is stored.
@@ -1136,6 +1222,17 @@ Transaction _transactionFromArgs(
           clearedFields: cleared,
         ),
   ];
+
+  final total = (args['amount'] as num?)?.toDouble();
+  if (!isUpdate && legs.length > 1 && total != null) {
+    final sum = splits.fold<double>(0, (sum, leg) => sum + leg.amount);
+    if ((total - sum).abs() > 0.005) {
+      throw ArgumentError(
+        'amount is ${amountText(total)} and the splits add up to '
+        '${amountText(sum)}; they have to agree',
+      );
+    }
+  }
 
   final leadingLeg = splits.isEmpty ? null : splits.first;
   final amount =
@@ -1850,7 +1947,7 @@ Future<List<Transaction>> _futureRowsFor(
   final start = DateTime(now.year, now.month, now.day);
   final rows = await api.getTransactions(
     start: start,
-    end: start.add(const Duration(days: _futureRowHorizonDays)),
+    end: addCalendarDays(start, _futureRowHorizonDays),
   );
   return writeAheadRowsFor(recurrence: recurrence, transactions: rows);
 }
@@ -1877,6 +1974,9 @@ Transaction _rowFromRecurrence(
         id: row.id,
         journalId: index < rowLegs.length ? rowLegs[index].journalId : null,
         currencySymbol: row.currencySymbol,
+        // What somebody wrote on the row, with the marker that is in it.
+        notes: index < rowLegs.length ? rowLegs[index].notes : null,
+        reconciled: index < rowLegs.length ? rowLegs[index].reconciled : false,
         // Firefly keeps what it has when a field is merely absent, so a rule
         // that dropped its budget has to say so.
         clearedFields: {
@@ -2801,11 +2901,13 @@ List<McpTool> buildTools({
         // back as missing and writing it would have duplicated what was
         // already there. Legs outside the period stay matchable and are
         // reported under excluded.fetched_outside_period.
-        const reach = Duration(days: kStatementNearDateToleranceDays);
         final recorded = await api.getAccountTransactions(
           accountId,
-          start: start.subtract(reach),
-          end: inclusiveEnd.add(reach + const Duration(days: 1)),
+          start: addCalendarDays(start, -kStatementNearDateToleranceDays),
+          end: addCalendarDays(
+            inclusiveEnd,
+            kStatementNearDateToleranceDays + 1,
+          ),
         );
 
         final plan = matchStatementRows(
@@ -3172,7 +3274,7 @@ List<McpTool> buildTools({
         // whatever it is given, so it wants an exclusive end: passing the
         // caller's date straight through inverts a single-day window and the
         // filter is silently dropped.
-        final endDate = inclusiveEnd?.add(const Duration(days: 1));
+        final endDate = _dayAfter(inclusiveEnd);
         final ReconciledFilter reconciledFilter;
         try {
           reconciledFilter = _reconciledFilterFromArgs(args);
@@ -3383,7 +3485,7 @@ List<McpTool> buildTools({
         final transactions = await api.getAccountTransactions(
           accountId,
           start: start,
-          end: inclusiveEnd?.add(const Duration(days: 1)),
+          end: _dayAfter(inclusiveEnd),
         );
         final result = analyseCardSettlements(
           card: card,
@@ -3552,8 +3654,6 @@ List<McpTool> buildTools({
       },
       run: (args) async {
         final accountId = args['account_id'] as String?;
-        final startDateRaw = args['start_date'] as String?;
-        final endDateRaw = args['end_date'] as String?;
         final startBalance = (args['start_balance'] as num?)?.toDouble();
         final endBalance = (args['end_balance'] as num?)?.toDouble();
         // Named twice, a row would count twice in the gap.
@@ -3567,8 +3667,14 @@ List<McpTool> buildTools({
         if (accountId == null || accountId.isEmpty) {
           return _badInput('account_id is required');
         }
-        final startDate = DateTime.tryParse(startDateRaw ?? '');
-        final endDate = DateTime.tryParse(endDateRaw ?? '');
+        final DateTime? startDate;
+        final DateTime? endDate;
+        try {
+          startDate = _optionalDate(args['start_date'], 'start_date');
+          endDate = _optionalDate(args['end_date'], 'end_date');
+        } on ArgumentError catch (e) {
+          return _badInput('${e.message}');
+        }
         if (startDate == null || endDate == null) {
           return _badInput('start_date and end_date must be YYYY-MM-DD');
         }
@@ -3609,7 +3715,12 @@ List<McpTool> buildTools({
               'without one',
             );
           }
-          final paybackDate = DateTime.tryParse(paybackDateRaw);
+          final DateTime? paybackDate;
+          try {
+            paybackDate = _optionalDate(paybackDateRaw, 'payback_date');
+          } on ArgumentError catch (e) {
+            return _badInput('${e.message}');
+          }
           if (paybackDate == null) {
             return _badInput('payback_date must be YYYY-MM-DD');
           }
@@ -3964,9 +4075,8 @@ List<McpTool> buildTools({
           return _badInput('end_date must not precede start_date');
         }
 
-        final snapshot = await DataExportService(
-          ledgerWalkService(),
-        ).export(from: start, to: inclusiveEnd?.add(const Duration(days: 1)));
+        final snapshot = await DataExportService(ledgerWalkService())
+            .export(from: start, to: _dayAfter(inclusiveEnd));
         final countsOnly = args['counts_only'] as bool? ?? false;
         final json = snapshot.toJson();
         if (countsOnly) {
@@ -4497,7 +4607,8 @@ List<McpTool> buildTools({
             if (!outcome.applied) outcome.toJson(),
         ];
         return {
-          'ok': true,
+          'ok': failed.isEmpty,
+          if (failed.isNotEmpty) 'code': 'partial_failure',
           'dry_run': false,
           'backup_id': id,
           'backup_taken_first': safety.id,
@@ -4607,7 +4718,7 @@ List<McpTool> buildTools({
         } on ArgumentError catch (e) {
           return _badInput('${e.message}');
         }
-        final end = inclusiveEnd?.add(const Duration(days: 1));
+        final end = _dayAfter(inclusiveEnd);
 
         final api = service();
         final accountId = (args['account_id'] as String?)?.trim();
@@ -4620,11 +4731,11 @@ List<McpTool> buildTools({
               )
             : await api.getTransactions(start: start, end: end);
 
-        // With no start given, an account read goes back to the ledger's first
-        // row, while a ledger-wide read is windowed to the default lookback.
+        // With no start given, a read of one account or up to a date goes back
+        // to the ledger's first row, and any other to the default lookback.
         final coveredFrom =
             start ??
-            (scopedToAccount
+            (scopedToAccount || end != null
                 ? null
                 : DateTime.now().subtract(
                     FireflyApiService.defaultTransactionLookback,
@@ -5424,7 +5535,7 @@ List<McpTool> buildTools({
         final limits = await service().getBudgetLimits(
           id,
           start: start,
-          end: inclusiveEnd?.add(const Duration(days: 1)),
+          end: inclusiveEnd,
         );
         return {
           'ok': true,
@@ -6284,13 +6395,15 @@ List<McpTool> buildTools({
         );
         // The balance the day before the window is what the walk starts from,
         // so one read answers every bucket rather than one read per date.
-        final opening = start.subtract(const Duration(days: 1));
+        final opening = addCalendarDays(start, -1);
         final histories = <String, Object?>{};
         for (final account in wanted) {
           final transactions = await api.getAccountTransactions(
             account.id,
             start: start,
-            end: inclusiveEnd.add(const Duration(days: 1)),
+            end: _dayAfter(inclusiveEnd),
+            // Left out, corrections and opening balances are missing.
+            type: 'all',
           );
           histories[account.id] = [
             for (final point in buildAccountBalanceSeries(
@@ -6299,7 +6412,7 @@ List<McpTool> buildTools({
                 opening,
               ),
               transactions: transactions,
-              accountName: account.name,
+              accountId: account.id,
               bucketEnds: bucketEnds,
               decimals: account.currencyDecimalPlaces,
             ))
@@ -6584,17 +6697,21 @@ List<McpTool> buildTools({
       },
       run: (args) async {
         final api = service();
-        final accounts = await api.getAccounts();
-        final transactions = await api.getTransactions();
-        final currency = await api.getPrimaryCurrency();
         final DashboardPeriod period;
         try {
           period = _dashboardPeriod(args['period'] as String?);
         } on ArgumentError catch (e) {
           return _badInput('$e');
         }
+        final accounts = await api.getAccounts();
+        final currency = await api.getPrimaryCurrency();
         final range = resolveDashboardDateRange(period: period);
         final comparison = previousDashboardPeriodRange(period: period);
+        // Read back as far as the period and the one it is compared with. The
+        // default is a year, which left last year at a fraction of itself.
+        final transactions = await api.getTransactions(
+          start: comparison?.start ?? range.start ?? kFireflyLedgerStart,
+        );
         final label = (args['period_label'] as String?) ?? period.name;
         final kpis = computeDashboardKpis(
           accounts: accounts,
@@ -6803,11 +6920,16 @@ List<McpTool> buildTools({
 
         final api = service();
         final ledger = await api.getTransactions(start: kFireflyLedgerStart);
+        final now = DateTime.now();
         final attention = dashboardAttention(
           transactions: ledger,
           piggyBanks: await api.getPiggyBanks(),
-          budgets: await api.getBudgets(),
-          reference: DateTime.now(),
+          // Without a window Firefly says nothing about what was spent.
+          budgets: await api.getBudgets(
+            start: DateTime(now.year, now.month),
+            end: DateTime(now.year, now.month + 1),
+          ),
+          reference: now,
           topUps: [
             for (final forecast in await cashForecastsAhead(
               api,
@@ -7093,8 +7215,10 @@ McpTool _guarded(McpTool tool, FireflyTarget target) => McpTool(
   inputSchema: tool.inputSchema,
   writes: tool.writes,
   run: (args) async {
+    final declared = _asDeclared(args, tool.inputSchema);
+    if (declared.error case final error?) return _badInput(error);
     try {
-      return await tool.run(args);
+      return await tool.run(declared.args);
     } on FireflyNotConnectedException catch (error) {
       return _notConnected(error);
     } on FireflyApiException catch (error) {
@@ -7102,7 +7226,9 @@ McpTool _guarded(McpTool tool, FireflyTarget target) => McpTool(
       // Only the transport knows the difference between a server that never
       // answered and one that answered by refusing, so both flags are read
       // rather than inferred from a missing status.
-      if (error.unreachable) return _unreachable(error, url);
+      if (error.unreachable) {
+        return _unreachable(error, url, wrote: tool.writes);
+      }
       if (error.statusCode == 401 || error.statusCode == 403) {
         return _unauthorized(error, url);
       }

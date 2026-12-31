@@ -22,6 +22,7 @@ Future<bool?> showPiggyBankFormDialog({
 }) {
   return showDialog<bool>(
     context: context,
+    barrierDismissible: false,
     builder: (ctx) => _PiggyBankFormDialog(piggyBank: piggyBank),
   ).then((saved) {
     if (saved == true) {

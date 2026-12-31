@@ -1269,6 +1269,12 @@ void main() {
 
       final budgets = await container.read(budgetsProvider.future);
       expect(budgets.single.name, 'Food');
+      // Firefly says what was spent only for a window it is given.
+      final now = DateTime.now();
+      expect(fake.budgetWindow, (
+        DateTime(now.year, now.month),
+        DateTime(now.year, now.month + 1),
+      ));
     });
 
     test('categoriesProvider and tagsProvider return values', () async {

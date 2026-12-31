@@ -104,7 +104,7 @@ int _fixedDays(String period) => switch (period.toUpperCase()) {
 List<AccountBalancePoint> buildAccountBalanceSeries({
   required double openingBalance,
   required Iterable<Transaction> transactions,
-  required String accountName,
+  required String accountId,
   required List<DateTime> bucketEnds,
   int decimals = defaultCurrencyDecimals,
 }) {
@@ -121,7 +121,7 @@ List<AccountBalancePoint> buildAccountBalanceSeries({
     var earned = 0.0;
     var spent = 0.0;
     while (index < ordered.length && !ordered[index].date.isAfter(closesAt)) {
-      final effect = signedAmountForAccount(ordered[index], accountName);
+      final effect = signedAmountForAccountById(ordered[index], accountId);
       if (effect >= 0) {
         earned += effect;
       } else {

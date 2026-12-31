@@ -784,6 +784,22 @@ void main() {
       expect('${result['error']}', contains('reconciled'));
     });
 
+    test('a currency that did not change', () async {
+      final recorder = _Recorder();
+      final client = recorder.client(
+        transaction: transactionItem(),
+        onWrite: () => transactionEnvelope(transactionItem()),
+      );
+
+      final result = await _tool(
+        'update_transaction',
+        client,
+      ).run({'transaction_id': '1', 'currency_code': 'CHF'});
+
+      expect(result['code'], 'not_applied');
+      expect('${result['error']}', contains('currency_code'));
+    });
+
     test('a date the server put somewhere else', () async {
       // The day is compared as a calendar date, so this is the check that
       // would have caught sixty rows landing twenty-four hours early.

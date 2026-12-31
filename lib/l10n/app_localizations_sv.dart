@@ -4489,14 +4489,14 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get enableAppUsersDescription =>
-      'Add password-protected profiles for the people who use this app. Everyone still shares the same Firefly III data.';
+      'Lägg till personer i hushållet som använder appen och äger delar av konton. Alla delar samma data i Firefly III.';
 
   @override
   String get createAdmin => 'Skapa administratörskonto';
 
   @override
   String get createAdminDescription =>
-      'You will be the first admin. You can add more accounts afterwards.';
+      'Den första personen blir administratör. Du kan lägga till fler personer efteråt.';
 
   @override
   String get addUser => 'Lägg till användare';
@@ -4521,7 +4521,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get roleAdminDescription =>
-      'Full access, including Firefly settings and user management.';
+      'Full åtkomst, även till Firefly-inställningar och hantering av personer.';
 
   @override
   String get roleUserDescription =>
@@ -4535,10 +4535,10 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get requireLoginDescription =>
-      'When off, signed-in users stay signed in between launches.';
+      'När detta är på kräver varje start ett lösenord (eller biometri), liksom 15 minuter utan användning. Alla personer måste ha ett lösenord innan det kan slås på.';
 
   @override
-  String get switchUser => 'Switch user';
+  String get switchUser => 'Byt person';
 
   @override
   String get selectUserSubtitle =>
@@ -4668,7 +4668,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String deleteUserConfirmMessage(String username) {
-    return 'This removes $username\'s app profile. Their Firefly III data is not affected.';
+    return 'Detta tar bort $username och personens andelar i konton. Data i Firefly III påverkas inte.';
   }
 
   @override
@@ -7340,5 +7340,10 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String householdSplitOtherCurrency(int count) {
     return 'Ej medräknade, eftersom de är i en annan valuta: $count';
+  }
+
+  @override
+  String moreTransactions(int count) {
+    return '…och $count till';
   }
 }

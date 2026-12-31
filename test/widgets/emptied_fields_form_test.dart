@@ -74,6 +74,7 @@ class _Writes extends FakeFireflyService {
     double? virtualBalance,
     double? interest,
     String? interestPeriod,
+    DateTime? monthlyPaymentDate,
   }) async => sent['payee'] = notes;
 
   @override
@@ -330,5 +331,17 @@ void main() {
     await _save(tester);
     expect(find.textContaining('Firefly III cannot empty'), findsOneWidget);
     expect(api.sent, isEmpty);
+  });
+
+  testWidgets('a tap beside a form keeps what was typed', (tester) async {
+    await _open(
+      tester,
+      (context, ref) => showCategoryFormDialog(context: context, ref: ref),
+    );
+    await tester.enterText(find.byType(TextField).first, 'Holidays');
+    await tester.tapAt(const Offset(4, 4));
+    await settleIgnoringOverflow(tester);
+
+    expect(find.text('Holidays'), findsOneWidget);
   });
 }

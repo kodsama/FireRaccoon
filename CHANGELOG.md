@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- With "Require login" on, FireRaccoon locks itself after 15 minutes without use,
+  on every platform.
 - A FireRaccoon server answers agents itself at `/mcp`, so people who only use it
   in a browser can connect one too. Settings under MCP shows the address.
 - Server: only an admin or whoever took a backup can delete it or write over it.
@@ -63,6 +65,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A tap beside a form threw away everything typed into it.
+- More showed zeros where a list had not loaded, "and N more" was English in every
+  language, and several icon buttons had no name for a screen reader.
+- MCP: copying or editing a split transaction dropped new accounts and currency and
+  said done. What cannot be applied is refused, as are splits that do not add up
+  to the amount and arguments of the wrong kind.
+- MCP: `store_reconciliation` sent twice wrote a second correction and payback.
+- MCP: figures and balances that reach back over a year were read from the last
+  year only, `end_date` alone gave nothing for older dates, and the day a clock
+  changes was left out. `get_budget_limits` also returned the next month.
+- MCP: a change that got no answer says it may have been stored, a restore that
+  failed partly says so, and rewriting future rows keeps their notes.
+- Backups hold the corrections a reconciliation wrote, and restoring from one that
+  does not leaves them alone. Credit cards could not be created or restored,
+  because Firefly asks for a payment date that was not sent.
+- Budget suggestions left out what was spent on the last day of each month.
+- Budgets on the dashboard always showed nothing spent.
+- Forecasts counted only the first line of a split payment, took two equal
+  payments on one day for one, ignored "skip" on subscriptions and on rules such
+  as every other second Monday, and added a transfer to an account in another
+  currency at the amount sent rather than the one received.
+- A deposit paid in another currency was counted at the foreign amount.
+- The monthly review and the debt plan read a split transaction as its first line,
+  and month-end balances took off transactions that lie ahead.
+- Server: undo history is kept for each person. It was shared, so one person could
+  undo what another had done, and an agent key could write over it. A history too
+  long for the server loses its oldest entries instead of not being saved.
+- Server: somebody sending a sign-in slowly, or many behind one proxy, could keep
+  everybody else from signing in.
+- The example compose files shipped a storage password the server refuses, so a
+  first start never came up. It is empty now, and the app asks for one.
+- Six texts about people and signing in were still in English in every other
+  language, and out of date. In Chinese, the forecast did not say its margin or
+  the date an account runs short.
 - A typed `1,000` was saved as 1, and `1.500` as 1.5. An amount that can be read two ways is now
   refused, and `1,234.56` and `1.234,56` are both understood.
 - Undo could lose what it was meant to keep: a history that failed to load was
@@ -227,6 +263,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- Server: a slash written as `%2F` could get a request past the rule on which
+  paths a person may use. Seven settings routes no app has called are gone.
 - Server: creating the encrypted store from the browser now takes the setup code
   the server prints in its log. Before, whoever reached a new server first could
   choose its password and become its admin. A new store is refused while

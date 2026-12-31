@@ -672,7 +672,7 @@ void main() {
       ('GET', '/api/state/backup-secrets', null),
       ('PUT', '/api/state/firefly', {'url': 'https://x.test'}),
       ('PUT', '/api/state/people', {'people': <Object?>[]}),
-      ('PUT', '/api/state/classifications', {'a': 'b'}),
+      ('PUT', '/api/state/undo', {'entries': <Object?>[]}),
     ];
 
     for (final (method, path, body) in sensitive) {

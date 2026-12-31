@@ -152,6 +152,7 @@ void showAddEditPersonDialog(
 
   showDialog<void>(
     context: context,
+    barrierDismissible: false,
     builder: (ctx) => StatefulBuilder(
       builder: (context, setState) {
         Future<void> save() async {

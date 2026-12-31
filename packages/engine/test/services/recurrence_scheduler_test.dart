@@ -623,4 +623,38 @@ void main() {
       expect(dates.last, DateTime(2026, 3, 30));
     });
   });
+
+  test('a bill left out every other time is left out of the forecast', () {
+    for (final (frequency, months) in [
+      (BillRepeatFrequency.monthly, 2),
+      (BillRepeatFrequency.quarterly, 6),
+      (BillRepeatFrequency.halfYear, 12),
+      (BillRepeatFrequency.yearly, 24),
+    ]) {
+      expect(
+        expandBillOccurrences(
+          bill: _bill(frequency: frequency, skip: 1),
+          rangeStart: DateTime(2026),
+          rangeEnd: DateTime(2030),
+        ).take(2),
+        [DateTime(2026, 1, 15), DateTime(2026, 1 + months, 15)],
+        reason: frequency.name,
+      );
+    }
+  });
+
+  test('a rule on every other second Monday skips the one between', () {
+    expect(
+      expandRecurrenceOccurrences(
+        recurrence: _recurrence(
+          type: RecurrenceRepetitionType.ndom,
+          moment: '2,1',
+          skip: 1,
+        ),
+        rangeStart: DateTime(2026),
+        rangeEnd: DateTime(2026, 5),
+      ),
+      [DateTime(2026, 1, 12), DateTime(2026, 3, 9)],
+    );
+  });
 }

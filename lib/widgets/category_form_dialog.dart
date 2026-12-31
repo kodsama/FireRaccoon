@@ -17,6 +17,7 @@ Future<bool?> showCategoryFormDialog({
 }) {
   return showDialog<bool>(
     context: context,
+    barrierDismissible: false,
     builder: (ctx) =>
         _CategoryFormDialog(category: category, initialName: initialName),
   ).then((created) {

@@ -437,7 +437,7 @@
   "prognosisDebtWarning": "预计负债可能增加",
   "openPrognosis": "打开预后",
   "prognosisMarginLabel": "安全边际",
-  "prognosisMarginDetail": "在预测余额中保留的缓冲金额。",
+  "prognosisMarginDetail": "金额不确定性 ±{percent}%",
   "@prognosisMarginDetail": {
     "placeholders": {
       "percent": {
@@ -502,7 +502,7 @@
     }
   },
   "prognosisChangeSources": "更改包含的项目",
-  "prognosisNegativeOn": "负余额日期",
+  "prognosisNegativeOn": "{date} 转为负数",
   "@prognosisNegativeOn": {
     "placeholders": {
       "date": {
@@ -2188,9 +2188,9 @@
   "missingAccounts": "请同时选择来源账户和目标账户。",
   "appUsers": "应用用户",
   "enableAppUsers": "启用应用用户",
-  "enableAppUsersDescription": "Add password-protected profiles for the people who use this app. Everyone still shares the same Firefly III data.",
+  "enableAppUsersDescription": "添加使用此应用并拥有账户份额的家庭成员。所有人仍共用同一份 Firefly III 数据。",
   "createAdmin": "创建管理员账户",
-  "createAdminDescription": "You will be the first admin. You can add more accounts afterwards.",
+  "createAdminDescription": "第一个人将成为管理员。之后可以添加更多人。",
   "addUser": "添加用户",
   "editUser": "编辑用户",
   "deleteUser": "删除用户",
@@ -2198,12 +2198,12 @@
   "roleAdmin": "管理员",
   "roleUser": "用户",
   "roleViewer": "查看者",
-  "roleAdminDescription": "Full access, including Firefly settings and user management.",
+  "roleAdminDescription": "完全访问权限，包括 Firefly 设置和人员管理。",
   "roleUserDescription": "可以添加和编辑财务数据。",
   "roleViewerDescription": "仅可查看。",
   "requireLogin": "每次启动都需要登录",
-  "requireLoginDescription": "When off, signed-in users stay signed in between launches.",
-  "switchUser": "Switch user",
+  "requireLoginDescription": "开启后，每次启动以及 15 分钟未使用后都需要密码（或生物识别）。开启前，每个人都必须已设置密码。",
+  "switchUser": "切换成员",
   "selectUserSubtitle": "选择要使用的个人资料。设有密码的人需要先输入密码。",
   "enterPersonPassword": "{name} 的密码",
   "assignPerson": "关联的人",
@@ -2250,7 +2250,7 @@
   "passwordChanged": "密码已更新。",
   "passwordCleared": "密码已移除。",
   "deleteUserConfirmTitle": "删除用户",
-  "deleteUserConfirmMessage": "This removes {username}'s app profile. Their Firefly III data is not affected.",
+  "deleteUserConfirmMessage": "这将移除 {username} 及其账户份额。Firefly III 数据不受影响。",
   "@deleteUserConfirmMessage": {
     "placeholders": {
       "username": {
@@ -3850,6 +3850,14 @@
   },
   "householdSplitOtherCurrency": "因使用其他货币而未计入：{count}",
   "@householdSplitOtherCurrency": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreTransactions": "…还有 {count} 笔",
+  "@moreTransactions": {
     "placeholders": {
       "count": {
         "type": "int"

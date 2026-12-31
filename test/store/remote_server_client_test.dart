@@ -81,11 +81,8 @@ void main() {
       timeout: const Duration(milliseconds: 10),
     );
 
-    await client.putUndo({'entries': 'x' * 60000});
-    await expectLater(
-      client.putUndo(const {}),
-      throwsA(isA<TimeoutException>()),
-    );
+    await client.putUndo('{"entries":"${'x' * 60000}"}');
+    await expectLater(client.putUndo('{}'), throwsA(isA<TimeoutException>()));
   });
 
   test('a server that never answers is given up on', () async {

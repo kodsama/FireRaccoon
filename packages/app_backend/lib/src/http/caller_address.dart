@@ -16,6 +16,26 @@ String callerAddress({
   return InternetAddress.tryParse(last)?.address ?? peer;
 }
 
+const _privateRanges = [
+  '10.0.0.0/8',
+  '127.0.0.0/8',
+  '169.254.0.0/16',
+  '172.16.0.0/12',
+  '192.168.0.0/16',
+];
+
+/// Whether [address] is on this machine or its own network. One that cannot be
+/// read counts as such: it is not known to come from outside.
+bool isPrivateAddress(String address) {
+  if (_ipv4(address) != null) {
+    return _privateRanges.any((range) => _covers(range, address));
+  }
+  final parsed = InternetAddress.tryParse(address);
+  if (parsed == null || parsed.isLoopback || parsed.isLinkLocal) return true;
+  // fc00::/7, the private range of IPv6.
+  return parsed.rawAddress.first & 0xfe == 0xfc;
+}
+
 /// Whether [range], an address or an IPv4 range, holds [address].
 bool _covers(String range, String address) {
   final [network, ...prefix] = range.split('/');
