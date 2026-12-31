@@ -126,7 +126,7 @@ class McpSettingsSection extends ConsumerWidget {
     } on Object catch (error, stackTrace) {
       _log.severe('Issuing MCP agent key failed', error, stackTrace);
       if (!context.mounted) return;
-      showErrorToast(context, '$error');
+      showErrorToast(context, readableError(error));
       return;
     }
     if (!context.mounted) return;
@@ -146,7 +146,7 @@ class McpSettingsSection extends ConsumerWidget {
     } on Object catch (error, stackTrace) {
       _log.severe('Revealing MCP agent key failed', error, stackTrace);
       if (!context.mounted) return;
-      showErrorToast(context, '$error');
+      showErrorToast(context, readableError(error));
       return;
     }
     if (!context.mounted) return;
@@ -277,7 +277,7 @@ class McpSettingsSection extends ConsumerWidget {
     } on Object catch (error, stackTrace) {
       _log.severe('Forgetting MCP agent key failed', error, stackTrace);
       if (!context.mounted) return;
-      showErrorToast(context, '$error');
+      showErrorToast(context, readableError(error));
     }
   }
 
@@ -311,7 +311,7 @@ class McpSettingsSection extends ConsumerWidget {
     } on Object catch (error, stackTrace) {
       _log.severe('Revoking MCP agent key failed', error, stackTrace);
       if (!context.mounted) return;
-      showErrorToast(context, '$error');
+      showErrorToast(context, readableError(error));
     }
   }
 }
@@ -516,7 +516,7 @@ Future<void> _showConnection(
         stackTrace,
       );
       if (!context.mounted) return;
-      showErrorToast(context, '$error');
+      showErrorToast(context, readableError(error));
       return;
     }
     if (!context.mounted) return;

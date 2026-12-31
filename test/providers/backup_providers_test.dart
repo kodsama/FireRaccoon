@@ -8,6 +8,8 @@ import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:fireraccoon_mcp/fireraccoon_mcp.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:fireraccoon/providers/theme_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_secure_storage/test/test_flutter_secure_storage_platform.dart';
@@ -54,6 +56,7 @@ ProviderContainer _container({
 }) {
   final container = ProviderContainer(
     overrides: [
+      sharedPreferencesProvider.overrideWithValue(testPrefs),
       apiServiceProvider.overrideWithValue(api ?? FakeFireflyService()),
       backupsDirectoryProvider.overrideWithValue(directory),
       if (store != null) backupStoreProvider.overrideWithValue(store),
@@ -65,7 +68,14 @@ ProviderContainer _container({
   return container;
 }
 
+late SharedPreferences testPrefs;
+
 void main() {
+  setUpAll(() async {
+    SharedPreferences.setMockInitialValues({});
+    testPrefs = await SharedPreferences.getInstance();
+  });
+
   group('where backups are kept', () {
     test('local mode writes files once a directory is known', () {
       final container = _container(directory: '/tmp/fireraccoon-test-backups');
@@ -97,6 +107,7 @@ void main() {
       );
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           apiServiceProvider.overrideWithValue(FakeFireflyService()),
           backupsDirectoryProvider.overrideWithValue(null),
           deploymentConfigProvider.overrideWithValue(
@@ -128,6 +139,7 @@ void main() {
     test('no Firefly connection means nothing to back up', () {
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           apiServiceProvider.overrideWithValue(null),
           backupsDirectoryProvider.overrideWithValue('/tmp/x'),
         ],
@@ -288,6 +300,7 @@ void main() {
       // Nor can one with no Firefly connection to write the rows back to.
       final disconnected = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           apiServiceProvider.overrideWithValue(null),
           backupsDirectoryProvider.overrideWithValue(null),
           backupStoreProvider.overrideWithValue(_MemoryBackupStore()),
@@ -301,7 +314,11 @@ void main() {
               const RestorePlan(steps: [], unrestorable: []),
               backupId: 'b1',
             ),
-        throwsA(isA<StateError>()),
+        throwsA(isA<FireflyNotConnectedException>()),
+      );
+      await expectLater(
+        disconnected.read(backupsProvider.notifier).verify('b1'),
+        throwsStateError,
       );
 
       // Neither can a deployment with nowhere to keep backups at all.

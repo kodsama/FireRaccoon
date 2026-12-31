@@ -16,7 +16,7 @@ void main() {
       // Pins the balance-check UI parser: a later refactor must not move that
       // field onto the bank grammar, where 1,234 is undecidable.
       expect(parseBalanceAmount('1.234'), 1.234);
-      expect(parseBalanceAmount('1,234'), 1.234);
+      expect(parseBalanceAmount('1,234'), isNull);
     });
   });
 
@@ -230,5 +230,31 @@ void main() {
         AmountGrammar.dotDecimal,
       );
     });
+  });
+
+  test('a typed amount that reads two ways is refused, the rest is not', () {
+    for (final text in [
+      '1,000',
+      '-12,500',
+      '100.000',
+      '1.500',
+      '1.234.5',
+      'x',
+    ]) {
+      expect(parseBalanceAmount(text), isNull, reason: text);
+    }
+    for (final (text, value) in [
+      ('1,5', 1.5),
+      ('0,125', 0.125),
+      ('1.234', 1.234),
+      ('1234,567', 1234.567),
+      ('1,234.56', 1234.56),
+      ('1.234,56', 1234.56),
+      ('1,000,000', 1000000.0),
+      ('1 000,50', 1000.5),
+      ('-.5', -0.5),
+    ]) {
+      expect(parseBalanceAmount(text), value, reason: text);
+    }
   });
 }

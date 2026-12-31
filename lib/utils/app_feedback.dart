@@ -84,11 +84,14 @@ bool refuseUnreadableAmounts(
 /// The message to put in front of somebody, for [error].
 ///
 /// A refusal from Firefly already says which field it objected to, and saying
-/// it plainly beats an exception's own rendering wrapped around it.
-String readableError(Object error) {
-  if (error is FireflyApiException) return error.message;
-  return '$error';
-}
+/// it plainly beats an exception's own rendering wrapped around it. The same
+/// goes for what the app says itself, which Dart prefixes with "Bad state".
+String readableError(Object error) => switch (error) {
+  FireflyApiException(:final message) ||
+  StateError(:final message) ||
+  FormatException(:final message) => message,
+  _ => '$error'.replaceFirst(RegExp('^Exception: '), ''),
+};
 
 void _show(BuildContext context, String message, {required bool isError}) {
   final overlay = Overlay.maybeOf(context, rootOverlay: true);

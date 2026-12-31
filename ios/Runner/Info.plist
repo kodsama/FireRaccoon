@@ -93,6 +93,8 @@
 	</array>
 	<key>NSFaceIDUsageDescription</key>
 	<string>FireRaccoon uses Face ID to unlock your app profile.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>FireRaccoon connects to your Firefly III server, which may be on your home network.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>FireRaccoon reads the photo you pick to use as your profile picture.</string>
 	<key>UILaunchStoryboardName</key>

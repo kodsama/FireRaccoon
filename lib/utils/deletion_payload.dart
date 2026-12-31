@@ -72,14 +72,28 @@ Future<Map<String, Object?>> accountDeletionPayload(
 ) async {
   final capture = await captureAccount(service, accountId);
   final account = capture.accounts.single;
+  final files = await _files(service, capture.attachments);
+  final kept = files['files'] as Map? ?? const {};
   final rows = base64Encode(
-    GZipEncoder().encode(utf8.encode(jsonEncode(capture.toJson()))),
+    GZipEncoder().encode(
+      utf8.encode(
+        jsonEncode({
+          ...capture.toJson(),
+          // One without its file would be refused on every try.
+          'attachments': [
+            for (final file in capture.attachments)
+              if (kept.containsKey(file.id)) file.toRow(),
+          ],
+          'recurrences': _namedLines(capture),
+        }),
+      ),
+    ),
   );
   final counts = {
     'transactions': capture.transactions.length,
     'recurrences': capture.recurrences.length,
     'piggyBanks': capture.piggyBanks.length,
-    'attachments': capture.attachments.length,
+    'attachments': kept.length,
   }..removeWhere((_, count) => count == 0);
   return {
     'name': account.name,
@@ -90,10 +104,31 @@ Future<Map<String, Object?>> accountDeletionPayload(
     else ...{
       ...counts,
       'rows': rows,
-      ...await _files(service, capture.attachments),
+      ...files,
     },
   };
 }
+
+/// The repeating transactions of [capture] with the ids of their lines, which a
+/// backup leaves out and an edit in the history names.
+List<Object?> _namedLines(FireflyDataExport capture) => [
+  for (final (index, row) in (capture.toJson()['recurrences'] as List).indexed)
+    {
+      ...row as Map<String, Object?>,
+      'transactions': [
+        for (final (at, line) in (row['transactions']! as List).indexed)
+          {
+            ...line as Map<String, Object?>,
+            'id': capture.recurrences[index].transactions[at].id,
+          },
+      ],
+    },
+];
+
+/// The files [payload] could not keep, by name.
+List<String> filesLeftOut(Map<String, Object?> payload) => [
+  for (final name in payload['filesLeftOut'] as List? ?? const []) '$name',
+];
 
 /// Puts back what [accountDeletionPayload] kept, or what an earlier try left.
 Future<AccountComeback> restoreDeletedAccount(
@@ -121,7 +156,8 @@ Map<String, Map<String, String>> payloadRemap(Map<String, Object?> payload) => {
 };
 
 /// Drops what the oldest of [payloads] kept once together they hold more than
-/// [limit]. Those deletions can still be undone, without what went along.
+/// [limit]. Those deletions can still be undone, without what went along, and
+/// say so.
 ///
 /// Given newest first. Answers the ones to replace, by index.
 Map<int, Map<String, Object?>> withoutHeavyPayloads(
@@ -140,9 +176,17 @@ Map<int, Map<String, Object?>> withoutHeavyPayloads(
     if (weight == 0) continue;
     held += weight;
     if (held <= limit) continue;
+    final names = [
+      ...filesLeftOut(payload),
+      for (final row in payload['fileRows'] as List? ?? const [])
+        if (row is Map) '${row['name']}',
+    ];
     lighter[index] = {
       for (final MapEntry(:key, :value) in payload.entries)
         if (!kHiddenPayloadKeys.contains(key)) key: value,
+      // What undoing it then has to say.
+      if (payload['rows'] != null) 'rowsLeftOut': payload['transactions'] ?? 0,
+      if (names.isNotEmpty) 'filesLeftOut': names,
     };
   }
   return lighter;
@@ -156,11 +200,19 @@ Future<Map<String, Object?>> _files(
   final leftOut = <String>[];
   var room = kDeletionPayloadLimit;
   for (final attachment in attachments) {
-    if (attachment.size > room) {
+    // Firefly has nothing to hand out for one that was never uploaded.
+    if (attachment.size == 0 || attachment.size > room) {
       leftOut.add(attachment.filename);
       continue;
     }
-    final bytes = await service.downloadAttachment(attachment.id);
+    final List<int> bytes;
+    try {
+      bytes = await service.downloadAttachment(attachment.id);
+    } on FireflyApiException {
+      // Its file is gone from the server, which is no reason to keep the row.
+      leftOut.add(attachment.filename);
+      continue;
+    }
     room -= bytes.length;
     files[attachment.id] = base64Encode(bytes);
   }

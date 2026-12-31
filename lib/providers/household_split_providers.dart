@@ -9,22 +9,28 @@ import 'people_providers.dart';
 
 typedef HouseholdMonth = ({int year, int month});
 
+/// The whole ledger, since a debt does not lapse. The last year alone forgot an
+/// expense once it was old enough, and kept the payment that settled it.
+final DateWindowKey householdWindow = (start: kFireflyLedgerStart, end: null);
+
 /// The household split for [month], as seen by the signed-in person.
-final householdSplitProvider = Provider.family<HouseholdSplit, HouseholdMonth>((
-  ref,
-  month,
-) {
-  final people = ref.watch(peopleProvider);
-  final transactions =
-      ref.watch(transactionsProvider).asData?.value ?? const <Transaction>[];
-  return householdSplitFor(
-    transactions: transactions,
-    config: people.config,
-    year: month.year,
-    month: month.month,
-    viewerId: people.loggedInPersonId,
-  );
-});
+final householdSplitProvider = Provider.autoDispose
+    .family<AsyncValue<HouseholdSplit>, HouseholdMonth>((ref, month) {
+      final people = ref.watch(peopleProvider);
+      final currency = ref.watch(primaryCurrencyProvider).asData?.value.code;
+      return ref
+          .watch(rangedTransactionsProvider(householdWindow))
+          .whenData(
+            (transactions) => householdSplitFor(
+              transactions: transactions,
+              config: people.config,
+              year: month.year,
+              month: month.month,
+              viewerId: people.loggedInPersonId,
+              currencyCode: currency,
+            ),
+          );
+    });
 
 /// Books [transfer] as a settlement dated now. Null when either person holds
 /// no asset account to move the money through.

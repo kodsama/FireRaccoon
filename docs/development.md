@@ -80,7 +80,7 @@ from `dev` tip alone — see [Deployment](deployment.md#github-releases-01-100-)
 | `lint-and-test` | Format, analyze, `flutter test` |
 | `build-desktop` | macOS, Windows, Linux release builds |
 | `build-mobile` | Android APK, iOS (no codesign) |
-| `build-web` | `flutter build web --release` |
+| `build-web` | `flutter build web --release --csp --no-web-resources-cdn` |
 
 Flutter version is pinned with `FLUTTER_VERSION: 3.44.3` in the workflow env block.
 
@@ -90,7 +90,7 @@ Flutter version is pinned with `FLUTTER_VERSION: 3.44.3` in the workflow env blo
 flutter devices                    # List run targets
 flutter run -d chrome              # Web dev
 flutter run -d macos               # Desktop dev
-flutter build web --release        # Production web (static assets only)
+flutter build web --release --csp --no-web-resources-cdn  # Production web (static assets only)
 docker compose up --build          # Full local stack
 docker compose up -d --build --force-recreate fireraccoon
 # ^ Rebuild after lib/ changes. Compose serves the baked image, not ./build/web.

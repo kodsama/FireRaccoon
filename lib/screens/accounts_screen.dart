@@ -54,7 +54,8 @@ class AccountsScreen extends ConsumerWidget {
       body: accountsAsync.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, st) => Center(child: Text(l10n.errorGeneric(e.toString()))),
+        error: (e, st) =>
+            Center(child: Text(l10n.errorGeneric(readableError(e)))),
         data: (_) {
           final accounts = effectiveAccounts;
 
@@ -386,13 +387,14 @@ class AccountsScreen extends ConsumerWidget {
     if (!confirmed || !context.mounted) return;
 
     try {
-      await deleteAccountWithUndo(
+      final deleted = await deleteAccountWithUndo(
         ref.container,
         account,
         title: ref.container.l10n.undoActionTypeAccountDelete,
         details: ref.container.l10n.historyDetailAccountDeleted(account.name),
+        accept: askToLose(context),
       );
-      if (context.mounted) {
+      if (deleted && context.mounted) {
         showInfoToast(context, l10n.accountDeleted(account.name));
       }
     } catch (e) {

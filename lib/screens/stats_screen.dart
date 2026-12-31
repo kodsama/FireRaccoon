@@ -10,6 +10,7 @@ import '../l10n/l10n_extensions.dart';
 import '../providers/data_providers.dart';
 import '../providers/main_accounts_provider.dart';
 import '../providers/selected_period_provider.dart';
+import '../utils/app_feedback.dart';
 import '../widgets/period_selector.dart';
 import '../providers/people_providers.dart';
 import '../providers/stats_layout_provider.dart';
@@ -197,7 +198,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
               loading: () => const LoadingBody(),
               error: (e, st) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: 24),
-                child: Text(l10n.errorGeneric(e.toString())),
+                child: Text(l10n.errorGeneric(readableError(e))),
               ),
               data: (breakdown) => overTime || monthly
                   ? _StatsOverTimeBody(

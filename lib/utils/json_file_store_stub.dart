@@ -8,4 +8,6 @@ Future<String?> jsonStoreRead(String path) async => null;
 
 Future<void> jsonStoreWrite(String path, String contents) async {}
 
+Future<void> jsonStoreRename(String path, String to) async {}
+
 Future<void> jsonStoreWriteBytes(String path, List<int> bytes) async {}

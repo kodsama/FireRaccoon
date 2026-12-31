@@ -14,6 +14,9 @@ import '../helpers/localized_test_app.dart';
 import '../helpers/mock_firefly_service.dart';
 
 class _MemoryStore implements UndoHistoryStore {
+  @override
+  Future<void> setAside() async {}
+
   String? _raw;
 
   @override

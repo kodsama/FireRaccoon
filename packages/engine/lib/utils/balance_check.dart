@@ -1,3 +1,6 @@
+import 'bank_amount.dart';
+import 'money.dart';
+
 /// Result of comparing a user-entered statement balance to the ledger balance.
 sealed class BalanceCheckResult {
   const BalanceCheckResult();
@@ -71,13 +74,29 @@ class BalanceCheckMismatch extends BalanceCheckResult {
   bool get isMatch => false;
 }
 
-/// Parses a free-form amount string (supports comma or dot decimals).
+/// `1,000`, a thousand to one person and one to another.
+///
+/// With a dot only when it ends in a zero. [amountText] fills a field with
+/// `1.234` for a currency of three decimals, and never with a zero at the end.
+final _eitherWay = RegExp(r'^[-+]?[1-9]\d{0,2}(,\d{3}|\.\d\d0)$');
+
+final _separator = RegExp('[.,]');
+
+/// Parses a typed amount, with a comma or a dot for the decimals.
+///
+/// Null for one that can be read two ways. Taken as decimals, a typed `1,000`
+/// was saved as 1.
 double? parseBalanceAmount(String? text) {
   if (text == null) return null;
-  final trimmed = text.trim();
-  if (trimmed.isEmpty) return null;
-  final normalized = trimmed.replaceAll(RegExp(r'\s'), '').replaceAll(',', '.');
-  return double.tryParse(normalized);
+  final compact = text.replaceAll(RegExp(r'\s'), '');
+  if (compact.isEmpty || _eitherWay.hasMatch(compact)) return null;
+  if (_separator.allMatches(compact).length > 1) {
+    return switch (parseBankAmount(compact)) {
+      BankAmountValue(:final value) => value,
+      _ => null,
+    };
+  }
+  return double.tryParse(compact.replaceAll(',', '.'));
 }
 
 /// Compares [enteredText] against [expected], using [tolerance] for equality.

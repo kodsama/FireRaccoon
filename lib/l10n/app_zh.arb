@@ -3799,5 +3799,61 @@
   "mcpKeyIssuedBodyServer": "将此密钥作为 Bearer 令牌发送给服务器。下方的连接信息中已填好。之后可从此列表再次查看。",
   "mcpServerHint": "此服务器会直接响应代理，因此在浏览器中也能使用。",
   "undoPartlyRestored": "账户已恢复，但随之删除的条目中仍有 {count} 条未恢复。请在历史记录中还原此条目以重试。Firefly III 的回复：{error}",
-  "undoFilesNotRestored": "交易已恢复，但其中 {count} 个附件被拒绝。Firefly III 的回复：{error}"
+  "undoFilesNotRestored": "交易已恢复，但其中 {count} 个附件被拒绝。Firefly III 的回复：{error}",
+  "nameAlreadyExists": "“{name}”已存在。",
+  "couldNotSave": "无法保存：{error}",
+  "editCategory": "编辑分类",
+  "editTag": "编辑标签",
+  "linkDialogHint": "为匹配的交易自动分配预算、分类或标签。",
+  "sideMenuNewContainer": "新建容器",
+  "passwordNeededForLogin": "要求使用密码登录时，无法移除密码。",
+  "passwordNotSavedByServer": "服务器未保存新密码。",
+  "serverNotConnected": "未连接到 FireRaccoon 服务器。",
+  "agentKeyNotYours": "只有所有者或管理员才能更改此密钥。",
+  "agentKeySignInFirst": "请先登录再创建代理密钥。",
+  "backupsUnavailable": "备份需要连接到 Firefly III，并需要存放位置。",
+  "backupNothingToRestore": "此备份中没有可恢复的内容。",
+  "accountNotFound": "未找到账户“{name}”。",
+  "settingsPassphraseWrong": "密码短语错误，或文件已损坏。",
+  "settingsFileNotReadable": "这不是此版本 FireRaccoon 能读取的设置文件。",
+  "undoLinesChanged": "未还原：此处之后添加或删除过行，还原会一并撤销这些更改。",
+  "serverSetupCode": "设置代码",
+  "serverSetupCodeHint": "服务器启动时会将其写入日志（docker logs fireraccoon）。",
+  "undoNotConnected": "未连接到 Firefly III。",
+  "undoOnlyTheAccount": "账户已恢复，但其交易数量过多无法保留，因此未恢复。",
+  "deletionLosesTitle": "并非全部都能恢复",
+  "credentialsNotSaved": "已连接，但此设备拒绝保存连接信息。下次需要重新输入。",
+  "loginPasswordsUnread": "无法从此设备读取密码。请解锁钥匙串后重试。",
+  "undoFilesNotKept": "以下文件过大无法保留，未恢复：{names}",
+  "@undoFilesNotKept": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionLosesFiles": "历史记录无法保留这些文件，它们将永久丢失：{names}。仍要删除吗？",
+  "@deletionLosesFiles": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionLosesRows": "此账户内容过多，无法全部保留。历史记录可以恢复账户，但其 {count} 笔交易将永久丢失。仍要删除吗？",
+  "@deletionLosesRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "householdSplitOtherCurrency": "因使用其他货币而未计入：{count}",
+  "@householdSplitOtherCurrency": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

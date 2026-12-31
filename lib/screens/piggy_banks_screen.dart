@@ -67,7 +67,8 @@ class _PiggyBanksScreenState extends ConsumerState<PiggyBanksScreen> {
       body: piggyBanksAsync.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, st) => Center(child: Text(l10n.errorGeneric(e.toString()))),
+        error: (e, st) =>
+            Center(child: Text(l10n.errorGeneric(readableError(e)))),
         data: (piggyBanks) {
           final filtered = piggyBanks
               .where(

@@ -240,6 +240,15 @@ Future<RestoreStep?> _survivor(
     if (error.statusCode == 404) return null;
     rethrow;
   }
+  // An earlier try can have written the lines and failed after that. Added once
+  // more, the same money would be in the ledger twice.
+  final liveIds = {for (final leg in live.resolvedSplits()) leg.journalId};
+  final back = {
+    for (final leg in legs.where(lost))
+      if (remapped['journals']?['${(leg as Map)['journal_id']}'] case final now?
+          when liveIds.contains(now))
+        now: leg,
+  };
   return RestoreStep(
     type: 'transactions',
     action: RestoreAction.update,
@@ -248,8 +257,13 @@ Future<RestoreStep?> _survivor(
     row: {
       ...row,
       'splits': [
-        ...transactionRow(live)['splits']! as List,
-        ...legs.where(lost),
+        for (final leg in transactionRow(live)['splits']! as List)
+          if (back['${(leg as Map)['journal_id']}'] case final kept?)
+            {...kept, 'journal_id': leg['journal_id']}
+          else
+            leg,
+        for (final leg in legs.where(lost))
+          if (!back.containsValue(leg)) leg,
       ],
     },
   );

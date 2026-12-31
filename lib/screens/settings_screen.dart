@@ -375,8 +375,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ? null
                     : () async {
                         try {
+                          final bool saved;
                           if (selectedMode == AuthMode.token) {
-                            await ref
+                            saved = await ref
                                 .read(authProvider.notifier)
                                 .saveSettings(
                                   urlController.text,
@@ -384,7 +385,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                   allowInsecure,
                                 );
                           } else {
-                            await ref
+                            saved = await ref
                                 .read(authProvider.notifier)
                                 .authenticateOAuth(
                                   urlController.text,
@@ -392,7 +393,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                   allowInsecure,
                                 );
                           }
-                          if (context.mounted) Navigator.pop(ctx);
+                          if (!context.mounted) return;
+                          Navigator.pop(ctx);
+                          if (!saved) {
+                            showErrorToast(context, l10n.credentialsNotSaved);
+                          }
                         } catch (e) {
                           if (context.mounted) {
                             reportError(context, readableError(e), error: e);
@@ -427,7 +432,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
             error: (error, _) => AlertDialog(
               title: Text(l10n.selectCurrency),
-              content: Text(l10n.errorLoadingData(error.toString())),
+              content: Text(l10n.errorLoadingData(readableError(error))),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(ctx),

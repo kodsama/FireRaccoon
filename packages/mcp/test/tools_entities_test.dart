@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:fireraccoon_mcp/fireraccoon_mcp.dart';
 import 'package:http/testing.dart';
+import 'package:http/http.dart' as http;
 import 'package:test/test.dart';
 
 import 'helpers/firefly_mock.dart';
@@ -236,11 +237,32 @@ void main() {
       expect(calls, isEmpty);
     });
 
-    test('delete_account deletes', () async {
+    test('delete_account says what goes before it deletes', () async {
+      final firefly = fireflyMockClient();
+      final methods = <String>[];
+      final result = await _tool(
+        'delete_account',
+        client: MockClient((request) async {
+          methods.add(request.method);
+          return http.Response.fromStream(
+            await firefly.send(
+              http.Request(request.method, request.url)
+                ..headers.addAll(request.headers),
+            ),
+          );
+        }),
+      ).run({'account_id': '5'});
+
+      expect(result['deleted'], isFalse);
+      expect(result['transactions_lost'], isA<int>());
+      expect(methods, everyElement('GET'));
+    });
+
+    test('delete_account deletes once confirmed', () async {
       final result = await _tool(
         'delete_account',
         client: fireflyMockClient(),
-      ).run({'account_id': '5'});
+      ).run({'account_id': '5', 'confirm': true});
 
       expect(result['ok'], isTrue);
       expect(result['deleted'], isTrue);

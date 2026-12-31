@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../l10n/l10n_extensions.dart';
 import '../providers/server_session_provider.dart';
 import '../theme/app_theme.dart';
+import '../utils/app_feedback.dart';
 import '../widgets/auth_card.dart';
 import '../widgets/insecure_connection_notice.dart';
 
@@ -57,7 +58,7 @@ class _ServerSetupScreenState extends ConsumerState<ServerSetupScreen> {
       context.go('/');
     } on Object catch (e) {
       if (!mounted) return;
-      setState(() => _error = e.toString());
+      setState(() => _error = readableError(e));
     } finally {
       if (mounted) setState(() => _submitting = false);
     }

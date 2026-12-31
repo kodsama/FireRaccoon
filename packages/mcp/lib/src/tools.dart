@@ -3105,8 +3105,8 @@ List<McpTool> buildTools({
       name: 'get_transactions',
       description:
           'Fetch transactions, optionally by account and date range. With no '
-          'arguments: everything from the last 365 days. With page or limit and '
-          'no dates: pages over the whole ledger, newest first.',
+          'arguments: everything from the last 365 days. With page, limit or '
+          'reconciled and no dates: pages over the whole ledger, newest first.',
       inputSchema: {
         'type': 'object',
         'properties': {
@@ -3180,8 +3180,10 @@ List<McpTool> buildTools({
           return _badInput('$e');
         }
 
-        // When filtering by reconciled status, fetch the full lookback window
-        // then paginate client-side so totals match the filtered set.
+        // Firefly cannot filter by reconciled status, so everything asked for
+        // is read and paged here, and totals match the filtered set. Without
+        // a start that is the whole ledger: left out, the engine fills in the
+        // last year, and older rows were missing from a total that looked whole.
         if (reconciledFilter != ReconciledFilter.all) {
           final all = accountId != null && accountId.isNotEmpty
               ? await api.getAccountTransactions(
@@ -3189,7 +3191,10 @@ List<McpTool> buildTools({
                   start: startDate,
                   end: endDate,
                 )
-              : await api.getTransactions(start: startDate, end: endDate);
+              : await api.getTransactions(
+                  start: startDate ?? kFireflyLedgerStart,
+                  end: endDate ?? kFireflyLedgerEnd,
+                );
           final filtered = _filterByReconciled(all, reconciledFilter);
           final total = filtered.length;
           final totalPages = total == 0 ? 0 : ((total + limit - 1) ~/ limit);
@@ -5280,12 +5285,19 @@ List<McpTool> buildTools({
       writes: true,
       description:
           'Delete an account. Firefly also removes the transactions that belong '
-          'to it, so this is not recoverable.',
+          'to it, so this is not recoverable. Without confirm it changes '
+          'nothing and answers what would be lost; show that to the person and '
+          'call again with confirm true once they agree.',
       inputSchema: {
         'type': 'object',
         'required': ['account_id'],
         'properties': {
           'account_id': {'type': 'string'},
+          'confirm': {
+            'type': 'boolean',
+            'default': false,
+            'description': 'Must be true to delete.',
+          },
         },
       },
       run: (args) async {
@@ -5293,7 +5305,19 @@ List<McpTool> buildTools({
         if (id == null || id.isEmpty) {
           return _badInput('account_id is required');
         }
-        await service().deleteAccount(id);
+        final api = service();
+        if (args['confirm'] != true) {
+          final account = await api.getAccount(id);
+          final lost = await api.getAccountTransactions(id);
+          return {
+            'ok': true,
+            'deleted': false,
+            'account': _accountJson(account),
+            'transactions_lost': lost.length,
+            'next': 'Call again with confirm true to delete all of it.',
+          };
+        }
+        await api.deleteAccount(id);
         return {'ok': true, 'account_id': id, 'deleted': true};
       },
     ),

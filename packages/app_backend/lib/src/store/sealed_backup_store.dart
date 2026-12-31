@@ -25,15 +25,22 @@ class SealedBackupStore implements BackupStore {
   /// The sealed store refuses a path that climbs out of DATA_DIR, but names
   /// arriving from an agent are checked here too: the store's own guard is
   /// about its root, and this is about the shape FireRaccoon writes.
-  static final RegExp _idPattern = RegExp(r'^[A-Za-z0-9_.+-]+$');
+  ///
+  /// Neither may start a part with a dot: `./owner` is the owner file under a
+  /// name that does not say so, and `.` is every backup at once.
+  static final RegExp _idPattern = RegExp(r'^[A-Za-z0-9_+-][A-Za-z0-9_.+-]*$');
   static final RegExp _filePattern = RegExp(
-    r'^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$',
+    r'^[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*$',
   );
 
-  String _path(String backupId, String fileName) {
+  void _checkId(String backupId) {
     if (!_idPattern.hasMatch(backupId) || backupId.contains('..')) {
       throw ArgumentError('invalid backup id: $backupId');
     }
+  }
+
+  String _path(String backupId, String fileName) {
+    _checkId(backupId);
     if (!_filePattern.hasMatch(fileName) || fileName.contains('..')) {
       throw ArgumentError('invalid backup file: $fileName');
     }
@@ -63,7 +70,7 @@ class SealedBackupStore implements BackupStore {
 
   /// Records [personId] as whoever took [backupId], before its first part.
   Future<void> claim(String backupId, String personId) {
-    _path(backupId, 'manifest.json');
+    _checkId(backupId);
     return _store.write(
       '$directory/$backupId/$_ownerFile',
       utf8.encode(personId),
@@ -80,9 +87,7 @@ class SealedBackupStore implements BackupStore {
 
   @override
   Future<void> deleteBackup(String backupId) {
-    if (!_idPattern.hasMatch(backupId) || backupId.contains('..')) {
-      throw ArgumentError('invalid backup id: $backupId');
-    }
+    _checkId(backupId);
     return _store.deleteDirectory('$directory/$backupId');
   }
 }

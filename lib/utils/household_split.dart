@@ -159,12 +159,25 @@ bool _isTagged(Transaction transaction, String tag) {
   return transaction.tags.any((t) => t.trim().toLowerCase() == wanted);
 }
 
+/// What [transaction] comes to in [currencyCode], or null when it does not say.
+/// Without a [currencyCode] the amount stands as it is.
+double? _amountIn(String? currencyCode, Transaction transaction) =>
+    currencyCode == null || transaction.currencyCode == currencyCode
+    ? transaction.amount
+    : transaction.foreignCurrencyCode == currencyCode
+    ? transaction.foreignAmount
+    : null;
+
 /// Withdrawals tagged with the household's shared tag or paid from an account
 /// that two or more people own. Transfers are never expenses: moving money
 /// between accounts costs nothing.
+///
+/// One with no amount in [currencyCode] is left out and handed to [onOther].
 List<SharedExpense> sharedExpenses({
   required Iterable<Transaction> transactions,
   required AccountOwnershipConfig config,
+  String? currencyCode,
+  void Function(Transaction transaction)? onOther,
 }) {
   final weights = householdWeights(config);
   final expenses = <SharedExpense>[];
@@ -175,7 +188,12 @@ List<SharedExpense> sharedExpenses({
     if (!sharedAccount && !_isTagged(transaction, config.household.sharedTag)) {
       continue;
     }
-    final amountKr = wholeKr(transaction.amount);
+    final amount = _amountIn(currencyCode, transaction);
+    if (amount == null) {
+      onOther?.call(transaction);
+      continue;
+    }
+    final amountKr = wholeKr(amount);
     expenses.add(
       SharedExpense(
         id: transaction.id,
@@ -207,6 +225,7 @@ String? _primaryOwner(String? accountId, AccountOwnershipConfig config) {
 List<Settlement> settlements({
   required Iterable<Transaction> transactions,
   required AccountOwnershipConfig config,
+  String? currencyCode,
 }) {
   final result = <Settlement>[];
   for (final transaction in transactions) {
@@ -217,13 +236,15 @@ List<Settlement> settlements({
     final from = _primaryOwner(transaction.sourceId, config);
     final to = _primaryOwner(transaction.destinationId, config);
     if (from == null || to == null || from == to) continue;
+    final amount = _amountIn(currencyCode, transaction);
+    if (amount == null) continue;
     result.add(
       Settlement(
         id: transaction.id,
         date: transaction.date,
         fromId: from,
         toId: to,
-        amountKr: wholeKr(transaction.amount),
+        amountKr: wholeKr(amount),
       ),
     );
   }
@@ -313,11 +334,16 @@ class HouseholdSplit {
   /// What is still owed across all time, after every settlement.
   final List<Transfer> outstanding;
 
+  /// Shared expenses of the month that count for nothing here, for want of an
+  /// amount in the household's currency.
+  final int monthOtherCurrency;
+
   const HouseholdSplit({
     required this.monthExpenses,
     required this.monthPaidKr,
     required this.monthShareKr,
     required this.outstanding,
+    this.monthOtherCurrency = 0,
   });
 }
 
@@ -327,13 +353,26 @@ HouseholdSplit householdSplitFor({
   required int year,
   required int month,
   required String? viewerId,
+  String? currencyCode,
 }) {
-  final all = sharedExpenses(transactions: transactions, config: config);
+  var otherCurrency = 0;
+  final all = sharedExpenses(
+    transactions: transactions,
+    config: config,
+    currencyCode: currencyCode,
+    onOther: (row) {
+      if (row.date.year == year && row.date.month == month) otherCurrency++;
+    },
+  );
   final ids = [for (final person in config.people) person.id];
   final outstanding = settlementPlan(
     netPositions(
       expenses: all,
-      settled: settlements(transactions: transactions, config: config),
+      settled: settlements(
+        transactions: transactions,
+        config: config,
+        currencyCode: currencyCode,
+      ),
       personIds: ids,
     ),
   );
@@ -360,6 +399,7 @@ HouseholdSplit householdSplitFor({
         ..sort((a, b) => b.date.compareTo(a.date));
 
   return HouseholdSplit(
+    monthOtherCurrency: otherCurrency,
     monthExpenses: visible,
     monthPaidKr: paid,
     monthShareKr: share,

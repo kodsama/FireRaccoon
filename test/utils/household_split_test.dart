@@ -787,4 +787,31 @@ void main() {
       expect(transaction.currencyCode, 'SEK');
     });
   });
+
+  test('a shared cost abroad counts at what it cost at home', () {
+    Transaction abroad({double? foreign}) => Transaction(
+      id: '1',
+      type: 'withdrawal',
+      date: DateTime(2026, 3, 4),
+      amount: 90,
+      description: 'Hotel',
+      sourceName: 'Card',
+      destinationName: 'Hotel',
+      categoryName: '',
+      currencySymbol: '€',
+      currencyCode: 'EUR',
+      foreignAmount: foreign,
+      foreignCurrencyCode: foreign == null ? null : 'SEK',
+      tags: const ['shared'],
+    );
+    final left = <String>[];
+    final counted = sharedExpenses(
+      transactions: [abroad(foreign: 1000), abroad()],
+      config: const AccountOwnershipConfig(),
+      currencyCode: 'SEK',
+      onOther: (row) => left.add(row.id),
+    );
+    expect([for (final expense in counted) expense.amountKr], [1000]);
+    expect(left, ['1']);
+  });
 }

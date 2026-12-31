@@ -412,7 +412,7 @@ class _PiggyBankFormDialogState extends ConsumerState<_PiggyBankFormDialog> {
                 child: accountsAsync.when(
                   loading: () =>
                       const Center(child: CircularProgressIndicator()),
-                  error: (e, _) => Center(child: Text(e.toString())),
+                  error: (e, _) => Center(child: Text(readableError(e))),
                   data: (allAccounts) {
                     final eligible = allAccounts
                         .where((a) => a.currencyCode == _currencyCode)

@@ -591,7 +591,7 @@ void main() {
       expect(notifier.biometricAuth, isA<FakeBiometricAuth>());
       expect(
         () => notifier.saveCustomAvatar(person.id, Uint8List(0)),
-        throwsArgumentError,
+        throwsStateError,
       );
       expect(
         () => notifier.setPresetAvatar(person.id, 'not-a-preset'),
@@ -602,10 +602,7 @@ void main() {
         throwsArgumentError,
       );
       expect(() => notifier.clearAvatar('missing'), throwsArgumentError);
-      expect(
-        () => notifier.setPassword(person.id, 'short'),
-        throwsArgumentError,
-      );
+      expect(() => notifier.setPassword(person.id, 'short'), throwsStateError);
       expect(
         () => notifier.setPassword('missing', 'Correct-Horse9!'),
         throwsArgumentError,
@@ -626,7 +623,7 @@ void main() {
       );
       expect(
         () => notifier.updatePerson(person.copyWith(name: 'Taken')),
-        throwsArgumentError,
+        throwsStateError,
       );
 
       await notifier.setRequirePasswordLogin(true);

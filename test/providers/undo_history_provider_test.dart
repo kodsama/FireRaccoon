@@ -387,6 +387,95 @@ void main() {
       expect(decoded['entries'], isA<List>());
     });
 
+    test('the server history is read before it is written', () async {
+      var up = false;
+      final log = <String>[];
+      final client = RemoteServerClient(
+        baseUrl: 'http://example.test',
+        sessionToken: 'sess',
+        httpClient: MockClient((request) async {
+          if (request.url.path.endsWith('/api/state/undo')) {
+            log.add(request.body);
+            return http.Response('{"ok": true}', 200);
+          }
+          if (request.url.path.endsWith('/api/state')) {
+            if (!up) return http.Response('{"error": "down"}', 500);
+            return http.Response(
+              jsonEncode({
+                'undo': {
+                  'cursor': 0,
+                  'entries': [
+                    {
+                      'id': 'theirs',
+                      'timestampUtc': '2026-01-01T00:00:00.000Z',
+                      'title': 'theirs',
+                      'details': 'd',
+                      'type': 'themeMode',
+                      'undoPayload': {'mode': 'light'},
+                      'redoPayload': {'mode': 'dark'},
+                    },
+                  ],
+                },
+              }),
+              200,
+            );
+          }
+          return http.Response('{}', 200);
+        }),
+      );
+      final container = await createServerContainer(client: client);
+      await waitHydrated(container);
+      void change(String title) => container
+          .read(undoHistoryProvider.notifier)
+          .record(
+            title: title,
+            details: 'd',
+            type: UndoActionType.themeMode,
+            undoPayload: const {'mode': 'light'},
+            redoPayload: const {'mode': 'dark'},
+          );
+      change('first');
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(log, isEmpty);
+
+      up = true;
+      change('second');
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(
+        [
+          for (final entry in (jsonDecode(log.last) as Map)['entries'] as List)
+            (entry as Map)['title'],
+        ],
+        ['theirs', 'first', 'second'],
+      );
+    });
+
+    test('nothing is sent while nobody is signed in', () async {
+      final sent = <String>[];
+      final container = await createServerContainer(
+        client: RemoteServerClient(
+          baseUrl: 'http://example.test',
+          httpClient: MockClient((request) async {
+            sent.add('${request.method} ${request.url.path}');
+            return http.Response('{}', 200);
+          }),
+        ),
+      );
+      await waitHydrated(container);
+      container
+          .read(undoHistoryProvider.notifier)
+          .record(
+            title: 't',
+            details: 'd',
+            type: UndoActionType.themeMode,
+            undoPayload: const {'mode': 'light'},
+            redoPayload: const {'mode': 'dark'},
+          );
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(sent, isNot(contains('PUT /api/state/undo')));
+      expect(container.read(undoHistoryProvider).entries, hasLength(1));
+    });
+
     test('survives putUndo failure without dropping memory state', () async {
       final client = RemoteServerClient(
         baseUrl: 'http://example.test',
@@ -748,7 +837,7 @@ void main() {
     expect(theme.funMode, FunMode.birthday);
   });
 
-  test('domain action undo types are no-op but replay succeeds', () async {
+  test('a change to Firefly stays put without a connection', () async {
     final prefs = await SharedPreferences.getInstance();
     final container = ProviderContainer(
       overrides: [
@@ -769,9 +858,8 @@ void main() {
     );
 
     final before = container.read(undoHistoryProvider).cursor;
-    await notifier.undo();
-    final after = container.read(undoHistoryProvider).cursor;
-    expect(after, before - 1);
+    await expectLater(notifier.undo(), throwsStateError);
+    expect(container.read(undoHistoryProvider).cursor, before);
   });
 
   test('an account that holds transactions is not deleted by an undo', () async {
@@ -1397,6 +1485,51 @@ void main() {
       expect(restored.canUndo, isTrue);
     });
   });
+
+  test('a history that will not open is set aside, not written over', () async {
+    final store = _UnreadableStore();
+    final (container, _) = await _recordingContainer(store: store);
+    container.read(undoHistoryProvider);
+    await _settle();
+    expect(store.log, ['aside']);
+    container
+        .read(undoHistoryProvider.notifier)
+        .record(
+          title: 't',
+          details: 'd',
+          type: UndoActionType.themeMode,
+          undoPayload: const {'mode': 'light'},
+          redoPayload: const {'mode': 'dark'},
+        );
+    await _settle();
+    expect(store.log, ['aside', 'write']);
+  });
+
+  test('an unread history on the web is kept under another name', () async {
+    SharedPreferences.setMockInitialValues({'undoHistoryV1': '{broken'});
+    final prefs = await SharedPreferences.getInstance();
+    await PrefsUndoHistoryStore(prefs).setAside();
+    expect(prefs.getString('undoHistoryV1.unreadable'), '{broken');
+  });
+
+  test('a change made while the history loads waits for it', () async {
+    final store = _GatedUndoHistoryStore();
+    final (container, _) = await _recordingContainer(store: store);
+    container
+        .read(undoHistoryProvider.notifier)
+        .record(
+          title: 'early',
+          details: 'd',
+          type: UndoActionType.themeMode,
+          undoPayload: const {'mode': 'light'},
+          redoPayload: const {'mode': 'dark'},
+        );
+    await _settle();
+    expect(store.written, isNull);
+    store.release(null);
+    await _settle();
+    expect(store.written, contains('early'));
+  });
 }
 
 Map<String, Object?> _txPayload({String id = '', double amount = 10}) => {
@@ -1726,6 +1859,9 @@ class _RecordingFireflyService extends FakeFireflyService {
 /// A store whose writes stay open until the test releases them, counting how
 /// many run at once.
 class _CountingUndoHistoryStore implements UndoHistoryStore {
+  @override
+  Future<void> setAside() async {}
+
   final List<String> written = [];
   int maxInFlight = 0;
   int _inFlight = 0;
@@ -1751,6 +1887,9 @@ class _CountingUndoHistoryStore implements UndoHistoryStore {
 }
 
 class _FullDiskStore implements UndoHistoryStore {
+  @override
+  Future<void> setAside() async {}
+
   @override
   Future<String?> read() async => null;
 
@@ -1806,6 +1945,9 @@ Transaction _splitGroup() {
 /// A store whose read waits until the test lets it through, so a change can
 /// be made while the history is still loading.
 class _GatedUndoHistoryStore implements UndoHistoryStore {
+  @override
+  Future<void> setAside() async {}
+
   final _contents = Completer<String?>();
   String? written;
 
@@ -1816,4 +1958,17 @@ class _GatedUndoHistoryStore implements UndoHistoryStore {
 
   @override
   Future<void> write(String contents) async => written = contents;
+}
+
+class _UnreadableStore implements UndoHistoryStore {
+  final log = <String>[];
+
+  @override
+  Future<String?> read() async => '{"entries": [';
+
+  @override
+  Future<void> setAside() async => log.add('aside');
+
+  @override
+  Future<void> write(String contents) async => log.add('write');
 }

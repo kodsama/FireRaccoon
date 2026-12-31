@@ -213,6 +213,9 @@ class _Ledger {
           return all(recurrences);
         case ('POST', 'recurrences', _, _):
           final id = '${_next++}';
+          for (final line in lines) {
+            line['id'] = '${_next++}';
+          }
           recurrences[id] = body;
           return json(_row(id, body));
         case ('GET', 'piggy-banks', null, _):
@@ -428,5 +431,61 @@ void main() {
 
     expect(back.left, containsAll(['transactions/10', 'piggy_banks/30']));
     expect(ledger.lines('10'), ['1 2 Food 5.00']);
+  });
+
+  test('a line written before the try failed is not written twice', () async {
+    final ledger = _Ledger();
+    ledger.groups['10']!.last['reconciled'] = true;
+    final rows = await _rows(ledger, '3');
+    ledger._deleteAccount('3');
+
+    final first = await bringAccountBack(
+      ledger.api,
+      rows,
+      readFile: (_) async => [1],
+    );
+    final second = await bringAccountBack(
+      ledger.api,
+      rows,
+      remapped: first.remapped,
+      only: {'transactions/10'},
+    );
+
+    expect(second.errors, isEmpty);
+    final account = first.remapped['accounts']!['3'];
+    expect(ledger.lines('10'), ['1 2 Food 5.00', '1 $account Bread 7.00']);
+    expect(ledger.groups['10']!.last['reconciled'], isTrue);
+  });
+
+  test('an account Firefly takes only half of is not left behind', () async {
+    final ledger = _Ledger();
+    final rows = await _rows(ledger, '1');
+    ledger._deleteAccount('1');
+    final before = {...ledger.accounts};
+    ledger.refuse.add('PUT accounts');
+
+    await expectLater(
+      bringAccountBack(ledger.api, rows),
+      throwsA(isA<StateError>()),
+    );
+    expect(ledger.accounts, before);
+  });
+
+  test('the lines of a repeating transaction are followed', () async {
+    final ledger = _Ledger();
+    final rows = await _rows(ledger, '1');
+    final rule = (rows['recurrences'] as List).single as _Json;
+    ((rule['transactions'] as List).single as _Json)['id'] = '1';
+    ledger._deleteAccount('1');
+
+    final back = await bringAccountBack(
+      ledger.api,
+      rows,
+      readFile: (_) async => [1],
+    );
+    final line =
+        (ledger.recurrences.values.single['transactions'] as List).single
+            as _Json;
+    expect(back.remapped['recurrence_lines'], {'1': line['id']});
   });
 }

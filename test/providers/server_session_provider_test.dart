@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_secure_storage/test/test_flutter_secure_storage_platform.dart';
 import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage_platform_interface.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:fireraccoon/providers/theme_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -14,7 +16,14 @@ import 'package:fireraccoon/providers/auth_provider.dart';
 import 'package:fireraccoon/providers/server_session_provider.dart';
 import 'package:fireraccoon/store/remote_server_client.dart';
 
+late SharedPreferences testPrefs;
+
 void main() {
+  setUpAll(() async {
+    SharedPreferences.setMockInitialValues({});
+    testPrefs = await SharedPreferences.getInstance();
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late Map<String, String> secureStorage;
@@ -64,6 +73,7 @@ void main() {
               );
             }
             if (request.url.path.endsWith('/api/store/unlock')) {
+              expect(jsonDecode(request.body), containsPair('setupCode', 'C'));
               return http.Response(jsonEncode({'ok': true}), 200);
             }
             if (request.url.path.endsWith('/api/setup')) {
@@ -122,6 +132,7 @@ void main() {
         await client.unlockStore(
           password: 'abcdefghij',
           confirmPassword: 'abcdefghij',
+          setupCode: 'C',
         );
         final setup = await client.setup(
           adminName: 'Admin',
@@ -225,6 +236,7 @@ void main() {
     }) {
       return ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           deploymentConfigProvider.overrideWithValue(
             deployment ??
                 const DeploymentConfig(
@@ -289,6 +301,7 @@ void main() {
         secureStorage['serverSessionToken'] = 'saved';
         final c = ProviderContainer(
           overrides: [
+            sharedPreferencesProvider.overrideWithValue(testPrefs),
             deploymentConfigProvider.overrideWithValue(
               const DeploymentConfig(mode: FireraccoonMode.server),
             ),
@@ -494,6 +507,7 @@ void main() {
     test('methods throw when client missing', () async {
       final c = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           deploymentConfigProvider.overrideWithValue(
             const DeploymentConfig(mode: FireraccoonMode.local),
           ),
@@ -552,6 +566,7 @@ void main() {
     test('fireraccoonModeProvider mirrors deployment config', () {
       final c = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           deploymentConfigProvider.overrideWithValue(
             const DeploymentConfig(mode: FireraccoonMode.server),
           ),

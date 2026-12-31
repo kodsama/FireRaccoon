@@ -11,6 +11,7 @@ import '../providers/dashboard_stats_providers.dart';
 import '../providers/theme_provider.dart';
 import '../providers/undo_history_provider.dart';
 import '../theme/app_theme.dart';
+import '../utils/app_feedback.dart';
 import '../utils/locale_formatting.dart';
 import '../utils/main_accounts.dart';
 import '../l10n/app_localizations.dart';
@@ -107,7 +108,7 @@ class _PrognosisViewState extends ConsumerState<PrognosisView> {
           ? const LoadingBody()
           : LoadFailureView(
               error: error,
-              message: l10n.errorGeneric(error.toString()),
+              message: l10n.errorGeneric(readableError(error)),
             ),
       data: (accounts) {
         final prognosis = ref.watch(accountPrognosisProvider);

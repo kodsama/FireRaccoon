@@ -1,9 +1,12 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:fireraccoon/l10n/app_localizations.dart';
 import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/theme_provider.dart';
 import 'package:fireraccoon/providers/undo_history_provider.dart';
+import 'package:fireraccoon/theme/app_colors.dart';
+import 'package:fireraccoon/theme/app_theme.dart';
 import 'package:fireraccoon/utils/account_deletion.dart';
 import 'package:fireraccoon/utils/deletion_payload.dart';
 import 'package:fireraccoon/utils/history_entry_changes.dart';
@@ -12,11 +15,16 @@ import 'package:fireraccoon/widgets/transaction_entity_card.dart'
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' hide UndoHistoryState;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../helpers/dialog_test_helpers.dart';
 import '../helpers/mock_firefly_service.dart';
 
 class _MemoryStore implements UndoHistoryStore {
+  @override
+  Future<void> setAside() async {}
+
   String? raw;
 
   @override
@@ -33,10 +41,40 @@ class _Ledger extends FakeFireflyService {
         accounts: [_account('1', 'Savings'), _account('2', 'Shop')],
         transactions: [_food('10', '100')],
         attachments: [_receipt('40', '100')],
+        recurrences: [],
       );
+
+  static Recurrence _rent(String id, String line, String from) => Recurrence(
+    id: id,
+    type: RecurrenceTransactionType.withdrawal,
+    title: 'Rent',
+    firstDate: DateTime(2026),
+    transactions: [
+      RecurrenceTransactionLine(
+        id: line,
+        description: 'Rent',
+        amount: 9,
+        currencyCode: 'EUR',
+        sourceId: from,
+        destinationId: '2',
+      ),
+    ],
+  );
+
+  @override
+  Future<Recurrence> createRecurrence(RecurrenceInput input) async {
+    final rule = _rent(
+      '${_next++}',
+      '${_next++}',
+      input.transactions.single.sourceId,
+    );
+    recurrences.add(rule);
+    return rule;
+  }
 
   final uploads = <(String, List<int>)>[];
   bool refuseFiles = false;
+  bool fileGone = false;
   var _next = 900;
 
   static Account _account(String id, String name) => Account(
@@ -91,6 +129,9 @@ class _Ledger extends FakeFireflyService {
   @override
   Future<void> deleteAccount(String accountId) async {
     accounts.removeWhere((account) => account.id == accountId);
+    recurrences.removeWhere(
+      (rule) => rule.transactions.single.sourceId == accountId,
+    );
     transactions.removeWhere(
       (row) => row.sourceId == accountId || row.destinationId == accountId,
     );
@@ -124,7 +165,8 @@ class _Ledger extends FakeFireflyService {
   }
 
   @override
-  Future<List<int>> downloadAttachment(String attachmentId) async => [1, 2, 3];
+  Future<List<int>> downloadAttachment(String attachmentId) async =>
+      fileGone ? throw FireflyApiException('gone', statusCode: 500) : [1, 2, 3];
 
   @override
   Future<String> createAttachment(
@@ -165,11 +207,15 @@ void main() {
     return opened;
   }
 
-  Future<void> delete(String id) => deleteAccountWithUndo(
+  Future<bool> delete(
+    String id, {
+    Future<bool> Function(String message)? accept,
+  }) => deleteAccountWithUndo(
     container,
     ledger.accounts.firstWhere((account) => account.id == id),
     title: 'Account deleted',
     details: 'd',
+    accept: accept ?? (_) async => fail('nothing is lost here'),
   );
 
   setUp(() async {
@@ -308,7 +354,7 @@ void main() {
       kept('old'),
     ], 15);
     expect(lighter, {
-      2: {'name': 'old'},
+      2: {'name': 'old', 'rowsLeftOut': 0},
     });
   });
 
@@ -331,7 +377,7 @@ void main() {
       [for (final entry in entries) entry.undoPayload.containsKey('rows')],
       [false, true, true, true, true],
     );
-    expect(entries.first.undoPayload, {'name': 'account 0'});
+    expect(entries.first.undoPayload, {'name': 'account 0', 'rowsLeftOut': 0});
     expect(entries.first.redoPayload, {'accountId': '0'});
   });
 
@@ -348,5 +394,180 @@ void main() {
     expect(payload['rowsLeftOut'], 1);
     expect(payload['name'], 'Savings');
     expect(payload.keys.toSet().intersection(kHiddenPayloadKeys), isEmpty);
+  });
+
+  test('what cannot come back is asked about before it goes', () async {
+    ledger.attachments
+      ..clear()
+      ..add(_Ledger._receipt('41', '100', size: kDeletionPayloadLimit + 1));
+    String? asked;
+    final refused = await delete(
+      '1',
+      accept: (message) async {
+        asked = message;
+        return false;
+      },
+    );
+    expect(refused, isFalse);
+    expect(asked, contains('receipt.pdf'));
+    expect(ledger.accounts, hasLength(2));
+    expect(history().entries, isEmpty);
+
+    expect(await delete('1', accept: (_) async => true), isTrue);
+    await expectLater(
+      notifier().undo(),
+      throwsA(
+        isA<StateError>().having(
+          (e) => e.message,
+          'text',
+          contains('receipt.pdf'),
+        ),
+      ),
+    );
+    // Said once, and nothing is left that could be tried again.
+    expect(ledger.transactions, hasLength(1));
+    expect(history().entries.single.undoPayload['left'], isNull);
+  });
+
+  test('a file Firefly no longer has does not stop a deletion', () async {
+    ledger.fileGone = true;
+    final payload = await transactionFilesPayload(ledger, '10');
+    expect(filesLeftOut(payload), ['receipt.pdf']);
+  });
+
+  test('undoing a deletion the history thinned says so', () async {
+    notifier().record(
+      title: 'Account deleted',
+      details: 'd',
+      type: UndoActionType.accountDelete,
+      undoPayload: {
+        'name': 'Old',
+        'type': 'asset',
+        'currencyCode': 'EUR',
+        'rowsLeftOut': 4,
+      },
+      redoPayload: {'accountId': '1'},
+    );
+    await expectLater(
+      notifier().undo(),
+      throwsA(
+        isA<StateError>().having(
+          (e) => e.message,
+          'text',
+          contains('its transactions are not'),
+        ),
+      ),
+    );
+    expect(ledger.accounts.last.name, 'Old');
+  });
+
+  test('a thinned transaction still names the files it lost', () {
+    final lighter = withoutHeavyPayloads([
+      {
+        'description': 'Food',
+        'fileRows': [
+          {'file': '1', 'name': 'receipt.pdf'},
+        ],
+        'files': {'1': 'x' * 20},
+      },
+    ], 10);
+    expect(lighter[0], {
+      'description': 'Food',
+      'filesLeftOut': ['receipt.pdf'],
+    });
+  });
+
+  test('nothing is deleted or taken back without a connection', () async {
+    final offline = ProviderContainer(
+      overrides: [
+        apiServiceProvider.overrideWithValue(null),
+        sharedPreferencesProvider.overrideWithValue(
+          await SharedPreferences.getInstance(),
+        ),
+        undoHistoryStoreProvider.overrideWithValue(store),
+      ],
+    );
+    addTearDown(offline.dispose);
+    await expectLater(
+      deleteAccountWithUndo(
+        offline,
+        ledger.accounts.first,
+        title: 't',
+        details: 'd',
+        accept: (_) async => true,
+      ),
+      throwsStateError,
+    );
+    final undo = offline.read(undoHistoryProvider.notifier);
+    await pumpEventQueue();
+    undo.record(
+      title: 't',
+      details: 'd',
+      type: UndoActionType.transactionCreate,
+      undoPayload: {'transactionId': '10'},
+      redoPayload: const {},
+    );
+    await expectLater(undo.undo(), throwsStateError);
+    expect(offline.read(undoHistoryProvider).canUndo, isTrue);
+  });
+
+  test('an edit of a repeating transaction follows it back', () async {
+    final rule = _Ledger._rent('20', '21', '1');
+    ledger.recurrences.add(rule);
+    Map<String, Object?> payload(double amount) => {
+      'recurrenceId': '20',
+      'transactionLineId': '21',
+      'title': 'Rent',
+      'amount': amount,
+    };
+    notifier().record(
+      title: 'Edited',
+      details: 'd',
+      type: UndoActionType.recurrenceUpdate,
+      undoPayload: payload(8),
+      redoPayload: payload(9),
+    );
+    await delete('1');
+    expect(ledger.recurrences, isEmpty);
+    await notifier().undo();
+
+    // Firefly refuses an update that names a line the rule does not have.
+    final back = ledger.recurrences.single;
+    final edit = history().entries.first.undoPayload;
+    expect(edit['recurrenceId'], back.id);
+    expect(edit['transactionLineId'], back.transactions.single.id);
+  });
+
+  testWidgets('the question names what goes, and no answer is a no', (
+    tester,
+  ) async {
+    late BuildContext context;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.buildTheme(false, AppAccent.green),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (inner) {
+            context = inner;
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    final l10n = AppLocalizations.of(context);
+    final loss = deletionLoss({'rowsLeftOut': 4000}, l10n)!;
+    expect(loss, contains('4000'));
+    expect(deletionLoss({'name': 'Savings'}, l10n), isNull);
+
+    final ask = askToLose(context);
+    final yes = ask(loss);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('4000', findRichText: true), findsOneWidget);
+    await confirmDialogWithChallenge(tester);
+    expect(await yes, isTrue);
+
+    await tester.pumpWidget(const SizedBox());
+    expect(await ask(loss), isFalse);
   });
 }

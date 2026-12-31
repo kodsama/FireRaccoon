@@ -6953,4 +6953,102 @@ class AppLocalizationsZh extends AppLocalizations {
   String undoFilesNotRestored(int count, String error) {
     return '交易已恢复，但其中 $count 个附件被拒绝。Firefly III 的回复：$error';
   }
+
+  @override
+  String nameAlreadyExists(String name) {
+    return '“$name”已存在。';
+  }
+
+  @override
+  String couldNotSave(String error) {
+    return '无法保存：$error';
+  }
+
+  @override
+  String get editCategory => '编辑分类';
+
+  @override
+  String get editTag => '编辑标签';
+
+  @override
+  String get linkDialogHint => '为匹配的交易自动分配预算、分类或标签。';
+
+  @override
+  String get sideMenuNewContainer => '新建容器';
+
+  @override
+  String get passwordNeededForLogin => '要求使用密码登录时，无法移除密码。';
+
+  @override
+  String get passwordNotSavedByServer => '服务器未保存新密码。';
+
+  @override
+  String get serverNotConnected => '未连接到 FireRaccoon 服务器。';
+
+  @override
+  String get agentKeyNotYours => '只有所有者或管理员才能更改此密钥。';
+
+  @override
+  String get agentKeySignInFirst => '请先登录再创建代理密钥。';
+
+  @override
+  String get backupsUnavailable => '备份需要连接到 Firefly III，并需要存放位置。';
+
+  @override
+  String get backupNothingToRestore => '此备份中没有可恢复的内容。';
+
+  @override
+  String accountNotFound(String name) {
+    return '未找到账户“$name”。';
+  }
+
+  @override
+  String get settingsPassphraseWrong => '密码短语错误，或文件已损坏。';
+
+  @override
+  String get settingsFileNotReadable => '这不是此版本 FireRaccoon 能读取的设置文件。';
+
+  @override
+  String get undoLinesChanged => '未还原：此处之后添加或删除过行，还原会一并撤销这些更改。';
+
+  @override
+  String get serverSetupCode => '设置代码';
+
+  @override
+  String get serverSetupCodeHint => '服务器启动时会将其写入日志（docker logs fireraccoon）。';
+
+  @override
+  String get undoNotConnected => '未连接到 Firefly III。';
+
+  @override
+  String get undoOnlyTheAccount => '账户已恢复，但其交易数量过多无法保留，因此未恢复。';
+
+  @override
+  String get deletionLosesTitle => '并非全部都能恢复';
+
+  @override
+  String get credentialsNotSaved => '已连接，但此设备拒绝保存连接信息。下次需要重新输入。';
+
+  @override
+  String get loginPasswordsUnread => '无法从此设备读取密码。请解锁钥匙串后重试。';
+
+  @override
+  String undoFilesNotKept(String names) {
+    return '以下文件过大无法保留，未恢复：$names';
+  }
+
+  @override
+  String deletionLosesFiles(String names) {
+    return '历史记录无法保留这些文件，它们将永久丢失：$names。仍要删除吗？';
+  }
+
+  @override
+  String deletionLosesRows(int count) {
+    return '此账户内容过多，无法全部保留。历史记录可以恢复账户，但其 $count 笔交易将永久丢失。仍要删除吗？';
+  }
+
+  @override
+  String householdSplitOtherCurrency(int count) {
+    return '因使用其他货币而未计入：$count';
+  }
 }

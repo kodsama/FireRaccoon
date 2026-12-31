@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:fireraccoon/providers/theme_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -87,7 +89,14 @@ class _HangingStoragePlatform extends TestFlutterSecureStoragePlatform {
   }) => Completer<String?>().future;
 }
 
+late SharedPreferences testPrefs;
+
 void main() {
+  setUpAll(() async {
+    SharedPreferences.setMockInitialValues({});
+    testPrefs = await SharedPreferences.getInstance();
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late Map<String, String> secureStorage;
@@ -155,6 +164,7 @@ void main() {
       );
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(
               httpClient: client,
@@ -186,6 +196,7 @@ void main() {
       );
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(
               httpClient: client,
@@ -213,6 +224,7 @@ void main() {
       );
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(
               httpClient: client,
@@ -234,6 +246,7 @@ void main() {
       final client = MockClient((_) async => throw Exception('offline'));
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(
               httpClient: client,
@@ -257,6 +270,7 @@ void main() {
       );
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(
               httpClient: client,
@@ -287,6 +301,7 @@ void main() {
       });
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(
               httpClient: client,
@@ -313,6 +328,7 @@ void main() {
       });
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(
               httpClient: client,
@@ -339,6 +355,7 @@ void main() {
       });
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(
               httpClient: client,
@@ -364,6 +381,7 @@ void main() {
       Future<ConnectionTestResult> attempt(http.Response response) async {
         final container = ProviderContainer(
           overrides: [
+            sharedPreferencesProvider.overrideWithValue(testPrefs),
             authProvider.overrideWith(
               () => AuthNotifier(
                 httpClient: MockClient((_) async => response),
@@ -411,6 +429,7 @@ void main() {
     ) async {
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(
               httpClient: MockClient((_) => Completer<http.Response>().future),
@@ -443,6 +462,7 @@ void main() {
       // depends on the deployment: a proxied web build is not the one dialling.
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(storage: testStorage(), debugEnvLoader: _noEnv),
           ),
@@ -479,6 +499,7 @@ void main() {
       FlutterSecureStoragePlatform.instance = _ThrowingStoragePlatform();
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(storage: testStorage(), debugEnvLoader: _noEnv),
           ),
@@ -499,6 +520,7 @@ void main() {
       FlutterSecureStoragePlatform.instance = _FlakyStoragePlatform({});
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(storage: testStorage(), debugEnvLoader: _noEnv),
           ),
@@ -519,6 +541,7 @@ void main() {
       FlutterSecureStoragePlatform.instance = _HangingStoragePlatform();
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(
               storage: testStorage(),
@@ -541,6 +564,7 @@ void main() {
         FlutterSecureStoragePlatform.instance = _HangingStoragePlatform();
         final container = ProviderContainer(
           overrides: [
+            sharedPreferencesProvider.overrideWithValue(testPrefs),
             authProvider.overrideWith(
               () => AuthNotifier(
                 storage: testStorage(),
@@ -577,6 +601,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(storage: storage, debugEnvLoader: _noEnv),
           ),
@@ -595,6 +620,7 @@ void main() {
     test('saveSettings and clearSettings update state', () async {
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(storage: testStorage(), debugEnvLoader: _noEnv),
           ),
@@ -604,7 +630,8 @@ void main() {
 
       await container
           .read(authProvider.notifier)
-          .saveSettings('https://firefly.test', 'secret', true);
+          .saveSettings('https://firefly.test', 'secret', true)
+          .then((saved) => expect(saved, isTrue));
       expect(container.read(authProvider).isValid, isTrue);
       expect(container.read(authProvider).serverUrl, 'https://firefly.test');
 
@@ -612,9 +639,31 @@ void main() {
       expect(container.read(authProvider).isValid, isFalse);
     });
 
+    test('a connection the device will not store is said to be so', () async {
+      final container = ProviderContainer(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
+          authProvider.overrideWith(
+            () => AuthNotifier(
+              storage: _RefusingStorage(),
+              debugEnvLoader: _noEnv,
+            ),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      final saved = await container
+          .read(authProvider.notifier)
+          .saveSettings('https://firefly.test', 'secret', false);
+      expect(saved, isFalse);
+      expect(container.read(authProvider).isValid, isTrue);
+    });
+
     test('a plain http server is refused unless it was chosen', () async {
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(storage: testStorage(), debugEnvLoader: _noEnv),
           ),
@@ -636,6 +685,7 @@ void main() {
       // so a bundle carrying an http server used to be applied unchallenged.
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(storage: testStorage(), debugEnvLoader: _noEnv),
           ),
@@ -658,6 +708,7 @@ void main() {
     test('a plain http server is kept once it was chosen', () async {
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(storage: testStorage(), debugEnvLoader: _noEnv),
           ),
@@ -678,6 +729,7 @@ void main() {
       () async {
         final container = ProviderContainer(
           overrides: [
+            sharedPreferencesProvider.overrideWithValue(testPrefs),
             authProvider.overrideWith(
               () => AuthNotifier(
                 storage: testStorage(),
@@ -709,6 +761,7 @@ void main() {
       // fails on the first real install.
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(
               storage: testStorage(),
@@ -735,6 +788,7 @@ void main() {
     test('the .env fallback may name http once it says so', () async {
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(
               storage: testStorage(),
@@ -764,6 +818,7 @@ void main() {
       await storage.write(key: 'serverUrl', value: 'https://stored.example');
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(
               storage: storage,
@@ -794,6 +849,7 @@ void main() {
       await storage.write(key: 'apiToken', value: 'stored-token');
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(
               storage: storage,
@@ -827,6 +883,7 @@ void main() {
       var loaderCalled = false;
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(
               storage: storage,
@@ -853,6 +910,7 @@ void main() {
       FlutterSecureStoragePlatform.instance = _ThrowingStoragePlatform();
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => AuthNotifier(
               storage: testStorage(),
@@ -882,6 +940,7 @@ void main() {
         FlutterSecureStoragePlatform.instance = _ThrowingStoragePlatform();
         final container = ProviderContainer(
           overrides: [
+            sharedPreferencesProvider.overrideWithValue(testPrefs),
             authProvider.overrideWith(
               () =>
                   AuthNotifier(storage: testStorage(), debugEnvLoader: _noEnv),
@@ -938,6 +997,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(() => AuthNotifier(storage: storage)),
         ],
       );
@@ -959,6 +1019,7 @@ void main() {
     test('apiServiceProvider is null when auth invalid', () {
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(() => StaticAuthNotifier(AuthSettings())),
         ],
       );
@@ -970,7 +1031,10 @@ void main() {
     test('accountsProvider uses FireflyService', () async {
       final fake = FakeFireflyService(accounts: sampleAccounts);
       final container = ProviderContainer(
-        overrides: [apiServiceProvider.overrideWithValue(fake)],
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
+          apiServiceProvider.overrideWithValue(fake),
+        ],
       );
       addTearDown(container.dispose);
 
@@ -984,6 +1048,7 @@ void main() {
       // to reconnect a server they had already connected.
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => StaticAuthNotifier(AuthSettings(), hydrated: false),
           ),
@@ -1004,6 +1069,7 @@ void main() {
     test('an unreadable keychain is named as the reason', () async {
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => StaticAuthNotifier(AuthSettings(storageUnavailable: true)),
           ),
@@ -1051,7 +1117,10 @@ void main() {
           accounts: [...sampleAccounts, expense, revenue],
         );
         final container = ProviderContainer(
-          overrides: [apiServiceProvider.overrideWithValue(fake)],
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(testPrefs),
+            apiServiceProvider.overrideWithValue(fake),
+          ],
         );
         addTearDown(container.dispose);
 
@@ -1072,7 +1141,10 @@ void main() {
     test('transactionsProvider sorts by date descending', () async {
       final fake = FakeFireflyService(transactions: sampleTransactions);
       final container = ProviderContainer(
-        overrides: [apiServiceProvider.overrideWithValue(fake)],
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
+          apiServiceProvider.overrideWithValue(fake),
+        ],
       );
       addTearDown(container.dispose);
 
@@ -1083,7 +1155,10 @@ void main() {
     test('TransactionsNotifier upsert patches cache without refetch', () async {
       final fake = FakeFireflyService(transactions: sampleTransactions);
       final container = ProviderContainer(
-        overrides: [apiServiceProvider.overrideWithValue(fake)],
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
+          apiServiceProvider.overrideWithValue(fake),
+        ],
       );
       addTearDown(container.dispose);
 
@@ -1118,7 +1193,10 @@ void main() {
     test('TransactionsNotifier remove drops the row from the cache', () async {
       final fake = FakeFireflyService(transactions: sampleTransactions);
       final container = ProviderContainer(
-        overrides: [apiServiceProvider.overrideWithValue(fake)],
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
+          apiServiceProvider.overrideWithValue(fake),
+        ],
       );
       addTearDown(container.dispose);
 
@@ -1138,7 +1216,10 @@ void main() {
         transactions: sampleTransactions,
       );
       final container = ProviderContainer(
-        overrides: [apiServiceProvider.overrideWithValue(fake)],
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
+          apiServiceProvider.overrideWithValue(fake),
+        ],
       );
       addTearDown(container.dispose);
 
@@ -1156,7 +1237,10 @@ void main() {
           transactions: sampleTransactions,
         );
         final container = ProviderContainer(
-          overrides: [apiServiceProvider.overrideWithValue(fake)],
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(testPrefs),
+            apiServiceProvider.overrideWithValue(fake),
+          ],
         );
         addTearDown(container.dispose);
 
@@ -1176,7 +1260,10 @@ void main() {
     test('budgetsProvider returns budgets', () async {
       final fake = FakeFireflyService(budgets: sampleBudgets);
       final container = ProviderContainer(
-        overrides: [apiServiceProvider.overrideWithValue(fake)],
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
+          apiServiceProvider.overrideWithValue(fake),
+        ],
       );
       addTearDown(container.dispose);
 
@@ -1187,7 +1274,10 @@ void main() {
     test('categoriesProvider and tagsProvider return values', () async {
       final fake = FakeFireflyService();
       final container = ProviderContainer(
-        overrides: [apiServiceProvider.overrideWithValue(fake)],
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
+          apiServiceProvider.overrideWithValue(fake),
+        ],
       );
       addTearDown(container.dispose);
 
@@ -1200,7 +1290,10 @@ void main() {
     test('primaryCurrencyProvider returns currency', () async {
       final fake = FakeFireflyService();
       final container = ProviderContainer(
-        overrides: [apiServiceProvider.overrideWithValue(fake)],
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
+          apiServiceProvider.overrideWithValue(fake),
+        ],
       );
       addTearDown(container.dispose);
 
@@ -1211,7 +1304,10 @@ void main() {
     test('currentUserProvider returns user', () async {
       final fake = FakeFireflyService();
       final container = ProviderContainer(
-        overrides: [apiServiceProvider.overrideWithValue(fake)],
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
+          apiServiceProvider.overrideWithValue(fake),
+        ],
       );
       addTearDown(container.dispose);
 
@@ -1222,6 +1318,7 @@ void main() {
     test('apiServiceProvider creates service when auth is valid', () {
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           authProvider.overrideWith(
             () => StaticAuthNotifier(
               AuthSettings(
@@ -1247,7 +1344,10 @@ void main() {
         transactions: sampleTransactions,
       );
       final container = ProviderContainer(
-        overrides: [apiServiceProvider.overrideWithValue(fake)],
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
+          apiServiceProvider.overrideWithValue(fake),
+        ],
       );
       addTearDown(container.dispose);
 
@@ -1304,7 +1404,10 @@ void main() {
     test('TransactionsNotifier remove during loading schedules a refresh', () {
       final fake = _DelayedTransactionsService();
       final container = ProviderContainer(
-        overrides: [apiServiceProvider.overrideWithValue(fake)],
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
+          apiServiceProvider.overrideWithValue(fake),
+        ],
       );
       addTearDown(() {
         if (!fake.gate.isCompleted) fake.gate.complete();
@@ -1403,4 +1506,18 @@ void main() {
       expect(a == Object(), isFalse);
     });
   });
+}
+
+class _RefusingStorage extends FlutterSecureStorage {
+  @override
+  Future<void> write({
+    required String key,
+    required String? value,
+    AppleOptions? iOptions,
+    AndroidOptions? aOptions,
+    LinuxOptions? lOptions,
+    WebOptions? webOptions,
+    AppleOptions? mOptions,
+    WindowsOptions? wOptions,
+  }) async => throw Exception('refused');
 }

@@ -100,6 +100,7 @@ Future<void> _serveClient(
         final admission = await admitConnection(line, authenticator);
         if (admission.rejection != null) {
           client.writeln(jsonEncode(admission.rejection));
+          await client.flush();
           continue;
         }
         if (admission.silent) continue;
@@ -115,7 +116,12 @@ Future<void> _serveClient(
         line,
         identity: identity,
       );
-      if (response != null) client.writeln(jsonEncode(response));
+      if (response != null) {
+        client.writeln(jsonEncode(response));
+        // The next message is read once this one is taken. Queued instead, the
+        // answers of a client that only sends would grow without end.
+        await client.flush();
+      }
     }
     onLog?.call('client disconnected');
   } on Object catch (error) {

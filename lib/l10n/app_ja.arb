@@ -3874,5 +3874,61 @@
   "mcpKeyIssuedBodyServer": "このキーをベアラートークンとしてサーバーに送信します。下の接続情報には入力済みです。後でこの一覧から再表示できます。",
   "mcpServerHint": "このサーバーがエージェントに直接応答するため、ブラウザーでも利用できます。",
   "undoPartlyRestored": "口座は元に戻りましたが、一緒に削除された行のうち {count} 件が戻っていません。履歴でこの項目を取り消すと、もう一度試せます。Firefly III の応答: {error}",
-  "undoFilesNotRestored": "取引は元に戻りましたが、添付ファイル {count} 件が拒否されました。Firefly III の応答: {error}"
+  "undoFilesNotRestored": "取引は元に戻りましたが、添付ファイル {count} 件が拒否されました。Firefly III の応答: {error}",
+  "nameAlreadyExists": "「{name}」はすでに存在します。",
+  "couldNotSave": "保存できませんでした: {error}",
+  "editCategory": "カテゴリを編集",
+  "editTag": "タグを編集",
+  "linkDialogHint": "一致する取引に予算、カテゴリ、タグを自動で割り当てます。",
+  "sideMenuNewContainer": "新しいコンテナ",
+  "passwordNeededForLogin": "パスワードでのサインインが必須の間は、パスワードを削除できません。",
+  "passwordNotSavedByServer": "サーバーは新しいパスワードを保存しませんでした。",
+  "serverNotConnected": "FireRaccoonサーバーに接続されていません。",
+  "agentKeyNotYours": "このキーを変更できるのは、所有者または管理者だけです。",
+  "agentKeySignInFirst": "エージェントキーを作成するにはサインインしてください。",
+  "backupsUnavailable": "バックアップには、Firefly IIIへの接続と保存先が必要です。",
+  "backupNothingToRestore": "このバックアップには復元できるものがありません。",
+  "accountNotFound": "口座「{name}」が見つかりません。",
+  "settingsPassphraseWrong": "パスフレーズが違うか、ファイルが壊れています。",
+  "settingsFileNotReadable": "このバージョンのFireRaccoonで読み取れる設定ファイルではありません。",
+  "undoLinesChanged": "元に戻していません: その後ここで行が追加または削除されており、それも取り消されてしまいます。",
+  "serverSetupCode": "セットアップコード",
+  "serverSetupCodeHint": "サーバーの起動時にログへ表示されます (docker logs fireraccoon)。",
+  "undoNotConnected": "Firefly III に接続していません。",
+  "undoOnlyTheAccount": "口座は元に戻りましたが、量が多すぎて保存できなかったため、取引は戻っていません。",
+  "deletionLosesTitle": "すべては元に戻せません",
+  "credentialsNotSaved": "接続しましたが、この端末に接続情報を保存できませんでした。次回は再入力が必要です。",
+  "loginPasswordsUnread": "この端末からパスワードを読み取れませんでした。キーチェーンのロックを解除して、もう一度お試しください。",
+  "undoFilesNotKept": "次のファイルは大きすぎて保存できなかったため、戻っていません: {names}",
+  "@undoFilesNotKept": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionLosesFiles": "次のファイルは履歴に保存できないため、完全に失われます: {names}。それでも削除しますか？",
+  "@deletionLosesFiles": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionLosesRows": "この口座のデータは多すぎて保存できません。口座は履歴から戻せますが、{count} 件の取引は完全に失われます。それでも削除しますか？",
+  "@deletionLosesRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "householdSplitOtherCurrency": "別の通貨のため集計に含まれていない件数: {count}",
+  "@householdSplitOtherCurrency": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

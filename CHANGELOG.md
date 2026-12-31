@@ -47,6 +47,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- An open app asks Firefly every five minutes whether anything changed, and
+  reads everything again only then.
 - Server: the web app is sent compressed and Firefly answers are streamed, so
   pages open faster.
 - Checking a protected backup, the money flow chart, long repeating payments,
@@ -61,6 +63,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A typed `1,000` was saved as 1, and `1.500` as 1.5. An amount that can be read two ways is now
+  refused, and `1,234.56` and `1.234,56` are both understood.
+- Undo could lose what it was meant to keep: a history that failed to load was
+  written over by the next change, and an undo without a connection counted as
+  done. The first is kept aside, the second is refused.
+- Deleting something whose files or transactions are too much for the history
+  to keep asks first and names them. It used to say it could be undone.
+- Trying again after an account came back only partly could add transactions or
+  the account itself a second time.
+- What household members owe each other forgot everything older than a year, and
+  counted other currencies as if they were the household's.
+- A connection the device refused to store was reported as saved, and was gone
+  at the next start.
+- Backups put files on repeating transactions back, and no longer leave out a
+  file that takes more than 45 seconds to download.
+- Agents: transactions filtered by reconciled status left out everything older
+  than a year without saying so.
+- A person's form stayed on saving when the server did not answer, and errors
+  still came up in English or with technical wording in front.
+- Releases were published with files missing. One now stays a draft until every
+  package is there. The `.rpm` is part of it for the first time.
 - Undoing an edit, a reconcile or a delete of a split transaction turned it into
   one line. Every line now comes back.
 - Saving a split transaction from a list that showed only some of its lines
@@ -204,6 +227,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- Server: creating the encrypted store from the browser now takes the setup code
+  the server prints in its log. Before, whoever reached a new server first could
+  choose its password and become its admin. A new store is refused while
+  `DATA_PASSWORD` is still the `CHANGE_ME` of the examples. Existing stores open
+  as before.
+- When the keychain could not be read, everybody looked like having no password
+  and could be picked from the list. The app now stays locked and says why.
+- Server: only an admin can read Firefly's users, webhooks and configuration
+  through it. An agent key can no longer change the household's settings or
+  profile pictures.
+- Server: one caller is limited to 30 wrong passwords whatever the names, a body
+  sent along with a read is ignored, and old sessions and revoked agent keys no
+  longer pile up. Behind a proxy the limit needs `TRUSTED_PROXIES`, and the
+  server warns in its log while that is missing.
+- Server: a new store costs as much to guess as a sign-in password, files in
+  `DATA_DIR` are readable by the server alone, and the web files are read-only.
+- Agents: `delete_account` changes nothing until it is called with `confirm`,
+  and says first how many transactions would go.
+- The list of recent apps shows no balances any more, on iOS and on Android 13
+  and later.
 - Signing out while the server did not answer left the app sending the old
   session with every later call.
 - Server: "Log out" and "Switch user" did not end the session, so whoever opened

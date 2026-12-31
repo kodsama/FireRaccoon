@@ -149,7 +149,7 @@ void main() {
         () => container
             .read(peopleProvider.notifier)
             .addPerson(name: 'alex', colorValue: _kColor, password: 'weak'),
-        throwsArgumentError,
+        throwsStateError,
       );
       expect(container.read(peopleProvider).isEnabled, isFalse);
     });
@@ -214,6 +214,17 @@ void main() {
     );
     addTearDown(container.dispose);
     await waitHydrated(container);
+
+    // Nor does it make everybody look like having none.
+    final locked = container.read(peopleProvider);
+    expect(locked.passwordsUnread, isTrue);
+    expect(locked.requiresLoginGate, isTrue);
+    expect(
+      await container
+          .read(peopleProvider.notifier)
+          .selectPerson(locked.people.single.id),
+      isNull,
+    );
     keychain.locked = false;
     // A change made while nobody knows who has a password.
     await container
@@ -348,7 +359,7 @@ void main() {
               colorValue: 0xFF10B981,
               password: _kStrongPassword,
             ),
-        throwsArgumentError,
+        throwsStateError,
       );
     });
 
@@ -601,7 +612,7 @@ void main() {
                 oldPassword: _kStrongPassword,
                 newPassword: 'weak',
               ),
-          throwsArgumentError,
+          throwsStateError,
         );
       },
     );
@@ -1018,5 +1029,45 @@ void main() {
     // the app would look wrong.
     expect(PeopleNotifier().pbkdf2Iterations, kPbkdf2Iterations);
     expect(kTestPbkdf2Iterations, lessThan(kPbkdf2Iterations));
+  });
+
+  test('people without passwords get in without a keychain', () async {
+    final first = await buildContainer();
+    await waitHydrated(first);
+    await addAdmin(first, password: null);
+    first.dispose();
+
+    FlutterSecureStoragePlatform.instance = _ThrowingStoragePlatform();
+    final container = await buildContainer();
+    addTearDown(container.dispose);
+    await waitHydrated(container);
+    final state = container.read(peopleProvider);
+    expect(state.passwordsUnread, isFalse);
+    expect(
+      await container
+          .read(peopleProvider.notifier)
+          .selectPerson(state.people.single.id),
+      isNotNull,
+    );
+  });
+
+  test('trying the passwords again opens the gate to them', () async {
+    final first = await buildContainer();
+    await waitHydrated(first);
+    await addAdmin(first);
+    first.dispose();
+
+    final keychain = _LockableStoragePlatform(secureStorage)..locked = true;
+    FlutterSecureStoragePlatform.instance = keychain;
+    final container = await buildContainer();
+    addTearDown(container.dispose);
+    await waitHydrated(container);
+    expect(container.read(peopleProvider).passwordsUnread, isTrue);
+
+    keychain.locked = false;
+    await container.read(peopleProvider.notifier).retryPasswords();
+    final state = container.read(peopleProvider);
+    expect(state.passwordsUnread, isFalse);
+    expect(state.people.single.hasPassword, isTrue);
   });
 }

@@ -7256,4 +7256,116 @@ class AppLocalizationsPt extends AppLocalizations {
   String undoFilesNotRestored(int count, String error) {
     return 'A transação voltou, mas $count dos seus ficheiros foram recusados. Resposta do Firefly III: $error';
   }
+
+  @override
+  String nameAlreadyExists(String name) {
+    return '\"$name\" já existe.';
+  }
+
+  @override
+  String couldNotSave(String error) {
+    return 'Não foi possível guardar: $error';
+  }
+
+  @override
+  String get editCategory => 'Editar categoria';
+
+  @override
+  String get editTag => 'Editar etiqueta';
+
+  @override
+  String get linkDialogHint =>
+      'Atribui automaticamente um orçamento, uma categoria ou uma etiqueta às transações correspondentes.';
+
+  @override
+  String get sideMenuNewContainer => 'Novo contentor';
+
+  @override
+  String get passwordNeededForLogin =>
+      'Não é possível remover uma palavra-passe enquanto o início de sessão com palavra-passe for obrigatório.';
+
+  @override
+  String get passwordNotSavedByServer =>
+      'O servidor não guardou a nova palavra-passe.';
+
+  @override
+  String get serverNotConnected => 'Sem ligação ao servidor FireRaccoon.';
+
+  @override
+  String get agentKeyNotYours =>
+      'Só o proprietário ou um administrador pode alterar esta chave.';
+
+  @override
+  String get agentKeySignInFirst =>
+      'Inicie sessão para criar uma chave de agente.';
+
+  @override
+  String get backupsUnavailable =>
+      'As cópias de segurança precisam de uma ligação ao Firefly III e de um local onde as guardar.';
+
+  @override
+  String get backupNothingToRestore =>
+      'Esta cópia de segurança não contém nada que possa ser restaurado.';
+
+  @override
+  String accountNotFound(String name) {
+    return 'A conta \"$name\" não foi encontrada.';
+  }
+
+  @override
+  String get settingsPassphraseWrong =>
+      'Frase-passe errada ou ficheiro danificado.';
+
+  @override
+  String get settingsFileNotReadable =>
+      'este não é um ficheiro de definições que esta versão do FireRaccoon consiga ler.';
+
+  @override
+  String get undoLinesChanged =>
+      'Não revertido: desde então foram adicionadas ou removidas linhas aqui, e isto também as reverteria.';
+
+  @override
+  String get serverSetupCode => 'Código de configuração';
+
+  @override
+  String get serverSetupCodeHint =>
+      'O servidor mostra-o no registo ao arrancar (docker logs fireraccoon).';
+
+  @override
+  String get undoNotConnected => 'Sem ligação ao Firefly III.';
+
+  @override
+  String get undoOnlyTheAccount =>
+      'A conta voltou, mas não as suas transações: eram demasiadas para guardar.';
+
+  @override
+  String get deletionLosesTitle => 'Nem tudo pode voltar';
+
+  @override
+  String get credentialsNotSaved =>
+      'Ligado, mas este dispositivo recusou guardar a ligação. Terá de a introduzir de novo da próxima vez.';
+
+  @override
+  String get loginPasswordsUnread =>
+      'Não foi possível ler as palavras-passe neste dispositivo. Desbloqueie o porta-chaves e tente de novo.';
+
+  @override
+  String undoFilesNotKept(String names) {
+    return 'Estes ficheiros eram demasiado grandes para guardar e não voltaram: $names';
+  }
+
+  @override
+  String deletionLosesFiles(String names) {
+    return 'O histórico não consegue guardar estes ficheiros, que se perderão de vez: $names. Eliminar mesmo assim?';
+  }
+
+  @override
+  String deletionLosesRows(int count) {
+    return 'Esta conta tem demasiado para guardar. O histórico pode repor a conta, mas as suas $count transações perder-se-ão de vez. Eliminar mesmo assim?';
+  }
+
+  @override
+  String householdSplitOtherCurrency(int count) {
+    return 'Não contadas, por estarem noutra moeda: $count';
+  }
 }

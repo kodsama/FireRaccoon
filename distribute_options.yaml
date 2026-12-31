@@ -2,7 +2,7 @@
 #
 # From the repo root:
 #   dart pub global activate flutter_distributor
-#   flutter_distributor package --platform linux --targets appimage,deb,rpm
+#   flutter_distributor package --platform linux --targets appimage,deb
 #   flutter_distributor package --platform windows --targets exe
 #
 # BINARY_NAME is fireraccoon (linux/windows CMakeLists.txt). Display name is
@@ -23,13 +23,6 @@ releases:
         package:
           platform: linux
           target: deb
-          build_args:
-            obfuscate: true
-            split-debug-info: build/symbols/linux
-      - name: linux-rpm
-        package:
-          platform: linux
-          target: rpm
           build_args:
             obfuscate: true
             split-debug-info: build/symbols/linux

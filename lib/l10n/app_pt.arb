@@ -3799,5 +3799,61 @@
   "mcpKeyIssuedBodyServer": "Envie esta chave ao servidor como token bearer. Os detalhes abaixo já a incluem. Você pode reabri-la depois nesta lista.",
   "mcpServerHint": "Este servidor responde aos agentes por conta própria, inclusive quando você usa um navegador.",
   "undoPartlyRestored": "A conta voltou, mas faltam {count} das linhas eliminadas com ela. Reverta esta entrada no histórico para tentar de novo. Resposta do Firefly III: {error}",
-  "undoFilesNotRestored": "A transação voltou, mas {count} dos seus ficheiros foram recusados. Resposta do Firefly III: {error}"
+  "undoFilesNotRestored": "A transação voltou, mas {count} dos seus ficheiros foram recusados. Resposta do Firefly III: {error}",
+  "nameAlreadyExists": "\"{name}\" já existe.",
+  "couldNotSave": "Não foi possível guardar: {error}",
+  "editCategory": "Editar categoria",
+  "editTag": "Editar etiqueta",
+  "linkDialogHint": "Atribui automaticamente um orçamento, uma categoria ou uma etiqueta às transações correspondentes.",
+  "sideMenuNewContainer": "Novo contentor",
+  "passwordNeededForLogin": "Não é possível remover uma palavra-passe enquanto o início de sessão com palavra-passe for obrigatório.",
+  "passwordNotSavedByServer": "O servidor não guardou a nova palavra-passe.",
+  "serverNotConnected": "Sem ligação ao servidor FireRaccoon.",
+  "agentKeyNotYours": "Só o proprietário ou um administrador pode alterar esta chave.",
+  "agentKeySignInFirst": "Inicie sessão para criar uma chave de agente.",
+  "backupsUnavailable": "As cópias de segurança precisam de uma ligação ao Firefly III e de um local onde as guardar.",
+  "backupNothingToRestore": "Esta cópia de segurança não contém nada que possa ser restaurado.",
+  "accountNotFound": "A conta \"{name}\" não foi encontrada.",
+  "settingsPassphraseWrong": "Frase-passe errada ou ficheiro danificado.",
+  "settingsFileNotReadable": "este não é um ficheiro de definições que esta versão do FireRaccoon consiga ler.",
+  "undoLinesChanged": "Não revertido: desde então foram adicionadas ou removidas linhas aqui, e isto também as reverteria.",
+  "serverSetupCode": "Código de configuração",
+  "serverSetupCodeHint": "O servidor mostra-o no registo ao arrancar (docker logs fireraccoon).",
+  "undoNotConnected": "Sem ligação ao Firefly III.",
+  "undoOnlyTheAccount": "A conta voltou, mas não as suas transações: eram demasiadas para guardar.",
+  "deletionLosesTitle": "Nem tudo pode voltar",
+  "credentialsNotSaved": "Ligado, mas este dispositivo recusou guardar a ligação. Terá de a introduzir de novo da próxima vez.",
+  "loginPasswordsUnread": "Não foi possível ler as palavras-passe neste dispositivo. Desbloqueie o porta-chaves e tente de novo.",
+  "undoFilesNotKept": "Estes ficheiros eram demasiado grandes para guardar e não voltaram: {names}",
+  "@undoFilesNotKept": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionLosesFiles": "O histórico não consegue guardar estes ficheiros, que se perderão de vez: {names}. Eliminar mesmo assim?",
+  "@deletionLosesFiles": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionLosesRows": "Esta conta tem demasiado para guardar. O histórico pode repor a conta, mas as suas {count} transações perder-se-ão de vez. Eliminar mesmo assim?",
+  "@deletionLosesRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "householdSplitOtherCurrency": "Não contadas, por estarem noutra moeda: {count}",
+  "@householdSplitOtherCurrency": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

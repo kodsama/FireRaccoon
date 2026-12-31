@@ -234,7 +234,7 @@ class _FireflyBackupSectionState extends ConsumerState<FireflyBackupSection> {
                 return Padding(
                   padding: const EdgeInsets.all(16),
                   child: Text(
-                    '$error',
+                    readableError(error),
                     style: TextStyle(color: theme.colorScheme.error),
                   ),
                 );
@@ -298,7 +298,7 @@ class _TakeBackupButton extends ConsumerWidget {
     } on Object catch (error, stackTrace) {
       _log.severe('Backup failed', error, stackTrace);
       if (!context.mounted) return;
-      showErrorToast(context, l10n.backupFailed('$error'));
+      showErrorToast(context, l10n.backupFailed(readableError(error)));
     }
   }
 
@@ -503,7 +503,7 @@ class _BackupTile extends ConsumerWidget {
       );
     } on Object catch (error) {
       if (!context.mounted) return;
-      showErrorToast(context, l10n.backupRestoreFailed('$error'));
+      showErrorToast(context, l10n.backupRestoreFailed(readableError(error)));
     }
   }
 
@@ -525,7 +525,7 @@ class _BackupTile extends ConsumerWidget {
       return;
     } on Object catch (error) {
       if (!context.mounted) return;
-      showErrorToast(context, l10n.backupRestoreFailed('$error'));
+      showErrorToast(context, l10n.backupRestoreFailed(readableError(error)));
       return;
     }
     if (!context.mounted) return;
@@ -560,7 +560,7 @@ class _BackupTile extends ConsumerWidget {
       );
     } on Object catch (error) {
       if (!context.mounted) return;
-      showErrorToast(context, l10n.backupRestoreFailed('$error'));
+      showErrorToast(context, l10n.backupRestoreFailed(readableError(error)));
     }
   }
 

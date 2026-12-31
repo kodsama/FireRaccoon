@@ -270,7 +270,7 @@ class _LiabilityCreateDialogState
         const SizedBox(height: 16),
         currenciesAsync.when(
           loading: () => const LinearProgressIndicator(),
-          error: (e, _) => Text(e.toString()),
+          error: (e, _) => Text(readableError(e)),
           data: (currencies) => DropdownButtonFormField<String>(
             initialValue: currencies.any((c) => c.code == _currencyCode)
                 ? _currencyCode

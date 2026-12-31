@@ -6,6 +6,7 @@ import '../store/secure_storage.dart';
 import '../deployment/deployment_providers.dart';
 import '../store/remote_server_client.dart';
 import 'auth_provider.dart';
+import 'locale_provider.dart';
 
 const _kServerSessionKey = 'serverSessionToken';
 
@@ -147,14 +148,16 @@ class ServerSessionNotifier extends AsyncNotifier<ServerSession?> {
   Future<void> unlockStore({
     required String password,
     String? confirmPassword,
+    String? setupCode,
   }) async {
     final client = _client;
     if (client == null) {
-      throw StateError('Server client not ready');
+      throw StateError(ref.l10n.serverNotConnected);
     }
     await client.unlockStore(
       password: password,
       confirmPassword: confirmPassword,
+      setupCode: setupCode,
     );
     final caps = await client.getCapabilities();
     final session = ServerSession(
@@ -178,7 +181,7 @@ class ServerSessionNotifier extends AsyncNotifier<ServerSession?> {
   }) async {
     final client = _client;
     if (client == null) {
-      throw StateError('Server client not ready');
+      throw StateError(ref.l10n.serverNotConnected);
     }
     final body = await client.setup(
       adminName: adminName,
@@ -203,7 +206,7 @@ class ServerSessionNotifier extends AsyncNotifier<ServerSession?> {
   Future<void> login({required String name, required String password}) async {
     final client = _client;
     if (client == null) {
-      throw StateError('Server client not ready');
+      throw StateError(ref.l10n.serverNotConnected);
     }
     final body = await client.login(name: name, password: password);
     final token = body['sessionToken'] as String? ?? '';

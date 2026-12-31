@@ -236,6 +236,7 @@ const Map<String, String> _attachableTypes = {
   'Budget': 'budgets',
   'Category': 'categories',
   'PiggyBank': 'piggy_banks',
+  'Recurrence': 'recurrences',
   'Tag': 'tags',
 };
 

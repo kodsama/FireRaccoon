@@ -162,7 +162,7 @@ class _CombinedListState extends ConsumerState<_CombinedList> {
 
     final error = billsAsync.error ?? recurrencesAsync.error;
     if (error != null) {
-      return Center(child: Text(l10n.errorGeneric(error.toString())));
+      return Center(child: Text(l10n.errorGeneric(readableError(error))));
     }
 
     final bills = billsAsync.value ?? const [];

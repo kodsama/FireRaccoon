@@ -27,18 +27,27 @@ import '../helpers/password_cost.dart';
 import '../helpers/static_people_notifier.dart';
 
 class _FixedPeopleNotifier extends PeopleNotifier {
-  _FixedPeopleNotifier(this._people, {required this.requirePassword})
-    : super(
-        storage: const FlutterSecureStorage(),
-        biometricAuth: FakeBiometricAuth(available: false),
-        pbkdf2Iterations: kTestPbkdf2Iterations,
-      );
+  _FixedPeopleNotifier(
+    this._people, {
+    required this.requirePassword,
+    this.unread = false,
+  }) : super(
+         storage: const FlutterSecureStorage(),
+         biometricAuth: FakeBiometricAuth(available: false),
+         pbkdf2Iterations: kTestPbkdf2Iterations,
+       );
 
   final List<Person> _people;
   final bool requirePassword;
+  final bool unread;
+  var retries = 0;
+
+  @override
+  Future<void> retryPasswords() async => retries++;
 
   @override
   PeopleState build() => PeopleState(
+    passwordsUnread: unread,
     config: AccountOwnershipConfig(people: _people),
     requirePasswordLogin: requirePassword,
     isHydrated: true,
@@ -63,6 +72,7 @@ Future<void> _pump(
   required List<Person> people,
   required bool requirePassword,
   List<Override> extraOverrides = const [],
+  _FixedPeopleNotifier? notifier,
 }) async {
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
@@ -74,7 +84,9 @@ Future<void> _pump(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         peopleProvider.overrideWith(
-          () => _FixedPeopleNotifier(people, requirePassword: requirePassword),
+          () =>
+              notifier ??
+              _FixedPeopleNotifier(people, requirePassword: requirePassword),
         ),
         ...extraOverrides,
       ],
@@ -269,5 +281,24 @@ void main() {
       ),
     );
     expect(password.controller.text, isEmpty);
+  });
+
+  testWidgets('says when the passwords could not be read, and tries again', (
+    tester,
+  ) async {
+    final notifier = _FixedPeopleNotifier(
+      [testPerson('p1', 'Alex')],
+      requirePassword: true,
+      unread: true,
+    );
+    await _pump(
+      tester,
+      people: const [],
+      requirePassword: true,
+      notifier: notifier,
+    );
+    expect(find.textContaining('could not be read'), findsOneWidget);
+    await tester.tap(find.text('Try again'));
+    expect(notifier.retries, 1);
   });
 }

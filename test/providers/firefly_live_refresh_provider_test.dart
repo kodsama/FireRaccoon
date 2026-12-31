@@ -2,11 +2,16 @@ import 'dart:async';
 
 import 'package:clock/clock.dart';
 import 'package:fake_async/fake_async.dart';
+import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/providers/firefly_live_refresh_provider.dart';
 import 'package:fireraccoon/providers/mcp_provider.dart';
+import 'package:fireraccoon_engine/models/account.dart';
+import 'package:fireraccoon_engine/models/transaction.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers/mock_firefly_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -16,9 +21,16 @@ void main() {
   /// A container with the live refresh mounted, as the app shell does, and a
   /// reload that only counts. Runs inside fake time so the coalescing window,
   /// the 60 s throttle and the 5 min timer are driven by [async].
-  ProviderContainer mount(FakeAsync async, {Future<void> Function()? action}) {
+  ProviderContainer mount(
+    FakeAsync async, {
+    Future<void> Function()? action,
+    Future<bool> Function()? hasChanged,
+  }) {
     final container = ProviderContainer(
       overrides: [
+        fireflyChangedProvider.overrideWithValue(
+          hasChanged ?? () async => true,
+        ),
         fireflyRefreshActionProvider.overrideWithValue(
           action ??
               () {
@@ -217,6 +229,7 @@ void main() {
       inFakeTime((async) {
         final scheduler = FireflyRefreshScheduler(
           refresh: () async => reloads++,
+          hasChanged: () async => true,
         );
         scheduler.dispose();
 
@@ -227,5 +240,81 @@ void main() {
         expect(reloads, 0);
       });
     });
+  });
+
+  test('the timer reloads only what changed', () {
+    inFakeTime((async) {
+      var changed = false;
+      final container = mount(async, hasChanged: () async => changed);
+      async.elapse(const Duration(minutes: 11));
+      expect(reloads, 0);
+      changed = true;
+      async.elapse(const Duration(minutes: 5));
+      expect(reloads, 1);
+      container.dispose();
+    });
+  });
+
+  test('a check that fails is not a change', () {
+    inFakeTime((async) {
+      final container = mount(
+        async,
+        hasChanged: () async => throw StateError('offline'),
+      );
+      async.elapse(const Duration(minutes: 6));
+      expect(reloads, 0);
+      container.dispose();
+    });
+  });
+
+  test('a new row, an edit and a balance each count as a change', () async {
+    Transaction row(String id, String text) => Transaction(
+      id: id,
+      type: 'withdrawal',
+      date: DateTime(2026, 3, 1),
+      amount: 5,
+      description: text,
+      sourceName: 'Savings',
+      destinationName: 'Shop',
+      categoryName: '',
+      currencySymbol: '€',
+      currencyCode: 'EUR',
+    );
+    Account savings(double balance) => Account(
+      id: '1',
+      name: 'Savings',
+      type: 'asset',
+      role: 'defaultAsset',
+      currentBalance: balance,
+      currencySymbol: '€',
+      currencyCode: 'EUR',
+    );
+    final firefly = FakeFireflyService(
+      accounts: [savings(10)],
+      transactions: [row('1', 'Food')],
+    );
+    final container = ProviderContainer(
+      overrides: [apiServiceProvider.overrideWithValue(firefly)],
+    );
+    addTearDown(container.dispose);
+    final changed = container.read(fireflyChangedProvider);
+
+    expect(await changed(), isTrue, reason: 'nothing to compare with yet');
+    expect(await changed(), isFalse);
+    firefly.transactions[0] = row('1', 'Bread');
+    expect(await changed(), isTrue);
+    firefly.accounts[0] = savings(11);
+    expect(await changed(), isTrue);
+    firefly.transactions.add(row('2', 'Soap'));
+    expect(await changed(), isTrue);
+    expect(await changed(), isFalse);
+  });
+
+  test('nothing changes while there is no connection', () async {
+    final container = ProviderContainer(
+      overrides: [apiServiceProvider.overrideWithValue(null)],
+    );
+    addTearDown(container.dispose);
+    expect(await container.read(fireflyChangedProvider)(), isFalse);
   });
 }

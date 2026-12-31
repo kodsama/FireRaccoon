@@ -10,6 +10,7 @@ import '../providers/theme_provider.dart';
 import '../providers/wealth_providers.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../utils/app_feedback.dart';
 import '../widgets/entity_screen_header.dart';
 import '../widgets/wealth_charts.dart';
 
@@ -43,7 +44,7 @@ class WealthScreen extends ConsumerWidget {
               skipLoadingOnReload: true,
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) =>
-                  Center(child: Text(l10n.errorGeneric(error.toString()))),
+                  Center(child: Text(l10n.errorGeneric(readableError(error)))),
               data: (overTime) {
                 if (overTime.months.length < 2) {
                   return Text(

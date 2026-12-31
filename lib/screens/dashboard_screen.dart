@@ -16,6 +16,7 @@ import '../router/projection_route.dart';
 import '../router/route_navigation.dart';
 import '../router/route_query.dart';
 import '../router/transactions_route.dart';
+import '../utils/app_feedback.dart';
 import '../utils/search_filter.dart';
 import '../utils/create_flows.dart';
 import '../theme/app_theme.dart';
@@ -230,7 +231,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           ? const LoadingBody()
           : LoadFailureView(
               error: error,
-              message: l10n.errorLoadingData(error.toString()),
+              message: l10n.errorLoadingData(readableError(error)),
             ),
       data: (_) {
         final period = _periodContext(
@@ -648,7 +649,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           ? const LoadingBody()
           : LoadFailureView(
               error: error,
-              message: l10n.errorGeneric(error.toString()),
+              message: l10n.errorGeneric(readableError(error)),
             ),
       data: (accounts) {
         final transactions = transactionsAsync.value ?? [];
@@ -814,7 +815,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           ? const LoadingBody()
           : LoadFailureView(
               error: error,
-              message: l10n.errorGeneric(error.toString()),
+              message: l10n.errorGeneric(readableError(error)),
             ),
       data: (accounts) {
         final selection = ref.watch(selectedPeriodProvider);

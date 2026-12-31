@@ -24,6 +24,8 @@ Future<void> jsonStoreWrite(String path, String contents) async {
   await next.rename(path);
 }
 
+Future<void> jsonStoreRename(String path, String to) => File(path).rename(to);
+
 Future<void> jsonStoreWriteBytes(String path, List<int> bytes) async {
   await File(path).writeAsBytes(bytes, flush: true);
 }

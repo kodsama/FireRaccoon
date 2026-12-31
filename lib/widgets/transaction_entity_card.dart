@@ -15,6 +15,7 @@ import '../providers/transaction_list_refresh.dart';
 import '../providers/undo_history_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/app_feedback.dart';
+import '../utils/account_deletion.dart';
 import '../utils/deletion_payload.dart';
 import '../utils/balance_check_selection.dart';
 import '../utils/display_labels.dart';
@@ -333,30 +334,33 @@ Future<void> deleteTransactionEntity(
 
   try {
     final service = container.read(apiServiceProvider);
-    if (service != null) {
-      // Deleting takes every leg, so the undo has to know every leg, and a row
-      // from a filtered list may hold only some.
-      final whole = transaction.mayMissLegs
-          ? await service.getTransaction(transaction.id)
-          : transaction;
-      final files = await transactionFilesPayload(service, transaction.id);
-      await service.deleteTransaction(transaction.id);
-      container
-          .read(undoHistoryProvider.notifier)
-          .record(
-            title: container.l10n.undoActionTypeTransactionDelete,
-            details: container.l10n.historyDetailTransactionDeleted(
-              transaction.description,
-            ),
-            type: UndoActionType.transactionDelete,
-            undoPayload: {...transactionUndoPayload(whole), ...files},
-            redoPayload: {'transactionId': transaction.id},
-          );
+    if (service == null) throw StateError(l10n.undoNotConnected);
+    // Deleting takes every leg, so the undo has to know every leg, and a row
+    // from a filtered list may hold only some.
+    final whole = transaction.mayMissLegs
+        ? await service.getTransaction(transaction.id)
+        : transaction;
+    final files = await transactionFilesPayload(service, transaction.id);
+    final loss = deletionLoss(files, l10n);
+    if (loss != null) {
+      if (!context.mounted || !await askToLose(context)(loss)) return;
     }
+    await service.deleteTransaction(transaction.id);
+    container
+        .read(undoHistoryProvider.notifier)
+        .record(
+          title: container.l10n.undoActionTypeTransactionDelete,
+          details: container.l10n.historyDetailTransactionDeleted(
+            transaction.description,
+          ),
+          type: UndoActionType.transactionDelete,
+          undoPayload: {...transactionUndoPayload(whole), ...files},
+          redoPayload: {'transactionId': transaction.id},
+        );
     await refreshTransactionListsIn(
       container,
       filterAccount,
-      remove: service != null ? transaction : null,
+      remove: transaction,
     );
     await onMutated?.call();
     if (context.mounted) {

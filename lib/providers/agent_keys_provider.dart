@@ -5,6 +5,7 @@ import '../deployment/deployment_providers.dart';
 import '../models/people_models.dart';
 import '../store/agent_key_store.dart';
 import '../store/remote_server_client.dart';
+import 'locale_provider.dart';
 import 'people_providers.dart';
 import 'server_session_provider.dart';
 
@@ -143,7 +144,7 @@ class AgentKeysNotifier extends AsyncNotifier<List<AgentKeyView>> {
 
   void _requireOwnerOrAdmin(AgentKey key) {
     if (_isOwner(key) || ref.read(canManagePeopleProvider)) return;
-    throw StateError('Only its owner or an admin may change this key');
+    throw StateError(ref.l10n.agentKeyNotYours);
   }
 
   /// Issues a key for the signed-in person and returns its secret, which stays
@@ -154,7 +155,7 @@ class AgentKeysNotifier extends AsyncNotifier<List<AgentKeyView>> {
     }
     if (ref.read(deploymentConfigProvider).isServer) {
       final client = ref.read(serverSessionProvider.notifier).client;
-      if (client == null) throw StateError('Server client not ready');
+      if (client == null) throw StateError(ref.l10n.serverNotConnected);
       final body = await client.issueAgentKey(label: label.trim());
       state = AsyncData(await _loadRemote());
       return body['secret'] as String? ?? '';
@@ -198,7 +199,7 @@ class AgentKeysNotifier extends AsyncNotifier<List<AgentKeyView>> {
   Future<String?> revealSecret(String keyId) async {
     if (ref.read(deploymentConfigProvider).isServer) {
       final client = ref.read(serverSessionProvider.notifier).client;
-      if (client == null) throw StateError('Server client not ready');
+      if (client == null) throw StateError(ref.l10n.serverNotConnected);
       try {
         final secret = await client.fetchAgentKeySecret(keyId);
         return secret.isEmpty ? null : secret;
@@ -218,7 +219,7 @@ class AgentKeysNotifier extends AsyncNotifier<List<AgentKeyView>> {
   Future<void> revoke(String keyId) async {
     if (ref.read(deploymentConfigProvider).isServer) {
       final client = ref.read(serverSessionProvider.notifier).client;
-      if (client == null) throw StateError('Server client not ready');
+      if (client == null) throw StateError(ref.l10n.serverNotConnected);
       await client.revokeAgentKey(keyId);
       state = AsyncData(await _loadRemote());
       return;
@@ -268,7 +269,7 @@ class AgentKeysNotifier extends AsyncNotifier<List<AgentKeyView>> {
   Future<void> forget(String keyId) async {
     if (ref.read(deploymentConfigProvider).isServer) {
       final client = ref.read(serverSessionProvider.notifier).client;
-      if (client == null) throw StateError('Server client not ready');
+      if (client == null) throw StateError(ref.l10n.serverNotConnected);
       await client.forgetAgentKey(keyId);
       state = AsyncData(await _loadRemote());
       return;
@@ -293,7 +294,7 @@ class AgentKeysNotifier extends AsyncNotifier<List<AgentKeyView>> {
     final people = ref.read(peopleProvider);
     return people.currentPerson?.id ??
         (people.isEnabled
-            ? throw StateError('Sign in to issue an agent key')
+            ? throw StateError(ref.l10n.agentKeySignInFirst)
             : kLocalAgentKeyOwnerId);
   }
 

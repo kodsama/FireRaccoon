@@ -797,8 +797,7 @@ void main() {
       paginatedTransactionsProvider(null).notifier,
     );
 
-    container.read(paginatedTransactionsProvider(null));
-    await Future<void>.delayed(const Duration(milliseconds: 200));
+    await waitForPaginatedLoad(container, null);
 
     final reload = notifier.refresh();
     await Future<void>.delayed(const Duration(milliseconds: 10));

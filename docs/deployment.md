@@ -38,11 +38,18 @@ GitHub immutable releases permanently reserve a tag name once a release for it
 has been published. Deleting that release does not free the name; bump the
 version instead. Do not invent a `v`-prefixed twin of a burned tag.
 
+For the same reason a release that lacks a file is not published. Nothing can be
+added to it afterwards, so it stays a draft, visible to the owner only. The run
+fails and names what is missing (`tool/release_files.sh` holds the list), and
+`release-retry.yml` runs the failed jobs again, twice at most. After that, run
+them again from the Actions page, or publish the draft by hand as it is.
+
 Pushing a version tag that points at `main` builds every platform in parallel
 and attaches artifacts to a GitHub Release for that tag:
+
 | Platform | Artifacts |
 |----------|-----------|
-| Android | `*.apk`, `*.aab`, Linux MCP binary |
+| Android | `*.apk`, `*.aab` |
 | iOS | unsigned `*.ipa` |
 | macOS | `FireRaccoon-macos.dmg`, macOS MCP binary |
 | Windows | Inno `*.exe` installer, WiX `*.msi`, raw Release `.zip`, Windows MCP binary |
@@ -66,8 +73,8 @@ format that can be installed somewhere secure storage will not work; the app
 reports that as an unreadable store rather than as an empty one.
 
 Packaging configs: `distribute_options.yaml`, `windows/packaging/exe/`,
-`linux/packaging/{appimage,deb,rpm}/`, `packaging/windows/product.wxs`,
-`packaging/linux/`.
+`linux/packaging/{appimage,deb}/`, `packaging/windows/product.wxs`,
+`packaging/linux/` (desktop entry, `.rpm`).
 
 ## Docker (web only)
 
@@ -391,8 +398,12 @@ Credentials are never embedded in builds or images. Users connect once via
   End users then only enter their **account** password at `/login`.
 - If the store already exists and `DATA_PASSWORD` is missing, the UI
   tells the operator to set the env var (optional emergency unlock only).
+- The server will not create a store with the `CHANGE_ME` password of the
+  examples.
 - If `DATA_DIR` is empty and the env var is unset, a one-time create form
-  appears; after that, put the same password in `DATA_PASSWORD` so
+  appears. It asks for the setup code the server prints in its log
+  (`docker logs fireraccoon`), so that only you can claim a new server. After
+  that, put the same password in `DATA_PASSWORD` so
   restarts unlock automatically.
 - Mount durable state on volume `fireraccoon_data` (default) or a bind path:
   `./data/fireraccoon:/data`.
@@ -411,8 +422,11 @@ Credentials are never embedded in builds or images. Users connect once via
 
 ```bash
 flutter pub get
-flutter build web --release
+flutter build web --release --csp --no-web-resources-cdn
 ```
+
+The two flags keep the renderer on your own server instead of Google's. Flutter
+still asks `fonts.gstatic.com` for characters the bundled fonts lack.
 
 Serve `build/web/` with any static file server (nginx, Caddy, `dart pub global run dhttpd`, etc.).
 

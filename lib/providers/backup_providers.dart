@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../deployment/deployment_providers.dart';
 import '../store/browser_backup_store.dart';
 import 'data_providers.dart';
+import 'locale_provider.dart';
 import 'server_session_provider.dart';
 
 /// Directory local-mode backups are written to, resolved once at startup.
@@ -102,7 +103,7 @@ class BackupsNotifier extends AsyncNotifier<List<BackupManifest>> {
   Future<BackupManifest> create({String? password}) async {
     final service = ref.read(backupServiceProvider);
     if (service == null) {
-      throw StateError('Backups are unavailable in this deployment');
+      throw StateError(ref.l10n.backupsUnavailable);
     }
     _progress.value = const BackupActivity(running: true);
     try {
@@ -187,7 +188,7 @@ class BackupsNotifier extends AsyncNotifier<List<BackupManifest>> {
     final service = ref.read(backupServiceProvider);
     final api = ref.read(apiServiceProvider);
     if (service == null || api == null) {
-      throw StateError('Backups are unavailable in this deployment');
+      throw StateError(ref.l10n.backupsUnavailable);
     }
     _progress.value = const BackupActivity(running: true, stage: 'verify');
     try {
@@ -230,12 +231,12 @@ class BackupsNotifier extends AsyncNotifier<List<BackupManifest>> {
     final service = ref.read(backupServiceProvider);
     final api = ref.read(apiServiceProvider);
     if (service == null || api == null) {
-      throw StateError('Backups are unavailable in this deployment');
+      throw StateError(ref.l10n.backupsUnavailable);
     }
     final manifest = await service.read(backupId);
     final snapshot = await service.snapshot(backupId, password: password);
     if (manifest == null || snapshot == null) {
-      throw StateError('Backup $backupId has no snapshot to restore from');
+      throw StateError(ref.l10n.backupNothingToRestore);
     }
     final owner = await api.getCurrentUser();
     if (manifest.ownerId != null && manifest.ownerId != owner.id) {
@@ -260,7 +261,7 @@ class BackupsNotifier extends AsyncNotifier<List<BackupManifest>> {
   }) async {
     final api = ref.read(apiServiceProvider);
     if (api == null) {
-      throw StateError('Not connected to Firefly III');
+      throw const FireflyNotConnectedException();
     }
     // Sealed the same way the backup being restored was, so the safety net is
     // no more readable than what it protects.

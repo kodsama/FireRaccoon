@@ -12129,6 +12129,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The transaction is back, but {count} of its files were refused. Firefly III said: {error}'**
   String undoFilesNotRestored(int count, String error);
+
+  /// No description provided for @nameAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" already exists.'**
+  String nameAlreadyExists(String name);
+
+  /// No description provided for @couldNotSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save: {error}'**
+  String couldNotSave(String error);
+
+  /// No description provided for @editCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Category'**
+  String get editCategory;
+
+  /// No description provided for @editTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Tag'**
+  String get editTag;
+
+  /// No description provided for @linkDialogHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-assign budget, category, or tag to matching transactions.'**
+  String get linkDialogHint;
+
+  /// No description provided for @sideMenuNewContainer.
+  ///
+  /// In en, this message translates to:
+  /// **'New Container'**
+  String get sideMenuNewContainer;
+
+  /// No description provided for @passwordNeededForLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'A password cannot be removed while signing in with one is required.'**
+  String get passwordNeededForLogin;
+
+  /// No description provided for @passwordNotSavedByServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not save the new password.'**
+  String get passwordNotSavedByServer;
+
+  /// No description provided for @serverNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected to the FireRaccoon server.'**
+  String get serverNotConnected;
+
+  /// No description provided for @agentKeyNotYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Only its owner or an admin can change this key.'**
+  String get agentKeyNotYours;
+
+  /// No description provided for @agentKeySignInFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to create an agent key.'**
+  String get agentKeySignInFirst;
+
+  /// No description provided for @backupsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups need a connection to Firefly III and a place to keep them.'**
+  String get backupsUnavailable;
+
+  /// No description provided for @backupNothingToRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup holds nothing that can be restored.'**
+  String get backupNothingToRestore;
+
+  /// No description provided for @accountNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Account \"{name}\" was not found.'**
+  String accountNotFound(String name);
+
+  /// No description provided for @settingsPassphraseWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong passphrase, or the file is damaged.'**
+  String get settingsPassphraseWrong;
+
+  /// No description provided for @settingsFileNotReadable.
+  ///
+  /// In en, this message translates to:
+  /// **'this is not a settings file this version of FireRaccoon can read.'**
+  String get settingsFileNotReadable;
+
+  /// No description provided for @undoLinesChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Not reverted: lines were added or removed here since, and this would undo that too.'**
+  String get undoLinesChanged;
+
+  /// No description provided for @serverSetupCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup code'**
+  String get serverSetupCode;
+
+  /// No description provided for @serverSetupCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The server prints it in its log when it starts (docker logs fireraccoon).'**
+  String get serverSetupCodeHint;
+
+  /// No description provided for @undoNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected to Firefly III.'**
+  String get undoNotConnected;
+
+  /// No description provided for @undoOnlyTheAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'The account is back, but there was too much on it to keep, so its transactions are not.'**
+  String get undoOnlyTheAccount;
+
+  /// No description provided for @deletionLosesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not all of it can come back'**
+  String get deletionLosesTitle;
+
+  /// No description provided for @credentialsNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected, but this device refused to store the connection. You will have to enter it again next time.'**
+  String get credentialsNotSaved;
+
+  /// No description provided for @loginPasswordsUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords could not be read from this device. Unlock its keychain, then try again.'**
+  String get loginPasswordsUnread;
+
+  /// No description provided for @undoFilesNotKept.
+  ///
+  /// In en, this message translates to:
+  /// **'The files were too large to keep and are not back: {names}'**
+  String undoFilesNotKept(String names);
+
+  /// No description provided for @deletionLosesFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'The history cannot keep these files, so they will be gone for good: {names}. Delete anyway?'**
+  String deletionLosesFiles(String names);
+
+  /// No description provided for @deletionLosesRows.
+  ///
+  /// In en, this message translates to:
+  /// **'There is too much on this account to keep. The history can bring back the account, but its {count} transactions will be gone for good. Delete anyway?'**
+  String deletionLosesRows(int count);
+
+  /// No description provided for @householdSplitOtherCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted, because they are in another currency: {count}'**
+  String householdSplitOtherCurrency(int count);
 }
 
 class _AppLocalizationsDelegate

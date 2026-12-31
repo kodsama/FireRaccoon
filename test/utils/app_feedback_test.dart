@@ -329,7 +329,9 @@ void main() {
 
       expect(readableError(refused), 'Could not find a valid source account.');
       expect(readableError(refused), isNot(contains('update transaction')));
-      expect(readableError(StateError('plain')), contains('plain'));
+      expect(readableError(StateError('plain')), 'plain');
+      expect(readableError(const FormatException('plain')), 'plain');
+      expect(readableError(Exception('plain')), 'plain');
     });
 
     testWidgets('shows the failure and keeps a copy of it', (tester) async {

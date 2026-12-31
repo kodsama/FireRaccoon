@@ -177,7 +177,7 @@ void main() {
       (context, ref) => showLiabilityCreateDialog(context: context, ref: ref),
     );
     await _type(tester, find.byType(TextField), 'Car loan');
-    await _type(tester, _labelled('I owe amount'), '1.500,00');
+    await _type(tester, _labelled('I owe amount'), '1,500');
     await tapDialogPrimaryAction(tester, label: 'Create');
     expect(find.text('Enter a valid amount'), findsOneWidget);
     expect(api.sent, isEmpty);
@@ -210,7 +210,7 @@ void main() {
     );
     await tester.tap(find.text('Banking'));
     await settleIgnoringOverflow(tester);
-    await _type(tester, _labelled('111.00'), '1.500,00');
+    await _type(tester, _labelled('111.00'), '1,500');
     await tapDialogPrimaryAction(tester, label: 'Save');
     expect(find.text('Enter a valid amount'), findsOneWidget);
     expect(api.sent, isEmpty);

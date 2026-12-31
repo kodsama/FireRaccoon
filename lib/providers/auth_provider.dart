@@ -326,17 +326,20 @@ class AuthNotifier extends Notifier<AuthSettings> {
   /// Reads the credentials again, for when the keychain has since been unlocked.
   Future<void> retryCredentialRead() => _loadFromStorage();
 
-  Future<void> saveSettings(String url, String token, bool insecure) async {
-    await applyImportedCredentials(
-      serverUrl: url,
-      apiToken: token,
-      authMode: AuthMode.token,
-      allowInsecure: insecure,
-    );
-  }
+  /// Answers whether they were saved, as [applyImportedCredentials] does.
+  Future<bool> saveSettings(String url, String token, bool insecure) =>
+      applyImportedCredentials(
+        serverUrl: url,
+        apiToken: token,
+        authMode: AuthMode.token,
+        allowInsecure: insecure,
+      );
 
   /// Restores Firefly connection fields from a settings backup.
-  Future<void> applyImportedCredentials({
+  ///
+  /// Answers false when they hold for this session only, because the system
+  /// refused to keep them.
+  Future<bool> applyImportedCredentials({
     required String serverUrl,
     required String apiToken,
     AuthMode authMode = AuthMode.token,
@@ -372,6 +375,7 @@ class AuthNotifier extends Notifier<AuthSettings> {
         value: allowInsecure ? 'true' : 'false',
       );
       _log.info('Auth settings saved and applied');
+      return true;
     } on Object catch (error, stackTrace) {
       // Secure storage may be unavailable in development (e.g. macOS Keychain
       // entitlement issues). Keep the in-memory credentials for this session
@@ -382,6 +386,7 @@ class AuthNotifier extends Notifier<AuthSettings> {
         error,
         stackTrace,
       );
+      return false;
     }
   }
 
@@ -502,7 +507,7 @@ class AuthNotifier extends Notifier<AuthSettings> {
     return failure;
   }
 
-  Future<void> authenticateOAuth(
+  Future<bool> authenticateOAuth(
     String url,
     String clientId,
     bool insecure,
@@ -541,13 +546,14 @@ class AuthNotifier extends Notifier<AuthSettings> {
     final token = client.credentials.accessToken;
     client.close();
 
-    await applyImportedCredentials(
+    final saved = await applyImportedCredentials(
       serverUrl: baseUrl,
       apiToken: token,
       authMode: AuthMode.oauth2,
       allowInsecure: insecure,
     );
     _log.info('OAuth authentication completed successfully');
+    return saved;
   }
 
   static String _randomState() {

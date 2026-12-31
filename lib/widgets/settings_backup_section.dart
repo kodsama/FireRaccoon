@@ -108,7 +108,7 @@ class SettingsBackupSection extends ConsumerWidget {
     } catch (error) {
       _log.severe('Firefly data export failed', error);
       if (!context.mounted) return;
-      showErrorToast(context, '$error');
+      showErrorToast(context, readableError(error));
     }
   }
 
@@ -168,11 +168,18 @@ class SettingsBackupSection extends ConsumerWidget {
         stackTrace,
       );
       if (!context.mounted) return;
-      showErrorToast(context, error.message);
+      showErrorToast(context, l10n.settingsPassphraseWrong);
     } on Object catch (error, stackTrace) {
       _log.severe('Settings import failed', error, stackTrace);
       if (!context.mounted) return;
-      showErrorToast(context, l10n.settingsImportFailed(readableError(error)));
+      showErrorToast(
+        context,
+        l10n.settingsImportFailed(
+          error is FormatException
+              ? l10n.settingsFileNotReadable
+              : readableError(error),
+        ),
+      );
     }
   }
 

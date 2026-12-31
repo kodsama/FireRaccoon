@@ -22,6 +22,7 @@ Future<void> deletePayee(
   WidgetRef ref,
   Account payee,
 ) async {
+  final accept = askToLose(context);
   final confirmed = await showConfirmationDialog(
     context: context,
     title: context.l10n.deletePayeeTitle,
@@ -37,10 +38,11 @@ Future<void> deletePayee(
       payee,
       title: ref.container.l10n.undoActionTypeAccountDelete,
       details: ref.container.l10n.historyDetailAccountDeleted(payee.name),
+      accept: accept,
     );
   } catch (e) {
     if (context.mounted) {
-      reportError(context, context.l10n.failedToDeletePayee('$e'));
+      reportError(context, context.l10n.failedToDeletePayee(readableError(e)));
     }
   }
 }

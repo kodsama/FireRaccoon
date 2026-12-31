@@ -330,6 +330,7 @@ class FireflyApiService implements FireflyService {
     Object? body,
     Map<String, String>? headers,
     int maxAttempts = 1,
+    bool carriesFile = false,
   }) async {
     final uri = Uri.parse('$_baseUrl$path');
     // Ids reach these paths as a caller gave them, an agent included. Resolving
@@ -362,7 +363,14 @@ class FireflyApiService implements FireflyService {
           'PUT' => _client.put(uri, headers: requestHeaders, body: body),
           _ => _client.delete(uri, headers: requestHeaders),
         };
-        final response = await pending.timeout(_requestTimeout);
+        final response = await pending.timeout(
+          // How long a file takes follows its size and the line, not whether
+          // Firefly is alive. Against the ordinary ceiling a scan on a slow
+          // uplink never made it into a backup.
+          carriesFile && _requestTimeout < kFireflyLedgerWalkTimeout
+              ? kFireflyLedgerWalkTimeout
+              : _requestTimeout,
+        );
         final elapsedMs = DateTime.now().difference(startedAt).inMilliseconds;
         final message =
             '[#$requestId] <- $method ${uri.path}$query '
@@ -1895,6 +1903,7 @@ class FireflyApiService implements FireflyService {
         'GET',
         '/api/v1/attachments/$attachmentId/download',
         maxAttempts: _readMaxAttempts,
+        carriesFile: true,
       );
       if (response.statusCode != 200) {
         throw Exception('Failed to download attachment: ${_status(response)}');
@@ -1930,6 +1939,7 @@ class FireflyApiService implements FireflyService {
             '/api/v1/attachments/$id/upload',
             headers: {..._headers, 'Content-Type': 'application/octet-stream'},
             body: bytes,
+            carriesFile: true,
           );
         } finally {
           final status = uploaded?.statusCode ?? 0;

@@ -16,6 +16,9 @@ import '../helpers/mock_firefly_service.dart';
 /// A history that keeps nothing between containers, which is all these need:
 /// the file store writes to the real filesystem.
 class _MemoryStore implements UndoHistoryStore {
+  @override
+  Future<void> setAside() async {}
+
   String? _raw;
 
   @override
@@ -283,6 +286,7 @@ void main() {
     api.answer = answer.future;
     final undoing = expectLater(notifier.undo(), throwsStateError);
     created('a2');
+    await pumpEventQueue();
     answer.completeError(StateError('Firefly is away'));
     await undoing;
     await pumpEventQueue();
@@ -359,5 +363,31 @@ void main() {
     await notifier.revert('an id nothing here carries');
 
     expect(container.read(undoHistoryProvider).entries, hasLength(1));
+  });
+
+  test('an edit under lines added since is refused', () async {
+    final container = await _container(FakeFireflyService());
+    final notifier = container.read(undoHistoryProvider.notifier);
+    Map<String, Object?> split(List<String> lines) => {
+      'id': '1',
+      'splits': [
+        for (final id in lines) {'journalId': id, 'amount': 1.0},
+      ],
+    };
+    for (final (before, after) in [
+      (split(['1']), split(['1', '2'])),
+      (split(['1', '2']), split(['1', '2', '3'])),
+    ]) {
+      notifier.record(
+        title: 'Edited',
+        details: 'd',
+        type: UndoActionType.transactionUpdate,
+        undoPayload: before,
+        redoPayload: after,
+      );
+    }
+    final first = container.read(undoHistoryProvider).entries.first.id;
+    await expectLater(notifier.revert(first), throwsStateError);
+    expect(container.read(undoHistoryProvider).entries, hasLength(2));
   });
 }

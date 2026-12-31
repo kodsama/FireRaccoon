@@ -12,6 +12,7 @@ import '../deployment/deployment_providers.dart';
 import '../utils/web_backend_proxy.dart';
 import 'auth_provider.dart';
 import 'cosmos_session_provider.dart';
+import 'locale_provider.dart';
 import 'people_providers.dart';
 
 final _log = AppLogger.scoped('providers.data');
@@ -332,7 +333,7 @@ final accountTransactionsProvider =
       final account = accounts.where((a) => a.name == accountName).firstOrNull;
       if (account == null) {
         _log.warning('Account lookup failed for "$accountName"');
-        throw Exception('Account "$accountName" not found.');
+        throw StateError(ref.l10n.accountNotFound(accountName));
       }
       return service.getAccountTransactions(account.id);
     });

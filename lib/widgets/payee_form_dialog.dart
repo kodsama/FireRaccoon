@@ -97,7 +97,7 @@ class _PayeeFormDialogState extends ConsumerState<_PayeeFormDialog> {
     if (duplicate) {
       if (mounted) {
         setState(() {
-          _errorMessage = 'A payee named "$name" already exists.';
+          _errorMessage = context.l10n.nameAlreadyExists(name);
           _saving = false;
         });
       }
@@ -106,7 +106,7 @@ class _PayeeFormDialogState extends ConsumerState<_PayeeFormDialog> {
 
     try {
       final service = ref.read(apiServiceProvider);
-      if (service == null) throw Exception('Firefly API disconnected');
+      if (service == null) throw const FireflyNotConnectedException();
 
       if (widget.payee == null) {
         final currency = await ref.read(primaryCurrencyProvider.future);
@@ -126,12 +126,11 @@ class _PayeeFormDialogState extends ConsumerState<_PayeeFormDialog> {
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
       if (mounted) {
-        final errStr = e.toString();
         setState(() {
           _saving = false;
           _errorMessage = saysNameIsTaken(e)
-              ? 'A payee named "$name" already exists.'
-              : 'Failed to save payee: ${errStr.replaceAll('Exception: ', '')}';
+              ? context.l10n.nameAlreadyExists(name)
+              : context.l10n.couldNotSave(readableError(e));
         });
       }
     }

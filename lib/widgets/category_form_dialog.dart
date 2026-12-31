@@ -79,7 +79,7 @@ class _CategoryFormDialogState extends ConsumerState<_CategoryFormDialog> {
     if (duplicate) {
       if (mounted) {
         setState(() {
-          _errorMessage = 'A category named "$name" already exists.';
+          _errorMessage = context.l10n.nameAlreadyExists(name);
           _saving = false;
         });
       }
@@ -88,7 +88,7 @@ class _CategoryFormDialogState extends ConsumerState<_CategoryFormDialog> {
 
     try {
       final service = ref.read(apiServiceProvider);
-      if (service == null) throw Exception('Firefly API disconnected');
+      if (service == null) throw const FireflyNotConnectedException();
 
       if (widget.category == null) {
         await service.createCategory(name, notes: _notesController.text.trim());
@@ -102,12 +102,11 @@ class _CategoryFormDialogState extends ConsumerState<_CategoryFormDialog> {
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
       if (mounted) {
-        final errStr = e.toString();
         setState(() {
           _saving = false;
           _errorMessage = saysNameIsTaken(e)
-              ? 'A category named "$name" already exists.'
-              : 'Failed to save category: ${errStr.replaceAll('Exception: ', '')}';
+              ? context.l10n.nameAlreadyExists(name)
+              : context.l10n.couldNotSave(readableError(e));
         });
       }
     }
@@ -149,7 +148,7 @@ class _CategoryFormDialogState extends ConsumerState<_CategoryFormDialog> {
                   ),
                   const SizedBox(width: 14),
                   Text(
-                    isEdit ? 'Edit Category' : 'New Category',
+                    isEdit ? l10n.editCategory : l10n.newCategoryLabel,
                     style: context.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
@@ -252,7 +251,7 @@ class _CategoryFormDialogState extends ConsumerState<_CategoryFormDialog> {
                               color: Colors.white,
                             ),
                           )
-                        : Text(isEdit ? 'Save' : l10n.create),
+                        : Text(isEdit ? l10n.save : l10n.create),
                   ),
                 ],
               ),

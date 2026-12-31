@@ -88,10 +88,7 @@ void main() {
     await tester.tap(find.text('Create'));
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('A payee named "supermarket" already exists.'),
-      findsWidgets,
-    );
+    expect(find.text('"supermarket" already exists.'), findsWidgets);
   });
 
   testWidgets('showPayeeFormDialog catches 422 duplicate error from server', (
@@ -125,9 +122,6 @@ void main() {
     await tester.tap(find.text('Create'));
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('A payee named "BrandNewStore" already exists.'),
-      findsWidgets,
-    );
+    expect(find.text('"BrandNewStore" already exists.'), findsWidgets);
   });
 }

@@ -96,7 +96,9 @@ class SideMenuSettingsSection extends ConsumerWidget {
                     final notifier = ref.read(sideMenuConfigProvider.notifier);
                     if (existingGroup == null) {
                       notifier.addGroup(
-                        title: titleController.text,
+                        title: titleController.text.trim().isEmpty
+                            ? context.l10n.sideMenuNewContainer
+                            : titleController.text,
                         iconName: selectedIcon,
                         isCollapsible: isCollapsible,
                       );
@@ -554,7 +556,9 @@ class _AlignedRowActions extends StatelessWidget {
       children: [
         // Slot 1: Visibility Toggle (36px)
         IconButton(
-          tooltip: isHidden ? 'Show' : 'Hide',
+          tooltip: isHidden
+              ? context.l10n.subscriptionsShowLabel
+              : context.l10n.sidebarHide,
           icon: Icon(
             isHidden ? Icons.visibility_off : Icons.visibility,
             size: 18,

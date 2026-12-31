@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../l10n/app_localizations.dart';
 import 'theme_provider.dart';
 
 /// Supported app locales with persisted language selection.
@@ -63,6 +64,12 @@ final systemLanguageProvider = Provider<String>(
 final localeProvider = NotifierProvider<LocaleNotifier, AppLocale>(
   LocaleNotifier.new,
 );
+
+extension RefL10n on Ref {
+  /// The texts in the language in use now, for what a provider says itself.
+  AppLocalizations get l10n =>
+      lookupAppLocalizations(read(localeProvider).locale);
+}
 
 /// Locales offered for numbers and for dates.
 ///

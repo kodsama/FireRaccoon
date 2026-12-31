@@ -172,7 +172,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     }
 
     final peopleState = ref.watch(peopleProvider);
-    final passwordRequired = peopleState.requirePasswordLogin;
+    final passwordRequired =
+        peopleState.requirePasswordLogin || peopleState.passwordsUnread;
     if (!passwordRequired && !_passwordFormOpen) {
       return _buildPersonPicker(context, peopleState.people);
     }
@@ -232,6 +233,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           if (_error != null) ...[
             const SizedBox(height: 12),
             Text(_error!, style: TextStyle(color: colors.danger, fontSize: 13)),
+          ],
+          if (ref.watch(peopleProvider).passwordsUnread) ...[
+            const SizedBox(height: 12),
+            Text(
+              l10n.loginPasswordsUnread,
+              style: TextStyle(color: colors.danger, fontSize: 13),
+            ),
+            TextButton(
+              onPressed: ref.read(peopleProvider.notifier).retryPasswords,
+              child: Text(l10n.credentialsLockedAction),
+            ),
           ],
           const SizedBox(height: 24),
           SizedBox(

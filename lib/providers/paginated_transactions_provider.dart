@@ -6,6 +6,7 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 import 'auth_provider.dart';
 import 'data_providers.dart';
+import 'locale_provider.dart';
 import 'selected_period_provider.dart';
 import 'transaction_page_size_provider.dart';
 
@@ -410,7 +411,7 @@ class PaginatedTransactionsNotifier
     }
     if (account == null) {
       _log.warning('Paginated fetch account not found: "$accountName"');
-      throw Exception('Account "$accountName" not found.');
+      throw StateError(ref.l10n.accountNotFound(accountName));
     }
 
     _cachedAccountId = account.id;

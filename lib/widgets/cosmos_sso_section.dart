@@ -181,7 +181,7 @@ class _CosmosSignInButtonState extends ConsumerState<CosmosSignInButton> {
               } on Object catch (error) {
                 // A window that never opened is not a decision the person
                 // made, so it has to be said rather than swallowed.
-                if (mounted) setState(() => _failure = '$error');
+                if (mounted) setState(() => _failure = readableError(error));
               } finally {
                 if (mounted) setState(() => _signingIn = false);
               }

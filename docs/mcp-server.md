@@ -176,7 +176,7 @@ are described under [Importing a statement](#importing-a-statement).
 | `get_account_balance_history` | Balance at the close of each bucket in a window, per account, with the earned and spent beside it |  |
 | `create_account` | Create an asset, expense, revenue, or liability account. Firefly makes reconciliation accounts only from its own interface, so this cannot | yes |
 | `create_liability` | Create a liability with its direction, interest, and opening balance | yes |
-| `delete_account` | Delete an account **and its transactions** | yes |
+| `delete_account` | Delete an account **and its transactions**. Answers what would be lost until `confirm` is true | yes |
 | `create_budget` | Create a budget, optionally with an auto-budget | yes |
 | `get_budget_limits` | Per-period amounts on a budget |  |
 | `create_budget_limit` | Set a budget amount for one period | yes |

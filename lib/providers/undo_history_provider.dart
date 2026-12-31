@@ -51,6 +51,9 @@ typedef _Renamed = ({String kind, String from, String to});
 abstract class UndoHistoryStore {
   Future<String?> read();
   Future<void> write(String contents);
+
+  /// Moves what could not be read out of the way of the next [write].
+  Future<void> setAside();
 }
 
 class FileUndoHistoryStore implements UndoHistoryStore {
@@ -71,6 +74,14 @@ class FileUndoHistoryStore implements UndoHistoryStore {
   Future<void> write(String contents) async {
     await jsonStoreWrite(await _path(), contents);
   }
+
+  @override
+  Future<void> setAside() async {
+    final path = await _path();
+    if (await jsonStoreExists(path)) {
+      await jsonStoreRename(path, '$path.unreadable');
+    }
+  }
 }
 
 class PrefsUndoHistoryStore implements UndoHistoryStore {
@@ -84,6 +95,13 @@ class PrefsUndoHistoryStore implements UndoHistoryStore {
   @override
   Future<void> write(String contents) =>
       _prefs.setString(_undoHistoryPrefsKey, contents);
+
+  @override
+  Future<void> setAside() async {
+    final unread = _prefs.getString(_undoHistoryPrefsKey);
+    if (unread == null) return;
+    await _prefs.setString('$_undoHistoryPrefsKey.unreadable', unread);
+  }
 }
 
 final undoHistoryStoreProvider = Provider<UndoHistoryStore>((ref) {
@@ -229,8 +247,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
   bool _replaying = false;
 
   // Read when an entry is written, so it is stored in the language in use then.
-  AppLocalizations get _l10n =>
-      lookupAppLocalizations(ref.read(localeProvider).locale);
+  AppLocalizations get _l10n => ref.l10n;
 
   @override
   UndoHistoryState build() {
@@ -259,20 +276,33 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
       final raw = await ref.read(undoHistoryStoreProvider).read();
       if (!ref.mounted) return;
       if (raw == null || raw.trim().isEmpty) {
-        state = state.copyWith(isHydrated: true);
+        _hydrated();
         return;
       }
-      final decoded = jsonDecode(raw);
-      if (decoded is! Map) {
-        state = state.copyWith(isHydrated: true);
-        return;
-      }
+      final decoded = jsonDecode(raw) as Map;
       await _applyDecodedHistory(Map<String, Object?>.from(decoded));
-    } on Object {
+    } on Object catch (error, stackTrace) {
+      _log.warning('Could not read the undo history', error, stackTrace);
       if (!ref.mounted) return;
-      state = state.copyWith(isHydrated: true);
+      // The next change writes over it, and somebody may still get it back.
+      try {
+        await ref.read(undoHistoryStoreProvider).setAside();
+      } on Object catch (error, stackTrace) {
+        _log.warning('Could not set the undo history aside', error, stackTrace);
+      }
+      if (ref.mounted) _hydrated();
     }
   }
+
+  /// Lets writing start, with what was recorded while the history loaded.
+  void _hydrated() {
+    state = state.copyWith(isHydrated: true);
+    if (_writeQueued) unawaited(_persist());
+  }
+
+  /// Whether the server's history is still to be read. What is here would
+  /// otherwise take its place, and it is everybody's.
+  bool _serverUnread = false;
 
   Future<void> _hydrateFromServer() async {
     try {
@@ -281,11 +311,13 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
       if (!ref.mounted) return;
       final client = ref.read(serverSessionProvider.notifier).client;
       if (client == null || client.sessionToken == null) {
-        state = state.copyWith(isHydrated: true);
+        _serverUnread = true;
+        _hydrated();
         return;
       }
       final snap = await client.fetchState();
       if (!ref.mounted) return;
+      _serverUnread = false;
       final undo = snap['undo'];
       if (undo is Map) {
         await _applyDecodedHistory(
@@ -294,10 +326,11 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         );
         return;
       }
-      state = state.copyWith(isHydrated: true);
+      _hydrated();
     } on Object {
       if (!ref.mounted) return;
-      state = state.copyWith(isHydrated: true);
+      _serverUnread = true;
+      _hydrated();
     }
   }
 
@@ -341,7 +374,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
           : (combinedCursor - trimCount).clamp(-1, trimmed.length - 1),
       isHydrated: true,
     );
-    if (persistAfter) await _persist();
+    if (persistAfter || _writeQueued) await _persist();
   }
 
   Future<void> setLimit(int value) async {
@@ -361,6 +394,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
   }
 
   Future<void> clearHistory() async {
+    _serverUnread = false;
     state = state.copyWith(entries: const [], cursor: -1);
     await _persist();
   }
@@ -465,6 +499,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
             before: entry.undoPayload,
             after: entry.redoPayload,
             now: latest.redoPayload,
+            onLinesChanged: () => throw StateError(_l10n.undoLinesChanged),
           );
     final renamed = await _apply(
       entry.type,
@@ -653,9 +688,24 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
     'budgetId': 'budgets',
     'billId': 'bills',
     'recurrenceId': 'recurrences',
+    'transactionLineId': 'recurrence_lines',
     'piggyBankId': 'piggy_banks',
     'transactionId': 'transactions',
     'journalId': 'journals',
+  };
+
+  /// Changes to the app itself, which Firefly has no part in.
+  static const _settingTypes = {
+    UndoActionType.themeMode,
+    UndoActionType.themePalette,
+    UndoActionType.themeAccent,
+    UndoActionType.themeFunMode,
+    UndoActionType.locale,
+    UndoActionType.viewMode,
+    UndoActionType.transactionPageSize,
+    UndoActionType.prognosisHorizon,
+    UndoActionType.prognosisInclusion,
+    UndoActionType.prognosisMarginPercent,
   };
 
   static const _transactionTypes = {
@@ -769,6 +819,11 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
     Map<String, Object?> payload, {
     required Map<String, Object?> replacing,
   }) async {
+    // Without a connection every branch below did nothing, and the change was
+    // still counted as taken back.
+    if (!_settingTypes.contains(type) && ref.read(apiServiceProvider) == null) {
+      throw StateError(_l10n.undoNotConnected);
+    }
     var renamed = const <_Renamed>[];
     switch (type) {
       case UndoActionType.themeMode:
@@ -896,6 +951,9 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
               currencyCode: currencyCode,
             );
             renamed = _renamed('accountId', replacing, created?.id);
+            if (payload['rowsLeftOut'] != null) {
+              _unfinished = _l10n.undoOnlyTheAccount;
+            }
           }
         }
         refreshFireflyData(ref.container).ignore();
@@ -1153,8 +1211,17 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
       for (final (:kind, :from, :to) in renamed)
         if (kind == 'journalId') from: to,
     });
-    if (errors.isEmpty) return;
-    _unfinished = _l10n.undoFilesNotRestored(errors.length, errors.first);
+    if (errors.isNotEmpty) {
+      _unfinished = _l10n.undoFilesNotRestored(errors.length, errors.first);
+      return;
+    }
+    _sayWhatWasNotKept(payload);
+  }
+
+  void _sayWhatWasNotKept(Map<String, Object?> payload) {
+    final names = filesLeftOut(payload);
+    if (names.isEmpty) return;
+    _unfinished = _l10n.undoFilesNotKept(names.join(', '));
   }
 
   /// Puts an account back with what went along. What Firefly refuses stays in
@@ -1165,6 +1232,7 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
   ) async {
     final before = payloadRemap(payload);
     final back = await restoreDeletedAccount(service, payload);
+    _sayWhatWasNotKept(payload);
     if (back.left.isNotEmpty) {
       _unfinished = _l10n.undoPartlyRestored(
         back.left.length,
@@ -1198,7 +1266,13 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
       page: 1,
       limit: own.length + 1,
     );
-    if (page.transactions.any((row) => !own.contains(row.type))) {
+    // Firefly leaves these out of the list unless they are asked for.
+    final corrections = await service.getAccountTransactions(
+      id,
+      type: 'reconciliation',
+    );
+    if (corrections.isNotEmpty ||
+        page.transactions.any((row) => !own.contains(row.type))) {
       throw StateError(_l10n.undoAccountHoldsTransactions);
     }
     await service.deleteAccount(id);
@@ -1440,6 +1514,8 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
 
   Future<void> _persist() {
     _writeQueued = true;
+    // Written before the saved history is read, one change would replace it.
+    if (!state.isHydrated) return Future.value();
     return _writing ??= _drainWrites();
   }
 
@@ -1471,6 +1547,8 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
     if (ref.read(deploymentConfigProvider).isServer) {
       final client = ref.read(serverSessionProvider.notifier).client;
       if (client != null && client.sessionToken != null) {
+        if (_serverUnread) await _hydrateFromServer();
+        if (_serverUnread || !ref.mounted) return;
         try {
           await client.putUndo({
             'cursor': state.cursor,

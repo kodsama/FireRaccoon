@@ -90,6 +90,8 @@ final activePersonFilterProvider =
       ActivePersonFilterNotifier.new,
     );
 
+const _kPeopleHavePasswordsKey = 'peopleHavePasswords';
+
 /// Combined people list, ownership, password-login policy, and session.
 class PeopleState {
   final AccountOwnershipConfig config;
@@ -98,12 +100,17 @@ class PeopleState {
   final String? lastSessionPersonId;
   final bool isHydrated;
 
+  /// Whether somebody here has a password that could not be read. Nobody gets
+  /// in until it can: without it, everybody would look like having none.
+  final bool passwordsUnread;
+
   const PeopleState({
     this.config = const AccountOwnershipConfig(),
     this.requirePasswordLogin = false,
     this.loggedInPersonId,
     this.lastSessionPersonId,
     this.isHydrated = false,
+    this.passwordsUnread = false,
   });
 
   List<Person> get people => config.people;
@@ -158,6 +165,7 @@ class PeopleState {
           ? null
           : (lastSessionPersonId ?? this.lastSessionPersonId),
       isHydrated: isHydrated ?? this.isHydrated,
+      passwordsUnread: passwordsUnread,
     );
   }
 }
@@ -331,6 +339,11 @@ class PeopleNotifier extends Notifier<PeopleState> {
       }
     }
 
+    if (!_authUnread) await _notePasswords(auth);
+    final passwordsUnread =
+        _authUnread &&
+        !_isServerMode &&
+        (_prefs.getBool(_kPeopleHavePasswordsKey) ?? false);
     final requirePasswordLogin = auth.requirePasswordLogin;
     final effectiveSessionId = requirePasswordLogin ? null : sessionId;
 
@@ -341,6 +354,7 @@ class PeopleNotifier extends Notifier<PeopleState> {
       loggedInPersonId: effectiveSessionId,
       lastSessionPersonId: lastUserId,
       isHydrated: true,
+      passwordsUnread: passwordsUnread,
     );
 
     final current = state.currentPerson;
@@ -611,11 +625,25 @@ class PeopleNotifier extends Notifier<PeopleState> {
     }
   }
 
+  /// Reads the passwords again, for when the keychain has been unlocked.
+  Future<void> retryPasswords() => _hydrate();
+
+  /// Notes outside secure storage that there are passwords in it, to tell not
+  /// being able to read them from there being none.
+  Future<void> _notePasswords(PeopleAuthStorage auth) => _prefs.setBool(
+    _kPeopleHavePasswordsKey,
+    auth.requirePasswordLogin ||
+        auth.byPersonId.values.any(
+          (person) => '${person['passwordHash'] ?? ''}'.isNotEmpty,
+        ),
+  );
+
   Future<void> _persistAuth(PeopleAuthStorage auth) async {
     if (_authUnread) {
       _log.warning('Kept the stored people auth: it could not be read first');
       return;
     }
+    await _notePasswords(auth);
     try {
       await _storage.write(key: kPeopleAuthStorageKey, value: auth.encode());
     } on Object catch (error, stackTrace) {
@@ -683,13 +711,13 @@ class PeopleNotifier extends Notifier<PeopleState> {
     PersonPreferences? preferences,
   }) async {
     if (isNameTaken(name)) {
-      throw ArgumentError('Name is already taken.');
+      throw StateError(ref.l10n.usernameTaken);
     }
     String? hash;
     String? salt;
     if (password != null && password.isNotEmpty) {
       if (!validatePasswordPolicy(password).isValid) {
-        throw ArgumentError('Password does not meet the policy requirements.');
+        throw StateError(ref.l10n.passwordTooWeak);
       }
       final hashed = await hashPassword(password, iterations: pbkdf2Iterations);
       hash = hashed.hash;
@@ -735,19 +763,17 @@ class PeopleNotifier extends Notifier<PeopleState> {
 
   Future<void> updatePerson(Person updated) async {
     if (isNameTaken(updated.name, excludingId: updated.id)) {
-      throw ArgumentError('Name is already taken.');
+      throw StateError(ref.l10n.usernameTaken);
     }
     if (state.requirePasswordLogin && !updated.hasPassword) {
-      throw StateError(
-        'Cannot remove password while login with password is enabled.',
-      );
+      throw StateError(ref.l10n.passwordNeededForLogin);
     }
     final existing = state.people.where((p) => p.id == updated.id).firstOrNull;
     if (existing != null &&
         existing.role == PersonRole.admin &&
         updated.role != PersonRole.admin &&
         isSoleAdmin(state.people, updated.id)) {
-      throw StateError('Cannot demote the only admin.');
+      throw StateError(ref.l10n.cannotDemoteOnlyAdmin);
     }
     final people = state.people
         .map((p) => p.id == updated.id ? updated : p)
@@ -784,7 +810,7 @@ class PeopleNotifier extends Notifier<PeopleState> {
 
   Future<void> removePerson(String personId) async {
     if (isSoleAdmin(state.people, personId)) {
-      throw StateError('Cannot delete the only admin.');
+      throw StateError(ref.l10n.cannotDeleteOnlyAdmin);
     }
     final updatedPeople = state.people.where((p) => p.id != personId).toList();
     final updatedOwnerships = <String, AccountOwnership>{};
@@ -919,7 +945,7 @@ class PeopleNotifier extends Notifier<PeopleState> {
   /// Refuses anyone with a password: a password holder must go through
   /// [selectPersonWithPassword], or a bare tap would skip the check.
   Future<Person?> selectPerson(String personId) async {
-    if (state.requirePasswordLogin) return null;
+    if (state.requirePasswordLogin || state.passwordsUnread) return null;
     final match = _findPerson(personId);
     if (match == null || match.hasPassword) return null;
     await _activatePerson(match);
@@ -1006,7 +1032,7 @@ class PeopleNotifier extends Notifier<PeopleState> {
     if (_isServerMode) {
       _requirePasswordPolicy(newPassword);
       final client = ref.read(serverSessionProvider.notifier).client;
-      if (client == null) throw StateError('No server connection.');
+      if (client == null) throw StateError(ref.l10n.serverNotConnected);
       final changed = await client.changeOwnPassword(
         oldPassword: oldPassword,
         newPassword: newPassword,
@@ -1041,7 +1067,7 @@ class PeopleNotifier extends Notifier<PeopleState> {
 
   void _requirePasswordPolicy(String password) {
     if (!validatePasswordPolicy(password).isValid) {
-      throw ArgumentError('Password does not meet the policy requirements.');
+      throw StateError(ref.l10n.passwordTooWeak);
     }
   }
 
@@ -1062,16 +1088,14 @@ class PeopleNotifier extends Notifier<PeopleState> {
     // Forgotten only once the server has it. Saying it is set when it is not
     // leaves the old one working for whoever it was changed to keep out.
     if (_isServerMode && _pendingServerPasswords.containsKey(personId)) {
-      throw StateError('The server did not save the new password.');
+      throw StateError(ref.l10n.passwordNotSavedByServer);
     }
     if (person.hasPassword) await _endAgentKeysOf(personId);
   }
 
   Future<void> clearPassword(String personId) async {
     if (state.requirePasswordLogin) {
-      throw StateError(
-        'Cannot clear password while login with password is enabled.',
-      );
+      throw StateError(ref.l10n.passwordNeededForLogin);
     }
     final person = state.people.firstWhere(
       (p) => p.id == personId,
@@ -1097,7 +1121,7 @@ class PeopleNotifier extends Notifier<PeopleState> {
 
   Future<void> saveCustomAvatar(String personId, Uint8List pngBytes) async {
     if (pngBytes.isEmpty || pngBytes.length > kAvatarMaxBytes) {
-      throw ArgumentError('Avatar is empty or exceeds 5 MB.');
+      throw StateError(ref.l10n.avatarTooLarge);
     }
     final person = state.people.firstWhere(
       (p) => p.id == personId,
