@@ -7049,4 +7049,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String householdSplitOtherCurrency(int count) {
     return '因使用其他货币而未计入：$count';
   }
+
+  @override
+  String moreTransactions(int count) {
+    return '…还有 $count 笔';
+  }
 }

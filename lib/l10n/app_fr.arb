@@ -3855,5 +3855,13 @@
         "type": "int"
       }
     }
+  },
+  "moreTransactions": "…et {count} de plus",
+  "@moreTransactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

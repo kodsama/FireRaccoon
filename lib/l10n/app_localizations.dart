@@ -12297,6 +12297,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not counted, because they are in another currency: {count}'**
   String householdSplitOtherCurrency(int count);
+
+  /// No description provided for @moreTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'…and {count} more'**
+  String moreTransactions(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -316,7 +316,7 @@ class _TransactionsExpandedPanelState
               Padding(
                 padding: const EdgeInsets.all(12),
                 child: Text(
-                  '…and ${posted.length - 20} more',
+                  context.l10n.moreTransactions(posted.length - 20),
                   style: TextStyle(color: colors.text3, fontSize: 12),
                 ),
               ),

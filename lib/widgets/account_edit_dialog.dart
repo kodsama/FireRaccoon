@@ -27,6 +27,7 @@ Future<bool?> showAccountEditDialog({
 }) {
   return showDialog<bool>(
     context: context,
+    barrierDismissible: false,
     builder: (ctx) => AccountEditDialog(account: account),
   ).then((saved) {
     if (saved == true) {

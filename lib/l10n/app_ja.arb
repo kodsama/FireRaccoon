@@ -3930,5 +3930,13 @@
         "type": "int"
       }
     }
+  },
+  "moreTransactions": "…ほか{count}件",
+  "@moreTransactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

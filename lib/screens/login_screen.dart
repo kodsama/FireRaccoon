@@ -220,6 +220,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             decoration: InputDecoration(
               labelText: l10n.password,
               suffixIcon: IconButton(
+                tooltip: _obscurePassword
+                    ? l10n.serverShowPassword
+                    : l10n.serverHidePassword,
                 icon: Icon(
                   _obscurePassword ? LucideIcons.eye : LucideIcons.eyeOff,
                   size: 18,

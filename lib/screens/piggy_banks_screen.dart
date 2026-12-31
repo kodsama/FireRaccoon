@@ -581,6 +581,7 @@ class _PiggyBankSearchBoxState extends ConsumerState<_PiggyBankSearchBox> {
           prefixIcon: Icon(LucideIcons.search, size: 15, color: colors.text3),
           suffixIcon: _controller.text.isNotEmpty
               ? IconButton(
+                  tooltip: context.l10n.clear,
                   icon: Icon(LucideIcons.x, size: 14, color: colors.text3),
                   onPressed: () {
                     _controller.clear();

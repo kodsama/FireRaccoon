@@ -1267,6 +1267,8 @@ class _HeaderState extends ConsumerState<_Header> {
                       _applySearch('');
                       setState(() => _searchOpen = false);
                     },
+                    tooltip: MaterialLocalizations.of(context)
+                        .closeButtonTooltip,
                     icon: Icon(LucideIcons.x, size: 20, color: colors.text2),
                   ),
               ],

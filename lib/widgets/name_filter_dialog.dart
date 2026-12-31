@@ -192,6 +192,8 @@ class _NameFilterDialogState extends ConsumerState<_NameFilterDialog> {
                     ],
                   ),
                   IconButton(
+                    tooltip: MaterialLocalizations.of(context)
+                        .closeButtonTooltip,
                     icon: Icon(LucideIcons.x, size: 18, color: colors.text3),
                     onPressed: () => Navigator.of(context).pop(),
                     padding: EdgeInsets.zero,
@@ -214,6 +216,7 @@ class _NameFilterDialogState extends ConsumerState<_NameFilterDialog> {
                   ),
                   suffixIcon: _query.isNotEmpty
                       ? IconButton(
+                          tooltip: context.l10n.clear,
                           icon: Icon(
                             LucideIcons.x,
                             size: 16,

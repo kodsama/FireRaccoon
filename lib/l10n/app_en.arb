@@ -5357,5 +5357,13 @@
         "type": "int"
       }
     }
+  },
+  "moreTransactions": "…and {count} more",
+  "@moreTransactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

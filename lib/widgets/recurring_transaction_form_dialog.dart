@@ -24,6 +24,7 @@ Future<bool?> showRecurringTransactionFormDialog({
 }) {
   return showDialog<bool>(
     context: context,
+    barrierDismissible: false,
     builder: (ctx) => _RecurringTransactionFormDialog(recurrence: recurrence),
   ).then((saved) {
     if (saved == true) {

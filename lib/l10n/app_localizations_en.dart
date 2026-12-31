@@ -7325,4 +7325,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String householdSplitOtherCurrency(int count) {
     return 'Not counted, because they are in another currency: $count';
   }
+
+  @override
+  String moreTransactions(int count) {
+    return '…and $count more';
+  }
 }

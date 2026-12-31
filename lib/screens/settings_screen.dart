@@ -199,6 +199,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
     showDialog(
       context: context,
+      barrierDismissible: false,
       builder: (ctx) => StatefulBuilder(
         builder: (context, setState) {
           Future<void> runTest() async {
@@ -295,7 +296,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         decoration: InputDecoration(
                           labelText: l10n.personalAccessToken,
                           suffixIcon: IconButton(
-                            tooltip: l10n.personalAccessToken,
+                            tooltip: obscureToken
+                                ? l10n.serverShowPassword
+                                : l10n.serverHidePassword,
                             icon: Icon(
                               obscureToken
                                   ? Icons.visibility

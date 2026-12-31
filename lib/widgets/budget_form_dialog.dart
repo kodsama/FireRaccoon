@@ -25,6 +25,7 @@ Future<bool?> showBudgetFormDialog({
 }) {
   return showDialog<bool>(
     context: context,
+    barrierDismissible: false,
     builder: (ctx) =>
         _BudgetFormDialog(budget: budget, initialName: initialName),
   ).then((saved) {

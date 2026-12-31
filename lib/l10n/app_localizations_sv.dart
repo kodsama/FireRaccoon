@@ -7341,4 +7341,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String householdSplitOtherCurrency(int count) {
     return 'Ej medräknade, eftersom de är i en annan valuta: $count';
   }
+
+  @override
+  String moreTransactions(int count) {
+    return '…och $count till';
+  }
 }

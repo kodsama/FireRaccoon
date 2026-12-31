@@ -21,6 +21,7 @@ Future<bool?> showLiabilityCreateDialog({
 }) {
   return showDialog<bool>(
     context: context,
+    barrierDismissible: false,
     builder: (ctx) => const _LiabilityCreateDialog(),
   ).then((created) {
     if (created == true) {

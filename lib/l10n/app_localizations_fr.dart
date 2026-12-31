@@ -7393,4 +7393,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String householdSplitOtherCurrency(int count) {
     return 'Non comptées, car dans une autre devise : $count';
   }
+
+  @override
+  String moreTransactions(int count) {
+    return '…et $count de plus';
+  }
 }

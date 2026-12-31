@@ -3855,5 +3855,13 @@
         "type": "int"
       }
     }
+  },
+  "moreTransactions": "…还有 {count} 笔",
+  "@moreTransactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -65,6 +65,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A tap beside a form threw away everything typed into it.
+- More showed zeros where a list had not loaded, "and N more" was English in every
+  language, and several icon buttons had no name for a screen reader.
 - MCP: copying or editing a split transaction dropped new accounts and currency and
   said done. What cannot be applied is refused, as are splits that do not add up
   to the amount and arguments of the wrong kind.

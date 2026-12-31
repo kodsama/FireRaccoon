@@ -7076,4 +7076,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String householdSplitOtherCurrency(int count) {
     return '別の通貨のため集計に含まれていない件数: $count';
   }
+
+  @override
+  String moreTransactions(int count) {
+    return '…ほか$count件';
+  }
 }

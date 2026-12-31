@@ -17,6 +17,7 @@ Future<bool?> showPayeeFormDialog({
 }) {
   return showDialog<bool>(
     context: context,
+    barrierDismissible: false,
     builder: (ctx) => _PayeeFormDialog(payee: payee, initialName: initialName),
   ).then((created) {
     if (created == true) {
