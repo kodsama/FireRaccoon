@@ -4575,7 +4575,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get requireLoginDescription =>
-      'Si activé, chaque lancement demande un mot de passe (ou la biométrie). Chaque personne doit avoir un mot de passe avant l\'activation.';
+      'Si activé, chaque lancement demande un mot de passe (ou la biométrie), tout comme 15 minutes sans utilisation. Chaque personne doit avoir un mot de passe avant l\'activation.';
 
   @override
   String get switchUser => 'Changer de personne';

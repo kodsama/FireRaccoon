@@ -3028,7 +3028,7 @@
   "roleUserDescription": "Can add and edit financial data.",
   "roleViewerDescription": "Read-only access.",
   "requireLogin": "Login with password",
-  "requireLoginDescription": "When on, every launch requires a password (or biometrics). Every person must have a password before this can be enabled.",
+  "requireLoginDescription": "When on, every launch requires a password (or biometrics), and so do 15 minutes without use. Every person must have a password before this can be enabled.",
   "switchUser": "Switch person",
   "selectUserSubtitle": "Choose whose profile to use. People with a password enter it to continue.",
   "enterPersonPassword": "Password for {name}",

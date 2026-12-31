@@ -4366,7 +4366,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get requireLogin => '每次启动都需要登录';
 
   @override
-  String get requireLoginDescription => '开启后，每次启动都需要密码（或生物识别）。开启前，每个人都必须已设置密码。';
+  String get requireLoginDescription =>
+      '开启后，每次启动以及 15 分钟未使用后都需要密码（或生物识别）。开启前，每个人都必须已设置密码。';
 
   @override
   String get switchUser => '切换成员';

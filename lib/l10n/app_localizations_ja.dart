@@ -4377,7 +4377,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get requireLoginDescription =>
-      'オンにすると、起動のたびにパスワード（または生体認証）が必要です。オンにする前に、全員がパスワードを設定する必要があります。';
+      'オンにすると、起動のたび、および 15 分間操作がないときにパスワード（または生体認証）が必要です。オンにする前に、全員がパスワードを設定する必要があります。';
 
   @override
   String get switchUser => '人を切り替える';

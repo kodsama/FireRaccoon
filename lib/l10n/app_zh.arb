@@ -2202,7 +2202,7 @@
   "roleUserDescription": "可以添加和编辑财务数据。",
   "roleViewerDescription": "仅可查看。",
   "requireLogin": "每次启动都需要登录",
-  "requireLoginDescription": "开启后，每次启动都需要密码（或生物识别）。开启前，每个人都必须已设置密码。",
+  "requireLoginDescription": "开启后，每次启动以及 15 分钟未使用后都需要密码（或生物识别）。开启前，每个人都必须已设置密码。",
   "switchUser": "切换成员",
   "selectUserSubtitle": "选择要使用的个人资料。设有密码的人需要先输入密码。",
   "enterPersonPassword": "{name} 的密码",

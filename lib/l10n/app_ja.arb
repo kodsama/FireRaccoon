@@ -2277,7 +2277,7 @@
   "roleUserDescription": "財務データを追加・編集できます。",
   "roleViewerDescription": "閲覧のみ可能です。",
   "requireLogin": "起動のたびにログインを要求する",
-  "requireLoginDescription": "オンにすると、起動のたびにパスワード（または生体認証）が必要です。オンにする前に、全員がパスワードを設定する必要があります。",
+  "requireLoginDescription": "オンにすると、起動のたび、および 15 分間操作がないときにパスワード（または生体認証）が必要です。オンにする前に、全員がパスワードを設定する必要があります。",
   "switchUser": "人を切り替える",
   "selectUserSubtitle": "使用するプロフィールを選んでください。パスワードのある人は入力が必要です。",
   "enterPersonPassword": "{name} のパスワード",

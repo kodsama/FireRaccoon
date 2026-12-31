@@ -4554,7 +4554,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get requireLoginDescription =>
-      'Quando ativo, cada inicialização pede uma senha (ou biometria). Todas as pessoas precisam de uma senha antes de ativar.';
+      'Quando ativo, cada inicialização pede uma senha (ou biometria), tal como 15 minutos sem uso. Todas as pessoas precisam de uma senha antes de ativar.';
 
   @override
   String get switchUser => 'Trocar de pessoa';

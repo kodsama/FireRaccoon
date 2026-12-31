@@ -4535,7 +4535,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get requireLoginDescription =>
-      'När detta är på kräver varje start ett lösenord (eller biometri). Alla personer måste ha ett lösenord innan det kan slås på.';
+      'När detta är på kräver varje start ett lösenord (eller biometri), liksom 15 minuter utan användning. Alla personer måste ha ett lösenord innan det kan slås på.';
 
   @override
   String get switchUser => 'Byt person';

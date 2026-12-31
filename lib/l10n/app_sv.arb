@@ -2202,7 +2202,7 @@
   "roleUserDescription": "Kan lägga till och ändra ekonomiska uppgifter.",
   "roleViewerDescription": "Endast läsbehörighet.",
   "requireLogin": "Kräv inloggning vid varje start",
-  "requireLoginDescription": "När detta är på kräver varje start ett lösenord (eller biometri). Alla personer måste ha ett lösenord innan det kan slås på.",
+  "requireLoginDescription": "När detta är på kräver varje start ett lösenord (eller biometri), liksom 15 minuter utan användning. Alla personer måste ha ett lösenord innan det kan slås på.",
   "switchUser": "Byt person",
   "selectUserSubtitle": "Välj vilken profil du vill använda. Personer med lösenord måste ange det för att fortsätta.",
   "enterPersonPassword": "Lösenord för {name}",

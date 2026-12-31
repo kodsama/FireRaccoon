@@ -7741,7 +7741,7 @@ abstract class AppLocalizations {
   /// No description provided for @requireLoginDescription.
   ///
   /// In en, this message translates to:
-  /// **'When on, every launch requires a password (or biometrics). Every person must have a password before this can be enabled.'**
+  /// **'When on, every launch requires a password (or biometrics), and so do 15 minutes without use. Every person must have a password before this can be enabled.'**
   String get requireLoginDescription;
 
   /// No description provided for @switchUser.
