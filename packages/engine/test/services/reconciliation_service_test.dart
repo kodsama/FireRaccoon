@@ -58,6 +58,7 @@ class _RecordingApi implements FireflyService {
     required String currencyCode,
     String? role,
     String? notes,
+    DateTime? monthlyPaymentDate,
   }) async {
     accountCreates.add('$type:$name:$currencyCode');
     return _account(

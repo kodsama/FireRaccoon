@@ -3454,6 +3454,52 @@ void main() {
       expect(transactions, isEmpty);
     });
 
+    test('a card takes the payment day Firefly asks for', () async {
+      final bodies = <Map<String, dynamic>>[];
+      final service = FireflyApiService(
+        serverUrl: baseUrl,
+        apiToken: token,
+        client: MockClient((request) async {
+          if (request.method == 'GET') {
+            final stored = accountBody(id: '5');
+            ((stored['data'] as Map)['attributes']
+                    as Map)['monthly_payment_date'] =
+                '2024-03-19T00:00:00+01:00';
+            return jsonHttpResponse(stored);
+          }
+          bodies.add(jsonDecode(request.body) as Map<String, dynamic>);
+          return jsonHttpResponse(accountBody(id: '5'));
+        }),
+      );
+
+      await service.createAccount(
+        name: 'Card',
+        type: 'asset',
+        currencyCode: 'EUR',
+        role: 'ccAsset',
+        monthlyPaymentDate: DateTime(2026, 1, 28),
+      );
+      await service.createAccount(
+        name: 'Card',
+        type: 'asset',
+        currencyCode: 'EUR',
+        role: 'ccAsset',
+      );
+      await service.updateAccount('5', role: 'ccAsset');
+      await service.createAccount(
+        name: 'Wallet',
+        type: 'asset',
+        currencyCode: 'EUR',
+      );
+
+      expect(bodies[0]['credit_card_type'], 'monthlyFull');
+      expect(bodies[0]['monthly_payment_date'], '2026-01-28');
+      expect(bodies[1]['monthly_payment_date'], endsWith('-01'));
+      // The one the card has, rather than one made up over it.
+      expect(bodies[2]['monthly_payment_date'], '2024-03-19');
+      expect(bodies[3].containsKey('credit_card_type'), isFalse);
+    });
+
     test('updateAccount sends optional liability banking fields', () async {
       final client = MockClient((request) async {
         expect(request.method, 'PUT');
@@ -3464,6 +3510,8 @@ void main() {
         expect(body['notes'], 'n');
         expect(body['active'], isFalse);
         expect(body['account_role'], 'ccAsset');
+        expect(body['credit_card_type'], 'monthlyFull');
+        expect(body['monthly_payment_date'], '2026-01-28');
         expect(body['currency_code'], 'EUR');
         expect(body['liability_type'], 'creditCard');
         expect(body['liability_direction'], 'debit');
@@ -3490,6 +3538,7 @@ void main() {
         notes: 'n',
         active: false,
         role: 'ccAsset',
+        monthlyPaymentDate: DateTime(2026, 1, 28),
         currencyCode: 'EUR',
         liabilityType: 'creditCard',
         liabilityDirection: 'debit',

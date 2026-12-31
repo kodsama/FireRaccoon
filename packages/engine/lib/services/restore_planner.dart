@@ -1,3 +1,5 @@
+import 'data_export_service.dart';
+
 /// What a restore would do to one row.
 enum RestoreAction {
   /// In the backup, gone from the ledger: put it back, under a new id.
@@ -198,6 +200,9 @@ RestorePlan planRestore({
   }
 
   if (includeDeletes) {
+    final covers = backup['covers'];
+    final coversCorrections =
+        covers is List && covers.contains(kCorrectionsCovered);
     // Backwards, so a transaction goes before the account it names.
     for (final type in wanted.reversed) {
       // A backup from before files were kept says nothing about them, which is
@@ -207,6 +212,11 @@ RestorePlan planRestore({
       final currentRows = _rowsById(current[type]);
       for (final entry in currentRows.entries) {
         if (backupRows.containsKey(entry.key)) continue;
+        if (type == 'transactions' &&
+            !coversCorrections &&
+            _isCorrection(entry.value)) {
+          continue;
+        }
         steps.add(
           RestoreStep(
             type: type,
@@ -227,6 +237,9 @@ RestorePlan planRestore({
     ],
   );
 }
+
+bool _isCorrection(Map<String, Object?> row) => (row['splits'] as List? ?? [])
+    .any((leg) => leg is Map && leg['type'] == 'reconciliation');
 
 /// What each type of row an attachment can sit on is called in a snapshot.
 const Map<String, String> _attachableTypes = {

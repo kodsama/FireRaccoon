@@ -74,6 +74,7 @@ class _Writes extends FakeFireflyService {
     double? virtualBalance,
     double? interest,
     String? interestPeriod,
+    DateTime? monthlyPaymentDate,
   }) async => sent['payee'] = notes;
 
   @override

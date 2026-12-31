@@ -65,6 +65,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Backups hold the corrections a reconciliation wrote, and restoring from one that
+  does not leaves them alone. Credit cards could not be created or restored,
+  because Firefly asks for a payment date that was not sent.
 - Budget suggestions left out what was spent on the last day of each month.
 - Budgets on the dashboard always showed nothing spent.
 - Forecasts counted only the first line of a split payment, took two equal

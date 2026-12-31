@@ -404,6 +404,7 @@ class FakeFireflyService implements FireflyService {
     double? virtualBalance,
     double? interest,
     String? interestPeriod,
+    DateTime? monthlyPaymentDate,
   }) async {
     _maybeThrow();
   }
@@ -420,6 +421,7 @@ class FakeFireflyService implements FireflyService {
     required String currencyCode,
     String? role,
     String? notes,
+    DateTime? monthlyPaymentDate,
   }) async {
     _maybeThrow();
     return Account(

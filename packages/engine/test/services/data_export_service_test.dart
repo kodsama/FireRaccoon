@@ -363,4 +363,62 @@ void main() {
       expect(counted[i], greaterThanOrEqualTo(counted[i - 1]));
     }
   });
+
+  test('the corrections of a reconciliation are read as well', () async {
+    final asked = <Uri>[];
+    final export = await DataExportService(
+      _serviceWith(
+        MockClient((request) async {
+          asked.add(request.url);
+          if (request.url.path.endsWith('/transactions')) {
+            final correction =
+                request.url.queryParameters['type'] == 'reconciliation';
+            return jsonHttpResponse(
+              transactionsPageBody(
+                items: [transactionItem(id: correction ? '2' : '1')],
+              ),
+            );
+          }
+          return jsonHttpResponse({'data': []});
+        }),
+      ),
+    ).export(from: DateTime(2020), to: DateTime(2026));
+
+    expect(export.transactions.map((row) => row.id), ['1', '2']);
+    expect(export.toJson()['covers'], contains(kCorrectionsCovered));
+    final windows = [
+      for (final url in asked)
+        if (url.path.endsWith('/transactions')) url.queryParameters['start'],
+    ];
+    expect(windows, ['2020-01-01', '2020-01-01']);
+  });
+
+  test('a card keeps the day it is paid', () {
+    final export = FireflyDataExport(
+      takenAt: DateTime(2026),
+      accounts: [
+        Account(
+          id: '1',
+          name: 'Card',
+          type: 'asset',
+          role: 'ccAsset',
+          currentBalance: 0,
+          currencySymbol: 'kr',
+          currencyCode: 'SEK',
+          monthlyPaymentDate: DateTime(2026, 1, 28),
+        ),
+      ],
+      transactions: const [],
+      budgets: const [],
+      categories: const [],
+      tags: const [],
+      bills: const [],
+      piggyBanks: const [],
+      recurrences: const [],
+      currencies: const [],
+    );
+
+    final row = (export.toJson()['accounts'] as List).single as Map;
+    expect(row['monthly_payment_date'], '2026-01-28');
+  });
 }

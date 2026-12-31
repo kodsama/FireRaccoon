@@ -968,6 +968,7 @@ class FireflyApiService implements FireflyService {
     double? virtualBalance,
     double? interest,
     String? interestPeriod,
+    DateTime? monthlyPaymentDate,
   }) async {
     try {
       final body = <String, dynamic>{};
@@ -979,6 +980,16 @@ class FireflyApiService implements FireflyService {
       if (notes != null) body['notes'] = notes;
       if (active != null) body['active'] = active;
       if (role != null) body['account_role'] = role;
+      if (role == _cardRole) {
+        final now = DateTime.now();
+        body.addAll(
+          _cardFields(
+            monthlyPaymentDate ??
+                (await getAccount(accountId)).monthlyPaymentDate ??
+                DateTime(now.year, now.month),
+          ),
+        );
+      }
       if (currencyCode != null) body['currency_code'] = currencyCode;
       if (liabilityType != null) body['liability_type'] = liabilityType;
       if (liabilityDirection != null) {
@@ -1043,6 +1054,15 @@ class FireflyApiService implements FireflyService {
     }
   }
 
+  static const _cardRole = 'ccAsset';
+
+  /// What Firefly refuses a credit card without. It knows one type of card, and
+  /// takes the first of the month where nobody has said when it is paid.
+  static Map<String, String> _cardFields(DateTime paidOn) => {
+    'credit_card_type': 'monthlyFull',
+    'monthly_payment_date': _formatApiDate(paidOn),
+  };
+
   @override
   Future<Account> createAccount({
     required String name,
@@ -1050,6 +1070,7 @@ class FireflyApiService implements FireflyService {
     required String currencyCode,
     String? role,
     String? notes,
+    DateTime? monthlyPaymentDate,
   }) async {
     try {
       final body = <String, dynamic>{
@@ -1062,6 +1083,12 @@ class FireflyApiService implements FireflyService {
       // field is required when type is asset." Default it rather than fail.
       final resolvedRole = role ?? (type == 'asset' ? 'defaultAsset' : null);
       if (resolvedRole != null) body['account_role'] = resolvedRole;
+      if (resolvedRole == _cardRole) {
+        final now = DateTime.now();
+        body.addAll(
+          _cardFields(monthlyPaymentDate ?? DateTime(now.year, now.month)),
+        );
+      }
       final response = await _send(
         'POST',
         '/api/v1/accounts',

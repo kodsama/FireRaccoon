@@ -1765,6 +1765,7 @@ class _RecordingFireflyService extends FakeFireflyService {
     required String currencyCode,
     String? role,
     String? notes,
+    DateTime? monthlyPaymentDate,
   }) async {
     createAccountCalls++;
     return super.createAccount(
@@ -1800,6 +1801,7 @@ class _RecordingFireflyService extends FakeFireflyService {
     double? virtualBalance,
     double? interest,
     String? interestPeriod,
+    DateTime? monthlyPaymentDate,
   }) async {
     updateAccountCalls++;
     return super.updateAccount(

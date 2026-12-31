@@ -294,4 +294,28 @@ void main() {
       ['recurrences/7', 'attachments/40'],
     );
   });
+
+  test('corrections a backup never held are not deleted for it', () {
+    final correction = _transaction(id: '2');
+    ((correction['splits']! as List).single as Map)['type'] = 'reconciliation';
+    final current = _snapshot(
+      transactions: [
+        _transaction(id: '1'),
+        correction,
+      ],
+    );
+    final backup = _snapshot(transactions: [_transaction(id: '1')]);
+
+    RestorePlan plan(Map<String, Object?> backup) =>
+        planRestore(backup: backup, current: current, includeDeletes: true);
+
+    expect(plan(backup).isEmpty, isTrue);
+    expect(
+      plan({
+        ...backup,
+        'covers': [kCorrectionsCovered],
+      }).steps.single.id,
+      '2',
+    );
+  });
 }

@@ -70,6 +70,7 @@ class _Amounts extends FakeFireflyService {
     double? virtualBalance,
     double? interest,
     String? interestPeriod,
+    DateTime? monthlyPaymentDate,
   }) async => sent.addAll([openingBalance, virtualBalance]);
 
   @override

@@ -148,6 +148,7 @@ abstract class FireflyService {
     double? virtualBalance,
     double? interest,
     String? interestPeriod,
+    DateTime? monthlyPaymentDate,
   });
   Future<void> deleteAccount(String accountId);
   Future<Account> createAccount({
@@ -156,6 +157,7 @@ abstract class FireflyService {
     required String currencyCode,
     String? role,
     String? notes,
+    DateTime? monthlyPaymentDate,
   });
   Future<Account> createLiability(LiabilityInput input);
   Future<List<Category>> getCategories();
