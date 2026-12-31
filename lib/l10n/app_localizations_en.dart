@@ -7214,4 +7214,115 @@ class AppLocalizationsEn extends AppLocalizations {
   String undoFilesNotRestored(int count, String error) {
     return 'The transaction is back, but $count of its files were refused. Firefly III said: $error';
   }
+
+  @override
+  String nameAlreadyExists(String name) {
+    return '\"$name\" already exists.';
+  }
+
+  @override
+  String couldNotSave(String error) {
+    return 'Could not save: $error';
+  }
+
+  @override
+  String get editCategory => 'Edit Category';
+
+  @override
+  String get editTag => 'Edit Tag';
+
+  @override
+  String get linkDialogHint =>
+      'Auto-assign budget, category, or tag to matching transactions.';
+
+  @override
+  String get sideMenuNewContainer => 'New Container';
+
+  @override
+  String get passwordNeededForLogin =>
+      'A password cannot be removed while signing in with one is required.';
+
+  @override
+  String get passwordNotSavedByServer =>
+      'The server did not save the new password.';
+
+  @override
+  String get serverNotConnected => 'Not connected to the FireRaccoon server.';
+
+  @override
+  String get agentKeyNotYours =>
+      'Only its owner or an admin can change this key.';
+
+  @override
+  String get agentKeySignInFirst => 'Sign in to create an agent key.';
+
+  @override
+  String get backupsUnavailable =>
+      'Backups need a connection to Firefly III and a place to keep them.';
+
+  @override
+  String get backupNothingToRestore =>
+      'This backup holds nothing that can be restored.';
+
+  @override
+  String accountNotFound(String name) {
+    return 'Account \"$name\" was not found.';
+  }
+
+  @override
+  String get settingsPassphraseWrong =>
+      'Wrong passphrase, or the file is damaged.';
+
+  @override
+  String get settingsFileNotReadable =>
+      'this is not a settings file this version of FireRaccoon can read.';
+
+  @override
+  String get undoLinesChanged =>
+      'Not reverted: lines were added or removed here since, and this would undo that too.';
+
+  @override
+  String get serverSetupCode => 'Setup code';
+
+  @override
+  String get serverSetupCodeHint =>
+      'The server prints it in its log when it starts (docker logs fireraccoon).';
+
+  @override
+  String get undoNotConnected => 'Not connected to Firefly III.';
+
+  @override
+  String get undoOnlyTheAccount =>
+      'The account is back, but there was too much on it to keep, so its transactions are not.';
+
+  @override
+  String get deletionLosesTitle => 'Not all of it can come back';
+
+  @override
+  String get credentialsNotSaved =>
+      'Connected, but this device refused to store the connection. You will have to enter it again next time.';
+
+  @override
+  String get loginPasswordsUnread =>
+      'The passwords could not be read from this device. Unlock its keychain, then try again.';
+
+  @override
+  String undoFilesNotKept(String names) {
+    return 'The files were too large to keep and are not back: $names';
+  }
+
+  @override
+  String deletionLosesFiles(String names) {
+    return 'The history cannot keep these files, so they will be gone for good: $names. Delete anyway?';
+  }
+
+  @override
+  String deletionLosesRows(int count) {
+    return 'There is too much on this account to keep. The history can bring back the account, but its $count transactions will be gone for good. Delete anyway?';
+  }
+
+  @override
+  String householdSplitOtherCurrency(int count) {
+    return 'Not counted, because they are in another currency: $count';
+  }
 }

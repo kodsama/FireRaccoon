@@ -270,7 +270,7 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
     } catch (e) {
       if (mounted) {
         setState(() => _isSaving = false);
-        reportError(context, context.l10n.failedToApplyLink('$e'));
+        reportError(context, context.l10n.failedToApplyLink(readableError(e)));
       }
     } finally {
       // The rows before one that failed were saved all the same.
@@ -350,7 +350,7 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          'Auto-assign budget, category, or tag to matching transactions.',
+                          context.l10n.linkDialogHint,
                           style: TextStyle(color: colors.text3, fontSize: 13),
                         ),
                       ],
@@ -424,8 +424,9 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
               if (_targetType == EntityLinkingTargetType.category)
                 categoriesAsync.when(
                   loading: () => const LinearProgressIndicator(),
-                  error: (e, _) =>
-                      Text(context.l10n.failedToLoadCategories('$e')),
+                  error: (e, _) => Text(
+                    context.l10n.failedToLoadCategories(readableError(e)),
+                  ),
                   data: (categories) {
                     return DropdownButtonFormField<String>(
                       initialValue: _selectedTargetName,
@@ -459,7 +460,8 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
               else if (_targetType == EntityLinkingTargetType.tag)
                 tagsAsync.when(
                   loading: () => const LinearProgressIndicator(),
-                  error: (e, _) => Text(context.l10n.failedToLoadTags('$e')),
+                  error: (e, _) =>
+                      Text(context.l10n.failedToLoadTags(readableError(e))),
                   data: (tags) {
                     return DropdownButtonFormField<String>(
                       initialValue: _selectedTargetName,
@@ -493,7 +495,8 @@ class __EntityLinkingDialogState extends ConsumerState<_EntityLinkingDialog> {
               else
                 budgetsAsync.when(
                   loading: () => const LinearProgressIndicator(),
-                  error: (e, _) => Text(context.l10n.failedToLoadBudgets('$e')),
+                  error: (e, _) =>
+                      Text(context.l10n.failedToLoadBudgets(readableError(e))),
                   data: (budgets) {
                     return DropdownButtonFormField<String>(
                       initialValue: _selectedTargetName,

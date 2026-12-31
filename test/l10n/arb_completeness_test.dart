@@ -34,4 +34,24 @@ void main() {
       ], isEmpty);
     });
   }
+
+  // Written into the code, a sentence reaches no translator and no test above.
+  test('no screen or widget holds a sentence of its own', () {
+    final notShown = RegExp(
+      r'^\s*//.*$|_log\.\w+\([^;]*;|(Exception|Error)\([^;]*;',
+      multiLine: true,
+    );
+    final sentence = RegExp(
+      r"'(?!Bearer )([A-Z][a-z]+(?: [^'\n]*[a-z][^'\n]*)+)'",
+    );
+    expect([
+      for (final folder in ['lib/widgets', 'lib/screens'])
+        for (final file in Directory(folder).listSync(recursive: true))
+          if (file is File && file.path.endsWith('.dart'))
+            for (final match in sentence.allMatches(
+              file.readAsStringSync().replaceAll(notShown, ''),
+            ))
+              '${file.path}: ${match[1]}',
+    ], isEmpty);
+  });
 }

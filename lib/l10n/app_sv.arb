@@ -3799,5 +3799,61 @@
   "mcpKeyIssuedBodyServer": "Skicka nyckeln till servern som bearer-token. Den är redan ifylld i uppgifterna nedan. Du kan öppna den igen senare från listan.",
   "mcpServerHint": "Servern svarar agenter själv, så det fungerar även från en webbläsare.",
   "undoPartlyRestored": "Kontot är tillbaka, men {count} av raderna som försvann med det saknas. Återställ posten i historiken för att försöka igen. Firefly III svarade: {error}",
-  "undoFilesNotRestored": "Transaktionen är tillbaka, men {count} av dess filer nekades. Firefly III svarade: {error}"
+  "undoFilesNotRestored": "Transaktionen är tillbaka, men {count} av dess filer nekades. Firefly III svarade: {error}",
+  "nameAlreadyExists": "\"{name}\" finns redan.",
+  "couldNotSave": "Kunde inte spara: {error}",
+  "editCategory": "Redigera kategori",
+  "editTag": "Redigera tagg",
+  "linkDialogHint": "Tilldelar automatiskt budget, kategori eller tagg till matchande transaktioner.",
+  "sideMenuNewContainer": "Ny behållare",
+  "passwordNeededForLogin": "Ett lösenord kan inte tas bort så länge inloggning med lösenord krävs.",
+  "passwordNotSavedByServer": "Servern sparade inte det nya lösenordet.",
+  "serverNotConnected": "Inte ansluten till FireRaccoon-servern.",
+  "agentKeyNotYours": "Bara ägaren eller en administratör kan ändra den här nyckeln.",
+  "agentKeySignInFirst": "Logga in för att skapa en agentnyckel.",
+  "backupsUnavailable": "Säkerhetskopior behöver en anslutning till Firefly III och en plats att sparas på.",
+  "backupNothingToRestore": "Den här säkerhetskopian innehåller inget som kan återställas.",
+  "accountNotFound": "Kontot \"{name}\" hittades inte.",
+  "settingsPassphraseWrong": "Fel lösenfras, eller så är filen skadad.",
+  "settingsFileNotReadable": "det här är ingen inställningsfil som den här versionen av FireRaccoon kan läsa.",
+  "undoLinesChanged": "Inte återställt: rader har lagts till eller tagits bort här sedan dess, och det skulle också ångras.",
+  "serverSetupCode": "Installationskod",
+  "serverSetupCodeHint": "Servern skriver den i sin logg när den startar (docker logs fireraccoon).",
+  "undoNotConnected": "Inte ansluten till Firefly III.",
+  "undoOnlyTheAccount": "Kontot är tillbaka, men inte dess transaktioner: de var för många för att sparas.",
+  "deletionLosesTitle": "Allt kan inte återställas",
+  "credentialsNotSaved": "Ansluten, men enheten vägrade spara anslutningen. Du får ange den igen nästa gång.",
+  "loginPasswordsUnread": "Lösenorden kunde inte läsas från enheten. Lås upp dess nyckelring och försök igen.",
+  "undoFilesNotKept": "De här filerna var för stora för att sparas och är inte tillbaka: {names}",
+  "@undoFilesNotKept": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionLosesFiles": "Historiken kan inte spara de här filerna, så de försvinner för gott: {names}. Ta bort ändå?",
+  "@deletionLosesFiles": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionLosesRows": "Kontot innehåller för mycket för att sparas. Historiken kan återställa kontot, men dess {count} transaktioner försvinner för gott. Ta bort ändå?",
+  "@deletionLosesRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "householdSplitOtherCurrency": "Ej medräknade, eftersom de är i en annan valuta: {count}",
+  "@householdSplitOtherCurrency": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

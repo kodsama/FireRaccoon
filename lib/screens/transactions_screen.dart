@@ -607,7 +607,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
           backgroundColor: colors.pageBg,
           body: LoadFailureView(
             error: error,
-            message: l10n.errorGeneric(error.toString()),
+            message: l10n.errorGeneric(readableError(error)),
           ),
         ),
         data: (transactions) => _buildTransactionsScaffold(
@@ -675,7 +675,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
       return Scaffold(
         backgroundColor: colors.pageBg,
         body: Center(
-          child: Text(l10n.errorGeneric(paginatedState.error.toString())),
+          child: Text(l10n.errorGeneric(readableError(paginatedState.error!))),
         ),
       );
     }

@@ -1,3 +1,4 @@
+import '../l10n/app_localizations.dart';
 import '../utils/app_feedback.dart';
 
 import 'dart:math' as math;
@@ -14,16 +15,10 @@ import '../providers/people_providers.dart';
 const int kAvatarCropWorkingEdge = 768;
 
 /// Validates an uploaded avatar source file. Returns an error message or null.
-String? validateAvatarUploadBytes(Uint8List bytes) {
-  if (bytes.length < kAvatarMinBytes) {
-    return 'Image is too small (minimum 10 KB).';
-  }
-  if (bytes.length > kAvatarMaxBytes) {
-    return 'Image is too large (maximum 5 MB).';
-  }
-  if (!_looksLikeRasterImage(bytes)) {
-    return 'Could not read image. Use a JPG or PNG file.';
-  }
+String? validateAvatarUploadBytes(Uint8List bytes, AppLocalizations l10n) {
+  if (bytes.length < kAvatarMinBytes) return l10n.avatarTooSmall;
+  if (bytes.length > kAvatarMaxBytes) return l10n.avatarTooLarge;
+  if (!_looksLikeRasterImage(bytes)) return l10n.avatarInvalidFormat;
   return null;
 }
 
@@ -116,7 +111,7 @@ class _AvatarCropDialogState extends State<_AvatarCropDialog> {
       setState(() => _image = frame.image);
     } on Object catch (e) {
       if (!mounted) return;
-      setState(() => _loadError = e.toString());
+      setState(() => _loadError = readableError(e));
     }
   }
 
@@ -139,7 +134,7 @@ class _AvatarCropDialogState extends State<_AvatarCropDialog> {
     } on Object catch (e) {
       if (!mounted) return;
       setState(() => _saving = false);
-      reportError(context, 'Crop failed: $e');
+      reportError(context, context.l10n.couldNotSave(readableError(e)));
     }
   }
 

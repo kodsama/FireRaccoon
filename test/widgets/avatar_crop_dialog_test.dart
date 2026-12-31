@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fireraccoon/providers/people_providers.dart';
 import 'package:fireraccoon/widgets/avatar_crop_dialog.dart';
 import 'package:image/image.dart' as img;
+import 'package:fireraccoon/l10n/app_localizations_en.dart';
 
 Uint8List _pngOfSize(int edge, {int minBytes = 0}) {
   final image = img.Image(width: edge, height: edge);
@@ -28,23 +29,32 @@ Uint8List _pngOfSize(int edge, {int minBytes = 0}) {
 void main() {
   test('rejects uploads under 10 KB', () {
     final bytes = Uint8List(kAvatarMinBytes - 1);
-    expect(validateAvatarUploadBytes(bytes), contains('10 KB'));
+    expect(
+      validateAvatarUploadBytes(bytes, AppLocalizationsEn()),
+      contains('10 KB'),
+    );
   });
 
   test('rejects uploads over 5 MB', () {
     final bytes = Uint8List(kAvatarMaxBytes + 1);
-    expect(validateAvatarUploadBytes(bytes), contains('5 MB'));
+    expect(
+      validateAvatarUploadBytes(bytes, AppLocalizationsEn()),
+      contains('5 MB'),
+    );
   });
 
   test('rejects undecodable image bytes in range', () {
     final bytes = Uint8List(kAvatarMinBytes);
-    expect(validateAvatarUploadBytes(bytes), contains('JPG or PNG'));
+    expect(
+      validateAvatarUploadBytes(bytes, AppLocalizationsEn()),
+      contains('JPG or PNG'),
+    );
   });
 
   test('accepts a valid PNG large enough for upload', () {
     final bytes = _pngOfSize(256, minBytes: kAvatarMinBytes);
     expect(bytes.length, greaterThanOrEqualTo(kAvatarMinBytes));
-    expect(validateAvatarUploadBytes(bytes), isNull);
+    expect(validateAvatarUploadBytes(bytes, AppLocalizationsEn()), isNull);
   });
 
   test('normalizeAvatarPng downscales large images to 256', () {

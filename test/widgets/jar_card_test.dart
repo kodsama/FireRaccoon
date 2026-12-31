@@ -14,6 +14,9 @@ import '../helpers/test_data.dart';
 import '../helpers/ui_test_data.dart';
 
 class _MemoryStore implements UndoHistoryStore {
+  @override
+  Future<void> setAside() async {}
+
   String? value;
 
   @override

@@ -16,6 +16,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_secure_storage/test/test_flutter_secure_storage_platform.dart';
 import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage_platform_interface.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:fireraccoon/providers/theme_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -32,7 +34,14 @@ class _UnreachableServerSession extends ServerSessionNotifier {
   Future<ServerSession?> build() async => null;
 }
 
+late SharedPreferences testPrefs;
+
 void main() {
+  setUpAll(() async {
+    SharedPreferences.setMockInitialValues({});
+    testPrefs = await SharedPreferences.getInstance();
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late Map<String, String> secureStorage;
@@ -47,6 +56,7 @@ void main() {
   ProviderContainer containerFor(List<Person> people) {
     final container = ProviderContainer(
       overrides: [
+        sharedPreferencesProvider.overrideWithValue(testPrefs),
         peopleProvider.overrideWith(() => StaticPeopleNotifier(people)),
       ],
     );
@@ -631,6 +641,7 @@ void main() {
       // real one, on every app start.
       final booting = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           peopleProvider.overrideWith(
             () => StaticPeopleNotifier(people, isHydrated: false),
           ),
@@ -701,6 +712,7 @@ void main() {
       // whatever role the implicit owner carries.
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           peopleProvider.overrideWith(
             () => StaticPeopleNotifier([
               _person('p1', 'Ada', PersonRole.admin),
@@ -848,6 +860,7 @@ void main() {
       );
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           deploymentConfigProvider.overrideWithValue(
             const DeploymentConfig(
               mode: FireraccoonMode.server,
@@ -877,6 +890,7 @@ void main() {
     Future<ProviderContainer> clientlessContainer() async {
       final container = ProviderContainer(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(testPrefs),
           deploymentConfigProvider.overrideWithValue(
             const DeploymentConfig(
               mode: FireraccoonMode.server,

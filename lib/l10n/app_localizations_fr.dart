@@ -7281,4 +7281,116 @@ class AppLocalizationsFr extends AppLocalizations {
   String undoFilesNotRestored(int count, String error) {
     return 'La transaction est de retour, mais $count de ses fichiers ont été refusés. Réponse de Firefly III : $error';
   }
+
+  @override
+  String nameAlreadyExists(String name) {
+    return '« $name » existe déjà.';
+  }
+
+  @override
+  String couldNotSave(String error) {
+    return 'Enregistrement impossible : $error';
+  }
+
+  @override
+  String get editCategory => 'Modifier la catégorie';
+
+  @override
+  String get editTag => 'Modifier l’étiquette';
+
+  @override
+  String get linkDialogHint =>
+      'Attribue automatiquement un budget, une catégorie ou une étiquette aux transactions correspondantes.';
+
+  @override
+  String get sideMenuNewContainer => 'Nouveau conteneur';
+
+  @override
+  String get passwordNeededForLogin =>
+      'Un mot de passe ne peut pas être supprimé tant que la connexion par mot de passe est exigée.';
+
+  @override
+  String get passwordNotSavedByServer =>
+      'Le serveur n’a pas enregistré le nouveau mot de passe.';
+
+  @override
+  String get serverNotConnected => 'Non connecté au serveur FireRaccoon.';
+
+  @override
+  String get agentKeyNotYours =>
+      'Seul son propriétaire ou un administrateur peut modifier cette clé.';
+
+  @override
+  String get agentKeySignInFirst =>
+      'Connectez-vous pour créer une clé d’agent.';
+
+  @override
+  String get backupsUnavailable =>
+      'Les sauvegardes nécessitent une connexion à Firefly III et un emplacement où les conserver.';
+
+  @override
+  String get backupNothingToRestore =>
+      'Cette sauvegarde ne contient rien qui puisse être restauré.';
+
+  @override
+  String accountNotFound(String name) {
+    return 'Le compte « $name » est introuvable.';
+  }
+
+  @override
+  String get settingsPassphraseWrong =>
+      'Phrase secrète incorrecte, ou fichier endommagé.';
+
+  @override
+  String get settingsFileNotReadable =>
+      'ce n’est pas un fichier de paramètres que cette version de FireRaccoon peut lire.';
+
+  @override
+  String get undoLinesChanged =>
+      'Non annulé : des lignes ont été ajoutées ou supprimées ici depuis, et cela les annulerait aussi.';
+
+  @override
+  String get serverSetupCode => 'Code d’installation';
+
+  @override
+  String get serverSetupCodeHint =>
+      'Le serveur l’affiche dans son journal au démarrage (docker logs fireraccoon).';
+
+  @override
+  String get undoNotConnected => 'Pas de connexion à Firefly III.';
+
+  @override
+  String get undoOnlyTheAccount =>
+      'Le compte est de retour, mais pas ses opérations : il y en avait trop pour les conserver.';
+
+  @override
+  String get deletionLosesTitle => 'Tout ne pourra pas être rétabli';
+
+  @override
+  String get credentialsNotSaved =>
+      'Connecté, mais cet appareil a refusé d’enregistrer la connexion. Il faudra la saisir à nouveau la prochaine fois.';
+
+  @override
+  String get loginPasswordsUnread =>
+      'Impossible de lire les mots de passe sur cet appareil. Déverrouillez son trousseau, puis réessayez.';
+
+  @override
+  String undoFilesNotKept(String names) {
+    return 'Ces fichiers étaient trop volumineux pour être conservés et ne sont pas revenus : $names';
+  }
+
+  @override
+  String deletionLosesFiles(String names) {
+    return 'L’historique ne peut pas conserver ces fichiers, qui seront définitivement perdus : $names. Supprimer quand même ?';
+  }
+
+  @override
+  String deletionLosesRows(int count) {
+    return 'Ce compte contient trop de données pour être conservées. L’historique peut rétablir le compte, mais ses $count opérations seront définitivement perdues. Supprimer quand même ?';
+  }
+
+  @override
+  String householdSplitOtherCurrency(int count) {
+    return 'Non comptées, car dans une autre devise : $count';
+  }
 }

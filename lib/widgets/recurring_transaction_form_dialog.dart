@@ -469,7 +469,7 @@ class _RecurringTransactionFormDialogState
         // A SnackBar raised from a dialog renders inside the Scaffold below it,
         // so the one thing worth reading here was drawn under the form that
         // caused it. Firefly's own words go in: it names the field it refused.
-        final reason = e is FireflyApiException ? e.message : '$e';
+        final reason = readableError(e);
         showErrorToast(
           context,
           widget.isEditing
@@ -697,7 +697,7 @@ class _RecurringTransactionFormDialogState
                   child: accountsAsync.when(
                     loading: () =>
                         const Center(child: CircularProgressIndicator()),
-                    error: (e, _) => Text(l10n.errorGeneric(e.toString())),
+                    error: (e, _) => Text(l10n.errorGeneric(readableError(e))),
                     data: (assetAccounts) {
                       // Withdrawals need expense destinations and deposits
                       // revenue sources; those live in a separate fetch.

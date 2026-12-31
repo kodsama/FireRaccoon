@@ -85,7 +85,7 @@ class _AccountCreateDialogState extends ConsumerState<_AccountCreateDialog> {
     if (duplicate) {
       if (mounted) {
         setState(() {
-          _errorMessage = 'An account named "$name" already exists.';
+          _errorMessage = context.l10n.nameAlreadyExists(name);
           _saving = false;
         });
       }
@@ -120,14 +120,11 @@ class _AccountCreateDialogState extends ConsumerState<_AccountCreateDialog> {
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
       if (mounted) {
-        final errStr = e.toString();
         setState(() {
           _saving = false;
           _errorMessage = saysNameIsTaken(e)
-              ? 'An account named "$name" already exists.'
-              : context.l10n.failedToCreateAccount(
-                  errStr.replaceAll('Exception: ', ''),
-                );
+              ? context.l10n.nameAlreadyExists(name)
+              : context.l10n.failedToCreateAccount(readableError(e));
         });
       }
     }

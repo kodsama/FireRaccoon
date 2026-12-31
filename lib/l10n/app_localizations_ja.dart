@@ -6976,4 +6976,106 @@ class AppLocalizationsJa extends AppLocalizations {
   String undoFilesNotRestored(int count, String error) {
     return '取引は元に戻りましたが、添付ファイル $count 件が拒否されました。Firefly III の応答: $error';
   }
+
+  @override
+  String nameAlreadyExists(String name) {
+    return '「$name」はすでに存在します。';
+  }
+
+  @override
+  String couldNotSave(String error) {
+    return '保存できませんでした: $error';
+  }
+
+  @override
+  String get editCategory => 'カテゴリを編集';
+
+  @override
+  String get editTag => 'タグを編集';
+
+  @override
+  String get linkDialogHint => '一致する取引に予算、カテゴリ、タグを自動で割り当てます。';
+
+  @override
+  String get sideMenuNewContainer => '新しいコンテナ';
+
+  @override
+  String get passwordNeededForLogin => 'パスワードでのサインインが必須の間は、パスワードを削除できません。';
+
+  @override
+  String get passwordNotSavedByServer => 'サーバーは新しいパスワードを保存しませんでした。';
+
+  @override
+  String get serverNotConnected => 'FireRaccoonサーバーに接続されていません。';
+
+  @override
+  String get agentKeyNotYours => 'このキーを変更できるのは、所有者または管理者だけです。';
+
+  @override
+  String get agentKeySignInFirst => 'エージェントキーを作成するにはサインインしてください。';
+
+  @override
+  String get backupsUnavailable => 'バックアップには、Firefly IIIへの接続と保存先が必要です。';
+
+  @override
+  String get backupNothingToRestore => 'このバックアップには復元できるものがありません。';
+
+  @override
+  String accountNotFound(String name) {
+    return '口座「$name」が見つかりません。';
+  }
+
+  @override
+  String get settingsPassphraseWrong => 'パスフレーズが違うか、ファイルが壊れています。';
+
+  @override
+  String get settingsFileNotReadable =>
+      'このバージョンのFireRaccoonで読み取れる設定ファイルではありません。';
+
+  @override
+  String get undoLinesChanged =>
+      '元に戻していません: その後ここで行が追加または削除されており、それも取り消されてしまいます。';
+
+  @override
+  String get serverSetupCode => 'セットアップコード';
+
+  @override
+  String get serverSetupCodeHint =>
+      'サーバーの起動時にログへ表示されます (docker logs fireraccoon)。';
+
+  @override
+  String get undoNotConnected => 'Firefly III に接続していません。';
+
+  @override
+  String get undoOnlyTheAccount => '口座は元に戻りましたが、量が多すぎて保存できなかったため、取引は戻っていません。';
+
+  @override
+  String get deletionLosesTitle => 'すべては元に戻せません';
+
+  @override
+  String get credentialsNotSaved => '接続しましたが、この端末に接続情報を保存できませんでした。次回は再入力が必要です。';
+
+  @override
+  String get loginPasswordsUnread =>
+      'この端末からパスワードを読み取れませんでした。キーチェーンのロックを解除して、もう一度お試しください。';
+
+  @override
+  String undoFilesNotKept(String names) {
+    return '次のファイルは大きすぎて保存できなかったため、戻っていません: $names';
+  }
+
+  @override
+  String deletionLosesFiles(String names) {
+    return '次のファイルは履歴に保存できないため、完全に失われます: $names。それでも削除しますか？';
+  }
+
+  @override
+  String deletionLosesRows(int count) {
+    return 'この口座のデータは多すぎて保存できません。口座は履歴から戻せますが、$count 件の取引は完全に失われます。それでも削除しますか？';
+  }
+
+  @override
+  String householdSplitOtherCurrency(int count) {
+    return '別の通貨のため集計に含まれていない件数: $count';
+  }
 }

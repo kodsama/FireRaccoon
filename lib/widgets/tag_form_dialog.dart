@@ -60,7 +60,7 @@ class _TagFormDialogState extends ConsumerState<_TagFormDialog> {
     setState(() => _saving = true);
     try {
       final service = ref.read(apiServiceProvider);
-      if (service == null) throw Exception('Firefly API disconnected');
+      if (service == null) throw const FireflyNotConnectedException();
 
       if (widget.tag == null) {
         await service.createTag(
@@ -78,7 +78,7 @@ class _TagFormDialogState extends ConsumerState<_TagFormDialog> {
     } catch (e) {
       if (mounted) {
         setState(() => _saving = false);
-        reportError(context, 'Failed to save tag: $e');
+        reportError(context, context.l10n.couldNotSave(readableError(e)));
       }
     }
   }
@@ -119,7 +119,7 @@ class _TagFormDialogState extends ConsumerState<_TagFormDialog> {
                   ),
                   const SizedBox(width: 14),
                   Text(
-                    isEdit ? 'Edit Tag' : 'New Tag',
+                    isEdit ? l10n.editTag : l10n.newTagLabel,
                     style: context.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
@@ -180,7 +180,7 @@ class _TagFormDialogState extends ConsumerState<_TagFormDialog> {
                               color: Colors.white,
                             ),
                           )
-                        : Text(isEdit ? 'Save' : l10n.create),
+                        : Text(isEdit ? l10n.save : l10n.create),
                   ),
                 ],
               ),

@@ -106,15 +106,9 @@ Future<Uint8List?> _pickAndCropAvatar(BuildContext context) async {
   if (file == null || !context.mounted) return null;
 
   final bytes = await file.readAsBytes();
-  final error = validateAvatarUploadBytes(Uint8List.fromList(bytes));
+  final error = validateAvatarUploadBytes(bytes, l10n);
   if (error != null) {
-    if (!context.mounted) return null;
-    final message = switch (error) {
-      _ when error.contains('10 KB') => l10n.avatarTooSmall,
-      _ when error.contains('5 MB') => l10n.avatarTooLarge,
-      _ => l10n.avatarInvalidFormat,
-    };
-    showInfoToast(context, message);
+    if (context.mounted) showInfoToast(context, error);
     return null;
   }
 
@@ -273,15 +267,11 @@ void showAddEditPersonDialog(
               }
             }
             if (context.mounted) Navigator.of(ctx).pop();
-          } on ArgumentError catch (e) {
+          } on Object catch (e) {
+            if (!ctx.mounted) return;
             setState(() {
               isSaving = false;
-              errorText = e.message?.toString() ?? e.toString();
-            });
-          } on StateError catch (e) {
-            setState(() {
-              isSaving = false;
-              errorText = e.message;
+              errorText = readableError(e);
             });
           }
         }
@@ -792,7 +782,7 @@ Future<void> _showChangePasswordDialog(
                     await notifier.setPassword(person.id, newController.text);
                   }
                 } on Object catch (e) {
-                  setState(() => error = e.toString());
+                  setState(() => error = readableError(e));
                   return;
                 }
                 if (!ctx.mounted) return;

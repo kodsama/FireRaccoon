@@ -8,6 +8,7 @@ import '../l10n/l10n_extensions.dart';
 import '../providers/data_providers.dart';
 import '../router/categories_tags_route.dart';
 import '../theme/app_theme.dart';
+import '../utils/app_feedback.dart';
 import '../widgets/category_detail_panel.dart';
 import '../widgets/category_stats.dart';
 import '../widgets/emergency_settings_section.dart';
@@ -33,7 +34,7 @@ class CategoryDetailScreen extends ConsumerWidget {
           skipLoadingOnReload: true,
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, st) =>
-              Center(child: Text(l10n.errorGeneric(e.toString()))),
+              Center(child: Text(l10n.errorGeneric(readableError(e)))),
           data: (all) => SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),

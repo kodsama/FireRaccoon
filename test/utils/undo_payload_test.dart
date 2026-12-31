@@ -1,6 +1,8 @@
 import 'package:fireraccoon/utils/undo_payload.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+Never linesChanged() => throw StateError('lines came or went');
+
 void main() {
   group('renameIds', () {
     test('follows an id through values, lists and map keys', () {
@@ -70,6 +72,7 @@ void main() {
           before: {'notes': 'old', 'amount': 10.0, 'budgetId': null},
           after: {'notes': 'new', 'amount': 10.0, 'budgetId': null},
           now: {'notes': 'new', 'amount': 20.0, 'budgetId': '3'},
+          onLinesChanged: linesChanged,
         ),
         {'notes': 'old', 'amount': 20.0, 'budgetId': '3'},
       );
@@ -81,6 +84,7 @@ void main() {
           before: {'amount': 10.0},
           after: {'amount': 20.0},
           now: {'amount': 30.0},
+          onLinesChanged: linesChanged,
         ),
         {'amount': 10.0},
       );
@@ -92,6 +96,7 @@ void main() {
           before: split([('1', 'Food', 5), ('2', 'Food', 6)]),
           after: split([('1', 'Fun', 5), ('2', 'Food', 6)]),
           now: split([('1', 'Fun', 5), ('2', 'Food', 9)]),
+          onLinesChanged: linesChanged,
         ),
         split([('1', 'Food', 5), ('2', 'Food', 9)]),
       );
@@ -106,7 +111,12 @@ void main() {
         ],
       };
       expect(
-        payloadWithout(before: rule(1, 1), after: rule(1, 2), now: rule(5, 2)),
+        payloadWithout(
+          before: rule(1, 1),
+          after: rule(1, 2),
+          now: rule(5, 2),
+          onLinesChanged: linesChanged,
+        ),
         rule(5, 1),
       );
       expect(
@@ -114,6 +124,7 @@ void main() {
           before: rule(1, 1),
           after: rule(1, 2),
           now: {'transactionLineId': '1', 'amount': 1.0},
+          onLinesChanged: linesChanged,
         ),
         throwsStateError,
       );
@@ -125,6 +136,7 @@ void main() {
           before: split([('1', 'Food', 5), ('2', 'Food', 6)]),
           after: split([('1', 'Fun', 5), ('2', 'Food', 6)]),
           now: split([('1', 'Fun', 11)]),
+          onLinesChanged: linesChanged,
         ),
         throwsStateError,
       );

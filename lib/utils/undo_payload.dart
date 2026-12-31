@@ -43,21 +43,28 @@ Object? renameIds(Object? node, Map<String, Map<String, String>> renames) {
 ///
 /// [before] and [after] are what that change replaced and what it wrote, and
 /// [now] is what the last change to the same row left. Writing [before] whole
-/// also took back everything done to the row since.
+/// also took back everything done to the row since. [onLinesChanged] is called
+/// when lines came or went since, and has to throw.
 Map<String, Object?> payloadWithout({
   required Map<String, Object?> before,
   required Map<String, Object?> after,
   required Map<String, Object?> now,
-}) => _without(before, after, now)! as Map<String, Object?>;
+  required Never Function() onLinesChanged,
+}) => _without(before, after, now, onLinesChanged)! as Map<String, Object?>;
 
-Object? _without(Object? before, Object? after, Object? now) {
+Object? _without(
+  Object? before,
+  Object? after,
+  Object? now,
+  Never Function() onLinesChanged,
+) {
   final written = jsonEncode(after);
   if (jsonEncode(before) == written) return now;
   if (jsonEncode(now) == written) return before;
   if (before is Map && after is Map && now is Map) {
     return <String, Object?>{
       for (final key in {...now.keys, ...before.keys})
-        '$key': _without(before[key], after[key], now[key]),
+        '$key': _without(before[key], after[key], now[key], onLinesChanged),
     };
   }
   if (before is List || after is List || now is List) {
@@ -68,14 +75,11 @@ Object? _without(Object? before, Object? after, Object? now) {
     if (was.length != has.length ||
         wrote.length != has.length ||
         !has.keys.every((id) => was.containsKey(id) && wrote.containsKey(id))) {
-      throw StateError(
-        'Not reverted: lines were added or removed here since, and this would '
-        'undo that too.',
-      );
+      onLinesChanged();
     }
     return [
       for (final MapEntry(key: id, value: line) in has.entries)
-        _without(was[id], wrote[id], line),
+        _without(was[id], wrote[id], line, onLinesChanged),
     ];
   }
   // Both touched it, and this is the one being taken back.

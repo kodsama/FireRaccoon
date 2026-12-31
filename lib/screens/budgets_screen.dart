@@ -56,7 +56,8 @@ class BudgetsScreen extends ConsumerWidget {
       body: budgetsAsync.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, st) => Center(child: Text(l10n.errorGeneric(e.toString()))),
+        error: (e, st) =>
+            Center(child: Text(l10n.errorGeneric(readableError(e)))),
         data: (budgets) {
           final visibleBudgets = budgets
               .where((b) => b.matchesSearch(searchQuery))
@@ -82,7 +83,9 @@ class BudgetsScreen extends ConsumerWidget {
                     child: metricsAsync.hasError
                         ? Center(
                             child: Text(
-                              l10n.errorGeneric(metricsAsync.error.toString()),
+                              l10n.errorGeneric(
+                                readableError(metricsAsync.error!),
+                              ),
                             ),
                           )
                         : const Center(child: CircularProgressIndicator()),

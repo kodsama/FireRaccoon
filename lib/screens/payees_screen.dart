@@ -11,6 +11,7 @@ import '../providers/view_mode_provider.dart';
 import '../router/transactions_route.dart';
 import '../router/route_query.dart';
 import '../theme/app_theme.dart';
+import '../utils/app_feedback.dart';
 import '../widgets/entity_header_actions.dart';
 import '../widgets/entity_linking_dialog.dart';
 import '../widgets/entity_list_layout.dart';
@@ -104,7 +105,8 @@ class _PayeesScreenState extends ConsumerState<PayeesScreen> {
       body: payeesAsync.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, st) => Center(child: Text(l10n.errorGeneric(e.toString()))),
+        error: (e, st) =>
+            Center(child: Text(l10n.errorGeneric(readableError(e)))),
         data: (payees) {
           final needle = searchQuery.toLowerCase();
           final filtered = _ordered(

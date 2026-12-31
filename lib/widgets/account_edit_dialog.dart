@@ -311,16 +311,22 @@ class _AccountEditDialogState extends ConsumerState<AccountEditDialog>
 
     if (confirmed != true) return;
 
+    if (!mounted) return;
     setState(() => _deleting = true);
     try {
-      await deleteAccountWithUndo(
+      final deleted = await deleteAccountWithUndo(
         ref.container,
         widget.account,
         title: ref.container.l10n.undoActionTypeAccountDelete,
         details: ref.container.l10n.historyDetailAccountDeleted(
           widget.account.name,
         ),
+        accept: askToLose(context),
       );
+      if (!deleted) {
+        if (mounted) setState(() => _deleting = false);
+        return;
+      }
       if (mounted) {
         showInfoToast(context, l10n.accountDeleted(widget.account.name));
         Navigator.of(context).pop(true);
