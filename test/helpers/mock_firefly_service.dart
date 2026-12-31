@@ -350,9 +350,13 @@ class FakeFireflyService implements FireflyService {
     );
   }
 
+  /// The window budgets were last read over.
+  (DateTime?, DateTime?)? budgetWindow;
+
   @override
   Future<List<Budget>> getBudgets({DateTime? start, DateTime? end}) async {
     _maybeThrow();
+    budgetWindow = (start, end);
     return budgets;
   }
 

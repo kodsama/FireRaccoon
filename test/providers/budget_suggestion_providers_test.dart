@@ -111,19 +111,22 @@ void main() {
         () => container.read(budgetSpendHistoryProvider.future),
       );
 
-      expect(service.windows, hasLength(6));
-      expect(service.windows.first, (
-        DateTime(2026, 6, 1),
-        DateTime(2026, 6, 30),
-      ));
-      expect(service.windows.last, (
-        DateTime(2026, 11, 1),
-        DateTime(2026, 11, 30),
-      ));
+      // The first read is the budget list, over the running month. The end of a
+      // window is exclusive, so a month's last day is in only when the window
+      // ends on the first of the next.
+      expect(service.windows, [
+        (DateTime(2026, 12), DateTime(2027)),
+        (DateTime(2026, 6), DateTime(2026, 7)),
+        (DateTime(2026, 7), DateTime(2026, 8)),
+        (DateTime(2026, 8), DateTime(2026, 9)),
+        (DateTime(2026, 9), DateTime(2026, 10)),
+        (DateTime(2026, 10), DateTime(2026, 11)),
+        (DateTime(2026, 11), DateTime(2026, 12)),
+      ]);
       expect(history['m1'], [6, 7, 8, 9, 10, 11]);
     });
 
-    test('a ledger with no monthly limits makes no requests', () async {
+    test('a ledger with no monthly limits asks for no past months', () async {
       final service = _SpendByWindow(
         budgets: [
           Budget(
@@ -143,10 +146,13 @@ void main() {
         service: service,
       );
 
-      final history = await container.read(budgetSpendHistoryProvider.future);
+      final history = await withClock(
+        Clock.fixed(DateTime(2026, 12, 5)),
+        () => container.read(budgetSpendHistoryProvider.future),
+      );
 
       expect(history, isEmpty);
-      expect(service.windows, isEmpty);
+      expect(service.windows, [(DateTime(2026, 12), DateTime(2027))]);
     });
   });
 }
@@ -161,8 +167,7 @@ class _SpendByWindow extends FakeFireflyService {
 
   @override
   Future<List<Budget>> getBudgets({DateTime? start, DateTime? end}) async {
-    // The unwindowed call is the budget list itself, not a month's history.
-    if (start != null) windows.add((start, end));
+    windows.add((start, end));
     final amount = spentIn(start);
     return [
       for (final budget in budgets)

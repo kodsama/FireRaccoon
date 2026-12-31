@@ -509,4 +509,23 @@ void main() {
       expect(signedAmountForSplit(refund, 'Sender EUR'), 100);
     });
   });
+
+  test('a deposit from abroad counts what arrived', () {
+    final salary = _tx(
+      type: 'deposit',
+      date: DateTime(2026, 7, 1),
+      amount: 1000,
+      source: 'Employer',
+      sourceId: '9',
+      destination: 'Checking',
+      destinationId: '1',
+    ).copyWith(foreignAmount: 90, foreignCurrencyCode: 'USD');
+
+    expect(signedAmountForSplit(salary, 'Checking'), 1000);
+    expect(signedAmountForSplitById(salary, '1'), 1000);
+    expect(
+      signedAmountForSplitById(salary.copyWith(type: 'transfer'), '1'),
+      90,
+    );
+  });
 }

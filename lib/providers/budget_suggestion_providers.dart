@@ -40,7 +40,7 @@ final budgetSpendHistoryProvider = FutureProvider<Map<String, List<double>>>((
     for (final month in months)
       service.getBudgets(
         start: month,
-        end: DateTime(month.year, month.month + 1, 0),
+        end: DateTime(month.year, month.month + 1),
       ),
   ]);
 

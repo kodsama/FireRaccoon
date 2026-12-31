@@ -409,4 +409,30 @@ void main() {
       );
     });
   });
+
+  test('a payment split into interest and principal counts its own lines', () {
+    Transaction paid(DateTime date) {
+      final line = _payment(date: date, amount: 60);
+      return line.copyWith(
+        destinationId: 'savings',
+        splits: [
+          line.copyWith(destinationId: 'savings', amount: 40),
+          line,
+          line.copyWith(amount: 15),
+        ],
+      );
+    }
+
+    expect(
+      usualMonthlyPayment(
+        transactions: [
+          for (var month = 1; month <= 6; month++)
+            paid(DateTime(2026, month, 5)),
+        ],
+        accountId: 'loan',
+        today: DateTime(2026, 7, 10),
+      ),
+      75,
+    );
+  });
 }

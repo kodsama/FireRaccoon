@@ -1276,4 +1276,98 @@ void main() {
       expect(checking.timeline.last.expected, 700);
     });
   });
+
+  group('payments ahead', () {
+    double balanceAfter({
+      List<Account>? accounts,
+      List<Transaction> transactions = const [],
+      List<Recurrence> recurrences = const [],
+      String account = '1',
+    }) =>
+        AccountPrognosisService.compute(
+              accounts:
+                  accounts ??
+                  [_account(id: '1', name: 'Checking', balance: 1000)],
+              transactions: transactions,
+              bills: const [],
+              recurrences: recurrences,
+              options: PrognosisOptions(reference: reference),
+            ).accounts
+            .firstWhere((row) => row.accountId == account)
+            .endOfMonth
+            .expected;
+
+    test('two equal payments on one day are two payments', () {
+      expect(
+        balanceAfter(
+          transactions: [
+            for (final (id, payee) in [('a', 'Gym'), ('b', 'Library')])
+              _tx(
+                id: id,
+                type: 'withdrawal',
+                date: DateTime(2026, 7, 20),
+                destinationName: payee,
+              ),
+          ],
+        ),
+        800,
+      );
+    });
+
+    test('a split payment counts every line', () {
+      final line = _tx(
+        id: 'a',
+        type: 'withdrawal',
+        date: DateTime(2026, 7, 20),
+      );
+      expect(
+        balanceAfter(
+          transactions: [
+            line.copyWith(splits: [line, line.copyWith(amount: 250)]),
+          ],
+        ),
+        650,
+      );
+    });
+
+    test('a row its rule already wrote stands for it at any amount', () {
+      expect(
+        balanceAfter(
+          transactions: [
+            _tx(
+              id: 'a',
+              type: 'withdrawal',
+              date: DateTime(2026, 7, 15),
+              amount: 820,
+              destinationName: 'Rent',
+              destinationId: '99',
+              recurrenceId: 'r1',
+            ),
+          ],
+          recurrences: [_monthlyRecurrence(id: 'r1', day: 15, amount: 800)],
+        ),
+        180,
+      );
+    });
+
+    test('a transfer abroad arrives in the money it becomes', () {
+      final accounts = [
+        _account(id: '1', name: 'Checking', balance: 1000),
+        _account(id: '2', name: 'Dollars', balance: 50),
+      ];
+      final sent = _tx(
+        id: 'a',
+        type: 'transfer',
+        date: DateTime(2026, 7, 20),
+        destinationName: 'Dollars',
+        destinationId: '2',
+      ).copyWith(foreignAmount: 110, foreignCurrencyCode: 'USD');
+
+      expect(balanceAfter(accounts: accounts, transactions: [sent]), 900);
+      expect(
+        balanceAfter(accounts: accounts, transactions: [sent], account: '2'),
+        160,
+      );
+    });
+  });
 }

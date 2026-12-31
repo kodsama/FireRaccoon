@@ -42,7 +42,14 @@ class Budget {
     final spentArray = attrs['spent'] as List<dynamic>? ?? [];
     double totalSpent = 0.0;
     if (spentArray.isNotEmpty) {
-      final firstSpent = spentArray[0] as Map<String, dynamic>;
+      // The one the amount is set in, where there is more than one.
+      final currency = attrs['auto_budget_currency_code'];
+      final entries = spentArray.cast<Map<String, dynamic>>();
+      final firstSpent =
+          entries
+              .where((entry) => entry['currency_code'] == currency)
+              .firstOrNull ??
+          entries.first;
       // Spent amounts are usually negative strings, so take the absolute value
       totalSpent =
           (double.tryParse(firstSpent['sum']?.toString() ?? '0') ?? 0.0).abs();

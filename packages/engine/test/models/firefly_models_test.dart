@@ -1303,4 +1303,20 @@ void main() {
       expect(recurrence.primaryTransaction, isNull);
     });
   });
+
+  test('a budget reads what was spent in its own currency', () {
+    final budget = Budget.fromJson({
+      'id': '1',
+      'attributes': {
+        'name': 'Food',
+        'auto_budget_currency_code': 'SEK',
+        'spent': [
+          {'currency_code': 'EUR', 'sum': '-7.00'},
+          {'currency_code': 'SEK', 'sum': '-120.00'},
+        ],
+      },
+    });
+
+    expect(budget.spent, 120);
+  });
 }

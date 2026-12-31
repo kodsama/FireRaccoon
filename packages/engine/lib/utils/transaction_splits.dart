@@ -8,20 +8,23 @@ double transactionTotalAmount(Transaction transaction) {
   );
 }
 
-/// Signed effect of one split line on [accountName].
 /// What the receiving account actually got.
 ///
 /// Firefly states `amount` in the source account's currency and `foreignAmount`
-/// in the destination's. Reading a cross-currency transfer from the receiving
+/// in the destination's, except for a deposit. That one it states in the
+/// currency of the account the money arrives on, and the foreign amount is what
+/// the payer sent. Reading a cross-currency transfer from the receiving
 /// side with `amount` reported the sender's number against the receiver's
 /// symbol, so the figure was wrong by whatever the rate happened to be. The
 /// sign still follows `amount`, which is what says which way the money went.
 double _destinationMagnitude(Transaction split) {
+  if (split.type == 'deposit') return split.amount.abs();
   final foreign = split.foreignAmount;
   if (foreign != null && foreign != 0) return foreign.abs();
   return split.amount.abs();
 }
 
+/// Signed effect of one split line on [accountName].
 double signedAmountForSplit(Transaction split, String accountName) {
   final magnitude = split.amount.abs();
   final isPositive = split.amount >= 0;

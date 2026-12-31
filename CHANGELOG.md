@@ -65,6 +65,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Budget suggestions left out what was spent on the last day of each month.
+- Budgets on the dashboard always showed nothing spent.
+- Forecasts counted only the first line of a split payment, took two equal
+  payments on one day for one, ignored "skip" on subscriptions and on rules such
+  as every other second Monday, and added a transfer to an account in another
+  currency at the amount sent rather than the one received.
+- A deposit paid in another currency was counted at the foreign amount.
+- The monthly review and the debt plan read a split transaction as its first line,
+  and month-end balances took off transactions that lie ahead.
 - Server: undo history is kept for each person. It was shared, so one person could
   undo what another had done, and an agent key could write over it. A history too
   long for the server loses its oldest entries instead of not being saved.
