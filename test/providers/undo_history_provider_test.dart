@@ -387,6 +387,103 @@ void main() {
       expect(decoded['entries'], isA<List>());
     });
 
+    /// A server that hands out [histories] by whoever is signed in, and keeps
+    /// what it is sent in [saved].
+    RemoteServerClient serverFor({
+      required Map<String, Object?> Function() history,
+      required List<Map<String, dynamic>> saved,
+    }) => RemoteServerClient(
+      baseUrl: 'http://example.test',
+      sessionToken: 'sess',
+      httpClient: MockClient((request) async {
+        if (request.url.path.endsWith('/api/capabilities')) {
+          return http.Response(
+            jsonEncode({
+              'storeLocked': false,
+              'storeExists': true,
+              'setupRequired': false,
+            }),
+            200,
+          );
+        }
+        if (request.url.path.endsWith('/api/state/undo')) {
+          saved.add(jsonDecode(request.body) as Map<String, dynamic>);
+        }
+        return http.Response(jsonEncode({'undo': history()}), 200);
+      }),
+    );
+
+    Map<String, Object?> historyOf(String title) => {
+      'cursor': 0,
+      'entries': [
+        UndoEntry(
+          id: title,
+          title: title,
+          details: '',
+          timestampUtc: DateTime.utc(2026),
+          type: UndoActionType.themeMode,
+          undoPayload: const {'mode': 'light'},
+          redoPayload: const {'mode': 'dark'},
+        ).toJson(),
+      ],
+    };
+
+    test('somebody else signing in gets their own history', () async {
+      var person = 'Ada';
+      final container = await createServerContainer(
+        client: serverFor(history: () => historyOf(person), saved: []),
+      );
+      final session = container.read(serverSessionProvider.notifier);
+      void signIn(String name) {
+        person = name;
+        // ignore: invalid_use_of_visible_for_testing_member, invalid_use_of_protected_member
+        session.state = AsyncData(
+          ServerSession(token: 't', proxyBase: '/x', person: {'id': name}),
+        );
+      }
+
+      signIn('Ada');
+      expect((await waitHydrated(container)).entries.single.title, 'Ada');
+      signIn('Bo');
+      expect((await waitHydrated(container)).entries.single.title, 'Bo');
+    });
+
+    test('a history too long for the server loses its oldest', () async {
+      final saved = <Map<String, dynamic>>[];
+      final container = await createServerContainer(
+        client: serverFor(
+          history: () => {'cursor': -1, 'entries': <Object?>[]},
+          saved: saved,
+        ),
+      );
+      await waitHydrated(container);
+      for (final title in ['first', 'second', 'third']) {
+        container
+            .read(undoHistoryProvider.notifier)
+            .record(
+              title: title,
+              details: '',
+              type: UndoActionType.themeMode,
+              undoPayload: {'mode': 'x' * (2 * 1024 * 1024)},
+              redoPayload: const {'mode': 'dark'},
+            );
+      }
+
+      final deadline = DateTime.now().add(const Duration(seconds: 20));
+      List<Object?> titles() => [
+        if (saved.isNotEmpty)
+          for (final entry in saved.last['entries'] as List)
+            (entry as Map)['title'],
+      ];
+      while (!titles().contains('third') && DateTime.now().isBefore(deadline)) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      expect(titles(), ['second', 'third']);
+      expect(saved.last['cursor'], 1);
+      // Only the server's copy is cut.
+      expect(container.read(undoHistoryProvider).entries, hasLength(3));
+    });
+
     test('the server history is read before it is written', () async {
       var up = false;
       final log = <String>[];

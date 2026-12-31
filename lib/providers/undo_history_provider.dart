@@ -252,6 +252,12 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
   @override
   UndoHistoryState build() {
     _prefs = ref.watch(sharedPreferencesProvider);
+    // A server keeps a history for each person, so somebody else signing in
+    // starts from theirs. What was here would be saved as their own.
+    if (ref.watch(deploymentConfigProvider).isServer) {
+      ref.watch(serverSessionProvider.select((s) => s.value?.person?['id']));
+      _serverUnread = false;
+    }
     final limit = normalizeUndoHistoryLimit(
       _prefs.getInt(_undoHistoryLimitPrefsKey) ?? kUndoHistoryDefaultLimit,
     );
@@ -301,10 +307,13 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
   }
 
   /// Whether the server's history is still to be read. What is here would
-  /// otherwise take its place, and it is everybody's.
+  /// otherwise take its place.
   bool _serverUnread = false;
 
   Future<void> _hydrateFromServer() async {
+    // The one of this build: an answer that comes after somebody else signed
+    // in is not theirs.
+    final ref = this.ref;
     try {
       // Yield so Notifier.build can finish before we touch [state].
       await Future<void>.value();
@@ -1534,13 +1543,28 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
   /// Encoding every one again on each change stalled the app.
   static final _encodedEntries = Expando<String>();
 
-  String _encodeSnapshot() {
-    final entries = [
+  /// Characters of history a server is sent. It refuses more than 16 MB, and
+  /// refused, it kept an old history that came back at the next launch.
+  static const _serverHistoryLimit = 5 * 1024 * 1024;
+
+  /// The history as it is stored, without its oldest entries where all of it
+  /// takes more than [atMost] characters.
+  String _encodeSnapshot({int? atMost}) {
+    final encoded = [
       for (final entry in state.entries)
         _encodedEntries[entry] ??= jsonEncode(entry.toJson()),
-    ].join(',');
-    return '{"cursor":${state.cursor},"index":${state.cursor},'
-        '"limit":${state.limit},"entries":[$entries]}';
+    ];
+    var first = 0;
+    if (atMost != null) {
+      var length = 0;
+      first = encoded.length;
+      while (first > 0 && length + encoded[first - 1].length <= atMost) {
+        length += encoded[--first].length;
+      }
+    }
+    final cursor = max(-1, state.cursor - first);
+    return '{"cursor":$cursor,"index":$cursor,'
+        '"limit":${state.limit},"entries":[${encoded.skip(first).join(',')}]}';
   }
 
   Future<void> _writeSnapshot() async {
@@ -1550,14 +1574,10 @@ class UndoHistoryNotifier extends Notifier<UndoHistoryState> {
         if (_serverUnread) await _hydrateFromServer();
         if (_serverUnread || !ref.mounted) return;
         try {
-          await client.putUndo({
-            'cursor': state.cursor,
-            'index': state.cursor,
-            'limit': state.limit,
-            'entries': [for (final entry in state.entries) entry.toJson()],
-          });
-        } on Object {
+          await client.putUndo(_encodeSnapshot(atMost: _serverHistoryLimit));
+        } on Object catch (error, stackTrace) {
           // Keep in-memory history; next successful persist will sync.
+          _log.warning('Could not save the undo history', error, stackTrace);
         }
       }
       return;

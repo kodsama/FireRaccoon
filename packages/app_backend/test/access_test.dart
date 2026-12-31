@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -27,6 +28,7 @@ void main() {
     http.Client? client,
     DateTime Function()? clock,
     List<String> trustedProxies = const [],
+    Duration signInBodyTimeout = const Duration(seconds: 15),
   }) => AppServer(
     config: ServerConfig(
       mode: FireraccoonMode.server,
@@ -37,6 +39,7 @@ void main() {
     ),
     httpClient: client,
     clock: clock,
+    signInBodyTimeout: signInBodyTimeout,
     passwordIterations: kTestPbkdf2Iterations,
     storeIterations: kTestPbkdf2Iterations,
   );
@@ -48,12 +51,18 @@ void main() {
     Object? body,
     String? session,
     Map<String, String> headers = const {},
+    String? from,
   }) async => await app.handler(
     Request(
       method,
       Uri.parse('http://localhost$path'),
-      body: body is String || body == null ? body : jsonEncode(body),
+      body: body is String || body is Stream<List<int>> || body == null
+          ? body
+          : jsonEncode(body),
       headers: {'x-fireraccoon-session': ?session, ...headers},
+      context: {
+        if (from != null) 'shelf.io.connection_info': _Connection(from),
+      },
     ),
   );
 
@@ -64,8 +73,13 @@ void main() {
   Future<({AppServer app, String admin, String viewer})> household({
     http.Client? client,
     DateTime Function()? clock,
+    Duration signInBodyTimeout = const Duration(seconds: 15),
   }) async {
-    final app = locked(client: client, clock: clock);
+    final app = locked(
+      client: client,
+      clock: clock,
+      signInBodyTimeout: signInBodyTimeout,
+    );
     await app.unlockStore(
       password: _storePassword,
       confirmPassword: _storePassword,
@@ -180,6 +194,69 @@ void main() {
       expect((await guess(app, 'x', headers: headers)).statusCode, 401);
     });
 
+    test('from outside, naming a proxy does not lift the limit', () async {
+      final (:app, admin: _, viewer: _) = await household();
+      Future<Response> spray(int i) => send(
+        app,
+        'POST',
+        '/api/login',
+        body: {'name': 'name$i', 'password': 'wrong-password'},
+        headers: {'x-forwarded-for': '10.0.0.$i'},
+        from: '203.0.113.9',
+      );
+      for (var i = 0; i < 30; i++) {
+        expect((await spray(i)).statusCode, 401);
+      }
+      expect((await spray(30)).statusCode, 429);
+    });
+
+    test('a body that never comes keeps nobody else out', () async {
+      final (:app, admin: _, viewer: _) = await household(
+        signInBodyTimeout: const Duration(milliseconds: 300),
+      );
+      final stalled = [
+        for (var i = 0; i < 8; i++)
+          send(
+            app,
+            'POST',
+            i.isEven ? '/api/login' : '/api/setup',
+            body: StreamController<List<int>>().stream,
+          ),
+      ];
+      final signedIn = await send(
+        app,
+        'POST',
+        '/api/login',
+        body: {'name': 'Alex', 'password': 'Password1!'},
+      );
+      expect(signedIn.statusCode, 200);
+      for (final response in await Future.wait(stalled)) {
+        expect(response.statusCode, 408);
+      }
+    });
+
+    test('a name that is no text is a wrong one, not a crash', () async {
+      final (:app, admin: _, viewer: _) = await household();
+      final answer = await send(
+        app,
+        'POST',
+        '/api/login',
+        body: {'name': 1, 'password': true},
+      );
+      expect(answer.statusCode, 401);
+      final list = await send(app, 'POST', '/api/setup', body: '[]');
+      expect(list.statusCode, 409, reason: 'already set up');
+      expect(
+        (await send(
+          locked(),
+          'POST',
+          '/api/store/unlock',
+          body: '[1]',
+        )).statusCode,
+        400,
+      );
+    });
+
     test('a person keeps their 50 latest sessions', () async {
       var now = DateTime.utc(2026);
       final (:app, admin: _, viewer: _) = await household();
@@ -209,7 +286,12 @@ void main() {
           return http.Response('{}', 200);
         }),
       );
-      for (final path in ['users', 'webhooks/1', 'configuration']) {
+      for (final path in [
+        'users',
+        'webhooks/1',
+        'webhooks%2F1',
+        'configuration',
+      ]) {
         final target = '/api/firefly/api/v1/$path';
         expect(
           (await send(app, 'GET', target, session: viewer)).statusCode,
@@ -220,7 +302,7 @@ void main() {
           200,
         );
       }
-      expect(asked, hasLength(3));
+      expect(asked, hasLength(4));
       final accounts = await send(
         app,
         'GET',
@@ -257,7 +339,7 @@ void main() {
         label: 'agent',
       );
       final id = app.repository.personForSession(admin)!['id'];
-      for (final path in ['/api/state/side-menu', '/api/avatars/$id']) {
+      for (final path in ['/api/state/undo', '/api/avatars/$id']) {
         final body = {'pngBase64': 'AA=='};
         expect(
           (await send(
@@ -331,4 +413,86 @@ void main() {
     expect(() => store.deleteBackup('.'), throwsArgumentError);
     expect(await store.isOwnedBy('b1', 'alex'), isTrue);
   });
+
+  test('another spelling of a backup meets the same owner', () async {
+    final store = SealedBackupStore(
+      await openTestStore(dataDirPath: tmp.path, password: _storePassword),
+    );
+    await store.claim('20260901T1200', 'alex');
+    expect(await store.exists('20260901t1200'), isTrue);
+    expect(await store.exists('20260901T1201'), isFalse);
+  });
+
+  test('what the API does not have is no page of the web app', () async {
+    await File('${tmp.path}/index.html').writeAsString('<html>app</html>');
+    final (:app, :admin, viewer: _) = await household(
+      client: MockClient((_) async => http.Response('{"message":"none"}', 404)),
+    );
+    for (final path in [
+      '/api/firefly/api/v1/transactions/9',
+      '/api/backups/20260901T1200/files/manifest.json',
+      '/api/nothing-here',
+    ]) {
+      final response = await send(app, 'GET', path, session: admin);
+      expect(response.statusCode, 404, reason: path);
+      expect(await response.readAsString(), isNot(contains('<html>')));
+    }
+    final page = await send(app, 'GET', '/transactions');
+    expect(await page.readAsString(), contains('app'));
+  });
+
+  test('each person has their own undo history', () async {
+    final (:app, :admin, viewer: _) = await household();
+    final repo = app.repository;
+    await repo.replacePeopleConfig(
+      people: [
+        ...repo.state.people,
+        {'id': 'kim', 'name': 'Kim', 'role': 'user'},
+      ],
+      accountOwnerships: const [],
+      requirePasswordLogin: true,
+      passwordUpdates: {'kim': 'Password3!'},
+      keepSession: admin,
+    );
+    final kim = (await repo.login(name: 'Kim', password: 'Password3!')).token;
+    repo.state.undo['entries'] = ['shared'];
+
+    Future<Object?> entries(String session) async =>
+        ((await json(
+              await send(app, 'GET', '/api/state', session: session),
+            ))['undo']
+            as Map)['entries'];
+    Future<void> save(String session, String entry) => send(
+      app,
+      'PUT',
+      '/api/state/undo',
+      session: session,
+      body: {
+        'entries': [entry],
+      },
+    );
+
+    expect(await entries(kim), ['shared']);
+    await save(admin, 'by Alex');
+    await save(kim, 'by Kim');
+    expect(await entries(admin), ['by Alex']);
+    expect(await entries(kim), ['by Kim']);
+
+    final reread = StateRepository(repo.store);
+    await reread.load();
+    expect(reread.state.undoByPerson.keys, hasLength(2));
+  });
+}
+
+class _Connection implements HttpConnectionInfo {
+  _Connection(String address) : remoteAddress = InternetAddress(address);
+
+  @override
+  final InternetAddress remoteAddress;
+
+  @override
+  int get localPort => 8080;
+
+  @override
+  int get remotePort => 50000;
 }

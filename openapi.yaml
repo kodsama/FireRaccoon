@@ -676,11 +676,10 @@ paths:
           description: >
             ok plus setupRequired, firefly as url, allowInsecure and configured
             but never the token, people as Person entries, accountOwnerships,
-            requirePasswordLogin, the devicePrefs, classifications, sideMenu,
-            accountColumns, transactionColumns, viewMode, prognosis and undo
-            blobs, me, and avatars as the person ids that have one. Readable
-            without a credential only while setupRequired is true, so a
-            first-run client can render the setup screen.
+            requirePasswordLogin, undo as the caller's own history, me, and
+            avatars as the person ids that have one. Readable without a
+            credential only while setupRequired is true, so a first-run client
+            can render the setup screen.
         '401':
           description: Setup is done and no credential resolves to a person
         '503':
@@ -705,187 +704,10 @@ paths:
         '503':
           description: Encrypted store is locked
 
-  /api/state/device-prefs:
-    put:
-      operationId: putDevicePrefs
-      summary: Replace the device preferences blob
-      tags: [Backend]
-      servers: [*backendServer]
-      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: true
-              description: >
-                Stored verbatim as devicePrefs. The backend never reads the
-                keys, so the shape is whatever the writing client uses.
-      responses:
-        '200':
-          description: ok
-        '400':
-          description: Body was not a JSON object
-        '401':
-          description: No credential resolves to a person
-        '503':
-          description: Encrypted store is locked
-
-  /api/state/classifications:
-    put:
-      operationId: putClassifications
-      summary: Replace the classifications blob
-      tags: [Backend]
-      servers: [*backendServer]
-      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: true
-              description: Stored verbatim as classifications, keys unread by the backend
-      responses:
-        '200':
-          description: ok
-        '400':
-          description: Body was not a JSON object
-        '403':
-          description: Not an admin. This blob is shared, so only an admin may replace it
-        '503':
-          description: Encrypted store is locked
-
-  /api/state/side-menu:
-    put:
-      operationId: putSideMenu
-      summary: Replace the side menu blob
-      tags: [Backend]
-      servers: [*backendServer]
-      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: true
-              description: Stored verbatim as sideMenu, keys unread by the backend
-      responses:
-        '200':
-          description: ok
-        '400':
-          description: Body was not a JSON object
-        '401':
-          description: No credential resolves to a person
-        '503':
-          description: Encrypted store is locked
-
-  /api/state/account-columns:
-    put:
-      operationId: putAccountColumns
-      summary: Replace the account column blob
-      tags: [Backend]
-      servers: [*backendServer]
-      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: true
-              description: Stored verbatim as accountColumns, keys unread by the backend
-      responses:
-        '200':
-          description: ok
-        '400':
-          description: Body was not a JSON object
-        '401':
-          description: No credential resolves to a person
-        '503':
-          description: Encrypted store is locked
-
-  /api/state/transaction-columns:
-    put:
-      operationId: putTransactionColumns
-      summary: Replace the transaction column blob
-      tags: [Backend]
-      servers: [*backendServer]
-      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: true
-              description: Stored verbatim as transactionColumns, keys unread by the backend
-      responses:
-        '200':
-          description: ok
-        '400':
-          description: Body was not a JSON object
-        '401':
-          description: No credential resolves to a person
-        '503':
-          description: Encrypted store is locked
-
-  /api/state/view-mode:
-    put:
-      operationId: putViewMode
-      summary: Replace the view mode blob
-      tags: [Backend]
-      servers: [*backendServer]
-      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: true
-              description: Stored verbatim as viewMode, keys unread by the backend
-      responses:
-        '200':
-          description: ok
-        '400':
-          description: Body was not a JSON object
-        '401':
-          description: No credential resolves to a person
-        '503':
-          description: Encrypted store is locked
-
-  /api/state/prognosis:
-    put:
-      operationId: putPrognosis
-      summary: Replace the prognosis settings blob
-      tags: [Backend]
-      servers: [*backendServer]
-      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: true
-              description: Stored verbatim as prognosis, keys unread by the backend
-      responses:
-        '200':
-          description: ok
-        '400':
-          description: Body was not a JSON object
-        '401':
-          description: No credential resolves to a person
-        '503':
-          description: Encrypted store is locked
-
   /api/state/undo:
     put:
       operationId: putUndo
-      summary: Replace the undo stack
+      summary: Replace the caller's own undo history
       tags: [Backend]
       servers: [*backendServer]
       security: [{ sessionHeader: [] }, { sessionBearer: [] }]
@@ -897,8 +719,9 @@ paths:
               type: object
               additionalProperties: true
               description: >
-                Stored verbatim as undo. A fresh store starts with entries as an
-                empty list and index 0; the backend reads neither.
+                Stored verbatim, one per person, and answered as undo in
+                /api/state. Someone who has saved none gets the history that was
+                shared before, or entries as an empty list and index 0.
       responses:
         '200':
           description: ok
@@ -906,8 +729,8 @@ paths:
           description: Body was not a JSON object
         '403':
           description: >
-            Role cannot write, which is also the answer with no credential: this
-            route has no separate 401.
+            Role cannot write, or the caller is an agent key. Also the answer
+            with no credential: this route has no separate 401.
         '503':
           description: Encrypted store is locked
 

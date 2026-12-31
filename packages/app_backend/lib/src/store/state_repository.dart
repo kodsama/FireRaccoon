@@ -333,6 +333,7 @@ class StateRepository {
       'requirePasswordLogin': requirePasswordLogin,
     };
     _state.accountOwnerships = accountOwnerships;
+    _state.undoByPerson.removeWhere((id, _) => !nextAuth.containsKey(id));
 
     final spared = keepSession == null ? null : hashSessionToken(keepSession);
     _state.sessions.removeWhere((tokenHash, session) {
@@ -742,6 +743,14 @@ class StateRepository {
 
   bool isAdmin(String? sessionToken) => roleForSession(sessionToken) == 'admin';
 
+  /// Keeps [undo] for whoever holds [sessionToken]. Each their own: everybody
+  /// sends the whole of it, and in a shared one the last to save removed what
+  /// the others had done since they signed in.
+  void setUndo(String? sessionToken, Map<String, dynamic> undo) {
+    final id = personForSession(sessionToken)?['id'];
+    if (id is String) _state.undoByPerson[id] = undo;
+  }
+
   Map<String, dynamic> snapshotForClient({String? sessionToken}) {
     final me = personForSession(sessionToken);
     return {
@@ -753,14 +762,7 @@ class StateRepository {
       }).toList(),
       'accountOwnerships': _state.accountOwnerships,
       'requirePasswordLogin': _state.requirePasswordLogin,
-      'devicePrefs': _state.devicePrefs,
-      'classifications': _state.classifications,
-      'sideMenu': _state.sideMenu,
-      'accountColumns': _state.accountColumns,
-      'transactionColumns': _state.transactionColumns,
-      'viewMode': _state.viewMode,
-      'prognosis': _state.prognosis,
-      'undo': _state.undo,
+      'undo': _state.undoByPerson[me?['id']] ?? _state.undo,
       'me': me,
       'avatars': _state.avatars.keys.toList(),
     };

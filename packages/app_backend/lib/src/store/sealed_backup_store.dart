@@ -65,8 +65,13 @@ class SealedBackupStore implements BackupStore {
     return bytes != null && utf8.decode(bytes) == personId;
   }
 
-  Future<bool> exists(String backupId) async =>
-      (await _store.listDirectories(directory)).contains(backupId);
+  /// Whatever the case of its letters: on a disk that does not tell them apart,
+  /// another spelling reaches the same backup and has to meet the same owner.
+  Future<bool> exists(String backupId) async {
+    final asked = backupId.toLowerCase();
+    return (await _store.listDirectories(directory))
+        .any((id) => id.toLowerCase() == asked);
+  }
 
   /// Records [personId] as whoever took [backupId], before its first part.
   Future<void> claim(String backupId, String personId) {

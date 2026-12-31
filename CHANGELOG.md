@@ -65,6 +65,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Server: undo history is kept for each person. It was shared, so one person could
+  undo what another had done, and an agent key could write over it. A history too
+  long for the server loses its oldest entries instead of not being saved.
+- Server: somebody sending a sign-in slowly, or many behind one proxy, could keep
+  everybody else from signing in.
 - The example compose files shipped a storage password the server refuses, so a
   first start never came up. It is empty now, and the app asks for one.
 - Six texts about people and signing in were still in English in every other
@@ -234,6 +239,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- Server: a slash written as `%2F` could get a request past the rule on which
+  paths a person may use. Seven settings routes no app has called are gone.
 - Server: creating the encrypted store from the browser now takes the setup code
   the server prints in its log. Before, whoever reached a new server first could
   choose its password and become its admin. A new store is refused while

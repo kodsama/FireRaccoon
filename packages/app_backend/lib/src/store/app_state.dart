@@ -5,14 +5,8 @@ class AppState {
     List<Map<String, dynamic>>? people,
     Map<String, dynamic>? peopleAuth,
     List<Map<String, dynamic>>? accountOwnerships,
-    Map<String, dynamic>? devicePrefs,
-    Map<String, dynamic>? classifications,
-    Map<String, dynamic>? sideMenu,
-    Map<String, dynamic>? accountColumns,
-    Map<String, dynamic>? transactionColumns,
-    Map<String, dynamic>? viewMode,
-    Map<String, dynamic>? prognosis,
     Map<String, dynamic>? undo,
+    Map<String, dynamic>? undoByPerson,
     Map<String, dynamic>? sessions,
     List<Map<String, dynamic>>? agentKeys,
     Map<String, String>? avatars,
@@ -22,14 +16,8 @@ class AppState {
        peopleAuth =
            peopleAuth ?? <String, dynamic>{'byPersonId': <String, dynamic>{}},
        accountOwnerships = accountOwnerships ?? <Map<String, dynamic>>[],
-       devicePrefs = devicePrefs ?? <String, dynamic>{},
-       classifications = classifications ?? <String, dynamic>{},
-       sideMenu = sideMenu ?? <String, dynamic>{},
-       accountColumns = accountColumns ?? <String, dynamic>{},
-       transactionColumns = transactionColumns ?? <String, dynamic>{},
-       viewMode = viewMode ?? <String, dynamic>{},
-       prognosis = prognosis ?? <String, dynamic>{},
        undo = undo ?? <String, dynamic>{'entries': <dynamic>[], 'index': 0},
+       undoByPerson = undoByPerson ?? <String, dynamic>{},
        sessions = sessions ?? <String, dynamic>{},
        avatars = avatars ?? <String, String>{};
 
@@ -37,14 +25,13 @@ class AppState {
   List<Map<String, dynamic>> people;
   Map<String, dynamic> peopleAuth;
   List<Map<String, dynamic>> accountOwnerships;
-  Map<String, dynamic> devicePrefs;
-  Map<String, dynamic> classifications;
-  Map<String, dynamic> sideMenu;
-  Map<String, dynamic> accountColumns;
-  Map<String, dynamic> transactionColumns;
-  Map<String, dynamic> viewMode;
-  Map<String, dynamic> prognosis;
-  Map<String, dynamic> undo;
+
+  /// The history everybody shared before each had their own. Whoever has not
+  /// saved one since still starts from it.
+  final Map<String, dynamic> undo;
+
+  /// personId → undo history.
+  Map<String, dynamic> undoByPerson;
   Map<String, dynamic> sessions;
 
   /// MCP agent keys. Each record carries its digest and, so the owner can
@@ -87,14 +74,8 @@ class AppState {
     'people': people,
     'peopleAuth': peopleAuth,
     'accountOwnerships': accountOwnerships,
-    'devicePrefs': devicePrefs,
-    'classifications': classifications,
-    'sideMenu': sideMenu,
-    'accountColumns': accountColumns,
-    'transactionColumns': transactionColumns,
-    'viewMode': viewMode,
-    'prognosis': prognosis,
     'undo': undo,
+    'undoByPerson': undoByPerson,
     'sessions': sessions,
     'agentKeys': agentKeys,
     'avatars': avatars,
@@ -110,19 +91,11 @@ class AppState {
           (json['peopleAuth'] as Map?)?.cast<String, dynamic>() ??
           <String, dynamic>{'byPersonId': <String, dynamic>{}},
       accountOwnerships: _listOfMaps(json['accountOwnerships']),
-      devicePrefs: (json['devicePrefs'] as Map?)?.cast<String, dynamic>() ?? {},
-      classifications:
-          (json['classifications'] as Map?)?.cast<String, dynamic>() ?? {},
-      sideMenu: (json['sideMenu'] as Map?)?.cast<String, dynamic>() ?? {},
-      accountColumns:
-          (json['accountColumns'] as Map?)?.cast<String, dynamic>() ?? {},
-      transactionColumns:
-          (json['transactionColumns'] as Map?)?.cast<String, dynamic>() ?? {},
-      viewMode: (json['viewMode'] as Map?)?.cast<String, dynamic>() ?? {},
-      prognosis: (json['prognosis'] as Map?)?.cast<String, dynamic>() ?? {},
       undo:
           (json['undo'] as Map?)?.cast<String, dynamic>() ??
           <String, dynamic>{'entries': <dynamic>[], 'index': 0},
+      undoByPerson:
+          (json['undoByPerson'] as Map?)?.cast<String, dynamic>() ?? {},
       sessions: (json['sessions'] as Map?)?.cast<String, dynamic>() ?? {},
       agentKeys: _listOfMaps(json['agentKeys']),
       avatars:

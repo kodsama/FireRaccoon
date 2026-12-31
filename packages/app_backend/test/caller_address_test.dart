@@ -41,6 +41,25 @@ void main() {
     expect(caller('10.0.0.1', null, ['10.0.0.1']), '10.0.0.1');
   });
 
+  test('the own network is told from the outside', () {
+    for (final address in [
+      '127.0.0.1',
+      '10.1.2.3',
+      '172.18.0.1',
+      '::1',
+      '192.168.1.4',
+      '::ffff:172.17.0.1',
+      'fd00::1',
+      'fe80::1',
+      'unknown',
+    ]) {
+      expect(isPrivateAddress(address), isTrue, reason: address);
+    }
+    for (final address in ['203.0.113.9', '172.32.0.1', '2001:db8::1']) {
+      expect(isPrivateAddress(address), isFalse, reason: address);
+    }
+  });
+
   test('the list is read from the environment', () {
     final config = ServerConfig.fromEnvironment(
       environment: {
