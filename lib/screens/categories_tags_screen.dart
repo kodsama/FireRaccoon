@@ -140,7 +140,7 @@ class CategoriesTagsScreen extends ConsumerWidget {
                 skipLoadingOnReload: true,
                 loading: () => const Center(child: CircularProgressIndicator()),
                 error: (e, st) =>
-                    Center(child: Text(l10n.errorGeneric(e.toString()))),
+                    Center(child: Text(l10n.errorGeneric(readableError(e)))),
                 data: (categories) {
                   final filtered = categories
                       .where(
@@ -201,7 +201,7 @@ class CategoriesTagsScreen extends ConsumerWidget {
                 skipLoadingOnReload: true,
                 loading: () => const Center(child: CircularProgressIndicator()),
                 error: (e, st) =>
-                    Center(child: Text(l10n.errorGeneric(e.toString()))),
+                    Center(child: Text(l10n.errorGeneric(readableError(e)))),
                 data: (tags) {
                   final filtered = tags
                       .where(
@@ -264,13 +264,28 @@ class _CategoryMaster extends ConsumerStatefulWidget {
 class _CategoryMasterState extends ConsumerState<_CategoryMaster> {
   String? _selectedName;
 
+  List<Transaction>? _summed;
+  DateTime? _summedOn;
+  late Map<String, CategoryFlow> _flows;
+
+  /// Kept between builds: each letter typed in the search rebuilds this, and
+  /// adding up a year of transactions takes longer than the typing.
+  Map<String, CategoryFlow> _flowsOn(DateTime day) {
+    if (!identical(_summed, widget.transactions) || _summedOn != day) {
+      _flows = categoryFlowsFor(widget.transactions, day);
+      _summed = widget.transactions;
+      _summedOn = day;
+    }
+    return _flows;
+  }
+
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     final roomy = ref.watch(viewModeProvider) == ViewMode.standard;
     final wide = roomy && width >= kCategoriesSidePanelBreakpoint;
     final now = clock.now();
-    final flows = categoryFlowsFor(widget.transactions, now);
+    final flows = _flowsOn(DateTime(now.year, now.month, now.day));
     final table = CategoryTable(
       categories: widget.categories,
       flows: flows,
@@ -351,7 +366,10 @@ class _CategoryActions extends ConsumerWidget {
           ref.invalidate(categoriesProvider);
         } catch (e) {
           if (context.mounted) {
-            reportError(context, context.l10n.failedToDeleteCategory('$e'));
+            reportError(
+              context,
+              context.l10n.failedToDeleteCategory(readableError(e)),
+            );
           }
         }
       }
@@ -396,7 +414,10 @@ class _TagCard extends ConsumerWidget {
           ref.invalidate(tagsProvider);
         } catch (e) {
           if (context.mounted) {
-            reportError(context, context.l10n.failedToDeleteTag('$e'));
+            reportError(
+              context,
+              context.l10n.failedToDeleteTag(readableError(e)),
+            );
           }
         }
       }
@@ -498,7 +519,10 @@ class _TagRow extends ConsumerWidget {
           ref.invalidate(tagsProvider);
         } catch (e) {
           if (context.mounted) {
-            reportError(context, context.l10n.failedToDeleteTag('$e'));
+            reportError(
+              context,
+              context.l10n.failedToDeleteTag(readableError(e)),
+            );
           }
         }
       }
