@@ -348,6 +348,7 @@ void main() {
         body: jsonEncode({
           'password': 'correct-horse',
           'confirmPassword': 'correct-horse',
+          'setupCode': server.setupCode,
         }),
         headers: {'content-type': 'application/json'},
       ),
@@ -376,7 +377,11 @@ void main() {
       Request(
         'POST',
         Uri.parse('http://localhost/api/store/unlock'),
-        body: jsonEncode({'password': password, 'confirmPassword': password}),
+        body: jsonEncode({
+          'password': password,
+          'confirmPassword': password,
+          'setupCode': server.setupCode,
+        }),
       ),
     );
 
@@ -407,7 +412,10 @@ void main() {
       Request(
         'POST',
         Uri.parse('http://localhost/api/store/unlock'),
-        body: jsonEncode({'password': 'correct-horse'}),
+        body: jsonEncode({
+          'password': 'correct-horse',
+          'setupCode': server.setupCode,
+        }),
         headers: {'content-type': 'application/json'},
       ),
     );
@@ -420,6 +428,7 @@ void main() {
         body: jsonEncode({
           'password': 'correct-horse',
           'confirmPassword': 'correct-horse',
+          'setupCode': server.setupCode,
         }),
         headers: {'content-type': 'application/json'},
       ),

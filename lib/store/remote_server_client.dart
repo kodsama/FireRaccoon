@@ -65,6 +65,7 @@ class RemoteServerClient {
   Future<Map<String, dynamic>> unlockStore({
     required String password,
     String? confirmPassword,
+    String? setupCode,
   }) async {
     final response = await _http.post(
       _uri('/api/store/unlock'),
@@ -72,6 +73,7 @@ class RemoteServerClient {
       body: jsonEncode({
         'password': password,
         'confirmPassword': ?confirmPassword,
+        'setupCode': ?setupCode,
       }),
     );
     return _decode(response);

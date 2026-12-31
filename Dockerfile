@@ -65,7 +65,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY --from=server-build /app/fireraccoon_server /usr/local/bin/fireraccoon_server
 COPY --from=web-build /app/build/web /app/web
 
-RUN mkdir -p /data && chown -R fireraccoon:fireraccoon /data /app/web
+# The web files stay root's: the server only reads them.
+RUN mkdir -p /data && chown fireraccoon:fireraccoon /data && chmod 700 /data
 
 USER fireraccoon
 ENV FIRERACCOON_MODE=server \
@@ -75,4 +76,5 @@ ENV FIRERACCOON_MODE=server \
 
 VOLUME ["/data"]
 EXPOSE 8080
-CMD ["fireraccoon_server"]
+# Nobody else on the host reads what lands in a mounted DATA_DIR.
+CMD ["sh", "-c", "umask 077 && exec fireraccoon_server"]

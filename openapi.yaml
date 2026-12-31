@@ -84,11 +84,12 @@ components:
       scheme: bearer
       description: >
         A FireRaccoon agent key (`frcn_...`). The backend resolves it to the
-        person it was issued to, so it reaches every route that person's role
-        allows, except the two that refuse it on purpose: POST /api/agent-keys
-        and GET /api/agent-keys/{keyId}/secret. A key also works in the session
-        cookie or the x-fireraccoon-session header, which no single OpenAPI
-        scheme can express.
+        person it was issued to. It reads what that person's role allows and
+        writes through /api/firefly, /mcp and /api/backups. Routes that change
+        settings, people, profile pictures or keys, and those that show a
+        secret, answer it with 403 or 404. A key also works in the
+        x-fireraccoon-session header, and for reads in the session cookie, which
+        no single OpenAPI scheme can express.
 
   schemas:
     JsonApiResource:
@@ -474,6 +475,11 @@ paths:
                   description: >
                     Required, and must match, only when DATA_DIR holds no store
                     yet and this call creates one.
+                setupCode:
+                  type: string
+                  description: >
+                    Required only when this call creates the store: the code the
+                    server printed in its log when it started.
       responses:
         '200':
           description: >
@@ -483,6 +489,10 @@ paths:
           description: Password under 10 characters, or confirmation missing or mismatched
         '401':
           description: Wrong password for an existing store
+        '403':
+          description: >
+            No store yet and the setup code is missing or wrong, with code
+            setup_code_required.
         '413':
           description: Body over 64 KiB
         '503':
@@ -568,7 +578,7 @@ paths:
       summary: Drop the session server-side and clear the cookie
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }, {}]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }, {}]
       responses:
         '200':
           description: >
@@ -682,7 +692,7 @@ paths:
       summary: Firefly token and password hashes for a settings backup
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }, { agentKeyBearer: [] }]
+      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }]
       responses:
         '200':
           description: >
@@ -701,7 +711,7 @@ paths:
       summary: Replace the device preferences blob
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }, { agentKeyBearer: [] }]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
       requestBody:
         required: true
         content:
@@ -728,7 +738,7 @@ paths:
       summary: Replace the classifications blob
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }, { agentKeyBearer: [] }]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
       requestBody:
         required: true
         content:
@@ -753,7 +763,7 @@ paths:
       summary: Replace the side menu blob
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }, { agentKeyBearer: [] }]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
       requestBody:
         required: true
         content:
@@ -778,7 +788,7 @@ paths:
       summary: Replace the account column blob
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }, { agentKeyBearer: [] }]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
       requestBody:
         required: true
         content:
@@ -803,7 +813,7 @@ paths:
       summary: Replace the transaction column blob
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }, { agentKeyBearer: [] }]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
       requestBody:
         required: true
         content:
@@ -828,7 +838,7 @@ paths:
       summary: Replace the view mode blob
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }, { agentKeyBearer: [] }]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
       requestBody:
         required: true
         content:
@@ -853,7 +863,7 @@ paths:
       summary: Replace the prognosis settings blob
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }, { agentKeyBearer: [] }]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
       requestBody:
         required: true
         content:
@@ -878,7 +888,7 @@ paths:
       summary: Replace the undo stack
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }, { agentKeyBearer: [] }]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
       requestBody:
         required: true
         content:
@@ -907,7 +917,7 @@ paths:
       summary: Point the backend at a Firefly instance
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }, { agentKeyBearer: [] }]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
       requestBody:
         required: true
         content:
@@ -938,7 +948,7 @@ paths:
       summary: Replace people, ownerships and login policy
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }, { agentKeyBearer: [] }]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
       requestBody:
         required: true
         content:
@@ -1027,7 +1037,7 @@ paths:
       summary: Mint an agent key for the caller
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
       requestBody:
         required: true
         content:
@@ -1086,7 +1096,7 @@ paths:
       summary: Delete a revoked key's record
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
       parameters:
         - name: keyId
           in: path
@@ -1113,7 +1123,7 @@ paths:
       summary: Revoke an agent key
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
       parameters:
         - name: keyId
           in: path
@@ -1184,7 +1194,7 @@ paths:
       summary: Store one part of a backup
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }, { agentKeyBearer: [] }]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }, { agentKeyBearer: [] }]
       parameters:
         - name: backupId
           in: path
@@ -1217,7 +1227,7 @@ paths:
       summary: Remove a backup and everything in it
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }, { agentKeyBearer: [] }]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }, { agentKeyBearer: [] }]
       parameters:
         - name: backupId
           in: path
@@ -1295,7 +1305,7 @@ paths:
       summary: Set or clear a person's avatar
       tags: [Backend]
       servers: [*backendServer]
-      security: [{ sessionCookie: [] }, { sessionHeader: [] }, { sessionBearer: [] }, { agentKeyBearer: [] }]
+      security: [{ sessionHeader: [] }, { sessionBearer: [] }]
       parameters:
         - name: personId
           in: path
@@ -1684,7 +1694,8 @@ x-mcp:
     delete_account:
       description: >
         Delete an account. Firefly removes its transactions too, so this is not
-        recoverable.
+        recoverable. Without confirm it changes nothing and answers how many
+        transactions would be lost.
       mapsTo: DELETE /api/v1/accounts/{accountId}
       required: [account_id]
     create_budget:

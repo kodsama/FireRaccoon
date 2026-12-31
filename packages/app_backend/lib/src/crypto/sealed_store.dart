@@ -9,7 +9,7 @@ import 'package:path/path.dart' as p;
 import 'passwords.dart';
 
 /// Production cost of turning DATA_PASSWORD into the key-encrypting key.
-const int kStorePbkdf2Iterations = 210000;
+const int kStorePbkdf2Iterations = kPbkdf2Iterations;
 
 /// Lowest count [SealedStore] will derive a key at.
 ///
@@ -33,6 +33,9 @@ class SealedStore {
   SealedStore._(this._dataDir, this._dataKey);
 
   static const _headerName = 'store.header';
+
+  /// What a header that names no count was sealed with.
+  static const _iterationsBeforeRecorded = 210000;
 
   static const _saltLength = 16;
   static const _dekLength = 32;
@@ -136,7 +139,7 @@ class SealedStore {
     // and is reported as a wrong password, so changing the default would have
     // locked every existing store out permanently.
     final iterations =
-        (header['iterations'] as num?)?.toInt() ?? kStorePbkdf2Iterations;
+        (header['iterations'] as num?)?.toInt() ?? _iterationsBeforeRecorded;
     // A count that cannot have been meant is refused rather than used. See
     // [kMinStorePbkdf2Iterations] for what that does and does not protect.
     if (iterations < kMinStorePbkdf2Iterations) {

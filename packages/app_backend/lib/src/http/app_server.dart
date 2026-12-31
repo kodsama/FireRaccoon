@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
@@ -39,6 +40,12 @@ final _writableFireflyPath = RegExp(
   '^/api/v1/(accounts|attachments|bills|budgets|categories|currencies|'
   'object-groups|piggy-banks|preferences|recurrences|rule-groups|rules|tags|'
   r'transaction-journals|transaction-links|transactions)(/|$)',
+);
+
+/// What Firefly tells its owner about the installation rather than the ledger:
+/// who else has an account, where webhooks send data, how it is set up.
+final _ownersFireflyPath = RegExp(
+  r'^/api/v1/(configuration|user-groups|users|webhooks)(/|$)',
 );
 
 /// Two dots standing alone between separators, encoded or not.
@@ -89,6 +96,14 @@ class AppServer {
     lockout: const Duration(minutes: 15),
     window: const Duration(minutes: 15),
   );
+
+  /// All of one caller's failed sign-ins, whatever the names. The other one
+  /// starts afresh with every name, and there is no end of names.
+  final AttemptLimiter _callerAttempts = AttemptLimiter(
+    maxAttempts: 30,
+    lockout: const Duration(minutes: 15),
+    window: const Duration(minutes: 15),
+  );
   final AttemptLimiter _unlockAttempts = AttemptLimiter(
     maxAttempts: 5,
     lockout: const Duration(minutes: 15),
@@ -106,6 +121,23 @@ class AppServer {
   bool get isStoreLocked => _repository == null;
 
   bool get storeExists => SealedStore.exists(config.dataDir);
+
+  /// What a browser has to send to create the store, printed in the log.
+  ///
+  /// Whoever creates it chooses the data password, becomes the admin and is
+  /// handed the Firefly token from the environment. Reading the log takes the
+  /// operator; reaching the port does not.
+  final String setupCode = _newSetupCode();
+
+  static String _newSetupCode() {
+    // Without the letters and digits that are easily read as each other.
+    const alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    final random = Random.secure();
+    String part() =>
+        [for (var i = 0; i < 5; i++) alphabet[random.nextInt(alphabet.length)]]
+            .join();
+    return '${part()}-${part()}';
+  }
 
   /// Starts unlocked when [config.dataPassword] is set; otherwise locked until
   /// [unlockStore] is called from the UI.
@@ -143,6 +175,12 @@ class AppServer {
       // Existing encrypted DATA_DIR: unlock only (no create).
     } else {
       // Empty DATA_DIR: create a new sealed store (require confirmation).
+      if (password.startsWith('CHANGE_ME')) {
+        throw ArgumentError(
+          'DATA_PASSWORD is still the placeholder from the example, which '
+          'anyone can read. Choose your own before the first start.',
+        );
+      }
       if (confirmPassword == null || confirmPassword != password) {
         throw ArgumentError('Password confirmation does not match');
       }
@@ -429,6 +467,15 @@ class AppServer {
           jsonDecode(await request.readAsString()) as Map<String, dynamic>;
       final password = body['password'] as String? ?? '';
       final confirm = body['confirmPassword'] as String?;
+      final code = (body['setupCode'] as String? ?? '').trim().toUpperCase();
+      if (!storeExists && code != setupCode) {
+        _unlockAttempts.recordFailure(identity, now: _clock());
+        return _json({
+          'ok': false,
+          'error': 'The setup code from the server log is required.',
+          'code': 'setup_code_required',
+        }, status: 403);
+      }
       await unlockStore(password: password, confirmPassword: confirm);
       _unlockAttempts.recordSuccess(identity);
       return _json({'ok': true, ..._storeStatus});
@@ -529,13 +576,26 @@ class AppServer {
             ?.remoteAddress
             .address ??
         'unknown';
+    final forwardedFor = request.headers['x-forwarded-for'];
+    if (forwardedFor != null &&
+        config.trustedProxies.isEmpty &&
+        !_warnedAboutProxy) {
+      _warnedAboutProxy = true;
+      stderr.writeln(
+        'WARNING: requests come through a proxy ($peer) and TRUSTED_PROXIES is '
+        'not set. Everyone looks like that one address, so a few wrong '
+        'passwords from anybody lock that name for all. See docs/deployment.md.',
+      );
+    }
     final caller = callerAddress(
       peer: peer,
-      forwardedFor: request.headers['x-forwarded-for'],
+      forwardedFor: forwardedFor,
       trustedProxies: config.trustedProxies,
     );
     return '$caller|${name.trim().toLowerCase()}';
   }
+
+  bool _warnedAboutProxy = false;
 
   Response _tooManyAttempts(Duration wait) {
     return _json(
@@ -582,7 +642,18 @@ class AppServer {
     }
     final name = body['name'] as String? ?? '';
     final identity = _attemptIdentity(request, name);
-    final wait = _loginAttempts.retryAfter(identity, now: _clock());
+    // Not counted behind a proxy nobody named: every person shares its address
+    // there, and one stranger would lock the whole household out.
+    final caller =
+        config.trustedProxies.isEmpty &&
+            request.headers['x-forwarded-for'] != null
+        ? null
+        : _attemptIdentity(request, '');
+    final wait =
+        _loginAttempts.retryAfter(identity, now: _clock()) ??
+        (caller == null
+            ? null
+            : _callerAttempts.retryAfter(caller, now: _clock()));
     if (wait != null) return _tooManyAttempts(wait);
     try {
       final login = await repository.login(
@@ -597,6 +668,7 @@ class AppServer {
       }, headers: _sessionCookieHeader(request, login.token));
     } on StateError catch (e) {
       _loginAttempts.recordFailure(identity, now: _clock());
+      if (caller != null) _callerAttempts.recordFailure(caller, now: _clock());
       return _json({'ok': false, 'error': e.message}, status: 401);
     }
   }
@@ -898,6 +970,8 @@ class AppServer {
     if (repository.personForSession(session) == null) {
       return _json({'ok': false, 'error': 'Unauthorized'}, status: 401);
     }
+    final refused = _refuseAgentKey(session);
+    if (refused != null) return refused;
     if (write &&
         !repository.canWrite(session) &&
         !repository.isAdmin(session)) {
@@ -1206,6 +1280,8 @@ class AppServer {
     final locked = _lockedResponse();
     if (locked != null) return locked;
     final session = _session(request);
+    final refused = _refuseAgentKey(session);
+    if (refused != null) return refused;
     if (!repository.isAdmin(session) &&
         repository.personForSession(session)?['id'] != personId) {
       return _json({'ok': false, 'error': 'Forbidden'}, status: 403);
@@ -1270,6 +1346,11 @@ class AppServer {
       }, status: 404);
     }
 
+    if (!repository.isAdmin(session) &&
+        _ownersFireflyPath.hasMatch(normalized)) {
+      return _json({'ok': false, 'error': 'Forbidden'}, status: 403);
+    }
+
     if (isWrite && !_writableFireflyPath.hasMatch(normalized)) {
       return _json({
         'ok': false,
@@ -1290,7 +1371,8 @@ class AppServer {
         'content-type': request.headers['content-type']!,
     };
 
-    final bodyBytes = await _bodyBytes(request);
+    // Held whole before it is passed on, so only from who may send one.
+    final bodyBytes = isWrite ? await _bodyBytes(request) : Uint8List(0);
 
     final http.StreamedResponse upstream;
     try {

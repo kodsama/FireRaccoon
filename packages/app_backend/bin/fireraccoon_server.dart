@@ -39,13 +39,23 @@ Future<void> main(List<String> args) async {
       'server up. Change it before anyone else can reach this port.',
     );
   }
-  final server = await AppServer.open(config);
+  final AppServer server;
+  try {
+    server = await AppServer.open(config);
+  } on ArgumentError catch (error) {
+    stderr.writeln('${error.message}');
+    exitCode = 64;
+    return;
+  }
   final httpServer = await server.serve();
   stderr.writeln(
     'FireRaccoon server listening on '
     'http://${httpServer.address.host}:${httpServer.port}',
   );
   if (server.isStoreLocked) {
+    if (!server.storeExists) {
+      stderr.writeln('Setup code for the first screen: ${server.setupCode}');
+    }
     stderr.writeln(
       'storeLocked=true storeExists=${server.storeExists} '
       '— set DATA_PASSWORD and restart for normal multi-user login',

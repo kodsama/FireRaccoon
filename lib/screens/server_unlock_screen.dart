@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../l10n/l10n_extensions.dart';
 import '../providers/server_session_provider.dart';
 import '../theme/app_theme.dart';
+import '../utils/app_feedback.dart';
 import '../widgets/auth_card.dart';
 
 /// Server-mode storage gate.
@@ -24,6 +25,7 @@ class ServerUnlockScreen extends ConsumerStatefulWidget {
 class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
   final _password = TextEditingController();
   final _confirm = TextEditingController();
+  final _setupCode = TextEditingController();
   bool _obscure = true;
   bool _submitting = false;
   bool _showEmergencyUnlock = false;
@@ -44,6 +46,7 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
   void dispose() {
     _password.dispose();
     _confirm.dispose();
+    _setupCode.dispose();
     super.dispose();
   }
 
@@ -61,12 +64,13 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
           .unlockStore(
             password: _password.text,
             confirmPassword: confirmPassword,
+            setupCode: creating ? _setupCode.text.trim() : null,
           );
       if (!mounted) return;
       context.go('/');
     } on Object catch (e) {
       if (!mounted) return;
-      setState(() => _error = e.toString());
+      setState(() => _error = readableError(e));
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -81,7 +85,9 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
           const Scaffold(body: Center(child: CircularProgressIndicator())),
       error: (error, _) => Scaffold(
         body: Center(
-          child: Text(context.l10n.serverUnlockUnreachable('$error')),
+          child: Text(
+            context.l10n.serverUnlockUnreachable(readableError(error)),
+          ),
         ),
       ),
       data: (session) {
@@ -211,9 +217,20 @@ class _ServerUnlockScreenState extends ConsumerState<ServerUnlockScreen> {
           ),
           const SizedBox(height: 24),
           TextField(
+            controller: _setupCode,
+            autofocus: true,
+            autocorrect: false,
+            textCapitalization: TextCapitalization.characters,
+            decoration: InputDecoration(
+              labelText: l10n.serverSetupCode,
+              helperText: l10n.serverSetupCodeHint,
+              helperMaxLines: 3,
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextField(
             controller: _password,
             obscureText: _obscure,
-            autofocus: true,
             decoration: InputDecoration(
               labelText: l10n.serverUnlockNewPassword,
               helperText: l10n.serverUnlockNewPasswordHint,

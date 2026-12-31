@@ -13,6 +13,7 @@ const Duration kSessionIdleLimit = Duration(days: 30);
 
 const int _maxAgentKeyLabel = 200;
 const int _maxAgentKeysPerPerson = 50;
+const int _maxSessionsPerPerson = 50;
 
 /// Loads and persists [AppState] through [SealedStore].
 class StateRepository {
@@ -218,6 +219,19 @@ class StateRepository {
     if (people.isEmpty) {
       throw ArgumentError('At least one person is required');
     }
+    // Derived before anything is read: each takes about a second, and what was
+    // copied first and written back after undid a password changed meanwhile.
+    final derived = <String, PasswordHash>{};
+    for (final MapEntry(key: id, value: plaintext) in passwordUpdates.entries) {
+      if (plaintext.isEmpty) continue;
+      if (plaintext.length < 10) {
+        throw ArgumentError('Password must be at least 10 characters');
+      }
+      derived[id] = await hashPassword(
+        plaintext,
+        iterations: passwordIterations,
+      );
+    }
     final previousAuth = Map<String, dynamic>.from(_state.authByPersonId);
     final nextAuth = <String, dynamic>{};
     final nextPeople = <Map<String, dynamic>>[];
@@ -236,15 +250,7 @@ class StateRepository {
 
       var passwordHash = prevMap['passwordHash'] as String?;
       var passwordSalt = prevMap['passwordSalt'] as String?;
-      final plaintext = passwordUpdates[id];
-      if (plaintext != null && plaintext.isNotEmpty) {
-        if (plaintext.length < 10) {
-          throw ArgumentError('Password must be at least 10 characters');
-        }
-        final hashed = await hashPassword(
-          plaintext,
-          iterations: passwordIterations,
-        );
+      if (derived[id] case final hashed?) {
         passwordHash = hashed.hash;
         passwordSalt = hashed.salt;
       } else {
@@ -487,8 +493,22 @@ class StateRepository {
     _state.sessions
       ..removeWhere((_, session) => session is! Map || _sessionExpired(session))
       ..[tokenHash] = {'personId': id, 'createdAt': now, 'lastSeenAt': now};
+    _dropIdlestSessions(id);
     await save();
     return (token: token, person: _publicPerson(person, auth));
+  }
+
+  /// Signs [personId] out where they were longest away, past
+  /// [_maxSessionsPerPerson]. The store is written whole on every sign-in.
+  void _dropIdlestSessions(Object? personId) {
+    final theirs = [
+      for (final MapEntry(:key, :value) in _state.sessions.entries)
+        if (value is Map && value['personId'] == personId)
+          (hash: key, seen: '${value['lastSeenAt']}'),
+    ]..sort((a, b) => b.seen.compareTo(a.seen));
+    for (final session in theirs.skip(_maxSessionsPerPerson)) {
+      _state.sessions.remove(session.hash);
+    }
   }
 
   Future<void> logout(String? sessionToken) async {
@@ -545,6 +565,8 @@ class StateRepository {
 
   /// Identity an MCP agent key grants, or null when it is not a valid key.
   keys.AgentIdentity? identityForAgentKey(String? key) {
+    // Asked on every request, most of which carry a session instead.
+    if (key == null || !key.trim().startsWith(keys.kAgentKeyTag)) return null;
     return keys.resolveAgentKey(key, keys: _agentKeys, person: _keyPerson);
   }
 
@@ -617,11 +639,26 @@ class StateRepository {
       now: DateTime.now().toUtc(),
     );
     _state.agentKeys.add(issued.record.toJson().cast<String, dynamic>());
+    _dropOldestRevoked(personId);
     await save();
     return (
       secret: issued.secret,
       key: issued.record.toPublicJson().cast<String, dynamic>(),
     );
+  }
+
+  /// Keeps as many revoked keys of a person as they may have live ones. Every
+  /// one is looked at when a key is checked, and making and revoking them in a
+  /// loop had no end.
+  void _dropOldestRevoked(String personId) {
+    final revoked = [
+      for (final raw in _state.agentKeys)
+        if (raw['personId'] == personId && raw['revokedAt'] != null) raw,
+    ]..sort((a, b) => '${a['revokedAt']}'.compareTo('${b['revokedAt']}'));
+    final excess = revoked.length - _maxAgentKeysPerPerson;
+    if (excess <= 0) return;
+    final dropped = {for (final raw in revoked.take(excess)) raw['id']};
+    _state.agentKeys.removeWhere((raw) => dropped.contains(raw['id']));
   }
 
   /// Revokes [keyId]. A person may revoke their own keys; admins may revoke any.
