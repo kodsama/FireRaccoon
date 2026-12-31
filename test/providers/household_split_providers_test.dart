@@ -6,10 +6,8 @@ import 'package:fireraccoon/providers/people_providers.dart';
 import 'package:fireraccoon/utils/household_split.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fireraccoon_engine/models/account.dart';
-import 'package:fireraccoon_engine/models/transaction.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
-import '../helpers/fixed_transactions_notifier.dart';
 import '../helpers/mock_firefly_service.dart';
 
 class _People extends PeopleNotifier {
@@ -20,6 +18,24 @@ class _People extends PeopleNotifier {
   @override
   PeopleState build() =>
       PeopleState(config: _config, loggedInPersonId: 'a', isHydrated: true);
+}
+
+class _WindowedService extends FakeFireflyService {
+  _WindowedService(List<Transaction> rows) : super(transactions: rows);
+
+  DateTime? askedFrom;
+
+  @override
+  Future<List<Transaction>> getTransactions({
+    DateTime? start,
+    DateTime? end,
+    String? type,
+    void Function(List<Transaction> firstPage)? onFirstPage,
+    void Function(int loadedPages, int totalPages)? onPageProgress,
+  }) async {
+    askedFrom = start;
+    return [...transactions];
+  }
 }
 
 Person _person(String id) => Person(
@@ -70,22 +86,39 @@ void main() {
   test(
     'the split for a month comes from the signed-in person point of view',
     () async {
+      final service = _WindowedService([
+        _tx(id: 'rent', amount: 1000, sourceId: 'acc-a'),
+        _tx(
+          id: 'hotel',
+          amount: 90,
+          sourceId: 'acc-a',
+        ).copyWith(currencyCode: 'EUR', currencySymbol: '€'),
+      ]);
       final container = ProviderContainer(
         overrides: [
           peopleProvider.overrideWith(() => _People(_config())),
-          transactionsProvider.overrideWith(
-            () => FixedTransactionsNotifier([
-              _tx(id: 'rent', amount: 1000, sourceId: 'acc-a'),
-            ]),
+          apiServiceProvider.overrideWithValue(service),
+          primaryCurrencyProvider.overrideWith(
+            (_) async => const FireflyCurrency(
+              id: '1',
+              code: 'SEK',
+              name: 'Krona',
+              symbol: 'kr',
+            ),
           ),
         ],
       );
       addTearDown(container.dispose);
-      await container.read(transactionsProvider.future);
+      await container.read(primaryCurrencyProvider.future);
+      final provider = householdSplitProvider((year: 2026, month: 3));
+      container.listen(provider, (_, _) {});
+      expect(container.read(provider).isLoading, isTrue);
+      await container.read(rangedTransactionsProvider(householdWindow).future);
 
-      final split = container.read(
-        householdSplitProvider((year: 2026, month: 3)),
-      );
+      final split = container.read(provider).requireValue;
+      // A debt does not lapse with the year the lists show.
+      expect(service.askedFrom, kFireflyLedgerStart);
+      expect(split.monthOtherCurrency, 1);
       expect(split.monthExpenses.map((e) => e.id), ['rent']);
       expect(split.outstanding, [
         const Transfer(fromId: 'b', toId: 'a', amountKr: 500),

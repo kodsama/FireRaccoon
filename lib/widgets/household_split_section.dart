@@ -68,9 +68,22 @@ class _HouseholdSplitSectionState extends ConsumerState<HouseholdSplitSection> {
       );
     }
 
-    final split = ref.watch(
+    final reading = ref.watch(
       householdSplitProvider((year: _month.year, month: _month.month)),
     );
+    final split = reading.value;
+    if (split == null) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          header,
+          if (reading.hasError)
+            Text(readableError(reading.error!))
+          else
+            const LinearProgressIndicator(),
+        ],
+      );
+    }
     final viewerId = people.loggedInPersonId;
     final mine = viewerId == null
         ? const <Transfer>[]
@@ -129,6 +142,8 @@ class _HouseholdSplitSectionState extends ConsumerState<HouseholdSplitSection> {
               ),
               trailing: Text(money(expense.amountKr)),
             ),
+        if (split.monthOtherCurrency > 0)
+          Text(l10n.householdSplitOtherCurrency(split.monthOtherCurrency)),
         const Divider(),
         if (viewerId == null)
           const SizedBox.shrink()
@@ -225,6 +240,7 @@ class _HouseholdSplitSectionState extends ConsumerState<HouseholdSplitSection> {
             redoPayload: transactionUndoPayload(created),
           );
       ref.invalidate(transactionsProvider);
+      ref.invalidate(rangedTransactionsProvider);
       ref.invalidate(uncategorisedLedgerProvider);
       ref.invalidate(accountsProvider);
       showInfoToast(context, summary);
