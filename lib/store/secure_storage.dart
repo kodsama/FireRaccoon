@@ -226,6 +226,25 @@ class ConsolidatedSecureStorage extends FlutterSecureStorage {
     };
   }
 
+  /// Takes [value] back out when the keychain refuses it. What is held here
+  /// answers every read, and would say it was saved until the next launch.
+  Future<void> _replace(
+    Map<String, String> secrets,
+    String key,
+    String? value,
+  ) async {
+    void hold(String? held) =>
+        held == null ? secrets.remove(key) : secrets[key] = held;
+    final before = secrets[key];
+    hold(value);
+    try {
+      await _persist(secrets);
+    } on Object {
+      hold(before);
+      rethrow;
+    }
+  }
+
   Future<void> _persist(Map<String, String> secrets) =>
       super.write(key: kConsolidatedSecretsKey, value: jsonEncode(secrets));
 
@@ -286,8 +305,7 @@ class ConsolidatedSecureStorage extends FlutterSecureStorage {
     if (value == null) return delete(key: key);
     final secrets = await _loadForMutation();
     if (secrets[key] == value) return;
-    secrets[key] = value;
-    await _persist(secrets);
+    await _replace(secrets, key, value);
   }
 
   @override
@@ -301,8 +319,8 @@ class ConsolidatedSecureStorage extends FlutterSecureStorage {
     WindowsOptions? wOptions,
   }) async {
     final secrets = await _loadForMutation();
-    if (secrets.remove(key) == null) return;
-    await _persist(secrets);
+    if (secrets[key] == null) return;
+    await _replace(secrets, key, null);
   }
 
   @override

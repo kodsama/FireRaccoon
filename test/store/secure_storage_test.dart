@@ -333,6 +333,27 @@ void main() {
       expect(await storage.read(key: 'apiToken'), 'tok');
     });
   });
+
+  test(
+    'a write the keychain refuses is not held as if it were saved',
+    () async {
+      final platform = _ReadOnlyPlatform({
+        kConsolidatedSecretsKey: jsonEncode({'apiToken': 'old'}),
+      });
+      FlutterSecureStoragePlatform.instance = platform;
+      final store = ConsolidatedSecureStorage();
+      await store.prime();
+
+      for (final change in [
+        () => store.write(key: 'apiToken', value: 'new'),
+        () => store.write(key: 'serverUrl', value: 'https://firefly.test'),
+        () => store.delete(key: 'apiToken'),
+      ]) {
+        await expectLater(change(), throwsA(isA<PlatformException>()));
+      }
+      expect(await store.readAll(), {'apiToken': 'old'});
+    },
+  );
 }
 
 /// A keychain that refuses every request, as a locked one or a denied prompt
@@ -413,4 +434,16 @@ class _RefusingOnePlatform extends TestFlutterSecureStoragePlatform {
     }
     return super.read(key: key, options: options);
   }
+}
+
+/// Reads well and takes nothing, as an app without the right entitlement sees.
+class _ReadOnlyPlatform extends TestFlutterSecureStoragePlatform {
+  _ReadOnlyPlatform(super.data);
+
+  @override
+  Future<void> write({
+    required String key,
+    required String value,
+    required Map<String, String> options,
+  }) => throw PlatformException(code: 'Unexpected security result');
 }
