@@ -1,6 +1,7 @@
 import '../models/account.dart';
 import '../models/transaction.dart';
 import '../utils/credit_card_payback.dart';
+import '../utils/date_range.dart';
 import '../utils/reconciliation.dart';
 import 'firefly_service.dart';
 
@@ -78,10 +79,24 @@ class ReconciliationService {
       paybackDate: paybackDate,
       purchases: journalsToReconcile,
     );
+    // Asked for again after an answer that never came, it is there already.
+    final total = transactionTotalAmount(transfer);
+    final existing =
+        (await _api.getAccountTransactions(
+          creditCard.id,
+          start: paybackDate,
+          end: addCalendarDays(paybackDate, 1),
+          type: 'transfer',
+        )).where(
+          (row) =>
+              row.sourceId == paymentAccount.id &&
+              row.resolvedSplits().length == transfer.resolvedSplits().length &&
+              (transactionTotalAmount(row) - total).abs() <= tolerance,
+        );
     final reconciled = await _markReconciled(journalsToReconcile);
     final Transaction payback;
     try {
-      payback = await _api.createTransaction(transfer);
+      payback = existing.firstOrNull ?? await _api.createTransaction(transfer);
     } catch (error) {
       // The marking stands, so a caller has to hear of it to know that only the
       // transfer is left to make.
@@ -151,6 +166,20 @@ class ReconciliationService {
     }
     final Account? against;
     try {
+      // The gap is worked out from the rows chosen, so the same call made twice
+      // finds the same gap, corrected or not.
+      final written = await _api.getAccountTransactions(
+        accountId,
+        start: endDate,
+        end: addCalendarDays(endDate, 1),
+        type: 'reconciliation',
+      );
+      for (final row in written) {
+        final effect = signedAmountForAccountById(row, accountId);
+        if ((effect - gap).abs() <= tolerance) {
+          return (correction: row, error: null, code: null);
+        }
+      }
       against = findReconciliationAccount(
         await _api.getAccounts(types: const ['reconciliation']),
         accountName: accountName,

@@ -737,4 +737,19 @@ void main() {
       },
     );
   });
+
+  test('rows up to a date in the past reach back to the first one', () async {
+    final asked = <Uri>[];
+    await FireflyApiService(
+      serverUrl: 'https://firefly.test',
+      apiToken: 'test-token',
+      client: MockClient((request) async {
+        asked.add(request.url);
+        return jsonHttpResponse({'data': []});
+      }),
+    ).getTransactions(end: DateTime(2020, 2));
+
+    expect(asked.first.queryParameters['start'], '1970-01-03');
+    expect(asked.first.queryParameters['end'], '2020-01-31');
+  });
 }

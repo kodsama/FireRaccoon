@@ -318,6 +318,21 @@ void main() {
           'bad_input',
         );
       });
+
+      test('deletes nothing on a count that makes no sense', () async {
+        for (final args in <Map<String, Object?>>[
+          {'backup_ids': <String>[]},
+          {'older_than_days': -1},
+          {'older_than_days': 1.5},
+          {'older_than_days': 0, 'keep_latest': -1},
+        ]) {
+          final result = await tool().run({...args, 'dry_run': false});
+          expect(result['code'], 'bad_input', reason: '$args');
+        }
+        for (final id in ids) {
+          expect(Directory('${root.path}/$id').existsSync(), isTrue);
+        }
+      });
     });
 
     test(
@@ -587,7 +602,8 @@ void main() {
         backups: store,
       ).run({'backup_id': id, 'dry_run': false, 'confirm': true});
 
-      expect(result['ok'], isTrue);
+      expect(result['ok'], isFalse);
+      expect(result['code'], 'partial_failure');
       expect(result['failed'], 1);
       expect(result['applied'], 0);
       final failure = (result['failures']! as List).single! as Map;

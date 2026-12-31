@@ -127,7 +127,11 @@ class McpServer {
     }
     try {
       final result = await tool.run(args);
-      if (tool.writes && result['ok'] != false) onDataChanged?.call();
+      // A restore that failed halfway has changed rows as well.
+      if (tool.writes &&
+          (result['ok'] != false || result['code'] == 'partial_failure')) {
+        onDataChanged?.call();
+      }
       return _toolResult(id, result, isError: result['ok'] == false);
     } on Object catch (e) {
       return _toolResult(id, {

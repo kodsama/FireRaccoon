@@ -15,6 +15,8 @@ Transaction _tx({
   amount: amount,
   description: id,
   sourceName: source,
+  sourceId: source,
+  destinationId: destination,
   destinationName: destination,
   categoryName: '',
   currencySymbol: '€',
@@ -92,7 +94,7 @@ void main() {
           ),
           _tx(id: '3', date: DateTime(2026, 9, 2), amount: 50.00),
         ],
-        accountName: 'Card',
+        accountId: 'Card',
         bucketEnds: balanceSeriesBucketEnds(
           start: DateTime(2026, 7, 1),
           end: DateTime(2026, 9, 16),
@@ -118,7 +120,7 @@ void main() {
         transactions: [
           _tx(id: '1', date: DateTime(2026, 7, 31), amount: 10.00),
         ],
-        accountName: 'Card',
+        accountId: 'Card',
         bucketEnds: [DateTime(2026, 7, 31), DateTime(2026, 8, 31)],
       );
 
@@ -138,7 +140,7 @@ void main() {
               amount: amount,
             ),
         ],
-        accountName: 'Card',
+        accountId: 'Card',
         bucketEnds: [DateTime(2026, 7, 31)],
       );
 
@@ -150,7 +152,7 @@ void main() {
         buildAccountBalanceSeries(
           openingBalance: 5,
           transactions: const [],
-          accountName: 'Card',
+          accountId: 'Card',
           bucketEnds: const [],
         ),
         isEmpty,

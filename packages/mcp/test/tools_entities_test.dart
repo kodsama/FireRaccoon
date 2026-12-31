@@ -2304,6 +2304,28 @@ void main() {
       },
     );
 
+    test('a rewritten row keeps what somebody noted on it', () async {
+      const notes = 'Ask about the deposit\nfireraccoon:auto-written:12';
+      final bodies = <String>[];
+      await _tool(
+        'update_recurrence',
+        client: fireflyMockClient(
+          recordBodies: bodies,
+          transactionOverrides: writtenAhead(marker: notes),
+        ),
+      ).run({
+        'recurrence_id': '12',
+        'amount': 1300,
+        'update_future_transactions': true,
+      });
+
+      final row =
+          ((jsonDecode(bodies.last) as Map)['transactions'] as List).single
+              as Map;
+      expect(row['amount'], '1300.00');
+      expect(row['notes'], notes);
+    });
+
     test('a moved schedule offers each row the date it would take', () async {
       // The stored rule falls on the 1st. Moving it to the 15th leaves every
       // row already written on a date the rule no longer says anything about.
@@ -3152,6 +3174,8 @@ void main() {
         'get_account': {'account_id': '5', 'date': 'whenever'},
         'get_account_balance_at_date': {'account_id': '5', 'date': 'whenever'},
         'get_budget_limits': {'budget_id': '3', 'start_date': 'whenever'},
+        'export_firefly_data': {'start_date': 'whenever'},
+        'find_incomplete_transactions': {'start_date': 'whenever'},
         'update_budget_limit': {
           'budget_id': '3',
           'limit_id': '11',
@@ -3192,13 +3216,12 @@ void main() {
         'end_date': '2026-01-31',
       });
 
-      // end_date is inclusive to the caller and exclusive on this endpoint, so
-      // the day after is what goes out. The transactions range converts the
-      // other way, which is why each one is pinned separately.
+      // Firefly lists every limit that touches the window, both ends counted,
+      // so the day after brought in the next month's limit.
       final ranged = calls.where((u) => u.queryParameters.containsKey('start'));
       expect(ranged, isNotEmpty);
       expect(ranged.first.queryParameters['start'], '2026-01-01');
-      expect(ranged.first.queryParameters['end'], '2026-02-01');
+      expect(ranged.first.queryParameters['end'], '2026-01-31');
     });
 
     test(
@@ -3708,6 +3731,139 @@ void main() {
 
       expect(result['code'], 'bad_input');
       expect(result['error'], contains('amount_format'));
+    });
+  });
+
+  group('what a caller stated is stored or refused', () {
+    Future<Map<String, Object?>> copyGroup(
+      Map<String, Object?> args, {
+      List<String>? bodies,
+    }) => _tool(
+      'duplicate_transaction',
+      client: fireflyMockClient(
+        transactionOverrides: {'77': _splitGroupItem()},
+        recordBodies: bodies,
+      ),
+    ).run({'transaction_id': '77', 'date': '2026-03-01', ...args});
+
+    test('a group copied to other accounts moves every leg', () async {
+      final bodies = <String>[];
+      await copyGroup({
+        'source_id': '5',
+        'destination_name': 'New landlord',
+        'currency_code': 'SEK',
+      }, bodies: bodies);
+
+      final legs = ((jsonDecode(bodies.single) as Map)['transactions'] as List)
+          .cast<Map<String, Object?>>();
+      expect(legs, hasLength(2));
+      for (final leg in legs) {
+        expect(leg['source_id'], '5');
+        // The half it replaces must not name the old account.
+        expect(leg.containsKey('source_name'), isFalse);
+        expect(leg['destination_name'], 'New landlord');
+        expect(leg['currency_code'], 'SEK');
+      }
+    });
+
+    test('a group refuses what has no meaning for several legs', () async {
+      for (final args in [
+        {'foreign_amount': 50},
+        {'type': 'deposit'},
+      ]) {
+        final bodies = <String>[];
+        final result = await copyGroup(args, bodies: bodies);
+        expect(result['code'], 'bad_input', reason: '$args');
+        expect(result['error'], contains(args.keys.single));
+        expect(bodies, isEmpty);
+      }
+    });
+
+    test('an amount that is not the sum of the splits is refused', () async {
+      Future<Map<String, Object?>> create(
+        num amount, {
+        num? foreign,
+        List<String>? bodies,
+      }) =>
+          _tool(
+            'create_transaction',
+            client: fireflyMockClient(recordBodies: bodies),
+          ).run({
+            'type': 'withdrawal',
+            'date': '2026-09-01',
+            'amount': amount,
+            'foreign_amount': ?foreign,
+            'description': 'Shop',
+            'source_id': '5',
+            'destination_name': 'Shop',
+            'splits': [
+              {'amount': 60, 'description': 'Food'},
+              {'amount': 40, 'description': 'Soap'},
+            ],
+          });
+
+      final bodies = <String>[];
+      expect((await create(90, bodies: bodies))['code'], 'bad_input');
+      expect(
+        (await create(100, foreign: 9, bodies: bodies))['error'],
+        contains('foreign_amount'),
+      );
+      expect(bodies, isEmpty);
+      await create(100, bodies: bodies);
+      expect(bodies, hasLength(1));
+    });
+
+    test('an argument of the wrong kind is refused by name', () async {
+      final bodies = <String>[];
+      final result = await _tool(
+        'update_transaction',
+        client: fireflyMockClient(recordBodies: bodies),
+      ).run({'transaction_id': '1', 'tags': 'food'});
+
+      expect(result['code'], 'bad_input');
+      expect(result['error'], 'tags must be a list');
+      expect(bodies, isEmpty);
+    });
+
+    test('an id written as a number is the id', () async {
+      final calls = <Uri>[];
+      final result = await _tool(
+        'get_transaction',
+        client: fireflyMockClient(record: calls),
+      ).run({'transaction_id': 1});
+
+      expect(result['ok'], isTrue);
+      expect(calls.map((url) => url.path), contains('/api/v1/transactions/1'));
+    });
+
+    test('a write that got no answer may have been stored', () async {
+      final unanswered = MockClient(
+        (_) async => throw http.ClientException('Connection closed'),
+      );
+      Future<Object?> remedy(String tool, Map<String, Object?> args) async =>
+          (await _tool(tool, client: unanswered).run(args))['remedy'];
+
+      expect(
+        await remedy('create_category', {'name': 'Food'}),
+        contains('may still have been stored'),
+      );
+      expect(
+        await remedy('get_transaction', {'transaction_id': '1'}),
+        isNot(contains('may still have been stored')),
+      );
+    });
+
+    test('figures for last year are read from the year before', () async {
+      final calls = <Uri>[];
+      await _tool(
+        'get_dashboard_kpis',
+        client: fireflyMockClient(record: calls),
+      ).run({'period': 'lastYear'});
+
+      final read = calls.firstWhere(
+        (url) => url.path == '/api/v1/transactions',
+      );
+      expect(read.queryParameters['start'], '${DateTime.now().year - 2}-01-01');
     });
   });
 }

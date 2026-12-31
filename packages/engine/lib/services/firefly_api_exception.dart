@@ -5,9 +5,10 @@ class FireflyApiException implements Exception {
     this.operation,
     this.cause,
     this.statusCode,
-    this.unreachable = false,
+    bool unreachable = false,
     this.fieldErrors = const <String, String>{},
-  });
+  }) : unreachable =
+           unreachable || (cause is FireflyApiException && cause.unreachable);
 
   final String message;
   final String? operation;
@@ -20,7 +21,8 @@ class FireflyApiException implements Exception {
   /// Set at the transport, because that is the only place that still knows.
   /// A failure raised further up carries no status either, so treating a bare
   /// [statusCode] of null as "unreachable" reported a refused 404 as a server
-  /// nobody could reach.
+  /// nobody could reach. A failure wrapped around another keeps what that one
+  /// knew.
   final bool unreachable;
 
   /// What Firefly said about each field it refused, keyed the way Firefly names

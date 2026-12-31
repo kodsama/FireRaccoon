@@ -768,9 +768,15 @@ class FireflyApiService implements FireflyService {
     void Function(List<Transaction> firstPage)? onFirstPage,
     void Function(int loadedPages, int totalPages)? onPageProgress,
   }) async {
+    // The lookback is counted from today, and an end may lie before it.
     final effectiveStart =
         start ??
-        addCalendarDays(DateTime.now(), -defaultTransactionLookback.inDays);
+        (end == null
+            ? addCalendarDays(
+                DateTime.now(),
+                -defaultTransactionLookback.inDays,
+              )
+            : kFireflyLedgerStart);
     return _runLogged(
       'getTransactions',
       () async => _trimToWindow(

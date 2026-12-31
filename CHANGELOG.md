@@ -65,6 +65,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- MCP: copying or editing a split transaction dropped new accounts and currency and
+  said done. What cannot be applied is refused, as are splits that do not add up
+  to the amount and arguments of the wrong kind.
+- MCP: `store_reconciliation` sent twice wrote a second correction and payback.
+- MCP: figures and balances that reach back over a year were read from the last
+  year only, `end_date` alone gave nothing for older dates, and the day a clock
+  changes was left out. `get_budget_limits` also returned the next month.
+- MCP: a change that got no answer says it may have been stored, a restore that
+  failed partly says so, and rewriting future rows keeps their notes.
 - Backups hold the corrections a reconciliation wrote, and restoring from one that
   does not leaves them alone. Credit cards could not be created or restored,
   because Firefly asks for a payment date that was not sent.
