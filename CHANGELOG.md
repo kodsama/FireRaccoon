@@ -77,6 +77,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   loan's amount.
 - Moving a table column moved another one when columns were hidden, and nothing
   could be moved to the last place.
+- Settings said nothing when the Cosmos sign-in window could not open.
 - A tap beside a form threw away everything typed into it.
 - More showed zeros where a list had not loaded, "and N more" was English in every
   language, and several icon buttons had no name for a screen reader.

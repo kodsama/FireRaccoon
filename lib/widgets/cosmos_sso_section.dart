@@ -38,6 +38,8 @@ class _CosmosSsoSectionState extends ConsumerState<CosmosSsoSection> {
         return;
       }
       await ref.read(cosmosSessionProvider.notifier).signedIn(session);
+    } on Object catch (error) {
+      if (mounted) showErrorToast(context, readableError(error));
     } finally {
       if (mounted) setState(() => _signingIn = false);
     }

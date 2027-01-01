@@ -127,6 +127,19 @@ void main() {
     expect(find.text('Sign-in was closed before it finished'), findsOneWidget);
   });
 
+  testWidgets('a sign-in that fails in settings is said out loud', (
+    tester,
+  ) async {
+    final store = await pump(tester, login: _BrokenLogin());
+
+    await tester.tap(find.text('Sign in'));
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(find.textContaining('would not open'), findsOneWidget);
+    expect(store.saved, isNull);
+  });
+
   testWidgets('signing out drops the session', (tester) async {
     final login = _FakeLogin(session: session);
     final store = await pump(tester, login: login);
