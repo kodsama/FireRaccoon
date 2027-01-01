@@ -60,35 +60,84 @@ void main() {
       expect(output.any((line) => line.contains(token)), isFalse);
     });
 
-    test(
-      'reads an exchange rate for a day, and null when there is none',
-      () async {
+    group('exchange rates', () {
+      Map<String, Object?> rate(String from, String to, String day, String r) =>
+          {
+            'attributes': {
+              'from_currency_code': from,
+              'to_currency_code': to,
+              'date': '${day}T00:00:00+00:00',
+              'rate': r,
+            },
+          };
+
+      FireflyApiService serving(Map<String, List<Map<String, Object?>>> pairs) {
         final client = MockClient((request) async {
-          if (request.url.path == '/api/v1/exchange-rates/EUR/SEK/2026-11-03') {
-            return jsonHttpResponse({
-              'data': {
-                'attributes': {'rate': '11.25'},
-              },
-            });
-          }
-          return jsonHttpResponse({'message': 'none'}, status: 404);
+          final rates = pairs[request.url.path.split('exchange-rates/').last];
+          if (rates == null) return jsonHttpResponse({}, status: 404);
+          // One to a page, so a rate further down is only found by paging.
+          final page = int.parse(request.url.queryParameters['page']!);
+          return jsonHttpResponse({
+            'data': [if (page <= rates.length) rates[page - 1]],
+            'meta': {
+              'pagination': {'total_pages': rates.length},
+            },
+          });
         });
-        final service = FireflyApiService(
+        return FireflyApiService(
           serverUrl: baseUrl,
           apiToken: token,
           client: client,
         );
+      }
+
+      test('reads the latest rate known on the day, not a later one', () async {
+        final service = serving({
+          'EUR/SEK': [
+            rate('EUR', 'SEK', '2026-11-09', '11.50'),
+            rate('EUR', 'SEK', '2026-11-02', '11.25'),
+            rate('EUR', 'SEK', '2026-10-26', '11.00'),
+          ],
+        });
 
         expect(
-          await service.getExchangeRate('EUR', 'SEK', DateTime(2026, 11, 3)),
+          await service.getExchangeRate('EUR', 'SEK', DateTime(2026, 11, 5)),
           11.25,
         );
         expect(
-          await service.getExchangeRate('EUR', 'NOK', DateTime(2026, 11, 3)),
+          await service.getExchangeRate('EUR', 'SEK', DateTime(2026, 10, 1)),
           isNull,
         );
-      },
-    );
+      });
+
+      test('turns round a rate stored the other way', () async {
+        final service = serving({
+          'SEK/EUR': [rate('EUR', 'SEK', '2026-11-02', '10')],
+        });
+
+        expect(
+          await service.getExchangeRate('SEK', 'EUR', DateTime(2026, 11, 5)),
+          0.1,
+        );
+      });
+
+      test('goes through the euro for a pair that has no rate', () async {
+        final service = serving({
+          'USD/SEK': const [],
+          'USD/EUR': [rate('EUR', 'USD', '2026-11-02', '1.25')],
+          'EUR/SEK': [rate('EUR', 'SEK', '2026-11-02', '11')],
+        });
+
+        expect(
+          await service.getExchangeRate('USD', 'SEK', DateTime(2026, 11, 5)),
+          closeTo(8.8, 1e-9),
+        );
+        expect(
+          await service.getExchangeRate('NOK', 'SEK', DateTime(2026, 11, 5)),
+          isNull,
+        );
+      });
+    });
 
     test('strips trailing slash from server URL', () async {
       final client = MockClient((request) async {

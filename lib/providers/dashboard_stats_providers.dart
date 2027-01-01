@@ -6,6 +6,7 @@ import 'account_classification_provider.dart';
 import 'card_payment_provider.dart';
 import 'data_providers.dart';
 import 'people_providers.dart';
+import 'primary_rates_provider.dart';
 import 'prognosis_settings_provider.dart';
 
 typedef DashboardKpisKey = ({PeriodSelection period, String periodLabel});
@@ -22,9 +23,10 @@ class DashboardPeriodContext {
 /// Real balances: what each account holds, whoever it is shared with.
 List<Account> _accounts(Ref ref) => ref.watch(ownedAccountsProvider);
 
-/// Share-weighted balances, for net worth and debt only.
+/// Share-weighted balances in the primary currency, for net worth and debt
+/// only.
 List<Account> _shareOfAccounts(Ref ref) =>
-    ref.watch(shareWeightedAccountsProvider);
+    accountsForTotals(ref, ref.watch(shareWeightedAccountsProvider));
 
 List<Transaction> _transactions(Ref ref) =>
     ref.watch(filteredTransactionsProvider);
@@ -66,6 +68,10 @@ List<Transaction> _transactionsForPeriod(Ref ref, PeriodSelection period) {
       : shownPersonTransactions(ref, ranged);
 }
 
+/// [_transactionsForPeriod] in the primary currency, to be added up.
+List<Transaction> _flowsForPeriod(Ref ref, PeriodSelection period) =>
+    transactionsForTotals(ref, _transactionsForPeriod(ref, period));
+
 /// Cached net worth breakdown shared by sidebar, dashboard, and MCP callers.
 final netWorthBreakdownProvider = Provider<NetWorthBreakdown>((ref) {
   return computeNetWorthBreakdown(_shareOfAccounts(ref));
@@ -95,7 +101,7 @@ final dashboardKpisProvider = Provider.autoDispose
 
       return computeDashboardKpis(
         accounts: _shareOfAccounts(ref),
-        transactions: _transactionsForPeriod(ref, key.period),
+        transactions: _flowsForPeriod(ref, key.period),
         periodRange: period.range,
         comparisonRange: period.comparison,
         primaryCurrencySymbol: currency,
@@ -109,7 +115,7 @@ final cashFlowBucketsProvider = Provider.autoDispose
     .family<List<CashFlowBucket>, CashFlowBucketsKey>((ref, key) {
       final period = ref.watch(dashboardPeriodContextProvider(key.period));
       return computeCashFlowBuckets(
-        _transactionsForPeriod(ref, key.period),
+        _flowsForPeriod(ref, key.period),
         period.range,
         languageCode: key.languageCode,
       );
@@ -120,7 +126,7 @@ final moneyFlowProvider = Provider.autoDispose
     .family<MoneyFlow, PeriodSelection>((ref, period) {
       final context = ref.watch(dashboardPeriodContextProvider(period));
       return computeMoneyFlow(
-        _transactionsForPeriod(ref, period),
+        _flowsForPeriod(ref, period),
         context.range,
         comparison: context.comparison,
         now: clock.now(),
@@ -134,7 +140,7 @@ final netWorthSparklineProvider = Provider.autoDispose
       final netWorth = ref.watch(netWorthBreakdownProvider).netWorth;
       return netWorthSparkline(
         accounts: _shareOfAccounts(ref),
-        transactions: _transactionsForPeriod(ref, key.period),
+        transactions: _flowsForPeriod(ref, key.period),
         range: period.range,
         languageCode: key.languageCode,
         netWorth: netWorth,
@@ -143,7 +149,9 @@ final netWorthSparklineProvider = Provider.autoDispose
 
 /// Cached month-to-date savings outlook.
 final endOfMonthOutlookProvider = Provider<EndOfMonthOutlook>((ref) {
-  return computeEndOfMonthOutlook(transactions: _transactions(ref));
+  return computeEndOfMonthOutlook(
+    transactions: transactionsForTotals(ref, _transactions(ref)),
+  );
 });
 
 /// How far ahead the dashboard's outlook card looks.
@@ -186,6 +194,7 @@ final ninetyDayOutlookProvider = Provider<ProjectionOutlook>((ref) {
     ref.watch(dashboardForecastProvider),
     reference: DateTime.now(),
     days: kDashboardOutlookDays,
+    weigh: ref.watch(currencyWeightProvider),
   );
 });
 
@@ -220,7 +229,11 @@ final upcomingMovementsProvider = Provider<List<UpcomingMovement>>((ref) {
 /// How the budgets are holding against the month so far.
 final budgetHealthProvider = Provider<BudgetHealth>((ref) {
   final budgets = ref.watch(budgetsProvider).asData?.value ?? const [];
-  return budgetHealth(budgets, reference: DateTime.now());
+  return budgetHealth(
+    budgets,
+    reference: DateTime.now(),
+    rates: ref.watch(primaryRatesProvider),
+  );
 });
 
 /// Cached account prognosis shared across dashboard, accounts, and prognosis screens.

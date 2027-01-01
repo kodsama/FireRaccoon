@@ -7054,4 +7054,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String moreTransactions(int count) {
     return '…还有 $count 笔';
   }
+
+  @override
+  String totalsLeaveOut(String currencies) {
+    return '未计入总额：$currencies。Firefly III 没有该货币的汇率。';
+  }
 }

@@ -27,6 +27,10 @@ class Transaction {
   final double? nativeAmount;
   final String? nativeCurrencyCode;
   final String? sourceId;
+
+  /// Firefly's kind of account the money came from, such as `Mortgage`. Null
+  /// on a transaction not read from Firefly.
+  final String? sourceType;
   final String? destinationId;
   final String? categoryId;
   final String? budgetId;
@@ -114,6 +118,7 @@ class Transaction {
     this.nativeAmount,
     this.nativeCurrencyCode,
     this.sourceId,
+    this.sourceType,
     this.destinationId,
     this.categoryId,
     this.budgetId,
@@ -348,11 +353,10 @@ class Transaction {
           : null,
       foreignCurrencySymbol: tx['foreign_currency_symbol'] as String?,
       foreignCurrencyCode: tx['foreign_currency_code'] as String?,
-      nativeAmount: tx['native_amount'] != null
-          ? double.tryParse(tx['native_amount'].toString())
-          : null,
-      nativeCurrencyCode: tx['native_currency_code'] as String?,
+      nativeAmount: double.tryParse(tx['pc_amount']?.toString() ?? ''),
+      nativeCurrencyCode: tx['primary_currency_code'] as String?,
       sourceId: tx['source_id']?.toString(),
+      sourceType: tx['source_type'] as String?,
       destinationId: tx['destination_id']?.toString(),
       categoryId: tx['category_id']?.toString(),
       budgetId: tx['budget_id']?.toString(),
@@ -405,6 +409,7 @@ class Transaction {
     double? nativeAmount,
     String? nativeCurrencyCode,
     String? sourceId,
+    String? sourceType,
     String? destinationId,
     String? categoryId,
     String? budgetId,
@@ -453,6 +458,12 @@ class Transaction {
       nativeAmount: nativeAmount ?? this.nativeAmount,
       nativeCurrencyCode: nativeCurrencyCode ?? this.nativeCurrencyCode,
       sourceId: sourceId ?? this.sourceId,
+      // The kind belongs to the account, so another account drops it.
+      sourceType:
+          sourceType ??
+          (sourceId == null || sourceId == this.sourceId
+              ? this.sourceType
+              : null),
       destinationId: destinationId ?? this.destinationId,
       categoryId: categoryId ?? this.categoryId,
       budgetId: clearBudget ? null : (budgetId ?? this.budgetId),

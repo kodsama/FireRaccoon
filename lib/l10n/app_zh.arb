@@ -3863,5 +3863,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "totalsLeaveOut": "未计入总额：{currencies}。Firefly III 没有该货币的汇率。"
 }

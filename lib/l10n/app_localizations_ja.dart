@@ -7081,4 +7081,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String moreTransactions(int count) {
     return '…ほか$count件';
   }
+
+  @override
+  String totalsLeaveOut(String currencies) {
+    return '合計に含まれていません：$currencies。Firefly IIIにこの通貨の為替レートがありません。';
+  }
 }

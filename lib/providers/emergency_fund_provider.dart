@@ -7,6 +7,7 @@ import 'access_speed_provider.dart';
 import 'data_providers.dart';
 import 'main_accounts_provider.dart';
 import 'people_providers.dart';
+import 'primary_rates_provider.dart';
 import 'theme_provider.dart';
 
 const String kDeviceEssentialCategoriesKey = 'emergency_essential_categories';
@@ -142,7 +143,10 @@ final emergencyFundProvider = Provider<EmergencyFund?>((ref) {
   return EmergencyFund(
     reachable: totals[AccessSpeed.now]! + totals[AccessSpeed.withinDays]!,
     essentialMonthly: essentialMonthlySpend(
-      transactions: ref.watch(transactionsProvider).asData?.value ?? const [],
+      transactions: transactionsForTotals(
+        ref,
+        ref.watch(transactionsProvider).asData?.value ?? const [],
+      ),
       categories: settings.essentialCategories,
       now: clock.now(),
     ),

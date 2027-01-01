@@ -7346,4 +7346,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String moreTransactions(int count) {
     return '…och $count till';
   }
+
+  @override
+  String totalsLeaveOut(String currencies) {
+    return 'Räknas inte med i summorna: $currencies. Firefly III saknar växelkurs för de pengarna.';
+  }
 }

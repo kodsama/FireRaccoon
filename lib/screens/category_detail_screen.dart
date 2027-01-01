@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/l10n_extensions.dart';
+import '../providers/primary_rates_provider.dart';
 import '../providers/data_providers.dart';
 import '../router/categories_tags_route.dart';
 import '../theme/app_theme.dart';
@@ -60,6 +61,7 @@ class CategoryDetailScreen extends ConsumerWidget {
                     name,
                     transactions: all,
                     now: clock.now(),
+                    rates: ref.watch(primaryRatesProvider),
                   ),
                   currencySymbol: currencySymbol,
                 ),

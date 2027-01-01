@@ -7,6 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/fun_l10n.dart';
 import '../l10n/l10n_extensions.dart';
+import '../providers/primary_rates_provider.dart';
 import '../providers/data_providers.dart';
 import '../providers/main_accounts_provider.dart';
 import '../providers/selected_period_provider.dart';
@@ -86,6 +87,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
         tags: filters.tags,
         budgets: filters.budgets,
         accounts: filters.scopedAccounts,
+        rates: ref.watch(primaryRatesProvider),
         words: words,
         grouping: overTime ? StatsGrouping.category : filters.grouping,
         interval: overTime ? interval : (monthly ? StatsInterval.month : null),

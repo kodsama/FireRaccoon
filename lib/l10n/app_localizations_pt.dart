@@ -7373,4 +7373,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String moreTransactions(int count) {
     return '…e mais $count';
   }
+
+  @override
+  String totalsLeaveOut(String currencies) {
+    return 'Não contado nos totais: $currencies. O Firefly III não tem taxa de câmbio para esse dinheiro.';
+  }
 }

@@ -89,9 +89,13 @@ class SubscriptionSummary extends StatelessWidget {
     required this.bills,
     required this.format,
     required this.now,
+    this.rates,
   });
 
   final List<Bill> bills;
+
+  /// Adds up subscriptions charged in different currencies in the primary one.
+  final PrimaryRates? rates;
   final LocaleFormatting format;
   final DateTime now;
 
@@ -101,8 +105,16 @@ class SubscriptionSummary extends StatelessWidget {
     if (active.isEmpty) return const SizedBox.shrink();
     final colors = context.colors;
     final l10n = context.l10n;
-    final symbol = active.first.currencySymbol;
-    final monthly = active.fold<double>(0, (s, b) => s + monthlyEquivalent(b));
+    final rates = this.rates;
+    final shared = {for (final b in active) b.currencyCode}.length == 1;
+    final symbol = shared || rates == null
+        ? active.first.currencySymbol
+        : rates.primary.symbol;
+    final monthly = active.fold<double>(0, (sum, bill) {
+      final cost = monthlyEquivalent(bill);
+      if (shared || rates == null) return sum + cost;
+      return sum + (rates.inPrimary(cost, bill.currencyCode) ?? 0);
+    });
     String money(double v) => format.formatMoney(v, symbol, decimalDigits: 0);
     final next = nextPayment(active, now);
 

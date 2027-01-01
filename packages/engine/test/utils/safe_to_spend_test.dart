@@ -45,6 +45,11 @@ Account _account(
   primaryCurrencyRate: primaryCurrencyRate,
 );
 
+PrimaryRates _rates(List<Account> accounts) => PrimaryRates(
+  const FireflyCurrency(id: '1', code: 'SEK', name: 'Krona', symbol: 'kr'),
+  accounts: accounts,
+);
+
 double? _whole(String accountId) => 1;
 
 PiggyBank _jar(List<PiggyBankAccountLink> links) => PiggyBank(
@@ -180,7 +185,7 @@ void main() {
     final usd = _account('usd', 500, currencyCode: 'USD');
 
     test('converts each balance to the primary currency at its rate', () {
-      final weigh = accountWeight([sek, eur, usd], primaryCode: 'SEK');
+      final weigh = accountWeight([sek, eur, usd], rates: _rates([eur]));
 
       expect(weigh('sek'), 1);
       expect(weigh('eur'), 11);
@@ -199,14 +204,17 @@ void main() {
     test('an empty account takes the rate of another in its currency', () {
       final empty = _account('empty-eur', 0, currencyCode: 'EUR');
 
-      expect(accountWeight([empty, eur], primaryCode: 'SEK')('empty-eur'), 11);
+      expect(
+        accountWeight([empty, eur], rates: _rates([empty, eur]))('empty-eur'),
+        11,
+      );
     });
 
     test('counts only the share of a joint account, balance and bills', () {
       final joint = _account('joint', 4000);
       final weigh = accountWeight(
         [sek, joint],
-        primaryCode: 'SEK',
+        rates: _rates(const []),
         shareOf: (id) => id == 'joint' ? 0.5 : 1,
       );
 

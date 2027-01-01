@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../utils/access_speed.dart';
 import 'account_classification_provider.dart';
 import 'people_providers.dart';
+import 'primary_rates_provider.dart';
 import 'theme_provider.dart';
 
 const String kAccessSpeedOverridesKey = 'fireraccoon_access_speed_overrides';
@@ -56,7 +57,7 @@ final accessSpeedOverridesProvider =
 /// Balance per speed over the accounts the page is showing.
 final accessSpeedTotalsProvider = Provider<Map<AccessSpeed, double>>((ref) {
   return balanceBySpeed(
-    assetAccounts(ref.watch(ownedAccountsProvider)),
+    accountsForTotals(ref, assetAccounts(ref.watch(ownedAccountsProvider))),
     ref.watch(accountClassificationProvider),
     ref.watch(accessSpeedOverridesProvider),
   );

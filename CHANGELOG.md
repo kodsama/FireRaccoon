@@ -65,6 +65,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Totals, charts and forecasts added money in different currencies together one to
+  one. Everything is converted to the primary currency first, at the amount or
+  rate Firefly III holds. Money it has no rate for is left out and named, on the
+  dashboard and in what agents are told.
+- The currency effect on an account was empty on recent Firefly III versions, and
+  a rate was found only for the exact days one was stored.
+- A payout from a loan into an account in another currency was counted at the
+  loan's amount.
 - A tap beside a form threw away everything typed into it.
 - More showed zeros where a list had not loaded, "and N more" was English in every
   language, and several icon buttons had no name for a screen reader.

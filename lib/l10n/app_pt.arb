@@ -3863,5 +3863,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "totalsLeaveOut": "Não contado nos totais: {currencies}. O Firefly III não tem taxa de câmbio para esse dinheiro."
 }

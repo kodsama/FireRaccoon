@@ -12,6 +12,7 @@ import '../models/budget.dart';
 import '../models/category.dart';
 import '../models/currency.dart';
 import '../models/firefly_csv_dataset.dart';
+import '../models/firefly_date.dart';
 import '../models/firefly_user.dart';
 import '../models/liability.dart';
 import '../models/piggy_bank.dart';
@@ -548,19 +549,46 @@ class FireflyApiService implements FireflyService {
   @override
   Future<double?> getExchangeRate(String from, String to, DateTime date) async {
     return _runLogged('getExchangeRate', () async {
+      final direct = await _storedRate(from, to, date);
+      if (direct != null || from == 'EUR' || to == 'EUR') return direct;
+      // Firefly downloads its rates against the euro, and goes through it for
+      // any other pair.
+      final toEuro = await _storedRate(from, 'EUR', date);
+      final fromEuro = await _storedRate('EUR', to, date);
+      return toEuro == null || fromEuro == null ? null : toEuro * fromEuro;
+    }, context: {'from': from, 'to': to, 'date': date});
+  }
+
+  /// The latest rate Firefly holds on or before [date], stored either way
+  /// round. Asking for the day itself finds one only on the day it was
+  /// downloaded, which is about once a week.
+  Future<double?> _storedRate(String from, String to, DateTime date) async {
+    final day = DateTime(date.year, date.month, date.day);
+    var page = 1;
+    var totalPages = 1;
+    do {
       final response = await _send(
         'GET',
-        '/api/v1/exchange-rates/$from/$to/${_formatApiDate(date)}',
+        '/api/v1/exchange-rates/$from/$to?limit=$_pageSize&page=$page',
         maxAttempts: _readMaxAttempts,
       );
-      // 404 covers both an older server and a pair with no rate; the caller
-      // treats either as "no split to show".
+      // 404 covers both an older server and a currency it does not know.
       if (response.statusCode != 200) return null;
-      final data = jsonDecode(response.body) as Map<String, dynamic>;
-      final attributes = (data['data'] as Map<String, dynamic>?)?['attributes'];
-      final rate = attributes is Map ? attributes['rate'] : null;
-      return double.tryParse(rate?.toString() ?? '');
-    }, context: {'from': from, 'to': to, 'date': date});
+      final body = jsonDecode(response.body) as Map<String, dynamic>;
+      // Newest first.
+      for (final item in body['data'] as List? ?? const []) {
+        final attributes = (item as Map)['attributes'] as Map;
+        final storedOn = parseFireflyDate(attributes['date']);
+        final rate = double.tryParse(attributes['rate']?.toString() ?? '');
+        if (storedOn == null || storedOn.isAfter(day)) continue;
+        if (rate == null || rate <= 0) continue;
+        return attributes['from_currency_code'] == from ? rate : 1 / rate;
+      }
+      final pagination = (body['meta'] as Map?)?['pagination'] as Map?;
+      totalPages = pagination?['total_pages'] as int? ?? 1;
+      page++;
+    } while (page <= totalPages);
+    return null;
   }
 
   @override

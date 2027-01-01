@@ -29,23 +29,42 @@ class PayeeStats {
   double get average => count == 0 ? 0 : total / count;
 
   /// Stats for every payee name in one pass over [transactions], so a long
-  /// list does not rescan the ledger once per card.
+  /// list does not rescan the ledger once per card. [rates] adds up in the
+  /// primary currency; the recent payments stay as the ledger has them.
   static Map<String, PayeeStats> byPayee(
-    Iterable<Transaction> transactions, {
+    List<Transaction> transactions, {
+    PrimaryRates? rates,
     int recentCount = 5,
     DateTime? now,
   }) {
     final today = now ?? DateTime.now();
+    final legs = _legsByPayee(transactions);
+    final valued = rates == null
+        ? legs
+        : _legsByPayee(rates.transactions(transactions));
+    return {
+      for (final MapEntry(key: name, value: paid) in legs.entries)
+        name: _of(
+          paid,
+          valued[name] ?? const [],
+          rates?.primary.symbol ?? paid.first.currencySymbol,
+          recentCount,
+          today,
+        ),
+    };
+  }
+
+  static Map<String, List<Transaction>> _legsByPayee(
+    List<Transaction> transactions,
+  ) {
     final legs = <String, List<Transaction>>{};
     for (final t in transactions) {
-      for (final leg in t.isSplitGroup ? t.splits : [t]) {
+      for (final leg in t.resolvedSplits()) {
         if (leg.type != 'withdrawal' || leg.destinationName.isEmpty) continue;
         legs.putIfAbsent(leg.destinationName, () => []).add(leg);
       }
     }
-    return {
-      for (final e in legs.entries) e.key: _of(e.value, recentCount, today),
-    };
+    return legs;
   }
 
   /// Sums [legs] into the 12 calendar months ending at [now]'s month, oldest
@@ -59,12 +78,18 @@ class PayeeStats {
     return months;
   }
 
-  static PayeeStats _of(List<Transaction> legs, int recentCount, DateTime now) {
+  /// Counted and listed from [legs], added up from [valued].
+  static PayeeStats _of(
+    List<Transaction> legs,
+    List<Transaction> valued,
+    String symbol,
+    int recentCount,
+    DateTime now,
+  ) {
     final sorted = [...legs]..sort((a, b) => b.date.compareTo(a.date));
     final perCategory = <String, int>{};
-    var total = 0.0;
+    final total = valued.fold(0.0, (sum, t) => sum + t.amount);
     for (final t in sorted) {
-      total += t.amount;
       if (t.categoryName.isNotEmpty) {
         perCategory[t.categoryName] = (perCategory[t.categoryName] ?? 0) + 1;
       }
@@ -85,9 +110,9 @@ class PayeeStats {
       count: sorted.length,
       lastPaid: sorted.first.date,
       usualCategory: usual,
-      currencySymbol: sorted.first.currencySymbol,
+      currencySymbol: symbol,
       recent: sorted.take(recentCount).toList(),
-      monthly: monthlyTotals(sorted, now),
+      monthly: monthlyTotals(valued, now),
     );
   }
 }

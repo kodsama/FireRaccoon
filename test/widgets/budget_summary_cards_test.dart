@@ -13,7 +13,7 @@ BudgetSummary _summary({
   required DateRangeBounds range,
   required DateTime now,
 }) => summarizeBudgets(
-  metrics: [BudgetPeriodMetrics(spent: 100, periodLimit: 300)],
+  metrics: [(BudgetPeriodMetrics(spent: 100, periodLimit: 300), 1)],
   range: range,
   now: now,
 );

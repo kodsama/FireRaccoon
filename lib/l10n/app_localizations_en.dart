@@ -7330,4 +7330,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String moreTransactions(int count) {
     return '…and $count more';
   }
+
+  @override
+  String totalsLeaveOut(String currencies) {
+    return 'Not counted in the totals: $currencies. Firefly III has no exchange rate for that money.';
+  }
 }

@@ -8,17 +8,23 @@ double transactionTotalAmount(Transaction transaction) {
   );
 }
 
+/// What Firefly calls the accounts that are owed on.
+const _loanTypes = {'Loan', 'Debt', 'Mortgage'};
+
 /// What the receiving account actually got.
 ///
 /// Firefly states `amount` in the source account's currency and `foreignAmount`
 /// in the destination's, except for a deposit. That one it states in the
 /// currency of the account the money arrives on, and the foreign amount is what
-/// the payer sent. Reading a cross-currency transfer from the receiving
+/// the payer sent, unless the payer is a loan: then it goes back to the first
+/// rule. Reading a cross-currency transfer from the receiving
 /// side with `amount` reported the sender's number against the receiver's
 /// symbol, so the figure was wrong by whatever the rate happened to be. The
 /// sign still follows `amount`, which is what says which way the money went.
 double _destinationMagnitude(Transaction split) {
-  if (split.type == 'deposit') return split.amount.abs();
+  if (split.type == 'deposit' && !_loanTypes.contains(split.sourceType)) {
+    return split.amount.abs();
+  }
   final foreign = split.foreignAmount;
   if (foreign != null && foreign != 0) return foreign.abs();
   return split.amount.abs();

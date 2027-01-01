@@ -6629,7 +6629,15 @@ List<McpTool> buildTools({
         final api = service();
         final accounts = await api.getAccounts();
         final transactions = await api.getTransactions();
-        final currentBalance = computeNetWorth(accounts);
+        final rates = await loadPrimaryRates(
+          api,
+          primary: await api.getPrimaryCurrency(),
+          accounts: accounts,
+          transactions: transactions,
+          day: DateTime.now(),
+        );
+        final held = rates.accounts(accounts);
+        final currentBalance = computeNetWorth(held);
         final ProjectionType projectionType;
         try {
           projectionType = _projectionType(args['projection_type'] as String?);
@@ -6647,12 +6655,13 @@ List<McpTool> buildTools({
         );
         final result = ProjectionService.project(
           currentBalance: currentBalance,
-          transactions: transactions,
+          transactions: rates.transactions(transactions),
           params: params,
-          accounts: accounts,
+          accounts: held,
         );
         return {
           'ok': true,
+          ..._totalsJson(rates, accounts, transactions),
           'current_balance': currentBalance,
           'params': {
             'type': params.type.name,
@@ -6712,10 +6721,18 @@ List<McpTool> buildTools({
         final transactions = await api.getTransactions(
           start: comparison?.start ?? range.start ?? kFireflyLedgerStart,
         );
-        final label = (args['period_label'] as String?) ?? period.name;
-        final kpis = computeDashboardKpis(
+        final rates = await loadPrimaryRates(
+          api,
+          primary: currency,
           accounts: accounts,
           transactions: transactions,
+          day: DateTime.now(),
+        );
+        final flows = rates.transactions(transactions);
+        final label = (args['period_label'] as String?) ?? period.name;
+        final kpis = computeDashboardKpis(
+          accounts: rates.accounts(accounts),
+          transactions: flows,
           periodRange: range,
           comparisonRange: comparison,
           primaryCurrencySymbol: currency.symbol,
@@ -6750,7 +6767,7 @@ List<McpTool> buildTools({
             if (!getCategoryForAccount(account, kinds).keptOutOfSpending)
               account,
         ];
-        final weigh = accountWeight(accounts, primaryCode: currency.code);
+        final weigh = accountWeight(accounts, rates: rates);
         final balance = spendableBalance(
           everyday: everyday,
           jars: await api.getPiggyBanks(),
@@ -6768,11 +6785,12 @@ List<McpTool> buildTools({
             weigh,
           ),
           reference: now,
-          pace: spendingPaceFrom(transactions, reference: now),
+          pace: spendingPaceFrom(flows, reference: now),
         );
         return {
           'ok': true,
           'period': period.name,
+          ..._totalsJson(rates, accounts, transactions),
           'kpis': {
             'total_balance': kpis.totalBalance,
             'period_income': kpis.periodIncome,
@@ -6921,13 +6939,21 @@ List<McpTool> buildTools({
         final api = service();
         final ledger = await api.getTransactions(start: kFireflyLedgerStart);
         final now = DateTime.now();
+        // Without a window Firefly says nothing about what was spent.
+        final budgets = await api.getBudgets(
+          start: DateTime(now.year, now.month),
+          end: DateTime(now.year, now.month + 1),
+        );
         final attention = dashboardAttention(
           transactions: ledger,
           piggyBanks: await api.getPiggyBanks(),
-          // Without a window Firefly says nothing about what was spent.
-          budgets: await api.getBudgets(
-            start: DateTime(now.year, now.month),
-            end: DateTime(now.year, now.month + 1),
+          budgets: budgets,
+          rates: await loadPrimaryRates(
+            api,
+            primary: await api.getPrimaryCurrency(),
+            accounts: const [],
+            codes: [for (final budget in budgets) ?budget.currencyCode],
+            day: now,
           ),
           reference: now,
           topUps: [
@@ -7003,6 +7029,18 @@ List<McpTool> buildTools({
         final tomorrow = DateTime(today.year, today.month, today.day + 1);
         final accounts = await api.getAccounts(types: const ['liability']);
 
+        // One budget over debts in several currencies is in the primary one.
+        final owing = debtPlanAccounts(accounts);
+        final rates =
+            {for (final account in owing) account.currencyCode}.length > 1
+            ? await loadPrimaryRates(
+                api,
+                primary: await api.getPrimaryCurrency(),
+                accounts: owing,
+                day: today,
+              )
+            : null;
+
         final rows = <Map<String, Object?>>[];
         final debtPlanDebts = <DebtPlanDebt>[];
         for (final account in accounts) {
@@ -7030,7 +7068,18 @@ List<McpTool> buildTools({
           final payoffPlan = hasRate
               ? steadyPayoff(stats.owed, debt.monthlyRate)
               : null;
-          if (debtPlanAccounts([account]).isNotEmpty) debtPlanDebts.add(debt);
+          if (debtPlanAccounts([account]).isNotEmpty) {
+            if (rates == null) {
+              debtPlanDebts.add(debt);
+            } else if (rates.accounts([account]) case [final valued]) {
+              debtPlanDebts.add(
+                debtPlanDebt(
+                  valued,
+                  usualPayment: usual * rates.rateOf(account.currencyCode)!,
+                ),
+              );
+            }
+          }
           rows.add({
             'id': account.id,
             'name': account.name,
@@ -7076,6 +7125,10 @@ List<McpTool> buildTools({
           'debt_free': plan == null
               ? null
               : {
+                  'currency': rates?.primary.code ?? owing.first.currencyCode,
+                  if (rates != null)
+                    'currencies_left_out': rates.uncounted(owing).toList()
+                      ..sort(),
                   'budget': plan.budget,
                   'suggested_budget': plan.suggestedBudget,
                   'recommended': plan.recommended?.name,
@@ -7139,17 +7192,26 @@ List<McpTool> buildTools({
           start: monthRange.start,
           end: monthRange.end,
         );
+        final rates = await loadPrimaryRates(
+          api,
+          primary: await api.getPrimaryCurrency(),
+          accounts: accounts,
+          transactions: transactions,
+          day: now,
+        );
         final review = monthReviewSummary(
           month: month,
           accounts: accounts,
           transactions: transactions,
           statementBalances: statementBalances,
           budgets: budgetOutcome(budgetMonthMetrics(budgetReads)),
+          rates: rates,
         );
         final budgets = review.budgets;
         return {
           'ok': true,
           'month': monthReviewKey(month),
+          ..._totalsJson(rates, accounts, transactions),
           'bank': {
             'state': review.bankState.name,
             'accounts': [
@@ -7202,6 +7264,21 @@ List<McpTool> buildTools({
   toolNames.addAll(tools.map((tool) => tool.name));
   return [for (final tool in tools) _guarded(tool, target)];
 }
+
+/// What the totals of an answer are in, and the currencies they leave out
+/// because Firefly holds no rate for them.
+Map<String, Object?> _totalsJson(
+  PrimaryRates rates,
+  List<Account> accounts,
+  List<Transaction> transactions,
+) => {
+  'totals_currency': rates.primary.code,
+  'currencies_left_out': currenciesWithoutValue(
+    rates,
+    accounts: accounts,
+    transactions: transactions,
+  ).toList()..sort(),
+};
 
 /// Wraps a tool so a missing or unreachable Firefly comes back as a described
 /// state instead of an exception.

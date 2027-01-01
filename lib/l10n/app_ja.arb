@@ -3938,5 +3938,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "totalsLeaveOut": "合計に含まれていません：{currencies}。Firefly IIIにこの通貨の為替レートがありません。"
 }

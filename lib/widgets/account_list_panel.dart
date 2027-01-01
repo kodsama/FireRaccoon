@@ -524,6 +524,7 @@ class _AccountEntityCardState extends ConsumerState<AccountEntityCard>
         loadError: loadError,
         emptyLabel: widget.emptyTransactionsLabel,
         filterAccount: acc.name,
+        currencySymbol: acc.currencySymbol,
         onTransactionMutated: loadTransactions,
         onTransactionPatched: patchTransaction,
         headerWidget: _accountPanelHeader(
@@ -817,6 +818,7 @@ class _AccountEntityCompactRowState
         loadError: loadError,
         emptyLabel: widget.emptyTransactionsLabel,
         filterAccount: acc.name,
+        currencySymbol: acc.currencySymbol,
         onTransactionMutated: loadTransactions,
         onTransactionPatched: patchTransaction,
         headerWidget: _accountPanelHeader(
@@ -1171,6 +1173,7 @@ class _AccountEntityTightRowState extends ConsumerState<AccountEntityTightRow>
         loadError: loadError,
         emptyLabel: widget.emptyTransactionsLabel,
         filterAccount: acc.name,
+        currencySymbol: acc.currencySymbol,
         onTransactionMutated: loadTransactions,
         onTransactionPatched: patchTransaction,
         headerWidget: _accountPanelHeader(

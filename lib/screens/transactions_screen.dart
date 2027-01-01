@@ -11,6 +11,7 @@ import '../l10n/l10n_extensions.dart';
 import '../utils/app_feedback.dart';
 import '../utils/locale_formatting.dart';
 import '../theme/app_theme.dart';
+import '../providers/primary_rates_provider.dart';
 import '../providers/data_providers.dart';
 import '../providers/people_providers.dart';
 import '../providers/selected_period_provider.dart';
@@ -172,7 +173,9 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
     ReconciledFilter reconciledFilter = ReconciledFilter.all,
     Set<TransactionField> missingFields = const {},
     String? sumAccount,
+    String? sumSymbol,
   }) {
+    final rates = ref.watch(primaryRatesProvider);
     final cached = _cachedGroups[reconciledFilter];
     // Rows, not the list: the person, category and search filters hand over a
     // new list of the same rows on every build.
@@ -183,6 +186,8 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
         cached.isRaccoon == isRaccoon &&
         _sameFieldSet(cached.missingFields, missingFields) &&
         cached.sumAccount == sumAccount &&
+        cached.sumSymbol == sumSymbol &&
+        identical(cached.rates, rates) &&
         identical(cached.format, format) &&
         identical(cached.l10n, l10n) &&
         _sameStringSet(cached.activeAccountFilters, activeAccountFilters)) {
@@ -200,6 +205,8 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
       reconciledFilter: reconciledFilter,
       missingFields: missingFields,
       sumAccount: sumAccount,
+      sumSymbol: sumSymbol,
+      rates: rates,
     );
     _cachedGroups[reconciledFilter] = _CachedTransactionListGroups(
       allTransactions: allTransactions,
@@ -209,6 +216,8 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
       isRaccoon: isRaccoon,
       missingFields: missingFields,
       sumAccount: sumAccount,
+      sumSymbol: sumSymbol,
+      rates: rates,
       format: format,
       l10n: l10n,
       groups: groups,
@@ -756,6 +765,14 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
       ];
     }
     final activeAccountFilters = filterAccounts.toSet();
+    final account = accountsAsync?.value
+        ?.where((a) => a.name == filterAccount)
+        .firstOrNull;
+    // Money in and out of one's own account is in its currency on every row. A
+    // payee has none: each payment is in that of the account it came from.
+    final ownAccount = account?.type == 'asset' || account?.type == 'liability'
+        ? account
+        : null;
     final listGroups = _computeTransactionListGroups(
       allTransactions,
       activeAccountFilters: activeAccountFilters,
@@ -769,31 +786,37 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
       // Sums are signed from the filtered account's perspective so incoming
       // transfers count positive.
       sumAccount: filterAccount,
+      sumSymbol: ownAccount?.currencySymbol,
     );
     final filteredTxs = listGroups.filteredTransactions;
 
+    final rates = ref.watch(primaryRatesProvider);
+    ({List<Transaction> transactions, String symbol}) addable(
+      List<Transaction> rows,
+    ) => rates == null || ownAccount != null
+        ? (
+            transactions: rows,
+            symbol:
+                ownAccount?.currencySymbol ??
+                rows.firstOrNull?.currencySymbol ??
+                currencyAsync?.value?.symbol ??
+                '',
+          )
+        : rates.addable(rows);
+    final counted = addable(filteredTxs);
+    final currencySymbol = counted.symbol;
     double? balance;
     double? reportedBalance;
-    String? currencySymbol = currencyAsync?.value?.symbol ?? '';
-    if (filterAccount != null) {
-      final accs = accountsAsync?.value ?? [];
-      final acc = accs.where((a) => a.name == filterAccount).firstOrNull;
-      if (acc != null) {
-        currencySymbol = acc.currencySymbol;
-        if (acc.type == 'asset' || acc.type == 'liability') {
-          reportedBalance = acc.currentBalance;
-          balance = accountBalanceExcludingFuture(
-            reportedBalance: acc.currentBalance,
-            accountName: filterAccount,
-            transactions: filteredTxs,
-          );
-        } else {
-          balance = _sumNonFutureTransactionBalance(filteredTxs);
-        }
-      } else if (filteredTxs.isNotEmpty) {
-        currencySymbol = filteredTxs.first.currencySymbol;
-        balance = _sumNonFutureTransactionBalance(filteredTxs);
-      }
+    if (ownAccount != null) {
+      reportedBalance = ownAccount.currentBalance;
+      balance = accountBalanceExcludingFuture(
+        reportedBalance: ownAccount.currentBalance,
+        accountName: ownAccount.name,
+        transactions: filteredTxs,
+      );
+    } else if (filterAccount != null &&
+        (account != null || filteredTxs.isNotEmpty)) {
+      balance = _sumNonFutureTransactionBalance(counted.transactions);
     }
 
     _syncBalanceCheckSelection(filteredTxs);
@@ -829,6 +852,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
             isRaccoon: fun.isRaccoon,
             reconciledFilter: ReconciledFilter.all,
             sumAccount: filterAccount,
+            sumSymbol: ownAccount?.currencySymbol,
           ).filteredTransactions;
 
     final balanceCheckSelection = _balanceCheckSelection(
@@ -1132,8 +1156,10 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
       sliver: SliverToBoxAdapter(child: child),
     );
 
-    final tally = tallyMoneyInOut(filteredTxs, accountName: filterAccount);
-    final tallyCurrency = currencySymbol;
+    final tally = tallyMoneyInOut(
+      counted.transactions,
+      accountName: filterAccount,
+    );
 
     String filterLocation({
       required ReconciledFilter reconciled,
@@ -1344,13 +1370,13 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
           boxSliver(
             TransactionTallyRow(
               inLabel: l10n.income,
-              inValue: format.formatMoney(tally.moneyIn, tallyCurrency),
+              inValue: format.formatMoney(tally.moneyIn, currencySymbol),
               inNote: l10n.tallyPaymentCount(tally.inCount),
               outLabel: l10n.expenseLabel,
-              outValue: format.formatMoney(tally.moneyOut, tallyCurrency),
+              outValue: format.formatMoney(tally.moneyOut, currencySymbol),
               outNote: l10n.tallyPaymentCount(tally.outCount),
               jarsLabel: l10n.tallyIntoJars,
-              jarsValue: format.formatMoney(tally.movedToJars, tallyCurrency),
+              jarsValue: format.formatMoney(tally.movedToJars, currencySymbol),
               jarsNote: l10n.tallyJarMoveCount(tally.jarCount),
             ),
           ),
@@ -1550,8 +1576,9 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
                 builder: (context) {
                   final futureShown =
                       futureExpanded || listGroups.groups.isEmpty;
+                  final future = addable(futureTxs);
                   final futureSum = sumTransactionAmounts(
-                    futureTxs,
+                    future.transactions,
                     accountName: filterAccount,
                   );
                   return SliverPadding(
@@ -1579,7 +1606,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
                                       ),
                                       trailingLabel: format.formatSignedMoney(
                                         futureSum,
-                                        futureTxs.first.currencySymbol,
+                                        future.symbol,
                                       ),
                                       trailingColor: futureSum >= 0
                                           ? colors.success
@@ -1711,6 +1738,8 @@ class _CachedTransactionListGroups {
   final bool isRaccoon;
   final Set<TransactionField> missingFields;
   final String? sumAccount;
+  final String? sumSymbol;
+  final PrimaryRates? rates;
   final LocaleFormatting format;
   final AppLocalizations l10n;
   final TransactionListGroups groups;
@@ -1723,6 +1752,8 @@ class _CachedTransactionListGroups {
     required this.isRaccoon,
     required this.missingFields,
     required this.sumAccount,
+    required this.sumSymbol,
+    required this.rates,
     required this.format,
     required this.l10n,
     required this.groups,

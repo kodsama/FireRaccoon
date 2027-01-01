@@ -58,6 +58,7 @@ export 'utils/account_category.dart';
 export 'utils/date_range.dart';
 export 'utils/fiat_currency.dart';
 export 'utils/currency_effect.dart';
+export 'utils/primary_rates.dart';
 export 'utils/transaction_completeness.dart';
 export 'utils/stats_intervals.dart';
 export 'utils/transaction_filters.dart';

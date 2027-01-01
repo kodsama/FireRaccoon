@@ -5365,5 +5365,13 @@
         "type": "int"
       }
     }
+  },
+  "totalsLeaveOut": "Not counted in the totals: {currencies}. Firefly III has no exchange rate for that money.",
+  "@totalsLeaveOut": {
+    "placeholders": {
+      "currencies": {
+        "type": "String"
+      }
+    }
   }
 }

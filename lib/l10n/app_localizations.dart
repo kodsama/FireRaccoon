@@ -12303,6 +12303,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'…and {count} more'**
   String moreTransactions(int count);
+
+  /// No description provided for @totalsLeaveOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted in the totals: {currencies}. Firefly III has no exchange rate for that money.'**
+  String totalsLeaveOut(String currencies);
 }
 
 class _AppLocalizationsDelegate

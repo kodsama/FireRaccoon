@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../l10n/l10n_extensions.dart';
 import '../router/route_query.dart';
+import '../providers/primary_rates_provider.dart';
 import '../providers/data_providers.dart';
 import '../providers/undo_history_provider.dart';
 import '../providers/theme_provider.dart';
@@ -204,6 +205,7 @@ class _CombinedListState extends ConsumerState<_CombinedList> {
         children: [
           SubscriptionSummary(
             bills: bills,
+            rates: ref.watch(primaryRatesProvider),
             format: ref.watch(localeFormattingProvider),
             now: DateTime.now(),
           ),

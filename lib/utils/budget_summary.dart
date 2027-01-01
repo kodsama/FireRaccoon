@@ -19,18 +19,20 @@ class BudgetSummary {
   });
 }
 
-/// Sums the budgets of one period. Per-day is spread over the days the
+/// Sums the budgets of one period, each with what its currency is worth in the
+/// primary one; a budget in a currency with no known rate is left out. Per-day is spread over the days the
 /// engine's pace counts as left, so it agrees with the bars below.
 BudgetSummary summarizeBudgets({
-  required Iterable<BudgetPeriodMetrics> metrics,
+  required Iterable<(BudgetPeriodMetrics, double?)> metrics,
   required DateRangeBounds range,
   required DateTime now,
 }) {
   var spent = 0.0;
   var limit = 0.0;
-  for (final m in metrics) {
-    spent += m.spent;
-    limit += m.periodLimit;
+  for (final (m, rate) in metrics) {
+    if (rate == null) continue;
+    spent += m.spent * rate;
+    limit += m.periodLimit * rate;
   }
   final pace = budgetPace(spent: spent, limit: limit, range: range, now: now);
   final daysLeft = pace.daysLeft;

@@ -4,6 +4,7 @@ import '../models/transaction.dart';
 import 'balance_check.dart';
 import 'budget_period.dart';
 import 'dashboard_stats.dart';
+import 'primary_rates.dart';
 import 'transaction_completeness.dart';
 import 'transaction_splits.dart';
 
@@ -175,11 +176,15 @@ Map<String, double> balancesAtMonthEnd(
 double netWorthChangeInMonth(
   List<Account> accounts,
   List<Transaction> transactions,
-  DateTime month,
-) {
-  double worthAt(DateTime day) =>
-      computeNetWorthBreakdown(accountsAsOf(accounts, transactions, day))
-          .netWorth;
+  DateTime month, {
+  PrimaryRates? rates,
+}) {
+  double worthAt(DateTime day) {
+    // Wound back in each account's own currency, and only then added up.
+    final held = accountsAsOf(accounts, transactions, day);
+    return computeNetWorthBreakdown(rates?.accounts(held) ?? held).netWorth;
+  }
+
   return worthAt(_nextMonthStart(month)) - worthAt(_monthStart(month));
 }
 
@@ -271,12 +276,14 @@ class MonthReviewSummary {
 /// The month review for [month] over [accounts] (the accounts the person owns)
 /// and [transactions] from [monthReviewWindowStart]. [statementBalances] is the
 /// text typed per account id; [budgets] is null while they are still loading.
+/// [rates] puts what is added up or compared in the primary currency.
 MonthReviewSummary monthReviewSummary({
   required DateTime month,
   required List<Account> accounts,
   required List<Transaction> transactions,
   required Map<String, String> statementBalances,
   required BudgetOutcome? budgets,
+  PrimaryRates? rates,
 }) {
   final endBalances = balancesAtMonthEnd(accounts, transactions, month);
   final bank = <BankCheck>[];
@@ -293,12 +300,20 @@ MonthReviewSummary monthReviewSummary({
       ),
     );
   }
-  final netWorthChange = netWorthChangeInMonth(accounts, transactions, month);
+  final netWorthChange = netWorthChangeInMonth(
+    accounts,
+    transactions,
+    month,
+    rates: rates,
+  );
   return MonthReviewSummary(
     bank: bank,
     bankState: bankMatchStatus(bank.map((c) => c.result)),
     uncategorised: uncategorisedInMonth(transactions, month),
-    unusual: unusualSpending(transactions, month),
+    unusual: unusualSpending(
+      rates?.transactions(transactions) ?? transactions,
+      month,
+    ),
     budgets: budgets,
     budgetsState: budgets == null
         ? ReviewStatus.pending

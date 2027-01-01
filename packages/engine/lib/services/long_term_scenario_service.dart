@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import '../models/account.dart';
 import '../models/account_prognosis.dart';
 import '../models/long_term_scenario.dart';
+import '../utils/primary_rates.dart';
 
 /// The baseline plans an existing loan over this many months from today.
 /// Firefly keeps no payment schedule, so the payoff planner uses the same
@@ -64,7 +65,10 @@ class ScenarioBaseline {
     required List<Account> accounts,
     required Set<String> mainAccountIds,
     required DateTime reference,
+    AccountWeight? weigh,
   }) {
+    double weightOf(AccountPrognosis p) =>
+        weigh == null ? 1 : weigh(p.accountId) ?? 0;
     final dates = [
       for (var m = 0; m <= scenarioMaxMonths; m++) _pointDate(reference, m),
     ];
@@ -76,11 +80,14 @@ class ScenarioBaseline {
       reference: reference,
       netWorth: [
         for (final date in dates)
-          _sum(prognosis.accounts, (p) => p.snapshotOn(date).expected),
+          _sum(
+            prognosis.accounts,
+            (p) => p.snapshotOn(date).expected * weightOf(p),
+          ),
       ],
       mainAccounts: [
         for (final date in dates)
-          _sum(mainPrognoses, (p) => p.snapshotOn(date).expected),
+          _sum(mainPrognoses, (p) => p.snapshotOn(date).expected * weightOf(p)),
       ],
       loans: {
         for (final account in accounts)

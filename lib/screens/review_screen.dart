@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/l10n_extensions.dart';
+import '../providers/primary_rates_provider.dart';
 import '../providers/budget_period_providers.dart';
 import '../providers/data_providers.dart';
 import '../providers/month_review_provider.dart';
@@ -140,6 +141,7 @@ class _ReviewBodyState extends ConsumerState<_ReviewBody> {
     final currency = ref.watch(primaryCurrencyProvider).value?.symbol ?? '';
     final transactions = ref.watch(monthReviewTransactionsProvider(month));
     final accounts = ref.watch(ownedAccountsProvider);
+    final rates = ref.watch(primaryRatesProvider);
     final budgetMetrics = ref.watch(
       budgetPeriodMetricsProvider(_monthSelection(month)),
     );
@@ -159,6 +161,7 @@ class _ReviewBodyState extends ConsumerState<_ReviewBody> {
             accounts: accounts,
             transactions: transactions,
             statementBalances: _entered,
+            rates: rates,
             budgets: budgetMetrics.value == null
                 ? null
                 : budgetOutcome(budgetMetrics.value!.values),
@@ -186,7 +189,7 @@ class _ReviewBodyState extends ConsumerState<_ReviewBody> {
         ),
         const SizedBox(height: 12),
         MonthRecapCard(
-          transactions: transactions,
+          transactions: rates?.transactions(transactions) ?? transactions,
           month: month,
           currency: currency,
           format: format,

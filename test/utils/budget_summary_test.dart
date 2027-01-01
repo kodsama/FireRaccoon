@@ -8,8 +8,11 @@ void main() {
     end: DateTime(2027, 1, 1),
   );
 
-  BudgetPeriodMetrics budget(double spent, double limit) =>
-      BudgetPeriodMetrics(spent: spent, periodLimit: limit);
+  (BudgetPeriodMetrics, double?) budget(
+    double spent,
+    double limit, {
+    double? rate = 1,
+  }) => (BudgetPeriodMetrics(spent: spent, periodLimit: limit), rate);
 
   test('sums spent and limit over every budget', () {
     final summary = summarizeBudgets(
@@ -20,6 +23,21 @@ void main() {
 
     expect(summary.spent, 150);
     expect(summary.limit, 500);
+  });
+
+  test('adds up at each budget\'s rate, without the ones that have none', () {
+    final summary = summarizeBudgets(
+      metrics: [
+        budget(100, 300),
+        budget(5, 20, rate: 11),
+        budget(900, 900, rate: null),
+      ],
+      range: december,
+      now: DateTime(2026, 12, 1, 9),
+    );
+
+    expect(summary.spent, 155);
+    expect(summary.limit, 520);
   });
 
   test('spreads what is left over the days still to come, today included', () {

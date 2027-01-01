@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/l10n_extensions.dart';
+import '../providers/primary_rates_provider.dart';
 import '../providers/data_providers.dart';
 import '../theme/app_theme.dart';
 import '../utils/locale_formatting.dart';
@@ -34,9 +35,16 @@ class _DebtFreePlanCardState extends ConsumerState<DebtFreePlanCard> {
 
   @override
   Widget build(BuildContext context) {
-    final open = debtPlanAccounts(widget.accounts);
+    final rates = ref.watch(primaryRatesProvider);
+    final owing = debtPlanAccounts(widget.accounts);
+    // One budget over debts in several currencies is in the primary one.
+    final convert =
+        rates != null &&
+        {for (final account in owing) account.currencyCode}.length > 1;
+    final open = convert ? rates.accounts(owing) : owing;
     if (open.isEmpty) return const SizedBox.shrink();
 
+    final codes = {for (final a in owing) a.id: a.currencyCode};
     final usual = {
       for (final a in open) a.id: ref.watch(usualMonthlyPaymentProvider(a.id)),
     };
@@ -48,7 +56,12 @@ class _DebtFreePlanCardState extends ConsumerState<DebtFreePlanCard> {
     final plan = debtFreeOverview(
       debts: [
         for (final a in open)
-          debtPlanDebt(a, usualPayment: usual[a.id]?.value ?? 0),
+          debtPlanDebt(
+            a,
+            usualPayment:
+                (usual[a.id]?.value ?? 0) *
+                (convert ? rates.rateOf(codes[a.id]) ?? 1 : 1),
+          ),
       ],
       budget: _budget,
     );
