@@ -737,10 +737,13 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 100));
 
       expect(
-        container.exists(paginatedTransactionsProvider(accountName)),
+        container.read(paginatedTransactionsProvider(accountName).exists),
         isFalse,
       );
-      expect(container.exists(paginatedTransactionsProvider(null)), isTrue);
+      expect(
+        container.read(paginatedTransactionsProvider(null).exists),
+        isTrue,
+      );
     },
   );
 

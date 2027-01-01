@@ -671,11 +671,13 @@ void main() {
       tester.element(find.byType(AppShell)),
     );
     expect(
-      container.exists(contextualSearchTermsProvider('/transactions')),
+      container.read(contextualSearchTermsProvider('/transactions').exists),
       isTrue,
     );
     expect(
-      container.exists(contextualSearchTermsProvider('/transactions?q=rent')),
+      container.read(
+        contextualSearchTermsProvider('/transactions?q=rent').exists,
+      ),
       isFalse,
     );
   });

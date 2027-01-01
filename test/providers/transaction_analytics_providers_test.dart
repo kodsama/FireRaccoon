@@ -307,8 +307,8 @@ void main() {
 
     await tester.pump(const Duration(minutes: 2));
     await tester.pump();
-    expect(container.exists(stats), isFalse);
-    expect(container.exists(filtered), isFalse);
-    expect(container.exists(scoped), isFalse);
+    expect(container.read(stats.exists), isFalse);
+    expect(container.read(filtered.exists), isFalse);
+    expect(container.read(scoped.exists), isFalse);
   });
 }
