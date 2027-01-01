@@ -7054,4 +7054,29 @@ class AppLocalizationsZh extends AppLocalizations {
   String moreTransactions(int count) {
     return '…还有 $count 笔';
   }
+
+  @override
+  String get columnHeaderHint => '拖动可移动。使用键盘时，左右键移动此列，按住 Shift 则调整宽度。';
+
+  @override
+  String get columnMoveLeft => '左移';
+
+  @override
+  String get columnMoveRight => '右移';
+
+  @override
+  String get columnWiden => '加宽';
+
+  @override
+  String get columnNarrow => '变窄';
+
+  @override
+  String clipboardClearsSoon(int minutes) {
+    return '$minutes 分钟后从剪贴板清除。';
+  }
+
+  @override
+  String totalsLeaveOut(String currencies) {
+    return '未计入总额：$currencies。Firefly III 没有该货币的汇率。';
+  }
 }

@@ -6,6 +6,7 @@ import '../models/budget.dart';
 import '../models/transaction.dart';
 import '../services/recurrence_scheduler.dart';
 import 'date_range.dart';
+import 'primary_rates.dart';
 import 'transaction_filters.dart';
 import 'transaction_splits.dart';
 
@@ -694,16 +695,21 @@ class ProjectionOutlook {
 ///
 /// [prognosis] has to reach at least [days] ahead; past its own end each
 /// account answers with its last forecast day, so a shorter one flattens out
-/// rather than reporting a fall it knows nothing about.
+/// rather than reporting a fall it knows nothing about. [weigh] says what one
+/// unit in each account counts for, and leaves out the accounts it cannot value.
 ProjectionOutlook projectionOutlook(
   AccountPrognosisResult prognosis, {
   required DateTime reference,
   int days = 90,
+  AccountWeight? weigh,
 }) {
   final start = prognosisStartOfDay(reference);
-  final assets = prognosis.accounts
-      .where((account) => account.accountType == 'asset')
-      .toList();
+  final assets = [
+    for (final account in prognosis.accounts)
+      if (account.accountType == 'asset')
+        if (weigh == null ? 1.0 : weigh(account.accountId) case final weight?)
+          (account, weight),
+  ];
 
   final series = <double>[];
   var low = double.infinity;
@@ -713,8 +719,8 @@ ProjectionOutlook projectionOutlook(
   for (var offset = 0; offset <= days; offset++) {
     final day = DateTime(start.year, start.month, start.day + offset);
     var total = 0.0;
-    for (final account in assets) {
-      total += account.snapshotOn(day).expected;
+    for (final (account, weight) in assets) {
+      total += account.snapshotOn(day).expected * weight;
     }
     series.add(total);
     if (total < low) {
@@ -839,8 +845,12 @@ class BudgetHealth {
 /// Only budgets with an amount set are counted: one with nothing set has
 /// nothing to hold to. Firefly also runs weekly and yearly budgets, and this
 /// measures all of them against the calendar month, which is the period the
-/// dashboard itself is about.
-BudgetHealth budgetHealth(List<Budget> budgets, {required DateTime reference}) {
+/// dashboard itself is about. [rates] adds them up in the primary currency.
+BudgetHealth budgetHealth(
+  List<Budget> budgets, {
+  required DateTime reference,
+  PrimaryRates? rates,
+}) {
   final counted = budgets
       .where((budget) => budget.active && budget.autoBudgetAmount > 0)
       .toList();
@@ -850,8 +860,11 @@ BudgetHealth budgetHealth(List<Budget> budgets, {required DateTime reference}) {
   var within = 0;
   var over = 0;
   for (final budget in counted) {
-    spent += budget.spent;
-    budgeted += budget.autoBudgetAmount;
+    final rate = rates == null ? 1.0 : rates.rateOf(budget.currencyCode);
+    if (rate != null) {
+      spent += budget.spent * rate;
+      budgeted += budget.autoBudgetAmount * rate;
+    }
     if (budget.spent > budget.autoBudgetAmount) {
       over++;
     } else {

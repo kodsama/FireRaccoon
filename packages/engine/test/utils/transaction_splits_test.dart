@@ -510,6 +510,35 @@ void main() {
     });
   });
 
+  test('a payout from a loan in another currency counts what arrived', () {
+    // Firefly states this one deposit in the loan's currency.
+    final payout = Transaction.fromJson({
+      'id': '1',
+      'attributes': {
+        'transactions': [
+          {
+            'type': 'deposit',
+            'date': '2026-11-03T10:00:00+00:00',
+            'amount': '100.00',
+            'currency_code': 'EUR',
+            'foreign_amount': '1100.00',
+            'foreign_currency_code': 'SEK',
+            'source_id': '7',
+            'source_name': 'Loan',
+            'source_type': 'Mortgage',
+            'destination_id': '1',
+            'destination_name': 'Checking',
+          },
+        ],
+      },
+    });
+    expect(signedAmountForAccountById(payout, '1'), 1100);
+    expect(signedAmountForAccountById(payout, '7'), -100);
+    // Another payer is not a loan until Firefly says so.
+    expect(payout.copyWith(sourceId: '8').sourceType, isNull);
+    expect(payout.copyWith(description: 'x').sourceType, 'Mortgage');
+  });
+
   test('a deposit from abroad counts what arrived', () {
     final salary = _tx(
       type: 'deposit',

@@ -33,6 +33,10 @@ class TransactionsExpandedPanel extends ConsumerStatefulWidget {
   /// is now built here.
   final Object? loadError;
   final String? filterAccount;
+
+  /// The currency [filterAccount] is in, which a transfer into it from another
+  /// one is not listed in.
+  final String? currencySymbol;
   final List<PlannedOccurrence> plannedOccurrences;
   final Future<void> Function()? onTransactionMutated;
   final void Function(Transaction updated)? onTransactionPatched;
@@ -62,6 +66,7 @@ class TransactionsExpandedPanel extends ConsumerStatefulWidget {
     required this.emptyLabel,
     this.loadError,
     this.filterAccount,
+    this.currencySymbol,
     this.plannedOccurrences = const [],
     this.onTransactionMutated,
     this.onTransactionPatched,
@@ -225,7 +230,7 @@ class _TransactionsExpandedPanelState
             subtitle: fun.transactionsCount(rows.length),
             trailingLabel: format.formatSignedMoney(
               sum,
-              rows.first.currencySymbol,
+              widget.currencySymbol ?? rows.first.currencySymbol,
             ),
             expanded: _futureExpanded,
             onTap: () => setState(() => _futureExpanded = !_futureExpanded),

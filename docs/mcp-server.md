@@ -206,12 +206,12 @@ are described under [Importing a statement](#importing-a-statement).
 | `update_recurrence` | Change a recurring rule; omitted fields keep their stored value, `splits` restates every leg, and the answer names the rows written ahead from it | yes |
 | `delete_recurrence` | Delete a recurring rule; created transactions are kept unless `delete_future_transactions` says otherwise | yes |
 | `get_currencies` | List currencies and which are enabled |  |
-| `run_projection` | On-device balance forecast |  |
-| `get_dashboard_kpis` | Income, spending, and savings KPIs for a period, plus `safe_to_spend`: the per-day figure, the lower of the everyday money until the next dated income and what average income leaves after the fixed costs ahead, with `limit` (`untilIncome` or `incomeSupports`), `monthly_shortfall`, and `everyday_balance`: the asset accounts not kept as savings, investments or cards, less their jars, in the primary currency at the rate Firefly converts their balances with; an account Firefly gives no converted balance for is left out |  |
+| `run_projection` | On-device balance forecast, in the primary currency |  |
+| `get_dashboard_kpis` | Income, spending, and savings KPIs for a period, plus `safe_to_spend`: the per-day figure, the lower of the everyday money until the next dated income and what average income leaves after the fixed costs ahead, with `limit` (`untilIncome` or `incomeSupports`), `monthly_shortfall`, and `everyday_balance`: the asset accounts not kept as savings, investments or cards, less their jars. Totals are in the primary currency (`totals_currency`); `currencies_left_out` names money Firefly has no rate for |  |
 | `get_cash_forecast` | Each asset account that is not a card, day by day ahead (`days`, default 45): the dated movements the forecast expects, written future rows, recurrences and bills at what they last drew, and card paybacks, with the balance each leaves; the lowest point; and `top_up`, the amount and the day it is needed by to stay at or above `floor` |  |
 | `get_attention_items` | The uncategorised count across the whole ledger with the transaction ids behind it, the count in an optional `start_date`/`end_date` period, and the raccoon notes, a `top_up` note for each account the next 45 days take below zero |  |
-| `get_liabilities` | Each loan and card: owed, borrowed, paid back, progress and payoff, plus the debt-free plan on a monthly budget |  |
-| `get_month_review` | One month's review checklist: bank balances against typed statement balances, uncategorised and unusual spending, budgets, net worth |  |
+| `get_liabilities` | Each loan and card: owed, borrowed, paid back, progress and payoff, plus the debt-free plan on a monthly budget, in `debt_free.currency` |  |
+| `get_month_review` | One month's review checklist: bank balances against typed statement balances, uncategorised and unusual spending, budgets, net worth, added up in `totals_currency` |  |
 
 Call `get_capabilities` after connecting to discover the live tool list and
 schema versions. Its `identity` block names the person the presented key belongs
@@ -777,3 +777,4 @@ The MCP layer is a thin adapter; all business logic lives in `packages/engine`.
 - The secret is stored alongside its digest so its owner can read the key back instead of reissuing it, which means a stolen `DATA_DIR` or keychain entry does yield working keys. That is the same exposure the Firefly PAT already carries in the same store, and an agent key grants strictly less than the PAT does. Revoke the keys if either is lost.
 - Check a key's last-used stamp in Settings before assuming an unused key is safe to keep.
 - Do not expose the MCP port to untrusted networks.
+- An agent key is a credential of its own. It keeps working while the app shows its login page or is locked, as it does on a server nobody is signed in to, so that an agent can work unattended. Revoke the key to stop it.

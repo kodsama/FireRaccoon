@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 import '../l10n/l10n_extensions.dart';
+import '../providers/primary_rates_provider.dart';
 import '../providers/data_providers.dart';
 import '../providers/theme_provider.dart';
 import '../providers/view_mode_provider.dart';
@@ -265,15 +266,22 @@ class _CategoryMasterState extends ConsumerState<_CategoryMaster> {
   String? _selectedName;
 
   List<Transaction>? _summed;
+  PrimaryRates? _summedAt;
   DateTime? _summedOn;
   late Map<String, CategoryFlow> _flows;
 
   /// Kept between builds: each letter typed in the search rebuilds this, and
   /// adding up a year of transactions takes longer than the typing.
-  Map<String, CategoryFlow> _flowsOn(DateTime day) {
-    if (!identical(_summed, widget.transactions) || _summedOn != day) {
-      _flows = categoryFlowsFor(widget.transactions, day);
+  Map<String, CategoryFlow> _flowsOn(DateTime day, PrimaryRates? rates) {
+    if (!identical(_summed, widget.transactions) ||
+        !identical(_summedAt, rates) ||
+        _summedOn != day) {
+      _flows = categoryFlowsFor(
+        rates?.transactions(widget.transactions) ?? widget.transactions,
+        day,
+      );
       _summed = widget.transactions;
+      _summedAt = rates;
       _summedOn = day;
     }
     return _flows;
@@ -285,7 +293,8 @@ class _CategoryMasterState extends ConsumerState<_CategoryMaster> {
     final roomy = ref.watch(viewModeProvider) == ViewMode.standard;
     final wide = roomy && width >= kCategoriesSidePanelBreakpoint;
     final now = clock.now();
-    final flows = _flowsOn(DateTime(now.year, now.month, now.day));
+    final rates = ref.watch(primaryRatesProvider);
+    final flows = _flowsOn(DateTime(now.year, now.month, now.day), rates);
     final table = CategoryTable(
       categories: widget.categories,
       flows: flows,
@@ -322,6 +331,7 @@ class _CategoryMasterState extends ConsumerState<_CategoryMaster> {
                   selected.name,
                   transactions: widget.transactions,
                   now: now,
+                  rates: rates,
                 ),
                 currencySymbol: widget.currencySymbol,
               ),

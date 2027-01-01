@@ -7330,4 +7330,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String moreTransactions(int count) {
     return '…and $count more';
   }
+
+  @override
+  String get columnHeaderHint =>
+      'Drag to move. On the keyboard, Left and Right move it, and with Shift they resize it.';
+
+  @override
+  String get columnMoveLeft => 'Move left';
+
+  @override
+  String get columnMoveRight => 'Move right';
+
+  @override
+  String get columnWiden => 'Make wider';
+
+  @override
+  String get columnNarrow => 'Make narrower';
+
+  @override
+  String clipboardClearsSoon(int minutes) {
+    return 'Cleared from the clipboard in $minutes minutes.';
+  }
+
+  @override
+  String totalsLeaveOut(String currencies) {
+    return 'Not counted in the totals: $currencies. Firefly III has no exchange rate for that money.';
+  }
 }

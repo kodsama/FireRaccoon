@@ -32,7 +32,8 @@ void main() {
         child: const WealthScreen(),
         prefsValues: const {
           'isRaccoonMode': false,
-          'defaultDashboardPeriod': 'thisYear',
+          // Not this year: in January that is one month.
+          'defaultDashboardPeriod': 'last2Years',
         },
       ),
     );

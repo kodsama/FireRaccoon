@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'data_providers.dart';
 import 'main_accounts_provider.dart';
 import 'people_providers.dart';
+import 'primary_rates_provider.dart';
 import 'prognosis_settings_provider.dart';
 import 'theme_provider.dart';
 
@@ -90,7 +91,8 @@ final longTermBaselineProvider = Provider<ScenarioBaseline>((ref) {
   );
   return ScenarioBaseline.fromPrognosis(
     prognosis: prognosis,
-    accounts: accounts,
+    accounts: accountsForTotals(ref, accounts),
+    weigh: ref.watch(currencyWeightProvider),
     mainAccountIds: {
       for (final account in ref.watch(mainAccountsProvider)) account.id,
     },

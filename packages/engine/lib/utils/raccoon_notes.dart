@@ -4,6 +4,7 @@ import '../models/transaction.dart';
 import 'cash_forecast.dart';
 import 'dashboard_stats.dart';
 import 'date_range.dart';
+import 'primary_rates.dart';
 import 'transaction_completeness.dart';
 
 /// A note the raccoon leaves on the dashboard. It carries the figures behind
@@ -118,6 +119,7 @@ DashboardAttention dashboardAttention({
   required DateTime reference,
   DateRangeBounds? period,
   List<TopUpNeed> topUps = const [],
+  PrimaryRates? rates,
 }) {
   final uncategorised = uncategorisedTransactions(transactions);
   return DashboardAttention(
@@ -126,7 +128,7 @@ DashboardAttention dashboardAttention({
       uncategorisedCount: uncategorised.length,
       uncategorisedInPeriod: uncategorisedWithin(uncategorised, period),
       piggyBanks: piggyBanks,
-      budgets: budgetHealth(budgets, reference: reference),
+      budgets: budgetHealth(budgets, reference: reference, rates: rates),
       topUps: topUps,
     ),
   );

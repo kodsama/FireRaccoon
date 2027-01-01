@@ -14,13 +14,14 @@ Bill bill(
   int skip = 0,
   bool active = true,
   DateTime? endDate,
+  String code = 'EUR',
 }) => Bill(
   id: name,
   name: name,
   amountMin: amount,
   amountMax: amount,
   amountAvg: amount,
-  currencyCode: 'EUR',
+  currencyCode: code,
   currencySymbol: '€',
   date: date,
   endDate: endDate,
@@ -114,7 +115,12 @@ void main() {
   });
 
   group('SubscriptionSummary', () {
-    Future<void> pump(WidgetTester tester, Size size, List<Bill> bills) async {
+    Future<void> pump(
+      WidgetTester tester,
+      Size size,
+      List<Bill> bills, {
+      PrimaryRates? rates,
+    }) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
@@ -124,6 +130,7 @@ void main() {
             body: SingleChildScrollView(
               child: SubscriptionSummary(
                 bills: bills,
+                rates: rates,
                 format: LocaleFormatting(const Locale('en')),
                 now: DateTime(2026, 12, 4),
               ),
@@ -159,6 +166,28 @@ void main() {
       // Rent on the 1st; the yearly bill is due in January, so one dot only.
       expect(find.byKey(const ValueKey('subs-dot-1')), findsOneWidget);
       expect(find.byKey(const ValueKey('subs-dot-15')), findsNothing);
+    });
+
+    testWidgets('adds up two currencies in the primary one', (tester) async {
+      await pump(
+        tester,
+        const Size(1440, 1000),
+        [
+          bill('Rent', 1200, DateTime(2026, 1, 1)),
+          bill('Gym', 300, DateTime(2026, 1, 5), code: 'SEK'),
+          bill('Visa', 90000, DateTime(2026, 1, 5), code: 'VND'),
+        ],
+        rates: PrimaryRates(
+          const FireflyCurrency(
+            id: '1',
+            code: 'EUR',
+            name: 'Euro',
+            symbol: '€',
+          ),
+          lookedUp: const {'SEK': 0.1},
+        ),
+      );
+      expect(find.textContaining('1,230'), findsOneWidget);
     });
 
     testWidgets('lays out without overflow on a phone', (tester) async {

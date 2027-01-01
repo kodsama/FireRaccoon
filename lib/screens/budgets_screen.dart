@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 import '../theme/app_theme.dart';
+import '../providers/primary_rates_provider.dart';
 import '../providers/budget_period_providers.dart';
 import '../providers/budget_year_providers.dart';
 import '../providers/data_providers.dart';
@@ -63,6 +64,7 @@ class BudgetsScreen extends ConsumerWidget {
               .where((b) => b.matchesSearch(searchQuery))
               .toList();
           final metrics = metricsAsync.value;
+          final rates = ref.watch(primaryRatesProvider);
           final header = EntityScreenHeader(
             title: fun.budgetsTitle,
             createLabel: fun.newBudget,
@@ -111,7 +113,10 @@ class BudgetsScreen extends ConsumerWidget {
                   BudgetSummaryCards(
                     summary: summarizeBudgets(
                       metrics: budgets.map(
-                        (b) => metrics[b.id] ?? _fallbackMetrics(b, period),
+                        (b) => (
+                          metrics[b.id] ?? _fallbackMetrics(b, period),
+                          rates == null ? 1.0 : rates.rateOf(b.currencyCode),
+                        ),
                       ),
                       range: period.range(reference: clock.now()),
                       now: clock.now(),

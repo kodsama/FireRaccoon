@@ -347,6 +347,60 @@ void main() {
       expect(plan['recommended'], isNull);
     });
 
+    test('debts in two currencies share a plan in the primary one', () async {
+      Map<String, Object?> loan(
+        String id,
+        String balance,
+        String code,
+        String? inPrimary,
+      ) => {
+        'id': id,
+        'type': 'accounts',
+        'attributes': {
+          'name': 'Loan $id',
+          'type': 'liabilities',
+          'current_balance': balance,
+          'pc_current_balance': inPrimary,
+          'currency_symbol': code,
+          'currency_code': code,
+          'liability_type': 'loan',
+          'liability_direction': 'credit',
+          'interest': '12',
+          'interest_period': 'yearly',
+        },
+      };
+      Future<Map<String, Object?>> planFor(List<Object?> loans) async {
+        final result = await _tool(
+          'get_liabilities',
+          client: fireflyMockClient(
+            liabilityAccounts: {
+              'data': loans,
+              'meta': {
+                'pagination': {'total_pages': 1},
+              },
+            },
+          ),
+        ).run({});
+        return result['debt_free']! as Map<String, Object?>;
+      }
+
+      final mixed = await planFor([
+        loan('6', '-1000.00', 'EUR', '-1000.00'),
+        loan('7', '-10000.00', 'SEK', '-900.00'),
+        loan('8', '-5000.00', 'TWD', null),
+      ]);
+      final inEuro = await planFor([
+        loan('6', '-1000.00', 'EUR', null),
+        loan('7', '-900.00', 'EUR', null),
+      ]);
+
+      expect(mixed['currency'], 'EUR');
+      expect(mixed['currencies_left_out'], ['TWD']);
+      expect(mixed['budget'], inEuro['budget']);
+      expect(mixed['avalanche'], inEuro['avalanche']);
+      expect(inEuro.containsKey('currencies_left_out'), isFalse);
+    });
+
     test('a budget given runs the debt-free plan on it', () async {
       final result = await _tool(
         'get_liabilities',

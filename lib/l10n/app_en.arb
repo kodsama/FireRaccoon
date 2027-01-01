@@ -5365,5 +5365,26 @@
         "type": "int"
       }
     }
+  },
+  "columnHeaderHint": "Drag to move. On the keyboard, Left and Right move it, and with Shift they resize it.",
+  "columnMoveLeft": "Move left",
+  "columnMoveRight": "Move right",
+  "columnWiden": "Make wider",
+  "columnNarrow": "Make narrower",
+  "clipboardClearsSoon": "Cleared from the clipboard in {minutes} minutes.",
+  "@clipboardClearsSoon": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "totalsLeaveOut": "Not counted in the totals: {currencies}. Firefly III has no exchange rate for that money.",
+  "@totalsLeaveOut": {
+    "placeholders": {
+      "currencies": {
+        "type": "String"
+      }
+    }
   }
 }

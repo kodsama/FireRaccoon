@@ -5,6 +5,7 @@ import '../models/piggy_bank.dart';
 import '../models/transaction.dart';
 import 'dashboard_stats.dart';
 import 'date_range.dart';
+import 'primary_rates.dart';
 import 'transaction_filters.dart';
 
 /// A month is 365.25 / 12 days on average, so a year of daily spending splits
@@ -63,44 +64,6 @@ class SpendingPace {
   /// How far actual outgoings run past income; zero when they do not.
   double get monthlyShortfall =>
       math.max(0, monthlyOutgoings - monthlyIncome).toDouble();
-}
-
-/// What one unit of an account's own money counts for in a figure added up
-/// across accounts: the person's share of the account, in the primary
-/// currency. Null leaves the account out, for a currency with no known rate.
-typedef AccountWeight = double? Function(String accountId);
-
-/// Units of [primaryCode] per unit of each currency [accounts] are held in:
-/// 1 for [primaryCode] itself, else the rate Firefly valued a balance in that
-/// currency at. A currency no balance was valued in is missing.
-Map<String, double> ratesToPrimary(
-  Iterable<Account> accounts,
-  String primaryCode,
-) {
-  final rates = <String, double>{primaryCode: 1};
-  for (final account in accounts) {
-    final rate = account.primaryCurrencyRate;
-    if (rate != null) rates.putIfAbsent(account.currencyCode, () => rate);
-  }
-  return rates;
-}
-
-/// [AccountWeight] over [accounts], counting [shareOf] each one, or all of it
-/// when [shareOf] is left out.
-AccountWeight accountWeight(
-  List<Account> accounts, {
-  required String primaryCode,
-  double Function(String accountId)? shareOf,
-}) {
-  final rates = ratesToPrimary(accounts, primaryCode);
-  final currencies = {
-    for (final account in accounts) account.id: account.currencyCode,
-  };
-  return (accountId) {
-    final rate = rates[currencies[accountId]];
-    if (rate == null) return null;
-    return rate * (shareOf?.call(accountId) ?? 1);
-  };
 }
 
 /// Money the everyday accounts hold for spending: their balances less what

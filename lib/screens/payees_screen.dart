@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 
 import '../l10n/l10n_extensions.dart';
+import '../providers/primary_rates_provider.dart';
 import '../providers/data_providers.dart';
 import '../providers/theme_provider.dart';
 import '../providers/view_mode_provider.dart';
@@ -28,6 +29,7 @@ enum _PayeeSort { spent, recent, name }
 final _payeeStatsProvider = Provider.autoDispose<Map<String, PayeeStats>>(
   (ref) => PayeeStats.byPayee(
     ref.watch(transactionsProvider).value ?? const <Transaction>[],
+    rates: ref.watch(primaryRatesProvider),
   ),
 );
 

@@ -8,6 +8,7 @@ import 'account_classification_provider.dart';
 import 'dashboard_stats_providers.dart';
 import 'data_providers.dart';
 import 'people_providers.dart';
+import 'primary_rates_provider.dart';
 import 'theme_provider.dart';
 
 const String kDeviceMainAccountIdsKey = 'main_account_ids';
@@ -81,11 +82,12 @@ final mainAccountsProvider = Provider<List<Account>>((ref) {
   );
 });
 
-/// Combined balance of [mainAccountsProvider].
+/// Combined balance of [mainAccountsProvider], in the primary currency.
 final mainAccountsBalanceProvider = Provider<double>((ref) {
-  return ref
-      .watch(mainAccountsProvider)
-      .fold(0.0, (sum, account) => sum + account.currentBalance);
+  return accountsForTotals(
+    ref,
+    ref.watch(mainAccountsProvider),
+  ).fold(0.0, (sum, account) => sum + account.currentBalance);
 });
 
 /// The accounts day-to-day money is drawn from: the picked main accounts when
@@ -118,12 +120,12 @@ final safeToSpendProvider = Provider<SafeToSpend>((ref) {
   final now = clock.now();
   final config = ref.watch(peopleSettingsProvider);
   final shownId = ref.watch(activePersonFilterProvider);
-  final primaryCode = ref.watch(primaryCurrencyProvider).asData?.value.code;
-  final AccountWeight weigh = primaryCode == null
+  final rates = ref.watch(primaryRatesProvider);
+  final AccountWeight weigh = rates == null
       ? (_) => null
       : accountWeight(
           ref.watch(ownedAccountsProvider),
-          primaryCode: primaryCode,
+          rates: rates,
           shareOf: (accountId) => config.getOwnershipRatio(accountId, shownId),
         );
   return computeSafeToSpend(
@@ -144,7 +146,7 @@ final safeToSpendProvider = Provider<SafeToSpend>((ref) {
     ),
     reference: now,
     pace: spendingPaceFrom(
-      ref.watch(filteredTransactionsProvider),
+      transactionsForTotals(ref, ref.watch(filteredTransactionsProvider)),
       reference: now,
     ),
   );

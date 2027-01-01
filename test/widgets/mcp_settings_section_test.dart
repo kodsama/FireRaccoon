@@ -323,6 +323,15 @@ void main() {
           }
           return null;
         });
+    // macOS, which these tests run as, copies a secret through its own channel.
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('fireraccoon/clipboard'),
+          (call) async {
+            _clipboard.add((call.arguments as Map)['text'] as String);
+            return null;
+          },
+        );
   });
 
   testWidgets('an idle server shows why and offers no address to copy', (
@@ -472,12 +481,16 @@ void main() {
       await settleIgnoringOverflow(tester);
 
       expect(_clipboard, contains(secret));
-      expect(find.text('Agent key copied'), findsOneWidget);
+      expect(find.textContaining('Agent key copied'), findsOneWidget);
+      expect(
+        find.textContaining('Cleared from the clipboard in 2 minutes.'),
+        findsOneWidget,
+      );
 
       // The confirmation schedules its own dismissal; let it run or the test
       // ends with a pending timer.
       await tester.pump(const Duration(seconds: 4));
-      expect(find.text('Agent key copied'), findsNothing);
+      expect(find.textContaining('Agent key copied'), findsNothing);
     });
   });
 
@@ -644,11 +657,11 @@ void main() {
       await settleIgnoringOverflow(tester);
 
       expect(_clipboard.single, contains('"apiKey": "PASTE_YOUR_AGENT_KEY"'));
-      expect(find.text('Connection details copied'), findsOneWidget);
+      expect(find.textContaining('Connection details copied'), findsOneWidget);
 
       await tester.tap(find.widgetWithText(FilledButton, 'Done'));
       await settleIgnoringOverflow(tester);
-      expect(find.text('Connection details copied'), findsNothing);
+      expect(find.textContaining('Connection details copied'), findsNothing);
     });
   });
 
@@ -770,7 +783,7 @@ void main() {
       // place, so nothing is left to paste by hand.
       expect(_clipboard.single, contains('"apiKey": "$secret"'));
       expect(_clipboard.single, contains('"port": 9123'));
-      expect(find.text('Connection details copied'), findsOneWidget);
+      expect(find.textContaining('Connection details copied'), findsOneWidget);
 
       await tester.tap(find.widgetWithText(FilledButton, 'Done'));
       await settleIgnoringOverflow(tester);

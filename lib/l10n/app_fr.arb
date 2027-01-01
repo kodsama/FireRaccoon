@@ -3863,5 +3863,12 @@
         "type": "int"
       }
     }
-  }
+  },
+  "columnHeaderHint": "Glissez pour déplacer. Au clavier, Gauche et Droite déplacent la colonne, et avec Maj elles changent sa largeur.",
+  "columnMoveLeft": "Déplacer à gauche",
+  "columnMoveRight": "Déplacer à droite",
+  "columnWiden": "Élargir",
+  "columnNarrow": "Rétrécir",
+  "clipboardClearsSoon": "Effacé du presse-papiers dans {minutes} minutes.",
+  "totalsLeaveOut": "Non compté dans les totaux : {currencies}. Firefly III n’a pas de taux de change pour cet argent."
 }

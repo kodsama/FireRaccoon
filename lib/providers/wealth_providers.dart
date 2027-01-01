@@ -7,6 +7,7 @@ import 'account_classification_provider.dart';
 import 'dashboard_stats_providers.dart';
 import 'data_providers.dart';
 import 'people_providers.dart';
+import 'primary_rates_provider.dart';
 
 /// How far back the history goes when the period has no start ('all').
 const kWealthDefaultMonths = 12;
@@ -88,6 +89,7 @@ final wealthHistoryProvider =
       if (accounts.isEmpty) return WealthOverTime.empty;
 
       final ownedIds = ref.watch(ownedAccountIdsProvider);
+      final rates = ref.watch(primaryRatesProvider);
       final transactionsRead = _transactionsFrom(ref, window.from);
 
       final now = clock.now();
@@ -100,7 +102,11 @@ final wealthHistoryProvider =
 
       final buckets = [
         for (final account in accounts)
-          if (series[account.name] case final byKey?)
+          if ((
+                series[account.name],
+                rates == null ? 1.0 : rates.rateOf(account.currencyCode),
+              )
+              case (final byKey?, final rate?))
             WealthSeries.fromChartKeys(
               bucket: wealthBucketFor(
                 account,
@@ -109,7 +115,9 @@ final wealthHistoryProvider =
               byKey: {
                 for (final entry in byKey.entries)
                   entry.key:
-                      wealthValueFor(account, entry.value) * shareOf(account),
+                      wealthValueFor(account, entry.value) *
+                      shareOf(account) *
+                      rate,
               },
             ),
       ];
@@ -132,7 +140,10 @@ final wealthHistoryProvider =
                 if (touchesPersonAccounts(transaction, ownedIds)) transaction,
             ];
 
-      return WealthOverTime(months: history, keptByMonth: keptByMonth(scoped));
+      return WealthOverTime(
+        months: history,
+        keptByMonth: keptByMonth(rates?.transactions(scoped) ?? scoped),
+      );
     });
 
 /// The cached lookback covers the last year. Anything older needs its own read.

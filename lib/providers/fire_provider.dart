@@ -5,6 +5,7 @@ import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'dashboard_stats_providers.dart';
 import 'data_providers.dart';
 import 'people_providers.dart';
+import 'primary_rates_provider.dart';
 import 'theme_provider.dart';
 
 class FireSettings {
@@ -73,7 +74,10 @@ final fireProvider = Provider<FireResult>((ref) {
     )),
   );
   return computeFire(
-    ranged.asData?.value ?? ref.watch(filteredTransactionsProvider),
+    transactionsForTotals(
+      ref,
+      ranged.asData?.value ?? ref.watch(filteredTransactionsProvider),
+    ),
     assets: ref.watch(netWorthBreakdownProvider).assets,
     now: now,
     withdrawalRate: settings.withdrawalRate,

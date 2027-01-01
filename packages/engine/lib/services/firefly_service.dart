@@ -29,8 +29,8 @@ abstract class FireflyService {
   Future<FireflyCurrency> getPrimaryCurrency();
   Future<void> setPrimaryCurrency(String code);
 
-  /// Units of [to] per one unit of [from] on [date], or null when the server
-  /// holds no such rate (or predates Firefly's exchange-rate API).
+  /// Units of [to] per one unit of [from] as known on [date], or null when the
+  /// server holds no such rate (or predates Firefly's exchange-rate API).
   Future<double?> getExchangeRate(String from, String to, DateTime date);
   Future<FireflyUser> getCurrentUser();
   Future<List<Account>> getAccounts({

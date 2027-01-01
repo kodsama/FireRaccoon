@@ -1676,6 +1676,41 @@ void main() {
       });
     }
 
+    test('starts from balances in the primary currency', () async {
+      final result = await _tool(
+        'run_projection',
+        client: fireflyMockClient(
+          assetAccounts: {
+            'data': [
+              for (final (id, balance, code, inPrimary) in [
+                ('5', '100.00', 'EUR', '100.00'),
+                ('9', '1000.00', 'SEK', '90.00'),
+                ('10', '30000.00', 'TWD', null),
+              ])
+                {
+                  'id': id,
+                  'type': 'accounts',
+                  'attributes': {
+                    'name': id,
+                    'type': 'asset',
+                    'account_role': 'defaultAsset',
+                    'current_balance': balance,
+                    'pc_current_balance': inPrimary,
+                    'currency_symbol': code,
+                    'currency_code': code,
+                  },
+                },
+            ],
+            'meta': {
+              'pagination': {'total_pages': 1},
+            },
+          },
+        ),
+      ).run({});
+      expect(result['current_balance'], closeTo(100 + 90 - 120.5, 1e-9));
+      expect(result['currencies_left_out'], ['TWD']);
+    });
+
     test('bad_input on invalid projection_type', () async {
       final result = await _tool(
         'run_projection',
@@ -1797,6 +1832,13 @@ void main() {
                 as Map<String, Object?>;
 
         expect(safe['everyday_balance'], closeTo(2400 + 90, 1e-9));
+        // Ninety from kronor, and the dollars named rather than counted.
+        expect(
+          (result['kpis'] as Map)['total_balance'],
+          closeTo(2500 + 90000 + 40000 + 90 - 120.5, 1e-9),
+        );
+        expect(result['totals_currency'], 'EUR');
+        expect(result['currencies_left_out'], ['TWD']);
       },
     );
 

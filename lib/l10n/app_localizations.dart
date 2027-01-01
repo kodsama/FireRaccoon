@@ -12303,6 +12303,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'…and {count} more'**
   String moreTransactions(int count);
+
+  /// No description provided for @columnHeaderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to move. On the keyboard, Left and Right move it, and with Shift they resize it.'**
+  String get columnHeaderHint;
+
+  /// No description provided for @columnMoveLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Move left'**
+  String get columnMoveLeft;
+
+  /// No description provided for @columnMoveRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Move right'**
+  String get columnMoveRight;
+
+  /// No description provided for @columnWiden.
+  ///
+  /// In en, this message translates to:
+  /// **'Make wider'**
+  String get columnWiden;
+
+  /// No description provided for @columnNarrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Make narrower'**
+  String get columnNarrow;
+
+  /// No description provided for @clipboardClearsSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared from the clipboard in {minutes} minutes.'**
+  String clipboardClearsSoon(int minutes);
+
+  /// No description provided for @totalsLeaveOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted in the totals: {currencies}. Firefly III has no exchange rate for that money.'**
+  String totalsLeaveOut(String currencies);
 }
 
 class _AppLocalizationsDelegate

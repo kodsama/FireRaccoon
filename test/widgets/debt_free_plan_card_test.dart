@@ -1,26 +1,35 @@
-import 'package:fireraccoon/models/account.dart';
 import 'package:fireraccoon/providers/data_providers.dart';
 import 'package:fireraccoon/utils/locale_formatting.dart';
 import 'package:fireraccoon/widgets/debt_free_plan_card.dart';
+import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../helpers/fixed_accounts_notifier.dart';
 import '../helpers/localized_test_app.dart';
 
-Account _debt(String id, String name, double balance, double? interest) =>
-    Account(
-      id: id,
-      name: name,
-      type: 'liability',
-      role: 'defaultAsset',
-      liabilityType: 'loan',
-      currentBalance: -balance,
-      currencySymbol: 'kr',
-      currencyCode: 'SEK',
-      interest: interest,
-      interestPeriod: 'yearly',
-    );
+Account _debt(
+  String id,
+  String name,
+  double balance,
+  double? interest, {
+  String code = 'SEK',
+  String symbol = 'kr',
+  double? rate,
+}) => Account(
+  id: id,
+  name: name,
+  type: 'liability',
+  role: 'defaultAsset',
+  liabilityType: 'loan',
+  currentBalance: -balance,
+  currencySymbol: symbol,
+  currencyCode: code,
+  primaryCurrencyRate: rate,
+  interest: interest,
+  interestPeriod: 'yearly',
+);
 
 Future<void> _pump(WidgetTester tester, List<Account> accounts) async {
   tester.view.physicalSize = const Size(800, 2400);
@@ -30,6 +39,15 @@ Future<void> _pump(WidgetTester tester, List<Account> accounts) async {
     ProviderScope(
       overrides: [
         usualMonthlyPaymentProvider.overrideWith((ref, id) async => 0),
+        primaryCurrencyProvider.overrideWith(
+          (ref) async => const FireflyCurrency(
+            id: '1',
+            code: 'SEK',
+            name: 'Krona',
+            symbol: 'kr',
+          ),
+        ),
+        accountsProvider.overrideWith(() => FixedAccountsNotifier(accounts)),
       ],
       child: buildLocalizedTestApp(
         child: SingleChildScrollView(
@@ -75,5 +93,27 @@ void main() {
     expect(find.text('Debt-free by'), findsOneWidget);
     expect(find.text('Total interest'), findsOneWidget);
     expect(find.text('Unknown'), findsNothing);
+  });
+
+  testWidgets('a loan in euro is planned for in kronor beside one in kronor', (
+    tester,
+  ) async {
+    List<String> figures() => [
+      for (final text in tester.widgetList<Text>(find.textContaining('kr')))
+        text.data!,
+    ];
+    await _pump(tester, [
+      _debt('1', 'Student loan', 98000, 3),
+      _debt('2', 'Flat', 1000, 5, code: 'EUR', symbol: '€', rate: 11),
+    ]);
+    final mixed = figures();
+    await tester.pumpWidget(const SizedBox());
+    await _pump(tester, [
+      _debt('1', 'Student loan', 98000, 3),
+      _debt('2', 'Flat', 11000, 5),
+    ]);
+
+    expect(mixed, isNotEmpty);
+    expect(mixed, figures());
   });
 }

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/l10n_extensions.dart';
 import '../models/phone_destinations.dart';
 import '../models/side_menu_config.dart';
+import '../providers/primary_rates_provider.dart';
 import '../providers/data_providers.dart';
 import '../providers/dashboard_stats_providers.dart';
 import '../providers/phone_tab_pin_provider.dart';
@@ -48,6 +49,7 @@ class MoreScreen extends ConsumerWidget {
     final accounts = ref.watch(accountsProvider);
     final budgets = ref.watch(budgetsProvider);
     final piggyBanks = ref.watch(piggyBanksProvider);
+    final rates = ref.watch(primaryRatesProvider);
     final bills = ref.watch(billsProvider);
     final payees = ref.watch(payeesProvider);
     final categories = ref.watch(categoriesProvider);
@@ -81,7 +83,15 @@ class MoreScreen extends ConsumerWidget {
           money(
             piggyBanks.value!.fold(
               0.0,
-              (sum, bank) => sum + bank.currentAmount,
+              (sum, bank) =>
+                  sum +
+                  (rates == null
+                      ? bank.currentAmount
+                      : rates.inPrimary(
+                              bank.currentAmount,
+                              bank.currencyCode,
+                            ) ??
+                            0),
             ),
           ),
         ),

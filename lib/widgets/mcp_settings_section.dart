@@ -2,11 +2,11 @@ import 'dart:convert';
 
 import 'package:fireraccoon_engine/fireraccoon_engine.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../deployment/deployment_providers.dart';
+import '../l10n/app_localizations.dart';
 import '../l10n/l10n_extensions.dart';
 import '../providers/agent_keys_provider.dart';
 import '../providers/mcp_provider.dart';
@@ -17,7 +17,13 @@ import 'mcp_port_field.dart';
 import '../services/mcp_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/app_feedback.dart';
+import '../utils/secret_clipboard.dart';
 import 'small_loading_indicator.dart';
+
+/// Says [what] was copied, and that it does not stay on the clipboard.
+String _copied(AppLocalizations l10n, String what) => copiedSecretsExpire
+    ? '$what\n${l10n.clipboardClearsSoon(kSecretClipboardLifetime.inMinutes)}'
+    : what;
 
 /// MCP server status and the agent keys that reach it.
 ///
@@ -235,9 +241,9 @@ class McpSettingsSection extends ConsumerWidget {
             icon: const Icon(Icons.copy),
             label: Text(l10n.mcpCopyKey),
             onPressed: () async {
-              await Clipboard.setData(ClipboardData(text: secret));
+              await copySecret(secret);
               if (!ctx.mounted) return;
-              showInfoToast(ctx, l10n.mcpKeyCopied);
+              showInfoToast(ctx, _copied(l10n, l10n.mcpKeyCopied));
             },
           ),
           ListenableBuilder(
@@ -249,9 +255,9 @@ class McpSettingsSection extends ConsumerWidget {
                 icon: const Icon(Icons.content_copy),
                 label: Text(l10n.mcpCopyConnection),
                 onPressed: () async {
-                  await Clipboard.setData(ClipboardData(text: snippet));
+                  await copySecret(snippet);
                   if (!ctx.mounted) return;
-                  showInfoToast(ctx, l10n.mcpConnectionCopied);
+                  showInfoToast(ctx, _copied(l10n, l10n.mcpConnectionCopied));
                 },
               );
             },
@@ -538,9 +544,9 @@ Future<void> _showConnection(
           icon: const Icon(Icons.content_copy),
           label: Text(l10n.mcpCopyKey),
           onPressed: () async {
-            await Clipboard.setData(ClipboardData(text: snippet));
+            await copySecret(snippet);
             if (!ctx.mounted) return;
-            showInfoToast(ctx, l10n.mcpConnectionCopied);
+            showInfoToast(ctx, _copied(l10n, l10n.mcpConnectionCopied));
           },
         ),
         FilledButton(

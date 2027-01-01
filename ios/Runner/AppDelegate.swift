@@ -25,5 +25,22 @@ import UIKit
         }
       }
     }
+
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "FireRaccoonClipboard") {
+      FlutterMethodChannel(
+        name: "fireraccoon/clipboard",
+        binaryMessenger: registrar.messenger()
+      ).setMethodCallHandler { call, result in
+        guard call.method == "copySecret",
+          let arguments = call.arguments as? [String: Any],
+          let text = arguments["text"] as? String,
+          let seconds = arguments["seconds"] as? Int
+        else { return result(FlutterMethodNotImplemented) }
+        UIPasteboard.general.setItems(
+          [["public.utf8-plain-text": text]],
+          options: [.expirationDate: Date().addingTimeInterval(TimeInterval(seconds))])
+        result(nil)
+      }
+    }
   }
 }

@@ -92,7 +92,24 @@ TransactionListGroups buildTransactionListGroups({
   Set<TransactionField> missingFields = const {},
   DateTime? referenceDate,
   String? sumAccount,
+  String? sumSymbol,
+  PrimaryRates? rates,
 }) {
+  ({double sum, String symbol}) totalOf(List<Transaction> rows) {
+    final (:transactions, :symbol) = switch (rates) {
+      _ when sumSymbol != null => (transactions: rows, symbol: sumSymbol),
+      null => (transactions: rows, symbol: rows.first.currencySymbol),
+      final rates => rates.addable(rows),
+    };
+    return (
+      sum: transactions.fold(
+        0.0,
+        (sum, row) => sum + signedListAmount(row, accountName: sumAccount),
+      ),
+      symbol: symbol,
+    );
+  }
+
   final filtered = <Transaction>[];
   final future = <Transaction>[];
   final map = <String, _MutableTransactionListGroup>{};
@@ -124,21 +141,17 @@ TransactionListGroups buildTransactionListGroups({
       l10n: l10n,
       isRaccoon: isRaccoon,
     );
-    final signedAmount = signedListAmount(transaction, accountName: sumAccount);
     final existing = map[key];
     if (existing == null) {
       map[key] = _MutableTransactionListGroup(
         key: key,
         transactions: [transaction],
-        sum: signedAmount,
-        currencySymbol: transaction.currencySymbol,
         sortDate: groupType == TransactionGroupType.date
             ? DateTime(transaction.date.year, transaction.date.month)
             : null,
       );
     } else {
       existing.transactions.add(transaction);
-      existing.sum += signedAmount;
     }
   }
 
@@ -149,19 +162,15 @@ TransactionListGroups buildTransactionListGroups({
   final futureMonths = <String, _MutableTransactionListGroup>{};
   for (final transaction in future) {
     final key = format.formatMonthYear(transaction.date);
-    final signedAmount = signedListAmount(transaction, accountName: sumAccount);
     final existing = futureMonths[key];
     if (existing == null) {
       futureMonths[key] = _MutableTransactionListGroup(
         key: key,
         transactions: [transaction],
-        sum: signedAmount,
-        currencySymbol: transaction.currencySymbol,
         sortDate: DateTime(transaction.date.year, transaction.date.month),
       );
     } else {
       existing.transactions.add(transaction);
-      existing.sum += signedAmount;
     }
   }
   final futureGroups =
@@ -170,8 +179,8 @@ TransactionListGroups buildTransactionListGroups({
             (group) => TransactionListGroup(
               key: group.key,
               transactions: group.transactions,
-              sum: group.sum,
-              currencySymbol: group.currencySymbol,
+              sum: totalOf(group.transactions).sum,
+              currencySymbol: totalOf(group.transactions).symbol,
               sortDate: group.sortDate,
             ),
           )
@@ -182,11 +191,12 @@ TransactionListGroups buildTransactionListGroups({
     if (groupType == TransactionGroupType.date) {
       group.transactions.sort((a, b) => b.date.compareTo(a.date));
     }
+    final total = totalOf(group.transactions);
     return TransactionListGroup(
       key: group.key,
       transactions: group.transactions,
-      sum: group.sum,
-      currencySymbol: group.currencySymbol,
+      sum: total.sum,
+      currencySymbol: total.symbol,
       sortDate: group.sortDate,
     );
   }).toList();
@@ -238,15 +248,11 @@ String _groupKeyFor(
 class _MutableTransactionListGroup {
   final String key;
   final List<Transaction> transactions;
-  double sum;
-  final String currencySymbol;
   final DateTime? sortDate;
 
   _MutableTransactionListGroup({
     required this.key,
     required this.transactions,
-    required this.sum,
-    required this.currencySymbol,
     this.sortDate,
   });
 }

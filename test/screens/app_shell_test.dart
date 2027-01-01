@@ -429,8 +429,8 @@ void main() {
         type: 'asset',
         role: 'defaultAsset',
         currentBalance: 187_008.05,
-        currencySymbol: 'kr',
-        currencyCode: 'SEK',
+        currencySymbol: '€',
+        currencyCode: 'EUR',
       ),
       Account(
         id: '2',
@@ -438,8 +438,8 @@ void main() {
         type: 'liability',
         role: 'defaultAsset',
         currentBalance: -2_629_887,
-        currencySymbol: 'kr',
-        currencyCode: 'SEK',
+        currencySymbol: '€',
+        currencyCode: 'EUR',
       ),
     ];
 

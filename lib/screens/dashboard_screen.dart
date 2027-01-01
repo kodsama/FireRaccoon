@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../providers/primary_rates_provider.dart';
 import '../providers/theme_provider.dart';
 import '../providers/data_providers.dart';
 import '../router/accounts_route.dart';
@@ -262,6 +263,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         final safe = ref.watch(safeToSpendProvider);
         final health = ref.watch(budgetHealthProvider);
         final lookahead = ref.watch(ninetyDayOutlookProvider);
+        final rates = ref.watch(primaryRatesProvider);
         final raccoonNoteList = dashboardAttention(
           transactions:
               ref.watch(uncategorisedLedgerProvider).asData?.value ?? const [],
@@ -270,7 +272,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           reference: clock.now(),
           period: period.range,
           topUps: ref.watch(topUpNeedsProvider),
+          rates: rates,
         ).notes;
+        final uncounted = ref.watch(uncountedCurrenciesProvider);
         final assets = ref.watch(assetAccountsProvider);
         final mainAccounts = ref.watch(mainAccountsProvider);
         final mainBalance = ref.watch(mainAccountsBalanceProvider);
@@ -278,13 +282,16 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             ? l10n.mainAccountsCombined(mainAccounts.length)
             : fun.everydayAccount;
         final classifications = ref.watch(accountClassificationProvider);
-        final savingsTotal = assets
-            .where(
-              (a) =>
-                  getCategoryForAccount(a, classifications) ==
-                  AccountCategory.savings,
-            )
-            .fold(0.0, (sum, a) => sum + a.currentBalance);
+        final savings = [
+          for (final account in assets)
+            if (getCategoryForAccount(account, classifications) ==
+                AccountCategory.savings)
+              account,
+        ];
+        final savingsTotal = (rates?.accounts(savings) ?? savings).fold(
+          0.0,
+          (sum, a) => sum + a.currentBalance,
+        );
         final compactHero =
             MediaQuery.sizeOf(context).width < kSidebarBreakpoint;
         return Column(
@@ -298,6 +305,14 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
               periodLabel: period.periodLabel,
             ),
             if (raccoonNoteList.isNotEmpty) const SizedBox(height: 16),
+            if (uncounted.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: Text(
+                  l10n.totalsLeaveOut(uncounted.join(', ')),
+                  style: TextStyle(color: colors.text2, fontSize: 13),
+                ),
+              ),
             _ResponsiveKpiGrid(
               cards: [
                 mainAccounts.isEmpty
@@ -681,6 +696,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
               title: fun.yourAccounts,
               accounts: assets,
               prognosis: prognosis,
+              weigh: ref.watch(currencyWeightProvider),
               balanceHistories: balanceHistories,
               format: format,
               currency: currency,
@@ -1377,6 +1393,7 @@ class _AccountsOutlookTable extends StatelessWidget {
     required this.title,
     required this.accounts,
     required this.prognosis,
+    required this.weigh,
     required this.balanceHistories,
     required this.format,
     required this.currency,
@@ -1387,6 +1404,9 @@ class _AccountsOutlookTable extends StatelessWidget {
   final String title;
   final List<Account> accounts;
   final AccountPrognosisResult prognosis;
+
+  /// What each account counts for in the total; null counts all at face value.
+  final AccountWeight? weigh;
   final Map<String, List<double>> balanceHistories;
   final LocaleFormatting format;
   final String currency;
@@ -1412,8 +1432,11 @@ class _AccountsOutlookTable extends StatelessWidget {
     var totalEnd = 0.0;
     for (final account in ordered) {
       final item = prognosis.forAccount(account.id);
-      totalNow += account.currentBalance;
-      totalEnd += item?.endOfMonth.expected ?? account.currentBalance;
+      final weight = weigh == null ? 1.0 : weigh!(account.id);
+      if (weight == null) continue;
+      totalNow += account.currentBalance * weight;
+      totalEnd +=
+          (item?.endOfMonth.expected ?? account.currentBalance) * weight;
     }
 
     return Material(

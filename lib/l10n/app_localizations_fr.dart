@@ -7398,4 +7398,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String moreTransactions(int count) {
     return '…et $count de plus';
   }
+
+  @override
+  String get columnHeaderHint =>
+      'Glissez pour déplacer. Au clavier, Gauche et Droite déplacent la colonne, et avec Maj elles changent sa largeur.';
+
+  @override
+  String get columnMoveLeft => 'Déplacer à gauche';
+
+  @override
+  String get columnMoveRight => 'Déplacer à droite';
+
+  @override
+  String get columnWiden => 'Élargir';
+
+  @override
+  String get columnNarrow => 'Rétrécir';
+
+  @override
+  String clipboardClearsSoon(int minutes) {
+    return 'Effacé du presse-papiers dans $minutes minutes.';
+  }
+
+  @override
+  String totalsLeaveOut(String currencies) {
+    return 'Non compté dans les totaux : $currencies. Firefly III n’a pas de taux de change pour cet argent.';
+  }
 }

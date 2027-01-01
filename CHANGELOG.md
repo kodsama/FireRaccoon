@@ -46,6 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A profile photo can come from the photo library on iOS and Android.
 - With no language picked in the app, it follows the system language, including
   the per-app setting on iOS, macOS and Android.
+- Table columns can be moved and resized with the keyboard or a screen reader:
+  focus a heading, then Left and Right, with Shift to resize.
 
 ### Changed
 
@@ -65,6 +67,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Totals, charts and forecasts added money in different currencies together one to
+  one. Everything is converted to the primary currency first, at the amount or
+  rate Firefly III holds. Money it has no rate for is left out and named, on the
+  dashboard and in what agents are told.
+- The currency effect on an account was empty on recent Firefly III versions, and
+  a rate was found only for the exact days one was stored.
+- A payout from a loan into an account in another currency was counted at the
+  loan's amount.
+- Moving a table column moved another one when columns were hidden, and nothing
+  could be moved to the last place.
 - A tap beside a form threw away everything typed into it.
 - More showed zeros where a list had not loaded, "and N more" was English in every
   language, and several icon buttons had no name for a screen reader.
@@ -263,6 +275,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- A copied agent key leaves the clipboard after two minutes, unless something else
+  was copied since. Android hides it in the copy preview, iOS and macOS clear it
+  themselves. Not in a browser, which does not let a page do that.
+- Android 12 and older no longer show balances in the list of recent apps. That
+  also blocks screenshots there. Android 13 and later still allow them.
 - Server: a slash written as `%2F` could get a request past the rule on which
   paths a person may use. Seven settings routes no app has called are gone.
 - Server: creating the encrypted store from the browser now takes the setup code

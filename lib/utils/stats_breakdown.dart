@@ -151,6 +151,9 @@ StatsGrouping statsSplitGrouping(StatsSplit split) => switch (split) {
 /// [grouping] picks what the totals are keyed by. The filter on that same
 /// dimension narrows [StatsBreakdown.transactions] and the series but not
 /// the totals, the way picking a category leaves the others listed.
+///
+/// [rates] adds up in the primary currency and leaves out what has no value in
+/// it. The transactions listed stay as the ledger has them.
 StatsBreakdown buildStatsBreakdown(
   List<Transaction> periodTransactions, {
   required List<TransactionTypeFilter> types,
@@ -159,6 +162,7 @@ StatsBreakdown buildStatsBreakdown(
   Set<String> tags = const {},
   Set<String> budgets = const {},
   Set<String> accounts = const {},
+  PrimaryRates? rates,
   String? words,
   StatsInterval? interval,
   StatsGrouping? partsBy,
@@ -181,7 +185,9 @@ StatsBreakdown buildStatsBreakdown(
   final splitTotals = <String, double>{};
   final splitGrouping = partsBy;
 
-  for (final transaction in periodTransactions) {
+  for (final recorded in periodTransactions) {
+    final transaction = rates == null ? recorded : rates.transaction(recorded);
+    if (transaction == null) continue;
     final type = _statsTypeOf(transaction.type);
     final typeSums = sums[type];
     if (type == null || typeSums == null) continue;
@@ -237,7 +243,7 @@ StatsBreakdown buildStatsBreakdown(
         }
       }
     }
-    if (countsTransaction) counted.add(transaction);
+    if (countsTransaction) counted.add(recorded);
   }
 
   final ranked = sortedCategorySumEntries(splitTotals).map((e) => e.key);
