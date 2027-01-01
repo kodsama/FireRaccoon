@@ -1,7 +1,8 @@
 import 'package:flutter/foundation.dart';
 
 import 'cosmos_login.dart';
-import 'cosmos_login_desktop.dart';
+import 'cosmos_login_desktop_stub.dart'
+    if (dart.library.io) 'cosmos_login_desktop.dart';
 import 'cosmos_login_webview.dart';
 
 /// The sign-in this build can actually run.

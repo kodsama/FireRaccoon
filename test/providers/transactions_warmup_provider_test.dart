@@ -49,7 +49,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
 
-    expect(ref.exists(paginatedTransactionsProvider(null)), isTrue);
+    expect(ref.read(paginatedTransactionsProvider(null).exists), isTrue);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpAndSettle();
   });

@@ -71,10 +71,10 @@ void main() {
     final provider = contextualSearchTermsProvider('/budgets');
 
     final sub = container.listen(provider, (_, _) {});
-    expect(container.exists(provider), isTrue);
+    expect(container.read(provider.exists), isTrue);
     sub.close();
     await container.pump();
 
-    expect(container.exists(provider), isFalse);
+    expect(container.read(provider.exists), isFalse);
   });
 }

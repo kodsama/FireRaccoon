@@ -52,22 +52,21 @@ class DesktopCosmosLogin implements CosmosLogin {
       );
     }
 
-    window
-      ..setOnUrlRequestCallback((_) {
+    window.onClose.whenComplete(() {
+      if (!completer.isCompleted) {
+        _log.info('Cosmos sign-in window closed before it finished');
+        completer.complete(null);
+      }
+    });
+
+    try {
+      await window.setOnUrlRequestCallback((_) {
         // Every navigation is a chance the cookie has appeared. True lets the
         // request proceed: the flow is Cosmos's to run, not ours to intercept.
         checkForCookie();
         return true;
-      })
-      ..onClose.whenComplete(() {
-        if (!completer.isCompleted) {
-          _log.info('Cosmos sign-in window closed before it finished');
-          completer.complete(null);
-        }
-      })
-      ..launch(routeUrl.toString());
-
-    try {
+      });
+      await window.launch(routeUrl.toString());
       return await completer.future.timeout(
         timeout,
         onTimeout: () {
@@ -76,7 +75,7 @@ class DesktopCosmosLogin implements CosmosLogin {
         },
       );
     } finally {
-      window.close();
+      await window.close();
     }
   }
 

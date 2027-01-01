@@ -122,15 +122,6 @@ jobs:
             clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev \
             libstdc++-12-dev libsecret-1-dev \
             libwebkit2gtk-4.1-dev
-          # desktop_webview_window (via flutter_web_auth_2) still looks for the
-          # 4.0 pkg-config name; Ubuntu 24.04 only ships 4.1.
-          for pc in webkit2gtk javascriptcoregtk; do
-            src="/usr/lib/x86_64-linux-gnu/pkgconfig/${pc}-4.1.pc"
-            dst="/usr/lib/x86_64-linux-gnu/pkgconfig/${pc}-4.0.pc"
-            if [ -f "$src" ] && [ ! -f "$dst" ]; then
-              sudo ln -s "$src" "$dst"
-            fi
-          done
 
       - name: Prepare CI environment
         run: bash tool/setup-ci-env.sh

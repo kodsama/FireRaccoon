@@ -34,7 +34,7 @@ final autoLockProvider = Provider.autoDispose<void>((ref) {
   // Nobody touches anything while a ledger is restored, and leaving the screen
   // halfway takes the answer about what was written with it.
   bool working() =>
-      ref.exists(backupsProvider) &&
+      ref.read(backupsProvider.exists) &&
       ref.read(backupsProvider.notifier).progress.value.running;
 
   void check() {

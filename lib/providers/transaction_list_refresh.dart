@@ -63,7 +63,7 @@ Future<void> refreshTransactionListsIn(
   container.invalidate(usualMonthlyPaymentProvider);
 
   final saved = [?upsert, ...upserts];
-  if (container.exists(accountsProvider)) {
+  if (container.read(accountsProvider.exists)) {
     final accountsNotifier = container.read(accountsProvider.notifier);
     for (final transaction in saved) {
       accountsNotifier.applyTransactionDelta(upsert: transaction);
@@ -87,7 +87,7 @@ Future<void> refreshTransactionListsIn(
           }..removeWhere(
             (key) =>
                 key != null &&
-                !container.exists(paginatedTransactionsProvider(key)),
+                !container.read(paginatedTransactionsProvider(key).exists),
           );
       final paginatedNotifiers = [
         for (final key in accountKeys)
@@ -112,7 +112,8 @@ Future<void> refreshTransactionListsIn(
   final refreshAccounts = <String?>{null, filterAccount, ...alsoRefreshAccounts}
     ..removeWhere(
       (key) =>
-          key != null && !container.exists(paginatedTransactionsProvider(key)),
+          key != null &&
+          !container.read(paginatedTransactionsProvider(key).exists),
     );
   await Future.wait([
     for (final key in refreshAccounts)
