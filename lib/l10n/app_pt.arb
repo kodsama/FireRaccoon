@@ -3869,5 +3869,6 @@
   "columnMoveRight": "Mover para a direita",
   "columnWiden": "Alargar",
   "columnNarrow": "Estreitar",
+  "clipboardClearsSoon": "Apagado da área de transferência dentro de {minutes} minutos.",
   "totalsLeaveOut": "Não contado nos totais: {currencies}. O Firefly III não tem taxa de câmbio para esse dinheiro."
 }

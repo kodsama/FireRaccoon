@@ -777,3 +777,4 @@ The MCP layer is a thin adapter; all business logic lives in `packages/engine`.
 - The secret is stored alongside its digest so its owner can read the key back instead of reissuing it, which means a stolen `DATA_DIR` or keychain entry does yield working keys. That is the same exposure the Firefly PAT already carries in the same store, and an agent key grants strictly less than the PAT does. Revoke the keys if either is lost.
 - Check a key's last-used stamp in Settings before assuming an unused key is safe to keep.
 - Do not expose the MCP port to untrusted networks.
+- An agent key is a credential of its own. It keeps working while the app shows its login page or is locked, as it does on a server nobody is signed in to, so that an agent can work unattended. Revoke the key to stop it.

@@ -275,6 +275,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- A copied agent key leaves the clipboard after two minutes, unless something else
+  was copied since. Android hides it in the copy preview, iOS and macOS clear it
+  themselves. Not in a browser, which does not let a page do that.
+- Android 12 and older no longer show balances in the list of recent apps. That
+  also blocks screenshots there. Android 13 and later still allow them.
 - Server: a slash written as `%2F` could get a request past the rule on which
   paths a person may use. Seven settings routes no app has called are gone.
 - Server: creating the encrypted store from the browser now takes the setup code

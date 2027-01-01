@@ -3869,5 +3869,6 @@
   "columnMoveRight": "Flytta åt höger",
   "columnWiden": "Gör bredare",
   "columnNarrow": "Gör smalare",
+  "clipboardClearsSoon": "Rensas från urklipp om {minutes} minuter.",
   "totalsLeaveOut": "Räknas inte med i summorna: {currencies}. Firefly III saknar växelkurs för de pengarna."
 }

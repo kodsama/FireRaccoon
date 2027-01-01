@@ -7364,6 +7364,11 @@ class AppLocalizationsSv extends AppLocalizations {
   String get columnNarrow => 'Gör smalare';
 
   @override
+  String clipboardClearsSoon(int minutes) {
+    return 'Rensas från urklipp om $minutes minuter.';
+  }
+
+  @override
   String totalsLeaveOut(String currencies) {
     return 'Räknas inte med i summorna: $currencies. Firefly III saknar växelkurs för de pengarna.';
   }

@@ -7416,6 +7416,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get columnNarrow => 'Rétrécir';
 
   @override
+  String clipboardClearsSoon(int minutes) {
+    return 'Effacé du presse-papiers dans $minutes minutes.';
+  }
+
+  @override
   String totalsLeaveOut(String currencies) {
     return 'Non compté dans les totaux : $currencies. Firefly III n’a pas de taux de change pour cet argent.';
   }

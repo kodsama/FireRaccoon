@@ -3869,5 +3869,6 @@
   "columnMoveRight": "Déplacer à droite",
   "columnWiden": "Élargir",
   "columnNarrow": "Rétrécir",
+  "clipboardClearsSoon": "Effacé du presse-papiers dans {minutes} minutes.",
   "totalsLeaveOut": "Non compté dans les totaux : {currencies}. Firefly III n’a pas de taux de change pour cet argent."
 }

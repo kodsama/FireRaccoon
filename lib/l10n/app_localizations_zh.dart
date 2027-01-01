@@ -7071,6 +7071,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get columnNarrow => '变窄';
 
   @override
+  String clipboardClearsSoon(int minutes) {
+    return '$minutes 分钟后从剪贴板清除。';
+  }
+
+  @override
   String totalsLeaveOut(String currencies) {
     return '未计入总额：$currencies。Firefly III 没有该货币的汇率。';
   }

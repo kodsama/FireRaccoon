@@ -7391,6 +7391,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get columnNarrow => 'Estreitar';
 
   @override
+  String clipboardClearsSoon(int minutes) {
+    return 'Apagado da área de transferência dentro de $minutes minutos.';
+  }
+
+  @override
   String totalsLeaveOut(String currencies) {
     return 'Não contado nos totais: $currencies. O Firefly III não tem taxa de câmbio para esse dinheiro.';
   }

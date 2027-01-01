@@ -7099,6 +7099,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get columnNarrow => '幅を狭める';
 
   @override
+  String clipboardClearsSoon(int minutes) {
+    return '$minutes分後にクリップボードから消去されます。';
+  }
+
+  @override
   String totalsLeaveOut(String currencies) {
     return '合計に含まれていません：$currencies。Firefly IIIにこの通貨の為替レートがありません。';
   }

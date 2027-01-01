@@ -24,6 +24,27 @@ class MainFlutterWindow: NSWindow {
       }
     }
 
+    FlutterMethodChannel(
+      name: "fireraccoon/clipboard",
+      binaryMessenger: flutterViewController.engine.binaryMessenger
+    ).setMethodCallHandler { call, result in
+      guard call.method == "copySecret",
+        let arguments = call.arguments as? [String: Any],
+        let text = arguments["text"] as? String,
+        let seconds = arguments["seconds"] as? Int
+      else { return result(FlutterMethodNotImplemented) }
+      let pasteboard = NSPasteboard.general
+      pasteboard.clearContents()
+      pasteboard.setString(text, forType: .string)
+      // Asks clipboard histories not to keep it: http://nspasteboard.org
+      pasteboard.setString("", forType: NSPasteboard.PasteboardType("org.nspasteboard.ConcealedType"))
+      let copied = pasteboard.changeCount
+      DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(seconds)) {
+        if pasteboard.changeCount == copied { pasteboard.clearContents() }
+      }
+      result(nil)
+    }
+
     super.awakeFromNib()
   }
 }

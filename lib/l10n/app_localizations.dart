@@ -12334,6 +12334,12 @@ abstract class AppLocalizations {
   /// **'Make narrower'**
   String get columnNarrow;
 
+  /// No description provided for @clipboardClearsSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared from the clipboard in {minutes} minutes.'**
+  String clipboardClearsSoon(int minutes);
+
   /// No description provided for @totalsLeaveOut.
   ///
   /// In en, this message translates to:

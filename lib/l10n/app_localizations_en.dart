@@ -7348,6 +7348,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get columnNarrow => 'Make narrower';
 
   @override
+  String clipboardClearsSoon(int minutes) {
+    return 'Cleared from the clipboard in $minutes minutes.';
+  }
+
+  @override
   String totalsLeaveOut(String currencies) {
     return 'Not counted in the totals: $currencies. Firefly III has no exchange rate for that money.';
   }

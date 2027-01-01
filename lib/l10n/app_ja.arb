@@ -3944,5 +3944,6 @@
   "columnMoveRight": "右へ移動",
   "columnWiden": "幅を広げる",
   "columnNarrow": "幅を狭める",
+  "clipboardClearsSoon": "{minutes}分後にクリップボードから消去されます。",
   "totalsLeaveOut": "合計に含まれていません：{currencies}。Firefly IIIにこの通貨の為替レートがありません。"
 }

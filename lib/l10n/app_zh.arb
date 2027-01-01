@@ -3869,5 +3869,6 @@
   "columnMoveRight": "右移",
   "columnWiden": "加宽",
   "columnNarrow": "变窄",
+  "clipboardClearsSoon": "{minutes} 分钟后从剪贴板清除。",
   "totalsLeaveOut": "未计入总额：{currencies}。Firefly III 没有该货币的汇率。"
 }
