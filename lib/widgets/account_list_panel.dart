@@ -17,7 +17,7 @@ import '../widgets/confirmation_dialog.dart';
 import '../widgets/entity_header_actions.dart';
 import '../widgets/entity_list_layout.dart';
 import '../widgets/expandable_entity_shell.dart';
-import '../widgets/resize_handle.dart';
+import '../widgets/table_column_header.dart';
 import '../widgets/simple_charts.dart';
 import '../widgets/tight_rows_table_shell.dart';
 import '../widgets/transactions_expanded_panel.dart';
@@ -930,9 +930,6 @@ class AccountTightRowsHeaderRow extends ConsumerStatefulWidget {
 
 class _AccountTightRowsHeaderRowState
     extends ConsumerState<AccountTightRowsHeaderRow> {
-  // Track which column index is currently being dragged for reorder.
-  int? _draggingIndex;
-
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -940,48 +937,24 @@ class _AccountTightRowsHeaderRowState
     final config = ref.watch(accountColumnConfigProvider);
     final notifier = ref.read(accountColumnConfigProvider.notifier);
 
-    Widget columnLabel(AccountColumn col) {
-      final isRight =
-          col == AccountColumn.balance || col == AccountColumn.endOfMonth;
-      final label = switch (col) {
-        AccountColumn.account => l10n.filterAccount,
-        AccountColumn.role => 'Role',
-        AccountColumn.balance => l10n.balance,
-        // The column reports whichever date the header picked, so the label
-        // has to say which one rather than claim the end of the month.
-        AccountColumn.endOfMonth =>
-          ref
-              .watch(localeFormattingProvider)
-              .formatMediumDate(ref.watch(resolvedAccountBalanceDateProvider)),
-      };
-      final icon = switch (col) {
-        AccountColumn.account => LucideIcons.landmark,
-        AccountColumn.role => LucideIcons.shapes,
-        AccountColumn.balance => LucideIcons.wallet,
-        AccountColumn.endOfMonth => LucideIcons.calendar,
-      };
-      return Row(
-        mainAxisAlignment: isRight
-            ? MainAxisAlignment.end
-            : MainAxisAlignment.start,
-        children: [
-          Icon(icon, size: 12, color: colors.text3),
-          const SizedBox(width: 4),
-          Flexible(
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: colors.text3,
-              ),
-              overflow: TextOverflow.ellipsis,
-              textAlign: isRight ? TextAlign.right : TextAlign.left,
-            ),
-          ),
-        ],
-      );
-    }
+    String label(AccountColumn col) => switch (col) {
+      AccountColumn.account => l10n.filterAccount,
+      AccountColumn.role => l10n.role,
+      AccountColumn.balance => l10n.balance,
+      // The column reports whichever date the header picked, so the label
+      // has to say which one rather than claim the end of the month.
+      AccountColumn.endOfMonth =>
+        ref
+            .watch(localeFormattingProvider)
+            .formatMediumDate(ref.watch(resolvedAccountBalanceDateProvider)),
+    };
+
+    IconData icon(AccountColumn col) => switch (col) {
+      AccountColumn.account => LucideIcons.landmark,
+      AccountColumn.role => LucideIcons.shapes,
+      AccountColumn.balance => LucideIcons.wallet,
+      AccountColumn.endOfMonth => LucideIcons.calendar,
+    };
 
     final columns = config.order;
 
@@ -997,94 +970,22 @@ class _AccountTightRowsHeaderRowState
             final fitted = config.fittedWidths(constraints.maxWidth);
             return Row(
               children: [
-                for (int i = 0; i < columns.length; i++) ...[
-                  DragTarget<int>(
-                    onWillAcceptWithDetails: (details) => details.data != i,
-                    onAcceptWithDetails: (details) {
-                      notifier.reorderColumn(details.data, i);
-                      setState(() => _draggingIndex = null);
+                for (final col in columns)
+                  TableColumnHeader(
+                    key: ValueKey(col),
+                    column: col,
+                    columns: columns,
+                    label: label(col),
+                    icon: icon(col),
+                    alignment: switch (col) {
+                      AccountColumn.balance ||
+                      AccountColumn.endOfMonth => Alignment.centerRight,
+                      _ => Alignment.centerLeft,
                     },
-                    builder: (context, candidateData, rejectedData) {
-                      final isDropTarget =
-                          candidateData.isNotEmpty && candidateData.first != i;
-                      final col = columns[i];
-                      final width = fitted[col]!;
-                      return SizedBox(
-                        width: width,
-                        height: 36,
-                        child: Stack(
-                          children: [
-                            Positioned(
-                              left: 0,
-                              top: 0,
-                              bottom: 0,
-                              right: tightRowResizeGutter,
-                              child: AnimatedContainer(
-                                duration: const Duration(milliseconds: 120),
-                                decoration: BoxDecoration(
-                                  color: isDropTarget
-                                      ? colors.surface2.withValues(alpha: 0.8)
-                                      : Colors.transparent,
-                                  border: isDropTarget
-                                      ? Border(
-                                          left: BorderSide(
-                                            color: colors.text2,
-                                            width: 2,
-                                          ),
-                                        )
-                                      : null,
-                                ),
-                                alignment:
-                                    (col == AccountColumn.balance ||
-                                        col == AccountColumn.endOfMonth)
-                                    ? Alignment.centerRight
-                                    : Alignment.centerLeft,
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 8,
-                                ),
-                                child: MouseRegion(
-                                  cursor: SystemMouseCursors.grab,
-                                  child: Draggable<int>(
-                                    data: i,
-                                    feedback: Material(
-                                      elevation: 4,
-                                      borderRadius: BorderRadius.circular(6),
-                                      color: colors.surface2,
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 12,
-                                          vertical: 8,
-                                        ),
-                                        child: columnLabel(col),
-                                      ),
-                                    ),
-                                    onDragStarted: () =>
-                                        setState(() => _draggingIndex = i),
-                                    onDragEnd: (_) =>
-                                        setState(() => _draggingIndex = null),
-                                    child: Opacity(
-                                      opacity: _draggingIndex == i ? 0.3 : 1.0,
-                                      child: columnLabel(col),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              right: 0,
-                              top: 0,
-                              bottom: 0,
-                              width: tightRowResizeGutter,
-                              child: ResizeHandle(
-                                onDrag: (dx) => notifier.resizeColumn(col, dx),
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
+                    width: fitted[col]!,
+                    onMove: notifier.moveColumn,
+                    onResize: notifier.resizeColumn,
                   ),
-                ],
                 const Spacer(),
                 const SizedBox(width: AccountColumnConfig.actionWidth),
               ],

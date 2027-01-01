@@ -7348,6 +7348,22 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get columnHeaderHint =>
+      'Dra för att flytta. På tangentbordet flyttar Vänster och Höger kolumnen, och med Skift ändrar de bredden.';
+
+  @override
+  String get columnMoveLeft => 'Flytta åt vänster';
+
+  @override
+  String get columnMoveRight => 'Flytta åt höger';
+
+  @override
+  String get columnWiden => 'Gör bredare';
+
+  @override
+  String get columnNarrow => 'Gör smalare';
+
+  @override
   String totalsLeaveOut(String currencies) {
     return 'Räknas inte med i summorna: $currencies. Firefly III saknar växelkurs för de pengarna.';
   }

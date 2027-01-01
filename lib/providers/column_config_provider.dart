@@ -42,6 +42,17 @@ Map<T, double> fitColumnWidths<T>({
   return {for (final c in order) c: preferred[c]! * scale};
 }
 
+/// [order] with [column] where [onto] was, and what lay between shifted over.
+///
+/// By column and not by place: what a header shows can leave columns out, so a
+/// place in it is not a place in [order].
+List<T> movedOnto<T>(List<T> order, T column, T onto) {
+  final place = order.indexOf(onto);
+  return [...order]
+    ..remove(column)
+    ..insert(place, column);
+}
+
 /// Identifies each data column in the accounts tight-rows table.
 enum AccountColumn { account, role, balance, endOfMonth }
 
@@ -183,14 +194,10 @@ class AccountColumnConfigNotifier extends Notifier<AccountColumnConfig> {
     _persist();
   }
 
-  /// Move the column currently at [fromIndex] to [toIndex].
-  void reorderColumn(int fromIndex, int toIndex) {
-    if (fromIndex == toIndex) return;
-    final newOrder = List<AccountColumn>.from(state.order);
-    final col = newOrder.removeAt(fromIndex);
-    final insertAt = toIndex > fromIndex ? toIndex - 1 : toIndex;
-    newOrder.insert(insertAt, col);
-    state = state.copyWith(order: newOrder);
+  /// Moves [column] to where [onto] is.
+  void moveColumn(AccountColumn column, AccountColumn onto) {
+    if (column == onto) return;
+    state = state.copyWith(order: movedOnto(state.order, column, onto));
     _persist();
   }
 
@@ -357,13 +364,9 @@ class TransactionColumnConfigNotifier
     _persist();
   }
 
-  void reorderColumn(int fromIndex, int toIndex) {
-    if (fromIndex == toIndex) return;
-    final newOrder = List<TightRowColumn>.from(state.order);
-    final col = newOrder.removeAt(fromIndex);
-    final insertAt = toIndex > fromIndex ? toIndex - 1 : toIndex;
-    newOrder.insert(insertAt, col);
-    state = state.copyWith(order: newOrder);
+  void moveColumn(TightRowColumn column, TightRowColumn onto) {
+    if (column == onto) return;
+    state = state.copyWith(order: movedOnto(state.order, column, onto));
     _persist();
   }
 

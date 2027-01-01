@@ -7083,6 +7083,22 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get columnHeaderHint =>
+      'ドラッグで移動します。キーボードでは左右キーで移動し、Shiftキーを押しながらで幅を変えます。';
+
+  @override
+  String get columnMoveLeft => '左へ移動';
+
+  @override
+  String get columnMoveRight => '右へ移動';
+
+  @override
+  String get columnWiden => '幅を広げる';
+
+  @override
+  String get columnNarrow => '幅を狭める';
+
+  @override
   String totalsLeaveOut(String currencies) {
     return '合計に含まれていません：$currencies。Firefly IIIにこの通貨の為替レートがありません。';
   }

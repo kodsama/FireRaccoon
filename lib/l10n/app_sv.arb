@@ -3864,5 +3864,10 @@
       }
     }
   },
+  "columnHeaderHint": "Dra för att flytta. På tangentbordet flyttar Vänster och Höger kolumnen, och med Skift ändrar de bredden.",
+  "columnMoveLeft": "Flytta åt vänster",
+  "columnMoveRight": "Flytta åt höger",
+  "columnWiden": "Gör bredare",
+  "columnNarrow": "Gör smalare",
   "totalsLeaveOut": "Räknas inte med i summorna: {currencies}. Firefly III saknar växelkurs för de pengarna."
 }

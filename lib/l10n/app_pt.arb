@@ -3864,5 +3864,10 @@
       }
     }
   },
+  "columnHeaderHint": "Arraste para mover. No teclado, Esquerda e Direita movem a coluna e, com Shift, mudam a largura.",
+  "columnMoveLeft": "Mover para a esquerda",
+  "columnMoveRight": "Mover para a direita",
+  "columnWiden": "Alargar",
+  "columnNarrow": "Estreitar",
   "totalsLeaveOut": "Não contado nos totais: {currencies}. O Firefly III não tem taxa de câmbio para esse dinheiro."
 }

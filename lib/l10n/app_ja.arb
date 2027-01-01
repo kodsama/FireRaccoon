@@ -3939,5 +3939,10 @@
       }
     }
   },
+  "columnHeaderHint": "ドラッグで移動します。キーボードでは左右キーで移動し、Shiftキーを押しながらで幅を変えます。",
+  "columnMoveLeft": "左へ移動",
+  "columnMoveRight": "右へ移動",
+  "columnWiden": "幅を広げる",
+  "columnNarrow": "幅を狭める",
   "totalsLeaveOut": "合計に含まれていません：{currencies}。Firefly IIIにこの通貨の為替レートがありません。"
 }

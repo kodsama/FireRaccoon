@@ -46,6 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A profile photo can come from the photo library on iOS and Android.
 - With no language picked in the app, it follows the system language, including
   the per-app setting on iOS, macOS and Android.
+- Table columns can be moved and resized with the keyboard or a screen reader:
+  focus a heading, then Left and Right, with Shift to resize.
 
 ### Changed
 
@@ -73,6 +75,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a rate was found only for the exact days one was stored.
 - A payout from a loan into an account in another currency was counted at the
   loan's amount.
+- Moving a table column moved another one when columns were hidden, and nothing
+  could be moved to the last place.
 - A tap beside a form threw away everything typed into it.
 - More showed zeros where a list had not loaded, "and N more" was English in every
   language, and several icon buttons had no name for a screen reader.

@@ -162,12 +162,19 @@ void main() {
         0.1,
       ); // no-op under threshold
 
-      notifier.reorderColumn(0, 2);
+      notifier.moveColumn(AccountColumn.account, AccountColumn.endOfMonth);
+      expect(container.read(accountColumnConfigProvider).order, [
+        AccountColumn.role,
+        AccountColumn.balance,
+        AccountColumn.endOfMonth,
+        AccountColumn.account,
+      ]);
+      notifier.moveColumn(AccountColumn.account, AccountColumn.role);
+      notifier.moveColumn(AccountColumn.role, AccountColumn.role);
       expect(
-        container.read(accountColumnConfigProvider).order.first,
-        isNot(AccountColumn.account),
+        container.read(accountColumnConfigProvider).order,
+        AccountColumnConfig.defaults.order,
       );
-      notifier.reorderColumn(1, 1);
 
       notifier.resetToDefaults();
       expect(
@@ -248,12 +255,13 @@ void main() {
       );
       notifier.resizeColumn(TightRowColumn.payee, 0.1);
 
-      notifier.reorderColumn(0, 3);
-      expect(
-        container.read(transactionColumnConfigProvider).order.first,
-        isNot(TightRowColumn.date),
-      );
-      notifier.reorderColumn(2, 2);
+      notifier.moveColumn(TightRowColumn.date, TightRowColumn.type);
+      expect(container.read(transactionColumnConfigProvider).order.take(3), [
+        TightRowColumn.account,
+        TightRowColumn.type,
+        TightRowColumn.date,
+      ]);
+      notifier.moveColumn(TightRowColumn.type, TightRowColumn.type);
 
       notifier.resetToDefaults();
       expect(

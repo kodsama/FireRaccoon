@@ -3864,5 +3864,10 @@
       }
     }
   },
+  "columnHeaderHint": "拖动可移动。使用键盘时，左右键移动此列，按住 Shift 则调整宽度。",
+  "columnMoveLeft": "左移",
+  "columnMoveRight": "右移",
+  "columnWiden": "加宽",
+  "columnNarrow": "变窄",
   "totalsLeaveOut": "未计入总额：{currencies}。Firefly III 没有该货币的汇率。"
 }
